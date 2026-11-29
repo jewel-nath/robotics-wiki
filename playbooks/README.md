@@ -5,7 +5,7 @@ that names the skills, wiki pages and tools the stage uses, and says what "done"
 
 | # | Stage | Covers |
 |---|---|---|
-| 1 | Idea and requirements | Goal, use cases, budget, constraints, reference robots from the Atlas |
+| 1 | Idea and requirements | Goal, use cases, budget, constraints, reference robots from the Atlas, existing products, gaps and project ideas from [wiki/applications/](../wiki/applications/) |
 | 2 | Architecture | Block diagram, compute and MCU split, power, safety |
 | 3 | Mechanical | Skeleton, CAD in FreeCAD, design for printing, assembly |
 | 4 | Electronics | Schematic and PCB in KiCad, wiring, BOM |

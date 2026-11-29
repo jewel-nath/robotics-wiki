@@ -18,6 +18,7 @@ sections:
   learning: [tool]
   concepts: [concept]
   guides: [guide]
+  applications: [application]
 
 types:
   robot:
@@ -44,6 +45,9 @@ types:
   guide:
     required: [question]
     enums: {}
+  application:
+    required: [scope]
+    enums: {}
 
 # A part's folder under wiki/parts/ must match its category.
 part_folders:
@@ -61,6 +65,7 @@ stale_days:
   tools: 180
   software: 180
   learning: 120
+  applications: 180
 
 source_note:
   required: [type, name, registry, url, commit, read_on]

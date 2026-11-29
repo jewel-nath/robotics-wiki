@@ -1,0 +1,68 @@
+---
+type: application
+name:
+summary:
+tags: []
+scope:             # what the page covers, and what it leaves out
+segments: []       # sub-areas covered, for example weeding, spraying, livestock
+counts: {products: , projects: , ideas: }
+related: []        # slugs of robots, parts, tools and guides the ideas build on
+evidence:          # researched
+last_verified:
+sources: []        # - {url: , title: , accessed: }
+---
+
+# <Application area>
+
+<!-- Who the page is for, its scope, and how to use it when planning a project. Link each price,
+status and number inline to its source; Sources lists the main ones. -->
+
+## Short answer
+
+<!-- The best project ideas by budget tier, and the condition each one depends on. -->
+
+## Existing products
+
+<!-- Commercial and government systems, one row each. Prices keep the source's currency and year.
+Status: active, pilot or defunct, with the source for a shutdown. -->
+
+| Name | Maker (country) | Problem | Robotics | AI | IoT | Price | Status |
+|---|---|---|---|---|---|---|---|
+
+## Open, student and maker projects
+
+<!-- Name the projects that earn their own wiki page (robot or tool) below the table. -->
+
+| Name | Who (country) | Problem | Robotics | AI | IoT | Cost | Licence |
+|---|---|---|---|---|---|---|---|
+
+## Competitions
+
+| Competition | Task | Recent winners and what set them apart |
+|---|---|---|
+
+## Crowded and thin
+
+<!-- Which sub-areas are crowded, which are thin, and why. -->
+
+## What works and what failed
+
+<!-- What the successful products share, and why notable ones shut down, with sources. -->
+
+## Gaps
+
+<!-- Real problems with no cheap or open solution yet, each with its evidence. -->
+
+## Project ideas
+
+<!-- One row per idea. Tier is a design target, not a price: "≤ $100" or "stretch". Price the
+parts list before buying. -->
+
+| Idea | Problem | Robotics | AI | IoT | Tier | Builds on | Main risk |
+|---|---|---|---|---|---|---|---|
+
+### Overdone at showcases
+
+<!-- Topics judges have seen many times, and the twists that made winning entries stand out. -->
+
+## Sources

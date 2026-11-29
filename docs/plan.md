@@ -64,7 +64,7 @@ the project.**
 |---|---|---|
 | **Robot Atlas** | A research profile of every notable open-source robot: specs, how it works, uses, cost, build effort, what to reuse. Commercial robots as reference benchmarks | `wiki/robots/` |
 | **Parts and tools** | Profiles of actuators, MCUs, drivers, sensors, compute, power, materials; the engineering tools. Linked both ways: a motor page lists every robot that uses it | `wiki/parts/`, `wiki/tools/` |
-| **Knowledge** | Software and libraries, learning (policies, foundation models, datasets), concepts, decision guides | `wiki/software/`, `wiki/learning/`, `wiki/concepts/`, `wiki/guides/` |
+| **Knowledge** | Software and libraries, learning (policies, foundation models, datasets), concepts, decision guides, application areas (existing products, gaps and project ideas) | `wiki/software/`, `wiki/learning/`, `wiki/concepts/`, `wiki/guides/`, `wiki/applications/` |
 | **Skills and MCP** | How the agent does the work, and the MCP servers that let it drive the tools | `skills/`, `mcp/` |
 | **Playbooks** | Idea → requirements → mechanical → electronics → firmware → software → simulation → bringup → learning, with a checklist per stage | `playbooks/` |
 | **Video studio** | Skills and tools that turn Atlas profiles, concepts, CAD and tutorials into narrated videos | `skills/video-*`, `wiki/tools/video/` |
@@ -87,7 +87,8 @@ roboai-workspace/
 │   ├── software/            ← ROS 2 packages, SLAM, planners, libraries, mjlab
 │   ├── learning/            ← policies, foundation models, datasets
 │   ├── concepts/            ← kinematics, PID, power budget, design-for-print
-│   └── guides/              ← choose-an-actuator, choose-an-MCU, robot cost ranges
+│   ├── guides/              ← choose-an-actuator, choose-an-MCU, robot cost ranges
+│   └── applications/        ← agriculture, defense: existing products, gaps, project ideas
 ├── sources/                 ← source registry, triage notes, benchmarks, check reports
 ├── skills/                  ← flat, prefixed: cad-freecad, pcb-kicad, fw-esp32, sim-mujoco, video-…
 ├── mcp/                     ← one setup guide per MCP server
@@ -662,6 +663,13 @@ All dated 2026-11-12.
 - **2026-11-26: the legacy guides wait for Phase 6,** which turns them into playbooks. Phase 5
   ends with `legacy/` holding only them and `rules/robotics-testing.md`, which joins the testing
   playbook.
+- **2026-11-29: application research lives in `wiki/applications/`,** one page per application
+  area: the products and projects that exist, where the area is crowded or thin, the gaps, and
+  project ideas by budget tier, read at the idea stage of a project. Agriculture and defense come
+  first, then desktop pet robots and education robots. Defense pages are non-lethal only: no
+  weapons, targeting or armed payloads. Products are table rows, not Atlas pages; an open
+  project that earns a page gets one in `wiki/robots/` or `wiki/tools/`. A page is at most 320
+  lines with 24 sources in its frontmatter; inline links source the table rows.
 
 ## 14. Open questions
 

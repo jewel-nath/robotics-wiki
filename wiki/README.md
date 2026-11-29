@@ -13,6 +13,7 @@ The knowledge half of RoboAI Workspace: **one entity per page**, each with front
 | [learning/](learning/) | Policies, foundation models, datasets | [tool.md](../templates/tool.md) |
 | [concepts/](concepts/) | How things work: kinematics, PID, power budgets, design for printing | [concept.md](../templates/concept.md) |
 | [guides/](guides/) | Decision guides that compare options and recommend one | [guide.md](../templates/guide.md) |
+| [applications/](applications/) | Application areas such as agriculture and defense: existing products, gaps and project ideas | [application.md](../templates/application.md) |
 
 ## Rules
 

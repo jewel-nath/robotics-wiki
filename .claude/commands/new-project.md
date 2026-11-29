@@ -16,5 +16,6 @@ Start a project from **$ARGUMENTS**, as [projects/README.md](../../projects/READ
    path.
 5. **Ask** before running `git init` in `projects/<name>/`, before its first commit, and before
    adding a remote. Commit project files only with `git -C projects/<name>`.
-6. **Report** the path, and suggest next steps: requirements in `PROJECT.md`, and reference robots
-   from the Robot Atlas with `/compare`.
+6. **Report** the path, and suggest next steps: the page for the robot's application area in
+   `wiki/applications/` (existing products, gaps, project ideas), requirements in `PROJECT.md`,
+   and reference robots from the Robot Atlas with `/compare`.

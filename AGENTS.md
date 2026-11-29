@@ -16,14 +16,16 @@ two re-filed skills), operations (4 pages, a deployment guide, four re-filed ski
 learning (28 pages, a policy guide, two re-filed skills). Phase 5 (firmware, parts, control,
 CAD, PCB and CAD-to-sim) is under way, as [docs/plan.md](docs/plan.md#phase-5-plan) sets out:
 its lists are triaged and the firmware batch is written (12 tool pages, the first 6 part pages,
-an MCU and firmware guide, three re-filed skills). Content arrives phase by phase (see the roadmap in the plan). The rest of the old skill library waits in
+an MCU and firmware guide, three re-filed skills). Application research has started:
+`wiki/applications/` covers agriculture and defense (non-lethal), with existing products, gaps
+and project ideas; desktop pet and education robots come next. Content arrives phase by phase (see the roadmap in the plan). The rest of the old skill library waits in
 `legacy/`.
 
 ## Map
 
 | Path | Holds |
 |---|---|
-| `wiki/` | Knowledge, one entity per page: `robots/` (the Robot Atlas), `parts/`, `tools/`, `software/`, `learning/`, `concepts/`, `guides/` |
+| `wiki/` | Knowledge, one entity per page: `robots/` (the Robot Atlas), `parts/`, `tools/`, `software/`, `learning/`, `concepts/`, `guides/`, `applications/` |
 | `sources/` | The source registry, one triage note per research source, benchmarks, check reports |
 | `skills/` | Agent skills, flat folders with a category prefix |
 | `mcp/` | One setup guide per MCP server |
@@ -44,6 +46,7 @@ an MCU and firmware guide, three re-filed skills). Content arrives phase by phas
 | A tool, library, framework, policy, model or dataset | `wiki/tools/`, `wiki/software/` or `wiki/learning/` | `templates/tool.md` |
 | How something works | `wiki/concepts/<slug>.md` | `templates/concept.md` |
 | Options compared, with a recommendation | `wiki/guides/<slug>.md` | `templates/guide.md` |
+| Existing products, gaps and project ideas for an application area | `wiki/applications/<area>.md` | `templates/application.md` |
 | The result of reading a research source | `sources/<id>.md` + a registry entry | `templates/source.md` |
 | Any outside skill, tool, MCP server or file we take | a registry entry **first**, then its place | — |
 | How to do a task | `skills/<prefix>-<name>/SKILL.md` | `templates/skill/SKILL.md` |

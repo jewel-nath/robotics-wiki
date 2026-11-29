@@ -28,7 +28,9 @@ perception, navigation, manipulation, operations and learning: 93 [tool](wiki/to
 control, CAD, PCB and CAD-to-sim; its firmware batch added 12 software and tool pages, the
 first six [part pages](wiki/parts/README.md), a guide to
 [choosing an MCU and firmware stack](wiki/guides/choose-an-mcu-and-firmware-stack.md) and
-three firmware skills. Content arrives phase by phase; the [roadmap](docs/plan.md#12-roadmap) says in what order. The rest of the
+three firmware skills. [Application pages](wiki/applications/README.md) survey the products,
+gaps and project ideas in [agriculture](wiki/applications/agriculture.md) and
+[defense](wiki/applications/defense.md). Content arrives phase by phase; the [roadmap](docs/plan.md#12-roadmap) says in what order. The rest of the
 previous skill library is kept in [legacy/](legacy/) until it is re-filed.
 
 ## What it will hold
@@ -37,7 +39,7 @@ previous skill library is kept in [legacy/](legacy/) until it is re-filed.
 |---|---|---|
 | Robot Atlas | A researched profile of every notable open-source robot: specs, how it works, uses, cost, build effort, what to reuse | [wiki/robots/](wiki/robots/) |
 | Parts and tools | Actuators, MCUs, drivers, sensors, compute, power; CAD, EDA, simulators, ROS 2 | [wiki/](wiki/) |
-| Knowledge | Software, robot learning, concepts, decision guides | [wiki/](wiki/) |
+| Knowledge | Software, robot learning, concepts, decision guides, application areas | [wiki/](wiki/) |
 | Skills and MCP | How an agent does the work, and the MCP servers that let it drive the tools | [skills/](skills/), [mcp/](mcp/) |
 | Playbooks | Idea → requirements → design → build → simulation → bringup → learning | [playbooks/](playbooks/) |
 | Video studio | Turning robots, concepts, CAD and tutorials into narrated videos | [docs/plan.md](docs/plan.md#10-video-track) |

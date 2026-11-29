@@ -19,7 +19,7 @@ and the schema together.
 
 | Field | Values | Meaning |
 |---|---|---|
-| `type` | `robot`, `part`, `tool`, `concept`, `guide` | Which template the page follows |
+| `type` | `robot`, `part`, `tool`, `concept`, `guide`, `application` | Which template the page follows |
 | `name` | text | Display name |
 | `summary` | one line | What it is and why it matters |
 | `tags` | list | Free search words |
@@ -92,6 +92,23 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 | `question` | the decision, as a question |
 | `options` | list of slugs compared |
 | `recommendation` | one line, with its condition |
+
+## `type: application`
+
+One page per application area, such as agriculture or defense: the products and projects that
+already exist, where the area is crowded or thin, the gaps, and project ideas by budget. Read it
+when planning a project.
+
+| Field | Values |
+|---|---|
+| `scope` | one line: what the page covers and what it leaves out |
+| `segments` | list of the sub-areas covered, for example `weeding`, `livestock`, `demining` |
+| `counts` | `{products, projects, ideas}`: the rows in each of the page's tables |
+| `related` | list of slugs: robots, parts, tools and guides the ideas build on |
+
+Prices in the product and project tables keep the currency the source used, with its year;
+converting one needs a dated exchange-rate source. Idea budget tiers are design targets in USD,
+not prices.
 
 ## Triage notes (`type: source`)
 

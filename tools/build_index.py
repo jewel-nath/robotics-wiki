@@ -186,6 +186,22 @@ def guides_index() -> str:
     return table(["Guide", "Question", "Recommendation"], rows)
 
 
+def applications_index() -> str:
+    base = ROOT / "wiki" / "applications"
+    rows = [
+        [
+            name_link(path, d, base),
+            cell(d.get("scope")),
+            cell(dig(d, "counts", "products")),
+            cell(dig(d, "counts", "projects")),
+            cell(dig(d, "counts", "ideas")),
+            cell(d.get("last_verified")),
+        ]
+        for path, d in sorted(pages("applications"), key=by("name"))
+    ]
+    return table(["Application", "Scope", "Products", "Projects", "Ideas", "Verified"], rows)
+
+
 def registry() -> dict:
     return load_yaml(ROOT / "sources" / "registry.yaml") or {}
 
@@ -290,6 +306,7 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "wiki/learning/README.md": tools_index("learning"),
     "wiki/concepts/README.md": concepts_index,
     "wiki/guides/README.md": guides_index,
+    "wiki/applications/README.md": applications_index,
     "sources/README.md": sources_summary,
 }
 

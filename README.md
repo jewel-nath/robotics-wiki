@@ -29,9 +29,10 @@ control, CAD, PCB and CAD-to-sim; its firmware batch added 12 software and tool 
 first six [part pages](wiki/parts/README.md), a guide to
 [choosing an MCU and firmware stack](wiki/guides/choose-an-mcu-and-firmware-stack.md) and
 three firmware skills. [Application pages](wiki/applications/README.md) survey the problems,
-products, gaps and project ideas in seven areas, from
+products, gaps and project ideas in eight areas, from
 [agriculture](wiki/applications/agriculture.md) and [defense](wiki/applications/defense.md) to
-health, disaster and water, cities, industry and the home. Content arrives phase by phase; the [roadmap](docs/plan.md#12-roadmap) says in what order. The rest of the
+health, disaster and water, cities, industry, the home and
+[desktop pets](wiki/applications/desktop-pets.md). Content arrives phase by phase; the [roadmap](docs/plan.md#12-roadmap) says in what order. The rest of the
 previous skill library is kept in [legacy/](legacy/) until it is re-filed.
 
 ## What it will hold

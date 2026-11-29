@@ -137,7 +137,7 @@ their own page: Home Assistant, ESPHome and Frigate (`wiki/software/`).
 | Bangladesh Innovation Fair, Digital Device & Innovation Expo | Innovations, Top 50 | 2026 editions held ([FE](https://thefinancialexpress.com.bd/education/daffodil-ai-secures-six-spots-among-top-50-innovations-at-bangladesh-innovation-fair-2026)) |
 | IRO Bangladesh Open (BdOSN) | Feeds the International Robot Olympiad, Jan 2027 | 500+ students in the national round ([BSS](https://www.bssnews.net/others/447287)) |
 | Robolution (MIST), UIU Robo Fest, IEOM school robot contest | Robot contests | Held 2025–26 |
-| James Dyson Award | Design that solves a problem | £30,000 global prize; check Bangladesh's eligibility ([Dyson](https://www.dyson.co.uk/discover/sustainability/james-dyson-award/2026-james-dyson-award-open-for-entries)) |
+| James Dyson Award | Design that solves a problem | £30,000 global prize, but Bangladesh is not on the list of 28 eligible countries and regions ([Dyson](https://www.dyson.co.uk/discover/sustainability/james-dyson-award/2026-james-dyson-award-open-for-entries), [terms](https://authoring.jamesdysonaward.org/terms-and-conditions)) |
 | Hackaday Green Powered Challenge, IEEE YESIST12 | Harvested-energy devices; youth engineering | 2026 editions held ([Hackaday](https://hackaday.com/tag/2026-green-powered-challenge/)) |
 
 ## Crowded and thin

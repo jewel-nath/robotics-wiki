@@ -17,9 +17,10 @@ learning (28 pages, a policy guide, two re-filed skills). Phase 5 (firmware, par
 CAD, PCB and CAD-to-sim) is under way, as [docs/plan.md](docs/plan.md#phase-5-plan) sets out:
 its lists are triaged and the firmware batch is written (12 tool pages, the first 6 part pages,
 an MCU and firmware guide, three re-filed skills). Application research has started:
-`wiki/applications/` covers seven areas: agriculture, defense (non-lethal only), health and
-care, disaster and water, cities and transport, industry, and home and daily life, each with
-problems, existing products, gaps and project ideas; desktop pet and education robots come next. Content arrives phase by phase (see the roadmap in the plan). The rest of the old skill library waits in
+`wiki/applications/` covers eight areas: agriculture, defense (non-lethal only), health and
+care, disaster and water, cities and transport, industry, home and daily life, and desktop pets
+and focus companions, each with problems, existing products, gaps and project ideas; education
+robots come next. Content arrives phase by phase (see the roadmap in the plan). The rest of the old skill library waits in
 `legacy/`.
 
 ## Map

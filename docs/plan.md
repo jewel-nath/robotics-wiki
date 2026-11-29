@@ -668,7 +668,8 @@ All dated 2026-11-12.
   area is crowded or thin, the gaps, and project ideas in three budget tiers
   (≤ $100, ≤ $500, ≤ $1,500), read at the idea stage of a project. Agriculture and defense came first; health and
   care, disaster and water, cities and transport, industry, and home and daily life followed the
-  same day; desktop pet robots and education robots come next. Problems use Bangladesh's numbers
+  same day, then desktop pets and focus companions (the ESP-MiniPet research); education robots
+  come next. Problems use Bangladesh's numbers
   first, then similar countries. Defense pages are non-lethal only: no weapons, targeting or armed
   payloads. Products are table rows, not Atlas pages; an open project that earns a page gets one
   in `wiki/robots/` or `wiki/tools/`. A page is at most 320 lines with 24 sources in its

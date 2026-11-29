@@ -138,7 +138,7 @@ SUMO-RL, and AirGradient (`wiki/tools/`).
 | ICT Division startup grants; iDEA | Startups | Up to Tk 50 lakh ([Dhaka Tribune](https://www.dhakatribune.com/amp/business/424607/up-to-tk50-lakh-grants-for-startups)) |
 | Bangladesh ICT and Innovation Awards (October) | ICT products | ([Dhaka Tribune](https://www.dhakatribune.com/bangladesh/education/422091/ulab-wins-4-awards-at-bangladesh-ict-and)) |
 | Invention fairs: WICE (Malaysia), Seoul | Inventions | Bangladeshi teams won medals in 2025, including the alcohol-sensing helmet |
-| James Dyson Award | Design that solves a problem | £30,000 global prize; check Bangladesh's eligibility ([Dyson](https://dyson.co.uk/discover/sustainability/james-dyson-award/2026-james-dyson-award-open-for-entries)) |
+| James Dyson Award | Design that solves a problem | £30,000 global prize, but Bangladesh is not on the list of 28 eligible countries and regions ([Dyson](https://dyson.co.uk/discover/sustainability/james-dyson-award/2026-james-dyson-award-open-for-entries), [terms](https://authoring.jamesdysonaward.org/terms-and-conditions)) |
 | MIT Solve | Social-impact solutions | SOLshare and GarbageMan have entered ([Solve](https://solve.mit.edu/solutions/85753)) |
 
 ## Crowded and thin

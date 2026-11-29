@@ -664,12 +664,15 @@ All dated 2026-11-12.
   ends with `legacy/` holding only them and `rules/robotics-testing.md`, which joins the testing
   playbook.
 - **2026-11-29: application research lives in `wiki/applications/`,** one page per application
-  area: the products and projects that exist, where the area is crowded or thin, the gaps, and
-  project ideas by budget tier, read at the idea stage of a project. Agriculture and defense come
-  first, then desktop pet robots and education robots. Defense pages are non-lethal only: no
-  weapons, targeting or armed payloads. Products are table rows, not Atlas pages; an open
-  project that earns a page gets one in `wiki/robots/` or `wiki/tools/`. A page is at most 320
-  lines with 24 sources in its frontmatter; inline links source the table rows.
+  area: the problems with sourced local numbers, the products and projects that exist, where the
+  area is crowded or thin, the gaps, and project ideas in three budget tiers
+  (≤ $100, ≤ $500, ≤ $1,500), read at the idea stage of a project. Agriculture and defense came first; health and
+  care, disaster and water, cities and transport, industry, and home and daily life followed the
+  same day; desktop pet robots and education robots come next. Problems use Bangladesh's numbers
+  first, then similar countries. Defense pages are non-lethal only: no weapons, targeting or armed
+  payloads. Products are table rows, not Atlas pages; an open project that earns a page gets one
+  in `wiki/robots/` or `wiki/tools/`. A page is at most 320 lines with 24 sources in its
+  frontmatter; inline links source the table rows.
 
 ## 14. Open questions
 

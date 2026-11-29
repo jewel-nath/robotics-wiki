@@ -21,6 +21,14 @@ status and number inline to its source; Sources lists the main ones. -->
 
 <!-- The best project ideas by budget tier, and the condition each one depends on. -->
 
+## Problems
+
+<!-- The biggest problems in the area, each with a sourced number (deaths, people affected,
+losses) and who suffers. Local numbers first. -->
+
+| Problem | Scale | Who suffers |
+|---|---|---|
+
 ## Existing products
 
 <!-- Commercial and government systems, one row each. Prices keep the source's currency and year.
@@ -55,8 +63,8 @@ Status: active, pilot or defunct, with the source for a shutdown. -->
 
 ## Project ideas
 
-<!-- One row per idea. Tier is a design target, not a price: "≤ $100" or "stretch". Price the
-parts list before buying. -->
+<!-- One row per idea. Tier is a design target, not a price: "≤ $100", "≤ $500" or "≤ $1,500".
+Price the parts list before buying. -->
 
 | Idea | Problem | Robotics | AI | IoT | Tier | Builds on | Main risk |
 |---|---|---|---|---|---|---|---|

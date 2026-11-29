@@ -108,7 +108,7 @@ when planning a project.
 
 Prices in the product and project tables keep the currency the source used, with its year;
 converting one needs a dated exchange-rate source. Idea budget tiers are design targets in USD,
-not prices.
+not prices: `≤ $100`, `≤ $500` or `≤ $1,500`.
 
 ## Triage notes (`type: source`)
 

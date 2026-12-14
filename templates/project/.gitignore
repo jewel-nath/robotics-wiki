@@ -16,3 +16,6 @@ __pycache__/
 *.mp4
 *.mov
 *.webm
+
+# The wiki, when it is cloned inside this project
+robotics-wiki/

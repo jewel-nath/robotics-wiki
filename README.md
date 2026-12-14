@@ -55,13 +55,15 @@ version and condition.
 git clone https://github.com/jewel-nath/robotics-wiki.git
 ```
 
-```bash
-cd robotics-wiki
-```
+Open it in Claude Code (or any agent that reads `AGENTS.md`) and brainstorm. Your robot is its own
+git repo, so your work stays yours while the wiki stays the shared brain. Keep it where it suits you:
 
-Open the folder in Claude Code (or any agent that reads `AGENTS.md`) and brainstorm. Start your
-own robot as a project in [projects/](projects/README.md): each project is its own git repo, so
-your work stays yours while the workspace stays the shared brain.
+- **inside the wiki**, in [projects/](projects/README.md);
+- **with the wiki inside it**: clone the wiki into your project's folder;
+- **beside it**, both in one workspace folder.
+
+A project made from the template finds the wiki in all three, and helps you
+[give back](CONTRIBUTING.md) what you learn while you build.
 
 ## For agents and contributors
 

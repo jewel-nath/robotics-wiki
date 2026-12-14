@@ -40,8 +40,9 @@ robot: planning, mechanical design (skeleton, CAD, 3D printing), electronics (sc
 firmware, ROS 2, simulation, robot learning, and the videos that explain it all.
 
 Clone it, open it in Claude Code (or any agent that reads Markdown), and brainstorm. Your robot lives
-in its own project folder. **Shared knowledge stays in the workspace; project-specific work stays in
-the project.**
+in its own project repo, inside the wiki, around it or beside it. **Shared knowledge stays in the
+wiki; project-specific work stays in the project;** what a project learns that helps others comes
+back to the wiki.
 
 ## 2. Principles
 
@@ -95,8 +96,8 @@ robotics-wiki/
 ├── playbooks/               ← the robot lifecycle and its stage checklists
 ├── templates/               ← page templates (robot, part, tool, source) and the project scaffold
 ├── tools/                   ← runnable scripts: calculators, index generator, lint, source checks
-├── .claude/                 ← commands, agents, rules for this workspace
-├── docs/                    ← this plan and other docs about the workspace itself
+├── .claude/                 ← commands, agents, rules for this wiki
+├── docs/                    ← this plan and other docs about the wiki itself
 ├── legacy/                  ← the old layout, until Phases 4–5 re-file it
 └── projects/                ← gitignored; each project is its own git repo
 ```
@@ -105,44 +106,55 @@ Notes:
 
 - **Skills are flat with a category prefix.** That is the layout Claude Code discovers reliably;
   nested category folders are not.
-- **The repo ships as a Claude Code plugin** (Phase 7), so its skills load in the workspace and in any
+- **The repo ships as a Claude Code plugin** (Phase 7), so its skills load in the wiki and in any
   project, and can be installed without cloning.
 - **MCP config is per machine.** `.mcp.json` holds local paths (for example a `konnect.exe` location),
   so only `.mcp.example.json` and the setup guides in `mcp/` are committed.
 
 ## 5. Projects
 
-Each project is its own git repo inside `projects/`, which the workspace ignores.
+Each project is its own git repo. It can sit in one of three places, and its agent finds the wiki
+in each with one lookup ([projects/README.md](../projects/README.md) is the how-to):
+
+| Setup | Folders | The wiki, seen from the project |
+|---|---|---|
+| Project inside the wiki | `robotics-wiki/projects/<name>/` | `../..` |
+| Wiki inside the project | `<name>/robotics-wiki/` | `./robotics-wiki` |
+| Side by side | `<workspace>/robotics-wiki/` and `<workspace>/<name>/` | `../robotics-wiki` |
 
 ```
-projects/
-├── README.md                ← tracked: how projects work
-├── orbibot/                 ← gitignored; its own repo (private now, public later)
-│   ├── PROJECT.md           ← the card: goal, stage, stack, wiki pages and skills used, open questions
-│   ├── CLAUDE.md            ← project rules; points at ../../wiki and ../../skills
-│   ├── .claude/skills/      ← skills only this project needs (its paths, params, versions)
-│   └── docs/ cad/ pcb/ firmware/ ros2_ws/ sim/ videos/
-└── nexbot/                  ← same shape, its own repo
+<project>/
+├── PROJECT.md               ← the card: goal, stage, stack, wiki pages and skills used, open questions
+├── CLAUDE.md                ← project rules and the wiki lookup
+├── .claude/skills/          ← skills only this project needs (its paths, params, versions)
+└── docs/ cad/ pcb/ firmware/ ros2_ws/ sim/ videos/
 ```
 
-- **One ignore rule:** `projects/*` with an exception for `projects/README.md`.
+- **The lookup:** the `wiki:` path in `PROJECT.md` when set, then `./robotics-wiki`,
+  `../robotics-wiki` and `../..`. The first folder that holds `wiki/`, `skills/` and an
+  `AGENTS.md` starting `# Robotics Wiki — agent guide` is the wiki, so a wrong folder never passes.
+- **Neither repo tracks the other:** the wiki ignores `projects/*` except `projects/README.md`, and
+  the project template ignores `robotics-wiki/`.
 - **The card lives inside the project repo** (`PROJECT.md`), so it is versioned and travels with the
-  project. The workspace agent finds all projects by reading `projects/*/PROJECT.md`.
-- **No git submodules:** they would put private repo URLs into the public workspace.
-- **Open the workspace root** to work. Workspace skills, wiki and MCP servers are then all loaded.
-- `/new-project <name>` scaffolds a project from `templates/project/` and runs `git init`.
+  project. Projects inside the wiki are found by reading `projects/*/PROJECT.md`.
+- **No git submodules:** they would put private repo URLs into the public wiki.
+- **MCP servers** are configured in the folder you open in your agent ([mcp/README.md](../mcp/README.md)).
+- `/new-project <name> [parent folder]` scaffolds a project from `templates/project/`.
 
 **Where a change is committed:**
 
 | Change | Repo |
 |---|---|
 | A project's CAD, BOM, plans, firmware, decisions, video sources | that project's repo |
-| A general lesson: a FreeCAD trap, a motor finding, a new MCP server, robot research | workspace |
+| A general lesson: a FreeCAD trap, a motor finding, a cost, a new MCP server, robot research | the wiki |
 | Machine-specific tool config | nowhere (gitignored) |
 
-Before any commit, the agent checks which repo each changed file belongs to. `/promote` lifts a
-general lesson from a project into the wiki, with the project's names removed and the project cited
-as evidence.
+Before any commit, the agent checks which repo each changed file belongs to.
+
+**Contributing from a project.** The project's agent notes general findings under "Lessons to
+promote" as it works. `/promote` writes them into the wiki on a `promote/<slug>` branch, with the
+project's names removed and the project cited as evidence, and the person opens a pull request
+([CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 ## 6. Robot Atlas
 
@@ -608,7 +620,7 @@ All dated 2026-11-12.
 - **Full redesign.** The old layout is legacy material, audited and re-filed.
 - **Projects** live in `projects/`, gitignored, each its own git repo with a `PROJECT.md` card.
 - **OrbiBot** is private now and public later. Its general research and skills move to the
-  workspace; private material does not.
+  wiki; private material does not.
 - **CAD:** FreeCAD Python is first-class. **Fusion 360 and EasyEDA are documented only.**
 - **MuJoCo** is a first-class simulator, with a skill and a CAD-to-sim pipeline.
 - **No garbage:** curation rules plus a Rejected log.
@@ -674,6 +686,16 @@ All dated 2026-11-12.
   payloads. Products are table rows, not Atlas pages; an open project that earns a page gets one
   in `wiki/robots/` or `wiki/tools/`. A page is at most 320 lines with 24 sources in its
   frontmatter; inline links source the table rows.
+- **2026-12-14: the repo is Robotics Wiki** (`jewel-nath/robotics-wiki`), an independent
+  open-source project for robotics and physical AI agents, with no company's name in it.
+- **2026-12-14: projects can sit in three places:** inside the wiki, holding the wiki, or beside
+  it in a workspace folder (§5). A project finds the wiki by one lookup with a `wiki:` override in
+  `PROJECT.md`. A fixed path per project was rejected because it breaks when either folder moves;
+  the plugin (Phase 7) can come on top, but a read-only plugin cannot take contributions.
+- **2026-12-14: contributions come from projects.** A project's agent notes general findings,
+  `/promote` writes them into the wiki on a `promote/<slug>` branch with the project's names
+  removed, and the person opens a pull request, from a fork without write access. Maintainers may
+  push straight to `main` once the index and lint pass.
 
 ## 14. Open questions
 

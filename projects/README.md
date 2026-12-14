@@ -1,42 +1,64 @@
 # Projects
 
-Your own robots live here. **Each project is its own git repo**; the workspace ignores everything
-in this folder except this file.
+Your own robots. **Each project is its own git repo**, so your work stays yours while the wiki stays
+the shared brain. A project can sit in one of three places; pick the one that fits how you work:
+
+| Setup | Folders | Open in your agent | The wiki, seen from the project |
+|---|---|---|---|
+| **Project inside the wiki** | `robotics-wiki/projects/<name>/` | the wiki | `../..` |
+| **Wiki inside the project** | `<name>/robotics-wiki/` | the project | `./robotics-wiki` |
+| **Side by side**, in a workspace folder of your own | `<workspace>/robotics-wiki/` and `<workspace>/<name>/` | the workspace folder, or the project | `../robotics-wiki` |
+
+Neither repo ever commits the other: the wiki ignores everything in this folder except this file,
+and the project template ignores a `robotics-wiki/` folder.
 
 ```
-projects/
-├── README.md            ← this file (tracked by the workspace)
-├── orbibot/             ← its own repo
-│   ├── PROJECT.md       ← the card: goal, stage, stack, wiki pages and skills used, open questions
-│   ├── CLAUDE.md        ← project rules; points at ../../AGENTS.md
-│   ├── .claude/skills/  ← skills only this project needs
-│   └── docs/ cad/ pcb/ firmware/ ros2_ws/ sim/ videos/
-└── nexbot/              ← same shape, its own repo
+<project>/
+├── PROJECT.md       ← the card: goal, stage, stack, wiki pages and skills used, open questions
+├── CLAUDE.md        ← project rules, and how to find the wiki
+├── .claude/skills/  ← skills only this project needs
+└── docs/ cad/ pcb/ firmware/ ros2_ws/ sim/ videos/
 ```
+
+## How a project finds the wiki
+
+The project's agent takes the first of these folders that holds `wiki/`, `skills/` and an
+`AGENTS.md` whose first line is `# Robotics Wiki — agent guide`:
+
+1. the `wiki:` path in the project's `PROJECT.md`, when it is set;
+2. `./robotics-wiki`;
+3. `../robotics-wiki`;
+4. `../..`.
+
+Set `wiki:` only when the wiki sits somewhere else or under another folder name. The rule is in the
+project template's `CLAUDE.md`, so every new project has it.
 
 ## Start a project
 
-In Claude Code, run `/new-project <name> [what it is for]`. By hand, or in another agent:
-
-1. Copy [templates/project/](../templates/project/) to `projects/<name>/`.
-2. Fill in `PROJECT.md`.
-3. Run `git init` inside `projects/<name>/`, and add its remote.
+- **Inside the wiki:** in Claude Code at the wiki's root, run `/new-project <name> [what it is for]`.
+- **Side by side:** run `/new-project <name> <parent folder> [what it is for]`, for example
+  `/new-project rover .. a small outdoor rover`.
+- **By hand, or in another agent:** copy [templates/project/](../templates/project/) to the
+  project's folder, fill in `PROJECT.md`, then run `git init` there and add its remote.
+- **An existing project:** clone the wiki into it or beside it
+  (`git clone https://github.com/jewel-nath/robotics-wiki.git`), then add the template's
+  `PROJECT.md` and the "The wiki" and "Rules" sections of its `CLAUDE.md`. When the wiki is inside,
+  add `robotics-wiki/` to the project's `.gitignore`.
 
 ## Bring in an existing repo
 
-Push everything in the old folder, then clone it fresh into `projects/<name>/` and check it works
-before archiving the old folder. Moving the folder instead breaks paths stored by git worktrees.
+Push everything in the old folder, then clone it fresh into its new place and check it works before
+archiving the old folder. Moving the folder instead breaks paths that tools store in absolute form:
+git worktrees, and the package links that npm makes for workspaces.
 
 ## Where a change is committed
 
 | Change | Repo |
 |---|---|
 | The project's CAD, BOM, plans, firmware, decisions, video sources | the project's repo |
-| A general lesson: a tool trap, a part finding, robot research, a new MCP server | the workspace |
+| A general lesson: a tool trap, a part finding, a cost, robot research, a new MCP server | the wiki, through `/promote` |
 | Machine-specific config | nowhere (gitignored) |
 
-Before committing, check which repo each changed file belongs to. A general lesson found in a
-project is promoted to the wiki with the project's names removed (`/promote`).
-
-Open the **workspace root** to work: workspace skills, wiki and MCP servers are then all loaded, and
-the project's own `CLAUDE.md` loads when you work on its files.
+Before committing, check which repo each changed file belongs to, and commit with
+`git -C <that folder>`. How a lesson travels from a project into the wiki, and on to a pull
+request, is in [CONTRIBUTING.md](../CONTRIBUTING.md).

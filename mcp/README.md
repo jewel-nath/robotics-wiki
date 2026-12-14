@@ -15,9 +15,11 @@ Each guide says:
 ## Config
 
 `.mcp.json` holds paths on your own machine, so it is gitignored. Copy
-[`.mcp.example.json`](../.mcp.example.json) to `.mcp.json` at the workspace root and fill in the
-`<…>` placeholders. MCP servers are set up at the workspace root because every project uses the
-same tools; a project's own `.mcp.json` would not load when you open the workspace.
+[`.mcp.example.json`](../.mcp.example.json) to `.mcp.json` in the folder you open in your agent,
+and fill in the `<…>` placeholders. That is the wiki's root for a project inside the wiki, the
+project's root when the wiki sits inside the project, and the workspace folder when they sit side by
+side ([projects/README.md](../projects/README.md)). An agent loads `.mcp.json` only from the folder
+it was opened in, so one in a subfolder is not read.
 
 The FreeCAD and Konnect guides are written in Phase 5, or move here from OrbiBot if it comes in
 first.

@@ -6,6 +6,7 @@ category:          # arm | mobile-base | mobile-manipulator | humanoid | legged 
 stage: idea        # idea | requirements | design | build | bringup | learning | deployed | paused
 visibility: private
 repo:
+wiki:              # path to the wiki, only when the lookup in CLAUDE.md would not find it
 stack: {mcu: , compute: , actuators: , sensors: [], cad: freecad, sim: mujoco, ros2: }
 uses: {wiki: [], skills: []}
 ---
@@ -26,8 +27,8 @@ uses: {wiki: [], skills: []}
 
 ## Open questions
 
-<!-- Questions the workspace could research; they feed the research backlog. -->
+<!-- Questions the wiki could research; they feed the research backlog. -->
 
 ## Lessons to promote
 
-<!-- General lessons found here, waiting to move into the workspace wiki. -->
+<!-- General lessons found here, waiting to move into the wiki. -->

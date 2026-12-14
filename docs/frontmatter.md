@@ -146,6 +146,7 @@ top level, our own fields under `metadata`.
 | `stage` | `idea`, `requirements`, `design`, `build`, `bringup`, `learning`, `deployed`, `paused` |
 | `visibility` | `private`, `public` |
 | `repo` | remote URL |
+| `wiki` | relative path to the wiki, set only when the lookup in the project's `CLAUDE.md` would not find it |
 | `stack` | as for robots, plus `{cad, sim}` |
 | `uses` | `{wiki: [slugs], skills: [names]}` |
 

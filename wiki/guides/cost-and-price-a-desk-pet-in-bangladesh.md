@@ -38,7 +38,7 @@ sources:
 # Cost and price a desk pet in Bangladesh
 
 What a palm-sized ESP32 desk pet costs to make, bring in, certify, sell and run, and what price is
-fair for its features, for a team that wants many buyers and only a small profit. It builds on
+fair for its features, for a maker who wants many buyers and only a small profit. It builds on
 [desktop pets and focus companions](../applications/desktop-pets.md) and the
 [desk pet board guide](choose-a-desk-pet-board-and-parts.md). Taka figures use Tk 124.35 per USD,
 Bangladesh Bank's 8 Nov 2026 rate (search summary) [3]. "(calc)" marks arithmetic from the cited

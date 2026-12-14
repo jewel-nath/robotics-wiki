@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Write the workspace's generated sections.
+"""Write the wiki's generated sections.
 
 Generated: the index table in each wiki section's README, the summary in sources/README.md, and
 NOTICE (from the registry's distilled and copied entries). The text between the index markers and

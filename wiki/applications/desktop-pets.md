@@ -256,7 +256,7 @@ Tier is a design target, not a price: price the parts list before buying.
 | Time tracking | Flip or tilt picks the project (IMU), or a dial; daily total always on screen; a stress check, after TimeAware [12] | MVP |
 | Tasks | Three to five tasks for today, entered on the pet's web page; later synced from Todoist, Google Tasks or TickTick | MVP, then v2 |
 | Companion dashboard | Web app, installable on phones, that holds every report: focus minutes, sessions, tasks, time per project, weekly CSV for freelancers; the pet logs offline and syncs over Wi-Fi | MVP |
-| Voice | Push-to-talk, English first: "plan my day", "split this task", "how long on X?"; the LLM (Claude on the team's server, or xiaozhi's) calls the pet's tools, such as start-timer and add-task [1] | v2 |
+| Voice | Push-to-talk, English first: "plan my day", "split this task", "how long on X?"; the LLM (Claude on the maker's own server, or xiaozhi's) calls the pet's tools, such as start-timer and add-task [1] | v2 |
 | Bangla | Cloud speech recognition and TTS; no open stack offers it on the device (gap 3) | Later |
 | Phone dock | Counts pickups during a session | v3 |
 | Principles | Works offline except voice; no subscription; listening light, no stored audio; guardian consent under 18 ([PDPO](https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401)); voice limited to planning topics ([PIRG](https://pirg.org/edfund/resources/trouble-in-toyland-2025-a-i-bots-and-toxics-represent-hidden-dangers/)) | All |

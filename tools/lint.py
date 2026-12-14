@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Check the workspace: page frontmatter, file names, links, the source registry, skills and
+"""Check the wiki: page frontmatter, file names, links, the source registry, skills and
 the generated sections. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py

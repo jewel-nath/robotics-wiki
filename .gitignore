@@ -4,6 +4,8 @@ projects/*
 
 # Machine-specific config and secrets
 .mcp.json
+# Dev servers for the projects on one machine; it would name private projects
+.claude/launch.json
 .env
 .env.*
 !.env.example

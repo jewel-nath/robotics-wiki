@@ -47,7 +47,7 @@ domains (architecture, roads, ships, rockets, guitars, furniture).
   Assembly2MuJoCo v0.4.0 (2026-05-05, 37 stars) exports FreeCAD's built-in Assembly to MJCF with
   OBJ meshes. It converts fixed, revolute, cylindrical, slider and ball joints and handles
   kinematic loops. It has no URDF output.
-- **MCP and agents.** The workspace's registered `freecad-mcp` (neka-nat) is not in the index; its
+- **MCP and agents.** The wiki's registered `freecad-mcp` (neka-nat) is not in the index; its
   FreeCAD addon is installed by hand. freecad-mcp-bridge (CREATeNG, MIT, 36 stars, not curated)
   runs an MCP server inside FreeCAD over HTTP with a bearer token and lets an agent run Python in
   the live session. ClaudeCodeWB (3 stars, added by the head commit) drives FreeCAD through the

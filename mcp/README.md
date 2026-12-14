@@ -14,12 +14,19 @@ Each guide says:
 
 ## Config
 
-`.mcp.json` holds paths on your own machine, so it is gitignored. Copy
-[`.mcp.example.json`](../.mcp.example.json) to `.mcp.json` in the folder you open in your agent,
-and fill in the `<…>` placeholders. That is the wiki's root for a project inside the wiki, the
-project's root when the wiki sits inside the project, and the workspace folder when they sit side by
-side ([projects/README.md](../projects/README.md)). An agent loads `.mcp.json` only from the folder
-it was opened in, so one in a subfolder is not read.
+The servers go in `.mcp.json` in the folder you open in your agent: the wiki's root for a project
+inside the wiki, the project's root when the wiki sits inside the project, and the workspace folder
+or the project when they sit side by side ([projects/README.md](../projects/README.md)). Claude Code
+reads `.mcp.json` only from the folder it was opened in, so one in a subfolder is not read.
+
+- **No `.mcp.json` there yet:** copy [`.mcp.example.json`](../.mcp.example.json) to it.
+- **One already there:** add the servers you need to its `mcpServers` and keep the rest. Never
+  replace it.
+
+Then fill in the `<…>` placeholders, which are paths on your own machine. The wiki's own
+`.mcp.json` is gitignored; another folder's may not be (`git check-ignore .mcp.json` prints nothing
+then). Keep your machine paths out of a shared file, for example with Claude Code's
+`claude mcp add --scope local`, which keeps a server for you alone.
 
 The FreeCAD and Konnect guides are written in Phase 5, or move here from OrbiBot if it comes in
 first.

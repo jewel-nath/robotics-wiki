@@ -36,7 +36,7 @@ sources:
 MuJoCo (Multi-Joint dynamics with Contact) is a physics engine for articulated bodies in contact,
 with a C API and Python bindings [1]. Builders use it to check a robot model, tune controllers, and
 train or test learned policies before the hardware exists. Licence Apache-2.0; newest release
-4.0.1, 2026-11-11 [1][2]. It is a first-class tool in this workspace.
+4.0.1, 2026-11-11 [1][2]. It is a first-class tool in this wiki.
 
 ## When to use it
 

@@ -14,4 +14,4 @@ are guidance; delete them as you fill each section.
 | [application.md](application.md) | An application area: existing products, gaps, project ideas | `wiki/applications/` |
 | [source.md](source.md) | The triage note for one research source | `sources/` |
 | [skill/SKILL.md](skill/SKILL.md) | An agent skill | `skills/<prefix>-<name>/` |
-| [project/](project/) | A new project's starting files | `projects/<name>/` |
+| [project/](project/) | A new project's starting files | `projects/<name>/`, or a folder beside or around the wiki ([projects/README.md](../projects/README.md)) |

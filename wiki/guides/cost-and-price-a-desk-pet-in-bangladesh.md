@@ -119,7 +119,7 @@ Bangladesh saw on 2026-11-29, before tax, and many were first-order deals.
 
 | Option | Cost | Strengths | Limits | Best when |
 |---|---|---|---|---|
-| Waveshare ESP32-S3-Touch-LCD-1.54, touch + 1000 mAh battery | USD 17.97 at 4+ [4]; AliExpress Tk 2,476 first-order deal, Tk 4,387 regular, plus Tk 908 shipping [23]; landed Tk 3,371 / 3,963 / 4,732 at 39.75 / 64.25 / 96.1% TTI (calc) | Everything on one board; xiaozhi support; no PCB design | No published bulk price. The square case comes with the board (the team's own check; the page's package list does not show it) | First 50–100 units |
+| Waveshare ESP32-S3-Touch-LCD-1.54, touch + 1000 mAh battery | USD 17.97 at 4+ [4]; AliExpress Tk 2,476 first-order deal, Tk 4,387 regular, plus Tk 908 shipping [23]; landed Tk 3,371 / 3,963 / 4,732 at 39.75 / 64.25 / 96.1% TTI (calc) | Everything on one board; xiaozhi support; no PCB design | No published bulk price. The square case comes with the board (the author's own check; the page's package list does not show it) | First 50–100 units |
 | Own PCB at JLCPCB (Standard PCBA) | Known parts + assembly USD 12.7 (100), 10.4 (500), 9.8 (1,000) (calc) [5][6]; touch panel, mics, amplifier, charger and passives still unpriced | Cheapest at volume; your own size and layout; a certified module keeps radio testing simple | Setup USD 25.56, stencil USD 8.21, fixtures USD 164 from 500 pcs [5]; design and test time | 500+ units |
 | Reflash a ready Chinese voice box | Tk 2,295 + Tk 801 shipping per unit [22] | Case, battery and screen done | Weak differentiation, unknown firmware licences, no control of supply | A quick demo, not a product |
 

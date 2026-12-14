@@ -8,7 +8,7 @@ read_on:
 counts: {entries: , pages: , waiting: , index_only: , deferred: , rejected: }
 ---
 
-# <Source name>: what it gives RoboAI
+# <Source name>: what it gives the wiki
 
 <!-- One paragraph: what this source covers, and the answer in short. -->
 

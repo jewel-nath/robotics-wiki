@@ -8,7 +8,7 @@ read_on: 2026-11-18
 counts: {entries: 32, pages: 5, waiting: 0, index_only: 25, deferred: 0, rejected: 2}
 ---
 
-# Awesome Robotics 3D: what it gives RoboAI
+# Awesome Robotics 3D: what it gives the wiki
 
 A list of about 100 papers on 3D vision for robots in the era of LLMs and VLMs: point-cloud and
 multi-view manipulation policies, 3D pretraining, spatial-reasoning VLMs, feature fields and

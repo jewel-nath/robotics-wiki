@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 87, pages: 0, waiting: 11, index_only: 46, deferred: 0, rejected: 30}
 ---
 
-# Awesome Kicad: what it gives RoboAI
+# Awesome Kicad: what it gives the wiki
 
 A list of 87 KiCad add-ons and resources: the official IPC API bindings, plugins for
 panelisation, fab outputs, PCB design, presentation, review and conversion, the official

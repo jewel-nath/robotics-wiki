@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 205, pages: 0, waiting: 4, index_only: 86, deferred: 0, rejected: 115}
 ---
 
-# Cool Code CAD: what it gives RoboAI
+# Cool Code CAD: what it gives the wiki
 
 A one-person field guide to code-first CAD and programmatic manufacturing, with 205 entries: code
 CAD (B-rep, CSG and mesh, SDF, node-based, Blender, Rust kernels), G-code generation, CAM and
@@ -59,7 +59,7 @@ inactive projects.
   CAD Exchanger is rejected in both notes (a paid product). FreeCAD's CAM and FEM workbenches are
   built in, so their rows here name the FreeCAD page.
 - **Agents and CAD-to-sim.** build123d-mcp (163 stars, Apache-2.0) gives an agent a live build123d
-  session with renders and measurements; it stays an index row because this workspace's MCP choice
+  session with renders and measurements; it stays an index row because the wiki's MCP choice
   is FreeCAD's, but the build123d page can name it. MeshLab and Trimesh are index rows the
   cad-to-sim guide may cite for simplifying meshes.
 - The list's author includes his own projects (fullcontrol-js, py2g, js2g, VolcoGUI); they are
@@ -78,7 +78,7 @@ inactive projects.
 |---|---|---|---|---|
 | CadQuery | tools/cadquery | B | cad | Python B-rep code CAD on OpenCascade; the documented script route beside FreeCAD |
 | Build123d | tools/build123d | B | cad | Newer Pythonic API on the same OpenCASCADE kernel, with an MCP server for agents |
-| FreeCAD | tools/freecad | A | cad | This workspace's first-class CAD, scriptable headless with `freecadcmd` |
+| FreeCAD | tools/freecad | A | cad | The wiki's first-class CAD, scriptable headless with `freecadcmd` |
 | OpenSCAD | tools/openscad | B | cad | The classic CSG code CAD; many printed robot parts ship as `.scad` files |
 
 ## Index only

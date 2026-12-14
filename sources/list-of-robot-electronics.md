@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 66, pages: 1, waiting: 4, index_only: 39, deferred: 0, rejected: 22}
 ---
 
-# A list of robot electronics: what it gives RoboAI
+# A list of robot electronics: what it gives the wiki
 
 A short list of open robot electronics: motor drivers, actuators, a vision module, battery
 management systems, FPGA boards, bus systems and sensors, then open robot projects, Eurobot teams

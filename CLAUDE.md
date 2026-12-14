@@ -1,4 +1,4 @@
-# RoboAI Workspace
+# Robotics Wiki
 
 @AGENTS.md
 

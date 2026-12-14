@@ -8,7 +8,7 @@ read_on: 2026-11-17
 counts: {entries: 195, pages: 34, waiting: 0, index_only: 128, deferred: 0, rejected: 33}
 ---
 
-# Awesome Robotics Projects: what it gives RoboAI
+# Awesome Robotics Projects: what it gives the wiki
 
 A personal list of open-source, affordable and unusual robot projects, followed by robotics
 software, tools, datasets, communities and companies. Its robot list is a good mix of landmark

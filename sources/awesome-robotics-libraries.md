@@ -8,7 +8,7 @@ read_on: 2026-11-18
 counts: {entries: 229, pages: 31, waiting: 7, index_only: 143, deferred: 0, rejected: 48}
 ---
 
-# Awesome Robotics Libraries: what it gives RoboAI
+# Awesome Robotics Libraries: what it gives the wiki
 
 A curated list of about 230 robotics libraries and simulators in 16 categories, from middleware,
 robot description and dynamics through physics engines, simulators, planning, control,

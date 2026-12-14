@@ -77,7 +77,7 @@ class GitHub:
             API + path,
             headers={
                 "Accept": "application/vnd.github+json",
-                "User-Agent": "roboai-workspace-source-check",
+                "User-Agent": "robotics-wiki-source-check",
                 "X-GitHub-Api-Version": "2022-11-28",
             },
         )

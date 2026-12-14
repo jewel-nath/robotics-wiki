@@ -8,7 +8,7 @@ read_on: 2026-11-17
 counts: {entries: 191, pages: 30, waiting: 4, index_only: 128, deferred: 0, rejected: 29}
 ---
 
-# awesome-ros-mobile-robot: what it gives RoboAI
+# awesome-ros-mobile-robot: what it gives the wiki
 
 A list of resources for building ROS mobile robots: theory, ROS, platforms, sensors,
 calibration, odometry, SLAM, localization, mapping, navigation and manipulation. For the Atlas it

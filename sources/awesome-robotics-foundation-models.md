@@ -8,7 +8,7 @@ read_on: 2026-11-18
 counts: {entries: 42, pages: 8, waiting: 0, index_only: 33, deferred: 0, rejected: 1}
 ---
 
-# Awesome Robotics Foundation Models: what it gives RoboAI
+# Awesome Robotics Foundation Models: what it gives the wiki
 
 The companion list to the survey "Foundation Models in Robotics" (IJRR 2024): about 110 papers on
 LLMs, VLMs and robot transformers used for planning, rewards and control, plus open-vocabulary

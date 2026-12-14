@@ -8,7 +8,7 @@ read_on: 2026-11-18
 counts: {entries: 533, pages: 23, waiting: 0, index_only: 441, deferred: 0, rejected: 69}
 ---
 
-# Awesome Mobile Robotics: what it gives RoboAI
+# Awesome Mobile Robotics: what it gives the wiki
 
 A personal list of mobile-robotics material: courses, books, datasets, software, podcasts,
 conferences, journals, companies, labs and a Misc section. Its value for a builder sits in the

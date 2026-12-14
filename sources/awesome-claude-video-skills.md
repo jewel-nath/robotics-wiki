@@ -8,7 +8,7 @@ read_on: 2026-11-19
 counts: {entries: 526, pages: 0, waiting: 0, index_only: 64, deferred: 7, rejected: 455}
 ---
 
-# awesome-claude-video-skills: what it gives RoboAI
+# awesome-claude-video-skills: what it gives the wiki
 
 A catalogue of 526 agent skills and tools that make or edit video, in ten sections (frameworks,
 promos, explainers, editing, shorts, avatars, stories, motion graphics, scripts, music videos).

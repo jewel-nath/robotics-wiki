@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 182, pages: 0, waiting: 5, index_only: 88, deferred: 0, rejected: 89}
 ---
 
-# FreeCAD Addon Index: what it gives RoboAI
+# FreeCAD Addon Index: what it gives the wiki
 
 The official index that the Addon Manager in FreeCAD 1.0 and later reads: one data file,
 `Data/Index.json`, with 182 addons (workbenches, macros, preference packs and libraries). Each entry

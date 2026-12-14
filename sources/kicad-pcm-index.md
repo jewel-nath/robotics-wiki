@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 133, pages: 0, waiting: 3, index_only: 98, deferred: 0, rejected: 32}
 ---
 
-# KiCad PCM index: what it gives RoboAI
+# KiCad PCM index: what it gives the wiki
 
 The metadata behind KiCad's official Plugin and Content Manager: one file per package, 150 in all
 (115 plugins, 17 libraries, 18 colour themes), each with its versions, KiCad range, licence and

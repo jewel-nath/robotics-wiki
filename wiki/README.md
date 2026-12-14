@@ -1,6 +1,6 @@
 # Wiki
 
-The knowledge half of RoboAI Workspace: **one entity per page**, each with frontmatter from
+The knowledge half of Robotics Wiki: **one entity per page**, each with frontmatter from
 [docs/frontmatter.md](../docs/frontmatter.md), written from a template in
 [templates/](../templates/).
 

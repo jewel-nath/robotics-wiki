@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 268, pages: 3, waiting: 0, index_only: 141, deferred: 0, rejected: 124}
 ---
 
-# Awesome Embedded Resources for Developers: what it gives RoboAI
+# Awesome Embedded Resources for Developers: what it gives the wiki
 
 A list of 268 libraries for microcontroller firmware in 13 sections: general C and C++ libraries,
 memory and buffers, storage, protocols, maths and DSP, compression, TinyML, cryptography, RTOSes

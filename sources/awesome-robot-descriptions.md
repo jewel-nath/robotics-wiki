@@ -8,7 +8,7 @@ read_on: 2026-11-17
 counts: {entries: 161, pages: 54, waiting: 0, index_only: 54, deferred: 0, rejected: 4}
 ---
 
-# Awesome Robot Descriptions: what it gives RoboAI
+# Awesome Robot Descriptions: what it gives the wiki
 
 A curated table of URDF, MJCF and Xacro models for about 160 robots, grouped by type, with each
 model's licence and whether it has visuals, inertias and collisions. It is the best single map of

@@ -8,7 +8,7 @@ read_on: 2026-11-17
 counts: {entries: 92, pages: 11, waiting: 0, index_only: 45, deferred: 0, rejected: 36}
 ---
 
-# Awesome Social Robots: what it gives RoboAI
+# Awesome Social Robots: what it gives the wiki
 
 A list of social and companion robots, open and closed, plus virtual pets and learning material.
 It finds a few strong open designs (Stack-chan, Sesame, Coglet, ElectronBot, Blossom, InMoov) and

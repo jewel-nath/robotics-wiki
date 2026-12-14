@@ -1,6 +1,6 @@
 # <Project name>
 
-This is a project inside RoboAI Workspace, in its own git repo. Read the workspace guide first:
+This is a project inside Robotics Wiki, in its own git repo. Read the workspace guide first:
 [../../AGENTS.md](../../AGENTS.md). The project card is [PROJECT.md](PROJECT.md).
 
 ## Rules

@@ -8,10 +8,10 @@ read_on: 2026-11-18
 counts: {entries: 938, pages: 49, waiting: 8, index_only: 624, deferred: 0, rejected: 257}
 ---
 
-# awesome-robotic-tooling: what it gives RoboAI
+# awesome-robotic-tooling: what it gives the wiki
 
 A broad list of tooling for professional robot development in C++ and Python: ROS, simulation,
-sensor processing, SLAM, planning, visualisation, middleware, operations and security. For RoboAI
+sensor processing, SLAM, planning, visualisation, middleware, operations and security. For the wiki
 it confirms the core ROS 2 toolset (ROS 2, tf2, URDF, colcon, the DDS implementations,
 PlotJuggler), the planning libraries (MoveIt 2, OMPL, Pinocchio) and the standard perception and
 SLAM libraries (robot_localization, slam_toolbox, Open3D). It has had no commit since April 2023
@@ -207,7 +207,7 @@ rejected.
 |---|---|---|---|---|
 | phobos | `tools/phobos` | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; one of the open CAD-to-sim routes |
 | solidworks_urdf_exporter | `tools/solidworks-urdf-exporter` | B | cad-to-sim | SolidWorks add-in, kept under the ROS org, that exports assemblies to URDF; seven Atlas robots publish SolidWorks CAD |
-| FreeCAD | `tools/freecad` | A | cad | Open parametric CAD and this workspace's first-class CAD tool, scriptable headless with `freecadcmd` |
+| FreeCAD | `tools/freecad` | A | cad | Open parametric CAD and the wiki's first-class CAD tool, scriptable headless with `freecadcmd` |
 | kicad | `tools/kicad` | A | pcb | Open schematic and PCB suite, first-class here; seven Atlas robot pages name KiCad files |
 | openscad | `tools/openscad` | B | cad | The classic script-based solid CAD tool, documented here; common for parametric printed parts |
 | WireViz | `tools/wireviz` | B | pcb | Draws cable and harness diagrams with a cable BOM from YAML, so a robot's wiring lives in git |

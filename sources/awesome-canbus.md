@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 255, pages: 3, waiting: 0, index_only: 56, deferred: 0, rejected: 196}
 ---
 
-# Awesome CAN Bus: what it gives RoboAI
+# Awesome CAN Bus: what it gives the wiki
 
 A curated list of 255 CAN bus tools, protocol libraries, database (DBC) tools and hardware designs
 for MCUs, SBCs and FPGAs, written for reverse engineering cars and automotive controllers. Robots

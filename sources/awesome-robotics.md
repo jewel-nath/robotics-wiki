@@ -8,12 +8,12 @@ read_on: 2026-11-18
 counts: {entries: 147, pages: 7, waiting: 0, index_only: 107, deferred: 0, rejected: 33}
 ---
 
-# Awesome Robotics: what it gives RoboAI
+# Awesome Robotics: what it gives the wiki
 
 A general starter list from 2015: courses, books, a short software list, conferences, journals,
 competitions, companies and community links. Most of it is reading and orientation, not things a
 builder runs, and much has aged: 13 of its 28 courses are gone or duplicated. Its value to
-RoboAI is a handful of core tools (ROS 2, Gazebo, Webots, CoppeliaSim, Drake), two builder
+the wiki is a handful of core tools (ROS 2, Gazebo, Webots, CoppeliaSim, Drake), two builder
 resources (Linorobot and PythonRobotics), and a reading list worth keeping as index rows.
 
 ## How it was read

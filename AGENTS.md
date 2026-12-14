@@ -1,6 +1,6 @@
-# RoboAI Workspace — agent guide
+# Robotics Wiki — agent guide
 
-RoboAI Workspace is the open-source LLM Wiki for robotics: researched knowledge about robots, parts
+Robotics Wiki is the open-source LLM wiki for robotics and physical AI agents: researched knowledge about robots, parts
 and tools, plus the skills and tool setups that let an agent help build a robot. This file tells any
 agent how the repo works. The full design is in [docs/plan.md](docs/plan.md).
 
@@ -37,7 +37,7 @@ robots come next. Content arrives phase by phase (see the roadmap in the plan). 
 | `docs/` | Docs about the workspace itself: the plan, frontmatter, the legacy audit |
 | `projects/` | Users' robots, each its own git repo; ignored by the workspace |
 | `legacy/` | The old layout, kept until Phases 4–5 re-file it |
-| `.claude/commands/` | The workspace commands; other agents can follow them as procedures |
+| `.claude/commands/` | The wiki's commands; other agents can follow them as procedures |
 
 ## Where does it go?
 

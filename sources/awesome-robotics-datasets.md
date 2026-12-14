@@ -8,12 +8,12 @@ read_on: 2026-11-18
 counts: {entries: 77, pages: 2, waiting: 0, index_only: 52, deferred: 0, rejected: 23}
 ---
 
-# Awesome Robotics Datasets: what it gives RoboAI
+# Awesome Robotics Datasets: what it gives the wiki
 
 A 2021 list of datasets for robotics and computer vision, grouped by place (driving, flying,
 underwater, outdoor, indoor), by topic (SLAM, planning, features, tracking, recognition) and by
 research group. Most entries are driving or general vision benchmarks that serve perception
-research more than robot building, and 21 of its links are dead five years on. For RoboAI it gives
+research more than robot building, and 21 of its links are dead five years on. For the wiki it gives
 two SLAM benchmark pages, KITTI and TUM RGB-D, and a reference index of older datasets. It has
 none of today's robot-learning datasets (Open X-Embodiment, DROID) or newer SLAM sets (EuRoC,
 Newer College, Hilti).

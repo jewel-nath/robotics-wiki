@@ -1,9 +1,9 @@
-# RoboAI Workspace
+# Robotics Wiki
 
-> **The open-source LLM Wiki for robotics.**
+> **The open-source LLM wiki for robotics and physical AI agents.**
 
 Every robotics developer re-researches the same things: which open robot to copy, what it costs,
-which motor, which MCU, which simulator. RoboAI Workspace does that research once, carefully, in a
+which motor, which MCU, which simulator. Robotics Wiki does that research once, carefully, in a
 form AI agents can read, and pairs it with the skills and tool setups that let an agent help you
 build your own robot: planning, mechanical design, electronics, firmware, ROS 2, simulation, robot
 learning, and the videos that explain it.
@@ -52,11 +52,11 @@ version and condition.
 ## Use it
 
 ```bash
-git clone https://github.com/jewel-nath/roboai-workspace.git
+git clone https://github.com/jewel-nath/robotics-wiki.git
 ```
 
 ```bash
-cd roboai-workspace
+cd robotics-wiki
 ```
 
 Open the folder in Claude Code (or any agent that reads `AGENTS.md`) and brainstorm. Start your

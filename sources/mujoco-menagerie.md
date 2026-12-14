@@ -8,7 +8,7 @@ read_on: 2026-11-26
 counts: {entries: 74, pages: 0, waiting: 1, index_only: 73, deferred: 0, rejected: 0}
 ---
 
-# MuJoCo Menagerie: what it gives RoboAI
+# MuJoCo Menagerie: what it gives the wiki
 
 Google DeepMind's curated collection of MJCF models for MuJoCo: 73 gallery entries in 71 model
 folders, from humanoids, quadrupeds and arms to hands, two drones, a camera and three

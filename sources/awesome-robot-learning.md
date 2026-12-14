@@ -8,7 +8,7 @@ read_on: 2026-11-18
 counts: {entries: 56, pages: 12, waiting: 0, index_only: 35, deferred: 0, rejected: 9}
 ---
 
-# Awesome Robot Learning: what it gives RoboAI
+# Awesome Robot Learning: what it gives the wiki
 
 A short list for robot-learning researchers, mostly about manipulation: surveys, related awesome
 lists, labs and researchers, and then its real content, the simulation benchmarks (grouped by

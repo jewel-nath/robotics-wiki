@@ -8,12 +8,12 @@ read_on: 2026-11-18
 counts: {entries: 109, pages: 28, waiting: 0, index_only: 77, deferred: 0, rejected: 4}
 ---
 
-# Awesome-Robotics-Manipulation: what it gives RoboAI
+# Awesome-Robotics-Manipulation: what it gives the wiki
 
 The paper list behind a large survey of robot manipulation: about 4,050 papers, up to October
 2026, sorted by task, high-level planning, low-level action modelling, bottlenecks and
 applications, plus tables of simulators, benchmarks and datasets. Almost every entry is a paper, so
-for RoboAI it is a map of the research rather than a source of tools. What it gives a builder is
+for the wiki it is a map of the research rather than a source of tools. What it gives a builder is
 the few dozen entries whose code, weights or data people actually run: the VLAs (π0, GR00T,
 OpenVLA, SmolVLA), the standard policies (ACT, Diffusion Policy), the big datasets (Open
 X-Embodiment, DROID) and the simulators and benchmarks (robosuite, ManiSkill, Isaac Lab, LIBERO).

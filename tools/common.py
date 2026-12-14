@@ -1,4 +1,4 @@
-"""Shared helpers for the workspace scripts: paths, YAML, frontmatter and generated sections."""
+"""Shared helpers for the wiki's scripts: paths, YAML, frontmatter and generated sections."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def load_frontmatter(path: Path) -> tuple[dict | None, str | None]:
 
 
 def iter_markdown() -> Iterator[Path]:
-    """Every Markdown file of the workspace, skipping project repos and fetched code."""
+    """Every Markdown file of the wiki, skipping project repos and fetched code."""
     for dirpath, dirnames, filenames in os.walk(ROOT):
         here = Path(dirpath)
         inside_projects = here == ROOT / "projects"

@@ -1,4 +1,4 @@
-# RoboAI Workspace — Plan
+# Robotics Wiki — Plan
 
 Status: **Phases 0 and 1 done, 2026-11-17; Phase 2 deferred; Phase 3 done, 2026-11-18; Phase 4
 done, 2026-11-25; Phase 5 under way since 2026-11-26.** This plan replaces the old "Agentic
@@ -31,10 +31,10 @@ done. The [roadmap](#12-roadmap) says what comes after.
 
 ## 1. Vision
 
-**RoboAI Workspace is the open-source LLM Wiki for robotics.**
+**Robotics Wiki is the open-source LLM wiki for robotics and physical AI agents.**
 
 Every robotics developer re-researches the same things: which open robot to copy, what it costs, which
-motor, which MCU, which simulator. RoboAI Workspace does that research once, carefully, in a form AI
+motor, which MCU, which simulator. Robotics Wiki does that research once, carefully, in a form AI
 agents can read, and pairs it with the skills and tools that let an agent help you build your own
 robot: planning, mechanical design (skeleton, CAD, 3D printing), electronics (schematic, PCB),
 firmware, ROS 2, simulation, robot learning, and the videos that explain it all.
@@ -75,7 +75,7 @@ back into the Atlas, and once a project is public it gets its own profile with `
 ## 4. Repository layout
 
 ```
-roboai-workspace/
+robotics-wiki/
 ├── CLAUDE.md                ← agent entry: how to navigate, ingest, query, lint, commit
 ├── AGENTS.md                ← the same for Cursor, Codex and other agents
 ├── README.md
@@ -357,7 +357,7 @@ non-commercial licence). Nothing was installed.
 - `video-cad-exploded` — FreeCAD → GLB → exploded or assembly animation → clip.
 - `video-control-explainer` — PID, kinematics and filters with simulated plots.
 - `video-ros2-tutorial` — record, cut, narrate.
-- A **RoboAI look**: one explainroo look file (colours, fonts) so every video reads as one channel.
+- A **house look**: one explainroo look file (colours, fonts) so every video reads as one channel.
 
 Methods from the 2026-11-19 review to write into these skills in our own words (the registry
 entry named is where each came from):
@@ -375,7 +375,7 @@ entry named is where each came from):
   loudness and layout (`claude-code-video-toolkit`).
 - Write each shot as a card: its intent, the motion, and a table of parameters with typical values
   and what each changes (`video-shotcraft`).
-- For the RoboAI look: eased or spring motion, never linear; staggered entrances; one theme file
+- For the house look: eased or spring motion, never linear; staggered entrances; one theme file
   (`claude-remotion-skill`).
 
 ### Where things live
@@ -383,7 +383,7 @@ entry named is where each came from):
 - Third-party video tools are installed from upstream at user level, pinned, and recorded in the
   registry and `wiki/tools/video/`. They are not copied in; they release almost daily.
 - Our video skills: `skills/video-*`.
-- The videos: `projects/roboai-videos/`, its own repo. Sources (`script.md`, `scenes.js`,
+- The videos: a videos project in `projects/`, its own repo. Sources (`script.md`, `scenes.js`,
   `video.json`) are committed; MP4s go to YouTube or GitHub Releases, never into git.
 
 ### Caveats
@@ -604,7 +604,7 @@ Phase 4. Robot counts are Atlas pages whose `stack` names the part, on 2026-11-2
 
 All dated 2026-11-12.
 
-- The repo is **RoboAI Workspace** (formerly agentic-robotics): the open-source LLM Wiki for robotics.
+- The repo is the open-source LLM Wiki for robotics (formerly agentic-robotics); renamed Robotics Wiki on 2026-12-14.
 - **Full redesign.** The old layout is legacy material, audited and re-filed.
 - **Projects** live in `projects/`, gitignored, each its own git repo with a `PROJECT.md` card.
 - **OrbiBot** is private now and public later. Its general research and skills move to the

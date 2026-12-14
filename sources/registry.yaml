@@ -4,7 +4,7 @@
 # quote commit ids so YAML never reads one as a number.
 
 notice_header: |
-  RoboAI Workspace (formerly Agentic Robotics)
+  Robotics Wiki
   Copyright 2026 Jewel Nath
 
 sources:
@@ -762,7 +762,7 @@ sources:
     used_in: []
     benchmark:
     last_checked: 2026-11-19
-    notes: Ten motion-design rules for Remotion films and a render-stills-and-look loop. Built on Remotion (see remotion-skills); no commit since August; its description claims every video request. Its rules are noted for the RoboAI look.
+    notes: Ten motion-design rules for Remotion films and a render-stills-and-look loop. Built on Remotion (see remotion-skills); no commit since August; its description claims every video request. Its rules are noted for the house look.
     history:
       - {date: 2026-11-19, event: rejected, note: Remotion; overlaps huashu-motion}
 

@@ -1,6 +1,6 @@
 # Contributing
 
-RoboAI Workspace is being redesigned; a full contributor guide comes in Phase 7 of the
+Robotics Wiki is being redesigned; a full contributor guide comes in Phase 7 of the
 [plan](docs/plan.md). Until then, contributions follow the same rules agents do, in
 [AGENTS.md](AGENTS.md).
 

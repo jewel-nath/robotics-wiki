@@ -6,7 +6,7 @@ tags: [desktop-pet, companion-robot, esp32, esp32-s3, xiaozhi, llm, voice-assist
 scope: Desktop and pocket companion devices - screen-face pets, desk robots, ESP32 LLM voice assistants and focus gadgets - with Bangladesh's numbers first; education robots get their own page; children's AI toys appear only for their safety lessons; ideas are focus aids, never mental-health or medical devices.
 segments: [desk-robots, screen-pets, keyring-and-car-pets, llm-voice, pomodoro, time-tracking, task-displays, study-and-freelance]
 counts: {products: 29, projects: 22, ideas: 10}
-related: [stack-chan, coglet, sesame, espressif-esp32-s3, esp-idf, arduino, freertos, platformio, choose-an-mcu-and-firmware-stack]
+related: [stack-chan, coglet, sesame, espressif-esp32-s3, esp-idf, arduino, freertos, platformio, choose-an-mcu-and-firmware-stack, choose-a-desk-pet-board-and-parts, cost-and-price-a-desk-pet-in-bangladesh]
 evidence: researched
 last_verified: 2026-11-29
 sources:
@@ -95,20 +95,20 @@ Loona maker's claims about other products. Ideas are focus aids, never mental-he
 | Plush AI toys | Robopoet (Fuzozo), Haivivi (BubblePal), Huawei (CN) | Emotional companion | — | Cloud LLM | Wi-Fi, app | 399 yuan, 2025 [13] | Active; Fuzozo 20,000+ a month [13]; BubblePal 250,000+ by Aug 2024 [14] |
 | Tamagotchi Uni, Paradise | Bandai (JP) | Pocket virtual pet | — | — | Uni Wi-Fi; Paradise docks | Paradise $44.99, 2025 ([Notebookcheck](https://www.notebookcheck.net/Tamagotchi-Paradise-zooms-from-space-to-microscopic-cells-with-digital-crown-and-costs-45.1022846.0.html)) | Active; 100M shipped, 1996–2025 [15] |
 | GeekMagic SmallTV | GeekMagic (CN) | Tiny weather, clock and photo cube | — | — | Wi-Fi, ESP8266 or ESP32 | $7.77, 2026 ([Notebookcheck](https://www.notebookcheck.net/This-smart-display-with-WiFi-costs-just-8.1315631.0.html)) | Active; reflashed with ESPHome |
-| StackChan kit | M5Stack (CN) | Open desk robot | Two servos | AI agent on a CoreS3 | Wi-Fi, BLE, app | $99, 2026 [19] | Active; $3,582,197 from 4,142 backers (search summary, [Kicktraq](https://www.kicktraq.com/projects/m5stack/stackchan-the-first-co-created-open-source-ai-desktop-robot/)) |
+| StackChan kit | M5Stack (CN) | Open desk robot | Two servos | AI agent on a CoreS3 | Wi-Fi, BLE, app | $99, 2026 [19] | Active; HK$3.58M from 4,142 backers, about US$0.46M; the "$" on BackerKit is Hong Kong dollars (search summary, [Kicktraq](https://www.kicktraq.com/projects/m5stack/stackchan-the-first-co-created-open-source-ai-desktop-robot/)) |
 | ESP32-S3-BOX-3 | Espressif (CN) | Voice and AI dev kit | — | Offline wake word; cloud LLM demos | Wi-Fi, BLE | BOX-3B $47.50 (search summary, [Adafruit](https://www.adafruit.com/product/5883)) | Active |
 | EchoEar | Espressif (CN) | Reference AI chatbot, round touch screen | — | Local wake word; Xiaozhi, OpenAI, Gemini | Wi-Fi, BLE | About $40, 2025 [20] | Active |
-| SenseCAP Watcher | Seeed (CN) | Desk AI agent that watches a space | — | Camera, Himax NPU, LLM tasks | Wi-Fi, app | From $79 on Kickstarter, 2024 ([CNX](https://www.cnx-software.com/2024/09/19/the-sensecap-watcher-voice-controlled-physical-ai-agent-for-llm-based-space-monitoring/)) | Active; a xiaozhi edition exists (search summary) |
+| Baksho | Handmade maker (BD) | Interactive desk toy | — (motion sensor, vibration) | — (36 scripted expressions, mood memory) | None; Wi-Fi "being added" | Tk 1,990, Tk 2,490 regular, 2026 ([Baksho](https://baksho.tech/shop)) | Active; made to order in about 10 days; 53 × 44 × 61.6 mm, 128×64 OLED, pomodoro and games |
 | Home Assistant Voice PE | Nabu Casa (unknown) | Private, local voice assistant | — | Local or cloud speech; XMOS audio chip | Wi-Fi; needs an HA server | $69, 2026 ([Home Assistant](https://www.home-assistant.io/voice-pe/)) | Active; open firmware |
 | Rabbit R1 | Rabbit (US) | Pocket AI agent | — | Cloud LLM | Wi-Fi, 4G | $199, 2024 | 100,000+ sold; about 5,000 used daily, Sept 2024 ([9to5Google](https://9to5google.com/2024/09/26/rabbit-5000-people-use-the-r1-daily/)) |
 | Humane AI Pin | Humane (US) | Screenless AI wearable | — | Cloud LLM | Cellular | $699 plus $24 a month, 2024 ([Engadget](https://www.engadget.com/ai/people-are-returning-humane-ai-pins-faster-than-the-company-can-sell-them-191523105.html)) | Defunct; every Pin stopped working on 2025-02-28 [18] |
-| Ticktime Cube | Ticktime (unknown) | Flip-to-start pomodoro | — | — | Some models have an app | MSRP $59 (search summary) | $217,837 from 4,119 backers (search summary, [Indiegogo](https://indiegogo.com/projects/ticktime-cube-flip-to-start-the-countdown)) |
+| Ticktime Cube | Ticktime (unknown) | Flip-to-start pomodoro | — | — | Some models have an app | MSRP $59 (search summary) | Crowdfunding totals unconfirmed; sources conflict ([Indiegogo](https://indiegogo.com/projects/ticktime-cube-flip-to-start-the-countdown)) |
 | Timeular, now EARLY | EARLY (AT) | Flip an 8-sided die to log time | — | — | BLE, app, cloud | Software from $9 a user a month (search summary) | Active; renamed in 2025 ([EARLY](https://early.app/blog/timeular-is-now-early/)) |
 | TimeFlip2 | TimeFlip (PL) | Time-tracking cube | — | — | BLE, app | $59.99, no subscription (search summary, [RobotShop](https://www.robotshop.com/products/timeflip-timeflip2-smart-time-tracker-bluetooth)) | On sale |
 | Ulanzi TC001 | Ulanzi (CN) | Pixel clock and notifier | — | — | Wi-Fi, ESP32 | $45.99 on sale (search summary); ৳5,800, 2026 ([Ultratech](https://www.ultratech.com.bd/ulanzi-tc001-smart-pixel-clock)) | Active |
 | TRMNL | TRMNL (unknown) | E-ink dashboard for calendar and tasks | — | — | Wi-Fi; open firmware | $139 ([Liliputing](https://liliputing.com/trmnl-is-a-139-wifi-enabled-e-ink-display-with-open-source-firmware-you-can-also-make-one-from-a-jailbroken-kindle/)) | Active; 50,000+ shipped, a vendor claim (search summary) |
 | Tidbyt | Tidbyt (US) | LED display for calendar and transit | — | — | Wi-Fi, cloud | $199, 2023 ([Notebookcheck](https://www.notebookcheck.net/Tidbyt-Gen-2-customizable-smart-display-now-crowdfunding-with-discount.760038.0.html)) | Hardware ended 2025; owners self-host ([Hackaday](https://hackaday.com/2025/03/29/open-source-framework-aims-to-keep-tidbyt-afloat)) |
-| Loona Deskmate | KEYi Tech (CN) | "Screen-aware AI co-worker" | Three-axis phone mount | Runs on an iPhone | Phone, charger | $299 MSRP, 2026 (search summary) | Pilot; $620,290 on Kickstarter (search summary, [BackerKit](https://www.backerkit.com/projects/keyitechnology/loona-deskmate-the-worlds-first-screen-aware-ai-co-worker)) |
+| Tuki, Toka Pair | Jamai Bou Electronics (BD) | Gift bot that sends hearts between partners | — (head-pat sensor) | — | Wi-Fi; phone web page, no app | Tk 2,999 launch, Tk 3,500 regular; Tk 6,500 a pair, 2026 ([Jamai Bou](https://jamaibouelectronics.com/)) | Active; handmade in Dhaka; queue full on 2026-11-29 |
 
 ## Open, student and maker projects
 
@@ -197,7 +197,7 @@ earn tool pages, and ElectronBot a robot card; none is written yet. **Not found:
 2. **A low price and a face that reads at a glance:** Dasai Mochi sold out in 10 minutes, and
    Eilik reports 300K+ users (both search summaries). Moflin is hardly smarter than a Furby, yet
    gave a reviewer a month of joy ([TechCrunch](https://techcrunch.com/2025/10/21/i-spent-a-month-living-with-a-430-ai-pet-the-casio-moflin/)).
-3. **People back $60–170 desk gadgets:** StackChan raised $3.58M; LOOI, Ticktime, Eiliko $200K+ each.
+3. **People back $60–170 desk gadgets:** StackChan raised about US$0.46M, LOOI $519K, Eiliko $380K+.
 4. **Open firmware keeps devices alive:** OpenMoxie
    ([PIRG](https://pirg.org/articles/moxie-robot-open-source/)), wire-pod for Vector, Tronbyt for
    Tidbyt, and TRMNL's open firmware.
@@ -270,7 +270,7 @@ Qwen realtime flash about $0.13 at an assumed 25 tokens a second ([Alibaba](http
 offline commands 1–4 MB more [3], so pick 8 MB: the Waveshare 1.28" round touch board (BDT 4,299,
 [BDTronics](https://www.bdtronics.com/esp32-s3-development-board-with-1-28inch-round-touch-lcd.html))
 has 2 MB and no mic. A pet that hears its own voice cuts itself off ([issue #2251](https://github.com/78/xiaozhi-esp32/issues/2251));
-an echo-cancelling chip helps, as on the Waveshare AMOLED-1.75 ($29.99–39.99, 8 MB, two mics, ES7210, speaker) [21].
+an echo-cancelling chip helps, as on the Waveshare AMOLED-1.75 ($29.99–39.99, 8 MB, two mics, ES7210, speaker) [21]. All boards compared: [the desk pet board guide](../guides/choose-a-desk-pet-board-and-parts.md); costs and prices: [the pricing guide](../guides/cost-and-price-a-desk-pet-in-bangladesh.md).
 
 | Part (Bangladesh shops, 2026-11-29) | BDT | Note |
 |---|---|---|

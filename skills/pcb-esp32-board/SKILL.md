@@ -88,6 +88,11 @@ python skills/pcb-kicad-checks/scripts/check-esp32s3-pin-map.py pin-map.json
    | joystick or potentiometer at rest, on 3.3 V | 1.65 V | feed it from a pin or a switch that the firmware turns on |
    | battery through two equal resistors, 3.0 to 4.2 V | 1.5 to 2.1 V | less than a third, such as 220 kΩ over 100 kΩ: 0.94 to 1.31 V |
 
+   Espressif's own answer is a circuit that powers such a part only after the chip has started, at every start. **No pin
+   free for that?** *Our advice, computed and not tried:* put 10 kΩ in the 3.3 V line of a joystick with two 10 kΩ axes.
+   Its whole travel then stays below 1.3 V, wherever the thumb is, and the converter's 0 to 1.6 V range reads that better
+   than its 0 to 2.9 V range (an error of 10 mV instead of 50).
+
 10. **Outputs that must stay off.** GPIO1 to 17 go low for about 60 µs at power-up, 18 goes low and then high, and 19
     and 20 go high. After that, pins float until the firmware sets them. *Our advice:* a pull-down on every motor
     transistor and driver enable, and nothing dangerous on 18 to 20.

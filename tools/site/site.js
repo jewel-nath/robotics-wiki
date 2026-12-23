@@ -1,4 +1,4 @@
-// Every page works without this script. It adds the search, the copy buttons, the filters over the list of robots and the board
+// Every page works without this script. It adds the panel under the bar, the search, the copy buttons, the filters over the list of robots and the board
 // on the front page.
 const root = document.body.dataset.root;
 
@@ -10,6 +10,129 @@ function make(tag, properties = {}, ...children) {
 
 let entries;
 const load = () => (entries ??= fetch(root + "search.json").then((answer) => answer.json()));
+
+// ---- the bar: a panel that shows what is inside a section, and the same as a menu over the whole screen on a narrow one ----
+
+function sections() {
+  const bar = document.querySelector(".bar");
+  const menu = bar.querySelector(".menu");
+  const links = [...bar.querySelectorAll("nav a")];
+  const rest = document.querySelectorAll(".skip, main, footer");
+  const narrow = matchMedia("(max-width: 1179.98px)"); // as in style.css
+  const hint = make("p", { id: "panel-hint", className: "hint", textContent: "Arrow down goes in, Esc closes." });
+  const panel = make("div", { id: "panel", className: "panel", hidden: true });
+  bar.append(panel);
+  let filled;
+  let wait;
+  let shown = null; // the link whose section the panel shows
+
+  const fill = async () => {
+    const answer = await fetch(`${root}panel.html?${document.body.dataset.panel}`);
+    if (!answer.ok) throw new Error(answer.status);
+    panel.innerHTML = await answer.text();
+    for (const link of panel.querySelectorAll("a")) link.setAttribute("href", root + link.getAttribute("href"));
+    panel.append(hint);
+  };
+  const load = () => (filled ??= fill().catch(() => (filled = undefined))); // the next try may work
+  const part = (link) => [...panel.querySelectorAll("details")].find((one) => new URL(root + one.dataset.section, location).href === link.href);
+
+  const close = () => {
+    clearTimeout(wait);
+    shown = null;
+    panel.hidden = true;
+    for (const link of links) link.setAttribute("aria-expanded", false);
+    menu.setAttribute("aria-expanded", false);
+    menu.textContent = "Menu";
+    document.documentElement.classList.remove("held");
+    for (const element of rest) element.inert = false;
+  };
+  const open = async (link, byKey) => {
+    clearTimeout(wait);
+    shown = link;
+    await load();
+    const chosen = part(link);
+    if (shown !== link || !chosen || narrow.matches) return;
+    for (const one of panel.querySelectorAll("details")) one.open = one === chosen;
+    for (const other of links) other.setAttribute("aria-expanded", other === link);
+    hint.hidden = !byKey;
+    panel.hidden = false;
+  };
+  const later = (action, time) => {
+    clearTimeout(wait);
+    wait = setTimeout(action, time);
+  };
+
+  const openMenu = async () => {
+    menu.setAttribute("aria-expanded", true);
+    menu.textContent = "Close";
+    document.documentElement.classList.add("held");
+    for (const element of rest) element.inert = true;
+    hint.hidden = true;
+    panel.hidden = false;
+    await load();
+    if (!panel.querySelector("details")) return panel.replaceChildren(...links.map((link) => make("a", { className: "go", href: link.href, textContent: link.textContent })));
+    const here = links.find((link) => link.hasAttribute("aria-current"));
+    if (here) part(here)?.classList.add("here");
+    const first = here ?? links[0];
+    for (const one of panel.querySelectorAll("details")) one.open = one === part(first);
+  };
+
+  for (const link of links) {
+    link.setAttribute("aria-expanded", false);
+    link.setAttribute("aria-controls", "panel");
+    link.setAttribute("aria-describedby", "panel-hint");
+  }
+  menu.addEventListener("click", () => (menu.getAttribute("aria-expanded") === "true" ? close() : openMenu()));
+  menu.addEventListener("pointerenter", load);
+  menu.addEventListener("focus", load);
+  narrow.addEventListener("change", close);
+
+  // The pointer. A finger has no hover: its tap opens the section's list.
+  bar.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "touch" || narrow.matches) return;
+    load();
+    const link = event.target.closest("nav a");
+    if (link) link === shown ? clearTimeout(wait) : later(() => open(link), 120);
+    else if (panel.contains(event.target)) clearTimeout(wait);
+    else leave();
+  });
+  const leave = () => {
+    if (!narrow.matches) later(() => panel.contains(document.activeElement) || close(), 220);
+  };
+  bar.addEventListener("pointerleave", leave);
+  panel.addEventListener("click", (event) => event.target.closest("a") && close());
+
+  // The keyboard. Tab goes from section to section, so that nobody has to pass every link of every panel; arrow down goes in.
+  bar.addEventListener("focusin", (event) => {
+    const link = event.target.closest("nav a");
+    if (link?.matches(":focus-visible")) open(link, true);
+  });
+  bar.addEventListener("focusout", (event) => {
+    if (shown && event.relatedTarget && !event.relatedTarget.closest(".bar nav, .panel")) close();
+  });
+  bar.addEventListener("keydown", async (event) => {
+    if (narrow.matches) return;
+    const link = event.target.closest("nav a");
+    if (link && event.key === "ArrowDown") {
+      event.preventDefault();
+      await open(link, true);
+      part(link)?.querySelector("li a").focus();
+    } else if (shown && event.key === "Tab" && panel.contains(event.target)) {
+      const inside = [...part(shown).querySelectorAll("li a")];
+      const next = event.shiftKey ? shown : (links[links.indexOf(shown) + 1] ?? bar.querySelector(".search input"));
+      if (event.target !== inside.at(event.shiftKey ? 0 : -1)) return;
+      event.preventDefault();
+      next.focus();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const back = narrow.matches ? menu : shown;
+    const inside = panel.contains(document.activeElement) || (narrow.matches && !panel.hidden);
+    if (inside) back?.focus();
+    close();
+  });
+}
 
 // ---- search ----
 
@@ -49,7 +172,6 @@ function search() {
   const input = form.querySelector("input");
   const box = form.querySelector("#found");
   let chosen = -1;
-  form.hidden = false;
 
   const show = (open) => {
     box.hidden = !open;
@@ -85,8 +207,11 @@ function search() {
   input.addEventListener("input", update);
   input.addEventListener("focus", update);
   input.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") show(false);
     if (box.hidden) return;
+    if (event.key === "Escape") {
+      event.stopPropagation(); // the menu behind stays open
+      show(false);
+    }
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       choose(chosen + (event.key === "ArrowDown" ? 1 : -1));
@@ -134,7 +259,7 @@ function sortable(table) {
       const up = head.getAttribute("aria-sort") !== "ascending";
       for (const other of table.tHead.rows[0].cells) other.removeAttribute("aria-sort");
       head.setAttribute("aria-sort", up ? "ascending" : "descending");
-      const rows = [...table.tBodies[0].rows];
+      const rows = [...table.tBodies].flatMap((part) => [...part.rows]).filter((row) => !row.matches(".group"));
       const key = (row) => row.cells[column].textContent.trim();
       const digits = rows.filter((row) => !isNaN(number(key(row)))).length > rows.filter((row) => key(row) !== "—").length / 2;
       const order = (a, b) => {
@@ -142,7 +267,7 @@ function sortable(table) {
         if (x === "—" || y === "—") return (x === "—") - (y === "—"); // what nobody knows stays at the end
         return (digits ? number(x) - number(y) : x.localeCompare(y)) * (up ? 1 : -1);
       };
-      table.tBodies[0].append(...rows.sort(order));
+      for (const part of table.tBodies) part.append(...rows.filter((row) => row.parentNode === part).sort(order)); // each group in itself
     });
   });
 }
@@ -311,6 +436,7 @@ function board() {
   draw();
 }
 
+sections();
 search();
 copyButtons();
 scrollableTables();

@@ -33,6 +33,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
+from build_index import job_name
 from common import ROOT, cost_words, dig, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
@@ -80,6 +81,8 @@ FENCED_OR_INLINE_CODE = re.compile(r"(^[ ]*(?P<f>```|~~~)[^\n]*\n.*?^[ ]*(?P=f)[
 MARKDOWN_LINK = re.compile(r"(\]\(\s*)<?([^)\s>]+)>?")
 CITATION = re.compile(r"\[(\d{1,2}(?:[,–-] ?\d{1,2})*)\]")
 SOURCE_ENTRY = re.compile(r"^(\d+)\. (.*)$", re.M)
+SECTION_ROW = re.compile(r"^\| \[[^\]]+\]\((\S+)/README\.md\) \| (.+?) \| (.+?) \|$", re.M)  # in the README's table of sections
+GROUP_ROW = re.compile(r"^\| `([a-z0-9-]+)([/-])` \| (.+?) \|", re.M)  # a folder or a prefix of names, in the README of a section
 
 
 @dataclass
@@ -336,6 +339,90 @@ def section_links(page: Page, pages: dict[str, Page], only_bar: bool) -> list[st
     return links
 
 
+@dataclass
+class Group:
+    """Some pages of a section that belong together: those in one folder, or those whose names start alike."""
+
+    anchor: str  # its place in the section's list
+    start: str  # how the links to its pages start in that list
+    name: str
+    size: int
+
+
+def groups(section: str, pages: dict[str, Page]) -> list[Group]:
+    """The groups of a section, in the order of the table in its README. One without a page stays out."""
+    found = []
+    for word, end, about in GROUP_ROW.findall(pages[f"{section}/README.md"].body):
+        size = sum(path.startswith(f"{section}/{word}{end}") and (section != "skills" or path.endswith("/SKILL.md")) for path in pages)
+        folder = dig(fixed_words("tags"), word, "name") or word.replace("-", " ").capitalize()
+        if size:
+            found.append(Group(word, word + end, folder if end == "/" else plain(about), size))
+    return found
+
+
+def with_groups(body: str, found: list[Group]) -> str:
+    """The list of a section with a heading row for each group, which the panel under the bar leads to."""
+
+    def regroup(table: re.Match) -> str:
+        rows = re.findall(r"<tr>.*?</tr>\n", table.group(2), re.S)
+        parts = {group.anchor: [row for row in rows if re.match(rf'<tr>\s*<td><a href="{group.start}', row)] for group in found}
+        if sum(map(len, parts.values())) != len(rows):  # another table of the page
+            return table.group()
+        columns = table.group(1).count("<th")
+        return table.group(1) + "".join(
+            f'<tbody id="{group.anchor}">\n<tr class="group"><th colspan="{columns}" scope="rowgroup">{esc(group.name)}</th></tr>\n{"".join(parts[group.anchor])}</tbody>\n'
+            for group in found
+        )
+
+    return re.sub(r"(<tr>(?:(?!</thead>).)*</thead>\n)<tbody>\n(.*?)</tbody>\n", regroup, body, flags=re.S) if found else body
+
+
+def counted(size: int, thing: str) -> str:
+    return f"{size} {thing}{'' if size == 1 else 's'}"
+
+
+def inside(section: str, pages: dict[str, Page]) -> list[tuple[str, str, str]]:
+    """What the panel under the bar shows of a section: (address, name, number)."""
+    address = f"{section}/index.html"
+    own = [page for path, page in pages.items() if path.startswith(f"{section}/") and path != f"{section}/README.md"]
+    if section == "wiki/robots":
+        sizes = {word: sum(word in (page.data.get("types") or []) for page in own) for word in fixed_words("robot_types")}
+        return [(f"{address}?type={word}", about["name"], str(sizes[word])) for word, about in fixed_words("robot_types").items() if sizes[word]]
+    if section == "wiki/components":
+        sizes = {word: sum(folder.name == word for folder, _ in model_rows()) for word in fixed_words("component_folders")}
+        return [(f"{address}#{heading_slug(about['name'])}", about["name"], counted(sizes[word], "model")) for word, about in fixed_words("component_folders").items() if sizes[word]]
+    if section == "wiki/build-with-ai":
+        return [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way")) for page in own]
+    if section == "wiki/applications":
+        return [(page.address, page.title, counted(dig(page.data, "counts", "ideas"), "idea")) for page in own]
+    found = groups(section, pages)
+    if found:
+        return [(f"{address}#{group.anchor}", group.name, counted(group.size, "skill" if section == "skills" else "page")) for group in found]
+    return [(page.address, page.title, "") for page in own]
+
+
+def panel(pages: dict[str, Page]) -> str:
+    """What is inside each section of the bar. One file for all pages, which site.js fetches when somebody reaches for the bar."""
+    about = {folder: (holds, find) for folder, holds, find in SECTION_ROW.findall(pages["README.md"].body)}
+    parts = []
+    for folder, name, in_bar in SECTIONS:
+        if not in_bar or f"{folder}/README.md" not in pages:
+            continue
+        holds, find = about[folder]
+        tiles = folder == "wiki/robots"
+        shot = '<span class="shot"></span>' if tiles else ""  # the place of a small picture
+        links = "".join(
+            f'<li><a href="{esc(address)}">{shot}<b>{esc(title)}</b>{f" <span>{esc(number)}</span>" if number else ""}</a></li>\n'
+            for address, title, number in inside(folder, pages)
+        )
+        parts.append(
+            f'<details name="inside" data-section="{folder}/index.html"><summary>{name} <span>{esc(holds)}</span></summary>\n'
+            f'<div class="{"tiles" if tiles else "part"}"><div class="about"><h2>{name}</h2><p>{esc(find[0].upper() + find[1:])}.</p><p>{esc(holds)}</p></div>\n'
+            f'<a class="go" href="{folder}/index.html">Go to {name}</a>\n<ul>{links}</ul></div></details>\n'
+        )
+    return "".join(parts)
+
+
 def structured_data(page: Page) -> str:
     data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": page.title, "description": page.summary, "url": SITE_URL + page.address}
     if page.checked:
@@ -357,6 +444,7 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
         font=versions[FONT],
         style=versions["style.css"],
         script=versions["site.js"],
+        panel=versions["panel.html"],
         data=structured_data(page),
         navigation="".join(section_links(page, pages, only_bar=True)),
         sections="".join(section_links(page, pages, only_bar=False)),
@@ -566,6 +654,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
     pages = load_pages()
     versions = {FONT: version((LOOK / FONT).read_bytes())}
     looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js")}
+    looks["panel.html"] = panel(pages)
     versions |= {name: version(text.encode()) for name, text in looks.items()}
     md = markdown()
     for page in pages.values():
@@ -576,13 +665,15 @@ def build() -> tuple[dict[str, Page], list[str]]:
             body = render(md, page, pages)
             if page.path == "wiki/robots/README.md":
                 body = with_filters(body, pages)
+            elif page.is_list:
+                body = with_groups(body, groups(page.folder, pages))
             text = whole_page(page, article(page, body, pages), pages, versions, f"{page.title} | Robotics Wiki")
         write_text(SITE / page.address, text)
         write_text(SITE / page.path, markdown_copy(page, pages))
     missing = Page("404.md", {"name": "This page is not here"}, "")
     sections = "".join(f"<li>{link}</li>" for link in section_links(missing, pages, only_bar=False))
     text = whole_page(missing, template("404.html").substitute(sections=sections), pages, versions, "Not found | Robotics Wiki")
-    write_text(SITE / "404.html", re.sub(r'(href|src)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
+    write_text(SITE / "404.html", re.sub(r'(href|src|data-root)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
     for name, text in looks.items():
         write_text(SITE / name, text)
     shutil.copytree(LOOK / "fonts", SITE / "fonts", ignore=shutil.ignore_patterns("*.md", "*.py", "__pycache__"))

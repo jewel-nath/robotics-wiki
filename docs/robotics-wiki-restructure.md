@@ -1,6 +1,6 @@
 # Robotics Wiki: restructure plan
 
-**State:** names and groups approved by the owner on 2026-12-24. Nothing is moved yet. The website's new look gets a plan of its own, after
+**State:** names and groups approved by the owner on 2026-12-24. Work goes on in the branch `restructure`. The website's new look gets a plan of its own, after
 its mockups are confirmed.
 
 **Goal:** somebody who starts a robot finds the right robot to copy, the right component with its price and shop, the tools for the job, and
@@ -229,7 +229,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 
 | # | Step | Done when | State |
 |---|---|---|---|
-| 0 | Commit the five files that wait from earlier work, and see that no other session is changing the wiki | `git status` is clean | open |
+| 0 | Commit the five files that wait from earlier work, and see that no other session is changing the wiki | `git status` is clean | 2026-12-24, `7d09266` |
 | 1 | **Move and rename:** 140 pages and the 867 links to them, by script; then the scripts, templates, `AGENTS.md`, the lookup skill and the AI test. Each old web address leads to the new one | the lint has 0 errors, the website 0 broken links, and the AI test is as good as before | open |
 | 2 | **Headers:** `types` for the robots; fixed lists for types, kinds, makers, uses and tags | the lint refuses a word that is on no list, and no robot is `other` | open |
 | 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | open |
@@ -245,16 +245,16 @@ The website's new look can be built after step 2, because its filters need the f
 
 ## 10. Research, in this order
 
-| # | Batch | Why first |
-|---|---|---|
-| 1 | USB and Pi cameras, servo adapters, mini PCs, the classic ESP32, the Raspberry Pi and Jetson families | robots in the wiki use them, and they have no page or only one: cameras in 15 robots, adapters in 11, mini PCs in 9, the classic ESP32 in 8 |
-| 2 | Power: batteries, BMS, converters, fuses, emergency stops | every robot needs them, and there is no page |
-| 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example |
-| 4 | The AI toolbox: read each entry at its source | changes fastest |
-| 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders |
-| 6 | Lab tools: the first 40, then the rest | |
-| 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types |
-| 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page |
+| # | Batch | Why first | State |
+|---|---|---|---|
+| 1 | USB and Pi cameras, servo adapters, mini PCs, the classic ESP32, the Raspberry Pi and Jetson families | robots in the wiki use them, and they have no page or only one: cameras in 15 robots, adapters in 11, mini PCs in 9, the classic ESP32 in 8 | open |
+| 2 | Power: batteries, BMS, converters, fuses, emergency stops | every robot needs them, and there is no page | open |
+| 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example | open |
+| 4 | The AI toolbox: read each entry at its source | changes fastest | open |
+| 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | open |
+| 6 | Lab tools: the first 40, then the rest | | open |
+| 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types | open |
+| 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page | open |
 
 The wiki's rules hold for all of it: a source and a date for every number, a maker's claim marked as one, our own words, and nothing private.
 

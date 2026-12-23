@@ -66,9 +66,16 @@ ESP32-C6 and ESP32-P4 [8].
   keep driver inputs and pull resistors off them. Hold Boot and press Reset for download mode [2].
 - **Pins that look free are not.** GPIO35-37 serve the octal memory [2]; GPIO19/20 are USB [1].
 - **Battery reading fails with Wi-Fi on.** ADC2 cannot run with Wi-Fi: use ADC1, GPIO1-10 [1].
+- **Does not always start with a joystick or battery divider connected.** For the first 5 ms an analog pin must be at most
+  1.4 V or above 2.0 V; a joystick at rest gives 1.65 V. Espressif wrote this down in November 2026 [9]. Power that part
+  from a pin or a switch that the firmware turns on after the start, or lower its voltage.
 - **Resets when servos move.** Give servos their own supply; power the board one way only [2].
 - **PSRAM missing in PlatformIO.** `esp32-s3-devkitc-1` describes the N8, with 8 MB flash and no
   PSRAM [5]: set your variant's flash size and octal PSRAM, or that memory goes unused.
+
+**On a board of your own:** [the rules for power, reset, USB and the antenna](../../../skills/pcb-esp32-board/SKILL.md), and
+[what such a board costs](../../guides/make-or-buy-a-controller-board.md). JLCPCB's cheap "Economic" assembly takes none of the
+ESP32-S3 modules; of the common ESP32 modules only the ESP32-C3-WROOM-02 may go there [10].
 
 ## Alternatives
 
@@ -89,3 +96,5 @@ ESP32-C6 and ESP32-P4 [8].
 6. [micro-ROS: Supported Hardware](https://micro.vulcanexus.org/docs/overview/hardware/), accessed 2026-11-27
 7. [micro_ros_setup README, kilted and jazzy branches](https://github.com/micro-ROS/micro_ros_setup), accessed 2026-11-27
 8. [micro_ros_espidf_component README, jazzy branch](https://github.com/micro-ROS/micro_ros_espidf_component/tree/jazzy), accessed 2026-11-27
+9. [ESP32-S3 hardware design guidelines v1.9, section ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html), accessed 2026-12-24
+10. [JLCPCB parts library: "PCBA type" on each module's page, for example the ESP32-C3-WROOM-02-N4](https://jlcpcb.com/partdetail/C2934560), accessed 2026-12-24

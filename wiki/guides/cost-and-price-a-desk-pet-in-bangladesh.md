@@ -64,6 +64,7 @@ Bangladesh saw on 2026-11-29, before tax, and many were first-order deals.
   - **Parts:** bare PCBs 29.63%; IC modules and parts 35.75–39.75%; displays, mics, speakers and
     lithium cells 64.25%.
   - **Buy these locally:** USB cables are taxed 96.1%, boxes 80.18% and plastic cases 108%.
+  - All codes, two customs rulings and the ways to ship: [import guide](import-electronics-into-bangladesh.md).
 - **Freight:** air freight from China costs USD 5–9/kg [8], about USD 0.75–1.35 for a 150 g
   packed pet (calc). Ask the forwarder for the lithium-battery surcharge.
 - **Volume decides the case.** 3D printing costs about $1–4 a shell (calc). Two aluminium moulds
@@ -111,6 +112,7 @@ minute and 1,500 tokens of context a turn, with no prompt caching (assumptions):
 | Qwen realtime omni (audio token rate unconfirmed) [13] | USD 0.26–0.42 | USD 0.78–1.26 | USD 1.57–2.51 |
 
 - Text-to-speech is 56–88% of each pipeline's bill, so the voice you choose sets the price.
+- What the link itself costs per pet on Cloudflare, EMQX and AWS: [the server guide](connect-a-device-to-the-cloud.md).
 - One EUR 7.99 Hetzner server covers the audio traffic of thousands of users [18]. How many
   sessions it carries at once has to be load-tested.
 
@@ -166,6 +168,9 @@ unit and no duty counted (assumptions; customs can still assess courier parcels)
 | **Total** | **Tk 2,295–2,480** | **Tk 1,650–2,710** |
 
 At Tk 2,490 the first batch leaves 0–8%, at Tk 2,790 11–18%, and at Tk 2,990 17–23% (calc).
+
+**Your own board in detail:** [what an assembled board costs](make-or-buy-a-controller-board.md) at 5, 100 and 500 pieces, and why an
+ESP32-S3 module rules out JLCPCB's cheap assembly.
 
 ## When the answer changes
 

@@ -8,12 +8,12 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | You want | Open first |
 |---|---|
 | a robot to copy or compare: arms, cost, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
-| to choose or size: an arm, base, motor, lidar, computer, battery, simulator, SLAM, policy | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
+| to choose or size: an arm, base, motor, lidar, computer, battery, board, server, voice, licence, simulator, SLAM, policy | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
 | to make a circuit board, 3D model, drawing or simulation with AI | [wiki/design-with-ai/README.md](wiki/design-with-ai/README.md) |
 | one part, tool, library, policy, model or dataset | the lists of [parts](wiki/parts/README.md), [tools](wiki/tools/README.md), [software](wiki/software/README.md) and [learning](wiki/learning/README.md) |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
 | to connect an agent to FreeCAD or KiCad | [mcp/README.md](mcp/README.md) |
-| an idea: problems, products and gaps in farming, health, industry and more | [wiki/applications/README.md](wiki/applications/README.md) |
+| an idea: problems, products and gaps in farming, health, industry, schools and more | [wiki/applications/README.md](wiki/applications/README.md) |
 
 1. **Open that list first.** Its table is made from the pages. Then open the one to three pages you need.
 2. **Not in a list? Search the text:** `grep -ril "hub motor" wiki skills`. Every page begins with a one-line `summary` and `tags`.

@@ -60,6 +60,7 @@ Read a skill's `SKILL.md` before you start the work. `built` means that its comm
 | [ops-fleet](ops-fleet/SKILL.md) | Run ROS 2 Jazzy on several robots | researched | 2026-11-25 |
 | [pcb-datasheets](pcb-datasheets/SKILL.md) | Fetch and read makers' datasheets as data | built | 2026-12-23 |
 | [pcb-design-review](pcb-design-review/SKILL.md) | Get a second opinion on a KiCad schematic and board from the kicad-happy analyzers | built | 2026-12-23 |
+| [pcb-esp32-board](pcb-esp32-board/SKILL.md) | Put an ESP32-S3 module on a circuit board of your own | researched | 2026-12-24 |
 | [pcb-freeze-gate](pcb-freeze-gate/SKILL.md) | The ordered gate a robot's circuit board passes before anyone orders it | built | 2026-12-23 |
 | [pcb-kicad-checks](pcb-kicad-checks/SKILL.md) | Check a KiCad 10 schematic and board with scripts that catch what ERC and DRC pass | built | 2026-12-23 |
 | [pcb-kicad-mcp](pcb-kicad-mcp/SKILL.md) | Edit a KiCad 10 schematic or board through the Copperpour MCP server without damaging it | built | 2026-12-23 |

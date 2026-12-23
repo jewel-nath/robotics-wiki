@@ -116,8 +116,8 @@ Loona maker's claims about other products. Ideas are focus aids, never mental-he
 | ESPTeamsPresence | toblum | Busy light that mirrors Teams presence | — | — | ESP32 and NeoPixels | unknown | MPL-2.0; 162 stars ([GitHub](https://github.com/toblum/ESPTeamsPresence)) |
 
 **Pages:** [Stack-chan](../robots/stack-chan.md), [Coglet](../robots/coglet.md) and
-[Sesame](../robots/sesame.md) are written. xiaozhi-esp32 (with its server), ESP-SR and RoboEyes
-earn tool pages, and ElectronBot a robot card; none is written yet. **Not found:** an open
+[Sesame](../robots/sesame.md), [ElectronBot](../robots/electronbot.md) and [xiaozhi-esp32](../software/xiaozhi-esp32.md) are written;
+ESP-SR and RoboEyes are not. **Not found:** an open
 "body doubling" device, or a Bangladeshi open ESP32 LLM pet.
 
 ## Competitions
@@ -248,7 +248,8 @@ Qwen realtime flash about $0.13 at an assumed 25 tokens a second ([Alibaba](http
 offline commands 1–4 MB more [3], so pick 8 MB: the Waveshare 1.28" round touch board (BDT 4,299,
 [BDTronics](https://www.bdtronics.com/esp32-s3-development-board-with-1-28inch-round-touch-lcd.html))
 has 2 MB and no mic. A pet that hears its own voice cuts itself off ([issue #2251](https://github.com/78/xiaozhi-esp32/issues/2251));
-an echo-cancelling chip helps, as on the Waveshare AMOLED-1.75 ($29.99–39.99, 8 MB, two mics, ES7210, speaker) [21]. All boards compared: [the desk pet board guide](../guides/choose-a-desk-pet-board-and-parts.md); costs and prices: [the pricing guide](../guides/cost-and-price-a-desk-pet-in-bangladesh.md).
+an echo-cancelling chip helps, as on the Waveshare AMOLED-1.75 ($29.99–39.99, 8 MB, two mics, ES7210, speaker) [21]. All boards compared: [the desk pet board guide](../guides/choose-a-desk-pet-board-and-parts.md); costs and prices: [the pricing guide](../guides/cost-and-price-a-desk-pet-in-bangladesh.md);
+which firmware: [the voice guide](../guides/choose-voice-firmware.md); boards for learning: [education](education.md).
 
 | Part (Bangladesh shops, 2026-11-29) | BDT | Note |
 |---|---|---|
@@ -285,7 +286,7 @@ of the ISEF engineering score (search summary,
 9. [UC Newsroom: Gloria Mark on attention (2024)](https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024), accessed 2026-11-29
 10. [Smits, Wenzel and de Bruin 2025: Pomodoro, Flowtime and self-regulated breaks](https://pmc.ncbi.nlm.nih.gov/articles/PMC12292963/), accessed 2026-11-29
 11. [O'Connell et al. 2024: robot schoolwork companion for students with ADHD](https://arxiv.org/abs/2401.06289), accessed 2026-11-29
-12. [Kim et al., CHI 2016: TimeAware](https://terpconnect.umd.edu/~choe/download/CHI-2016-Kim-TimeAware.pdf), accessed 2026-11-29
+12. [Kim et al., CHI 2016: TimeAware](https://doi.org/10.1145/2858036.2858428), accessed 2026-12-24
 13. [36Kr: xiaozhi boxes and plush AI toys (2025)](https://eu.36kr.com/en/p/3589547973394439), accessed 2026-11-29
 14. [Caixin: China's AI toy story (2026)](https://www.caixinglobal.com/2026-01-08/in-depth-chinas-ai-toy-story-102401645.html), accessed 2026-11-29
 15. [Bandai Namco IR: 100 million Tamagotchi](https://www.bandainamco.co.jp/en/ir/library/newsletter82_special.html), accessed 2026-11-29

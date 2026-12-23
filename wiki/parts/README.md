@@ -59,6 +59,7 @@ The parts robots are built from, with the robots that use each one. Not sure whi
 | [Raspberry Pi RP2040](mcu/raspberry-pi-rp2040.md) | MCU | UART, I2C, SPI, USB | $4 (2026-11-27) | [Coglet](../robots/coglet.md), [Kayra](../robots/kayra.md), [Nori A3](../robots/nori-a3.md) | 2026-11-27 |
 | [ROBOTIS OpenCR 1.0](mcu/robotis-opencr.md) | robot controller | UART, I2C, SPI, CAN, USB | $247.14 (2026-11-27) | [OpenManipulator-X](../robots/openmanipulator-x.md), [ROBOTIS OP3](../robots/robotis-op3.md), [TurtleBot3](../robots/turtlebot3.md) | 2026-11-27 |
 | [ST NUCLEO-F446RE](mcu/st-nucleo-f446re.md) | dev board | UART, I2C, SPI, CAN, USB | $18.82 (2026-11-27) | — | 2026-11-27 |
+| [Waveshare ESP32-S3-Touch-LCD-1.54](mcu/waveshare-esp32-s3-touch-lcd-1-54.md) | board with screen | USB, I2C, UART, SPI, Wi-Fi, bluetooth | $18.99 (2026-12-24) | — | 2026-12-24 |
 <!-- index:end -->
 
 ## How this list is kept

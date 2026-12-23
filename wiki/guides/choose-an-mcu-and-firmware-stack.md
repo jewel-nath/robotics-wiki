@@ -126,7 +126,8 @@ Firmware stack and link to ROS 2:
 - **Many axes with sub-millisecond cycles:** EtherCAT, with GPL masters and no binary
   `ethercat_driver_ros2` ([ethercat.md](../../skills/fw-serial-can/references/ethercat.md)).
 - **ESP-IDF 6.1:** the micro-ROS component is tested on 5.2 to 6.0 [4]; pin one of those.
-- **Prototype to product:** Arduino to ESP-IDF, a vendor SDK or Zephyr's LTS; settle licences.
+- **Prototype to product:** Arduino to ESP-IDF, a vendor SDK or Zephyr's LTS; settle licences. Your own board:
+  [what it costs](make-or-buy-a-controller-board.md) and [the rules for an ESP32-S3](../../skills/pcb-esp32-board/SKILL.md).
 - **OpenCR out of stock:** a U2D2 adapter and a power hub drive Dynamixels from the computer.
 
 ## Sources

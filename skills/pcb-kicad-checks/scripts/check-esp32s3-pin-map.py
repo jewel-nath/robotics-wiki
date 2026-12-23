@@ -19,6 +19,10 @@ Every rule below carries its evidence label:
   documented  ESP32-S3-WROOM-1 & WROOM-1U Datasheet v1.8 (Espressif), table 3-1 Pin
               Definitions: which GPIOs reach a module pad. File:
               https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf
+  documented  ESP32-S3 Hardware Design Guidelines v1.9 (Espressif, 2026-11-27), schematic
+              checklist, section ADC: the voltage an analog pin may have at start. Not in the
+              datasheets:
+              https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html
 
 Nothing was checked on a real board yet: the whole file is `documented`, never
 `verified`.
@@ -32,10 +36,13 @@ Map format (a filled example is beside this script, pin-map.example.json):
       "native_usb": true,        # GPIO19/20 carry USB D-/D+
       "uart0_console": true,     # GPIO43/44 stay UART0
       "external_32k_xtal": false,
+      "wifi": true,              # default true: ADC2 does not work while Wi-Fi runs
       "signals": [
         {"name": "lidar-uart-rx", "gpio": 18, "dir": "in",       # in | out | io
          "interrupt": true, "wake": false,
-         "function": "U1RXD via the GPIO matrix", "notes": "why a costly pin is used"}
+         "function": "U1RXD via the GPIO matrix", "notes": "why a costly pin is used"},
+        {"name": "battery-sense", "gpio": 1, "dir": "in",
+         "analog": true, "volts_at_start": [1.0, 1.4]}           # lowest and highest at power-up
       ]
     }
 
@@ -70,6 +77,7 @@ GLITCH_HIGH = {18: "low, then high, about 60 us each",
 GLITCH_LOW = frozenset(range(1, 18))                                 # GPIO1-17: low for about 60 us
 ADC1_PINS = frozenset(range(1, 11))                                  # GPIO1-10 [datasheet §2.3.3]
 ADC2_PINS = frozenset(range(11, 21))                                 # GPIO11-20 [datasheet §2.3.3]
+ADC_START_BAND = (1.4, 2.0)                                          # volts to stay out of for 5 ms after EN rises [guidelines v1.9, ADC]
 TOUCH_PINS = frozenset(range(1, 15))                                 # GPIO1-14 [datasheet §2.3.3]
 # GPIOs that reach a pad of the module; a chip GPIO without a pad cannot be wired at all.
 # WROOM-1 and -1U share one pin table: GPIO0-21 and 35-48; 26-34 stay inside [module datasheet v1.8, table 3-1]
@@ -139,6 +147,23 @@ def check_map(cfg):
         if sig.get("wake") and gpio not in RTC_GPIOS:
             errors.append("%s %s: deep-sleep wake needs an RTC pin (GPIO0-21) [documented, datasheet table 2-6]"
                           % (name, pin))
+
+        if sig.get("analog"):
+            low, high = ADC_START_BAND
+            volts = sig.get("volts_at_start")
+            if gpio not in ADC1_PINS | ADC2_PINS:
+                errors.append("%s %s: is marked analog, but only GPIO1-20 have an ADC [documented, datasheet §2.3.3]"
+                              % (name, pin))
+            elif gpio in ADC2_PINS and cfg.get("wifi", True):
+                errors.append("%s %s: is on ADC2, which does not work while Wi-Fi runs; use GPIO1-10 "
+                              "[documented, datasheet §2.3.4]" % (name, pin))
+            if volts is None:
+                warnings.append("%s %s: say in 'volts_at_start' which voltage it can have in the first 5 ms; it must be "
+                                "at most %.1f V or above %.1f V [documented, guidelines v1.9]" % (name, pin, low, high))
+            elif min(volts) <= high and max(volts) > low:
+                errors.append("%s %s: has %.2f to %.2f V in the first 5 ms, inside the forbidden %.1f to %.1f V; power "
+                              "that circuit after the start, or change its divider [documented, guidelines v1.9]"
+                              % (name, pin, min(volts), max(volts), low, high))
 
         if gpio in STRAPPING:
             warnings.append("%s %s: is a strapping pin - %s. After reset the latch frees the pin for normal IO, "
@@ -219,6 +244,17 @@ CASES = [
     ("a strapping pin only warns",    with_signal(base_map(), gpio=46, dir="in"),              "ok",   "strapping pin"),
     ("a JTAG pin only warns",         with_signal(base_map(), gpio=39, dir="io"),              "ok",   "JTAG"),
     ("a high power-up glitch warns",  with_signal(base_map(), gpio=18, dir="out"),             "ok",   "drives high at power-up"),
+    ("a joystick at rest is an error", with_signal(base_map(), gpio=5, dir="in", analog=True, volts_at_start=[1.65, 1.65]),
+                                                                                               "error", "first 5 ms"),
+    ("half the battery is an error",  with_signal(base_map(), gpio=5, dir="in", analog=True, volts_at_start=[1.5, 2.1]),
+                                                                                               "error", "first 5 ms"),
+    ("a third of the battery passes", with_signal(base_map(), gpio=5, dir="in", analog=True, volts_at_start=[1.0, 1.4]),
+                                                                                               "ok",   None),
+    ("an unknown start voltage warns", with_signal(base_map(), gpio=5, dir="in", analog=True), "ok",   "volts_at_start"),
+    ("ADC2 beside Wi-Fi is an error", with_signal(base_map(), gpio=11, dir="in", analog=True, volts_at_start=[0, 1]),
+                                                                                               "error", "ADC2"),
+    ("analog on a digital pin is an error", with_signal(base_map(), gpio=38, dir="in", analog=True, volts_at_start=[0, 1]),
+                                                                                               "error", "only GPIO1-20"),
     ("a UART0 pin only warns",        with_signal(base_map(), gpio=43, dir="out", function="pwm"), "ok", "UART0 console"),
 ]
 

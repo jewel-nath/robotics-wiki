@@ -96,4 +96,6 @@ What each step caught, with the figures: [references/what-it-caught.md](referenc
 
 - [pcb-kicad-checks](../pcb-kicad-checks/SKILL.md), [pcb-design-review](../pcb-design-review/SKILL.md),
   [pcb-datasheets](../pcb-datasheets/SKILL.md), [arch-safety](../arch-safety/SKILL.md)
+- A board with an ESP32-S3: [pcb-esp32-board](../pcb-esp32-board/SKILL.md). What an order costs:
+  [Make or buy a controller board](../../wiki/guides/make-or-buy-a-controller-board.md)
 - [Make a circuit board with AI](../../wiki/design-with-ai/circuit-boards.md)

@@ -49,7 +49,7 @@ kicad-cli sch export netlist --format kicadxml -o board.xml board.kicad_sch
 
 | Script | Proves | Found on a real board that ERC and DRC had passed |
 |---|---|---|
-| [check-esp32s3-pin-map.py](scripts/check-esp32s3-pin-map.py) | each GPIO exists on the module, has a pad, is not taken by flash, PSRAM or USB, and its strap and power-up behaviour is written down ([format](scripts/pin-map.example.json)) | GPIO33 and 34, which a WROOM-1 has no pad for; GPIO18, which goes high for about 60 µs at power-up |
+| [check-esp32s3-pin-map.py](scripts/check-esp32s3-pin-map.py) | each GPIO exists on the module, has a pad, is not taken by flash, PSRAM or USB, its strap and power-up behaviour is written down, and analog pins keep out of 1.4 to 2.0 V at the start ([format](scripts/pin-map.example.json)) | GPIO33 and 34, which a WROOM-1 has no pad for; GPIO18, which goes high for about 60 µs at power-up |
 | [check-schematic-labels.py](scripts/check-schematic-labels.py) | every signal of the pin map is a net that reaches its pad, and no pad carries another | drift between the firmware's pin list and the drawing |
 | [compare-netlists.py](scripts/compare-netlists.py) | what an edit changed: nothing (default), values and fields only (`--fields-may-change`), or exactly a written plan (`--plan`) | an edit "of the drawing only" is proved to be that |
 | [check-schematic-text.py](scripts/check-schematic-text.py) | no text lies on another text or under a wire, read from the SVG export | 59 on one six-sheet schematic |
@@ -85,6 +85,6 @@ Every script but the last has a `--self-test`; run them after changing one or af
 
 ## Related
 
-- [pcb-freeze-gate](../pcb-freeze-gate/SKILL.md), [pcb-design-review](../pcb-design-review/SKILL.md),
+- [pcb-freeze-gate](../pcb-freeze-gate/SKILL.md), [pcb-esp32-board](../pcb-esp32-board/SKILL.md), [pcb-design-review](../pcb-design-review/SKILL.md),
   [pcb-kicad-mcp](../pcb-kicad-mcp/SKILL.md), [pcb-datasheets](../pcb-datasheets/SKILL.md)
 - [Make a circuit board with AI](../../wiki/design-with-ai/circuit-boards.md)

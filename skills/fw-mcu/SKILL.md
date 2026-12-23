@@ -143,6 +143,7 @@ The same loop for arduino-cli, `idf.py`, STM32 CMake, the Pico SDK and `west`:
 | Motors keep turning after the ROS node or cable dies | No firmware command timeout, or it is fed by any byte | Timeout on valid, checksummed commands in the control tick |
 | Watchdog never resets a hung board | Fed from a timer ISR, which keeps running when the main loop hangs | Feed only from the main loop after the tick and checks |
 | ESP32 task watchdog prints a warning, board keeps running | `CONFIG_ESP_TASK_WDT_PANIC` defaults to `n` | Set it, or `trigger_panic = true` via `esp_task_wdt_reconfigure` |
+| ESP32-S3 does not always start with a joystick, a knob or a battery divider plugged in | An analog pin sits between 1.4 and 2.0 V in the first 5 ms | Power that part after the start: [pcb-esp32-board](../pcb-esp32-board/SKILL.md#workflow) |
 | Motors twitch at power-on or during flashing | Enable pins float in reset or are boot-strapping pins | External pull to off; move enables off strapping pins |
 | Motor runs away while stopped at a breakpoint | Timers keep PWM going while the CPU is halted | Motor power off when debugging; fault handler kills outputs |
 | Board resets each time the host opens the port | Arduino AVR auto-reset on DTR; ESP32 bridge boards wire DTR/RTS to EN and IO0 | Host waits for the banner; line handling in [fw-serial-can](../fw-serial-can/SKILL.md) |

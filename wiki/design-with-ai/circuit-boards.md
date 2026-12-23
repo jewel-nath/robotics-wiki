@@ -208,6 +208,8 @@ tool for such agents, so read it with care.
 The wiki's skills cover these steps: [datasheets](../../skills/pcb-datasheets/SKILL.md),
 [KiCad through an MCP server](../../skills/pcb-kicad-mcp/SKILL.md), [checks by script](../../skills/pcb-kicad-checks/SKILL.md),
 [review](../../skills/pcb-design-review/SKILL.md) and [the last gate before an order](../../skills/pcb-freeze-gate/SKILL.md).
+A board that carries an ESP32-S3 has [rules of its own](../../skills/pcb-esp32-board/SKILL.md).
+What an order costs, and whether to make a board at all: [Make or buy a controller board](../guides/make-or-buy-a-controller-board.md).
 
 **Rules to give the agent**
 

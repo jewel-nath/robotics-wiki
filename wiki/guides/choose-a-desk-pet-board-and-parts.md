@@ -22,12 +22,11 @@ folders at commit `71add18` [9].
 
 ## Short answer
 
-- **First pet: Waveshare ESP32-S3-Touch-LCD-1.54, USD 14.99–18.99** [1]. It was the only board
+- **First pet: [Waveshare ESP32-S3-Touch-LCD-1.54](../parts/mcu/waveshare-esp32-s3-touch-lcd-1-54.md), USD 14.99–18.99** [1]. It was the only board
   found with every must-have in a square case: a 1.54" 240×240 touch IPS face, two mics with an
   ES7210 echo reference and an ES8311 codec, a QMI8658 IMU, three buttons, battery charging (a
   1000 mAh cell fits in its case), 16 MB flash and 8 MB PSRAM [1][2]. xiaozhi supports it with
-  device echo cancellation on by default [9][10]. Check its outline drawing before you design a
-  shell; the board size is not published as a number.
+  device echo cancellation on by default [9][10], though it can still hear itself. Its case measures 46 × 46 × 22.5 mm [2].
 - **Other picks:**
   - **Task list:** the LCD-1.83 (240×284 face, same voice chain and IMU, RTC, USD 21.99–22.99) [3].
   - **Best face:** the AMOLED-1.75 (466×466 round AMOLED, USD 29.99–39.99). It is about 49 mm
@@ -41,8 +40,8 @@ folders at commit `71add18` [9].
 - **Chip for your own board: ESP32-S3 with 8 MB or more PSRAM.** It is the only low-cost chip that
   runs Espressif's speech front end (echo cancellation, noise suppression) [11], and every
   LLM-voice pet with a known chip uses it. ESP32-S31 is the v2 chip once its speech support leaves
-  "preliminary" [11][14]. Skip the C series (no speech front end) and the P4 (too big a system for
-  a palm pet).
+  "preliminary" [11][14]. Skip the C series (no speech front end; Waveshare sells the 1.54" cube with a C5 too) and the
+  P4 (too big a system for a palm pet).
 - **Not as the brain:** DFRobot's ESP32-S3 AI Camera Module (DFR1154, USD 18.90, 42 × 42 mm) has a
   2 MP IR camera, a mic and an amplifier, but no screen and no battery charger [8]. Use it as a
   camera add-on, for example for an Otto-like robot.
@@ -64,8 +63,8 @@ folders at commit `71add18` [9].
   - Talking over the pet (barge-in) needs echo cancellation with a reference of the speaker
     signal [21][12]. An ES7210 records that reference next to the mics, and xiaozhi enables device
     echo cancellation only for a list of boards that have one [10].
-- **Firmware support saves months.** A board with a xiaozhi folder has voice, display and LLM
-  plumbing working on day one [9].
+- **Firmware support saves months.** A board with a [xiaozhi](../software/xiaozhi-esp32.md) folder has voice, display and LLM
+  plumbing working on day one [9]. When to leave it: [the voice guide](choose-voice-firmware.md).
 - **Standby is set by the board, not the chip.** ESP32-S3 deep sleep is about 7 µA (datasheet, search summary), but one common
   regulator was measured at about 40 µA
   ([Hackster](https://www.hackster.io/anupamvarghese/lolin32-fix-for-low-deep-sleep-current-5cf11d),
@@ -78,7 +77,7 @@ folders at commit `71add18` [9].
 
 | Option | Cost | Strengths | Limits | Best when |
 |---|---|---|---|---|
-| Waveshare ESP32-S3-Touch-LCD-1.54 | USD 14.99–18.99 [1] | 1.54" touch IPS, 2 mics + ES7210 + ES8311, QMI8658, 3 buttons, charging, 8 MB PSRAM; xiaozhi with device AEC [1][2][9] | 240×240 screen; outline only as a drawing | The first pet, square case |
+| Waveshare ESP32-S3-Touch-LCD-1.54 | USD 14.99–18.99 [1] | 1.54" touch IPS, 2 mics + ES7210 + ES8311, QMI8658, 3 buttons, charging, 8 MB PSRAM; xiaozhi with device AEC [1][2][9] | 240×240 screen; no free pins | The first pet, square case |
 | Waveshare ESP32-S3-Touch-LCD-1.83 | USD 21.99–22.99 [3] | 240×284 face, same voice chain and IMU, AXP2101, RTC; xiaozhi with device AEC [3][9] | Only power and boot buttons | A task list on the face |
 | Waveshare ESP32-S3-Touch-AMOLED-1.75 | USD 29.99–39.99 [4] | 466×466 round AMOLED, full voice chain, QMI8658, AXP2101, RTC, 3-GPIO header [4] | About 49 mm round ([Core Electronics](https://core-electronics.com.au/esp32-s3-1-75inch-amoled-round-touch-display-development-board.html), search summary) | The best-looking face |
 | Waveshare ESP32-S3-LCD-0.85 | USD 14.99–15.99 ([Waveshare](https://www.waveshare.com/esp32-s3-lcd-0.85.htm)) | Cube-sized, 2 mics + ES7210, 8 RGB LEDs, 1000 mAh cell option | 128×128 screen, no touch, no IMU | A tiny cube with good voice |
@@ -117,7 +116,7 @@ Ruled out for this pet:
 | Codec | ES8311 | 0.56 | One chip for mic and speaker; EchoEar's chain [15] |
 | Echo reference | ES7210 | 0.88 | Two mics plus the speaker signal; needed for barge-in |
 | Mics | Two digital MEMS mics | about 0.37 each | Not INMP441 (obsolete) |
-| Amplifier | NS4150B analog class-D after the ES8311 | unknown | Or MAX98357A in a breadboard build |
+| Amplifier | NS4150B analog class-D after the ES8311 | 0.15 (JLCPCB, 2026-12-24) | Or MAX98357A in a breadboard build |
 | Speaker | 2030 sealed cavity speaker, 20 × 30 × 5.5 mm | 2.99 ([Waveshare](https://www.waveshare.com/product/ai/8ohm-2w-speaker.htm)) | A sealed cavity brings its own back volume [20] |
 | IMU | QMI8658A or BMI270, with a motion interrupt | 1.41 / about 1.69 | Not MPU6050 [18] |
 | Haptics, light | 0827 coin motor; 2 × WS2812B-2020; LTR-303ALS | 0.50; 0.18; 0.38 | Vibration on touch, a listening light, night dimming |
@@ -160,6 +159,10 @@ moving robots with cameras, such as Loona and Vector.
   Test setup on student and dorm networks.
 - **Secure the backend from day one:** Eilik leaked 8 million private chats [24].
 
+**Copying an open design?** Stack-chan and ESP32-S3-BOX-3 (Apache-2.0) and xmini-C3 (CC BY 4.0, search summary) may go into a
+product with their notices; ElectronBot (GPL-3.0) and ESP-SparkBot (GPL-3.0, search summary) only if yours is open too; designs marked NC may not. All kinds:
+[Choose a licence for an open robot](choose-a-licence-for-an-open-robot.md).
+
 ## When the answer changes
 
 - **Size matters more than voice:** the AtomS3R kit or the LCD-0.85, with an IMU breakout on I2C.
@@ -168,8 +171,8 @@ moving robots with cameras, such as Loona and Vector.
 - **A walking robot later:** xiaozhi's Otto board drives six servos from an ESP32-S3 [9]. The
   StickS3 brings out 10 GPIO. On the Waveshare boards, add a PCA9685 servo driver on I2C. Give the
   servos their own power supply.
-- **Your own PCB:** start with a WROOM or MINI module rather than a bare chip; a bare chip needs an
-  RF layout.
+- **Your own PCB:** it does not make a pet cheaper: [make or buy](make-or-buy-a-controller-board.md). If you do, start with a
+  WROOM or MINI module rather than a bare chip, by [Espressif's rules](../../skills/pcb-esp32-board/SKILL.md).
 - **Later in 2027:** move to the ESP32-S31 once ESP-SR and xiaozhi support it fully [11][14].
 
 ## Sources

@@ -12,10 +12,12 @@ firmware. To choose between them, start with the [guides](../guides/README.md).
 | [CANopenNode](canopennode.md) | library | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
 | [ESP-IDF](esp-idf.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
 | [FreeRTOS](freertos.md) | library | firmware | — | MIT | — | cli | 2026-11-27 |
+| [LVGL](lvgl.md) | library | firmware | — | MIT | — | cli | 2026-12-24 |
 | [micro-ROS](micro-ros.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
 | [PX4](px4.md) | framework | firmware | — | BSD-3-Clause | — | cli | 2026-11-27 |
 | [python-can](python-can.md) | library | firmware | — | LGPL-3.0-only | — | script | 2026-11-27 |
 | [ros2_canopen](ros2-canopen.md) | library | firmware | — | Apache-2.0 AND LGPL-3.0-only | — | cli | 2026-11-27 |
+| [xiaozhi-esp32](xiaozhi-esp32.md) | framework | firmware | — | MIT | — | cli | 2026-12-24 |
 | [Zephyr](zephyr.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
 | [TensorRT](tensorrt.md) | library | learning | — | Apache-2.0 | — | cli | 2026-11-25 |
 | [cuRobo](curobo.md) | library | manip | — | Apache-2.0 | — | script | 2026-11-25 |

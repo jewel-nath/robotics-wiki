@@ -118,7 +118,7 @@ aside { font-size: .93rem; line-height: 1.45; }
 .table { overflow-x: auto; }
 table { border-collapse: collapse; font-size: .93rem; line-height: 1.45; font-variant-numeric: tabular-nums slashed-zero; }
 .wide table { width: 100%; }
-.date { white-space: nowrap; }
+.whole { white-space: nowrap; } /* a date, or a dot with its word */
 th, td { text-align: left; vertical-align: top; padding: .5rem .9rem .5rem 0; border-bottom: 1px solid var(--line); min-width: 4.2rem; }
 th { font-weight: 600; color: var(--title); border-bottom: 2px solid var(--title); white-space: nowrap; }
 th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }

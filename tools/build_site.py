@@ -213,9 +213,9 @@ def render(md: MarkdownIt, page: Page, pages: dict[str, Page]) -> str:
             number += 1
             token.attrSet("id", f"source-{number}")
         elif token.type == "inline" and token.content in EVIDENCE:  # a cell of a list
-            token.children = [raw_token(f'<span class="sure {token.content}"></span>'), text_token(token.content)]
+            token.children = [raw_token(f'<span class="whole"><span class="sure {token.content}"></span>{token.content}</span>')]
         elif token.type == "inline" and re.fullmatch(r"\d{4}-\d\d-\d\d", token.content):
-            token.children = [raw_token(f'<span class="date">{token.content}</span>')]
+            token.children = [raw_token(f'<span class="whole">{token.content}</span>')]
         elif token.type == "inline":
             token.children = [new for child in inline_links(token.children, page, pages) for new in cite(child, sources, in_sources)]
     return md.renderer.render(tokens, md.options, {})

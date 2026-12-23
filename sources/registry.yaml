@@ -485,6 +485,40 @@ sources:
       - {date: 2026-12-23, event: registered, note: read for the AI PCB design guide}
       - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
 
+  - id: robotics-antigravity-plugin
+    url: https://github.com/google-deepmind/robotics-antigravity-plugin
+    kind: skill
+    area: sim
+    relation: referenced
+    status: watching
+    license: Apache-2.0
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "d4a1de7", commit_date: 2026-12-18, release: , stars: 618, archived: false}
+    used_in: [wiki/guides/choose-ai-tools-for-robot-hardware.md]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. Read, not run. A candidate source for `sim-mujoco` and the arm start-up steps.
+    history:
+      - {date: 2026-12-23, event: registered, note: read for the AI hardware tools guide}
+      - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
+
+  - id: openai-community-plugins
+    url: https://github.com/openai/community-plugins
+    kind: skill
+    area: cad
+    relation: referenced
+    status: watching
+    license: Apache-2.0
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "a90599f", commit_date: 2026-12-19, release: , stars: 78, archived: false}
+    used_in: [wiki/guides/choose-ai-tools-for-robot-hardware.md]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: Codex plugins; of use here are Physical Engineering (a preview, tested on macOS), PCBA Engineering, Autodesk Fusion and Siemens NX. Read in part, not run. Its idea to keep is linking each result to the hashes of its inputs.
+    history:
+      - {date: 2026-12-23, event: registered, note: read for the AI hardware tools guide}
+      - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
+
   # ---- video: reviewed 2026-11-12 (plan section 10) ----
 
   - id: explainroo

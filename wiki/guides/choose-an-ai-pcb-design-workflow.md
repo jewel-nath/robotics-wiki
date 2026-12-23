@@ -33,6 +33,9 @@ who want an agent such as Claude Code or Codex to help with a motor driver, sens
 board. Nothing on this page was run for it: it rests on the tools' own files and reports, and on
 two lessons from a private build, marked as such.
 
+For CAD, simulation and starting the robot, see
+[Choose AI tools for robot hardware](choose-ai-tools-for-robot-hardware.md).
+
 ## Short answer
 
 - **Let the agent work inside KiCad through an MCP server.** It then uses the library's footprints

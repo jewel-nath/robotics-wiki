@@ -98,6 +98,31 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}
 
 spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in every folder. The most telling first: the lists show the first five
+  # and `sides: true` marks a value of two or three numbers, such as "45.2 x 24.7 x 35"
+  range_m: {name: Range, unit: m, about: "how far it measures well; for a lidar on a bright thing"}
+  range_dark_m: {name: Range on dark, unit: m, about: "the same on a black thing, about 10 % reflectivity"}
+  min_range_m: {name: Nearest, unit: m, about: "nothing nearer is seen"}
+  fov_deg: {name: View, unit: °, sides: true, about: "width x height; for a depth camera that of the depth"}
+  screen_in: {name: Screen, unit: in, about: "its diagonal"}
+  resolution_px: {name: Pixels, unit: "", sides: true, about: "width x height of the depth picture or of a screen"}
+  points_per_s: {name: Points a second, unit: "", about: "how many distances a lidar measures"}
+  rate_hz: {name: Rate, unit: Hz, about: "pictures, turns or readings a second"}
+  angle_step_deg: {name: Angle step, unit: °, about: "between two points of a lidar"}
+  ram_gb: {name: Memory, unit: GB, about: "working memory of a computer; a graphics chip may share it"}
+  ai_tops: {name: AI speed, unit: TOPS, about: "the maker's count of operations with small numbers"}
+  axes: {name: Axes, unit: "", about: "what a motion sensor measures: 6 are turning and acceleration, 9 have a compass too"}
+  error_deg: {name: Angle error, unit: °, about: "of the angle that a motion sensor gives"}
+  cores: {name: Cores, unit: "", about: "of the main processor"}
+  clock_mhz: {name: Clock, unit: MHz, about: "the highest speed of the processor"}
+  sram_kb: {name: Memory, unit: KB, about: "working memory inside a microcontroller"}
+  flash_kb: {name: Flash, unit: KB, about: "room for the program"}
+  psram_mb: {name: PSRAM, unit: MB, about: "slower extra working memory of a microcontroller"}
+  gpio: {name: Pins, unit: "", about: "that a program can use"}
+  logic_v: {name: Logic, unit: V, about: "the voltage of its signal pins"}
+  error_mm: {name: Error, unit: mm, about: "of a distance"}
+  sunlight_lux: {name: Sunlight, unit: lux, about: "how much light it still works in"}
+  baseline_mm: {name: Eyes apart, unit: mm, about: "between the two cameras of a stereo camera; farther apart sees farther"}
+  power_w: {name: Power, unit: W, about: "what it draws"}
   rated_torque_nm: {name: Rated torque, unit: N·m, about: "what it can hold all day"}
   stall_torque_nm: {name: Stall torque, unit: N·m, about: "with the shaft blocked; for seconds"}
   peak_torque_nm: {name: Peak torque, unit: N·m, about: "the most it may give for a moment while it turns"}
@@ -114,14 +139,15 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   wheel_diameter_mm: {name: Wheel, unit: mm, about: "diameter with its tyre"}
   load_pair_kg: {name: Load on two, unit: kg, about: "the robot that two such wheels may carry"}
   mass_g: {name: Mass, unit: g, about: "of one piece"}
-  size_mm: {name: Size, unit: mm, about: "length x width x height, or Ø and length"}
+  size_mm: {name: Size, unit: mm, sides: true, about: "length x width x height, or Ø and length"}
 
 figures_from:  # `figures_from` of a model: who gives the figures, when it is not the maker
   seller: {name: "a seller's", about: "a shop that sells it"}
   user: {name: "a user's", about: "somebody who works with it"}
+  press: {name: "a news site's", about: "a report on it"}
 
 price_at:  # `price.at` of a model: where the price was read
-  maker: {name: The maker, about: "the maker's own shop"}
+  maker: {name: The maker, about: "the maker's own shop or price list"}
   distributor: {name: Distributor, about: "a shop that sells many makers and ships worldwide"}
   marketplace: {name: Marketplace, about: "many sellers under one roof, such as AliExpress or Amazon; the lists mark it"}
 

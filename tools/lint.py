@@ -186,7 +186,7 @@ AMOUNT = re.compile(r"\$\s?\d[\d.,]*|\bUSD\s?\d[\d.,]*|\b\d[\d.,]*\s?USD\b")
 
 
 def check_specs(report: Report, where: str, specs) -> None:
-    """Every key is in tools/words.yaml, and every value a number, a range or, for a size, two or three numbers."""
+    """Every key is in tools/words.yaml, and every value a number, a range or, for a key with sides, two or three numbers."""
     if is_empty(specs):
         return
     if not isinstance(specs, dict):
@@ -197,9 +197,9 @@ def check_specs(report: Report, where: str, specs) -> None:
             report.error(where, "E020", f"'specs' has the unknown key '{key}': see spec_keys in tools/words.yaml")
         elif type(value) in (int, float):
             continue
-        elif key == "size_mm":
+        elif fixed_words("spec_keys")[key].get("sides"):
             if not SIZE.fullmatch(str(value)):
-                report.error(where, "E020", f"'size_mm' is '{value}'; write \"45.2 x 24.7 x 35\" or \"Ø57 x 46\"")
+                report.error(where, "E020", f"'{key}' is '{value}'; write \"45.2 x 24.7 x 35\" or \"Ø57 x 46\"")
         else:
             ends = RANGE.fullmatch(str(value))
             if not (ends and float(ends[1]) < float(ends[2])) and not UP_TO.fullmatch(str(value)):
@@ -283,7 +283,7 @@ def readable_rows() -> list[tuple[Path, dict]]:
         return []
 
 
-def check_component(report: Report, where: str, path: Path, data: dict, schema: dict, known_makers: set[str]) -> None:
+def check_component(report: Report, where: str, path: Path, data: dict, schema: dict) -> None:
     """A component's page is in the folder of its kinds. Its figures and prices stand in models.yaml, and nowhere on the page by hand."""
     folder, folders, kinds = path.parent.name, fixed_words("component_folders"), fixed_words("component_kinds")
     if folder not in folders:
@@ -292,11 +292,6 @@ def check_component(report: Report, where: str, path: Path, data: dict, schema: 
     for kind in as_list(data.get("kind")):
         if kind in kinds and folder != kinds[kind]["folder"]:
             report.error(where, "E005", f"kind '{kind}' belongs in folder '{kinds[kind]['folder']}/', not in '{folder}/'")
-    if not (path.parent / "models.yaml").exists():  # BRIDGE: goes away with the last folder without a models.yaml
-        for maker in as_list(data.get("maker")):
-            if not isinstance(maker, str) or maker not in known_makers:
-                report.error(where, "E019", f"maker '{maker}' is not in {MAKERS}")
-        return
     for field in schema["types"]["part"]["in_rows"]:
         if field in data:
             report.error(where, "E002", f"'{field}' stands in models.yaml now, not on the page: see docs/frontmatter.md")
@@ -311,7 +306,7 @@ def check_component(report: Report, where: str, path: Path, data: dict, schema: 
         report.error(where, "E021", f"'{amount.strip()}': a price stands only in models.yaml; say it in words")
 
 
-def check_pages(report: Report, schema: dict, known_makers: set[str]) -> None:
+def check_pages(report: Report, schema: dict) -> None:
     stale_days = schema["stale_days"]
     software_folders = schema["software_folders"]
     for section in WIKI_SECTIONS:
@@ -364,7 +359,7 @@ def check_pages(report: Report, schema: dict, known_makers: set[str]) -> None:
             if kind == "robot":
                 check_difficulty(report, where, data.get("build"))
             if kind == "part":
-                check_component(report, where, path, data, schema, known_makers)
+                check_component(report, where, path, data, schema)
             if section == "software":
                 folder = path.parent.name
                 if folder not in software_folders:
@@ -605,9 +600,8 @@ def main() -> int:
     schema = load_yaml(ROOT / "tools" / "schema.yaml")
     report = Report()
     registry = check_registry(report, schema)
-    known_makers = check_makers(report, schema)
-    check_models(report, schema, known_makers, args.old_prices)
-    check_pages(report, schema, known_makers)
+    check_models(report, schema, check_makers(report, schema), args.old_prices)
+    check_pages(report, schema)
     check_source_notes(report, schema, registry)
     check_skills(report, schema, registry)
     check_links(report)

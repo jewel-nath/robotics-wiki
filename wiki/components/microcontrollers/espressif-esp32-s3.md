@@ -4,16 +4,7 @@ name: Espressif ESP32-S3
 summary: Espressif's dual-core 240 MHz microcontroller with 2.4 GHz Wi-Fi, Bluetooth LE, native USB, one CAN (TWAI) controller and four pulse counters; the usual pick for a small wireless robot that talks to a host over Wi-Fi or USB.
 tags: [micro-ros, can-bus, esp32, iot, arduino]
 keywords: [esp32-s3, espressif, wifi, bluetooth-le, twai, can, usb, psram, devkitc-1, esp-idf]
-kind: chip
-maker: espressif
-model: ESP32-S3
-specs: {cpu: "2x Xtensa LX7", clock_mhz: 240, fpu: single, flash_kb: 32768, sram_kb: 512, psram_kb: 16384, logic_v: 3.3, supply_v: "5 via USB or 5V pin, 3.3 via 3V3 pin", gpio: 36, adc_channels: 20, adc_bits: 12, pwm_channels: 8, uart: 3, i2c: 2, spi: 2, can: 1, usb: "full-speed USB OTG with USB Serial/JTAG; second port through a USB-UART bridge", wireless: "Wi-Fi 802.11b/g/n 2.4 GHz, Bluetooth 5 LE", board_mm: "62.74 x 25.4"}
-interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth, sdio]
-cost: {usd: 19.95, qty: 1, as_of: 2026-11-27, source: "https://www.adafruit.com/product/5364"}
-where_to_buy:
-  - {seller: Espressif, url: "https://www.espressif.com/en/contact-us/get-samples", as_of: 2026-11-27}
-  - {seller: Adafruit, url: "https://www.adafruit.com/product/5364", as_of: 2026-11-27}
-datasheet: "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+kind: [chip, board]
 alternatives: [raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
 evidence: researched
 last_verified: 2026-11-27
@@ -24,15 +15,32 @@ last_verified: 2026-11-27
 A dual-core Xtensa LX7 microcontroller with 2.4 GHz Wi-Fi and Bluetooth LE [1]. It suits small
 wireless robots (desk robots, hands, servo quadrupeds) linked to a host over Wi-Fi or USB.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Microcontroller chip**
+
+| Model | Cores | Clock (MHz) | Memory (KB) | Pins | Logic (V) | Supply (V) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ESP32-S3 | 2 | 240 | 512 | 45 | 3.3 | 3.0-3.6 | UART, I2C, SPI, CAN, USB, Wi-Fi, bluetooth, SDIO | — | [2026-11-27](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf) | Some variants have flash or PSRAM in the package |
+| ESP32 | 2 | 240 | 520 | — | — | — | UART, CAN, ethernet, Wi-Fi, bluetooth | — | [2026-11-27](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) | — |
+
+**Microcontroller board**
+
+| Model | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | PSRAM (MB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ESP32-S3-DevKitC-1-N32R16V | 2 | 240 | 512 | 32,768 | 16 | 36 | 3.3 | 5 | 62.74 × 25.4 | UART, I2C, SPI, CAN, USB, Wi-Fi, bluetooth | [$19.95](https://www.adafruit.com/product/5364), 2026-11-27 | [2026-11-27](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) | Three of the 36 pins serve the memory. It can be fed 3.3 V instead |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Reference board | ESP32-S3-DevKitC-1-N32R16V (ESP32-S3-WROOM-2 module), $19.95 at Adafruit; 62.74 x 25.40 mm | [2][3] |
-| Core, clock, radio | 2x Xtensa LX7, up to 240 MHz; single-precision FPU. Wi-Fi 802.11b/g/n and Bluetooth 5 LE (no Bluetooth Classic) | [1] |
-| Memory | Chip: 512 KB SRAM; flash or PSRAM in the package only on some variants. Board: 32 MB octal flash, 16 MB octal PSRAM (1.8 V). Other current variant: N16R8, with 16 MB and 8 MB; N8 and N8R2 are end of life. Octal-PSRAM chips are rated to 65 °C ambient, 85 °C with PSRAM ECC on | [1][2] |
-| Logic and power | 3.3 V; supply 3.0-3.6 V; inputs at most VDD + 0.3 V, so not 5 V tolerant. Board: USB (either port), the 5V pin or the 3V3 pin, one at a time | [1][2] |
-| GPIO | 45 on the chip; 36 on the headers, of which GPIO35-37 serve the octal memory | [1][2] |
+| Reference board | ESP32-S3-DevKitC-1-N32R16V, with the ESP32-S3-WROOM-2 module | [2][3] |
+| Core, radio | Xtensa LX7; single-precision FPU. Wi-Fi 802.11b/g/n and Bluetooth 5 LE (no Bluetooth Classic) | [1] |
+| Memory | Chip: flash or PSRAM in the package only on some variants. Board: octal flash and octal PSRAM (1.8 V). Other current variant: N16R8, with 16 MB and 8 MB; N8 and N8R2 are end of life. Octal-PSRAM chips are rated to 65 °C ambient, 85 °C with PSRAM ECC on | [1][2] |
+| Logic and power | Inputs at most VDD + 0.3 V, so not 5 V tolerant. Board: USB (either port), the 5V pin or the 3V3 pin, one at a time | [1][2] |
+| GPIO | On the headers, GPIO35-37 serve the octal memory | [1][2] |
 | PWM and timers | LED PWM, 8 channels; 2 MCPWM units, each with 3 timers, 3 operators and capture; four 54-bit timers | [1] |
 | Encoder inputs | Pulse counter: 4 units, each with 2 channels (edge input plus direction control), so one quadrature encoder per unit | [1] |
 | ADC | Two 12-bit SAR ADCs, 20 channels; ADC2 cannot run while Wi-Fi does | [1] |
@@ -52,7 +60,7 @@ wireless robots (desk robots, hands, servo quadrupeds) linked to a host over Wi-
 
 ## Classic ESP32
 
-The original ESP32 (dual Xtensa LX6, 240 MHz, 520 KB SRAM) has no USB peripheral, so its boards use
+The original ESP32 (Xtensa LX6) has no USB peripheral, so its boards use
 a USB-UART bridge. It adds Bluetooth Classic (4.2 BR/EDR), an Ethernet MAC, 8 pulse counters and 16
 LED PWM channels against the S3's 4 and 8; both have one TWAI [1][4]. It is still the better buy for
 Bluetooth Classic, wired Ethernet (the [ODRI Solo](../../robots/odri-solo.md) master board), more

@@ -5,15 +5,6 @@ summary: PJRC's 600 MHz Cortex-M7 board (NXP i.MX RT1062) with 1 MB RAM, three C
 tags: [micro-ros, can-bus, teensy]
 keywords: [teensy-4-1, pjrc, imxrt1062, cortex-m7, can, can-fd, ethernet, quadrature-encoder, teensyduino, sparkfun]
 kind: board
-maker: pjrc
-model: Teensy 4.1
-specs: {cpu: "Arm Cortex-M7 (NXP i.MX RT1062)", clock_mhz: 600, fpu: double, flash_kb: 7936, sram_kb: 1024, eeprom_kb: 4, logic_v: 3.3, supply_v: "3.6-5.5 via VIN, 5 via USB", gpio: 55, adc_channels: 18, adc_bits: 12, pwm_channels: 35, uart: 8, i2c: 3, spi: 3, can: 3, usb: "480 Mbit/s device on micro-USB, 480 Mbit/s host on pins", board_mm: "60.96 x 17.78"}
-interfaces: [uart, i2c, spi, can, usb, ethernet, sdio]
-cost: {usd: 31.50, qty: 1, as_of: 2026-11-27, source: "https://www.sparkfun.com/teensy-4-1.html"}
-where_to_buy:
-  - {seller: PJRC (links to SparkFun), url: "https://www.pjrc.com/store/teensy41.html", as_of: 2026-11-27}
-  - {seller: SparkFun, url: "https://www.sparkfun.com/teensy-4-1.html", as_of: 2026-11-27}
-datasheet: "https://www.nxp.com/docs/en/nxp/data-sheets/IMXRT1060CEC.pdf"
 alternatives: [st-nucleo-f446re, espressif-esp32-s3, raspberry-pi-rp2040, robotis-opencr]
 evidence: researched
 last_verified: 2026-11-27
@@ -24,15 +15,23 @@ last_verified: 2026-11-27
 PJRC's board for the NXP i.MX RT1062, an Arm Cortex-M7 at 600 MHz [1]. It suits robots with fast
 control loops, many encoders, or a CAN or Ethernet link, such as legged robots and brushless arms.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Teensy 4.1 | 1 | 600 | 1,024 | 7,936 | 55 | 3.3 | 3.6-5.5 | 60.96 × 17.78 | UART, I2C, SPI, CAN, USB, ethernet, SDIO | [$31.50](https://www.sparkfun.com/teensy-4-1.html), 2026-11-27 | [2026-11-27](https://www.pjrc.com/store/teensy41.html) | 8 MB of flash, of which programs may use the figure shown |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Reference board | Teensy 4.1 with the Ethernet chip (TEENSY41), $31.50 at SparkFun, which now makes Teensy and to which PJRC's store links; TEENSY41_NE lacks the chip. 60.96 x 17.78 mm | [1][4] |
-| Core and clock | Cortex-M7, 600 MHz, dual-issue; the FPU does 32-bit float and 64-bit double in hardware | [1] |
-| Memory | 8 MB flash, 7936 KB of it for programs (the top 256 KB holds EEPROM data and a restore program); 1024 KB RAM, half tightly coupled; 4 KB emulated EEPROM; pads for two QSPI chips such as 8 MB PSRAM | [1] |
-| Logic and power | 3.3 V; no pin is 5 V tolerant except VIN and VUSB; 4 mA recommended per output. VIN 3.6-5.5 V, joined to USB's VUSB until you cut the pads between them; the 3.3 V pin supplies up to 250 mA | [1][2] |
-| GPIO, PWM, timers | 55 I/O pins, all with interrupts; 35 PWM pins on FlexPWM and QuadTimer modules, in 22 frequency groups; 4 interval timers | [1][2] |
+| Reference board | Teensy 4.1 with the Ethernet chip (TEENSY41). SparkFun now makes Teensy, and PJRC's store links there; TEENSY41_NE lacks the chip | [1][4] |
+| Core | Cortex-M7, dual-issue; the FPU does 32-bit float and 64-bit double in hardware | [1] |
+| Memory | The top 256 KB of the 8 MB flash holds EEPROM data and a restore program; half of the RAM is tightly coupled; 4 KB emulated EEPROM; pads for two QSPI chips such as 8 MB PSRAM | [1] |
+| Logic and power | No pin is 5 V tolerant except VIN and VUSB; 4 mA recommended per output. VIN is joined to USB's VUSB until you cut the pads between them; the 3.3 V pin supplies up to 250 mA | [1][2] |
+| GPIO, PWM, timers | All I/O pins have interrupts; 35 PWM pins on FlexPWM and QuadTimer modules, in 22 frequency groups; 4 interval timers | [1][2] |
 | Encoder inputs | 4 hardware quadrature encoder/decoders | [1][3] |
 | ADC | 2 ADCs; 18 analog pins, up to 12 bits, about 10 usable because of noise | [1][3] |
 | UART, I2C, SPI | 8 serial, 3 I2C, 3 SPI; FlexIO can build more | [1] |

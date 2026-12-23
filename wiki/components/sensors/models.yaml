@@ -1,0 +1,440 @@
+# The sensors, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds and the keys of `specs`.
+# After a change run tools/build_index.py: it writes these rows into the pages and into wiki/components/README.md.
+
+# ---- depth cameras ----
+
+- id: realsense-d435i
+  maker: realsense
+  model: D435i
+  kind: depth-camera
+  does: The most used one, for bases and heads, with a motion sensor inside
+  specs: {range_m: "0.3-3", min_range_m: 0.2, fov_deg: "87 x 58", resolution_px: "1280 x 720", rate_hz: "up to 90"}
+  interfaces: [usb]
+  price: {usd: 399, as_of: 2026-12-23, url: "https://www.realsenseai.com/product-family/430-series/", at: maker}
+  docs: "https://www.realsenseai.com/product-family/430-series/"
+  checked: 2026-12-23
+  page: realsense-d400
+
+- id: realsense-d435
+  maker: realsense
+  model: D435
+  kind: depth-camera
+  does: The D435i without its motion sensor
+  specs: {range_m: "0.3-3", min_range_m: 0.2, fov_deg: "87 x 58", resolution_px: "1280 x 720", rate_hz: "up to 90"}
+  interfaces: [usb]
+  price: {usd: 375, as_of: 2026-12-23, url: "https://www.realsenseai.com/product-family/430-series/", at: maker}
+  docs: "https://www.realsenseai.com/product-family/430-series/"
+  checked: 2026-12-23
+  page: realsense-d400
+
+- id: realsense-d435if
+  maker: realsense
+  model: D435if
+  kind: depth-camera
+  does: The D435i with a filter that helps under lamps and in the sun
+  specs: {range_m: "0.3-3", min_range_m: 0.2, fov_deg: "87 x 58", resolution_px: "1280 x 720", rate_hz: "up to 90"}
+  interfaces: [usb]
+  price: {usd: 425, as_of: 2026-12-23, url: "https://www.realsenseai.com/product-family/430-series/", at: maker}
+  docs: "https://www.realsenseai.com/product-family/430-series/"
+  checked: 2026-12-23
+  page: realsense-d400
+
+- id: realsense-d405
+  maker: realsense
+  model: D405
+  kind: depth-camera
+  does: "For a wrist: it sees from 7 cm"
+  specs: {range_m: "0.07-0.5", min_range_m: 0.07, fov_deg: "87 x 58", resolution_px: "1280 x 720", rate_hz: "up to 90"}
+  interfaces: [usb]
+  price: {usd: 325, as_of: 2026-12-23, url: "https://www.realsenseai.com/products/d405-series/", at: maker}
+  docs: "https://www.realsenseai.com/products/d405-series/"
+  checked: 2026-12-23
+  page: realsense-d400
+
+- id: realsense-d455
+  maker: realsense
+  model: D455
+  kind: depth-camera
+  does: For distance, with a motion sensor inside
+  specs: {range_m: "0.6-6", fov_deg: "87 x 58", resolution_px: "1280 x 720", rate_hz: "up to 90"}
+  interfaces: [usb]
+  price: {usd: 499, as_of: 2026-12-23, url: "https://www.realsenseai.com/product-family/450-series/", at: maker}
+  docs: "https://www.realsenseai.com/product-family/450-series/"
+  checked: 2026-12-23
+  page: realsense-d400
+
+- id: orbbec-gemini-335
+  maker: orbbec
+  model: Gemini 335
+  kind: depth-camera
+  does: Like a D435i with a wider view and a shorter nearest distance, for less money
+  specs: {range_m: "0.26-3", min_range_m: 0.1, fov_deg: "90 x 65", resolution_px: "1280 x 800", rate_hz: "up to 30", power_w: "up to 3", mass_g: 97, size_mm: "90 x 25 x 30"}
+  interfaces: [usb]
+  price: {usd: 264, as_of: 2026-12-23, url: "https://store.orbbec.com/products/gemini-335", at: maker}
+  docs: "https://www.orbbec.com/products/stereo-vision-camera/gemini-335/"
+  checked: 2026-12-23
+  page: orbbec-gemini-330
+
+- id: orbbec-gemini-336l
+  maker: orbbec
+  model: Gemini 336L
+  kind: depth-camera
+  does: Measures farther, with a filter against lamps and sun, for the front of a base
+  specs: {range_m: "0.25-6", min_range_m: 0.17, fov_deg: "90 x 65", resolution_px: "1280 x 800", rate_hz: "up to 30", power_w: "up to 3", mass_g: 135, size_mm: "124 x 29 x 27.7"}
+  interfaces: [usb]
+  price: {usd: 379, as_of: 2026-12-23, url: "https://store.orbbec.com/products/gemini-336l", at: maker}
+  docs: "https://www.orbbec.com/products/stereo-vision-camera/gemini-336l/"
+  checked: 2026-12-23
+  page: orbbec-gemini-330
+
+- id: luxonis-oak-d-lite
+  maker: luxonis
+  model: OAK-D Lite
+  kind: depth-camera
+  does: Runs a small detector on the camera itself, without a projector
+  specs: {range_m: "0.8-12", min_range_m: 0.2, fov_deg: "73 x 58", ai_tops: 1.4, axes: 6, baseline_mm: 75}
+  interfaces: [usb]
+  price: {usd: 269, as_of: 2026-12-23, url: "https://shop.luxonis.com/collections/oak-cameras-1", at: maker}
+  docs: "https://docs.luxonis.com/hardware/products/oak-d-lite"
+  checked: 2026-12-23
+  page: luxonis-oak-d
+  note: Nearest with special settings, otherwise about 0.4 m. The first ones have no motion sensor
+
+- id: luxonis-oak-d-pro-w
+  maker: luxonis
+  model: OAK-D Pro W
+  kind: depth-camera
+  does: The wide one, with a projector and an infrared light
+  specs: {range_m: "0.7-12", min_range_m: 0.2, fov_deg: "127 x 79.5", ai_tops: 1.4, axes: 9, baseline_mm: 75}
+  interfaces: [usb]
+  price: {usd: 529, as_of: 2026-12-23, url: "https://shop.luxonis.com/collections/oak-cameras-1", at: maker}
+  docs: "https://docs.luxonis.com/hardware/products/oak-d-pro-w"
+  checked: 2026-12-23
+  page: luxonis-oak-d
+  note: Nearest with special settings, otherwise about 0.4 m
+
+- id: luxonis-oak-d
+  maker: luxonis
+  model: OAK-D
+  kind: depth-camera
+  does: The plain one of the family
+  specs: {}
+  interfaces: [usb]
+  price: {usd: 329, as_of: 2026-12-23, url: "https://shop.luxonis.com/collections/oak-cameras-1", at: maker}
+  docs: "https://shop.luxonis.com/collections/oak-cameras-1"
+  checked: 2026-12-23
+  page: luxonis-oak-d
+
+- id: luxonis-oak-4-d
+  maker: luxonis
+  model: OAK 4 D
+  kind: depth-camera
+  does: A stereo camera that is a whole small computer
+  specs: {}
+  interfaces: []
+  price: {usd: 1049, as_of: 2026-12-23, url: "https://shop.luxonis.com/collections/oak-cameras-1", at: maker}
+  docs: "https://shop.luxonis.com/collections/oak-cameras-1"
+  checked: 2026-12-23
+  page: luxonis-oak-d
+
+- id: stereolabs-zed-mini
+  maker: stereolabs
+  model: ZED Mini
+  kind: depth-camera
+  does: Its eyes are as far apart as yours, for remote control in a headset; needs an NVIDIA computer
+  specs: {range_m: "0.1-9", baseline_mm: 63}
+  interfaces: [usb]
+  price: {usd: 399, as_of: 2026-12-23, url: "https://www.stereolabs.com/store/products/zed-mini", at: maker}
+  docs: "https://docs.stereolabs.com/docs/development/zed-sdk/modules/depth-sensing/depth-settings"
+  checked: 2026-12-23
+  page: stereolabs-zed
+
+- id: stereolabs-zed-2i
+  maker: stereolabs
+  model: ZED 2i
+  kind: depth-camera
+  does: For far away and outdoors; needs an NVIDIA computer
+  specs: {range_m: "0.3-12", baseline_mm: 120}
+  interfaces: [usb]
+  price: {usd: 499, as_of: 2026-12-23, url: "https://www.stereolabs.com/products/zed-2", at: maker}
+  docs: "https://docs.stereolabs.com/docs/development/zed-sdk/modules/depth-sensing/depth-settings"
+  checked: 2026-12-23
+  page: stereolabs-zed
+  note: Range with the wide lens
+
+- id: stereolabs-zed-x-nano
+  maker: stereolabs
+  model: ZED X Nano
+  kind: depth-camera
+  does: For hands; needs an NVIDIA computer with GMSL2
+  specs: {baseline_mm: 18}
+  interfaces: [gmsl2]
+  price: {usd: 399, as_of: 2026-12-23, url: "https://www.stereolabs.com/products/zed-x", at: maker}
+  docs: "https://www.stereolabs.com/products/zed-x"
+  checked: 2026-12-23
+  page: stereolabs-zed
+
+- id: stereolabs-zed-x-mini
+  maker: stereolabs
+  model: ZED X Mini
+  kind: depth-camera
+  does: For arms; needs an NVIDIA computer with GMSL2
+  specs: {baseline_mm: 50}
+  interfaces: [gmsl2]
+  price: {usd: 549, as_of: 2026-12-23, url: "https://www.stereolabs.com/products/zed-x", at: maker}
+  docs: "https://www.stereolabs.com/products/zed-x"
+  checked: 2026-12-23
+  page: stereolabs-zed
+
+- id: stereolabs-zed-x
+  maker: stereolabs
+  model: ZED X
+  kind: depth-camera
+  does: For driving robots, on a long cable; needs an NVIDIA computer with GMSL2
+  specs: {baseline_mm: 120}
+  interfaces: [gmsl2]
+  price: {usd: 599, as_of: 2026-12-23, url: "https://www.stereolabs.com/products/zed-x", at: maker}
+  docs: "https://www.stereolabs.com/products/zed-x"
+  checked: 2026-12-23
+  page: stereolabs-zed
+
+# ---- 2D lidars ----
+
+- id: slamtec-rplidar-c1
+  maker: slamtec
+  model: RPLIDAR C1
+  kind: 2d-lidar
+  does: Enough to map a flat, and it works in more light than the A1
+  specs: {range_m: 12, range_dark_m: 6, points_per_s: 5000, rate_hz: 10, angle_step_deg: 0.72, sunlight_lux: 40000, power_w: 1.15, voltage_v: 5, mass_g: 110}
+  interfaces: [uart, usb]
+  price: {usd: 79.99, as_of: 2026-12-23, url: "https://www.waveshare.com/rplidar-c1.htm", at: distributor}
+  docs: "https://www.slamtec.com/en/c1/spec"
+  checked: 2026-12-23
+  page: slamtec-rplidar
+
+- id: slamtec-rplidar-a1m8
+  maker: slamtec
+  model: RPLIDAR A1M8
+  kind: 2d-lidar
+  does: The old one of many lists; the C1 is the better buy
+  specs: {range_m: 12, points_per_s: 8000, rate_hz: 5.5, angle_step_deg: 1, mass_g: 170}
+  interfaces: [uart, usb]
+  price: {usd: 99, as_of: 2026-12-23, url: "https://www.dfrobot.com/product-1125.html", at: distributor}
+  docs: "https://www.slamtec.com/en/lidar/a1spec"
+  checked: 2026-12-23
+  page: slamtec-rplidar
+  note: The angle step is up to the figure shown
+
+- id: slamtec-rplidar-a2m12
+  maker: slamtec
+  model: RPLIDAR A2M12
+  kind: 2d-lidar
+  does: A finer scan at the range of the C1
+  specs: {range_m: 12, points_per_s: 16000, angle_step_deg: 0.225, mass_g: 190}
+  interfaces: [uart, usb]
+  price: {usd: 229, as_of: 2026-12-23, url: "https://www.dfrobot.com/product-1461.html", at: distributor}
+  docs: "https://www.slamtec.com/en/lidar/a2spec"
+  checked: 2026-12-23
+  page: slamtec-rplidar
+
+- id: slamtec-rplidar-s2
+  maker: slamtec
+  model: RPLIDAR S2
+  kind: 2d-lidar
+  does: For halls, long corridors and sunny rooms
+  specs: {range_m: 30, range_dark_m: 10, points_per_s: 32000, angle_step_deg: 0.1125, sunlight_lux: 80000}
+  interfaces: [uart, usb]
+  price: {usd: 399, as_of: 2026-12-23, url: "https://www.dfrobot.com/product-2616.html", at: distributor}
+  docs: "https://www.slamtec.com/en/s2"
+  checked: 2026-12-23
+  page: slamtec-rplidar
+
+- id: slamtec-rplidar-s2l
+  maker: slamtec
+  model: RPLIDAR S2L
+  kind: 2d-lidar
+  does: The S2 with a shorter range
+  specs: {range_m: 18, range_dark_m: 8}
+  interfaces: [uart, usb]
+  price:
+  docs: "https://www.slamtec.com/en/s2"
+  checked: 2026-12-23
+  page: slamtec-rplidar
+
+- id: slamtec-rplidar-s3
+  maker: slamtec
+  model: RPLIDAR S3
+  kind: 2d-lidar
+  does: The one with the longest range
+  specs: {range_m: 40, range_dark_m: 15, points_per_s: 32000}
+  interfaces: [uart, usb]
+  price: {usd: 549, as_of: 2026-12-23, url: "https://www.dfrobot.com/product-2732.html", at: distributor}
+  docs: "https://www.slamtec.com/en/s3"
+  checked: 2026-12-23
+  page: slamtec-rplidar
+
+- id: ldrobot-ld19
+  maker: ldrobot
+  model: LD19
+  kind: 2d-lidar
+  does: Small and light enough for a table-top robot, and an ESP32 can read it
+  specs: {range_m: 12, min_range_m: 0.02, points_per_s: 4500, rate_hz: "5-13", error_mm: 45, sunlight_lux: 30000, power_w: 0.9, voltage_v: 5, mass_g: 47, size_mm: "54.0 x 46.3 x 34.8"}
+  interfaces: [uart]
+  price: {usd: 95.99, as_of: 2026-12-23, url: "https://www.waveshare.com/dtof-lidar-ld19.htm", at: distributor}
+  docs: "https://www.waveshare.com/dtof-lidar-ld19.htm"
+  figures_from: seller
+  checked: 2026-12-23
+  page: ldrobot-ld19
+  note: 10 turns a second are usual; the error is an average
+
+- id: ldrobot-stl-27l
+  maker: ldrobot
+  model: STL-27L
+  kind: 2d-lidar
+  does: The same idea with a longer range and a much finer scan
+  specs: {range_m: 25, min_range_m: 0.03, points_per_s: 21600, rate_hz: 10, angle_step_deg: 0.167, error_mm: "15-30", sunlight_lux: 60000, power_w: 1.45, mass_g: 46}
+  interfaces: [uart]
+  price: {usd: 167.99, as_of: 2026-12-23, url: "https://www.waveshare.com/dtof-lidar-stl27l.htm", at: distributor}
+  docs: "https://www.waveshare.com/dtof-lidar-stl27l.htm"
+  figures_from: seller
+  checked: 2026-12-23
+  page: ldrobot-ld19
+
+# ---- 3D lidars ----
+
+- id: livox-mid-360
+  maker: livox
+  model: Mid-360
+  kind: 3d-lidar
+  does: Sees all round and upwards, the eye of many humanoids and robot dogs
+  specs: {range_m: 70, range_dark_m: 40, min_range_m: 0.1, fov_deg: "360 x 59", points_per_s: 200000, rate_hz: 10, error_mm: 20, power_w: 6.5, voltage_v: "9-27", mass_g: 265, size_mm: "65 x 65 x 60"}
+  interfaces: [ethernet]
+  price: {usd: 979, as_of: 2026-09-21, url: "https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/", at: maker}
+  docs: "https://www.livoxtech.com/mid-360/specs"
+  checked: 2026-12-23
+  page: livox-mid-360
+  note: Error at 10 m. The price is Livox's list price before US tariffs, as DroneXL reports it
+
+- id: livox-mid-360s
+  maker: livox
+  model: Mid-360S
+  kind: 3d-lidar
+  does: The newer model, with the same view and weight
+  specs: {fov_deg: "360 x 59", mass_g: 265}
+  interfaces: [ethernet]
+  price:
+  docs: "https://www.livoxtech.com/mid-360s"
+  checked: 2026-12-23
+  page: livox-mid-360
+
+- id: livox-mid-360l
+  maker: livox
+  model: Mid-360L
+  kind: 3d-lidar
+  does: Half the points of the Mid-360 for less money
+  specs: {points_per_s: 100000}
+  interfaces: [ethernet]
+  price:
+  docs: "https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/"
+  figures_from: press
+  checked: 2026-12-23
+  page: livox-mid-360
+
+- id: unitree-4d-lidar-l1
+  maker: unitree
+  model: 4D lidar L1
+  kind: 3d-lidar
+  does: A cheap lidar that sees all round, with less range than a Mid-360
+  specs: {}
+  interfaces: []
+  price: {usd: 249, as_of: 2026-12-23, url: "https://shop.unitree.com/products/unitree-4d-lidar-l2", at: maker}
+  docs: "https://shop.unitree.com/products/unitree-4d-lidar-l2"
+  checked: 2026-12-23
+  page: livox-mid-360
+
+- id: unitree-4d-lidar-l2
+  maker: unitree
+  model: 4D lidar L2
+  kind: 3d-lidar
+  does: The newer one of the two, also below a Mid-360
+  specs: {}
+  interfaces: []
+  price: {usd: 419, as_of: 2026-12-23, url: "https://shop.unitree.com/products/unitree-4d-lidar-l2", at: maker}
+  docs: "https://shop.unitree.com/products/unitree-4d-lidar-l2"
+  checked: 2026-12-23
+  page: livox-mid-360
+
+# ---- motion sensors ----
+
+- id: ceva-bno085
+  maker: ceva
+  model: BNO085
+  kind: imu
+  does: Works out its own orientation and gives a ready angle
+  specs: {axes: 9, error_deg: "2.0-3.5", voltage_v: 3.3}
+  interfaces: [i2c, spi, uart]
+  price:
+  docs: "https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf"
+  checked: 2026-12-23
+  page: ceva-bno085
+  note: Error at rest and in motion, with the compass
+
+- id: ceva-bno086
+  maker: ceva
+  model: BNO086
+  kind: imu
+  does: The BNO085 with faster gyroscope angles, for balancing
+  specs: {rate_hz: "up to 1000"}
+  interfaces: []
+  price:
+  docs: "https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf"
+  checked: 2026-12-23
+  page: ceva-bno085
+
+- id: adafruit-bno085-4754
+  maker: adafruit
+  model: BNO085 board (4754)
+  kind: imu
+  does: The BNO085 on a small board with plugs
+  specs: {axes: 9, voltage_v: "3.3-5"}
+  interfaces: [i2c, spi, uart]
+  price: {usd: 29.5, as_of: 2026-12-23, url: "https://www.adafruit.com/product/4754", at: maker}
+  docs: "https://www.adafruit.com/product/4754"
+  checked: 2026-12-23
+  page: ceva-bno085
+
+- id: adafruit-bno055-2472
+  maker: adafruit
+  model: BNO055 board (2472)
+  kind: imu
+  does: The older sensor of many robots; its chip is no longer meant for new designs
+  specs: {}
+  interfaces: []
+  price: {usd: 34.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/2472", at: maker}
+  docs: "https://www.adafruit.com/product/2472"
+  checked: 2026-12-23
+  page: ceva-bno085
+
+- id: adafruit-lsm6dsox-4438
+  maker: adafruit
+  model: LSM6DSOX board (4438)
+  kind: imu
+  does: A plain sensor without a compass, for a filter of your own
+  specs: {axes: 6}
+  interfaces: []
+  price: {usd: 11.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/4438", at: maker}
+  docs: "https://www.adafruit.com/product/4438"
+  checked: 2026-12-23
+  page: ceva-bno085
+
+- id: adafruit-icm-20948-4554
+  maker: adafruit
+  model: ICM-20948 board (4554)
+  kind: imu
+  does: A plain sensor with a compass, for a filter of your own
+  specs: {axes: 9}
+  interfaces: []
+  price: {usd: 19.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/4554", at: maker}
+  docs: "https://www.adafruit.com/product/4554"
+  checked: 2026-12-23
+  page: ceva-bno085

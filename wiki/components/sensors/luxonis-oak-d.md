@@ -1,18 +1,10 @@
 ---
 type: part
 name: Luxonis OAK-D cameras
-summary: Stereo depth cameras with a chip that runs a neural network on board, so a Raspberry Pi gets both the distance and the name of an object; the OAK-D Lite is $269, the wide OAK-D Pro W with projector and night light $529.
+summary: Stereo depth cameras with a chip that runs a neural network on board, so a Raspberry Pi gets both the distance and the name of an object; the OAK-D Lite is the cheap one, the wide OAK-D Pro W with projector and night light costs twice as much.
 tags: [depth-vision, computer-vision, edge-ai]
 keywords: [luxonis, oak-d, oak-d-lite, oak-d-pro-w, oak-4, depthai, depth-camera, stereo, myriad, rvc2, object-detection]
 kind: depth-camera
-maker: luxonis
-model: OAK-D series
-specs: {range_m: "0.8-12 (Lite), 0.7-12 (Pro W)", baseline_mm: 75, fov_deg: "73 x 58 (Lite), 127 x 79.5 (Pro W)", ai_tops: 1.4}
-interfaces: [usb]
-cost: {usd: 269, qty: 1, as_of: 2026-12-23, source: "https://shop.luxonis.com/collections/oak-cameras-1"}
-where_to_buy:
-  - {seller: Luxonis, url: "https://shop.luxonis.com/collections/oak-cameras-1", as_of: 2026-12-23}
-datasheet: "https://docs.luxonis.com/hardware/products/oak-d-lite"
 alternatives: [realsense-d400, orbbec-gemini-330, stereolabs-zed]
 evidence: researched
 last_verified: 2026-12-23
@@ -23,19 +15,28 @@ last_verified: 2026-12-23
 A depth camera with its own small AI chip. It finds people, cups or markers and reports where they are, while the robot's computer rests.
 [TurtleBot 4](../../robots/turtlebot.md) carries one.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Range (m) | Nearest (m) | View (°) | AI speed (TOPS) | Axes | Eyes apart (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| OAK-D Lite | 0.8-12 | 0.2 | 73 × 58 | 1.4 | 6 | 75 | USB | [$269](https://shop.luxonis.com/collections/oak-cameras-1), 2026-12-23 | [2026-12-23](https://docs.luxonis.com/hardware/products/oak-d-lite) | Nearest with special settings, otherwise about 0.4 m. The first ones have no motion sensor |
+| OAK-D Pro W | 0.7-12 | 0.2 | 127 × 79.5 | 1.4 | 9 | 75 | USB | [$529](https://shop.luxonis.com/collections/oak-cameras-1), 2026-12-23 | [2026-12-23](https://docs.luxonis.com/hardware/products/oak-d-pro-w) | Nearest with special settings, otherwise about 0.4 m |
+| OAK-D | — | — | — | — | — | — | USB | [$329](https://shop.luxonis.com/collections/oak-cameras-1), 2026-12-23 | [2026-12-23](https://shop.luxonis.com/collections/oak-cameras-1) | — |
+| OAK 4 D | — | — | — | — | — | — | — | [$1,049](https://shop.luxonis.com/collections/oak-cameras-1), 2026-12-23 | [2026-12-23](https://shop.luxonis.com/collections/oak-cameras-1) | — |
+<!-- models:end -->
+
 ## Specs
 
 | Figure | OAK-D Lite | OAK-D Pro W |
 |---|---|---|
-| Best range | about 0.8 to 12 m [1] | about 0.7 to 12 m [2] |
 | Nearest | about 20 to 40 cm with special settings [1] | the same [2] |
-| Depth cameras' view | 73 × 58° [1] | 127 × 79.5° [2] |
 | Projector and infrared light | no | yes [2] |
 | Chip | 4 TOPS, of which 1.4 for AI [1] | the same [2] |
-| IMU | 6 axes; the first ones, from Kickstarter, have none [1] | 9 axes, BNO086 [2] |
-| Price | $269 [3] | $529 [3] |
+| IMU | the first ones, from Kickstarter, have none [1] | BNO086 [2] |
 
-The plain OAK-D is $329. The new OAK 4 D is a whole small computer, at $1,049 [3].
+The plain OAK-D stands between the two in price. The new OAK 4 D is a whole small computer and costs about four times as much as the
+Lite [3].
 
 ## Using it
 

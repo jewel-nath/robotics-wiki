@@ -4,16 +4,7 @@ name: Raspberry Pi RP2040
 summary: Raspberry Pi's dual Cortex-M0+ microcontroller with 264 KB SRAM and eight PIO state machines, sold on the Raspberry Pi Pico; a cheap, well-documented servo and sensor co-processor for a Linux computer, with no FPU, CAN or radio (the Pico W adds the radio).
 tags: [micro-ros, arduino]
 keywords: [rp2040, raspberry-pi-pico, pico-w, pio, cortex-m0plus, pico-sdk, micropython, arduino-pico, servo-2040, rp2350]
-kind: chip
-maker: raspberry-pi
-model: RP2040
-specs: {cpu: "2x Arm Cortex-M0+", clock_mhz: 133, fpu: none, flash_kb: 2048, sram_kb: 264, logic_v: 3.3, supply_v: "1.8-5.5 via VSYS, 5 via USB", gpio: 26, adc_channels: 3, adc_bits: 12, pwm_channels: 16, uart: 2, i2c: 2, spi: 2, usb: "USB 1.1 device or host, micro-USB", board_mm: "51 x 21"}
-interfaces: [uart, i2c, spi, usb]
-cost: {usd: 4.00, qty: 1, as_of: 2026-11-27, source: "https://www.adafruit.com/product/4864"}
-where_to_buy:
-  - {seller: Raspberry Pi (approved resellers), url: "https://www.raspberrypi.com/products/raspberry-pi-pico/", as_of: 2026-11-27}
-  - {seller: Adafruit, url: "https://www.adafruit.com/product/4864", as_of: 2026-11-27}
-datasheet: "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+kind: [chip, board]
 alternatives: [espressif-esp32-s3, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
 evidence: researched
 last_verified: 2026-11-27
@@ -24,15 +15,33 @@ last_verified: 2026-11-27
 Raspberry Pi's dual Cortex-M0+ microcontroller with programmable I/O (PIO) state machines [1]. It
 suits cheap servo-heavy robots and USB co-processors that need no radio, CAN or fast floating point.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Microcontroller chip**
+
+| Model | Cores | Clock (MHz) | Memory (KB) | Pins | Logic (V) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| RP2040 | 2 | 133 | 264 | 30 | 3.3 | UART, I2C, SPI, USB | — | [2026-11-27](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf) | No flash inside; it takes up to 16 MB beside it |
+
+**Microcontroller board**
+
+| Model | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pico | 2 | 133 | 264 | 2,048 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB | [$4](https://www.adafruit.com/product/4864), 2026-11-27 | [2026-11-27](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf) | — |
+| Pico W | — | — | — | — | — | — | — | — | UART, I2C, SPI, USB, Wi-Fi, bluetooth | [$6](https://www.raspberrypi.com/products/raspberry-pi-pico/), 2026-11-27 | [2026-11-27](https://www.raspberrypi.com/products/raspberry-pi-pico/) | — |
+| Pico 2 | — | — | — | — | — | — | — | — | — | [$5](https://www.raspberrypi.com/products/raspberry-pi-pico/), 2026-11-27 | [2026-11-27](https://www.raspberrypi.com/products/raspberry-pi-pico/) | The price is the lowest of its versions |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Reference board | Raspberry Pi Pico, $4.00 at Adafruit; 51 x 21 x 1 mm, castellated to solder down as a module; in production until at least January 2036. The Pico W ($6) adds 2.4 GHz 802.11n Wi-Fi and Bluetooth 5.2 | [2][3][4] |
-| Core and clock | 2x Cortex-M0+, up to 133 MHz, or 200 MHz with the core supply raised to 1.15 V; no FPU (the boot ROM has a fast software float library) | [1] |
-| Memory | 264 KB SRAM in 6 banks. No on-chip flash: code runs from external QSPI flash, up to 16 MB; the Pico has 2 MB | [1][2] |
-| Logic and power | 3.3 V; a pin takes at most IOVDD + 0.5 V, so not 5 V tolerant. Pico: VSYS 1.8-5.5 V into a buck-boost regulator, USB 5 V reaches VSYS through a Schottky diode, 3V3 loads under 300 mA | [1][2] |
-| GPIO | 30 on the chip, 26 on the Pico headers; the board uses GPIO23 (regulator mode), 24 (VBUS sense), 25 (LED) and 29 (VSYS/3) | [1][2] |
+| Reference board | Raspberry Pi Pico, castellated to solder down as a module; in production until at least January 2036. The Pico W adds 2.4 GHz 802.11n Wi-Fi and Bluetooth 5.2 | [2][3][4] |
+| Core and clock | Cortex-M0+; 200 MHz with the core supply raised to 1.15 V; no FPU (the boot ROM has a fast software float library) | [1] |
+| Memory | SRAM in 6 banks. No on-chip flash: code runs from external QSPI flash | [1][2] |
+| Logic and power | A pin takes at most IOVDD + 0.5 V, so not 5 V tolerant. Pico: VSYS goes into a buck-boost regulator, USB 5 V reaches VSYS through a Schottky diode, 3V3 loads under 300 mA | [1][2] |
+| GPIO | The Pico board uses GPIO23 (regulator mode), 24 (VBUS sense), 25 (LED) and 29 (VSYS/3) | [1][2] |
 | PIO and encoders | 2 blocks of 4 state machines, 32 instruction slots per block. No quadrature decoder: count encoders with PIO, or one channel with a PWM slice | [1] |
 | PWM | 8 slices, 16 outputs; a slice can instead measure frequency or duty cycle on its B pin | [1] |
 | ADC | 12-bit, 500 ksps, 4 inputs plus a temperature sensor; 3 on the Pico headers | [1][2] |
@@ -55,7 +64,7 @@ suits cheap servo-heavy robots and USB co-processors that need no radio, CAN or 
   UF2 file to the drive that appears; a 3-pin SWD port serves debugging [2].
 - **Power:** feed VSYS from a 5 V regulator or one Li-ion cell; add a second source through another
   Schottky diode so neither back-powers the other [2]. In USB host mode, put 5 V on VBUS [2].
-- **Successor:** the Pico 2 (from $5) uses the RP2350 [3], which arduino-pico runs on its Arm or
+- **Successor:** the Pico 2 uses the RP2350 [3], which arduino-pico runs on its Arm or
   RISC-V cores [5]; the micro-ROS site lists only the RP2040 [6].
 
 ## Traps

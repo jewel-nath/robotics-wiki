@@ -1,19 +1,10 @@
 ---
 type: part
 name: NVIDIA Jetson Orin and Thor
-summary: Small computers with an NVIDIA graphics chip for running networks on the robot, from the $399 Orin Nano Super (8 GB, 25 W) to the $5,499 AGX Thor (128 GB, 130 W); after the price rise of July 2026 they cost up to twice what older parts lists say.
+summary: Small computers with an NVIDIA graphics chip for running networks on the robot, from the Orin Nano Super (8 GB, 25 W) to the AGX Thor (128 GB, 130 W), which costs about fourteen times as much; after the price rise of July 2026 some cost twice what older parts lists say.
 tags: [ros2, edge-ai, nvidia-gpu, jetson]
 keywords: [nvidia, orin-nano, orin-nano-super, orin-nx, agx-orin, agx-thor, t4000, cuda, tensorrt, isaac-ros, jetpack]
 kind: gpu-module
-maker: nvidia
-model: Jetson Orin Nano, Orin NX, AGX Orin, AGX Thor
-specs: {ram_gb: "8 (Orin Nano), 16 (Orin NX), 64 (AGX Orin), 128 (AGX Thor)", ai_tops: "67, 157, 275", power_w: "7-25, 10-40, 15-60, 40-130"}
-interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-cost: {usd: 399, qty: 1, as_of: 2026-12-23, source: "https://developer.nvidia.com/embedded/faq"}
-where_to_buy:
-  - {seller: SparkFun, url: "https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html", as_of: 2026-12-23}
-  - {seller: Seeed Studio, url: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html", as_of: 2026-12-23}
-datasheet: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
 alternatives: [raspberry-pi]
 evidence: researched
 last_verified: 2026-12-23
@@ -24,17 +15,26 @@ last_verified: 2026-12-23
 An ARM computer and an NVIDIA graphics chip that share one memory. Take one when a camera, a map or a learned policy needs CUDA on the robot
 itself. If a cable or good WiFi to a PC will do, a PC with a graphics card is stronger for the money.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Maker | Memory (GB) | AI speed (TOPS) | Cores | Power (W) | Supply (V) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Jetson Orin Nano Super kit | NVIDIA | 8 | 67 | 6 | 7-25 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$399](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | This price holds since the rise of 22 July 2026; older parts lists give a much lower one |
+| Jetson Orin NX 16 GB module | NVIDIA | 16 | 157 | 8 | 10-40 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$999](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | — |
+| reComputer Super J4012 | Seeed Studio | 16 | — | — | — | — | — | [$1,449](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html), 2026-12-23 | [2026-12-23](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html) | — |
+| reComputer Robotics J4012 | Seeed Studio | 16 | — | — | — | 19-54 | ethernet | [$1,599](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html), 2026-12-23 | [2026-12-23](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | Two network ports |
+| Jetson AGX Orin 64 GB kit | NVIDIA | 64 | 275 | 12 | 15-60 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$3,499](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | — |
+| Jetson AGX Thor kit | NVIDIA | 128 | — | 14 | 40-130 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$5,499](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/) | NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins |
+<!-- models:end -->
+
 ## Which one
 
 | Figure | Orin Nano Super kit | Orin NX 16 GB | AGX Orin 64 GB kit | AGX Thor kit |
 |---|---|---|---|---|
-| Price, 2026-12-23 | **$399** [1] | module $999 [1]; ready boxes $1,449 [2] and $1,599 [3] | $3,499 [1] | $5,499 [1] |
-| Before July 2026 | $249 [4] | module $599 [4] | $1,999 [4] | $3,499 [4] |
-| Memory, shared | 8 GB, 102 GB/s [5] | 16 GB, 102 GB/s [5] | 64 GB, 205 GB/s [5] | 128 GB, 273 GB/s [6] |
-| AI speed, NVIDIA's figure | 67 TOPS [5] | 157 TOPS [5] | 275 TOPS [5] | 2,070 TFLOPS, counted another way [6] |
-| Processor | 6 cores [5] | 8 cores [5] | 12 cores [5] | 14 cores [6] |
+| Dearer since July 2026 (computed) | by 60 % [1][4] | the module by 67 % [1][4] | by 75 % [1][4] | by 57 % [1][4] |
+| Speed of the memory | 102 GB/s [5] | 102 GB/s [5] | 205 GB/s [5] | 273 GB/s [6] |
 | Video encoder | **none** [5] | yes [5] | yes [5] | yes, two [6] |
-| Power | 7 to 25 W [5] | 10 to 40 W [5] | 15 to 60 W [5] | 40 to 130 W [6] |
 | Runs | one depth or detector network, a small policy (ACT) | the same with SLAM and Nav2 beside it | small vision-language policies | large ones, humanoids |
 
 ## Using it
@@ -44,7 +44,7 @@ itself. If a cable or good WiFi to a PC will do, a PC with a graphics card is st
 - **Memory decides, not TOPS.** Processor and graphics share it. Add up what must run together: cameras, map, planner, policy.
 - **Turn networks into TensorRT** before you judge the speed: [TensorRT](../../robot-learning/frameworks/tensorrt.md) and
   [jetson-containers](../../software/ros2/jetson-containers.md).
-- **From a robot battery:** Seeed's reComputer Robotics J4012 takes 19 to 54 V directly and has two network ports [3]. A bare kit wants its
+- **From a robot battery:** Seeed's reComputer Robotics J4012 takes a robot battery directly and has two network ports [3]. The Super J4012 is a box with the same module [2]. A bare kit wants its
   own converter.
 
 ## Traps

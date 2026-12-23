@@ -5,15 +5,6 @@ summary: ROBOTIS's open robot controller, an STM32F746 Cortex-M7 board with thre
 tags: [micro-ros, stm32, arduino]
 keywords: [mcu, stm32f7, cortex-m7, robotis, dynamixel, turtlebot3, robot-controller, imu]
 kind: robot-controller
-maker: robotis
-model: OpenCR 1.0
-specs: {cpu: "Arm Cortex-M7 (STM32F746ZGT6)", clock_mhz: 216, fpu: single, flash_kb: 1024, sram_kb: , logic_v: 3.3, supply_v: "5-24 via battery or SMPS, 5 via USB", gpio: 50, adc_channels: 6, adc_bits: 12, pwm_channels: 6, uart: 2, i2c: 1, spi: 1, can: 1, usb: "Micro-B, USB 2.0 OTG", board_mm: "105 x 75"}
-interfaces: [uart, i2c, spi, can, usb]
-cost: {usd: 247.14, qty: 1, as_of: 2026-11-27, source: "https://robotis.us/products/opencr1-0"}
-where_to_buy:
-  - {seller: ROBOTIS US, url: "https://robotis.us/products/opencr1-0", as_of: 2026-11-27}
-  - {seller: RobotShop, url: "https://www.robotshop.com/products/robotis-opencr10-open-source-ros-controller-for-dynamixel", as_of: 2026-11-27}
-datasheet: "https://www.st.com/resource/en/datasheet/stm32f746zg.pdf"
 alternatives: [st-nucleo-f446re, pjrc-teensy-4-1, espressif-esp32-s3]
 evidence: researched
 last_verified: 2026-11-27
@@ -26,18 +17,26 @@ an IMU and 12 V and 5 V outputs, made to sit between a Linux computer and a Dyna
 [TurtleBot3](../../robots/turtlebot3.md) and [ROBOTIS OP3](../../robots/robotis-op3.md) (as a
 sub-controller) use it; [OpenManipulator-X](../../robots/openmanipulator-x.md) can.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Cores | Clock (MHz) | Flash (KB) | Pins | Logic (V) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OpenCR 1.0 | 1 | 216 | 1,024 | 50 | 3.3 | 5-24 | 60 | 105 × 75 | UART, I2C, SPI, CAN, USB, TTL bus, RS485 | [$247.14](https://robotis.us/products/opencr1-0), 2026-11-27 | [2026-11-27](https://docs.robotis.com/docs/parts/controller/opencr10/) |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Core, memory | STM32F746ZGT6, Cortex-M7 with FPU, 216 MHz; 1 MB internal flash with the bootloader at its lowest address; ROBOTIS does not state the SRAM | [1] |
+| Core, memory | STM32F746ZGT6, Cortex-M7 with FPU; the bootloader stands at the lowest address of the flash; ROBOTIS does not state the SRAM | [1] |
 | IMU | ICM-20648 3-axis gyro and accelerometer since 2020; older boards carry an MPU9250 | [1] |
-| Logic | 3.3 V; pins marked FT tolerate 5 V except in analog mode; all I/O together source or sink at most 120 mA | [1] |
-| Supply | 5-24 V from a battery or SMPS (defaults: 11.1 V LiPo, 12 V 4.5 A SMPS), or 5 V from USB; 10 A input fuse; a switch hot-swaps between SMPS and battery | [1] |
+| Logic | Pins marked FT tolerate 5 V except in analog mode; all I/O together source or sink at most 120 mA | [1] |
+| Supply | A battery or SMPS (defaults: 11.1 V LiPo, 12 V 4.5 A SMPS), or 5 V from USB; 10 A input fuse; a switch hot-swaps between SMPS and battery | [1] |
 | Power out | 12 V up to 4.5 A, 5 V up to 4 A (made from the 12 V rail), 3.3 V at 800 mA; 12 V and 5 V loads together at most 55 W | [1] |
 | Ports | 3 Dynamixel TTL (3-pin), 3 Dynamixel RS-485 (4-pin), 2 UART, 1 CAN | [1] |
 | I/O | 32 Arduino-header pins (6 PWM, 1 I2C, 1 SPI), an 18-pin GPIO header and 4 ROBOTIS 5-pin ports; 6 ADC inputs, 12-bit | [1] |
-| USB, size | Micro-B USB 2.0 OTG; programming over JTAG/SWD, USB DFU or the serial bootloader; 105 x 75 mm, 60 g | [1] |
+| USB | Micro-B USB 2.0 OTG; programming over JTAG/SWD, USB DFU or the serial bootloader | [1] |
 
 ## Using it
 

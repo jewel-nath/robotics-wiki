@@ -5,14 +5,6 @@ summary: A finished 46 mm cube with an ESP32-S3, a 1.54-inch touch screen, two m
 tags: [voice, esp32, faces-screens, power-design]
 keywords: [esp32-s3, waveshare, touch-screen, st7789, cst816, es7210, es8311, qmi8658, echo-cancellation, xiaozhi, desktop-pet, remote-control, lipo, 33869, 33868, 33867, 33866]
 kind: board-with-screen
-maker: waveshare
-model: ESP32-S3-Touch-LCD-1.54
-specs: {cpu: "2x Xtensa LX7", clock_mhz: 240, flash_kb: 16384, psram_kb: 8192, logic_v: 3.3, supply_v: "5 via USB-C, or one 3.7 V lithium cell", screen: "1.54 in IPS, 240 x 240, capacitive touch", wireless: "Wi-Fi 802.11b/g/n 2.4 GHz, Bluetooth 5 LE", size_mm: "46 x 46 x 22.5", mass_g: 49}
-interfaces: [usb, i2c, uart, spi, wifi, bluetooth]
-cost: {usd: 18.99, qty: 1, as_of: 2026-12-24, source: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869"}
-where_to_buy:
-  - {seller: Waveshare, url: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869", as_of: 2026-12-24}
-datasheet: "https://files.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.54/ESP32-S3-LCD-1.54-Schematic.pdf"
 alternatives: [espressif-esp32-s3]
 evidence: researched
 last_verified: 2026-12-24
@@ -23,17 +15,30 @@ last_verified: 2026-12-24
 A small cased computer with a touch face, ears, a voice and a motion sensor [1][2]. It suits a robot's face, a pocket
 remote control or a talking gadget. It does not suit a robot's motor control: hardly any pin is free.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Screen (in) | Pixels | Cores | Clock (MHz) | Flash (KB) | PSRAM (MB) | Logic (V) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ESP32-S3-Touch-LCD-1.54 (33869) | 1.54 | 240 × 240 | 2 | 240 | 16,384 | 8 | 3.3 | 5 | 49 | 46 × 46 × 22.5 | USB, I2C, UART, SPI, Wi-Fi, bluetooth | [$18.99](https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869), 2026-12-24 | [2026-12-24](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54) | Runs from its battery too. The shop does not say whether the mass counts the battery |
+| ESP32-S3-Touch-LCD-1.54-EN (33868) | 1.54 | 240 × 240 | 2 | 240 | 16,384 | 8 | 3.3 | 5 | — | — | USB, I2C, UART, SPI, Wi-Fi, bluetooth | [$16.99](https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869), 2026-12-24 | [2026-12-24](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54) | — |
+| ESP32-S3-LCD-1.54 (33867) | 1.54 | 240 × 240 | 2 | 240 | 16,384 | 8 | 3.3 | 5 | — | — | USB, I2C, UART, SPI, Wi-Fi, bluetooth | [$15.99](https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869), 2026-12-24 | [2026-12-24](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54) | — |
+| ESP32-S3-LCD-1.54-EN (33866) | 1.54 | 240 × 240 | 2 | 240 | 16,384 | 8 | 3.3 | 5 | — | — | USB, I2C, UART, SPI, Wi-Fi, bluetooth | [$14.99](https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869), 2026-12-24 | [2026-12-24](https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54) | — |
+| ESP32-C5-Touch-LCD-1.54 | 1.54 | — | — | — | 32,768 | — | — | — | — | — | USB, Wi-Fi, bluetooth | [$19.99](https://www.waveshare.com/esp32-c5-touch-lcd-1.54.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/esp32-c5-touch-lcd-1.54.htm) | The price is the lowest of its versions |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Price | $18.99, $17.97 from four pieces, with touch and battery (SKU 33869). Touch without battery $16.99 (33868), no touch with battery $15.99 (33867), neither $14.99 (33866). "EN" in the name means no battery | [1][2] |
-| Size | 46 × 46 × 22.5 mm; visible screen 28.1 mm square; three buttons on top, USB-C below, card slot at the side, four screws at the back. 49 g by the shop, not said whether with the cell | [1][2] |
-| Chip | bare ESP32-S3R8 with 8 MB PSRAM and 16 MB flash, chip antenna on the board | [2][3] |
-| Screen | 1.54-inch IPS, 240 × 240, ST7789 on SPI; touch CST816 on I2C | [2] |
+| Versions | with or without touch, with or without the battery: the number in brackets is the one to order. "EN" in the name means no battery. Four or more cost a little less each | [1][2] |
+| Case | visible screen 28.1 mm square; three buttons on top, USB-C below, card slot at the side, four screws at the back | [1][2] |
+| Chip | bare ESP32-S3R8, chip antenna on the board | [2][3] |
+| Radio | Wi-Fi 802.11b/g/n on 2.4 GHz, Bluetooth 5 LE | [2] |
+| Screen | IPS, ST7789 on SPI; touch CST816 on I2C | [2] |
 | Sound | ES7210 for two microphones and the echo reference, ES8311 and an NS4150B amplifier for the speaker | [2][3] |
 | Motion | QMI8658, accelerometer and gyroscope | [2] |
-| Battery | 1000 mAh cell inside the case, 2-pin MX1.25 plug, ETA6098 charger, level read through a divider of three | [1][3] |
+| Battery | 3.7 V cell of 1000 mAh inside the case, 2-pin MX1.25 plug, ETA6098 charger, level read through a divider of three | [1][3] |
 | Not there | a clock chip, a vibration motor, a light for the user | [3] |
 
 ### Pins
@@ -73,7 +78,7 @@ remote control or a talking gadget. It does not suit a robot's motor control: ha
 
 ## Alternatives
 
-- **ESP32-C5-Touch-LCD-1.54:** nearly the same cube with 5 GHz Wi-Fi 6 and 32 MB flash, from $19.99 [10]. The C5 has no
+- **ESP32-C5-Touch-LCD-1.54:** nearly the same cube with 5 GHz Wi-Fi 6 and twice the flash [10]. The C5 has no
   echo cancellation from Espressif: [chips compared](../../guides/choose-a-desk-pet-board-and-parts.md#chips).
 - **Other boards with a screen:**
   [Choose a desk pet board and parts](../../guides/choose-a-desk-pet-board-and-parts.md).

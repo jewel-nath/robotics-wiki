@@ -1,18 +1,10 @@
 ---
 type: part
 name: SLAMTEC RPLIDAR
-summary: Spinning 2D lidars from the $80 C1 (12 m, 5,000 points a second) to the S3 (40 m, 32,000), each giving a robot one flat slice of the room; the sensor that most small ROS 2 robots map and navigate with.
+summary: Spinning 2D lidars from the cheap C1 (12 m, 5,000 points a second) to the S3 (40 m, 32,000), each giving a robot one flat slice of the room; the sensor that most small ROS 2 robots map and navigate with.
 tags: [slam, nav2, ros2, lidar]
 keywords: [slamtec, rplidar, rplidar-c1, rplidar-a1, rplidar-a2, rplidar-s2, rplidar-s3, 2d-lidar, tof, triangulation, laserscan]
 kind: 2d-lidar
-maker: slamtec
-model: RPLIDAR C1, A1, A2, S2, S3
-specs: {range_m: "12 (C1) to 40 (S3)", range_black_m: "6 (C1) to 15 (S3)", points_per_s: "5000 to 32000", scan_hz: 10, angle_step_deg: "0.72 to 0.1125", supply_v: 5, power_w: 1.15, mass_g: "110 to 190"}
-interfaces: [uart, usb]
-cost: {usd: 79.99, qty: 1, as_of: 2026-12-23, source: "https://www.waveshare.com/rplidar-c1.htm"}
-where_to_buy:
-  - {seller: Waveshare, url: "https://www.waveshare.com/rplidar-c1.htm", as_of: 2026-12-23}
-datasheet: "https://www.slamtec.com/en/c1/spec"
 alternatives: [ldrobot-ld19, livox-mid-360]
 evidence: researched
 last_verified: 2026-12-23
@@ -23,15 +15,30 @@ last_verified: 2026-12-23
 A laser on a turntable measures the distance all round, ten times a second, in one flat plane. That is enough to map a flat, find the
 robot in it and avoid walls and legs of furniture. It sees nothing above or below its plane.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Range (m) | Range on dark (m) | Points a second | Rate (Hz) | Angle step (°) | Sunlight (lux) | Power (W) | Supply (V) | Mass (g) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RPLIDAR C1 | 12 | 6 | 5,000 | 10 | 0.72 | 40,000 | 1.15 | 5 | 110 | UART, USB | [$79.99](https://www.waveshare.com/rplidar-c1.htm), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/c1/spec) | — |
+| RPLIDAR A1M8 | 12 | — | 8,000 | 5.5 | 1 | — | — | — | 170 | UART, USB | [$99](https://www.dfrobot.com/product-1125.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/lidar/a1spec) | The angle step is up to the figure shown |
+| RPLIDAR A2M12 | 12 | — | 16,000 | — | 0.225 | — | — | — | 190 | UART, USB | [$229](https://www.dfrobot.com/product-1461.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/lidar/a2spec) | — |
+| RPLIDAR S2 | 30 | 10 | 32,000 | — | 0.1125 | 80,000 | — | — | — | UART, USB | [$399](https://www.dfrobot.com/product-2616.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s2) | — |
+| RPLIDAR S2L | 18 | 8 | — | — | — | — | — | — | — | UART, USB | — | [2026-12-23](https://www.slamtec.com/en/s2) | — |
+| RPLIDAR S3 | 40 | 15 | 32,000 | — | — | — | — | — | — | UART, USB | [$549](https://www.dfrobot.com/product-2732.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s3) | — |
+<!-- models:end -->
+
 ## Specs
 
-| Model | How it measures | Range, white / black | Points a second | Angle step | Sunlight | Mass | Price |
-|---|---|---|---|---|---|---|---|
-| **C1** | time of flight | 12 / 6 m | 5,000 | 0.72° | 40,000 lux | 110 g [1] | $79.99 [6] |
-| A1M8, the old one | triangulation | 12 m | 8,000 | up to 1° at 5.5 Hz | not given | 170 g [2] | $99 [8] |
-| A2M12 | triangulation | 12 m | 16,000 | 0.225° | not given | 190 g [3] | $229 [9] |
-| **S2** (S2L: 18 / 8 m) | time of flight | 30 / 10 m | 32,000 | 0.1125° | 80,000 lux, IP65 [4] | | $399 [10] |
-| S3 | time of flight | 40 / 15 m [5] | 32,000 | | | | $549 [11] |
+| Model | How it measures | Good to know |
+|---|---|---|
+| **C1** | time of flight [1] | the cheapest here |
+| A1M8, the old one | triangulation [2] | up to 1° between two points at 5.5 turns a second [2] |
+| A2M12 | triangulation [3] | a finer scan than the C1 |
+| **S2**, S2L | time of flight [4] | IP65 [4]; the S2L has the shorter range |
+| S3 | time of flight [5] | the longest range |
+
+"Range" is on a white thing, "range on dark" on a black one. Sunlight is not given for the A1 and A2.
 
 The C1 is enough for a flat. An S2 costs five times as much: take it for halls, long corridors and sunny rooms.
 
@@ -67,7 +74,3 @@ The C1 is enough for a flat. An S2 costs five times as much: take it for halls, 
 5. [SLAMTEC: RPLIDAR S3](https://www.slamtec.com/en/s3), accessed 2026-12-23
 6. [Waveshare: RPLIDAR C1](https://www.waveshare.com/rplidar-c1.htm), accessed 2026-12-23
 7. [sllidar_ros2 README](https://github.com/Slamtec/sllidar_ros2), accessed 2026-12-23
-8. [DFRobot: RPLIDAR A1M8](https://www.dfrobot.com/product-1125.html), accessed 2026-12-23
-9. [DFRobot: RPLIDAR A2M12](https://www.dfrobot.com/product-1461.html), accessed 2026-12-23
-10. [DFRobot: RPLIDAR S2](https://www.dfrobot.com/product-2616.html), accessed 2026-12-23
-11. [DFRobot: RPLIDAR S3](https://www.dfrobot.com/product-2732.html), accessed 2026-12-23

@@ -1,19 +1,10 @@
 ---
 type: part
 name: Raspberry Pi 5
-summary: The small Linux computer inside most open robots, four 2.4 GHz cores with 1 to 16 GB of memory at $45 to $385 after the price rises of 2026; enough for ROS 2, Nav2 and as the link between a robot and a stronger PC, not for running large learned policies.
+summary: The small Linux computer inside most open robots, four 2.4 GHz cores with 1 to 16 GB of memory, much dearer since the price rises of 2026; enough for ROS 2, Nav2 and as the link between a robot and a stronger PC, not for running large learned policies.
 tags: [ros2, raspberry-pi]
 keywords: [raspberry-pi-5, raspberry-pi-4, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, nav2, lerobot, usb-power]
 kind: single-board-computer
-maker: raspberry-pi
-model: Raspberry Pi 5
-specs: {cpu: "4x Cortex-A76, 2.4 GHz", ram_gb: "1, 2, 4, 8 or 16", usb: "2x USB 3 (5 Gbit/s), 2x USB 2", supply_v: 5, supply_a: 5, usb_current_a: 1.6, ethernet: "1 Gbit/s", pcie: "2.0 x1"}
-interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, pcie, uart, i2c, spi, gpio]
-cost: {usd: 175, qty: 1, as_of: 2026-12-23, source: "https://www.pishop.us/product/raspberry-pi-5-8gb/"}
-where_to_buy:
-  - {seller: PiShop.us, url: "https://www.pishop.us/product/raspberry-pi-5-8gb/", as_of: 2026-12-23}
-  - {seller: Adafruit, url: "https://www.adafruit.com/product/5813", as_of: 2026-12-23}
-datasheet: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
 alternatives: [nvidia-jetson-orin]
 evidence: researched
 last_verified: 2026-12-23
@@ -24,25 +15,36 @@ last_verified: 2026-12-23
 A credit-card computer that runs Linux, ROS 2 and everything people write for it. One robot in six in this wiki carries a Raspberry Pi. It
 talks to servos, cameras and lidar on board, while a PC with a graphics card does the learning.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Memory (GB) | Cores | Clock (MHz) | Supply (V) | Bus or plug | Price | Read |
+|---|---|---|---|---|---|---|---|
+| Raspberry Pi 5, 4 GB | 4 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$110](https://www.pishop.us/product/raspberry-pi-5-4gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) |
+| Raspberry Pi 5, 8 GB | 8 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$175](https://www.pishop.us/product/raspberry-pi-5-8gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) |
+| Raspberry Pi 5, 16 GB | 16 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$385](https://www.pishop.us/product/raspberry-pi-5-16gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) |
+| Raspberry Pi Zero 2 W | — | — | — | — | Wi-Fi | [$17.25](https://www.pishop.us/product/raspberry-pi-zero-2-w/), 2026-12-23 | [2026-12-23](https://www.pishop.us/product/raspberry-pi-zero-2-w/) |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Processor | four Cortex-A76 cores at 2.4 GHz | [1] |
+| Processor | Cortex-A76 | [1] |
+| Memory | 1, 2, 4, 8 or 16 GB | [1] |
+| Network, PCIe | Ethernet at 1 Gbit/s; one lane of PCIe 2.0 | [1] |
 | USB | two USB 3 ports, 5 Gbit/s each at the same time, and two USB 2 | [1] |
 | Supply | 5 V, 5 A over USB-C. All USB devices together get 1.6 A, **only 0.6 A when the supply gives less than 5 A** | [1][2] |
 | Draw | about 0.8 A for the board alone at work | [2] |
 | Made until | at least January 2036 | [1] |
 
-**Prices rose three times in 2026, because memory is short.** On 2026-12-23:
+**Prices rose three times in 2026, because memory is short.** On 2026-12-23
+Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for the 8 GB one [5][6] and the same for the 16 GB one [7][8]
+(computed). The 16 GB board cost less than a third of today's price at its launch in January 2025 [9].
 
-| Memory | PiShop.us | Adafruit | Enough for |
-|---|---|---|---|
-| 4 GB | $110 [3] | $130 [4] | servos, cameras and a link to a PC, as in [LeKiwi](../../robots/lekiwi.md) |
-| 8 GB | $175 [5] | $200 [6] | ROS 2 with a lidar, SLAM and Nav2 |
-| 16 GB | $385 [7] | $385 [8] | seldom worth it: a Jetson Orin Nano costs $399 |
-
-The 16 GB board cost $120 at its launch in January 2025 [9]. The Zero 2 W, for robots of a hand's size, is $17.25 [10].
+- **4 GB** is enough for servos, cameras and a link to a PC, as in [LeKiwi](../../robots/lekiwi.md).
+- **8 GB** is enough for ROS 2 with a lidar, SLAM and Nav2.
+- **16 GB** is seldom worth it: a [Jetson Orin Nano Super](nvidia-jetson-orin.md) costs about the same.
 
 ## Using it
 
@@ -77,4 +79,3 @@ The 16 GB board cost $120 at its launch in January 2025 [9]. The Zero 2 W, for r
 7. [PiShop.us: Raspberry Pi 5, 16 GB](https://www.pishop.us/product/raspberry-pi-5-16gb/), accessed 2026-12-23
 8. [Adafruit: Raspberry Pi 5, 16 GB](https://www.adafruit.com/product/6125), accessed 2026-12-23
 9. [TechRadar: the 16 GB Pi 5 costs three times its launch price](https://www.techradar.com/pro/raspberry-pi-5-price-hike-means-the-16gb-model-now-costs-three-times-what-it-did-at-launch-and-of-course-the-global-ram-shortage-is-to-blame), accessed 2026-12-23
-10. [PiShop.us: Raspberry Pi Zero 2 W](https://www.pishop.us/product/raspberry-pi-zero-2-w/), accessed 2026-12-23

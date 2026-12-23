@@ -225,10 +225,15 @@ def spec_value(value) -> str:
     return f"{value:,}" if isinstance(value, (int, float)) else str(value).replace(" x ", " × ")
 
 
+def in_a_line(name: str) -> str:
+    """A name inside a sentence: "Rated torque" loses its capital, "PSRAM" and "AI speed" keep theirs."""
+    return name if name[:2].isupper() else name.lower()
+
+
 def specs_line(specs: dict) -> str:
     """A model's first figures in one line: "rated torque 0.96 N·m, supply 12-24 V"."""
     known = [(about, specs[key]) for key, about in fixed_words("spec_keys").items() if key in specs]
-    return ", ".join(f"{about['name'].lower()} {spec_value(value)} {about['unit']}".strip() for about, value in known[:SHOWN_SPECS])
+    return ", ".join(f"{in_a_line(about['name'])} {spec_value(value)} {about['unit']}".strip().replace(" °", "°") for about, value in known[:SHOWN_SPECS])
 
 
 def price_text(price) -> str:
@@ -300,17 +305,16 @@ def components_index() -> str:
     groups: dict[str, list[dict]] = {}
     for _, row in model_rows():
         groups.setdefault(row["kind"], []).append(row)
-    folders_with_rows = {folder.name for folder, _ in model_rows()}
-    named: dict[str, str] = {}  # a page whose robots are in the list already -> the model they stand at
+    named: dict[str, dict] = {}  # a page whose robots are in the list already -> the model they stand at
 
     def used_in(row: dict) -> str:
         slug = row.get("page")
         robots = list(users.get(row["id"], [])) if row["id"] != slug else []
         if slug in by_slug and as_list(by_slug[slug][1].get("kind"))[0] == row["kind"] and users.get(slug):
             if slug in named and not robots:
-                return cell(f"as for {named[slug]}")
+                return cell(f"see {named[slug]['model']}") if row.get("maker") == named[slug].get("maker") else "—"
             robots += [] if slug in named else users[slug]
-            named.setdefault(slug, row["model"])
+            named.setdefault(slug, row)
         return robots_line(robots, base)
 
     def line(row: dict) -> list[str]:
@@ -324,33 +328,12 @@ def components_index() -> str:
         f"{FIGURES} {PRICES} \"Used in\" counts a page's whole family and stands at its first model. A model without a link has no page of its own."
     ]
     for folder, about in fixed_words("component_folders").items():
-        if folder in folders_with_rows:
+        here = [kind for kind in groups if kinds[kind]["folder"] == folder]
+        if here:
             blocks.append(f"## {about['name']}")
-            for kind, words in kinds.items():
-                if words["folder"] == folder and kind in groups:
-                    blocks.append(f"### {words['name']}\n\n{table(headers, [line(row) for row in groups[kind]])}")
-        else:
-            blocks += header_list(folder, about["name"], users, base)
+            for kind in sorted(here, key=list(kinds).index):
+                blocks.append(f"### {kinds[kind]['name']}\n\n{table(headers, [line(row) for row in groups[kind]])}")
     return "\n\n".join(blocks)
-
-
-def header_list(folder: str, name: str, users: dict[str, list[tuple[str, Path]]], base: Path) -> list[str]:
-    """BRIDGE: the list of a folder that has no models.yaml yet, from its pages' headers. Goes away with the last such folder."""
-    rows = [
-        [
-            name_link(path, d, base),
-            cell(dig(fixed_words("component_kinds"), d.get("kind"), "name")),
-            cell([dig(makers(), maker, "name") or maker for maker in as_list(d.get("maker"))]),
-            buses(d.get("interfaces")),
-            cost_text(d.get("cost")),
-            robots_line(users.get(page_slug(path), []), base),
-            cell(d.get("last_verified")),
-        ]
-        for path, d in sorted(pages("components"), key=by("name"))
-        if path.parent.name == folder
-    ]
-    headers = ["Component", "Kind", "Maker", "Bus or plug", "Cost from", "Used in", "Verified"]
-    return [f"## {name}\n\n{table(headers, rows)}"] if rows else []
 
 
 def licence_text(data: dict) -> str:

@@ -1,0 +1,129 @@
+# The computers, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds and the keys of `specs`.
+# After a change run tools/build_index.py: it writes these rows into the pages and into wiki/components/README.md.
+
+# ---- NVIDIA, and boxes with its modules ----
+
+- id: nvidia-jetson-orin-nano-super-kit
+  maker: nvidia
+  model: Jetson Orin Nano Super kit
+  kind: gpu-module
+  does: "The cheapest computer here that runs CUDA: one depth or detector network, or a small policy"
+  specs: {ram_gb: 8, ai_tops: 67, cores: 6, power_w: "7-25"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 399, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-23
+  page: nvidia-jetson-orin
+  note: This price holds since the rise of 22 July 2026; older parts lists give a much lower one
+
+- id: nvidia-jetson-orin-nx-16gb
+  maker: nvidia
+  model: Jetson Orin NX 16 GB module
+  kind: gpu-module
+  does: The same work with SLAM and Nav2 beside it; needs a carrier board
+  specs: {ram_gb: 16, ai_tops: 157, cores: 8, power_w: "10-40"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 999, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-23
+  page: nvidia-jetson-orin
+
+- id: seeed-studio-recomputer-super-j4012
+  maker: seeed-studio
+  model: reComputer Super J4012
+  kind: gpu-module
+  does: A ready box with an Orin NX 16 GB inside
+  specs: {ram_gb: 16}
+  interfaces: []
+  price: {usd: 1449, as_of: 2026-12-23, url: "https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html"
+  checked: 2026-12-23
+  page: nvidia-jetson-orin
+
+- id: seeed-studio-recomputer-robotics-j4012
+  maker: seeed-studio
+  model: reComputer Robotics J4012
+  kind: gpu-module
+  does: A ready box with an Orin NX 16 GB inside, which runs straight from a robot battery
+  specs: {ram_gb: 16, voltage_v: "19-54"}
+  interfaces: [ethernet]
+  price: {usd: 1599, as_of: 2026-12-23, url: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html"
+  checked: 2026-12-23
+  page: nvidia-jetson-orin
+  note: Two network ports
+
+- id: nvidia-jetson-agx-orin-64gb-kit
+  maker: nvidia
+  model: Jetson AGX Orin 64 GB kit
+  kind: gpu-module
+  does: For small vision-language policies on the robot
+  specs: {ram_gb: 64, ai_tops: 275, cores: 12, power_w: "15-60"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 3499, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-23
+  page: nvidia-jetson-orin
+
+- id: nvidia-jetson-agx-thor-kit
+  maker: nvidia
+  model: Jetson AGX Thor kit
+  kind: gpu-module
+  does: For large policies and humanoids
+  specs: {ram_gb: 128, cores: 14, power_w: "40-130"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 5499, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+  checked: 2026-12-23
+  page: nvidia-jetson-orin
+  note: NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins
+
+# ---- Raspberry Pi ----
+
+- id: raspberry-pi-5-4gb
+  maker: raspberry-pi
+  model: Raspberry Pi 5, 4 GB
+  kind: single-board-computer
+  does: Enough for servos, cameras and a link to a stronger PC
+  specs: {ram_gb: 4, cores: 4, clock_mhz: 2400, voltage_v: 5}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 110, as_of: 2026-12-23, url: "https://www.pishop.us/product/raspberry-pi-5-4gb/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
+  checked: 2026-12-23
+  page: raspberry-pi
+
+- id: raspberry-pi-5-8gb
+  maker: raspberry-pi
+  model: Raspberry Pi 5, 8 GB
+  kind: single-board-computer
+  does: Enough for ROS 2 with a lidar, SLAM and Nav2
+  specs: {ram_gb: 8, cores: 4, clock_mhz: 2400, voltage_v: 5}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 175, as_of: 2026-12-23, url: "https://www.pishop.us/product/raspberry-pi-5-8gb/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
+  checked: 2026-12-23
+  page: raspberry-pi
+
+- id: raspberry-pi-5-16gb
+  maker: raspberry-pi
+  model: Raspberry Pi 5, 16 GB
+  kind: single-board-computer
+  does: "Seldom worth its price: an Orin Nano Super kit costs about the same"
+  specs: {ram_gb: 16, cores: 4, clock_mhz: 2400, voltage_v: 5}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 385, as_of: 2026-12-23, url: "https://www.pishop.us/product/raspberry-pi-5-16gb/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
+  checked: 2026-12-23
+  page: raspberry-pi
+
+- id: raspberry-pi-zero-2-w
+  maker: raspberry-pi
+  model: Raspberry Pi Zero 2 W
+  kind: single-board-computer
+  does: A small Linux computer with Wi-Fi, for robots of a hand's size
+  specs: {}
+  interfaces: [wifi]
+  price: {usd: 17.25, as_of: 2026-12-23, url: "https://www.pishop.us/product/raspberry-pi-zero-2-w/", at: distributor}
+  docs: "https://www.pishop.us/product/raspberry-pi-zero-2-w/"
+  checked: 2026-12-23
+  page: raspberry-pi

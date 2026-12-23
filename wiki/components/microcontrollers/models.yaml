@@ -1,0 +1,218 @@
+# The microcontrollers and their boards, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds and the keys of `specs`.
+# After a change run tools/build_index.py: it writes these rows into the pages and into wiki/components/README.md.
+
+# ---- Arduino ----
+
+- id: arduino-mega-2560-rev3
+  maker: arduino
+  model: Mega 2560 Rev3 (A000067)
+  kind: board
+  does: An old 8-bit board with many 5 V pins, for stepper arms and servo-heavy hobby robots
+  specs: {cores: 1, clock_mhz: 16, sram_kb: 8, flash_kb: 256, gpio: 54, logic_v: 5, voltage_v: "7-12", mass_g: 37, size_mm: "101.5 x 53.3"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 49.9, as_of: 2026-11-27, url: "https://www.digikey.com/en/products/detail/arduino/A000067/2639006", at: distributor}
+  docs: "https://docs.arduino.cc/hardware/mega-2560/"
+  checked: 2026-11-27
+  page: arduino-mega-2560
+  note: Runs from 5 V over USB too
+
+# ---- Espressif ----
+
+- id: espressif-esp32-s3
+  maker: espressif
+  model: ESP32-S3
+  kind: chip
+  does: The usual chip for a small wireless robot, with Wi-Fi, Bluetooth LE and native USB
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, gpio: 45, logic_v: 3.3, voltage_v: "3.0-3.6"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth, sdio]
+  price:
+  docs: "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
+  checked: 2026-11-27
+  page: espressif-esp32-s3
+  note: Some variants have flash or PSRAM in the package
+
+- id: espressif-esp32-s3-devkitc-1-n32r16v
+  maker: espressif
+  model: ESP32-S3-DevKitC-1-N32R16V
+  kind: board
+  does: Espressif's own board for the ESP32-S3, with the most memory
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 32768, psram_mb: 16, gpio: 36, logic_v: 3.3, voltage_v: 5, size_mm: "62.74 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 19.95, as_of: 2026-11-27, url: "https://www.adafruit.com/product/5364", at: distributor}
+  docs: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html"
+  checked: 2026-11-27
+  page: espressif-esp32-s3
+  note: Three of the 36 pins serve the memory. It can be fed 3.3 V instead
+
+- id: espressif-esp32
+  maker: espressif
+  model: ESP32
+  kind: chip
+  does: The classic ESP32, for Bluetooth Classic, wired Ethernet or firmware written for it
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520}
+  interfaces: [uart, can, ethernet, wifi, bluetooth]
+  price:
+  docs: "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
+  checked: 2026-11-27
+  page: espressif-esp32-s3
+
+# ---- PJRC ----
+
+- id: pjrc-teensy-4-1
+  maker: pjrc
+  model: Teensy 4.1
+  kind: board
+  does: A very fast board for control loops, with three CAN controllers, Ethernet and four encoder inputs
+  specs: {cores: 1, clock_mhz: 600, sram_kb: 1024, flash_kb: 7936, gpio: 55, logic_v: 3.3, voltage_v: "3.6-5.5", size_mm: "60.96 x 17.78"}
+  interfaces: [uart, i2c, spi, can, usb, ethernet, sdio]
+  price: {usd: 31.5, as_of: 2026-11-27, url: "https://www.sparkfun.com/teensy-4-1.html", at: distributor}
+  docs: "https://www.pjrc.com/store/teensy41.html"
+  checked: 2026-11-27
+  page: pjrc-teensy-4-1
+  note: 8 MB of flash, of which programs may use the figure shown
+
+# ---- Raspberry Pi ----
+
+- id: raspberry-pi-rp2040
+  maker: raspberry-pi
+  model: RP2040
+  kind: chip
+  does: A cheap chip whose small state machines drive many servos and read encoders
+  specs: {cores: 2, clock_mhz: 133, sram_kb: 264, gpio: 30, logic_v: 3.3}
+  interfaces: [uart, i2c, spi, usb]
+  price:
+  docs: "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
+  checked: 2026-11-27
+  page: raspberry-pi-rp2040
+  note: No flash inside; it takes up to 16 MB beside it
+
+- id: raspberry-pi-pico
+  maker: raspberry-pi
+  model: Pico
+  kind: board
+  does: The small board of the RP2040, a servo and sensor helper for a Linux computer
+  specs: {cores: 2, clock_mhz: 133, sram_kb: 264, flash_kb: 2048, gpio: 26, logic_v: 3.3, voltage_v: "1.8-5.5", size_mm: "51 x 21 x 1"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 4, as_of: 2026-11-27, url: "https://www.adafruit.com/product/4864", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
+  checked: 2026-11-27
+  page: raspberry-pi-rp2040
+
+- id: raspberry-pi-pico-w
+  maker: raspberry-pi
+  model: Pico W
+  kind: board
+  does: The Pico with Wi-Fi and Bluetooth
+  specs: {}
+  interfaces: [uart, i2c, spi, usb, wifi, bluetooth]
+  price: {usd: 6, as_of: 2026-11-27, url: "https://www.raspberrypi.com/products/raspberry-pi-pico/", at: maker}
+  docs: "https://www.raspberrypi.com/products/raspberry-pi-pico/"
+  checked: 2026-11-27
+  page: raspberry-pi-rp2040
+
+- id: raspberry-pi-pico-2
+  maker: raspberry-pi
+  model: Pico 2
+  kind: board
+  does: The successor of the Pico, with the RP2350 chip
+  specs: {}
+  interfaces: []
+  price: {usd: 5, as_of: 2026-11-27, url: "https://www.raspberrypi.com/products/raspberry-pi-pico/", at: maker}
+  docs: "https://www.raspberrypi.com/products/raspberry-pi-pico/"
+  checked: 2026-11-27
+  page: raspberry-pi-rp2040
+  note: The price is the lowest of its versions
+
+# ---- ROBOTIS ----
+
+- id: robotis-opencr-1-0
+  maker: robotis
+  model: OpenCR 1.0
+  kind: robot-controller
+  does: The low-level board of TurtleBot3, with Dynamixel ports, an IMU and 12 V and 5 V outputs
+  specs: {cores: 1, clock_mhz: 216, flash_kb: 1024, gpio: 50, logic_v: 3.3, voltage_v: "5-24", mass_g: 60, size_mm: "105 x 75"}
+  interfaces: [uart, i2c, spi, can, usb, ttl-bus, rs485]
+  price: {usd: 247.14, as_of: 2026-11-27, url: "https://robotis.us/products/opencr1-0", at: maker}
+  docs: "https://docs.robotis.com/docs/parts/controller/opencr10/"
+  checked: 2026-11-27
+  page: robotis-opencr
+
+# ---- STMicroelectronics ----
+
+- id: stmicroelectronics-nucleo-f446re
+  maker: stmicroelectronics
+  model: NUCLEO-F446RE
+  kind: board
+  does: An STM32 board with two CAN controllers, encoder timers and a debugger
+  specs: {cores: 1, clock_mhz: 180, sram_kb: 128, flash_kb: 512, gpio: 50, logic_v: 3.3, voltage_v: 5}
+  interfaces: [uart, i2c, spi, can, usb]
+  price: {usd: 18.82, as_of: 2026-11-27, url: "https://www.digikey.com/en/products/detail/stmicroelectronics/NUCLEO-F446RE/5347712", at: distributor}
+  docs: "https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html"
+  figures_from: user
+  checked: 2026-11-27
+  page: st-nucleo-f446re
+  note: Runs from 3.3 V or 7-12 V too. The figures stand in the Zephyr documents
+
+# ---- Waveshare ----
+
+- id: waveshare-esp32-s3-touch-lcd-1-54
+  maker: waveshare
+  model: ESP32-S3-Touch-LCD-1.54 (33869)
+  kind: board-with-screen
+  does: A finished cube with a touch screen, microphones, a speaker and a battery, for faces and voice gadgets
+  specs: {screen_in: 1.54, resolution_px: "240 x 240", cores: 2, clock_mhz: 240, flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: 5, mass_g: 49, size_mm: "46 x 46 x 22.5"}
+  interfaces: [usb, i2c, uart, spi, wifi, bluetooth]
+  price: {usd: 18.99, as_of: 2026-12-24, url: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869", at: maker}
+  docs: "https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54"
+  checked: 2026-12-24
+  page: waveshare-esp32-s3-touch-lcd-1-54
+  note: Runs from its battery too. The shop does not say whether the mass counts the battery
+
+- id: waveshare-esp32-s3-touch-lcd-1-54-en
+  maker: waveshare
+  model: ESP32-S3-Touch-LCD-1.54-EN (33868)
+  kind: board-with-screen
+  does: The same cube without the battery
+  specs: {screen_in: 1.54, resolution_px: "240 x 240", cores: 2, clock_mhz: 240, flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: 5}
+  interfaces: [usb, i2c, uart, spi, wifi, bluetooth]
+  price: {usd: 16.99, as_of: 2026-12-24, url: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869", at: maker}
+  docs: "https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54"
+  checked: 2026-12-24
+  page: waveshare-esp32-s3-touch-lcd-1-54
+
+- id: waveshare-esp32-s3-lcd-1-54
+  maker: waveshare
+  model: ESP32-S3-LCD-1.54 (33867)
+  kind: board-with-screen
+  does: The same cube without touch
+  specs: {screen_in: 1.54, resolution_px: "240 x 240", cores: 2, clock_mhz: 240, flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: 5}
+  interfaces: [usb, i2c, uart, spi, wifi, bluetooth]
+  price: {usd: 15.99, as_of: 2026-12-24, url: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869", at: maker}
+  docs: "https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54"
+  checked: 2026-12-24
+  page: waveshare-esp32-s3-touch-lcd-1-54
+
+- id: waveshare-esp32-s3-lcd-1-54-en
+  maker: waveshare
+  model: ESP32-S3-LCD-1.54-EN (33866)
+  kind: board-with-screen
+  does: The same cube without touch and without the battery
+  specs: {screen_in: 1.54, resolution_px: "240 x 240", cores: 2, clock_mhz: 240, flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: 5}
+  interfaces: [usb, i2c, uart, spi, wifi, bluetooth]
+  price: {usd: 14.99, as_of: 2026-12-24, url: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869", at: maker}
+  docs: "https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54"
+  checked: 2026-12-24
+  page: waveshare-esp32-s3-touch-lcd-1-54
+
+- id: waveshare-esp32-c5-touch-lcd-1-54
+  maker: waveshare
+  model: ESP32-C5-Touch-LCD-1.54
+  kind: board-with-screen
+  does: Nearly the same cube with 5 GHz Wi-Fi 6, but no echo cancellation from Espressif
+  specs: {screen_in: 1.54, flash_kb: 32768}
+  interfaces: [usb, wifi, bluetooth]
+  price: {usd: 19.99, as_of: 2026-12-24, url: "https://www.waveshare.com/esp32-c5-touch-lcd-1.54.htm", at: maker}
+  docs: "https://www.waveshare.com/esp32-c5-touch-lcd-1.54.htm"
+  checked: 2026-12-24
+  page: waveshare-esp32-s3-touch-lcd-1-54
+  note: The price is the lowest of its versions

@@ -50,6 +50,10 @@ Two runs each, with four sessions side by side.
 | 2026-12-24 | the same | GPT-6 Luna, medium effort | 20, 18 | 20, 18 | 34, 29 |
 | 2026-12-24 | `aa428bc`, every page in its new folder | Claude Haiku 5.5 | 20, 20 | 20, 20 | 26, 33 |
 | 2026-12-24 | the same | GPT-6 Luna, medium effort | 20, 19 | 20, 20 | 28, 33 |
+| 2026-12-24 | the components' figures and prices in rows | Claude Haiku 5.5 | 19, 20 | 19, 20 | 28, 33 |
+| 2026-12-24 | the same, four runs | GPT-6 Luna, medium effort | 17, 18, 17, 17 | 18, 18, 19, 19 | 35, 45, 26, 23 |
+| 2026-12-24 | after the fix that these runs asked for | GPT-6 Luna, medium effort | 20, 19 | 20, 19 | 24, 30 |
+| 2026-12-24 | `aa428bc` again, at the same time, to compare | GPT-6 Luna, medium effort | 19, 18 | 20, 18 | 35, 23 |
 
 **What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's gets 18 to 20
 of 20. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an
@@ -71,6 +75,7 @@ improvement. What the test is good for is finding faults:
 - LVGL had no page, so a question about it ended at the list of software. Writing the page showed that LVGL's README lists Hindi,
   while its own documentation and an open report say otherwise.
 - The chip's page named the reason why a board with a joystick may not start, but not the way out.
+- The Jetson's price had moved into its row, and the date of the price rise no longer stood beside it. The row's note says it now.
 - What an ordinary WebSocket costs stood only in a table. The sentence below it says it too now.
 
 ## Add a question

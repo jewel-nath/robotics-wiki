@@ -1,18 +1,10 @@
 ---
 type: part
 name: RealSense D400 depth cameras
-summary: USB stereo cameras with an infrared projector that measure depth on their own chip - the D435i for bases and heads (0.3 to 3 m), the D405 for the wrist (7 to 50 cm), the D455 for distance (0.6 to 6 m) - at $325 to $499; the most used depth camera in open robots.
+summary: USB stereo cameras with an infrared projector that measure depth on their own chip - the D435i for bases and heads (0.3 to 3 m), the D405 for the wrist (7 to 50 cm), the D455 for distance (0.6 to 6 m); the most used depth camera in open robots.
 tags: [depth-vision]
 keywords: [realsense, intel, d435, d435i, d435if, d405, d455, d456, depth-camera, rgb-d, stereo, imu, librealsense, realsense-ros]
 kind: depth-camera
-maker: realsense
-model: D400 series
-specs: {range_m: "0.07-0.5 (D405), 0.3-3 (D435i), 0.6-6 (D455)", fov_deg: "87 x 58", depth_px: "1280 x 720", fps: 90, shutter: global, interface: "USB 3"}
-interfaces: [usb]
-cost: {usd: 399, qty: 1, as_of: 2026-12-23, source: "https://www.realsenseai.com/product-family/430-series/"}
-where_to_buy:
-  - {seller: RealSense, url: "https://www.realsenseai.com/product-family/430-series/", as_of: 2026-12-23}
-datasheet: "https://www.realsenseai.com/product-family/430-series/"
 alternatives: [orbbec-gemini-330, stereolabs-zed, luxonis-oak-d]
 evidence: researched
 last_verified: 2026-12-23
@@ -23,17 +15,30 @@ last_verified: 2026-12-23
 Two infrared cameras and a dot projector, with the depth worked out inside the camera, so it needs no graphics card. About one in six robots
 of this wiki uses one. RealSense used to be a part of Intel and is a company of its own now; old links to Intel's pages lead there.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Range (m) | Nearest (m) | View (°) | Pixels | Rate (Hz) | Bus or plug | Price | Read |
+|---|---|---|---|---|---|---|---|---|
+| D435i | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$399](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) |
+| D435 | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$375](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) |
+| D435if | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$425](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) |
+| D405 | 0.07-0.5 | 0.07 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$325](https://www.realsenseai.com/products/d405-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/products/d405-series/) |
+| D455 | 0.6-6 | — | 87 × 58 | 1280 × 720 | up to 90 | USB | [$499](https://www.realsenseai.com/product-family/450-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/450-series/) |
+<!-- models:end -->
+
 ## Which one
 
-| Model | Best range | Nearest | Depth view | Colour | IMU | Price |
-|---|---|---|---|---|---|---|
-| **D405**, for a wrist | 7 to 50 cm | 7 cm | 87 × 58° | from the depth camera, so it fits exactly | no | $325 [1] |
-| D435 | 0.3 to 3 m | 20 cm | 87 × 58° | rolling shutter | no | $375 [2] |
-| **D435i**, the usual one | 0.3 to 3 m | 20 cm | 87 × 58° | rolling shutter | yes | $399 [2] |
-| D435if | the same, better under lamps and sun | 20 cm | 87 × 58° | rolling shutter | yes | $425 [2] |
-| **D455**, for distance | 0.6 to 6 m | not given | 87 × 58° | global shutter, same view as the depth | yes | $499 [3] |
+| Model | Colour | IMU |
+|---|---|---|
+| **D405**, for a wrist | from the depth camera, so it fits exactly [1] | no |
+| D435 | rolling shutter [2] | no |
+| **D435i**, the usual one | rolling shutter [2] | yes |
+| D435if, better under lamps and sun | rolling shutter [2] | yes |
+| **D455**, for distance | global shutter, same view as the depth [3] | yes |
 
-All give up to 1280 × 720 depth pixels and up to 90 pictures a second. Error: under 2 % at 2 m for the D435 [2], 2 % at 50 cm for the D405 [1],
+The two depth cameras of the D435 family have a
+global shutter [2]. Error: under 2 % at 2 m for the D435 [2], 2 % at 50 cm for the D405 [1],
 under 2 % at 4 m for the D455 [3].
 
 ## Using it

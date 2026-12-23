@@ -149,6 +149,13 @@ robotis:
   country: South Korea
   last_checked: 2026-12-24
 
+seeed-studio:
+  name: Seeed Studio
+  website: "https://www.seeedstudio.com/"
+  shop: "https://www.seeedstudio.com/"
+  country:
+  last_checked: 2026-12-23
+
 slamtec:
   name: SLAMTEC
   website: "https://www.slamtec.com/en/"
@@ -190,6 +197,13 @@ towerpro:
   shop:
   country:
   last_checked: 2026-12-24
+
+unitree:
+  name: Unitree
+  website:
+  shop: "https://shop.unitree.com/"
+  country:
+  last_checked:
 
 waveshare:
   name: Waveshare

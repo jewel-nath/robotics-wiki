@@ -151,7 +151,7 @@ $10,000 a design, or you work with its agent and get a quote.
 
 | Board | AI and tools | Result | What a person did |
 |---|---|---|---|
-| USB audio interface: 4 layers, 100 × 100 mm, 377 parts [6] | Claude Fable 5.2, scripts in KiCad | **Measured.** Works with no change to the circuit; input noise −116.7 dBu, inside the simulated range. One supply reads 0.08 V outside its limits. About 20 hours of AI time, worth about $500 at list prices | wrote the brief and the rules, gave 18 short inputs, soldered 19 parts, measured |
+| USB audio interface: 4 layers, 100 × 100 mm, 377 parts [6] | Claude Fable 5.2, scripts in KiCad | **Measured.** Works with no change to the circuit; input noise −116.7 ± 0.3 dBu, simulated −116.7 to −115.3. One supply reads 0.08 V outside its limits. About 20 hours of AI time, worth about $500 at list prices | wrote the brief and the rules, gave 18 short inputs, soldered 19 parts, measured |
 | E-ink gadget: Raspberry Pi Pico type, four buttons [14] | Claude Fable 5, a KiCad MCP server | **Made.** Works, after wrong parts and much going back and forth. $450 for the AI, €130 for five assembled boards | asked again until it was right |
 | Stereo amplifier: 2 layers, 44 × 34 mm, 40 parts [8] | GPT-6 Astra, EasyEDA Pro and KiCad | **Made.** Played music at 9 and 12 V. Power, heat and distortion not measured | gave the speaker's impedance; the silkscreen needed work |
 | Linux computer: 8 layers [17] | Quilter, for the layout only | **Made** (maker). Started Linux on its first version; 38.5 hours of human work against 428 quoted | schematic, rules, floor plan, clean-up |

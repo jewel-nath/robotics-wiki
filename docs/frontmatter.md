@@ -47,7 +47,7 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `maker`, `year` | who made it, first public year |
 | `license` | `{hardware, software, docs}`, SPDX ids where they exist |
 | `links` | `{repo, docs, cad, paper, site}` |
-| `specs` | `{dof, payload_kg, reach_mm, mass_kg, size_mm, speed_mps, runtime_h}` |
+| `specs` | `{arms, dof, payload_kg, reach_mm, mass_kg, size_mm, speed_mps, runtime_h}`; `arms` is empty when it has none |
 | `stack` | `{actuators, mcu, compute, sensors, sim_models, ros2}`; part slugs where pages exist |
 | `cost` | `{type: bom \| kit \| retail, usd, as_of, source}` |
 | `build` | `{difficulty: 1–5, hours, print_hours}` |
@@ -80,7 +80,8 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 | `kind` | `tool`, `library`, `framework`, `policy`, `model`, `dataset` |
 | `area` | `cad`, `pcb`, `sim`, `ros2`, `firmware`, `perception`, `nav`, `manip`, `control`, `learning`, `video`, `docs` |
 | `support` | `first-class`, `documented` (tools only; see plan §7) |
-| `license` | SPDX id |
+| `license` | SPDX id of the code |
+| `weights_license` | models only: the terms of the trained weights in a few words, first of all whether a product may use them |
 | `links` | `{repo, docs, site}` |
 | `version` | `{tested, latest, as_of}` |
 | `platforms` | list: `windows`, `linux`, `macos` |

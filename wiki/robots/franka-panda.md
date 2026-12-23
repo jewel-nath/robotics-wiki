@@ -10,7 +10,7 @@ maker: Franka Emika, now Franka Robotics (Agile Robots)
 year: 2017
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/frankarobotics/franka_ros2", docs: "https://frankarobotics.github.io/docs", cad: , paper: "https://doi.org/10.1109/MRA.2021.3138382", site: "https://franka.de"}
-specs: {dof: 7, payload_kg: 3, reach_mm: 855, mass_kg: 17.8, size_mm: , speed_mps: 2, runtime_h: }
+specs: {arms: 1, dof: 7, payload_kg: 3, reach_mm: 855, mass_kg: 17.8, size_mm: , speed_mps: 2, runtime_h: }
 stack: {actuators: "7 joint drives with link-side torque sensors", mcu: , compute: "Franka Control unit (19-inch rack box); external Linux PC over Ethernet for the 1 kHz FCI", sensors: ["joint position sensing", "link-side joint torque sensors in all 7 axes"], sim_models: ["URDF/Xacro (franka_description: fer, fr3, fr3v2, fr3v2_1, fp3, fr3_duo)", "MJCF and MJX (MuJoCo Menagerie: franka_emika_panda, franka_fr3, franka_fr3_v2, franka_fr3_duo)", "Gazebo (franka_ros2 franka_gazebo)", "URDF and MJCF (robot_descriptions)"], ros2: community}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

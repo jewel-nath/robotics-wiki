@@ -7,7 +7,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 
 | You want | Open first |
 |---|---|
-| a robot to copy or compare: cost, size, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
+| a robot to copy or compare: arms, cost, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
 | to choose: an arm, an MCU, a simulator, SLAM, a planner, a policy | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
 | to make a circuit board, 3D model, drawing or simulation with AI | [wiki/design-with-ai/README.md](wiki/design-with-ai/README.md) |
 | one part, tool, library, policy, model or dataset | the lists of [parts](wiki/parts/README.md), [tools](wiki/tools/README.md), [software](wiki/software/README.md) and [learning](wiki/learning/README.md) |

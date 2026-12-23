@@ -7,6 +7,7 @@ kind: model
 area: learning
 support:
 license: Apache-2.0
+weights_license: "commercial use allowed for N1.7 (NVIDIA Open Model License); non-commercial only for N1.5 and N1.6"
 links: {repo: "https://github.com/NVIDIA/Isaac-GR00T", docs: "https://github.com/NVIDIA/Isaac-GR00T/tree/main/getting_started", site: "https://developer.nvidia.com/isaac/gr00t"}
 version: {tested: , latest: N1.7, as_of: 2026-11-25}
 platforms: [linux]

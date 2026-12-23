@@ -10,7 +10,7 @@ maker: Galaxea, Rainbow Robotics, Trossen Robotics, i2RT, Sunday Robotics and th
 year:
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: , site: }
-specs: {dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
+specs: {arms: 2, dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: , mcu: , compute: , sensors: [], sim_models: ["URDF and MuJoCo models, RB-Y1 only (RainbowRobotics/rby1-sdk)"], ros2: }
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

@@ -11,7 +11,7 @@ maker: Laurent Genoud (Show Robotics), Thailand
 year: 2026
 license: {hardware: CC-BY-NC-SA-4.0, software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/metrox-eth/moss", docs: "https://www.showrobotics.ai/moss/build/", cad: "https://github.com/metrox-eth/moss/releases/tag/v0.6-r92", paper: , site: "https://www.showrobotics.ai/moss/"}
-specs: {dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 0.32, runtime_h: }
+specs: {arms: 1, dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 0.32, runtime_h: }
 stack: {actuators: "2 x JGB37-520 12 V 90:1 gearmotors with Hall encoders on the tracks; 5 x ST3215 12 V bus servos in the arm; CF35-12 force-controlled gripper servo", mcu: [espressif-esp32-s3, "Adafruit QT Py ESP32-S3 with a Cytron MDD10A motor driver"], compute: "Jetson Orin Nano Super, or Raspberry Pi 5 with a Hailo AI HAT, or Orange Pi Zero 3W (experimental)", sensors: ["SLAMTEC RPLIDAR C1 2D lidar", "Intel RealSense D455 or Orbbec Gemini 2 depth camera", "USB wrist camera", "Hall encoders on the motors", "INA219 battery voltage sensor"], sim_models: ["MJCF (MOSS repo, simulation/mujoco; not calibrated)"], ros2: none}
 cost: {type: bom, usd: 1390, as_of: 2026-12-18, source: "https://github.com/metrox-eth/moss#build-options"}
 build: {difficulty: 3, hours: , print_hours: }

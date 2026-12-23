@@ -7,6 +7,7 @@ kind: model
 area: learning
 support:
 license: Apache-2.0
+weights_license: "Apache-2.0"
 links: {repo: "https://github.com/huggingface/lerobot", docs: "https://huggingface.co/docs/lerobot/smolvla", site: "https://huggingface.co/lerobot/smolvla_base"}
 version: {tested: , latest: smolvla_base, as_of: 2026-11-25}
 platforms: [linux, macos, windows]

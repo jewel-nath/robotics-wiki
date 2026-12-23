@@ -6,7 +6,8 @@ tags: []
 kind:              # tool | library | framework | policy | model | dataset
 area:              # cad | pcb | sim | ros2 | firmware | perception | nav | manip | control | learning | video | docs
 support:           # first-class | documented (tools only)
-license:
+license:           # of the code
+weights_license:   # models only: may a product use the trained weights? They often have other terms than the code
 links: {repo: , docs: , site: }
 version: {tested: , latest: , as_of: }
 platforms: []      # windows | linux | macos

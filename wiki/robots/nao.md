@@ -11,7 +11,7 @@ maker: Aldebaran (SoftBank Robotics 2015–2022; Maxtronics since 2025)
 year: 2008
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/ros-naoqi/naoqi_driver2", docs: "http://doc.aldebaran.com/2-8/family/nao_technical/index_dev_naov6.html", cad: , paper: , site: "https://maxtronics.com/en/nao"}
-specs: {dof: 25, payload_kg: , reach_mm: , mass_kg: 5.48, size_mm: , speed_mps: , runtime_h: 1.5}
+specs: {arms: 2, dof: 25, payload_kg: , reach_mm: , mass_kg: 5.48, size_mm: , speed_mps: , runtime_h: 1.5}
 stack: {actuators: "DC motors with reduction gears (five motor types)", mcu: , compute: "Intel Atom E3845 quad-core 1.91 GHz, 4 GB DDR3, 32 GB eMMC; NAOqi OS (Gentoo-based Linux)", sensors: ["two 5 MP cameras", "four microphones", "sonar", "IMU (gyroscope and accelerometer)", "force sensors in each foot", "tactile sensors on head, hands and feet"], sim_models: ["URDF/Xacro (ros-naoqi/nao_robot nao_description, ROS 1)", "meshes (ros-naoqi/nao_meshes2, CC-BY-NC-ND-4.0)"], ros2: community}
 cost: {type: retail, usd: 16990, as_of: 2026-11-18, source: "https://www.robotlab.com/store/nao-v6-standard-edition/"}
 build: {difficulty: , hours: , print_hours: }

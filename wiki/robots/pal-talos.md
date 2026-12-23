@@ -11,7 +11,7 @@ maker: PAL Robotics
 year: 2017
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/pal-robotics/talos_robot", docs: , cad: , paper: "https://doi.org/10.1109/HUMANOIDS.2017.8246947", site: "https://pal-robotics.com/robots/talos/"}
-specs: {dof: 32, payload_kg: 6, reach_mm: , mass_kg: 95, size_mm: , speed_mps: 0.83, runtime_h: 1.5}
+specs: {arms: 2, dof: 32, payload_kg: 6, reach_mm: , mass_kg: 95, size_mm: , speed_mps: 0.83, runtime_h: 1.5}
 stack: {actuators: "32 motorised joints, torque-controllable; joint torque sensors in all but the head, wrists and grippers", mcu: , compute: "onboard computers running Ubuntu LTS with a real-time OS", sensors: ["joint torque sensors", "force/torque sensors in wrists and ankles", "IMU", "high-resolution motor and joint encoders"], sim_models: ["URDF/Xacro and ros2_control (pal-robotics/talos_robot, ROS 2 Humble)", "Gazebo Classic (pal-robotics/talos_simulation, ROS 2 Humble)", "URDF and SRDF (stack-of-tasks/talos-data)", "MJCF (MuJoCo Menagerie pal_talos)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

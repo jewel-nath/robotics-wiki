@@ -7,6 +7,7 @@ kind: model
 area: perception
 support:
 license: LicenseRef-SAM-License
+weights_license: "Apache-2.0 for SAM and SAM 2; Meta's SAM License for SAM 3"
 links: {repo: "https://github.com/facebookresearch/sam3", docs: "https://github.com/facebookresearch/sam3#readme", site: "https://ai.meta.com/sam3"}
 version: {tested: , latest: 0.1.4, as_of: 2026-11-23}
 platforms: [linux]

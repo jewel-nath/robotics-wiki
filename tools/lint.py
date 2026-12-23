@@ -342,6 +342,21 @@ def check_links(report: Report) -> None:
                 report.error(where, "E007", f"no heading for '#{anchor}' in {file_part or path.name}")
 
 
+def check_ai_test(report: Report) -> None:
+    """The answers of the AI test must still stand on the pages they name."""
+    path = ROOT / "tools" / "ai-test" / "questions.yaml"
+    for question in load_yaml(path):
+        where = f"{rel(path)} [{question.get('id')}]"
+        missing = [page for page in question["pages"] if not (ROOT / page).exists()]
+        if missing:
+            report.error(where, "E016", f"page '{missing[0]}' does not exist")
+        elif question["pages"]:
+            text = "\n".join(read_text(ROOT / page) for page in question["pages"])
+            for pattern in question.get("proof") or question["must"]:
+                if not re.search(pattern, text, re.I):
+                    report.error(where, "E016", f"'{pattern}' is no longer on its pages: correct the answer")
+
+
 def check_generated(report: Report) -> None:
     try:
         stale = build_index.out_of_date()
@@ -365,6 +380,7 @@ def main() -> int:
     check_source_notes(report, schema, registry)
     check_skills(report, schema, registry)
     check_links(report)
+    check_ai_test(report)
     check_generated(report)
 
     for level, where, code, message in sorted(report.items, key=lambda item: (item[0] != "error", item[1], item[2])):

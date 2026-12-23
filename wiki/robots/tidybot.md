@@ -11,7 +11,7 @@ maker: Jimmy Wu and colleagues, Princeton University and Stanford University
 year: 2023
 license: {hardware: , software: MIT, docs: CC-BY-4.0}
 links: {repo: "https://github.com/jimmyyhwu/tidybot2", docs: "https://tidybot2.github.io/docs/", cad: "https://github.com/jimmyyhwu/tidybot2-resources", paper: "https://arxiv.org/abs/2412.10447", site: "https://tidybot2.github.io/"}
-specs: {dof: 16, payload_kg: , reach_mm: , mass_kg: 34, size_mm: "540 x 500 x 375", speed_mps: 1, runtime_h: 8}
+specs: {arms: 1, dof: 16, payload_kg: , reach_mm: , mass_kg: 34, size_mm: "540 x 500 x 375", speed_mps: 1, runtime_h: 8}
 stack: {actuators: "8 CTRE Kraken X60 motors in 4 SDS MK4 swerve modules used as powered casters (steer and drive per caster); Kinova Gen3 arm in the reference design", mcu: , compute: "onboard mini PC for real-time control (Intel NUC 7 or Beelink Mini S12 Pro used); CTRE CANivore USB-to-CAN adapter; GPU laptop for policy training and inference", sensors: ["CTRE CANcoder steering encoder per caster", "Logitech USB base camera", "Kinova Gen3 wrist camera"], sim_models: ["MJCF, base with Kinova Gen3 and Robotiq 2F-85 (tidybot2 models/)", "MJCF (MuJoCo Menagerie, stanford_tidybot)"], ros2: none}
 cost: {type: bom, usd: 5379.63, as_of: 2024-10-01, source: "https://tidybot2.github.io/docs/bom/"}
 build: {difficulty: 3, hours: 10, print_hours: }

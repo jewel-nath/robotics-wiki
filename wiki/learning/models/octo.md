@@ -7,6 +7,7 @@ kind: model
 area: learning
 support:
 license: MIT
+weights_license: "MIT"
 links: {repo: "https://github.com/octo-models/octo", docs: "https://github.com/octo-models/octo/tree/main/examples", site: "https://octo-models.github.io/"}
 version: {tested: , latest: v1.5, as_of: 2026-11-25}
 platforms: []

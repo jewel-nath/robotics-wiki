@@ -10,7 +10,7 @@ maker: KUKA
 year: 2013
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/lbr-stack/lbr_fri_ros2_stack", docs: "https://lbr-stack.readthedocs.io/en/latest", cad: , paper: , site: "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iiwa"}
-specs: {dof: 7, payload_kg: 14, reach_mm: 820, mass_kg: 29.9, size_mm: , speed_mps: , runtime_h: }
+specs: {arms: 1, dof: 7, payload_kg: 14, reach_mm: 820, mass_kg: 29.9, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "7 joints, each with an integrated joint torque sensor", mcu: , compute: "KUKA Sunrise Cabinet (quad-core, Sunrise.OS, Java); external PC over FRI for real-time control", sensors: ["joint position sensing", "joint torque sensors in all 7 axes"], sim_models: ["URDF/Xacro and Gazebo (lbr_fri_ros2_stack: iiwa7, iiwa14, med7, med14)", "URDF and SDF (Drake models repository, iiwa_description: iiwa 14 and dual iiwa 14)", "MJCF (MuJoCo Menagerie, kuka_iiwa_14, from Drake)", "URDF and MJCF (robot_descriptions: iiwa7, iiwa14)"], ros2: community}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

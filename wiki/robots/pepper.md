@@ -10,7 +10,7 @@ maker: Aldebaran for SoftBank Robotics (assets sold to Maxvision in 2025)
 year: 2014
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/ros-naoqi/naoqi_driver2", docs: "http://doc.aldebaran.com/2-5/family/pepper_technical/index_dev_pepper.html", cad: , paper: , site: "https://maxtronics.com/en/pepper"}
-specs: {dof: 20, payload_kg: , reach_mm: , mass_kg: 28, size_mm: "1200 x 485 x 425", speed_mps: 0.83, runtime_h: 12}
+specs: {arms: 2, dof: 20, payload_kg: , reach_mm: , mass_kg: 28, size_mm: "1200 x 485 x 425", speed_mps: 0.83, runtime_h: 12}
 stack: {actuators: "20 DC motors of six types (brushed coreless and brushless): 17 joints and 3 wheels", mcu: , compute: "Intel Atom E3845 quad-core 1.91 GHz, 4 GB DDR3 in the head; NAOqi OS", sensors: ["four microphones", "two RGB cameras", "3D depth sensor", "gyroscope", "touch sensors", "two sonars", "six lasers", "three bumpers"], sim_models: ["URDF/Xacro (ros-naoqi/pepper_robot pepper_description, ROS 1)", "URDF (robot_descriptions: pepper_description from jrl-umi3218)", "meshes (ros-naoqi/pepper_meshes2, CC-BY-NC-ND-4.0)"], ros2: community}
 cost: {type: retail, usd: 32000, as_of: 2026-11-18, source: "https://www.robotlab.com/store/pepper-robot-for-research"}
 build: {difficulty: , hours: , print_hours: }

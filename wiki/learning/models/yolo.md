@@ -7,6 +7,7 @@ kind: model
 area: perception
 support:
 license: AGPL-3.0-or-later
+weights_license: "AGPL-3.0, or a paid licence for closed products"
 links: {repo: "https://github.com/ultralytics/ultralytics", docs: "https://docs.ultralytics.com", site: "https://www.ultralytics.com"}
 version: {tested: , latest: 8.4.216, as_of: 2026-11-23}
 platforms: [linux, windows, macos]

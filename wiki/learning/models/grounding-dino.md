@@ -7,6 +7,7 @@ kind: model
 area: perception
 support:
 license: Apache-2.0
+weights_license: "Apache-2.0"
 links: {repo: "https://github.com/IDEA-Research/GroundingDINO", docs: "https://github.com/IDEA-Research/GroundingDINO#readme", site: }
 version: {tested: , latest: , as_of: 2026-11-23}
 platforms: [linux]

@@ -11,7 +11,7 @@ maker: Marc Duclusaud, Rhoban team (LaBRI, University of Bordeaux)
 year: 2026
 license: {hardware: CC-BY-NC-SA-4.0, software: GPL-3.0-or-later, docs: CC-BY-NC-SA-4.0}
 links: {repo: https://github.com/Rhoban/microban, docs: https://github.com/Rhoban/microban/tree/main/docs, cad: https://cad.onshape.com/documents/d424992a192a8ce34ffce163, paper: , site: }
-specs: {dof: 19, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
+specs: {arms: 2, dof: 19, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "19x Dynamixel XL330-M288-T serial-bus servos", mcu: , compute: "Raspberry Pi Zero 2 W with the Pollen RPI Robot HAT", sensors: ["IMU on the RPI Robot HAT (BMI088 driver)"], sim_models: ["MJCF (Microban repo, src/model/mjcf)", "URDF (Microban repo, src/model/urdf)"], ros2: none}
 cost: {type: bom, usd: 567, as_of: 2026-11-17, source: https://github.com/Rhoban/microban/blob/main/docs/bom.md}
 build: {difficulty: 3, hours: , print_hours: }

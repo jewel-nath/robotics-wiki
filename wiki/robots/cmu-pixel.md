@@ -11,7 +11,7 @@ maker: Carnegie Mellon University (Tao, Liu, Salakhutdinov and Pathak)
 year: 2026
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: "https://arxiv.org/abs/2611.03648", site: "https://pixel-robot.com/pixel/"}
-specs: {dof: 23, payload_kg: 3, reach_mm: , mass_kg: , size_mm: "455 x 535 footprint", speed_mps: , runtime_h: 2.5}
+specs: {arms: 2, dof: 23, payload_kg: 3, reach_mm: , mass_kg: , size_mm: "455 x 535 footprint", speed_mps: , runtime_h: 2.5}
 stack: {actuators: "4 SDS MK4n swerve modules (motors not named); Kraken X60 on the lift; MyActuator X10-100 torso pitch; 2 AgileX NERO 7-DoF arms; 4 DAMIAO DM-J4310-2EC (head yaw and pitch, one per gripper)", mcu: , compute: "Raspberry Pi 4 for base and lift; onboard GPU laptop, typically with an RTX 5090", sensors: ["3 x Arducam B0385 global-shutter cameras (head and wrists)", "RealSense D435 on the head", "Livox Mid-360 LiDAR with IMU on the base"], sim_models: [], ros2: }
 cost: {type: bom, usd: 15000, as_of: 2026-11-02, source: "https://arxiv.org/abs/2611.03648"}
 build: {difficulty: , hours: , print_hours: }

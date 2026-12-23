@@ -11,7 +11,7 @@ maker: "New York University, UC Berkeley and CUNY"
 year: 2026
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/YOR-robot/YOR", docs: "https://build.yourownrobot.ai/", cad: "https://yourownrobot.ai/#build", paper: "https://arxiv.org/abs/2602.11150", site: "https://yourownrobot.ai"}
-specs: {dof: 18, payload_kg: , reach_mm: , mass_kg: , size_mm: "430 x 345 footprint", speed_mps: , runtime_h: }
+specs: {arms: 2, dof: 18, payload_kg: , reach_mm: , mass_kg: , size_mm: "430 x 345 footprint", speed_mps: , runtime_h: }
 stack: {actuators: "REV NEO Vortex (drive) and NEO 550 (steer) in four REV 3 in MAXSwerve modules; FlexiSpot E6 desk column on a BTS7960; two AgileX PiPER arms; Dynamixel XL430 grippers", mcu: "Raspberry Pi Pico (lift)", compute: "Raspberry Pi 5 (16 GB); Jetson Orin NX for optional SLAM", sensors: ["two iPhones as wrist cameras", "ZED 2i head camera (optional)", "single-channel encoder on the lift"], sim_models: ["MuJoCo (YOR repository)"], ros2: }
 cost: {type: bom, usd: 9241.86, as_of: 2026-11-05, source: "https://docs.google.com/spreadsheets/d/1GDxBS6ucfL-fw-ZQtKJndYl2ijbO_JREO6FNqKc-5tE/edit?gid=0#gid=0"}
 build: {difficulty: 3, hours: , print_hours: }

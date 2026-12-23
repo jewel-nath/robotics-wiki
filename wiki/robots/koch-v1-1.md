@@ -10,7 +10,7 @@ maker: Alexander Koch; v1.1 by Jess Moss with Hugging Face
 year: 2024
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/jess-moss/koch-v1-1", docs: "https://huggingface.co/docs/lerobot/koch", cad: "https://github.com/jess-moss/koch-v1-1/tree/main/hardware", paper: , site: }
-specs: {dof: 6, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
+specs: {arms: 1, dof: 6, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "Dynamixel servos: follower 2 x XL430-W250-T and 4 x XL330-M288-T; leader 6 x XL330-M077-T", mcu: "none on the arm; one Waveshare serial bus servo driver board per arm", compute: "host PC over USB-C", sensors: ["servo encoders"], sim_models: ["MJCF (MuJoCo Menagerie, low_cost_robot_arm, from a community Koch v1.1 URDF)", "URDF and MJCF (original low_cost_robot repo, v1.0)"], ros2: none}
 cost: {type: bom, usd: 477, as_of: 2024-09-17, source: "https://github.com/jess-moss/koch-v1-1#sourcing-parts"}
 build: {difficulty: 2, hours: , print_hours: }

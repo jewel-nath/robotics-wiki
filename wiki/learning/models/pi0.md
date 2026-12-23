@@ -7,6 +7,7 @@ kind: model
 area: learning
 support:
 license: Apache-2.0
+weights_license: "Gemma Terms of Use; commercial use allowed, with conditions"
 links: {repo: "https://github.com/Physical-Intelligence/openpi", docs: "https://github.com/Physical-Intelligence/openpi/tree/main/docs", site: "https://www.pi.website/blog/openpi"}
 version: {tested: , latest: pi0.5, as_of: 2026-11-25}
 platforms: [linux]

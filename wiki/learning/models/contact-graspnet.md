@@ -7,6 +7,7 @@ kind: model
 area: manip
 support:
 license: LicenseRef-NVIDIA-Source-Code-License
+weights_license: "research and evaluation only for the code; the checkpoints carry no licence"
 links: {repo: "https://github.com/NVlabs/contact_graspnet", docs: "https://github.com/NVlabs/contact_graspnet/blob/main/README.md", site: "https://research.nvidia.com/publication/2021-03_contact-graspnet-efficient-6-dof-grasp-generation-cluttered-scenes"}
 version: {tested: , latest: , as_of: 2026-11-25}
 platforms: [linux]

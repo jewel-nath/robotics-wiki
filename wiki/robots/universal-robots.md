@@ -10,7 +10,7 @@ maker: Universal Robots (Teradyne Robotics)
 year: 2008
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver", docs: "https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/", cad: , paper: , site: "https://www.universal-robots.com"}
-specs: {dof: 6, payload_kg: 5, reach_mm: 850, mass_kg: 20.7, size_mm: , speed_mps: 4, runtime_h: }
+specs: {arms: 1, dof: 6, payload_kg: 5, reach_mm: 850, mass_kg: 20.7, size_mm: , speed_mps: 4, runtime_h: }
 stack: {actuators: "6 revolute joints, ±360° each", mcu: , compute: "UR control box (CB3, CB5 or Gen 7 controller); external Linux PC over Ethernet for ROS 2", sensors: ["joint encoders", "6-axis force/torque sensor at the tool flange (e-Series)"], sim_models: ["URDF/Xacro (Universal_Robots_ROS2_Description, all UR models)", "MJCF (MuJoCo Menagerie, universal_robots_ur5e and universal_robots_ur10e)", "URSim offline controller simulator (Docker images from UR)", "URDF and MJCF (robot_descriptions)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

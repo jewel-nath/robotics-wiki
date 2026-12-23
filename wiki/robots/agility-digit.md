@@ -11,7 +11,7 @@ maker: Agility Robotics (renamed Agility in 2026)
 year: 2019
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: , site: "https://www.agilityrobotics.com/solutions/digit-5"}
-specs: {dof: 20, payload_kg: 16, reach_mm: , mass_kg: 45, size_mm: , speed_mps: , runtime_h: }
+specs: {arms: 2, dof: 20, payload_kg: 16, reach_mm: , mass_kg: 45, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "20 motors (brushless DC with custom transmissions); passive shin and tarsus joints with leaf springs", mcu: , compute: "two Intel i7 CPUs; payload bay for a user computer such as an Intel NUC or NVIDIA Jetson", sensors: ["lidar", "four Intel RealSense depth cameras", "MEMS IMU", "absolute and incremental joint encoders"], sim_models: ["Agility simulator (proprietary)", "URDF (adubredu/DigitRobot.jl)", "MJCF (HumanoidBench, humanoid_bench/assets/digit)", "MJCF with a ROS 2 Humble wrapper (MindSpaceInc/Digit-MuJoCo-ROS2)"], ros2: none}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

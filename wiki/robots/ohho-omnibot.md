@@ -11,7 +11,7 @@ maker: OHHO ROBOTICS LTD
 year: 2026
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/ohho-robotics/ohho-omnibot", docs: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/docs/architecture.md", cad: , paper: , site: "https://ohho-robotics.com"}
-specs: {dof: 10, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 0.12, runtime_h: }
+specs: {arms: 1, dof: 10, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 0.12, runtime_h: }
 stack: {actuators: "4 mecanum wheels on geared DC motors with encoders (model not named); Feetech STS3215 servos in the SO-101 arm", mcu: "Yahboom ROS expansion board (STM32) with an MPU9250 IMU", compute: "Raspberry Pi 5 on the robot; optional GPU PC for learned policies", sensors: ["Orbbec Astra Pro RGB-D camera, facing backward", "4 OV9732 USB cameras around the base", "OV9732 wrist camera", "MPU9250 IMU", "wheel encoders"], sim_models: ["URDF/xacro (omnibot_description)", "Gazebo Harmonic worlds and Docker image (same repo)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

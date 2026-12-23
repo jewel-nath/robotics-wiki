@@ -1,0 +1,54 @@
+# Can an AI find the answer?
+
+Twenty questions that a builder would ask, for example "Which robots move on swerve modules?" or "May I sell a product with these
+weights?". Each has an answer that was checked on the pages. An AI agent gets a copy of the wiki and the questions, and nothing else. Two
+of the twenty have no answer in the wiki, because saying so is part of the test.
+
+## Run it
+
+It uses your own Claude Code or Codex, signed in, and counts against your plan. A run takes about half a minute.
+
+```bash
+uv run tools/ai-test/run.py claude --model claude-haiku-5-5
+```
+
+```bash
+uv run tools/ai-test/run.py codex --model gpt-6-luna --effort medium
+```
+
+- **Right:** the answer holds every pattern that [questions.yaml](questions.yaml) asks for. Read the ones marked wrong yourself: a
+  right answer in other words also happens. Then widen the pattern.
+- **Right page:** the file it names is one where the answer stands.
+- **Take a small model.** A large one finds everything, and shows no difference between a good wiki and a bad one.
+- **Run it twice.** The same model on the same files moves by one to three answers.
+- `--wiki FOLDER` asks another copy, such as an older one, to compare the two.
+
+**When to run it:** after a change to `AGENTS.md`, to the lists or to many pages. The lint checks on every push that the twenty answers
+still stand on their pages, so the test cannot grow old unnoticed.
+
+## Results
+
+Two runs each, with four sessions side by side.
+
+| Date | Wiki | Agent | Right, of 20 | From the right page | Seconds |
+|---|---|---|---|---|---|
+| 2026-12-23 | `29ad7aa`, before the pages and lists were made shorter | Claude Haiku 5.5 | 20, 19 | 19, 19 | 32, 30 |
+| 2026-12-23 | the same | GPT-6 Luna, medium effort | 18, 18 | 17, 18 | 29, 28 |
+| 2026-12-23 | after it | Claude Haiku 5.5 | 20, 20 | 20, 20 | 54, 33 |
+| 2026-12-23 | the same | GPT-6 Luna, medium effort | 20, 18 | 19, 17 | 31, 33 |
+
+**What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the change too. Two runs are too few
+to call the small differences an improvement. What the test is good for is finding faults:
+
+**What the test changed on its first day:**
+
+- The list of models showed the licence of the code alone. An AI could read that GR00T is free for a product, while the weights of its
+  older versions are not. The list now shows both.
+- The robot list did not say how many arms a robot has, and one model offered a one-armed robot as the cheapest with two. It has a column now.
+- The circuit board page gave a measured noise without the simulated one beside it, and the drawing skill did not say that a DXF holds no
+  thickness.
+
+## Add a question
+
+Take one that somebody really asked. Write it the way they said it, put the answer's patterns in `must` and its pages in `pages`, and
+run the lint. Keep the test at about twenty: take an easy one out for each new one.

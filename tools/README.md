@@ -4,8 +4,9 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 
 | Script | Does |
 |---|---|
-| [build_index.py](build_index.py) | Writes the generated sections: each wiki section's index table, the summary in `sources/README.md`, and `NOTICE` |
-| [lint.py](lint.py) | Checks frontmatter against [schema.yaml](schema.yaml), file names, links and anchors, the source registry, skills and their two-way links with the registry, and that generated sections are current |
+| [build_index.py](build_index.py) | Writes the generated sections: the table on the front page, each wiki section's tables, the list of skills, the summary in `sources/README.md`, and `NOTICE` |
+| [lint.py](lint.py) | Checks frontmatter against [schema.yaml](schema.yaml), each page's list of sources and its citations, file names, links and anchors, the source registry, skills and their two-way links with the registry, the answers of the AI test, and that generated sections are current |
+| [ai-test/](ai-test/README.md) | Asks an AI agent twenty builder's questions and marks its answers: can it find things in this wiki? |
 | [check_sources.py](check_sources.py) | Compares each registry entry with its GitHub upstream: new commits and releases, archived, moved, licence changes, no recent push. With `--pages`, checks each Robot Atlas page against its repo: moved, archived, licence, and a stale `maturity` |
 | [common.py](common.py) | Shared helpers for the scripts above |
 | `calc/` | Calculators: torque sizing, battery runtime, power budget, wire gauge (Phase 5) |
@@ -38,6 +39,7 @@ Each takes `--help`.
 - Python 3.10 or newer, standard library first; any other dependency goes in the script's
   `# /// script` block.
 - `--help` explains it; `--json` gives machine-readable output where that makes sense.
-- No network access unless the script says so. `check_sources.py` is the only one that goes
-  online; it reads a GitHub token from the `GITHUB_TOKEN` environment variable and never stores it.
+- No network access unless the script says so. Two go online: `check_sources.py`, which reads a GitHub
+  token from the `GITHUB_TOKEN` environment variable and never stores it, and `ai-test/run.py`, which
+  starts your own AI agent.
 - A script that writes files says so in its help, and writes only what it names.

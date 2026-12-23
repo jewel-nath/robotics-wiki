@@ -11,7 +11,7 @@ maker: Boston Dynamics
 year: 2013
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/osrf/drcsim", docs: , cad: , paper: , site: "https://bostondynamics.com/atlas"}
-specs: {dof: 28, payload_kg: , reach_mm: , mass_kg: 155, size_mm: , speed_mps: , runtime_h: }
+specs: {arms: 2, dof: 28, payload_kg: , reach_mm: , mass_kg: 155, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "28 hydraulic actuators fed by an onboard electric pump", mcu: , compute: "onboard real-time computer running Boston Dynamics' proprietary software; team computers off-board over a 10 Gbit/s fibre link", sensors: ["Carnegie Robotics sensor head: lidar and stereo cameras", "LVDT joint position sensors", "actuator pressure sensors for joint force"], sim_models: ["URDF/Xacro and Gazebo (osrf/drcsim atlas_description, Atlas v1 to v5, ROS 1)", "URDF (RobotLocomotion/models atlas, Drake)", "URDF (openai/roboschool atlas_description, Atlas v4)"], ros2: none}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }

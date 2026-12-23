@@ -169,7 +169,8 @@ category: arm            # arm | mobile-base | mobile-manipulator | humanoid | l
 openness: full           # full | partial | software-only | closed-reference
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: }
-specs: {dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed: , runtime_h: }
+drive: []                # how it moves: differential, omni, swerve, legs …
+specs: {arms: , dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: , mcu: , compute: , sensors: [], sim_models: [], ros2: }
 cost: {type: bom, usd: , as_of: , source: }   # type: bom | kit | retail
 build: {difficulty: , hours: , print_hours: }  # difficulty 1–5
@@ -630,7 +631,7 @@ answered most of it: the smallest Claude model, which had never seen the wiki, a
 | # | Step | Why | Done when | State |
 |---|---|---|---|---|
 | 1 | **Less to read:** delete `legacy/`, list each page's sources once, make `AGENTS.md` start with where to look, list the skills and how each robot moves | the test's searches landed in `legacy/`; a page gave its source list twice; a fifth of `AGENTS.md` was a status report; nothing listed the skills, or the robots by their drive | the folder is gone, the lint knows one list, and a new agent finds its page from the first screen | **done 2026-12-23:** a page is 15 % shorter (2,364 tokens on average, was 2,793), `AGENTS.md` 34 % (1,512, was 2,287), and `legacy/` took 72,000 with it |
-| 2 | **A fixed test:** 20 questions with checked answers, for Claude and for ChatGPT's Codex | without it, "better for AI" is an opinion | the questions, the answers and the results are in `tools/ai-test/`, and it runs after every large change | open |
+| 2 | **A fixed test:** 20 questions with checked answers, for Claude and for ChatGPT's Codex ([tools/ai-test](../tools/ai-test/README.md)) | without it, "better for AI" is an opinion | the questions, the answers and the results are in `tools/ai-test/`, and it runs after every large change | **done 2026-12-23:** the smallest models of both companies answer 18 to 20 of 20 in half a minute. The first runs found four gaps in the pages, all closed: the licence of a model's weights, the number of arms, a simulated value and the thickness missing from a DXF |
 | 3 | **A plugin** for Claude Code and Codex | the skills load only when somebody opens this folder | installed from this repository, a skill loads in a project somewhere else | open |
 | 4 | **A website** from the same files, on GitHub Pages | an AI in a browser finds pages by searching the web, not by cloning a repository | every page is there as HTML and as plain Markdown, with a search and a sitemap, and each push updates it | open. It goes online only on the maintainer's word, after a look at it on a computer |
 

@@ -11,7 +11,7 @@ maker: Trossen Robotics (Interbotix)
 year: 2019
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/Interbotix/interbotix_ros_rovers", docs: "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/", cad: , paper: "https://arxiv.org/abs/1906.08236", site: "https://www.trossenrobotics.com/"}
-specs: {dof: 11, payload_kg: 0.25, reach_mm: , mass_kg: , size_mm: , speed_mps: 0.46, runtime_h: }
+specs: {arms: 1, dof: 11, payload_kg: 0.25, reach_mm: , mass_kg: , size_mm: , speed_mps: 0.46, runtime_h: }
 stack: {actuators: "arm of DYNAMIXEL X-series servos (WidowX 250 6DOF: 7 x XM430-W350, 2 x XL430-W250); 2XL430-W250 camera pan-tilt; iRobot Create 3 two-wheel base (Yujin Kobuki on older units)", mcu: "iRobot Create 3 base controller; ROBOTIS U2D2 adapter for the servos", compute: "Intel NUC8i3BEH, Core i3, 8 GB RAM, 240 GB SSD", sensors: ["Intel RealSense D435 on a pan-tilt", "SLAMTEC RPLidar A2 (optional)", "Create 3 IMU, optical floor sensor, wheel encoders, cliff sensors, bumper and IR sensors"], sim_models: ["URDF/xacro (interbotix_xslocobot_descriptions)", "Gazebo Classic (interbotix_ros_rovers, humble branch)"], ros2: official}
 cost: {type: retail, usd: 6449.95, as_of: 2026-05-10, source: "https://www.trossenrobotics.com/"}
 build: {difficulty: , hours: , print_hours: }

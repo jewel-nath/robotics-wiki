@@ -7,6 +7,7 @@ kind: model
 area: perception
 support:
 license: LicenseRef-NVIDIA-Source-Code-License
+weights_license: "non-commercial research and evaluation only"
 links: {repo: "https://github.com/NVlabs/FoundationPose", docs: "https://nvidia-isaac-ros.github.io/v/release-4.6/repositories_and_packages/isaac_ros_pose_estimation/isaac_ros_foundationpose/index.html", site: "https://nvlabs.github.io/FoundationPose/"}
 version: {tested: , latest: , as_of: 2026-11-23}
 platforms: [linux]

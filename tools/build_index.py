@@ -126,17 +126,18 @@ def robots_index() -> str:
         [
             name_link(path, d, base),
             cell(d.get("category")),
-            cell(d.get("tier")),
-            cell(d.get("openness")),
+            cell(dig(d, "specs", "arms")),
             cell(dig(d, "specs", "dof")),
             cell(dig(d, "specs", "payload_kg")),
             cost_text(d.get("cost")),
+            cell(d.get("openness")),
+            cell(d.get("tier")),
             cell(d.get("evidence")),
             cell(d.get("last_verified")),
         ]
         for path, d in sorted(pages("robots"), key=by("category", "name"))
     ]
-    headers = ["Robot", "Category", "Tier", "Openness", "DOF", "Payload (kg)", "Cost (USD)", "Evidence", "Verified"]
+    headers = ["Robot", "Category", "Arms", "DOF", "Payload (kg)", "Cost (USD)", "Openness", "Tier", "Evidence", "Verified"]
     return f"### All robots\n\n{table(headers, rows)}\n\n### By how they move\n\n{drives_table(base)}"
 
 
@@ -177,6 +178,12 @@ def parts_index() -> str:
     return table(["Part", "Category", "Subcategory", "Interfaces", "Cost (USD)", "Used in", "Verified"], rows)
 
 
+def licence_text(data: dict) -> str:
+    """The code's licence, and the weights' own terms for a model."""
+    weights = data.get("weights_license")
+    return f"code {cell(data.get('license'))}; weights: {cell(weights)}" if weights else cell(data.get("license"))
+
+
 def tools_index(section: str) -> Callable[[], str]:
     def build() -> str:
         base = ROOT / "wiki" / section
@@ -186,7 +193,7 @@ def tools_index(section: str) -> Callable[[], str]:
                 cell(d.get("kind")),
                 cell(d.get("area")),
                 cell(d.get("support")),
-                cell(d.get("license")),
+                licence_text(d),
                 cell(dig(d, "version", "tested")),
                 cell(d.get("agent_access")),
                 cell(d.get("last_verified")),

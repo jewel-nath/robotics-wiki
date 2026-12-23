@@ -10,7 +10,7 @@ maker: Rethink Robotics
 year: 2015
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/RethinkRobotics/intera_sdk", docs: "https://rethinkrobotics.github.io/intera_sdk_docs/", cad: , paper: , site: }
-specs: {dof: 8, payload_kg: 4, reach_mm: 1260, mass_kg: 19, size_mm: , speed_mps: 1.5, runtime_h: }
+specs: {arms: 1, dof: 8, payload_kg: 4, reach_mm: 1260, mass_kg: 19, size_mm: , speed_mps: 1.5, runtime_h: }
 stack: {actuators: "series elastic actuators, 7 arm joints", mcu: , compute: "separate robot controller with I/O and fieldbus ports", sensors: ["head camera", "Cognex wrist camera with built-in light", "torque sensing in every joint"], sim_models: ["URDF (RethinkRobotics/sawyer_robot sawyer_description)", "Gazebo (RethinkRobotics/sawyer_simulator, ROS 1 Noetic)", "MJCF (MuJoCo Menagerie, rethink_robotics_sawyer)", "MJCF (robosuite Sawyer)", "MJCF (Meta-World Sawyer)"], ros2: none}
 cost: {type: retail, usd: 29000, as_of: 2015-03-19, source: "https://www.roboticstomorrow.com/news/2015/03/19/automate-2015--rethink-robotics-unveils-its-newest-smart-collaborative-robot-/5757/"}
 build: {difficulty: , hours: , print_hours: }

@@ -7,6 +7,7 @@ kind: model
 area: learning
 support:
 license: MIT
+weights_license: "tagged MIT, but bound by the Llama 2 Community License"
 links: {repo: "https://github.com/openvla/openvla", docs: "https://github.com/moojink/openvla-oft", site: "https://openvla.github.io/"}
 version: {tested: , latest: openvla-7b, as_of: 2026-11-25}
 platforms: []

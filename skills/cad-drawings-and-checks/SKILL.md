@@ -57,7 +57,7 @@ cad run known-cases.py && cad run plate-drawing.py
 |---|---|---|
 | A drawing | `cad run plate-drawing.py`, changed for your part | the PDF, as a picture |
 | A check before printing | `cad step dfm part.step --process printing --technology fdm --material petg` | walls, overhangs, sharp edges. It judges the part as it lies in the file; `--candidates` ranks other directions |
-| A check before laser cutting | `cad dxf dfm part.dxf --thickness 3 --kerf 0.2` | features narrower than the cut. Without `--kerf` the cut's width is not judged |
+| A check before laser cutting | `cad dxf dfm part.dxf --thickness 3 --kerf 0.2` | features narrower than the cut. Without `--kerf` the cut's width is not judged. **A DXF does not hold the thickness or the material,** so write both in the file's name and in the order |
 | A stress check | `cad step solve part.step` lists the faces; put them in a study like [cantilever-study.json](scripts/cantilever-study.json); add `--study study.json --out fea --json` | `result.json`: largest stress, bending, safety factor |
 
 Exit 0 means it passed, 1 failed, 2 a wrong command, and **3 "not checked", which is never a pass.**

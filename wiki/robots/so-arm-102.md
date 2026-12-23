@@ -10,7 +10,7 @@ maker: Robonine
 year: 2026
 license: {hardware: CERN-OHL-P-2.0, software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/roboninecom/SO-ARM102", docs: "https://github.com/roboninecom/SO-ARM102/tree/main/docs", cad: "https://github.com/roboninecom/SO-ARM102/tree/main/models/step", paper: , site: "https://robonine.com"}
-specs: {dof: 6, payload_kg: 0.3, reach_mm: 483, mass_kg: , size_mm: , speed_mps: , runtime_h: }
+specs: {arms: 1, dof: 6, payload_kg: 0.3, reach_mm: 483, mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "Feetech serial-bus servos: follower 2 x STS3250, 2 x STS3235, 2 x STS3215 (12 V); leader 6 x STS3215", mcu: "none on the arm; one Waveshare Bus Servo Adapter (USB to serial bus) per arm", compute: "host PC over USB", sensors: ["servo encoders", "OV2735 USB wrist camera"], sim_models: ["URDF/Xacro (SO-ARM102 repo, simulation/urdf)", "MJCF (SO-ARM102 repo)"], ros2: official}
 cost: {type: bom, usd: 388.4, as_of: 2026-11-17, source: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/bom.md"}
 build: {difficulty: 2, hours: , print_hours: 52.5}

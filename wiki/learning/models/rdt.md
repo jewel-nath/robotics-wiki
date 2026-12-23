@@ -7,6 +7,7 @@ kind: model
 area: learning
 support:
 license: MIT
+weights_license: "MIT for RDT-1B, Apache-2.0 for RDT2"
 links: {repo: "https://github.com/thu-ml/RoboticsDiffusionTransformer", docs: , site: "https://rdt-robotics.github.io/rdt-robotics/"}
 version: {tested: , latest: RDT2, as_of: 2026-11-25}
 platforms: [linux]

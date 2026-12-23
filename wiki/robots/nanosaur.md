@@ -3,7 +3,7 @@ type: robot
 name: NanoSaur
 summary: A palm-sized, fully printed tracked robot on an NVIDIA Jetson Nano for learning ROS 2 and Isaac ROS; its mecanum redesign runs in simulation only so far.
 tags: [jetson, ros2, isaac-ros, tracked, 3d-printed, docker, oled-eyes, education]
-category: mobile-base
+types: [mobile-robot]
 tier: A
 drive: [tracks]
 openness: full

@@ -3,7 +3,7 @@ type: robot
 name: Stanford TidyBot and TidyBot++
 summary: Holonomic mobile manipulator from Princeton and Stanford; TidyBot (2023) used LLMs to learn where a person puts things away, and TidyBot++ (2024) is an open powered-caster base with CAD, a BOM of about $5,400 without the arm, MIT code and a phone-teleoperation imitation-learning pipeline.
 tags: [mobile-manipulator, holonomic, powered-casters, swerve, kinova-gen3, imitation-learning, diffusion-policy, llm, mujoco, stanford, princeton]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [swerve]
 openness: partial

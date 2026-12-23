@@ -3,7 +3,7 @@ type: robot
 name: Wheeled robots with a lift, from their makers' pages (Galaxea R1, RB-Y1, Trossen Mobile AI, LinearBot, Memo)
 summary: Reference card for two-armed wheeled robots that raise their arms, known only from makers', sellers' and press pages; i2RT's LinearBot, Sunday's Memo and Cone-E use a straight lift, Galaxea's R1 and Rainbow's RB-Y1 fold a heavy torso, and Trossen's Mobile AI has an adjustable frame.
 tags: [lift, column, folding-torso, bimanual, leader-follower, commercial, galaxea-r1, rb-y1, trossen-mobile-ai, i2rt-linearbot, sunday-memo, cone-e]
-category: mobile-manipulator
+types: [mobile-manipulator, humanoid]
 tier: B
 openness: closed-reference
 maker: Galaxea, Rainbow Robotics, Trossen Robotics, i2RT, Sunday Robotics and the Cone-E authors

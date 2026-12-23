@@ -3,7 +3,7 @@ type: robot
 name: MIT Mini Cheetah
 summary: 9 kg quadruped from MIT's Biomimetic Robotics Lab built on low-cost, backdrivable actuators, the first four-legged robot to backflip; its MPC and whole-body control software and the motor driver design are open under MIT, the mechanical CAD is not.
 tags: [quadruped, mini-cheetah, mit, proprioceptive-actuator, planetary-gearbox, motor-driver, mpc, whole-body-control, backflip, cheetah-software]
-category: legged
+types: [robot-dog]
 tier: B
 drive: [legs]
 openness: partial

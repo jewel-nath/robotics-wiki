@@ -12,7 +12,7 @@ Start a project from **$ARGUMENTS**, as [projects/README.md](../../projects/READ
    `<parent>/<name>/`. With none, or with a parent inside the wiki, it goes in `projects/<name>/`;
    say so when you moved it there. Stop and tell the user if the project folder already exists.
 3. **Copy** everything in `templates/project/`, including `.gitignore` and `docs/`, to the folder.
-4. **Fill in** `PROJECT.md` from the description and this conversation: name, summary, category,
+4. **Fill in** `PROJECT.md` from the description and this conversation: name, summary, types,
    stage `idea`, visibility `private`. Leave anything unknown empty. Leave `wiki:` empty when the
    lookup in the template's `CLAUDE.md` finds this wiki from the new folder; otherwise set it to the
    relative path. Replace `<Project name>` in `CLAUDE.md` and `README.md`.

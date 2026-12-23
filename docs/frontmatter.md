@@ -4,7 +4,8 @@ Every wiki page, triage note, skill and project card starts with YAML frontmatte
 pages comparable and indexes generatable, so its fields and words are fixed here. The templates in
 [templates/](../templates/) carry these fields. The allowed values live in
 [tools/schema.yaml](../tools/schema.yaml), which `uv run tools/lint.py` enforces; change this page
-and the schema together.
+and the schema together. The fixed lists of words, with their shown names and their order, are in
+[tools/words.yaml](../tools/words.yaml) and nowhere else.
 
 ## Conventions
 
@@ -40,7 +41,7 @@ The lint checks the numbers, the links, the dates and that every citation has it
 
 | Field | Values |
 |---|---|
-| `category` | `arm`, `mobile-base`, `mobile-manipulator`, `humanoid`, `legged`, `social`, `gripper`, `other` |
+| `types` | list of one or two words from `robot_types` in [tools/words.yaml](../tools/words.yaml), the main one first. The robot lists show both, and the website's filter finds a robot by either |
 | `tier` | `A` (full profile), `B` (short card) |
 | `openness` | `full`, `partial`, `software-only`, `closed-reference` |
 | `drive` | list of `differential`, `skid-steer`, `omni`, `mecanum`, `swerve`, `ackermann`, `tracks`, `legs`, `flying`; empty when it stands still or nobody says how it moves. The Atlas's table "By how they move" is made from it |
@@ -165,7 +166,7 @@ top level, our own fields under `metadata`.
 |---|---|
 | `type` | `project` |
 | `name`, `summary` | text |
-| `category` | as for robots |
+| `types` | as for robots |
 | `stage` | `idea`, `requirements`, `design`, `build`, `bringup`, `learning`, `deployed`, `paused` |
 | `visibility` | `private`, `public` |
 | `repo` | remote URL |

@@ -1,8 +1,8 @@
 # Allowed frontmatter fields and values. docs/frontmatter.md explains them; tools/lint.py
-# enforces them from this file, so change both together.
+# enforces them from this file, so change both together. Where an enum is one word instead of a list,
+# it is the name of a list in tools/words.yaml.
 
 areas: &areas [cad, pcb, sim, ros2, firmware, perception, nav, manip, control, learning, video, docs]
-robot_categories: &robot_categories [arm, mobile-base, mobile-manipulator, humanoid, legged, social, gripper, other]
 
 common:
   # Every wiki page also ends with one numbered list under "## Sources"; the lint checks it.
@@ -22,9 +22,11 @@ sections:
 
 types:
   robot:
-    required: [category, tier, openness]
+    required: [types, tier, openness]
+    max_items: {types: 2}  # lists with a limit, and without the same word twice
+    renamed: {category: types}  # an old field, and the one that took its place
     enums:
-      category: *robot_categories
+      types: robot_types
       tier: [A, B]
       drive: [differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying]
       openness: [full, partial, software-only, closed-reference]

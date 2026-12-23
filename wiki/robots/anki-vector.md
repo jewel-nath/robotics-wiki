@@ -3,7 +3,7 @@ type: robot
 name: Vector (Anki, Digital Dream Labs)
 summary: Palm-sized tracked home robot with a lift, a screen face and a time-of-flight sensor, launched by Anki in 2018 and sold as Vector 2.0 by Digital Dream Labs; programmable through Anki's Apache-2.0 Python SDK and kept alive by the MIT wire-pod voice server.
 tags: [anki, digital-dream-labs, desk-robot, companion, screen-face, tracked, python-sdk, wire-pod, cloud-dependent, commercial]
-category: social
+types: [companion, mobile-robot]
 tier: B
 drive: [tracks]
 openness: software-only

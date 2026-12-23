@@ -3,7 +3,7 @@ type: robot
 name: Interbotix X-Series arms (ViperX 300 S, WidowX 250 S)
 summary: Trossen Robotics' Dynamixel research arms with BSD-licensed ROS drivers; the ViperX and WidowX are the follower and leader arms of ALOHA and the robot of BridgeData V2. Discontinued in 2025.
 tags: [dynamixel, viperx, widowx, aloha, bridgedata, trossen, interbotix, ros2, moveit, discontinued]
-category: arm
+types: [robot-arm]
 tier: B
 openness: software-only
 maker: Trossen Robotics

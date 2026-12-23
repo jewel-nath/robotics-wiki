@@ -3,7 +3,7 @@ type: robot
 name: InMoov
 summary: Life-size 3D-printed humanoid by sculptor Gaël Langevin, started in 2012, built from ABS parts that fit a 12 cm printer, hobby servos with tendon-driven fingers, Arduino Mega boards and the MyRobotLab software; its STL files are CC-BY-NC-3.0, so non-commercial only.
 tags: [3d-printed, life-size, hobby-servo, tendon-hand, arduino-mega, myrobotlab, non-commercial, maker, upper-body]
-category: humanoid
+types: [humanoid]
 tier: B
 openness: partial
 maker: Gaël Langevin

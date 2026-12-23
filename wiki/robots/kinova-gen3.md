@@ -3,7 +3,7 @@ type: robot
 name: Kinova Gen3, Gen3 lite and Gen2
 summary: Light seven- or six-axis research arm from Kinova with a torque sensor in every actuator, 1 kHz low-level control, an optional wrist depth camera and an official BSD-3 ROS 2 driver; the Gen3 lite is a smaller teaching arm and Gen2 (JACO, MICO) the older line.
 tags: [cobot, gen3, gen3-lite, jaco, torque-sensing, 7-dof, kortex, ros2, mujoco, commercial]
-category: arm
+types: [robot-arm]
 tier: B
 openness: software-only
 maker: Kinova

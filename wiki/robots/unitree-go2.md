@@ -3,7 +3,7 @@ type: robot
 name: Unitree Go1 and Go2
 summary: Unitree's low-cost quadrupeds and the common entry-level research platform; the Go2 EDU adds foot force sensors, a depth camera and an optional Orin compute module, with Unitree's own ROS 2 and SDK2 interfaces and MuJoCo and Isaac Lab models.
 tags: [quadruped, unitree, go1, go2, go2-edu, unitree-sdk2, ros2, lidar, mujoco, isaac-lab, commercial]
-category: legged
+types: [robot-dog]
 tier: B
 drive: [legs]
 openness: software-only

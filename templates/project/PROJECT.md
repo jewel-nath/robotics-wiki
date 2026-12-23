@@ -2,7 +2,7 @@
 type: project
 name:
 summary:
-category:          # arm | mobile-base | mobile-manipulator | humanoid | legged | social | gripper | other
+types: []          # one or two, the main one first: the words under robot_types in the wiki's tools/words.yaml
 stage: idea        # idea | requirements | design | build | bringup | learning | deployed | paused
 visibility: private
 repo:

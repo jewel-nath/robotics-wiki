@@ -3,7 +3,7 @@ type: robot
 name: Mobile ALOHA
 summary: Stanford's two-armed mobile manipulator, ALOHA's four arms on an AgileX Tracer base that the operator pushes from behind while both hands teleoperate; about $32,000 in parts, no lift, and ROS 1 code untouched since January 2024.
 tags: [mobile-manipulator, bimanual, teleoperation, whole-body, leader-follower, viperx, widowx, agilex-tracer, act, co-training, imitation-learning, stanford]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [differential]
 openness: partial

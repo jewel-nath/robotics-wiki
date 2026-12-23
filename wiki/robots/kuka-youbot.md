@@ -3,7 +3,7 @@ type: robot
 name: KUKA youBot
 summary: KUKA's omnidirectional teaching mobile manipulator from 2010, a mecanum-wheel base with a five-axis arm and two-finger gripper on EtherCAT; discontinued, but still a stock robot in Webots and in the Modern Robotics course's CoppeliaSim scenes.
 tags: [mobile-manipulator, mecanum, omnidirectional, 5-dof, ethercat, ros1, webots, coppeliasim, robocup, discontinued, kuka]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [mecanum]
 openness: software-only

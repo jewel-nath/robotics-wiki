@@ -3,7 +3,7 @@ type: robot
 name: YOR
 summary: Open two-armed mobile robot from NYU, UC Berkeley and CUNY, with four swerve modules, a standing-desk lift and two bought AgileX PiPER arms, about $9,242 in parts; MIT code and a step-by-step build guide, but no hardware licence stated.
 tags: [bimanual, swerve, maxswerve, lift, agilex-piper, nero, meta-quest, teleoperation, imitation-learning, slam]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [swerve]
 openness: partial

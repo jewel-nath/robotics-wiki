@@ -9,7 +9,7 @@ the generated sections. Errors exit 1; warnings, such as stale pages, do not.
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
 
-Allowed fields and values come from tools/schema.yaml.
+Allowed fields and values come from tools/schema.yaml, and the fixed lists of words from tools/words.yaml.
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ from common import (
     WIKI_SECTIONS,
     as_date,
     dig,
+    fixed_words,
     heading_slug,
     is_empty,
     iter_markdown,
@@ -75,6 +76,20 @@ def check_enum(report: Report, where: str, field: str, value, allowed: list) -> 
     for item in value if isinstance(value, list) else [value]:
         if not is_empty(item) and item not in allowed:
             report.error(where, "E003", f"'{field}' is '{item}'; allowed: {', '.join(map(str, allowed))}")
+
+
+def check_list(report: Report, where: str, field: str, value, most: int) -> None:
+    if is_empty(value):
+        return
+    if not isinstance(value, list) or any(is_empty(item) for item in value):
+        report.error(where, "E003", f"'{field}' must be a list of words, such as [one] or [one, two]")
+        return
+    if len(value) > most:
+        report.error(where, "E003", f"'{field}' has {len(value)} words; at most {most}")
+    for item in value:
+        if value.count(item) > 1:
+            report.error(where, "E003", f"'{field}' names '{item}' twice")
+            break
 
 
 def check_date(report: Report, where: str, field: str, value) -> dt.date | None:
@@ -141,7 +156,12 @@ def check_pages(report: Report, schema: dict) -> None:
                     report.error(where, "E002", f"'{field}' is empty")
             check_enum(report, where, "evidence", data.get("evidence"), schema["common"]["evidence"])
             for field, allowed in (rules.get("enums") or {}).items():
-                check_enum(report, where, field, data.get(field), allowed)
+                check_enum(report, where, field, data.get(field), list(fixed_words(allowed)) if isinstance(allowed, str) else allowed)
+            for field, most in (rules.get("max_items") or {}).items():
+                check_list(report, where, field, data.get(field), most)
+            for old, new in (rules.get("renamed") or {}).items():
+                if old in data:
+                    report.error(where, "E002", f"'{old}' is now '{new}': see docs/frontmatter.md")
             if "sources" in data:
                 report.error(where, "E002", "list the sources once, under '## Sources', not in the frontmatter")
             check_source_list(report, where, read_text(path))

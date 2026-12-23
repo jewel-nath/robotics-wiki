@@ -78,7 +78,7 @@ skills/  mcp/  sources/  tools/  templates/  projects/                   stay wh
 | `hand-gripper` | Hands & Grippers | 9 |
 | `mobile-robot` | Mobile Robots | 16 |
 | `mobile-manipulator` | Mobile Manipulators: wheels and arms | 25 |
-| `humanoid` | Humanoids | 22 |
+| `humanoid` | Humanoids | 24 |
 | `robot-dog` | Robot Dogs: four legs | 10 |
 | `other-walker` | Other Walkers: two or six legs | 4 |
 | `drone` | Drones | 1 |
@@ -258,6 +258,14 @@ The website's new look can be built after step 2, because its filters need the f
 
 The wiki's rules hold for all of it: a source and a date for every number, a maker's claim marked as one, our own words, and nothing private.
 
+## Decisions made on the way
+
+| Date | Decision |
+|---|---|
+| 2026-12-24 | The fixed lists of words stand in `tools/words.yaml`, each word once |
+| 2026-12-24 | The robots stay in one table, sorted by type and then by cost, because the website filters that table. A second table names every robot of a type |
+| 2026-12-24 | A section without a page is left off the website by rule, so `concepts/` and `playbooks/` come back with their first page |
+
 ## Appendix A: robots whose type changes
 
 | Robot | Main type | Second type |
@@ -270,6 +278,7 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | Sesame | `robot-dog` | `companion` |
 | Pixel, Reachy 2, ROBOTIS AI Worker | `humanoid` | `mobile-manipulator` |
 | Wheeled robots with a lift (Galaxea R1, RB-Y1 and others) | `mobile-manipulator` | `humanoid` |
+| MABEL, PR2 (added 2026-12-24: two arms and a moving head on a lifting torso) | `mobile-manipulator` | `humanoid` |
 | Fetch and Freight | `mobile-manipulator` | `mobile-robot` |
 | Pepper | `companion` | `humanoid` |
 | Vector | `companion` | `mobile-robot` |

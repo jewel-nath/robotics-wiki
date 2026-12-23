@@ -3,7 +3,7 @@ type: robot
 name: BCN3D Moveo
 summary: Fully printed 5-axis arm with a servo gripper, driven by stepper motors from 3D-printer electronics (Arduino Mega, RAMPS, Marlin); open SolidWorks, STL and BOM since 2016, dormant since then.
 tags: [3d-printed, stepper, nema17, nema23, arduino-mega, ramps, marlin, g-code, education, solidworks]
-category: arm
+types: [robot-arm]
 tier: B
 openness: full
 maker: BCN3D Technologies, with the Departament d'Ensenyament of the Generalitat de Catalunya

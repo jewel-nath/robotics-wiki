@@ -5,10 +5,11 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | Script | Does |
 |---|---|
 | [build_index.py](build_index.py) | Writes the generated sections: the table on the front page, each wiki section's tables, the list of skills, the summary in `sources/README.md`, and `NOTICE` |
-| [lint.py](lint.py) | Checks frontmatter against [schema.yaml](schema.yaml), each page's list of sources and its citations, file names, links and anchors, the source registry, skills and their two-way links with the registry, the answers of the AI test, and that generated sections are current |
+| [lint.py](lint.py) | Checks frontmatter against [schema.yaml](schema.yaml) and [words.yaml](words.yaml), each page's list of sources and its citations, file names, links and anchors, the source registry, skills and their two-way links with the registry, the answers of the AI test, and that generated sections are current |
 | [ai-test/](ai-test/README.md) | Asks an AI agent twenty builder's questions and marks its answers: can it find things in this wiki? |
 | [check_sources.py](check_sources.py) | Compares each registry entry with its GitHub upstream: new commits and releases, archived, moved, licence changes, no recent push. With `--pages`, checks each Robot Atlas page against its repo: moved, archived, licence, and a stale `maturity` |
 | [build_site.py](build_site.py) | Builds the website into `site/`, which git ignores, and checks every link in it: each page as HTML and as plain Markdown, a search, filters over the robots, a map for search engines, and a redirect at the old address of every page that moved. A section without a page stays out. `--serve` shows it on this computer. The look is in [site/](site/) |
+| [words.yaml](words.yaml) | The fixed lists of words for the page headers, such as the types of robots: each word with its shown name and its meaning, in the order of the lists |
 | [common.py](common.py) | Shared helpers for the scripts above |
 | [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website. A page moves again: change its new path here too, or the build fails |
 | `calc/` | Calculators: torque sizing, battery runtime, power budget, wire gauge (Phase 5) |

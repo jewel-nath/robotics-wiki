@@ -3,7 +3,7 @@ type: robot
 name: OpenBot
 summary: A $50 printed four-wheel body that turns an Android phone into the robot's brain, with an app for person following and learned driving; MIT-licensed throughout.
 tags: [smartphone, android, arduino, esp32, tt-motor, 3d-printed, tflite, imitation-learning]
-category: mobile-base
+types: [mobile-robot]
 tier: A
 drive: [skid-steer]
 openness: full

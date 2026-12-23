@@ -3,7 +3,7 @@ type: robot
 name: AgiBot X1 (Lingxi X1)
 summary: 1.3 m, 33 kg humanoid from AgiBot with 29 joint actuators and two grippers, published with STEP and SolidWorks files, drawings, BOM and assembly SOP but no hardware licence; its RL training and control code are open (BSD-3-Clause, Mulan PSL v2).
 tags: [humanoid, agibot, zhiyuan, x1, lingxi, powerflow, aimrt, step, solidworks, bom, reinforcement-learning, isaac-gym, mujoco, ros2]
-category: humanoid
+types: [humanoid]
 tier: B
 drive: [legs]
 openness: partial

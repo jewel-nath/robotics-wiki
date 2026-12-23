@@ -3,7 +3,7 @@ type: robot
 name: ALOHA and ALOHA 2
 summary: Bench rig for two-handed teleoperation, two WidowX leader arms and two ViperX followers with four cameras; the rig behind the ACT policy, reworked by Google DeepMind as ALOHA 2, $19,529 to $27,067 in parts, its code frozen since April 2024 and both arm models discontinued.
 tags: [bimanual, teleoperation, leader-follower, viperx, widowx, dynamixel, act, imitation-learning, data-collection, gravity-compensation, ros1, stanford, google-deepmind]
-category: arm
+types: [robot-arm]
 tier: B
 openness: partial
 maker: Tony Z. Zhao and colleagues, Stanford University; ALOHA 2 by Google DeepMind with Stanford and Hoku Labs

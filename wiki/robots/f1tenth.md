@@ -3,7 +3,7 @@ type: robot
 name: F1TENTH (RoboRacer)
 summary: A 1/10-scale autonomous race car built from an RC chassis, a lidar, a VESC and a Jetson; the shared platform behind the RoboRacer courses and races.
 tags: [ros2, ackermann, rc-car, vesc, jetson, lidar, autonomous-racing, traxxas, roboracer]
-category: mobile-base
+types: [mobile-robot]
 tier: A
 drive: [ackermann]
 openness: partial

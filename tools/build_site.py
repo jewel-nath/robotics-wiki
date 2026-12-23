@@ -33,7 +33,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from common import ROOT, cost_words, dig, heading_slug, is_empty, load_frontmatter, load_yaml, read_text, rel, strip_frontmatter, utf8_output, write_text
+from common import ROOT, cost_words, dig, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -388,7 +388,7 @@ def with_filters(body: str, pages: dict[str, Page]) -> str:
     for robot in robot_pages(pages):
         cost = robot.data.get("cost") or {}
         facts[posixpath.basename(robot.address)] = {
-            "category": robot.data.get("category"),
+            "types": robot.data.get("types") or [],
             "arms": str(dig(robot.data, "specs", "arms") or 0),
             "drive": robot.data.get("drive") or [],
             "open": robot.data.get("openness") == "full",
@@ -396,12 +396,15 @@ def with_filters(body: str, pages: dict[str, Page]) -> str:
             "build": cost.get("type") in ("bom", "kit"),
         }
 
-    def options(values: set[str]) -> str:
-        return "".join(f'<option value="{esc(value)}">{esc(value.replace("-", " "))}</option>' for value in sorted(values))
+    def options(names: dict[str, str]) -> str:
+        return "".join(f'<option value="{esc(value)}">{esc(name)}</option>' for value, name in names.items())
+
+    types = {word for robot in facts.values() for word in robot["types"]}
+    drives = {drive for robot in facts.values() for drive in robot["drive"]}
 
     form = template("filters.html").substitute(
-        kinds=options({robot["category"] for robot in facts.values()}),
-        drives=options({drive for robot in facts.values() for drive in robot["drive"]}),
+        types=options({word: about["name"] for word, about in fixed_words("robot_types").items() if word in types}),
+        drives=options({drive: drive.replace("-", " ") for drive in sorted(drives)}),
         robots=len(facts),
         facts=embedded(facts),
     )

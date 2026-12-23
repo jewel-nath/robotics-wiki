@@ -3,7 +3,7 @@ type: robot
 name: MABEL
 summary: Open 56-DoF mobile two-armed robot from NYU with a three-module swerve base, a desk-column lift, back-drivable arms and tendon hands, about $8,056 in parts for the cheapest build; its base firmware, print files and power design are not in the release.
 tags: [bimanual, swerve, lift, openarm, orca-hand, damiao, vision-pro, whole-body, teleoperation, mujoco, lerobot, tip-over]
-category: mobile-manipulator
+types: [mobile-manipulator, humanoid]
 tier: A
 drive: [swerve]
 openness: full

@@ -3,7 +3,7 @@ type: robot
 name: Blossom
 summary: Cornell's handcrafted soft social robot (Suguitan and Hoffman), a string-suspended head on five Dynamixel XL-320 servos inside a laser-cut wood frame with a knitted cover; MIT-licensed files and Python software, under USD 250 in parts, inactive since 2022.
 tags: [hri, soft-robot, tensile, handcrafted, laser-cut, dynamixel, xl-320, pypot, knitted, research-platform]
-category: social
+types: [companion]
 tier: B
 openness: full
 maker: Michael Suguitan and Guy Hoffman, Human-Robot Collaboration and Companionship Lab, Cornell

@@ -3,7 +3,7 @@ type: robot
 name: PAL Robotics TIAGo, TIAGo++ and TIAGo Pro
 summary: PAL Robotics' modular research mobile manipulator (2015) with a lifting torso, one or two 7-DoF arms and swappable grippers; common in European labs and RoboCup@Home, with official Apache-2.0 ROS 2 Humble packages, Gazebo and MuJoCo models; price on request today.
 tags: [single-arm, dual-arm, ros2, ros2-control, gazebo, mujoco, moveit, nav2, pal-robotics, robocup]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [differential, mecanum]
 openness: software-only

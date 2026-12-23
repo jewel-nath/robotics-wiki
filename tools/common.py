@@ -45,6 +45,11 @@ def load_yaml(path: Path):
     return yaml.safe_load(read_text(path))
 
 
+def fixed_words(name: str) -> dict[str, dict]:
+    """One list of tools/words.yaml in its order: word -> its shown `name` and what it is `about`."""
+    return load_yaml(ROOT / "tools" / "words.yaml")[name]
+
+
 def load_frontmatter(path: Path) -> tuple[dict | None, str | None]:
     """Return (data, None), or (None, what is wrong)."""
     match = _FRONTMATTER.match(read_text(path))

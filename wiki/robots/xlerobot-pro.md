@@ -3,7 +3,7 @@ type: robot
 name: XLeRobot-Pro
 summary: XLeRobot rebuilt by a university team with a Jetson Orin Nano Super on board, separate power outlets and stiffer arm prints, for $1,247 in parts, and with published measurements of power, holding strength, base acceleration and on-board learning that apply to any SO-101 robot.
 tags: [mobile-manipulator, bimanual, xlerobot, so-101, sts3215, omni-wheels, jetson-orin-nano, realsense, brownout, servo-limits, measured, act, smolvla, lerobot]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [omni]
 openness: full

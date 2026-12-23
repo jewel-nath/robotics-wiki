@@ -3,7 +3,7 @@ type: robot
 name: Haller
 summary: Two SO-101 arms driven from a Meta Quest browser, planned for a light three-wheel base with a Jetson and a 2D lidar. The base is not built, and the repository declares Apache-2.0 without holding a licence file; its tipping and power design notes are the useful part.
 tags: [bimanual, so-101, differential-drive, meta-quest, webxr, teleoperation, ros2, jetson-orin-nano, lerobot, act, mujoco, tipping, power-design]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [differential]
 openness: partial

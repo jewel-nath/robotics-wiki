@@ -1,0 +1,17 @@
+# The fixed lists of words for the page headers, each word in one place. tools/lint.py refuses a word that is not here;
+# tools/build_index.py and tools/build_site.py take the names and the order from here.
+#
+# One key for each list. In a list: the word as a header writes it, the name that readers see, and what it means.
+
+robot_types:  # `types` of a robot: one or two, the main one first
+  robot-arm: {name: Robot Arms, about: "one or two arms on a table or a stand"}
+  hand-gripper: {name: Hands & Grippers, about: "holds or turns things, alone or at the end of an arm"}
+  mobile-robot: {name: Mobile Robots, about: "drives on wheels or tracks"}
+  mobile-manipulator: {name: Mobile Manipulators, about: "wheels and arms"}
+  humanoid: {name: Humanoids, about: "human-like upper body, on legs, wheels or a stand"}
+  robot-dog: {name: Robot Dogs, about: "four legs"}
+  other-walker: {name: Other Walkers, about: "two or six legs, not human-like"}
+  drone: {name: Drones, about: "flies"}
+  companion: {name: Companions & Desk Pets, about: "made to talk, react or keep somebody company"}
+  water-robot: {name: Water Robots, about: "works on or under water"}
+  exoskeleton: {name: Exoskeletons, about: "worn on the body"}

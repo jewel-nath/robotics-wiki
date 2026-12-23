@@ -3,7 +3,7 @@ type: robot
 name: RUKA
 summary: Human-sized five-finger tendon hand from NYU, 11 Dynamixel servos in the forearm and learned controllers instead of joint encoders, about $1,300 in parts; code is MIT, but the CAD states no licence.
 tags: [dexterous-hand, five-finger, tendon-driven, dynamixel, 3d-printed, learned-control, manus-glove, mujoco]
-category: gripper
+types: [hand-gripper]
 tier: B
 openness: partial
 maker: New York University

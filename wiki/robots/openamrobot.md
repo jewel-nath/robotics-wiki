@@ -3,7 +3,7 @@ type: robot
 name: OpenAMRobot 2.0
 summary: Open two-armed mobile manipulator in development at Botshare, a sheet-steel base with a bought 350 mm lifting column and two OpenArm 2.0 arms; in November 2026 the lift and arms worked only in simulation, no 2.0 hardware was accepted, and only the older base had driven.
 tags: [mobile-manipulator, bimanual, lifting-column, hexalift, openarm, hub-motor, zltech, zlac8015d, differential-drive, sheet-metal, ros2, jazzy, nav2, moveit, micro-ros, in-development]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [differential]
 openness: partial

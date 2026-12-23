@@ -3,7 +3,7 @@ type: robot
 name: Yahboom MicroROS V2 and ESP32 MicroROS car
 summary: Yahboom's two ESP32-S3 teaching cars, which send lidar, IMU and odometry to a ROS 2 PC by micro-ROS over WiFi; worth reading for how each gets a 2.9 kB scan across, but the firmware is closed and only part of the code has a licence.
 tags: [yahboom, esp32-s3, micro-ros, wifi, lidar, ydlidar-t-mini-plus, orbbec-ms200, laserscan, qos, mtu, differential-drive, skid-steer, ros2-humble, kit, education]
-category: mobile-base
+types: [mobile-robot]
 tier: B
 drive: [differential, skid-steer]
 openness: closed-reference

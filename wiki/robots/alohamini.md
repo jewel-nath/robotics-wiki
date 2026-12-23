@@ -3,7 +3,7 @@ type: robot
 name: AlohaMini and AlohaMini2
 summary: Open two-armed mobile robot with a motorised lift on three servo-driven omni wheels, run through a LeRobot fork; AlohaMini1 (2025) carries SO-101 arms and AlohaMini2 (2026) larger AM-ARM200 arms, for about $600 and $950 in parts without leader arms.
 tags: [mobile-manipulator, bimanual, lift, rack-and-pinion, omni-wheels, holonomic, feetech, sts3215, sts3095, lerobot, 3d-printed, low-cost, so-101, am-arm200]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: A
 drive: [omni]
 openness: full

@@ -3,7 +3,7 @@ type: robot
 name: Pixel (Carnegie Mellon)
 summary: Wheeled two-armed research humanoid from Carnegie Mellon, designed together with its wearable data gear, controller and policy so that demonstrations recorded without the robot transfer to it; the authors claim under $15,000 to assemble, but no files had been released on 2026-11-04.
 tags: [humanoid, wheeled-humanoid, bimanual, mobile-manipulator, swerve, lift, desk-column, agilex-nero, whole-body-control, geometric-fabrics, imitation-learning, wearable-data-collection, cmu, unreleased]
-category: humanoid
+types: [humanoid, mobile-manipulator]
 tier: B
 drive: [swerve]
 openness: closed-reference

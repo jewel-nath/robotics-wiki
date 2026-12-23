@@ -3,7 +3,7 @@ type: robot
 name: Stanford Doggo
 summary: Eight-joint quasi-direct-drive quadruped from Stanford Student Robotics (ICRA 2019) that jumped 1.14 m, with Fusion 360 CAD, a BOM of about $2,970 and ODrive and Teensy code; its makers ended support in 2024 to build Pupper v3.
 tags: [quadruped, quasi-direct-drive, brushless, odrive, teensy, belt-drive, jumping, five-bar-leg, stanford]
-category: legged
+types: [robot-dog]
 tier: B
 drive: [legs]
 openness: partial

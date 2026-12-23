@@ -3,7 +3,7 @@ type: robot
 name: Petoi Nybble and Bittle
 summary: Palm-sized servo robot cat (Nybble) and dog (Bittle) kits from Petoi on the MIT-licensed OpenCat firmware; a cheap first step into legged gaits. The current kits are the Bittle X V2 and Nybble Q on Petoi's ESP32 BiBoard; the original NyBoard models are discontinued.
 tags: [quadruped, robot-pet, servo, kit, opencat, esp32, biboard, arduino, education, petoi]
-category: legged
+types: [robot-dog]
 tier: B
 drive: [legs]
 openness: partial

@@ -3,7 +3,7 @@ type: robot
 name: Bitcraze Crazyflie 2.x
 summary: Bitcraze's palm-sized open quadcopter (Crazyflie 2.1+ and 2.1 Brushless, with 2.0, 2.1 and 1.0 as history), with GPL firmware, published schematics and the Crazyswarm2 ROS 2 stack; the standard nano-drone for swarm and learning research.
 tags: [drone, quadcopter, nano-drone, swarm, stm32, nrf51, crazyswarm2, ros2, mujoco, bitcraze]
-category: other
+types: [drone]
 tier: B
 drive: [flying]
 openness: partial

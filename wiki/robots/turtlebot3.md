@@ -3,7 +3,7 @@ type: robot
 name: TurtleBot3
 summary: Small modular ROS 2 robot from ROBOTIS with Onshape CAD and an open controller board; the standard kit for learning SLAM and navigation on real hardware.
 tags: [ros2, differential-drive, dynamixel, opencr, raspberry-pi, lidar, slam, nav2, onshape, kit]
-category: mobile-base
+types: [mobile-robot]
 tier: A
 drive: [differential]
 openness: partial

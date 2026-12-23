@@ -3,7 +3,7 @@ type: robot
 name: Stanford Pupper v3
 summary: Twelve-joint brushless teaching quadruped from Stanford with a Raspberry Pi 5, a reinforcement-learning walking policy, ROS 2 Jazzy software and a public BOM of about $2,160; the CAD is shared on Onshape and Fusion 360 but no hardware licence was found.
 tags: [quadruped, brushless, raspberry-pi, ros2, reinforcement-learning, mujoco, education, companion, stanford]
-category: legged
+types: [robot-dog]
 tier: B
 drive: [legs]
 openness: partial

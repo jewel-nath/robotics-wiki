@@ -28,6 +28,7 @@ from common import (
     WIKI_SECTIONS,
     cost_words,
     dig,
+    fixed_words,
     load_frontmatter,
     load_yaml,
     page_slug,
@@ -116,12 +117,19 @@ def strings_in(value) -> set[str]:
     return {value.strip()} if isinstance(value, str) else set()
 
 
+def short_name(path: Path, data: dict) -> str:
+    """A page's name without what stands in brackets at its end."""
+    return re.sub(r"\s*\([^)]*\)$", "", str(data.get("name") or path.stem))
+
+
 def robots_index() -> str:
     base = ROOT / "wiki" / "robots"
+    names = {word: about["name"] for word, about in fixed_words("robot_types").items()}
+    robots = sorted(pages("robots"), key=type_then_cost(list(names)))
     rows = [
         [
             name_link(path, d, base),
-            cell(d.get("category")),
+            cell([names.get(word, word) for word in d.get("types") or []]),
             cell(dig(d, "specs", "arms")),
             cell(dig(d, "specs", "dof")),
             cell(dig(d, "specs", "payload_kg")),
@@ -131,23 +139,46 @@ def robots_index() -> str:
             cell(d.get("evidence")),
             cell(d.get("last_verified")),
         ]
-        for path, d in sorted(pages("robots"), key=cheapest_first)
+        for path, d in robots
     ]
-    headers = ["Robot", "Category", "Arms", "DOF", "Payload (kg)", "Cost", "Openness", "Tier", "Evidence", "Verified"]
-    return f"## All robots\n\n{table(headers, rows)}\n\n## By how they move\n\n{drives_table(base)}"
+    headers = ["Robot", "Type", "Arms", "DOF", "Payload (kg)", "Cost", "Openness", "Tier", "Evidence", "Verified"]
+    return (
+        f"## All robots\n\n{table(headers, rows)}\n\n"
+        f"## By type\n\n{types_table(robots, base)}\n\n"
+        f"## By how they move\n\n{drives_table(base)}"
+    )
 
 
-def cheapest_first(item: tuple[Path, dict]) -> tuple:
-    """Robots of one kind together, by what they cost; those without a known cost at the end, by name."""
-    data = item[1]
-    usd = dig(data, "cost", "usd")
-    return str(data.get("category")), usd is None, float(usd or 0), str(data.get("name")).lower()
+def type_then_cost(order: list[str]) -> Callable:
+    """Robots of one main type together, in the order of the list of types, by what they cost; those without a known cost at the
+    end, by name."""
+
+    def key(item: tuple[Path, dict]) -> tuple:
+        data = item[1]
+        main = (data.get("types") or [""])[0]
+        usd = dig(data, "cost", "usd")
+        return order.index(main) if main in order else len(order), usd is None, float(usd or 0), str(data.get("name")).lower()
+
+    return key
+
+
+def types_table(robots: list[tuple[Path, dict]], base: Path) -> str:
+    """One row per type that has a robot: those of which it is the main type, then those of which it is the second."""
+    rows = []
+    for word, about in fixed_words("robot_types").items():
+        main, second = (
+            [f"[{cell(short_name(path, d))}]({href(path, base)})" for path, d in robots if word in (d.get("types") or [])[place]]
+            for place in (slice(0, 1), slice(1, None))
+        )
+        if main or second:
+            rows.append([about["name"], about["about"], str(len(main) + len(second)), cell(main), cell(second)])
+    return table(["Type", "What it is", "Robots", "Main type", "Second type"], rows)
 
 
 def drives_table(base: Path) -> str:
     """One row per way of moving, with every robot whose page names it in `drive`."""
     robots = [
-        (d.get("drive") or [], re.sub(r"\s*\([^)]*\)$", "", str(d.get("name") or path.stem)), path)
+        (d.get("drive") or [], short_name(path, d), path)
         for path, d in sorted(pages("robots"), key=by("name"))
     ]
     rows = []
@@ -187,7 +218,7 @@ def components_index() -> str:
     users: dict[str, list[tuple[str, Path]]] = {}
     for path, d in pages("robots"):
         for slug in strings_in(d.get("stack")):
-            users.setdefault(slug, []).append((re.sub(r"\s*\([^)]*\)$", "", str(d.get("name") or path.stem)), path))
+            users.setdefault(slug, []).append((short_name(path, d), path))
     rows: dict[str, list[list[str]]] = {}
     for path, d in sorted(pages("components"), key=by("name")):
         used = ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(users.get(page_slug(path), [])))

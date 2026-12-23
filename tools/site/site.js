@@ -164,7 +164,7 @@ function robotFilters() {
     let shown = 0;
     for (const [row, robot] of rows) {
       const fits =
-        (!wanted.category || robot.category === wanted.category) &&
+        (!wanted.type || robot.types.includes(wanted.type)) &&
         (!wanted.arms || robot.arms.includes(wanted.arms)) &&
         (!wanted.drive || robot.drive.includes(wanted.drive)) &&
         (!wanted.max || (robot.usd !== null && robot.usd <= Number(wanted.max))) &&

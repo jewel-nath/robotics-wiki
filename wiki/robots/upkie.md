@@ -3,7 +3,7 @@ type: robot
 name: Upkie
 summary: Open wheeled biped on mjbots actuators and a Raspberry Pi, with FreeCAD parts and one Python API for simulation and the real robot; Cookie is a community redesign.
 tags: [wheeled-biped, wheel-legged, mjbots, qdd100, moteus, raspberry-pi, gymnasium, pybullet, freecad, 3d-printed]
-category: legged
+types: [other-walker, mobile-robot]
 tier: A
 drive: [legs]
 openness: full

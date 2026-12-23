@@ -3,7 +3,7 @@ type: robot
 name: OHHO OmniBot
 summary: ROS 2 Jazzy mobile manipulator from OHHO Robotics, one SO-101 arm on a bought mecanum chassis with a Raspberry Pi 5. A complete open software stack with careful safety gates, but navigation and learned policies have run only in simulation, partly on a sensor the real robot does not carry.
 tags: [mecanum, holonomic, ros2, jazzy, nav2, slam-toolbox, moveit2, so-101, yahboom, raspberry-pi-5, gazebo, docker, vla, smolvla, openvla]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [mecanum]
 openness: software-only

@@ -3,7 +3,7 @@ type: robot
 name: ANYmal B, C, D and X
 summary: Industrial quadruped from ANYbotics, the anchor of legged research at ETH Zurich and a standard legged-RL baseline in legged_gym and Isaac Lab; later sold as the ANYmal D inspection robot and the explosion-proof ANYmal X.
 tags: [quadruped, anymal-b, anymal-c, anymal-d, anymal-x, anydrive, legged-gym, isaac-lab, mujoco, eth-zurich, inspection, commercial]
-category: legged
+types: [robot-dog]
 tier: B
 drive: [legs]
 openness: software-only

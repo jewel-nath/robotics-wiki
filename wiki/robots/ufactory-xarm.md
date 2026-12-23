@@ -3,7 +3,7 @@ type: robot
 name: UFACTORY xArm and Lite 6
 summary: Low-cost cobot line from UFACTORY (2018) with 5-, 6- and 7-axis xArms, the 850 and the small Lite 6, sold with public shop prices; BSD-3 Python SDK and ROS 2 driver, and MuJoCo models of the xArm7 and Lite 6.
 tags: [cobot, xarm, lite-6, low-cost, ros2, moveit, mujoco, python-sdk, commercial]
-category: arm
+types: [robot-arm]
 tier: B
 openness: software-only
 maker: UFACTORY

@@ -3,7 +3,7 @@ type: robot
 name: Poppy Humanoid
 summary: 3D-printed 84 cm, 3.5 kg humanoid from Inria's Flowers lab with 25 Dynamixel servos, a Raspberry Pi and the Python library pypot; CC-BY-SA-4.0 hardware (SolidWorks, STEP, STL) and GPL-3.0 software. Dormant since 2021-22, with its websites offline; Poppy Torso and the Ergo Jr arm share the project.
 tags: [3d-printed, dynamixel, pypot, python, raspberry-pi, education, inria, poppy-torso, poppy-ergo-jr, dormant]
-category: humanoid
+types: [humanoid]
 tier: B
 drive: [legs]
 openness: full

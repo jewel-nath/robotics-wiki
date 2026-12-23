@@ -3,7 +3,7 @@ type: robot
 name: ROSMO
 summary: A 100 x 80 mm teaching robot whose circuit board is also its chassis, with N20 motors and an ESP32-S3 on micro-ROS over WiFi; it needs no soldering or 3D printer and is clearly licensed, but it comes with no ROS 2 model or settings of its own.
 tags: [esp32-s3, micro-ros, wifi, n20, skid-steer, pcb-chassis, kicad, lidar, ld19, udp, linorobot2, microblocks, education]
-category: mobile-base
+types: [mobile-robot]
 tier: B
 drive: [skid-steer]
 openness: full

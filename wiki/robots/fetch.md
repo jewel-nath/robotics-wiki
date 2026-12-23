@@ -3,7 +3,7 @@ type: robot
 name: Fetch Robotics Fetch and Freight
 summary: Fetch Robotics' single-arm research mobile manipulator (2015) and its Freight base, long a standard ROS 1 platform and the robot of Habitat 2.0; no longer sold or supported by Zebra Technologies since 2024, with BSD and Apache ROS 1 packages and a non-commercial description.
 tags: [single-arm, ros1, differential-drive, fetch-robotics, zebra, discontinued, gazebo, moveit, habitat]
-category: mobile-manipulator
+types: [mobile-manipulator, mobile-robot]
 tier: B
 drive: [differential]
 openness: software-only

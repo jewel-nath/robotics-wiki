@@ -3,7 +3,7 @@ type: robot
 name: Nori A3
 summary: Two-armed wheeled home robot sold assembled for $1,688, with both arms on one desk-type lifting column, Feetech servos and a Raspberry Pi 5; SDK, protocol and robot model are open, the mechanical design is closed, and Nori publishes no measured performance.
 tags: [mobile-manipulator, bimanual, lifting-column, desk-column, differential-drive, feetech, sts3215, sts3250, sts3095, servo-protection, webrtc, lerobot, home-robot]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [differential]
 openness: software-only

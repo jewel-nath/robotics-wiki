@@ -3,7 +3,7 @@ type: robot
 name: Interbotix LoCoBot
 summary: Trossen Robotics' ready-built ROS mobile manipulator for teaching and research, with a Create 3 or Kobuki base, an Intel NUC, a depth camera, an optional lidar and a small Dynamixel arm. Open software, closed hardware, and apparently no longer sold.
 tags: [trossen, interbotix, locobot, create3, kobuki, dynamixel, widowx, pincherx, pyrobot, nav2, moveit, realsense, rplidar]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [differential]
 openness: software-only

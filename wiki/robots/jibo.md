@@ -3,7 +3,7 @@ type: robot
 name: Jibo
 summary: Cynthia Breazeal's countertop social robot (Jibo Inc., 2017), a three-section body turned by three motors with a screen face; a landmark for expressive motion, it lost its cloud in 2019, its assets passed to NTT Disruption in 2020, and a community MIT-licensed server project tries to revive it.
 tags: [social-robot, companion, expressive-motion, screen-face, cloud-dependent, discontinued, commercial, mit-media-lab]
-category: social
+types: [companion]
 tier: B
 openness: closed-reference
 maker: Jibo Inc. (assets to SQN Venture Partners in 2018, NTT Disruption in 2020)

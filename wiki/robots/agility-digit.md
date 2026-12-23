@@ -3,7 +3,7 @@ type: robot
 name: Agility Digit
 summary: Agility's bipedal humanoid with Cassie-style spring legs, used in humanoid reinforcement-learning papers and in warehouse tote handling (Digit 4, Digit 5); closed hardware and software, community models only, sold to businesses outright or as a service.
 tags: [humanoid, biped, digit, agility-robotics, warehouse, raas, reinforcement-learning, commercial]
-category: humanoid
+types: [humanoid]
 tier: B
 drive: [legs]
 openness: closed-reference

@@ -3,7 +3,7 @@ type: robot
 name: Unitree H1 and H1-2
 summary: Full-size 1.8 m, 47 kg electric humanoid from Unitree with knee joints of about 360 N·m, a common body in whole-body teleoperation and RL papers; the H1-2 adds ankle roll and 7-DoF arms. SDK headers, ROS 2 messages and models are BSD-3.
 tags: [humanoid, unitree, h1, h1-2, unitree-sdk2, ros2, dds, mujoco, isaac-gym, reinforcement-learning, teleoperation, commercial]
-category: humanoid
+types: [humanoid]
 tier: B
 drive: [legs]
 openness: software-only

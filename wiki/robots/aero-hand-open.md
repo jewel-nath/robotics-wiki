@@ -3,7 +3,7 @@ type: robot
 name: Aero Hand Open
 summary: Printable five-finger tendon-driven hand, 7 servos for 16 joints, about $316 in parts, with a MuJoCo model tuned for sim-to-real RL; design files are non-commercial (CC BY-NC-SA).
 tags: [dexterous-hand, tendon-driven, feetech, esp32, 3d-printed, mujoco, sim-to-real, non-commercial]
-category: gripper
+types: [hand-gripper]
 tier: A
 openness: full
 maker: Chestnut Robotics (formerly TetherIA)

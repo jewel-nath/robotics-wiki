@@ -3,7 +3,7 @@ type: robot
 name: NAO
 summary: Aldebaran's 58 cm, 25-DoF humanoid (NAO V6 since 2018), for years the RoboCup Standard Platform League robot and a common education and HRI platform; Aldebaran's assets passed to Maxvision (Maxtronics) in 2025, resellers still list NAO V6, and ROS 2 support is community-maintained.
 tags: [humanoid, small-humanoid, robocup, spl, education, hri, naoqi, ros2, aldebaran, softbank-robotics]
-category: humanoid
+types: [humanoid]
 tier: B
 drive: [legs]
 openness: software-only

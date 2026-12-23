@@ -3,7 +3,7 @@ type: robot
 name:
 summary:
 tags: []
-category:          # arm | mobile-base | mobile-manipulator | humanoid | legged | social | gripper | other
+types: []          # one or two, the main one first: the words under robot_types in tools/words.yaml
 tier:              # A | B
 drive: []          # how it moves: differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying; empty if it stands
 openness:          # full | partial | software-only | closed-reference

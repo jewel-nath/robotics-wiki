@@ -3,7 +3,7 @@ type: robot
 name: Unitree G1
 summary: 1.32 m, 35 kg research humanoid from Unitree with 23 to 43 DoF; the EDU editions open the SDK, and Unitree publishes BSD-3 SDK headers, ROS 2 messages, URDF/MJCF models, RL and teleop code.
 tags: [humanoid, unitree, g1, g1-edu, unitree-sdk2, ros2, dds, mujoco, isaac-gym, reinforcement-learning, teleoperation, commercial]
-category: humanoid
+types: [humanoid]
 tier: B
 drive: [legs]
 openness: software-only

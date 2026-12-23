@@ -3,7 +3,7 @@ type: robot
 name: Hello Robot Stretch (RE1, Stretch 2, Stretch 3, Stretch 4)
 summary: Hello Robot's light home mobile manipulator with a lift and a telescoping arm on a small base (Stretch 3, 24.5 kg, $24,950 in 2024), a popular home-robotics research platform with open ROS 2 and Python software, GPL firmware, Apache accessory CAD and non-commercial robot-part CAD; Stretch 4 now replaces it on sale.
 tags: [telescoping-arm, home-robot, assistive, ros2, python, mujoco, dynamixel, hello-robot]
-category: mobile-manipulator
+types: [mobile-manipulator]
 tier: B
 drive: [differential, omni]
 openness: partial

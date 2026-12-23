@@ -3,7 +3,7 @@ type: robot
 name: Stack-chan
 summary: Palm-sized M5Stack companion robot that nods and turns its screen face on two servos; Apache-2.0 case, servo board and JavaScript firmware, also sold assembled by M5Stack.
 tags: [m5stack, esp32, pan-tilt, desk-robot, moddable, javascript, kawaii, 3d-printed]
-category: social
+types: [companion]
 tier: A
 openness: full
 maker: Shinya Ishikawa (meganetaaan) and the Stack-chan community

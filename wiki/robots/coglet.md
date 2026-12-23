@@ -3,7 +3,7 @@ type: robot
 name: Coglet
 summary: Will Cogley's nine-servo animatronic desk companion with a camera in its eye, voice AI and a dual-MCU board; printable and sold as kits, under a non-commercial licence.
 tags: [animatronic, desk-robot, esp32-s3, rp2040, pca9685, face-tracking, voice-assistant, xiaozhi, 3d-printed, non-commercial]
-category: social
+types: [companion]
 tier: A
 openness: partial
 maker: Will Cogley / NMRobotics Ltd

@@ -1,0 +1,325 @@
+# Robotics Wiki: restructure plan
+
+**State:** names and groups approved by the owner on 2026-12-24. Nothing is moved yet. The website's new look gets a plan of its own, after
+its mockups are confirmed.
+
+**Goal:** somebody who starts a robot finds the right robot to copy, the right component with its price and shop, the tools for the job, and
+the AI helpers that make it easier, each in one place.
+
+## What is wrong today
+
+| Found on 2026-12-24 | Effect |
+|---|---|
+| "Design with AI", "Parts", "Tools" and "Learning" do not say what is inside | visitors guess |
+| Two folders for one thing: `wiki/tools/` (20 pages) and `wiki/software/` (52) both hold programs | ROS 2 is in one, its packages in the other |
+| 29 part pages; none on power, communication, displays or mechanics | a builder finds a motor, but no battery |
+| A maker is free text, such as "TowerPro and many others" | nobody can ask for "motors from Waveshare" |
+| 1,839 different tags, 1,329 of them used once | tags cannot filter anything |
+| 76 rows of AI tools inside four long pages | no list of MCP servers or skill sets |
+| No page for FreeCAD, KiCad, Fusion, Onshape, EasyEDA or a slicer | the main design programs are missing |
+| Of 55 live sources, 36 were not checked for more than a week | advice on fast tools grows old unseen |
+
+What works stays: one thing a page, a source behind every number, lists made from the pages, and the lint.
+
+## 1. The new structure
+
+```
+wiki/
+├─ robots/               one flat folder, because a robot can have two types
+├─ components/           what ends up in the robot                       (was parts/)
+│  ├─ microcontrollers/  Arduino, ESP32, Pico, STM32, Teensy
+│  ├─ computers/         Raspberry Pi, Jetson, mini PC
+│  ├─ motors/
+│  ├─ motor-drivers/
+│  ├─ sensors/
+│  ├─ power/
+│  ├─ communication/
+│  ├─ displays-audio/
+│  └─ mechanical/
+├─ lab-tools/            what stays on the bench                         (new)
+│  └─ measuring/  soldering/  wiring/  hand-tools/  3d-printing/  pcb-assembly/  testing/  safety/
+├─ build-with-ai/        how to do each job with an AI agent             (was design-with-ai/)
+│  ├─ pcb-design/        from the circuit to the ordered board
+│  ├─ 3d-cad/  2d-drawing/  simulation/
+│  ├─ firmware/  robot-software/                                         (to write)
+│  └─ ai-toolbox/        every MCP server, skill set, plugin and AI app in one list
+├─ software/             programs and libraries                          (was tools/ and software/)
+│  └─ ros2/  simulation/  perception/  navigation/  manipulation/  firmware/  design/
+├─ robot-learning/       policies, models, datasets                      (was learning/)
+├─ guides/
+└─ applications/
+skills/  mcp/  sources/  tools/  templates/  projects/                   stay where they are
+```
+
+- **`skills/` and `mcp/` do not move:** agents and the installed plugin find them there. The website shows them under Build with AI.
+- **`concepts/` and `playbooks/` are empty.** They stay in git and leave the website and the front page until they have a first page.
+- **One folder for a circuit and its board.** A circuit says which parts connect to which. The PCB is the real board of that circuit. They are
+  two steps of one job, with the same program, MCP servers and skills, so both are in `pcb-design/`, shown as **PCB Design**.
+
+## 2. How things are sorted
+
+1. **The folder says what a thing is,** and a thing has one folder.
+2. **Components end up in the robot, lab tools stay on the bench.** What a machine uses up, such as filament or solder, stays with its machine.
+3. **`kind` is the smaller group, `maker` the company.** Both come from fixed lists, so they work as filters: Motors → Waveshare,
+   Sensors → 2D lidar.
+4. **One model, one row of data. A page only where there is more to say:** traps, wiring, how it compares. So hundreds of models fit without
+   hundreds of pages.
+5. **Tags come from a fixed list** of about 60 words. Every other word moves to `keywords`, which only the search reads.
+6. **A page is named after the family:** `<maker>-<family>.md`. Three names change: `odrive-s1` to `odrive`, `zltech-zllg65` to
+   `zltech-zllg`, `raspberry-pi-5` to `raspberry-pi`.
+
+## 3. Robots
+
+`category` becomes `types`: one or two words from this list, the main one first.
+
+| Type | Shown as | Robots, second types counted |
+|---|---|---|
+| `robot-arm` | Robot Arms | 17 |
+| `hand-gripper` | Hands & Grippers | 9 |
+| `mobile-robot` | Mobile Robots | 16 |
+| `mobile-manipulator` | Mobile Manipulators: wheels and arms | 25 |
+| `humanoid` | Humanoids | 22 |
+| `robot-dog` | Robot Dogs: four legs | 10 |
+| `other-walker` | Other Walkers: two or six legs | 4 |
+| `drone` | Drones | 1 |
+| `companion` | Companions & Desk Pets | 9 |
+| `water-robot` | Water Robots | 0 |
+| `exoskeleton` | Exoskeletons | 0 |
+
+The 103 robots all fit, and `other` is no longer needed. [Appendix A](#appendix-a-robots-whose-type-changes) names those that change.
+
+**Not types, but filters of their own:** what it is used for (`use_cases`), how it moves (`drive`), arms, cost, openness and how hard it is to
+build. `build.difficulty` is filled for 45 of 103 robots, so step 2 fills it for every robot that somebody can build.
+
+## 4. Components
+
+| Folder | Kinds |
+|---|---|
+| `microcontrollers/` | chip, board, board with a screen, robot controller |
+| `computers/` | single-board computer, GPU module, mini PC, AI accelerator |
+| `motors/` | bus servo, PWM servo, gear motor, hub motor, joint motor, stepper, BLDC motor, swerve module, linear actuator |
+| `motor-drivers/` | DC, BLDC, stepper, servo adapter |
+| `sensors/` | camera, depth camera, 2D lidar, 3D lidar, IMU, distance, encoder, force, GPS, touch, current, air and climate |
+| `power/` | battery, BMS, converter, fuse, emergency stop, connector and wire |
+| `communication/` | CAN, RS485, Wi-Fi and Bluetooth, LoRa, RC receiver, mobile network |
+| `displays-audio/` | screen, LED, speaker, microphone, button, joystick |
+| `mechanical/` | wheel, caster, gearbox, bearing, belt and pulley, extrusion, screw, sheet |
+
+**A row** lives in `models.yaml` in the folder. This one is made from today's page:
+
+```yaml
+- id: waveshare-ddsm115
+  maker: waveshare
+  model: DDSM115
+  kind: hub-motor
+  does: A wheel with motor, driver and encoder inside, and no gearbox
+  specs: {rated_torque_nm: 0.96, stall_torque_nm: 2.0, speed_rpm: 115, voltage_v: "12-24", mass_g: 765}
+  interfaces: [rs485]
+  price: {usd: 64.99, as_of: 2026-12-23, url: "https://www.waveshare.com/ddsm115.htm"}
+  docs: "https://www.waveshare.com/wiki/DDSM115"
+  page: waveshare-ddsm115
+```
+
+- **A price stands in one place, the row.** The list and the page both get it from there. Today it is typed into each page's header.
+- **`sources/makers.yaml`** holds each company once: its name, website, shop and country.
+- **The robots that use a component** still come from the robots' own pages.
+
+**Which price.** In USD, without shipping and tax, with its date. First the maker's own shop, then a distributor that ships worldwide, such
+as DigiKey, Mouser, Adafruit, Pololu or RobotShop. A marketplace such as AliExpress comes last and is marked as one.
+
+## 5. Lab tools
+
+The checklist is a private list of 236 items for a robotics lab. 179 of them are bench tools
+([Appendix C](#appendix-c-the-bench-tools) names them):
+
+| Folder | Holds | Items |
+|---|---|---|
+| `measuring/` | multimeter, oscilloscope, logic analyser, power supply, battery charger, debugger | 28 |
+| `soldering/` | iron, hot air, hot plate, microscope, fume extractor | 11 |
+| `wiring/` | stripper, crimping tool, heat gun, sleeves | 5 |
+| `hand-tools/` | hand and power tools, cutting, threads, calipers, glue | 55 |
+| `3d-printing/` | printers, filament, laser cutter, CNC, scanner | 20 |
+| `pcb-assembly/` | stencil, reflow, pick and place, EMC checks | 20 |
+| `testing/` | force, heat, battery tests, gamepad and VR for driving a robot | 25 |
+| `safety/` | battery bag, extinguisher, glasses, respirator | 15 |
+
+The others are components (24), robots (4), workstations for a guide on which PC to buy (5), and furniture and office things that stay out (24).
+
+- **The same row as a component,** with `level`: `budget`, `good` or `pro`. Each tool gets up to three picks.
+- **Prices follow the same rule** as components: international shops, USD, dated. No local price or shop is copied from the private list.
+- **Sets answer "what do I need for this job?"** The first five: a first soldering bench, build an SO-101 arm, put SMD parts on a board, build
+  a battery pack, test a motor. A set names rows, and its total is added up from them.
+
+## 6. Build with AI
+
+**Each job is a folder with three short pages** in place of one long one:
+
+| Page | Answers |
+|---|---|
+| `README.md` | the short answer, every way compared, which is better for whom |
+| `steps.md` | how to do it, step by step, and the faults to look for |
+| `tests.md` | what was really built, measured or claimed |
+
+`pcb-design/steps.md` goes in this order: the circuit, the layout, the checks, the order.
+
+**The AI toolbox is made from the [source registry](../sources/README.md),** so a tool has one record, and everything in the toolbox can be
+checked by the same script. An entry gets one new block, and the registry's `kind` learns two words, `plugin` and `app`:
+
+```yaml
+    toolbox: {job: [ros2], does: Lets an agent read and drive a ROS robot through rosbridge, works_with: [ros2], price: free, proof: claimed}
+```
+
+`proof` uses the four words of the AI pages: measured, made, checked, claimed. The page lists the tools by job: CAD and drawings, PCB design,
+firmware and debugging, ROS 2, simulation, driving real robots, robot learning, 3D printing, test instruments, parts and datasheets, pictures
+and films. The first entries are the 76 rows of today's four pages and [Appendix B](#appendix-b-first-list-for-the-ai-toolbox).
+
+## 7. Software and robot learning
+
+| New folder | From `area` | Pages |
+|---|---|---|
+| `software/ros2/` | `ros2` | 16 |
+| `software/simulation/` | `sim` | 9 |
+| `software/perception/` | `perception` | 18 |
+| `software/navigation/` | `nav` | 7 |
+| `software/manipulation/` | `manip`, `control` | 7 |
+| `software/firmware/` | `firmware` | 14 |
+| `software/design/` | new: CAD, PCB and slicing programs | 0 |
+
+TensorRT, the only page left, goes to `robot-learning/frameworks/`. The five folders inside `learning/` move as they are.
+
+## 8. Keeping it fresh
+
+MCP servers and skill sets change every week. On 2026-12-24 the script compared 13 fast sources with their repositories: 7 had changed, and
+one of them, Copperpour, had 22 new commits in a day.
+
+**Nothing runs by itself** (owner, 2026-12-24): a job on a schedule could use up tokens unseen. There are two occasions.
+
+**1. The weekly check, when the owner asks for it.** The script does the comparing and uses no tokens. The agent then reads only the lines
+that changed, says what each change means, and changes nothing without a yes (`/review-sources`).
+
+**2. Before use, one source only.** This rule goes into `AGENTS.md`, the lookup skill and every skill that drives an outside tool:
+
+> Before you work with an MCP server, a skill set or an AI app from this wiki, check that one source. Nothing new: go on. A newer version: read
+> its release notes, say what changed, and stay on the version tested here until somebody has tried the new one. No network: say that it was not
+> checked.
+
+| What | Look again after | How |
+|---|---|---|
+| MCP servers, skill sets, plugins, AI apps | 7 days, and before use | script |
+| Programs and libraries | 30 days | script |
+| AI models, datasets, source lists | 90 days | script |
+| Prices of components and lab tools | 90 days, and before anybody buys | open the row's link |
+| Robots | 180 days | script, `--pages` |
+
+[check_sources.py](../tools/check_sources.py) already compares commits, releases, licences and archived repositories. It learns four things:
+
+| New | Does |
+|---|---|
+| `--due` | checks only what is older than the days above |
+| `--changed` | prints one line for each source that changed, and nothing for the rest, so that a check costs few tokens |
+| `--before-use ID` | one source: the version tested here, the newest one, and links to the release notes between them |
+| versions from PyPI and npm | for tools that are not released on GitHub |
+
+Every row of the toolbox shows the date of its last check, so a reader sees how old it is.
+
+## 9. Steps
+
+One step at a time. Each ends with the lint, a local build of the website and one commit. **A push publishes the website, so every push waits
+for the owner's word.** The last column says where the work stands: `open`, or the date and the commit.
+
+| # | Step | Done when | State |
+|---|---|---|---|
+| 0 | Commit the five files that wait from earlier work, and see that no other session is changing the wiki | `git status` is clean | open |
+| 1 | **Move and rename:** 140 pages and the 867 links to them, by script; then the scripts, templates, `AGENTS.md`, the lookup skill and the AI test. Each old web address leads to the new one | the lint has 0 errors, the website 0 broken links, and the AI test is as good as before | open |
+| 2 | **Headers:** `types` for the robots; fixed lists for types, kinds, makers, uses and tags | the lint refuses a word that is on no list, and no robot is `other` | open |
+| 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | open |
+| 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | open |
+| 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | open |
+| 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | open |
+| 7 | **Components,** in the batches below | each folder has rows and at least one page | open |
+| 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | open |
+| 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | open |
+| 10 | **`docs/plan.md`,** 761 lines of history: a short roadmap and a list of decisions | a new helper reads it in two minutes | open |
+
+The website's new look can be built after step 2, because its filters need the fixed lists.
+
+## 10. Research, in this order
+
+| # | Batch | Why first |
+|---|---|---|
+| 1 | USB and Pi cameras, servo adapters, mini PCs, the classic ESP32, the Raspberry Pi and Jetson families | robots in the wiki use them, and they have no page or only one: cameras in 15 robots, adapters in 11, mini PCs in 9, the classic ESP32 in 8 |
+| 2 | Power: batteries, BMS, converters, fuses, emergency stops | every robot needs them, and there is no page |
+| 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example |
+| 4 | The AI toolbox: read each entry at its source | changes fastest |
+| 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders |
+| 6 | Lab tools: the first 40, then the rest | |
+| 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types |
+| 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page |
+
+The wiki's rules hold for all of it: a source and a date for every number, a maker's claim marked as one, our own words, and nothing private.
+
+## Appendix A: robots whose type changes
+
+| Robot | Main type | Second type |
+|---|---|---|
+| Crazyflie | `drone` | |
+| TriFinger | `hand-gripper` | |
+| Cassie, Open Duck Mini | `other-walker` | |
+| Upkie | `other-walker` | `mobile-robot` |
+| Solo and Bolt | `robot-dog` | `other-walker` |
+| Sesame | `robot-dog` | `companion` |
+| Pixel, Reachy 2, ROBOTIS AI Worker | `humanoid` | `mobile-manipulator` |
+| Wheeled robots with a lift (Galaxea R1, RB-Y1 and others) | `mobile-manipulator` | `humanoid` |
+| Fetch and Freight | `mobile-manipulator` | `mobile-robot` |
+| Pepper | `companion` | `humanoid` |
+| Vector | `companion` | `mobile-robot` |
+
+All others keep their group: arm to `robot-arm`, gripper to `hand-gripper`, mobile base to `mobile-robot`, social to `companion`, and the other
+legged robots to `robot-dog`.
+
+## Appendix B: first list for the AI toolbox
+
+Found on 2026-12-24, with licence and last push read from GitHub that day. **Nothing here was installed or tried.** Four are named in the wiki
+already: ros-mcp-server and isaac-sim-mcp on the simulation page, the server inside ESP-IDF on its page, and dimos on MOSS's page.
+
+| Tool | Job | Licence | Last push |
+|---|---|---|---|
+| [ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) | ROS 2 | Apache-2.0 | 2026-12-23 |
+| [ros2_mcp](https://github.com/wise-vision/ros2_mcp) | ROS 2 | MPL-2.0 | 2026-12-10 |
+| [ros2-engineering-skills](https://github.com/dbwls99706/ros2-engineering-skills) | ROS 2 | Apache-2.0 | 2026-12-23 |
+| [ros2-agent-kit](https://github.com/fujitatomoya/ros2-agent-kit) | ROS 2 | Apache-2.0 | 2026-12-20 |
+| [Espressif's document server](https://mcp.espressif.com/) and the [server inside ESP-IDF 6](https://developer.espressif.com/blog/2026/04/esp-idf-tools-mcp-server/) | firmware | not read | official |
+| [platformio-mcp](https://github.com/jl-codes/platformio-mcp) | firmware | MIT | 2026-11-07 |
+| [embedded-debugger-mcp](https://github.com/Adancurusul/embedded-debugger-mcp) | debugging | MIT | 2026-12-08 |
+| [stm32-mcp](https://github.com/shieldyguy/stm32-mcp) | firmware | MIT | 2026-10-27 |
+| [mujoco-agent](https://github.com/agent-next/mujoco-agent), once mujoco-mcp | simulation | MIT | 2026-10-19 |
+| [benchtop-mcp](https://github.com/4kwang17/benchtop-mcp) | simulation | MIT | 2026-12-16 |
+| [isaac-sim-mcp](https://github.com/omni-mcp/isaac-sim-mcp) | simulation | MIT | 2026-10-13 |
+| [dimos](https://github.com/dimensionalOS/dimos) | driving real robots | Apache-2.0 | 2026-12-23 |
+| [MAVLinkMCP](https://github.com/ion-g-ion/MAVLinkMCP) | drones | MIT | 2026-08-31 |
+| [reachy-mini-mcp](https://github.com/jackccrawford/reachy-mini-mcp) | driving real robots | MIT | 2026-07-29 |
+| [lerobot-mcp](https://github.com/noah-wardlow/lerobot-mcp) | robot learning | Apache-2.0, says PyPI | 2026-09-25 |
+| [mcp-3D-printer-server](https://github.com/DMontgomery40/mcp-3D-printer-server) | 3D printing | GPL-2.0 | 2026-12-23 |
+| [Kiln](https://github.com/codeofaxel/Kiln) | 3D printing | AGPL-3.0 | 2026-12-23 |
+| [sheetsdata-mcp](https://github.com/octoco-ltd/sheetsdata-mcp) | parts and datasheets | MIT | 2026-12-23 |
+| [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | pictures and films | GPL-3.0 | 2026-12-21 |
+
+**Quiet for more than 180 days,** so look twice: [unitree-go2-mcp-server](https://github.com/lpigeon/unitree-go2-mcp-server) (2026-06-10),
+[saleae-logic2-mcp](https://github.com/hsoffar/saleae-logic2-mcp) (2026-03-09), [scope-mcp](https://github.com/Netlist-Studio/scope-mcp)
+(2026-02-23), [robot_MCP](https://github.com/IliaLarchenko/robot_MCP) for the SO-101 (2025-08-12). **Without a licence:**
+[esp-mcp](https://github.com/horw/esp-mcp) and [arduino-mcp](https://github.com/niradler/arduino-mcp), both quiet for a year.
+
+## Appendix C: the bench tools
+
+The 179 items by folder. "Two" means a basic and a professional one, or a second smaller one: in the wiki that is one tool with several picks.
+
+| Folder | Tools |
+|---|---|
+| `measuring/` | multimeter (two), AC/DC clamp meter, LCR meter, USB-C power meter, test leads and clips, adjustable DC power supply (two), battery charger, battery spot welder, electronic load, voltage pen and socket tester, insulated electrician's tools, insulation tester, variac or isolation transformer, breadboards and jumper wires, component kit, servo and motor tester, oscilloscope, logic analyser (two), USB-to-UART adapter, CAN-USB adapter (two), JTAG/SWD debugger (two), USB isolator, signal generator |
+| `soldering/` | soldering station, hot air station (two), hot plate, solder with flux and wick, PCB holder, fume extractor, digital microscope, HDMI inspection microscope, ESD mat and strap, bench light with magnifier |
+| `wiring/` | wire stripper, crimping tools, heat gun, heat-shrink set, cable ties with sleeves and tapes |
+| `hand-tools/` | precision screwdrivers, cutters with pliers and tweezers, hot glue gun, caliper, micrometer, steel rule and tape, combination square, scriber and centre punch, angle gauge, feeler and radius gauges, dial indicator, thread pitch gauge, precision scale, platform scale, metric and inch hex keys, screwdriver and bit set, spanners, sockets, pliers, circlip pliers, mallet and hammer, pin punches, cordless drill, drill press, rotary tool, angle grinder, jigsaw, mitre saw, bench grinder, hacksaw, files, deburring tool, drill bits, step drills and countersinks, hole saws, tin snips, tube cutter, metric and inch taps, metric dies, thread repair kit, torque screwdriver, torque wrench, rivet gun, bench vice, drill press vice, clamps, arbor press, bearing puller, thread locker, retaining compound, epoxy, super glue, grease |
+| `3d-printing/` | enclosed FDM printer, large or multi-material printer, resin printer, wash and cure station, filament dryer, PLA, PETG, TPU, carbon-fibre filament, hardened nozzle, spare build plate, resin, heat-set inserts and tool, print finishing kit, CNC router, end mills, PCB milling supplies, laser cutter, mini lathe, 3D scanner |
+| `pcb-assembly/` | solder paste, stencil printer, vacuum pick-up pen, SMD resistor and capacitor books, SMD storage, reflow oven, pick-and-place machine, ultrasonic cleaner, conformal coating, pogo-pin fixture, handheld and bench spectrum analysers, near-field probes, EMC fix kit, DC LISN, transient limiter, RF current clamp, EMC antenna, ESD gun, vector network analyser |
+| `testing/` | battery capacity tester, cell resistance tester, DC power logger, battery cycler, thermal camera (two), thermocouple logger, sound level meter, lux meter, force gauge and its stand, load cell kit, motor test bench, tachometer, USB data logger, motion tracking, laser distance meter, camera calibration board, test area kit, tripod, calibration weights, payload weights, gamepad, 3D mouse, VR headset |
+| `safety/` | CO2 and powder extinguishers, fire blanket, smoke detector, LiPo bag, steel battery box, lithium battery extinguisher, battery charging cabinet, safety glasses, gloves, ear defenders, respirator, first-aid kit, eyewash, shop vacuum |

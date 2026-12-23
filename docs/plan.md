@@ -466,6 +466,7 @@ repo from `orbibot-workspace` to `orbibot` is optional.
 | **5. Gaps** | Firmware and MCUs, motors and controllers, sensor, compute and power parts, control, FreeCAD and KiCad skills, CAD-to-MuJoCo, known-good combinations; rewrite the old firmware, control and MuJoCo skills ([Phase 5 plan](#phase-5-plan)) | Every deferred row and new list triaged; each batch's pages, guide and skills written |
 | **6. Playbooks** | The idea-to-robot lifecycle with a checklist per stage | A new project can follow it end to end |
 | **7. Distribution** — brought forward 2026-12-23 | Less to read, a fixed test, a plugin for Claude Code and Codex, a website, contributor guide ([Phase 7 plan](#phase-7-plan)) | Others can install and contribute |
+| **8. Restructure** — approved 2026-12-24 | New names and groups, components and lab tools with prices, one list of AI tools, a check before use ([plan](robotics-wiki-restructure.md)) | Its eleven steps are done |
 | **Video track** | V1 PID pilot (explainroo + video-director) → V2 huashu-motion trial with an OrbiBot teaser → V3 `video-cad-exploded` (after the FreeCAD skills, Phase 5) → V4 robot explainers (after Phase 3) → V5 earshot | Starts after Phase 1, so its first benchmark lands in the registry |
 
 ### Phase 4 plan

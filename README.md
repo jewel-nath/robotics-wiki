@@ -29,8 +29,9 @@ control, CAD, PCB and CAD-to-sim; its firmware batch added 12 software and tool 
 first six [part pages](wiki/parts/README.md), a guide to
 [choosing an MCU and firmware stack](wiki/guides/choose-an-mcu-and-firmware-stack.md) and
 three firmware skills. [Design with AI](wiki/design-with-ai/README.md) compares every way to do a design
-job with an AI agent, starting with [circuit boards](wiki/design-with-ai/circuit-boards.md) and
-[3D models](wiki/design-with-ai/3d-models.md), and a guide compares the
+job with an AI agent: [circuit boards](wiki/design-with-ai/circuit-boards.md),
+[3D models](wiki/design-with-ai/3d-models.md), [2D drawings](wiki/design-with-ai/2d-drawings.md) and
+[simulation](wiki/design-with-ai/simulation.md). A guide compares the
 [AI companies' own tools for robot hardware](wiki/guides/choose-ai-tools-for-robot-hardware.md). [Application pages](wiki/applications/README.md) survey the problems,
 products, gaps and project ideas in eight areas, from
 [agriculture](wiki/applications/agriculture.md) and [defense](wiki/applications/defense.md) to

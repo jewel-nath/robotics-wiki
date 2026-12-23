@@ -84,7 +84,7 @@ limit and lists the pages it skipped.
 ## Summary
 
 <!-- index:start -->
-### In use (34)
+### In use (35)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
@@ -95,6 +95,7 @@ limit and lists the pages it skipped.
 | [freecad-addons-index](https://github.com/FreeCAD/Addons) | research-source | cad | referenced | CC0-1.0 | — | 2026-11-26 | The Addon Manager index for FreeCAD 1.0 and later (Data/Index.json, 182 addons); data CC0-1.0, code LGPL-2.1. |
 | [freecad-mcp](https://github.com/neka-nat/freecad-mcp) | mcp | cad | installed | MIT | 0.1.28 | 2026-12-23 | No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. |
 | [openharness](https://github.com/autonomous-ai/openharness) | skill | cad | distilled | MIT | 438a858 | 2026-12-23 | Only its FreeCAD skill was used: which checks a shape needs and how a bore is probed. |
+| [text-to-cad](https://github.com/earthtojake/text-to-cad) | tool | cad | installed | MIT | 0.11.16 | 2026-12-23 | Used for drawings, manufacturing checks and stress checks, never as a modeller. |
 | [awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) | research-source | control | referenced | CC0-1.0 | — | 2026-11-18 | Robotics libraries and software - simulators, dynamics, kinematics, motion planning, optimisation, SLAM and vision. |
 | [awesome-robotics](https://github.com/kiloreux/awesome-robotics) | research-source | docs | referenced | custom | — | 2026-11-18 | General robotics list - courses, books, software, competitions and companies. |
 | [awesome-canbus](https://github.com/iDoka/awesome-canbus) | research-source | firmware | referenced | CC0-1.0 | — | 2026-11-26 | CAN bus tools, DBC tools, protocol libraries and USB-CAN, MCU, SBC and FPGA hardware, written for car reverse engineering; for robots its S… |

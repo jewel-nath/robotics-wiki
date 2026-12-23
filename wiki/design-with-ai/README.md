@@ -8,16 +8,14 @@ really shown, which is better for whom, the steps to follow, and the faults to l
 <!-- index:start -->
 | Job | Best answer today | Ways | Tools | Evidence | Verified |
 |---|---|---|---|---|---|
+| [Make 2D drawings with AI](2d-drawings.md) | Never let an AI draw sizes from its head. For a part, let an agent write a script that draws from the 3D model; for a laser, export the flat shape from the same model; for a diagram, let it write text such as Mermaid or a draw.io file. Then look at the result. | 8 | 13 | built | 2026-12-23 |
 | [Make a circuit board with AI](circuit-boards.md) | An AI agent working in KiCad, from a brief with numbers in it, with a person approving the placement and someone else checking the result. EasyEDA Pro is the shorter road to an assembled board. | 8 | 31 | researched | 2026-12-23 |
 | [Model parts in 3D with AI](3d-models.md) | An AI agent that writes the part as a script from sizes you measured, in FreeCAD for a whole robot or in build123d or OpenSCAD for a single part, and a small test print before the real one. Mesh generators are for looks only. | 8 | 18 | researched | 2026-12-23 |
+| [Simulate with AI](simulation.md) | An agent that writes the simulation as a script from the numbers in your CAD or schematic, with the limits written down before the run, a sum by hand beside it, and a second agent that tests it. Then build it and measure. | 8 | 14 | built | 2026-12-23 |
 <!-- index:end -->
 
-**Next, in this order.** Until a page is written, start here:
-
-| Job | Read now |
-|---|---|
-| 2D drawings: part drawings, laser-cut files and diagrams | the skill for [diagrams and figures](../../skills/diagram-figures/SKILL.md) |
-| Simulation | [Choose a robot simulator](../guides/choose-a-simulator.md) and the skill for [MuJoCo](../../skills/sim-mujoco/SKILL.md) |
+**Next:** firmware. Until that page is written, start with [Choose an MCU and firmware stack](../guides/choose-an-mcu-and-firmware-stack.md).
+For the AI companies' own plugins for hardware, see [Choose AI tools for robot hardware](../guides/choose-ai-tools-for-robot-hardware.md).
 
 ## How to read a page
 
@@ -35,14 +33,14 @@ Four words say how far a result was proved:
 
 ## What holds for every job
 
-The tests behind these are on the pages for [circuit boards](circuit-boards.md#what-tests-show) and
-[3D models](3d-models.md#what-tests-show).
+The tests behind these are on each page, under "What tests show". The strongest are on
+[circuit boards](circuit-boards.md#what-tests-show) and [simulation](simulation.md#what-tests-show).
 
 1. **Let the agent work in the real tool,** so that it uses real parts, rules and checks, and you keep files you can edit.
 2. **Write the brief in numbers.** An agent can check "at most 500 mA". It cannot check "low power".
 3. **Read back what was saved, and measure it.** A tool can report success and leave the design wrong.
 4. **Whoever made it does not check it.** Use another person, or a second agent that starts without the first one's
-   conversation.
+   conversation. In one study this raised right answers from 78.8 to 88.8 % ([test](simulation.md#benchmarks)).
 5. **Passing the software's checks is where checking starts.** They ask if a design is legal, not if it works.
 6. **The agent may not relax a limit to pass.**
 7. **Only a measurement on the real thing ends the doubt.**

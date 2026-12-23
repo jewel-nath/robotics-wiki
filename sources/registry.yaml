@@ -100,6 +100,24 @@ sources:
 
   # ---- cad, pcb and simulation: the tools behind the cad-, pcb- and sim-mujoco skills ----
 
+  - id: text-to-cad
+    url: https://github.com/earthtojake/text-to-cad
+    kind: tool
+    area: cad
+    relation: installed
+    status: in-use
+    license: MIT
+    pinned: {version: 0.11.16, commit: "1dba9d3"}
+    baseline: {as_of: 2026-12-23, commit: "505e299", commit_date: 2026-12-21, release: v0.11.30, stars: 29274, archived: false}
+    used_in: [skills/cad-drawings-and-checks, wiki/design-with-ai/2d-drawings.md, wiki/design-with-ai/3d-models.md, wiki/design-with-ai/simulation.md]
+    benchmark:
+    install: uv tool install cad==0.11.16, then turn its telemetry and automatic updates off
+    last_checked: 2026-12-23
+    notes: Used for drawings, manufacturing checks and stress checks, never as a modeller. Its own installer and agent plugin are not used, because they add themselves to every agent on the computer. The known cases in skills/cad-drawings-and-checks are its test.
+    history:
+      - {date: 2026-11-23, event: adopted, note: "0.11.16, in a private build, after a trial on two real parts"}
+      - {date: 2026-12-23, event: registered, note: "a general skill written from it; its known cases run again"}
+
   - id: freecad
     url: https://github.com/FreeCAD/FreeCAD
     kind: tool

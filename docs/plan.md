@@ -455,7 +455,7 @@ repo from `orbibot-workspace` to `orbibot` is optional.
 | **4. Software and learning** ✅ 2026-11-25 | robotics-libraries, robotic-tooling, robot-learning, foundation models, datasets, robotics-3D, mobile-robotics, manipulation, the general awesome-robotics list, and the non-robot sections of the Phase 3 lists; ROS 2 from its official docs; re-file the 21 legacy ROS 2, simulation, perception, navigation, manipulation, learning and operations skills ([Phase 4 plan](#phase-4-plan)) | Every Phase 4 list triaged; software and learning pages with a decision guide per topic; those legacy skills re-filed |
 | **5. Gaps** | Firmware and MCUs, motors and controllers, sensor, compute and power parts, control, FreeCAD and KiCad skills, CAD-to-MuJoCo, known-good combinations; re-file the legacy firmware, control and MuJoCo skills ([Phase 5 plan](#phase-5-plan)) | Every deferred row and new list triaged; each batch's pages, guide and skills written; `legacy/` holds only the guides Phase 6 turns into playbooks |
 | **6. Playbooks** | The idea-to-robot lifecycle with a checklist per stage | A new project can follow it end to end |
-| **7. Distribution** | Claude Code plugin, docs site, contributor guide | Others can install and contribute |
+| **7. Distribution** — brought forward 2026-12-23 | Less to read, a fixed test, a plugin for Claude Code and Codex, a website, contributor guide ([Phase 7 plan](#phase-7-plan)) | Others can install and contribute |
 | **Video track** | V1 PID pilot (explainroo + video-director) → V2 huashu-motion trial with an OrbiBot teaser → V3 `video-cad-exploded` (after the FreeCAD skills, Phase 5) → V4 robot explainers (after Phase 3) → V5 earshot | Starts after Phase 1, so its first benchmark lands in the registry |
 
 ### Phase 4 plan
@@ -615,6 +615,29 @@ Phase 4. Robot counts are Atlas pages whose `stack` names the part, on 2026-11-2
 | PCB and electronics | The KiCad MCP comparison (step 4); kicad-happy reviewed as a source for `pcb-kicad` | — |
 | MuJoCo and CAD-to-sim | freecad.cross and RobotCAD (read from their repos), mjlab; the missing Menagerie models added to four Atlas pages' `sim_models` | — |
 
+### Phase 7 plan
+
+Brought forward on 2026-12-23. The question was which design lets Claude, ChatGPT and other AIs use this wiki best. A first test
+answered most of it: the smallest Claude model, which had never seen the wiki, answered 8 of 8 builder's questions from its files in
+52 seconds, opening one to three pages for most of them. So the design stays, and these steps take away what slowed it down.
+
+| # | Step | Why | Done when | State |
+|---|---|---|---|---|
+| 1 | **Less to read:** delete `legacy/`, list each page's sources once, make `AGENTS.md` start with where to look | the test's searches landed in `legacy/`; a robot page gave its source list twice, 28 % of its text; a fifth of `AGENTS.md` was a status report | the folder is gone, the lint knows one list, and a new agent finds its page from the first screen | open |
+| 2 | **A fixed test:** 20 questions with checked answers, for Claude and for ChatGPT's Codex | without it, "better for AI" is an opinion | the questions, the answers and the results are in `tools/ai-test/`, and it runs after every large change | open |
+| 3 | **A plugin** for Claude Code and Codex | the skills load only when somebody opens this folder | installed from this repository, a skill loads in a project somewhere else | open |
+| 4 | **A website** from the same files | an AI in a browser finds pages by searching the web, not by cloning a repository | every page is there as HTML and as plain Markdown, with a search and a sitemap; a maintainer publishes it | open |
+
+**Decided with it:**
+
+- **The name stays Robotics Wiki.** It says what this is, to people and to AI. "Vault" was considered and sounds private. The name is
+  common, so it is always shown with one line: "The open wiki for building robots with AI".
+- **The format stays plain Markdown with ordinary links,** not an Obsidian vault. A vault is a folder of Markdown files, so anybody can open
+  this one in Obsidian as it is; Obsidian's own `[[links]]` would not work on GitHub.
+- **No `llms.txt` for now.** Of 137,000 sites, [97 % of these files got no request in a month](https://ahrefs.com/blog/llmstxt-study/), while on
+  [one measured site](https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured) 56 % of the requests
+  from AI agents went to plain Markdown pages. So the website serves those.
+
 ## 13. Decisions
 
 All dated 2026-11-12.
@@ -707,10 +730,7 @@ All dated 2026-11-12.
   "what are all the ways, and which is better?", and neither a tool page nor a decision guide answers both. Each
   page compares every way, from an agent in the real tool down to plain chat, says how far each was proved
   (measured, made, checked or claimed), and gives the steps and the faults to look for. The AI PCB guide became the
-  first page, and 3D models the second. Next, in this order:
-  - **2D drawings:** part drawings with dimensions, files for laser cutting, diagrams;
-  - **simulation:** robots in MuJoCo and Gazebo, circuits in SPICE, strength with finite elements;
-  - then firmware.
+  first page; 3D models, 2D drawings and simulation followed the same day. Firmware is next.
 
   A page is at most 320 lines with 24 sources in its frontmatter, and the lint asks for a new check after 90 days.
 

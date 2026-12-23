@@ -1,0 +1,5 @@
+{
+  "fixtures": [{"faces": ["bar/f:cantilever.bar.1"], "type": "fixed"}],
+  "loads": [{"faces": ["bar/f:cantilever.bar.2"], "type": "force", "vector_N": [0, 0, -100]}],
+  "material": {"name": "aluminium, round numbers for the check", "E_MPa": 70000, "nu": 0.33, "yield_MPa": 240, "density_t_per_mm3": 2.7e-9}
+}

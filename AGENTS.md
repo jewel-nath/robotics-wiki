@@ -18,8 +18,7 @@ CAD, PCB and CAD-to-sim) is under way, as [docs/plan.md](docs/plan.md#phase-5-pl
 its lists are triaged, the firmware batch is written (12 tool pages, the first 6 part pages,
 an MCU and firmware guide, three re-filed skills), and the CAD, PCB and MuJoCo skills came from
 private robot builds with their tested scripts (12 skills, two MCP guides). `wiki/design-with-ai/` says how to
-do each design job with an AI agent; circuit boards and 3D models are written, and 2D drawings and simulation
-come next. The Atlas also has 24 robots from the studies of private builds. Application research has started:
+do each design job with an AI agent: circuit boards, 3D models, 2D drawings and simulation. The Atlas also has 24 robots from the studies of private builds. Application research has started:
 `wiki/applications/` covers eight areas: agriculture, defense (non-lethal only), health and
 care, disaster and water, cities and transport, industry, home and daily life, and desktop pets
 and focus companions, each with problems, existing products, gaps and project ideas; education

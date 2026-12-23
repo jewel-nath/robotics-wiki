@@ -10,6 +10,7 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | [check_sources.py](check_sources.py) | Compares each registry entry with its GitHub upstream: new commits and releases, archived, moved, licence changes, no recent push. With `--pages`, checks each Robot Atlas page against its repo: moved, archived, licence, and a stale `maturity` |
 | [build_site.py](build_site.py) | Builds the website into `site/`, which git ignores, and checks every link in it: each page as HTML and as plain Markdown, a search, filters over the robots, a map for search engines, and a redirect at the old address of every page that moved. A section without a page stays out. `--serve` shows it on this computer. The look is in [site/](site/). [site_pictures.py](site_pictures.py) makes the small copies of the pictures and those for links, and keeps them in `.cache/` for the next build |
 | [pictures/prepare.py](pictures/prepare.py) | Makes product pictures of many makers look alike: a white ground, the product in the middle of a square, and one sheet to look at them all |
+| [pictures/render_robots.py](pictures/README.md) | Renders the pictures of a robot from its open 3D model, which it fetches: posed with MuJoCo, photographed with Blender, all robots in one light and at one angle |
 | [words.yaml](words.yaml) | The fixed lists of words for the page headers, such as the types of robots, the kinds of components, the uses, the tags and the keys of a component's figures: each word with its shown name and its meaning, in the order of the lists |
 | [common.py](common.py) | Shared helpers for the scripts above |
 | [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website. A page moves again: change its new path here too, or the build fails |
@@ -47,7 +48,7 @@ Each takes `--help`.
 - Python 3.10 or newer, standard library first; any other dependency goes in the script's
   `# /// script` block.
 - `--help` explains it; `--json` gives machine-readable output where that makes sense.
-- No network access unless the script says so. Two go online: `check_sources.py`, which reads a GitHub
-  token from the `GITHUB_TOKEN` environment variable and never stores it, and `ai-test/run.py`, which
-  starts your own AI agent.
+- No network access unless the script says so. Three go online: `check_sources.py`, which reads a GitHub
+  token from the `GITHUB_TOKEN` environment variable and never stores it, `ai-test/run.py`, which
+  starts your own AI agent, and `pictures/render_robots.py`, which fetches 3D models with git.
 - A script that writes files says so in its help, and writes only what it names.

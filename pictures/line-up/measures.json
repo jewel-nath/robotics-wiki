@@ -4,10 +4,13 @@
   "lekiwi": {"pixels_per_metre": 640, "w": 495, "h": 351, "x": 247.5, "y": 297.6, "height_m": 0.386, "width_m": 0.534},
   "mabel": {"pixels_per_metre": 640, "w": 843, "h": 1118, "x": 421.5, "y": 1027.1, "height_m": 1.481, "width_m": 0.949},
   "openbot": {"pixels_per_metre": 640, "w": 254, "h": 173, "x": 127.0, "y": 140.9, "height_m": 0.172, "width_m": 0.221},
+  "robonine-parallel-gripper": {"pixels_per_metre": 1920, "w": 519, "h": 357, "x": 259.5, "y": 281.6, "height_m": 0.109, "width_m": 0.131},
   "so-101": {"pixels_per_metre": 640, "w": 309, "h": 231, "x": 154.5, "y": 195.0, "height_m": 0.252, "width_m": 0.355},
   "so-arm-102": {"pixels_per_metre": 640, "w": 363, "h": 291, "x": 181.5, "y": 250.0, "height_m": 0.331, "width_m": 0.428},
   "stack-chan": {"pixels_per_metre": 1920, "w": 305, "h": 306, "x": 152.5, "y": 248.7, "height_m": 0.101, "width_m": 0.06},
   "turtlebot3": {"pixels_per_metre": 640, "w": 232, "h": 186, "x": 116.0, "y": 155.3, "height_m": 0.197, "width_m": 0.186},
+  "unitree-g1": {"pixels_per_metre": 640, "w": 430, "h": 957, "x": 215.0, "y": 894.3, "height_m": 1.316, "width_m": 0.532},
+  "unitree-go2": {"pixels_per_metre": 640, "w": 603, "h": 361, "x": 301.5, "y": 299.8, "height_m": 0.377, "width_m": 0.715},
   "upkie": {"pixels_per_metre": 640, "w": 311, "h": 447, "x": 155.5, "y": 404.9, "height_m": 0.574, "width_m": 0.312},
   "xlerobot": {"pixels_per_metre": 640, "w": 610, "h": 856, "x": 305.0, "y": 784.6, "height_m": 1.128, "width_m": 0.547}
 }

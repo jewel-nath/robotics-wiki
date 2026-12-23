@@ -23,10 +23,13 @@ robots/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/legal
 robots/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 robots/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
 robots/openbot: {how: drawn, made: 2026-12-24}
+robots/robonine-parallel-gripper: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", commit: 42b4e72, licence: CERN-OHL-P-2.0, made: 2026-12-24, note: "models/RB9.01.062.000 Gripper.STEP: the whole gripper with its servo and the camera on its holder"}
 robots/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
 robots/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24}
 robots/stack-chan: {how: drawn, made: 2026-12-24}
 robots/turtlebot3: {how: drawn, made: 2026-12-24}
+robots/unitree-g1: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
+robots/unitree-go2: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
 robots/upkie: {how: drawn, made: 2026-12-24}
 robots/xlerobot: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 
@@ -35,10 +38,13 @@ line-up/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/lega
 line-up/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 line-up/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
 line-up/openbot: {how: drawn, made: 2026-12-24}
+line-up/robonine-parallel-gripper: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", commit: 42b4e72, licence: CERN-OHL-P-2.0, made: 2026-12-24, note: "models/RB9.01.062.000 Gripper.STEP: the whole gripper with its servo and the camera on its holder"}
 line-up/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
 line-up/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24}
 line-up/stack-chan: {how: drawn, made: 2026-12-24}
 line-up/turtlebot3: {how: drawn, made: 2026-12-24}
+line-up/unitree-g1: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
+line-up/unitree-go2: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
 line-up/upkie: {how: drawn, made: 2026-12-24}
 line-up/xlerobot: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 

@@ -3,8 +3,11 @@
 
 robot_types:
   robot-arm: robots/so-101
+  hand-gripper: robots/robonine-parallel-gripper
   mobile-robot: robots/turtlebot3
   mobile-manipulator: robots/xlerobot
+  humanoid: robots/unitree-g1
+  robot-dog: robots/unitree-go2
   other-walker: robots/upkie
   drone: robots/crazyflie
   companion: robots/stack-chan

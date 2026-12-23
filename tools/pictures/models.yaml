@@ -1,0 +1,80 @@
+# Where the model of each robot comes from, and how it stands and looks in its picture. tools/pictures/render_robots.py reads it.
+#
+# repo          the repository
+# commit        the commit, in full: a server gives a single commit only by its full name
+# folders       the only folders or files that are fetched, from the top of the repository
+# file          the model
+# format        mjcf (MuJoCo), urdf, or step (CAD: a whole assembly in one file)
+# licence       the terms of the model, as SPDX writes them
+# licence_file  where they stand; the script stops when the file does not say them
+# by            the maker, as readers see it
+# from          the page a reader is led to, when it is not the repository itself
+# note          for credits.yaml: what else is worth knowing
+#
+# keyframe      a pose that the model brings along
+# pose          joint: value, in radians or metres. It is laid over the keyframe. Other joints stay at 0
+# front, up     where the robot's front and top look in the model, when not +x and +z. A walker's feet stay as the pose sets them
+#
+# colours       part: colour. The part is the name of a material, mesh, geom, body or CAD part, and * stands for any letters. The first
+#               line that fits counts. The colour is "printed" (the wiki's orange, for robots that people print at home) or "#rrggbb",
+#               with " metal" after it for bare metal and silver paint. A part without a line keeps the model's colour, and black
+#               becomes dark grey. Colours given here stay as they are
+# leave_out     parts that are not drawn, named the same way
+# groups        the geom groups that are drawn: [1, 2] when nothing is said. Collision shapes are mostly in 0 and 3
+# packages      URDF only: package name: its folder, when the folder has another name
+
+robonine-parallel-gripper:
+  repo: https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper
+  commit: 42b4e72ffc3777820dc9d307787ade6a4e7b5bab
+  folders: [models/RB9.01.062.000 Gripper.STEP, HARDWARE-LICENSE.txt]
+  file: models/RB9.01.062.000 Gripper.STEP
+  format: step
+  licence: CERN-OHL-P-2.0
+  licence_file: HARDWARE-LICENSE.txt
+  by: Robonine
+  note: "models/RB9.01.062.000 Gripper.STEP: the whole gripper with its servo and the camera on its holder"
+  front: +z
+  up: +y
+  colours: {"RB9.01.*": printed, "Rod *": "#c8d2d8 metal", "*screw*": "#908880 metal", "*nut*": "#908880 metal"}
+
+so-101:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 370c43965323c0944b433b202aac5058b5f907a9
+  folders: [robotstudio_so101]
+  file: robotstudio_so101/so101.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: robotstudio_so101/LICENSE
+  by: The Robot Studio
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101
+  pose: {shoulder_lift: -0.55, elbow_flex: 0.55, wrist_flex: 0.75, gripper: 0.6}
+  colours: {"sts3215*": "#1a1a1a", "*": printed}
+
+unitree-g1:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [unitree_g1]
+  file: unitree_g1/g1.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: unitree_g1/LICENSE
+  by: Unitree
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1
+  # hip + knee + ankle = 0 keeps the soles flat
+  pose: {left_hip_pitch_joint: -0.12, left_knee_joint: 0.3, left_ankle_pitch_joint: -0.18, right_hip_pitch_joint: -0.12, right_knee_joint: 0.3, right_ankle_pitch_joint: -0.18,
+    left_shoulder_pitch_joint: 0.25, left_shoulder_roll_joint: 0.22, left_elbow_joint: 0.95, right_shoulder_pitch_joint: 0.25, right_shoulder_roll_joint: -0.22, right_elbow_joint: 0.95}
+  colours: {metal: "#b3b3b3 metal"}
+
+unitree-go2:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [unitree_go2]
+  file: unitree_go2/go2.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: unitree_go2/LICENSE
+  by: Unitree
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2
+  keyframe: home
+  # the model's own grey turns lilac in our light; the real one is silver-grey
+  colours: {gray: "#a4a9b0", metal: "#c4c8cc metal", white: "#f4f6f8"}

@@ -43,7 +43,11 @@ logo` belong to their makers and are not under this repository's licence.
 These pictures are made from open 3D models with terms of their own. Their
 entries there name the maker and the source.
 
+- BSD-3-Clause: robots/unitree-g1, robots/unitree-go2, line-up/unitree-g1,
+  line-up/unitree-go2
 - CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102
+- CERN-OHL-P-2.0: robots/robonine-parallel-gripper,
+  line-up/robonine-parallel-gripper
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
 - MIT: robots/fastbot, line-up/fastbot
 

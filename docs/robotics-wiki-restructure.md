@@ -231,8 +231,8 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 |---|---|---|---|
 | 0 | Commit the five files that wait from earlier work, and see that no other session is changing the wiki | `git status` is clean | 2026-12-24, `7d09266` |
 | 1 | **Move and rename:** 140 pages and the 867 links to them, by script; then the scripts, templates, `AGENTS.md`, the lookup skill and the AI test. Each old web address leads to the new one | the lint has 0 errors, the website 0 broken links, and the AI test is as good as before | 2026-12-24, `987569d` and `aa428bc` |
-| 2 | **Headers:** `types` for the robots; fixed lists for types, kinds, makers, uses and tags | the lint refuses a word that is on no list, and no robot is `other` | 2026-12-24, `b8100f3`, `1f15249`, `d7d2e37` and the commit after it |
-| 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | open |
+| 2 | **Headers:** `types` for the robots; fixed lists for types, kinds, makers, uses and tags | the lint refuses a word that is on no list, and no robot is `other` | 2026-12-24, `b8100f3`, `1f15249`, `d7d2e37` and `475c9b2` |
+| 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | 2026-12-24, `bd73a1f` and `9dbc710` |
 | 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | open |
 | 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | open |
 | 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | open |
@@ -267,6 +267,9 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | A section without a page is left off the website by rule, so `concepts/` and `playbooks/` come back with their first page |
 | 2026-12-24 | A robot without `build.difficulty` cannot be built from what is published: it is only sold finished, or key files are missing. 49 of 103 are such robots |
 | 2026-12-24 | A component's header loses maker, model, figures and price to its rows in `models.yaml`. The page shows them in a table that the script writes. The guides keep the dated prices of their own sums |
+| 2026-12-24 | The figures of a row are the maker's own; `figures_from` names anybody else. What a row's `docs` or `url` links to was opened, never guessed |
+| 2026-12-24 | The list of all models is 48 KB with 109 models. Before step 7 adds more, each folder gets a list of its own, which the website needs too (W7) |
+| 2026-12-24 | After step 3 the restructure waits for the website's new look, steps W0 to W9 of its [plan](robotics-wiki-website-redesign.md). Step 4 comes after W9 |
 
 ## Appendix A: robots whose type changes
 

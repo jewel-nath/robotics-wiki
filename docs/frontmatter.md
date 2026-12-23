@@ -76,8 +76,6 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `alternatives` | list of part slugs |
 
 **The maker, the figures, the buses and the price are not in the header.** They stand in the rows of `models.yaml`, described below.
-Pages in a folder that has no `models.yaml` yet still carry the old fields `maker`, `model`, `specs`, `interfaces`, `cost`,
-`where_to_buy` and `datasheet`, until their rows are written.
 
 The list of components names the robots that use each part, read from the robot pages' `stack`, so a
 part page does not list them itself. A page lives in the folder of `wiki/components/` that its `kind` names in
@@ -108,17 +106,17 @@ Every row has all fields but the last two of this table. What is unknown stays e
 | Field | Values |
 |---|---|
 | `id` | `<maker>-<model>` in kebab-case, the only one in the wiki |
-| `maker` | an id from [sources/makers.yaml](../sources/makers.yaml). Empty only when nobody in particular makes it. For a module built on another firm's chip it is the company that sells the module |
+| `maker` | an id from [sources/makers.yaml](../sources/makers.yaml). Empty only when nobody in particular makes it. For a module built on another firm's chip it is the company that sells the module. The chip and the board are two rows, each with its own price |
 | `model` | the name or number to order it by |
 | `kind` | one word from `component_kinds`; its folder is the folder of the file |
 | `does` | one line in our own words: what it is for |
-| `specs` | keys from `spec_keys` in [tools/words.yaml](../tools/words.yaml), and no others. The unit is in the key's name. A value is a number, a range such as `"12-24"`, or `"up to 46"`; a size is `"45.2 x 24.7 x 35"` or `"Ø57 x 46"`. One meaning has one key in every folder, so look for it before you add one |
+| `specs` | keys from `spec_keys` in [tools/words.yaml](../tools/words.yaml), and no others. The unit is in the key's name. A value is a number, a range such as `"12-24"`, or `"up to 46"`; a key marked `sides` takes `"45.2 x 24.7 x 35"`, `"Ø57 x 46"` or `"1280 x 720"`. One meaning has one key in every folder, so look for it before you add one |
 | `interfaces` | list, for example `uart`, `ttl-bus`, `i2c`, `spi`, `can`, `usb`, `ethernet` |
-| `price` | `{usd, as_of, url, at}`, without shipping and tax. `at` is `maker` (its own shop), `distributor` or `marketplace`; a marketplace is marked in every list. No price known: the whole field is empty |
+| `price` | `{usd, as_of, url, at}`, without shipping and tax. `at` is `maker` (its own shop or price list), `distributor` or `marketplace`; a marketplace is marked in every list. No price known: the whole field is empty |
 | `docs` | the page or datasheet where the figures are read |
 | `checked` | the day they were read there |
 | `page` | slug of the page that tells more, or empty. It may be a page of another folder: an adapter can stand on the page of its servos |
-| `figures_from` | only when the figures are not the maker's own: `seller` or `user` |
+| `figures_from` | only when the figures are not the maker's own: `seller`, `user` or `press` |
 | `note` | conditions of a figure in a few words, such as "at 12 V", or what the price is for |
 
 - **Do not edit the tables by hand.** `tools/build_index.py` writes the rows into

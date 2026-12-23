@@ -1,0 +1,412 @@
+# Robotics Wiki: website redesign
+
+**State:** the look is approved by the owner on 2026-12-24: the mockup "Line-up". The State column in
+[section 9](#9-steps) says how far it is. Work goes on in the branch `restructure`, one step at a time, and never while a step of the
+[restructure](robotics-wiki-restructure.md) is open.
+
+**Goal:** a visitor sees at once which robot their money can get, finds the right page in two clicks, and reads it with ease. The makers
+get something from it too: their robot is shown well, with a link that leads to them.
+
+**The mockup** is a working page with the wiki's real data: the front page, the list of robots and a robot's page. It is not in this
+repository. Whoever leads the work gets its folder from the owner and needs two parts of it, `line-up/` and `shared/`. Where this plan and
+the mockup differ, the plan is right.
+
+## 1. What is wrong today
+
+| Found on 2026-12-24 | Effect |
+|---|---|
+| A dark green circuit board behind every page | visitors do not find it beautiful, and long texts are tiring |
+| Not one picture on any page | in a list, one robot looks like the next |
+| Every list is only a table | good for comparing, poor for discovering |
+| Nine sections, and the bar does not show what is inside them | visitors guess |
+
+What works stays: every page can be read without a script, the ranking of the search, tables that sort, copy buttons, the Markdown copy of
+each page for AI agents, the map of the site, the old addresses and the check of every link.
+
+## 2. The look
+
+**A bright photo studio.** The robots bring the colour, and the page around them is quiet: cool white, dark ink, and one orange for
+everything that can be pressed or moved.
+
+### Colours
+
+| Name | Value | For | Contrast on white, on `--floor` |
+|---|---|---|---|
+| `--page` | `#ffffff` | behind text | |
+| `--lit`, `--wall`, `--floor` | `#f6f9fc`, `#e6ecf3`, `#d7e0ea` | the studio, light above and darker below: behind pictures and the heads of pages | |
+| `--ink` | `#142031` | text, dark buttons | 16.4, 12.3 |
+| `--muted` | `#4f5e72` | second text | 6.6, 5.0 |
+| `--press` | `#a83800` | links in lists, prices | 6.5, 4.9 |
+| `--accent` | `#db4c00` | lines, sliders and marks, never text | 4.2, 3.1 |
+| `--line`, `--tint` | `#d5dee8`, `#edf2f8` | hairlines; what the pointer is on | |
+| `--focus` | `#1463ff` | the ring round what the keyboard is on | 4.9, 3.7 |
+
+Text needs 4.5, and a line or a control needs 3. Every pair above has it. There is one look, a light one.
+
+### Type
+
+| What | How |
+|---|---|
+| Font | Mona Sans, one variable file with weight and width (SIL Open Font License 1.1), served from this repository |
+| Headings | weight 680, width 112%, letter spacing −0.018em, line height 1.08. h1 2.3 to 4.1 rem, h2 1.55 to 2.15 rem, h3 1.13 rem |
+| Text | weight 400, 17 px, line height 1.62, at most 720 px wide, which is about 75 letters a line |
+| Code | the computer's own fixed-width font |
+| Numbers | not `tabular-nums`: in this font it puts a stroke through each zero |
+
+### Shapes
+
+- **A picture stands on a studio tile:** `--lit` above, `--floor` below, corners of 12 px, no frame and no shadow round the tile. The text
+  stands under the tile, not in a box with it.
+- **Not everything is a card.** Kinds of robot are rows with a hairline, facts are one strip, and sections are parted by space.
+- **Edges:** the page uses the whole width, with 18 to 64 px at the sides.
+
+### What moves
+
+| Where | When | How |
+|---|---|---|
+| Front page: the light runs along the row of robots to $1,000 | once, when the page opens | 1.5 s, then only by hand |
+| A robot in the row gets its colours or loses them | the slider passes it | 0.4 s |
+| The panel under the bar | the pointer or the keyboard is on a section | opens in 0.2 s |
+| From a card to its page | a click | the picture moves to its new place, 0.45 s |
+| The cards of a list | a filter changes | 0.28 s |
+| Bars behind prices | they come into view | grow once |
+| The 3D robot | until somebody touches it | moves slowly |
+
+With "reduce motion" set in the system, everything stands where it ends. Text never fades in, and nothing plays by itself again and again.
+
+**Not wanted:** dark green, colour gradients or glow as decoration, small labels above headings, words in capitals, arrows behind links, the
+same grey shadow under everything.
+
+## 3. The pages
+
+The mockup shows the first three. The others are built from the same parts, and the owner sees one example of each before the rest is made.
+Every number on a page comes from the wiki's files when the site is built. None is typed.
+
+### Front page
+
+1. **The line-up.** "What robot can you get for $1,000?" Robots stand on one floor in the order of their price and at their true size, in
+   front of lines at 0.5, 1 and 1.5 m. The slider is the edge of the floor. What the money can get has its colours, the rest is an outline.
+   Below: "27 of the 68 robots with a public price cost this or less", with a link to the list for that budget.
+   - `tools/site/line-up.yaml` names the 8 to 14 robots. The builder sorts them, leaves out one without a price or a picture, and warns
+     when the row is wider than a screen of 1440 px.
+   - Among today's eleven, nothing stands between $784 and $8,056. TurtleBot 4 or ToddlerBot closes that gap as soon as it has a picture.
+   - Between two robots the price grows by equal ratios, rounded to two digits. The heading must not break its line anew while it changes.
+   - On a phone the row is wider than the screen and moves along with the slider.
+2. **Kinds of robot:** a row for each type, with picture, name, one line and number. A type without a robot stays out.
+3. **The other sections:** picture on a tile, name, one line, what is in it.
+4. **"Every number says how sure it is":** the three marks, each with a real example and a link to the page it stands on.
+5. **"Your AI agent can read it too":** the install lines for Claude Code and Codex with copy buttons, taken from the README by the
+   builder, and three of its questions.
+
+The rest of the README becomes a page of its own, **About and use** (`about.html`), linked from part 5 and from the foot. No text is lost.
+
+### List of robots
+
+- **All cards are written into the page.** The script only hides and sorts, so the list works without it.
+- **A card:** picture, name, price and its kind, one line, the maker with a link, and a box to compare.
+- **Filters:** kind (buttons with picture and number), costs at most (slider), arms, moves by, how hard to build, to build, fully open. Sort
+  by price, name or newest. The words are those of `tools/words.yaml`.
+- **The address holds the filters,** so a list can be sent to somebody. Old ones such as `?max=1000&build=1` and `category=` still work.
+- **Cards or table:** the table of today stays as the second view.
+- **Compare up to three robots** in a window, with an address of its own (`?compare=so-101,lekiwi`).
+- **When none fits:** "No robot fits. Raise the budget or take a filter off."
+
+### A robot's page
+
+- **Head,** on the studio wall: path, name, the summary, maker and year. At the right the picture or the [3D stage](#6-the-robot-that-moves),
+  with a line that says where it is from.
+- **Buttons:** "Visit the maker" (`links.site`, or else its repository) and "Where to buy" (`links.shop`, a new field). Then plain links to
+  code, documents, CAD and paper.
+- **Facts,** one strip: cost with its date, joints, reach, lifts, weighs, moves by, how hard to build, open, how sure, checked. What is
+  empty is left out.
+- **Text:** "On this page" at the left and the page's Markdown beside it. A source is a small chip that shows its title and date on hover,
+  on focus and on a tap. In a table, a column "Price (USD)" gets a thin bar behind each price. A section "Traps" stands on `#fff1e8`.
+- **At the end:** four robots of the same kind with the nearest price, and "Is this your robot? Send a picture or a correction", which
+  opens an issue on GitHub. "Correct this page" and "this page as Markdown" stay.
+
+### The other pages
+
+| Page | What it shows |
+|---|---|
+| Components | the folders as tiles: picture, name, kinds, number of models. An empty folder stays out |
+| A folder of components | a table from `models.yaml`: small picture, model, maker, what it does, key figures, price with date and shop, how many robots use it. Filters: kind, maker, costs at most |
+| A component's page | head as on a robot's page, with maker, price and "Where to buy" from its rows; the robots that use it, as cards |
+| Lab Tools | the ready sets first ("A first soldering bench"), then the folders |
+| A set | its tools with three levels: budget, good, pro. A level changes every pick and the total. Without a script: the budget level |
+| Build with AI | each job as a wide tile with its short answer, then the toolbox: a table with filters for job, price and proof |
+| Guides, Software, Robot Learning, Skills, Applications | name and one line in two columns, grouped as in their README. From 20 entries on, a field that filters by a word |
+| Any page of text | head with path, title, summary, how sure and checked; the text as on a robot's page |
+| Not found | "This page is not here", the search, and the outline of a robot |
+
+## 4. The bar and the search
+
+**Bar:** the name, the sections, the search. Point at a section, or reach it with the keyboard, and one panel shows what is inside: kinds of
+robot with picture and number, or the names of folders and jobs, all from the wiki's own lists. Esc closes it, and a click on the section
+opens its list. An orange line marks the section you are in. A section without a page stays out, as today.
+
+**Narrower than 1180 px:** a button "Menu" opens the same content over the whole screen, each section to open and close. Without a script the
+bar holds plain links, and the foot of every page lists all sections.
+
+**Search:** a window, opened by the button, by `/` or by Ctrl+K. A result shows a small picture, the name, one line, and the price or the
+number. Arrow keys and Enter work. The ranking is the one of today's `site.js`. `search.json` learns the picture and is loaded when the window
+opens for the first time.
+
+## 5. Pictures
+
+**Decided by the owner on 2026-12-24:**
+
+- Every robot gets a picture, beside its maker's name and a link to the maker, so that people go there and buy.
+- A maker's press or product picture may be used to show its robot. A maker who wants another picture, or none, opens an issue, and the
+  owner sees to it.
+- A drawing of our own is fine where no picture fits.
+
+**In this order,** because one light and one angle make the list beautiful:
+
+1. **Our own render of an open 3D model.** Possible for about 95 of the 103 robots ([Appendix A](#appendix-a-models-in-mujoco-menagerie),
+   [Appendix B](#appendix-b-the-other-68-robots)).
+2. **The maker's picture,** for the few without a model, or with only a part of one.
+3. **Our own drawing** from plain shapes, at the robot's published size.
+4. **The outline of its type,** until one of the three is there.
+
+### Where they are
+
+```
+pictures/
+├─ credits.yaml    one entry for each picture
+├─ robots/         <page>.webp: 720 × 720, see-through, with its own shadow, at most 60 KB
+├─ line-up/        <page>.webp, all at one scale, and measures.json
+├─ components/     <model>.webp, the same as robots/
+├─ lab-tools/      the same
+├─ sections/       the picture of each section
+└─ 3d/             <page>.glb and <page>.json, at most 600 KB
+```
+
+```yaml
+so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
+jibo: {how: maker, by: , from: , licence: the maker's own, made: }
+```
+
+- **`how`** is `model`, `maker` or `drawn`. The line under a picture is made from its entry: "Drawn from the maker's open model
+  (Apache-2.0)", "Picture: the maker", "Our own drawing, simplified", or "No picture yet: this outline shows its type".
+- **A maker's picture is not under this repository's licence.** Its entry says so, and `NOTICE` says it in one line for all of them. A
+  render of a model with terms of its own, such as CC BY-NC-SA, carries those terms in its entry.
+- **The lint refuses** a picture without an entry, an entry without its picture, a wrong size and a file that is too large.
+- **The builder makes** a small copy of 240 px for menus and search, and a picture of 1200 × 630 for links sent in a chat (`og:image`).
+
+### How our renders look
+
+| What | How |
+|---|---|
+| Camera for `robots/` | 80 mm lens, from the robot's front, 50° to its right and 16° above; the whole robot with some air |
+| Camera for `line-up/` | no perspective, 52° and 9°, 640 pixels a metre for all; three times that for robots smaller than 0.3 m |
+| Light | a large soft one at the front, a weaker cool one at the right, one from behind; a pale blue room; Khronos PBR Neutral for the colours |
+| Printed parts | one orange, `#ff660f`, on robots that people print at home |
+| A robot sold finished | its maker's colours. Black becomes dark grey, or its shape is lost |
+| Shadow | on a floor that is not seen, faded out before the edge of the picture |
+
+**A maker's picture:** the whole robot on a plain background. On the tile it is laid with `mix-blend-mode: multiply`, so that its white becomes
+the wall. A picture with a scene in it fills the tile.
+
+**Components and lab tools** take the maker's product picture first, since few have an open model.
+
+### How they are made
+
+By hand, never on GitHub, with MuJoCo (from uv) and Blender. `tools/pictures/` gets the scripts, and
+`tools/pictures/models.yaml` says for each robot the source, its commit, the file, the pose and the colours. Models are fetched into `vendor/`,
+which git leaves out.
+
+The mockup's folder `how-made/` shows the method: load a robot in MuJoCo, pose it, write its triangles by colour, render them in Blender, fade
+the shadow. **Its files hold paths of one PC and names that do not belong here. Write the scripts anew, and copy none of them.**
+
+Traps already met:
+
+- MuJoCo reads a URDF only after its `package://` paths are made real, and drops its visual shapes without `discardvisual="false"`.
+- MuJoCo refuses an STL of more than 200,000 triangles: lighten it in Blender first.
+- Join the vertices of a CAD mesh before taking triangles away, or it tears.
+- A see-through picture with a tile as its CSS `background` turns grey as a whole under an outline filter: give the tile to its parent.
+- In a grid, `1fr` grows with a long name: write `minmax(0, 1fr)`.
+- A browser tab in the background stops its clock. A screenshot from there shows robots half lit, which is no fault of the page.
+
+## 6. The robot that moves
+
+On the page of a robot with a model, the picture becomes a 3D stage: drag to turn it, and a slider for each joint. The mockup has it for the
+SO-101, with the joints and limits of the maker's model.
+
+- **The picture comes first.** The 3D parts load when the stage is in view and the page is idle, then take its place. When they fail, the
+  picture stays.
+- **Weight:** three.js is about 160 KB on the wire, the SO-101 about 520 KB. No other page loads them.
+- **Sliders for up to eight joints.** A robot with more can only be turned.
+- **First ten:** SO-101, SO-ARM 102, Koch v1.1, ViperX 300 S, Franka Panda, Unitree Go2, Unitree G1, Crazyflie, LEAP Hand, TidyBot. A model
+  is put into the repository only when its licence lets it be passed on; `credits.yaml` holds that licence too.
+
+## 7. How it is built
+
+Still Python alone: `tools/build_site.py` writes every page, and the two workflows on GitHub stay as they are. No npm and no framework. Pillow
+is new, for the small copies.
+
+```
+tools/site/
+├─ page.html, home.html, robots.html, robot.html, list.html, 404.html
+├─ style.css      colours, type and every part
+├─ site.js        bar, search, copy, sort, filters, compare, the line-up
+├─ arm.js         the 3D stage, loaded only where there is a model
+├─ line-up.yaml   the robots on the front page
+├─ fonts/         mona-sans.woff2 and its licence
+└─ three/         three.js as one file, its licence, and the command that made it
+```
+
+- **Nothing comes from another server:** no font, no script, no cookie, no counting of visitors.
+- **Font:** from the variable files of [github/mona-sans](https://github.com/github/mona-sans) 2.0.27, cut down to Latin letters and the signs the
+  pages use (such as ², °, µ, Ω, ×, ≤), at most 120 KB. `font-display: swap`, with a system font of the same width behind it.
+- **three.js:** one fixed release, bundled once by hand with only the parts the stage needs.
+- **From page to page:** `@view-transition { navigation: auto }`, and a name for the picture that was clicked. A browser that cannot do it just
+  opens the page.
+- **Links to makers** have `rel="noopener"` but not `noreferrer`, so a maker can see that visitors come from the wiki. There are no paid links.
+
+| Budget | At most |
+|---|---|
+| Front page before scrolling, everything together | 600 KB |
+| `style.css` and `site.js` | 40 KB each |
+| Largest picture seen, on a phone in Lighthouse | 2.5 s |
+| Things that jump while loading (CLS) | 0.05 |
+| `pictures/` as a whole, since the plugin brings it along | 20 MB |
+
+## 8. From the mockup to the site
+
+| In the mockup | In the site |
+|---|---|
+| One page that draws the others with a script (`#/robots`) | real pages, written by the builder, at today's addresses |
+| `shared/site.js` writes the cards, facts and windows | the builder writes cards and facts; the script only filters, compares and searches |
+| `shared/data.js` | the pages' headers, `words.yaml`, `models.yaml` |
+| Font from Google | the font file in `tools/site/fonts/` |
+| `shared/arm.js` holds the model as text | `pictures/3d/so-101.glb` and `.json` |
+| `line-up/style.css` | the base of the new `style.css`: keep its values and its parts |
+| The text of the SO-101's page, written by hand as a sample | the page's own Markdown |
+| The black bar that switches mockups, `scan/`, `workbench/`, `clouds.js` | not used |
+
+## 9. Steps
+
+Each step ends with `uv run tools/build_index.py`, `uv run tools/lint.py` and `uv run tools/build_site.py` without an error, a look at the result
+in a browser at 1440, 960 and 375 px, and a commit.
+
+**When:** after step 3 of the restructure, because the lists of components need its rows. Its steps 4 to 10 then go on in the new look. A row
+of W7 whose content comes from a later step of the restructure waits for that step.
+
+| # | What | Done when | State |
+|---|---|---|---|
+| W0 | This file into `docs/`, a row for it in the roadmap of `docs/plan.md` | the lint has 0 errors | 2026-12-24, with the commit that added this file |
+| W1 | **The frame of every page:** font, colours, bar and panel, phone menu, foot; pages of text with tables, code, source chips, contents, facts | no page is dark green, and each can be read and left without a script | open |
+| W2 | **Pictures, the base:** folder, credits, their lint, small copies and link pictures; the pictures of [Appendix C](#appendix-c-the-pictures-of-the-mockup); outlines for the rest | the lint refuses a picture without a credit | open |
+| W3 | **List of robots:** cards, filters, address, table, compare | all robots are in the page without a script, and old addresses still filter | open |
+| W4 | **A robot's page:** head, buttons, facts, sources, similar robots; the field `links.shop` in schema, template and `docs/frontmatter.md` | ten pages of different kinds looked at, long names and empty fields among them | open |
+| W5 | **Front page,** and About and use | the row fits at 1440 px and moves on a phone; every sentence of the README is on the site | open |
+| W6 | **Search window** | the ten questions of section 10 find their page | open |
+| W7 | **The other sections:** one component folder, one guide, one skill and one job as examples, shown to the owner; then all of them | the owner said yes to the examples | open |
+| W8 | **3D stage:** the SO-101, then the other nine | each is under 600 KB, turns on a phone, and the page works without it | open |
+| W9 | **All checks** of section 10, and what they find is fixed | the table there is filled in | open |
+| W10 | **Pictures for all,** about ten a job: robots with a price first, cheap ones before dear ones; then the other robots, components and lab tools. `links.shop` is filled on the way | no outline is left where a picture can be had | open |
+
+**The site is published by a push to `main`, so that needs the owner's word.** Until then `uv run tools/build_site.py --serve` shows it on the
+PC.
+
+## 10. Checks
+
+| Check | Must be | Found |
+|---|---|---|
+| Lint, and links inside the site | 0 errors, 0 broken | |
+| Next to the mockup, at 1440, 960 and 375 px: front page, list, SO-101 | the same look; what differs is in this plan | |
+| Nothing wider than the screen at 375 px, on one page of each kind | true | |
+| Keyboard alone: bar, panel, search, filters, compare, slider, 3D sliders | all reached, the ring is seen, Esc closes | |
+| Script switched off: front page, list, a robot, a component folder, a set | all content is there | |
+| "Reduce motion" on | nothing moves by itself | |
+| Zoom 200% | nothing is cut off or covered | |
+| Lighthouse for phones: front page, list, SO-101, a guide, a component folder | performance 90, accessibility 95, best practices 95, SEO 95 or more | |
+| The budgets of section 7 | kept | |
+| Old addresses: every line of `tools/moved.yaml`, `?max=1000&build=1` | lead to the right page | |
+| Search: so101, dog, desk pet, lidar, esp32, kicad, ddsm115, humanoid, nav2, cheap arm | the right page is among the first three | |
+| Firefox and Safari's engine | the same content; motion may be missing | |
+| Each picture | shows the robot the page is about, and its maker's link works | |
+
+## 11. Not now
+
+- A dark look. The pictures would need a second wall and a second light.
+- Accounts, comments, votes and a count of visitors.
+- Prices that renew themselves. They are checked by hand, as the restructure says.
+- A 3D model for every robot. Ten show if visitors use it.
+- Other languages.
+
+## Appendix A: models in MuJoCo Menagerie
+
+[MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) at `0b8773a` (2026-12-22) has a model for 35 of the robots. Licences as its
+README lists them; each folder has its own `LICENSE`. Fetch only the folders needed, with a sparse checkout: all 35 are 812 MB.
+
+| Page | Folder | Licence | MB |
+|---|---|---|---|
+| aero-hand-open | `tetheria_aero_hand_open` | Apache-2.0 | 9 |
+| agilex-piper | `agilex_piper` | MIT | 35 |
+| allegro-hand | `wonik_allegro` | BSD-2-Clause | 3 |
+| aloha | `aloha` | BSD-3-Clause | 20 |
+| anymal | `anybotics_anymal_c` | BSD-3-Clause | 18 |
+| booster-t1 | `booster_t1` | Apache-2.0 | 11 |
+| boston-dynamics-spot | `boston_dynamics_spot` | BSD-3-Clause | 55 |
+| cassie | `agility_cassie` | MIT | 8 |
+| crazyflie | `bitcraze_crazyflie_2` | MIT | 2 |
+| franka-panda | `franka_emika_panda` | Apache-2.0 | 37 |
+| google-robot | `google_robot` | Apache-2.0 | 7 |
+| hello-robot-stretch | `hello_robot_stretch_3` | Apache-2.0 | 80 |
+| interbotix-x-series-arms | `trossen_vx300s` | BSD-3-Clause | 3 |
+| kinova-gen3 | `kinova_gen3` | BSD-3-Clause | 7 |
+| koch-v1-1 | `low_cost_robot_arm` | Apache-2.0 | 7 |
+| kuka-lbr-iiwa | `kuka_iiwa_14` | BSD-3-Clause | 7 |
+| leap-hand | `leap_hand` | MIT | 16 |
+| pal-talos | `pal_talos` | Apache-2.0 | 10 |
+| reference-lift-column-robots | `rainbow_robotics_rby1` | Apache-2.0 | 127 |
+| robot-soccer-kit | `robot_soccer_kit` | MIT | 7 |
+| robotiq-2f-85 | `robotiq_2f85` | BSD-2-Clause | 4 |
+| robotis-op3 | `robotis_op3` | Apache-2.0 | 49 |
+| sawyer | `rethink_robotics_sawyer` | Apache-2.0 | 32 |
+| shadow-dexterous-hand | `shadow_hand` | Apache-2.0 | 5 |
+| so-101 | `robotstudio_so101` | Apache-2.0 | 19 |
+| tiago | `pal_tiago` | Apache-2.0 | 6 |
+| tidybot | `stanford_tidybot` | MIT | 11 |
+| toddlerbot | `toddlerbot_2xc` | MIT | 68 |
+| ufactory-xarm | `ufactory_xarm7` | BSD-3-Clause | 6 |
+| umi-gripper | `umi_gripper` | MIT | 2 |
+| unitree-a1 | `unitree_a1` | BSD-3-Clause | 21 |
+| unitree-g1 | `unitree_g1` | BSD-3-Clause | 40 |
+| unitree-go2 | `unitree_go2` | BSD-3-Clause | 31 |
+| unitree-h1 | `unitree_h1` | BSD-3-Clause | 17 |
+| universal-robots | `universal_robots_ur5e` | BSD-3-Clause | 33 |
+
+## Appendix B: the other 68 robots
+
+Sorted by what their pages say about a model on 2026-12-24. No model was opened for this list: a child looks at each one's source first, and
+moves a robot to another row when its model is only a part of the robot.
+
+| Way | Robots |
+|---|---|
+| Render the model in the robot's own repository, or one its page names (48) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, autorally, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, f1tenth, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, makerspet, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, ruka, sesame, so-arm-102, stack-chan, trifinger, turtlebot, turtlebot3, upkie, xlerobot, xlerobot-pro, yor |
+| Render its CAD files (5) | blossom, electronbot, openbot, rosmo, stanford-doggo |
+| Render, and keep the model's non-commercial terms in the credit (8) | aharobot, coglet, fetch, inmoov, microban, moss, nanosaur, reachy-mini |
+| Take the maker's picture (7) | anki-vector, cmu-pixel, jibo, mobile-aloha, nao, pepper, yahboom-microros-cars |
+
+The models of agibot-x1 and kayra have only the legs, so these two probably need the maker's picture. The meshes of NAO and Pepper are CC BY-NC-ND,
+which allows no pictures made from them.
+
+## Appendix C: the pictures of the mockup
+
+They lie in the mockup's `shared/img/`: `card-<page>.webp` for `pictures/robots/`, `line-<page>.webp` for `pictures/line-up/`, with their measures
+in `window.LINE` of `shared/data.js`.
+
+| Picture | How it was made | Do |
+|---|---|---|
+| so-101 | MuJoCo Menagerie, `robotstudio_so101` at `370c439`, Apache-2.0 | take it |
+| so-arm-102 | [SO-ARM102](https://github.com/roboninecom/SO-ARM102) at `c5acaa5`, `simulation/`, CC BY 4.0 | take it |
+| fastbot | [fastbot](https://github.com/legalaspro/fastbot) at `a9e9f64`, MIT | take it |
+| mabel | [open_mabel](https://github.com/robotmabel/open_mabel) at `2f9229f`, `mabel_full.xml`; its notices name CERN-OHL-S-2.0 for the arms, CC BY 4.0 for the hands | take it |
+| unitree-g1 | a copy of the Menagerie's model | make it again from the Menagerie |
+| unitree-go2 | the older Go1, all in one grey | make it again from the Go2's own model |
+| robonine-parallel-gripper | a community version with long fingers, for lifting glass slides | make it again from `models/` in [its repository](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) |
+| lekiwi, xlerobot, turtlebot3, crazyflie, stack-chan, openbot, upkie | drawn from plain shapes; the first two carry the SO-101's real arm | take them as `drawn`, and replace each by a render of its model in W10 |
+| servo | the STS3215 out of the SO-101's folder, Apache-2.0 | take it, for Components |
+| lidar, board, meter, printer | drawn from plain shapes, no real product | take them as `drawn`, for the sections |

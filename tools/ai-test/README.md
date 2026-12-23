@@ -44,6 +44,10 @@ Two runs each, with four sessions side by side.
 | 2026-12-23 | the same | GPT-6 Luna, medium effort | 18, 18 | 19, 19 | 29, 26 |
 | 2026-12-23 | after the fixes that these runs asked for | Claude Haiku 5.5 | 20, 20 | 19, 20 | 31, 35 |
 | 2026-12-23 | the same | GPT-6 Luna, medium effort | 20, 19 | 20, 20 | 37, 31 |
+| 2026-12-24 | guides on boards, servers, voice, imports and licences added, five questions swapped | Claude Haiku 5.5 | 19, 20 | 19, 20 | 26, 26 |
+| 2026-12-24 | the same | GPT-6 Luna, medium effort | 17, 18 | 18, 19 | 33, 26 |
+| 2026-12-24 | after the fixes that these runs asked for | Claude Haiku 5.5 | 20, 19 | 20, 19 | 20, 24 |
+| 2026-12-24 | the same | GPT-6 Luna, medium effort | 20, 18 | 20, 18 | 34, 29 |
 
 **What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's gets 18 to 20
 of 20. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an
@@ -59,6 +63,13 @@ improvement. What the test is good for is finding faults:
 - The guide on the emergency stop and the safety skill did not know of each other.
 - The circuit board page gave a measured noise without the simulated one beside it, and the drawing skill did not say that a DXF holds no
   thickness.
+
+**What it changed on 2026-12-24:**
+
+- LVGL had no page, so a question about it ended at the list of software. Writing the page showed that LVGL's README lists Hindi,
+  while its own documentation and an open report say otherwise.
+- The chip's page named the reason why a board with a joystick may not start, but not the way out.
+- What an ordinary WebSocket costs stood only in a table. The sentence below it says it too now.
 
 ## Add a question
 

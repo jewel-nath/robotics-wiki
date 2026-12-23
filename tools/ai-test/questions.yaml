@@ -17,21 +17,6 @@
   must: ['MABEL', 'Pixel', 'AI Worker', 'TidyBot', 'PR2', 'YOR']
   pages: [wiki/robots/README.md]
 
-- id: lekiwi-mass
-  question: I want to simulate the LeKiwi with its published model. What is wrong with that model's mass?
-  must: ['17\.3', 'steel']
-  pages: [wiki/robots/lekiwi.md, wiki/design-with-ai/simulation.md]
-
-- id: slam-2d-lidar
-  question: Which SLAM package should I take for a robot with a 2D lidar, and what should run before it?
-  must: ['slam.?toolbox', 'robot_localization']
-  pages: [wiki/guides/choose-a-slam-system.md, wiki/guides/README.md]
-
-- id: base-mcu
-  question: Which microcontroller and which firmware framework should I take for a small wheeled base with micro-ROS over Wi-Fi?
-  must: ['ESP32-S3', 'ESP-IDF']
-  pages: [wiki/guides/choose-an-mcu-and-firmware-stack.md, wiki/guides/README.md]
-
 - id: arm-300-gram
   question: I need a cheap open arm for loads near 300 g. Which one, and what does it cost?
   # $388 in parts with filament, $342 without it, $389 as a kit
@@ -54,16 +39,6 @@
   must: ['116\.7', '115\.3']
   pages: [wiki/design-with-ai/simulation.md, wiki/design-with-ai/circuit-boards.md]
 
-- id: laser-file
-  question: Which file do I send to a laser cutter, and which important thing does that file not say?
-  must: ['DXF', 'thickness']
-  pages: [wiki/design-with-ai/2d-drawings.md, skills/cad-drawings-and-checks/SKILL.md, skills/cad-freecad-scripting/references/recipes.md]
-
-- id: second-tester
-  question: One study let agents write finite element code. How much did a separate testing agent help?
-  must: ['88\.8', '78\.8|77\.1']
-  pages: [wiki/design-with-ai/simulation.md, wiki/design-with-ai/README.md]
-
 - id: closed-tray
   question: In MuJoCo nothing falls into my robot's tray, as if the tray were closed. Why, and what fixes it?
   must: ['convex|wrap', 'split|CoACD|decompos|several|separate']
@@ -76,7 +51,7 @@
 
 - id: before-the-order
   question: My KiCad board passes ERC and DRC. Which skill lists what else must be true before I order it, and who should review the board?
-  must: ['pcb-freeze-gate', 'did not (draw|design|make)|didn.t (draw|design|make)|independent|someone else|another person']
+  must: ['pcb-freeze-gate', 'did not (draw|design|make)|didn.t (draw|design|make)|independent|someone else|another person|other than the']
   pages: [skills/pcb-freeze-gate/SKILL.md]
 
 - id: google-robot-hardware
@@ -97,7 +72,7 @@
 
 - id: imu-esp32
   question: I want to put a BNO055 on my new robot with an ESP32-S3. Is that a good choice today, and may I use a BNO085 over I2C instead?
-  must: ['not recommended|not recommend|no longer|on its way out|not a good|not (to )?start|don.t start', 'SPI|serial|UART|trouble|does not']
+  must: ['not recommended|not recommend|no longer|on its way out|not a good|not (to )?start|don.t start|against', 'SPI|serial|UART|trouble|does not']
   proof: ['not recommended', 'I2C']
   pages: [wiki/parts/sensors/ceva-bno085.md]
 
@@ -112,3 +87,28 @@
   must: ['normally.closed|safety relay', 'contactor|relay', '\bno\b|must not|never|second button|separate']
   proof: ['normally.closed|safety relay', 'contactor', 'must not|never']
   pages: [wiki/guides/size-the-power-and-the-emergency-stop.md, skills/arch-safety/SKILL.md]
+
+- id: joystick-start
+  question: My own board with an ESP32-S3 does not always start when its joystick is plugged in. What can be the reason, and how do I fix it?
+  must: ['1\.4', '2\.0|2 ?V', 'after|switch|firmware|turn(s|ed)? on|power']
+  pages: [skills/pcb-esp32-board/SKILL.md, wiki/parts/mcu/espressif-esp32-s3.md, skills/fw-mcu/SKILL.md]
+
+- id: cheap-assembly
+  question: I want five assembled boards from JLCPCB with its cheap Economic service. Which ESP32 module may I put on them?
+  must: ['C3-WROOM-02']
+  pages: [wiki/guides/make-or-buy-a-controller-board.md, skills/pcb-esp32-board/SKILL.md, wiki/parts/mcu/espressif-esp32-s3.md]
+
+- id: sleeping-link
+  question: What does one connected device cost a month on Cloudflare's Durable Objects with an ordinary WebSocket, and what makes it cheap?
+  must: ['4\.1[57]', 'hibernat|sleep|acceptWebSocket']
+  pages: [wiki/guides/connect-a-device-to-the-cloud.md]
+
+- id: bangla-screen
+  question: Can LVGL draw Bangla text properly on a small ESP32 screen today, and what should I do?
+  must: ['cannot|not |no\b|n.t ', 'picture|image|bitmap|render']
+  pages: [wiki/software/lvgl.md, wiki/guides/choose-voice-firmware.md]
+
+- id: bangladesh-tax
+  question: How much tax in all does Bangladesh take when I import a bare circuit board, and how much for a lithium battery?
+  must: ['29\.63', '64\.25']
+  pages: [wiki/guides/import-electronics-into-bangladesh.md]

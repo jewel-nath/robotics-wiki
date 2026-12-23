@@ -610,6 +610,7 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
 | Old files | 2026-12-23 | `legacy/` deleted: the rule files are covered by the ROS 2 skills, and [the table above](#the-first-version-of-this-repo) lists what is still to be rewritten |
 | Actuators, sensors, compute and power | 2026-12-23 | 22 part pages, written from makers' pages and the day's prices and linked from 60 robots, and six guides: [base and motors](../wiki/guides/choose-a-base-and-its-motors.md), [joint motor](../wiki/guides/choose-a-joint-motor.md), [lidar and depth camera](../wiki/guides/choose-a-lidar-and-a-depth-camera.md), [computer](../wiki/guides/choose-a-robot-computer.md), [lift](../wiki/guides/choose-a-lift.md), [power and emergency stop](../wiki/guides/size-the-power-and-the-emergency-stop.md). They took in the two concepts and calculators on torque and power planned below. Still open: the skills `fw-motor-control`, `fw-peripherals` and `fw-drivers`, the servo SDKs, and the page on the U2D2 and other bus adapters |
 | PCB and electronics, first page | 2026-12-23 | A guide to designing a PCB with an AI agent, written ahead of the batch; two sources registered. The same day it became [Make a circuit board with AI](../wiki/design-with-ai/circuit-boards.md), which also compares the KiCad MCP servers. The batch still owes its nine tool pages |
+| Lessons of two private builds | 2026-12-24 | A talking desk gadget with its server, and a learning board. Five guides: [make or buy a board](../wiki/guides/make-or-buy-a-controller-board.md), [voice firmware](../wiki/guides/choose-voice-firmware.md), [a device and its server](../wiki/guides/connect-a-device-to-the-cloud.md), [import into Bangladesh](../wiki/guides/import-electronics-into-bangladesh.md), [licences](../wiki/guides/choose-a-licence-for-an-open-robot.md); the application page on [education](../wiki/applications/education.md); the skill [pcb-esp32-board](../skills/pcb-esp32-board/SKILL.md); pages for [one board](../wiki/parts/mcu/waveshare-esp32-s3-touch-lcd-1-54.md), [xiaozhi-esp32](../wiki/software/xiaozhi-esp32.md) and [LVGL](../wiki/software/lvgl.md). The pin checker learned Espressif's rule for analog pins at the start. Still open: pages for ESP-SR and RoboEyes |
 
 **Pages with no list row.** Written from official docs and the Atlas survey, as ROS 2 was in
 Phase 4. Robot counts are Atlas pages whose `stack` names the part, on 2026-11-26.
@@ -718,8 +719,8 @@ All dated 2026-11-12.
   area is crowded or thin, the gaps, and project ideas in three budget tiers
   (≤ $100, ≤ $500, ≤ $1,500), read at the idea stage of a project. Agriculture and defense came first; health and
   care, disaster and water, cities and transport, industry, and home and daily life followed the
-  same day, then desktop pets and focus companions (the ESP-MiniPet research); education robots
-  come next. Problems use Bangladesh's numbers
+  same day, then desktop pets and focus companions (the ESP-MiniPet research), and education,
+  learning boards and kits on 2026-12-24. Problems use Bangladesh's numbers
   first, then similar countries. Defense pages are non-lethal only: no weapons, targeting or armed
   payloads. Products are table rows, not Atlas pages; an open project that earns a page gets one
   in `wiki/robots/` or `wiki/tools/`. A page is at most 320 lines with 24 sources in its
@@ -745,6 +746,10 @@ All dated 2026-11-12.
   first page; 3D models, 2D drawings and simulation followed the same day. Firmware is next.
 
   A page is at most 320 lines with 24 sources in its list, and the lint asks for a new check after 90 days.
+
+- **2026-12-24: a cloud service gets a row in a guide, not a tool page.** It is not a robotics tool, its prices change often, and the
+  builder's question is "which way", not "what is it". Local rules, such as a country's import tax, get a guide when a builder there
+  has to work them out from many sources.
 
 ## 14. Open questions
 

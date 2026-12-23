@@ -63,6 +63,7 @@ Then ask as you would ask a colleague:
 |---|---|
 | Permission | The first time, Claude asks to read the plugin's folder. Allow it for the session |
 | Cost | The names of the skills take about 4,000 tokens of every session, so install it for the robot's project and not for everything |
+| In a team | Each person runs the lines once, on their own computer. The second line also writes the plugin into the project's settings |
 | Update in Claude Code | `claude plugin marketplace update robotics-wiki`, then `claude plugin update robotics-wiki@robotics-wiki` |
 | Update in Codex | `codex plugin marketplace upgrade robotics-wiki`, then the `add` line again |
 

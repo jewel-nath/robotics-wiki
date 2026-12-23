@@ -23,9 +23,9 @@ number and the date when each was checked.
 2. **Open that list,** such as `../../wiki/robots/README.md`. Its table often holds the answer already.
 3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.
 4. **Answer with the page's name, its `evidence` and its date.** `built` means that somebody built or ran it, `researched` that it was
-   read in the repository, the documents or the paper, and `vendor-claim` that only the maker says so. Link a page by its public
-   address, which works for everybody: `https://github.com/jewel-nath/robotics-wiki/blob/main/` and the path, such as
-   `wiki/robots/mabel.md`.
+   read in the repository, the documents or the paper, and `vendor-claim` that only the maker says so. Link a page on the
+   website, never by its path on this computer: `https://jewel-nath.github.io/robotics-wiki/` and the path with `.html` in place of
+   `.md`, such as `wiki/robots/mabel.html`. A `README.md` or a `SKILL.md` is its folder there: `wiki/robots/`, `skills/sim-mujoco/`.
 5. **Look prices and versions up again** at the maker's page before anybody buys: they are as old as `last_verified`.
 6. **Not in the wiki? Say so,** and only then search the web.
 
@@ -40,4 +40,4 @@ number and the date when each was checked.
 ## Checks
 
 From a folder that is not the wiki, ask: "Which open robots use swerve modules, and what do their parts cost?" The answer names six
-robots with costs and dates. On 2026-12-23 Claude's smallest model did it in 18 seconds, from the installed plugin.
+robots with costs and dates. On 2026-12-23 Claude's smallest model did it in 19 seconds, from the plugin as GitHub gives it.

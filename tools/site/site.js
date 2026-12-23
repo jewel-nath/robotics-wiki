@@ -149,29 +149,11 @@ function sortable(table) {
 
 // ---- the filters over the list of robots ----
 
-async function robotFilters() {
-  if (!/\/wiki\/robots\/$/.test(document.body.dataset.page)) return;
-  const table = document.querySelector("table:has(td:nth-child(10))");
-  const about = new Map((await load()).filter((entry) => entry.robot).map((entry) => [entry.url.split("/").pop(), entry.robot]));
-  const rows = [...table.tBodies[0].rows].map((row) => [row, about.get(row.querySelector("a").getAttribute("href"))]);
-  const values = (key) => [...new Set([...about.values()].flatMap((robot) => robot[key]))].filter(Boolean).sort();
-
-  const choice = (name, label, options) => {
-    const select = make("select", { name }, make("option", { value: "", textContent: "any" }));
-    for (const value of options) select.append(make("option", { value, textContent: value.replaceAll("-", " ") }));
-    return make("label", {}, label, select);
-  };
-  const form = make(
-    "form",
-    { className: "filters" },
-    choice("category", "Kind", values("category")),
-    choice("arms", "Arms", ["1", "2"]),
-    choice("drive", "Moves by", values("drive")),
-    make("label", {}, "Costs at most, $", make("input", { type: "number", name: "max", min: 0, step: 50, inputMode: "numeric" })),
-    make("label", { className: "tick" }, make("input", { type: "checkbox", name: "build", value: "1" }), "To build, not to buy"),
-    make("label", { className: "tick" }, make("input", { type: "checkbox", name: "open", value: "1" }), "Fully open"),
-    make("output"),
-  );
+function robotFilters() {
+  const form = document.querySelector(".filters");
+  if (!form) return;
+  const about = JSON.parse(form.querySelector("script").textContent);
+  const rows = [...document.querySelector(".filters + .table tbody").rows].map((row) => [row, about[row.querySelector("a").getAttribute("href")]]);
   for (const [name, value] of new URLSearchParams(location.search)) {
     const control = form.elements[name];
     if (control?.type === "checkbox") control.checked = value === "1";
@@ -187,7 +169,7 @@ async function robotFilters() {
         (!wanted.drive || robot.drive.includes(wanted.drive)) &&
         (!wanted.max || (robot.usd !== null && robot.usd <= Number(wanted.max))) &&
         (!wanted.build || robot.build) &&
-        (!wanted.open || robot.openness === "full");
+        (!wanted.open || robot.open);
       row.hidden = !fits;
       shown += fits;
     }
@@ -197,7 +179,6 @@ async function robotFilters() {
   };
   form.addEventListener("input", apply);
   form.addEventListener("submit", (event) => event.preventDefault());
-  table.closest(".table").before(form);
   apply();
 }
 

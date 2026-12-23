@@ -133,7 +133,9 @@ def esc(value) -> str:
 
 
 def load_pages() -> dict[str, Page]:
-    files = [ROOT / "README.md", *sorted((ROOT / "wiki").rglob("*.md")), *sorted((ROOT / "skills").rglob("*.md")), *sorted((ROOT / "mcp").glob("*.md"))]
+    files = [ROOT / "README.md"]
+    for folder in ("wiki", "skills", "mcp"):
+        files += sorted((ROOT / folder).rglob("*.md"), key=rel)  # by the written path, so that Windows and Linux agree
     pages = {}
     for file in files:
         data, _ = load_frontmatter(file)
@@ -364,9 +366,45 @@ def article(page: Page, body: str) -> str:
     return f'<div class="article"><article>{crumb}{title}{end}{aside}{rest}</article></div>'
 
 
+def embedded(value) -> str:
+    """JSON that a script on the page reads."""
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def robot_pages(pages: dict[str, Page]) -> list[Page]:
+    return [page for page in pages.values() if page.data.get("type") == "robot"]
+
+
+def with_filters(body: str, pages: dict[str, Page]) -> str:
+    """The list of robots with its filters above the table: written into the page, so that nothing moves when the script starts."""
+    facts = {}
+    for robot in robot_pages(pages):
+        cost = robot.data.get("cost") or {}
+        facts[posixpath.basename(robot.address)] = {
+            "category": robot.data.get("category"),
+            "arms": str(dig(robot.data, "specs", "arms") or 0),
+            "drive": robot.data.get("drive") or [],
+            "open": robot.data.get("openness") == "full",
+            "usd": None if is_empty(cost.get("usd")) else float(cost["usd"]),
+            "build": cost.get("type") in ("bom", "kit"),
+        }
+
+    def options(values: set[str]) -> str:
+        return "".join(f'<option value="{esc(value)}">{esc(value.replace("-", " "))}</option>' for value in sorted(values))
+
+    form = template("filters.html").substitute(
+        kinds=options({robot["category"] for robot in facts.values()}),
+        drives=options({drive for robot in facts.values() for drive in robot["drive"]}),
+        robots=len(facts),
+        facts=embedded(facts),
+    )
+    before, table, rest = body.partition('<div class="table">')
+    return before + form + table + rest
+
+
 def home(page: Page, body: str, pages: dict[str, Page]) -> str:
     """The front page: the board with every robot somebody can build, then the README."""
-    robots = [p for p in pages.values() if p.data.get("type") == "robot"]
+    robots = robot_pages(pages)
     board = []
     for robot in robots:
         cost = robot.data.get("cost") or {}
@@ -375,14 +413,13 @@ def home(page: Page, body: str, pages: dict[str, Page]) -> str:
             name = re.sub(r"\s*\([^)]*\)$", "", robot.title)
             board.append({"name": name, "url": robot.address, "usd": float(cost["usd"]), "cost": cost_words(cost), "about": about})
     board.sort(key=lambda robot: robot["usd"])
-    data = json.dumps(board, ensure_ascii=False).replace("</", "<\\/")
     # what the board shows before anybody moves it, so that the page is whole without the script and does not jump
     within = [robot for robot in board if robot["usd"] <= FIRST_BUDGET]
     picks = "".join(
         f'<li><a href="{esc(robot["url"])}">{esc(robot["name"])}</a><span>{esc(", ".join(filter(None, (robot["cost"], robot["about"]))))}</span></li>'
         for robot in reversed(within[-6:])
     )
-    return template("home.html").substitute(robots=len(robots), within=len(within), picks=picks, board=data, readme=body)
+    return template("home.html").substitute(robots=len(robots), within=len(within), picks=picks, board=embedded(board), readme=body)
 
 
 def readme_body(page: Page) -> str:
@@ -395,25 +432,13 @@ def readme_body(page: Page) -> str:
 
 def search_entry(page: Page) -> dict:
     tags = " ".join(str(tag) for key in ("tags", "drive") for tag in page.data.get(key) or [])
-    entry = {
+    return {
         "url": page.address,
         "title": page.title,
         "part": page.section[1] or "Start",
         "about": textwrap.shorten(page.summary, 200, placeholder=" …"),
         "words": " ".join([tags, *(text for level, _, text in page.headings if 1 < level < 4 and text != "Sources")]),
     }
-    if page.data.get("type") == "robot":
-        cost = page.data.get("cost") or {}
-        usd = None if is_empty(cost.get("usd")) else float(cost["usd"])
-        entry["robot"] = {
-            "category": page.data.get("category"),
-            "arms": str(dig(page.data, "specs", "arms") or 0),
-            "drive": page.data.get("drive") or [],
-            "openness": page.data.get("openness"),
-            "usd": usd,
-            "build": cost.get("type") in ("bom", "kit"),
-        }
-    return entry
 
 
 def sitemap(pages: dict[str, Page]) -> str:
@@ -454,7 +479,10 @@ def build() -> dict[str, Page]:
             page.body = readme_body(page)
             text = whole_page(page, home(page, render(md, page, pages), pages), versions, "Robotics Wiki: the open wiki for building robots with AI")
         else:
-            text = whole_page(page, article(page, render(md, page, pages)), versions, f"{page.title} | Robotics Wiki")
+            body = render(md, page, pages)
+            if page.path == "wiki/robots/README.md":
+                body = with_filters(body, pages)
+            text = whole_page(page, article(page, body), versions, f"{page.title} | Robotics Wiki")
         write_text(SITE / page.address, text)
         write_text(SITE / page.path, markdown_copy(page, pages))
     missing = Page("404.md", {"name": "This page is not here"}, "")

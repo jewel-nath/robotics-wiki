@@ -2,7 +2,7 @@
 type: guide
 name: Choose an AI PCB design workflow
 summary: How to let an AI agent help design a robot's circuit board - which benchmarks say what it can do, how the tool families compare (an MCP server on KiCad, workflow skills, a board language with a proved checker, autorouters, hosted tools), and the gates that catch what it gets wrong.
-tags: [pcb, kicad, ai-agent, mcp, copperpour, konnect, kicad-mcp-server, kicad-happy, kipi, freerouting, pcbl, drc, erc, netlist, current-density, autorouter, claude-code, codex]
+tags: [pcb, kicad, ai-agent, mcp, copperpour, konnect, kicad-mcp-server, kicad-happy, kipi, openpe, power-integrity, thermal, freerouting, pcbl, drc, erc, netlist, current-density, autorouter, claude-code, codex]
 question: How should an AI agent help design my robot's PCB, and which tools and checks does it need?
 options: [copperpour, kicad-mcp-server, kicad-pcb-workflow, pcbl, freerouting, hosted-tools]
 recommendation: "KiCad with an MCP server and written gates, a person approving the placement before routing, the power and sensitive tracks planned first, and a reviewer that did not draw the board; an autorouter only for the remaining signals; a board language such as PCBL for experiments on small two-layer boards, not yet for a robot's main controller."
@@ -24,6 +24,7 @@ sources:
   - {url: "https://github.com/freerouting/freerouting/releases", title: "Freerouting release notes, 2.5.0 and 2.6.0", accessed: 2026-12-23}
   - {url: "https://github.com/haohao-0725/PCB_Layout_with_AGENT_in_KiCAD", title: "kicad-clean-pcb README", accessed: 2026-12-23}
   - {url: "https://github.com/HeyPCB/heypcb-mcp", title: "HeyPCB MCP server README (0.4.0)", accessed: 2026-12-23}
+  - {url: "https://github.com/Open-Power-Electronics/OpenPE", title: "OpenPE at 90c4539: README, 0.3.0 release notes and documents on layout, heat, EMC, simulation and file format", accessed: 2026-12-23}
 ---
 
 # Choose an AI PCB design workflow
@@ -93,6 +94,7 @@ Helpers that check rather than draw:
 |---|---|
 | [kicad-happy](https://github.com/aklofas/kicad-happy) (MIT) [11] | a review by script: rail voltages from the feedback dividers, filters simulated in SPICE, crystal capacitors, EMC risks |
 | [KiPI](https://github.com/drewsum/KiPI) (GPL-3.0) [12] | voltage drop and current density on every copper layer, supply impedance with its capacitors, switcher noise; KiCad 9 and 10 |
+| [OpenPE](https://github.com/Open-Power-Electronics/OpenPE) (Apache-2.0) [16] | an open desktop app that opens KiCad 10 projects, with an agent beside you: steady voltage drop and current density for one source and up to 16 loads, board heat on two and four layers, risky layout spots for EMC, circuit simulation. A pre-release, one month old |
 | `current_check.py` in kicad-pcb-workflow [6] | current per mm of width, voltage drop and loss, with a picture for each net. **Two-layer boards only:** it reads the outer layers and does not warn when a board has more |
 | HeyPCB's local tools (MIT) [15] | checks a saved KiCad project against requirements written apart from the design, with no account or upload |
 
@@ -114,6 +116,11 @@ Each one caught, or would have caught, a fault that is on record.
 | Power | current through the copper at the worst case | a battery pour narrowed to 1.8 mm; thermal spokes on a 30 A pad [6] |
 | Before the order | review from the saved files by someone else | faults the author and DRC both passed |
 | After the order | measure the first board | nothing replaces it |
+
+**Two solvers are better than one.** Voltage drop is computed, never measured, so run a supply net through two
+separate tools, such as KiPI and OpenPE, and look into any difference. OpenPE leaves out decoupling and AC
+impedance, which KiPI covers. Its heat model gives the board's temperature, not the chip's, and has no airflow,
+radiation or heatsinks. It also writes KiCad's files, so if another tool edits your board, open only a copy in it [16].
 
 **Trap in Copperpour 0.21.1:** with KiCad closed, moving a footprint leaves its keep-out behind and
 reports success. The fix was merged on 2026-12-22, after that release [9].
@@ -194,3 +201,4 @@ pairs or controlled impedance; and voltage limits that must be added by hand to 
 13. [Freerouting release notes](https://github.com/freerouting/freerouting/releases), 2.5.0 and 2.6.0, accessed 2026-12-23
 14. [kicad-clean-pcb README](https://github.com/haohao-0725/PCB_Layout_with_AGENT_in_KiCAD), accessed 2026-12-23
 15. [HeyPCB MCP server README (0.4.0)](https://github.com/HeyPCB/heypcb-mcp), accessed 2026-12-23
+16. [OpenPE at 90c4539](https://github.com/Open-Power-Electronics/OpenPE): README, 0.3.0 release notes, and in part its documents on layout, heat, EMC, simulation and file format, accessed 2026-12-23

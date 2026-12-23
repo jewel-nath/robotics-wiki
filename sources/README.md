@@ -126,12 +126,13 @@ limit and lists the pages it skipped.
 | [hyperframes](https://github.com/heygen-com/hyperframes) | tool | video | installed | Apache-2.0 | — | 2026-11-19 | Trial as the renderer for video-cad-exploded. |
 | [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | — | 2026-11-17 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
 
-### Watching (11)
+### Watching (12)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
 | [openai-community-plugins](https://github.com/openai/community-plugins) | skill | cad | referenced | Apache-2.0 | — | 2026-12-23 | Codex plugins; of use here are Physical Engineering (a preview, tested on macOS), PCBA Engineering, Autodesk Fusion and Siemens NX. |
 | [kicad-pcb-workflow](https://github.com/hminhphi/kicad-pcb-workflow) | skill | pcb | referenced | MIT | — | 2026-12-23 | Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controll… |
+| [openpe](https://github.com/Open-Power-Electronics/OpenPE) | tool | pcb | referenced | Apache-2.0 | — | 2026-12-23 | Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. |
 | [pcbl](https://github.com/dberget/pcbl) | tool | pcb | referenced | Apache-2.0 | — | 2026-12-23 | A small language for circuit boards, made for AI agents, with a checker proved in Rattle. |
 | [robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin) | skill | sim | referenced | Apache-2.0 | — | 2026-12-23 | Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. |
 | [agent-screenplay](https://github.com/gmpetrov/agent-screenplay) | tool | video | referenced | MIT | — | 2026-11-19 | Scripted screen recordings from a JSON scenario, with zooms, callouts and captions, so a tutorial can be re-recorded when a ROS 2 distro ch… |

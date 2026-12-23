@@ -485,6 +485,23 @@ sources:
       - {date: 2026-12-23, event: registered, note: read for the AI PCB design guide}
       - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
 
+  - id: openpe
+    url: https://github.com/Open-Power-Electronics/OpenPE
+    kind: tool
+    area: pcb
+    relation: referenced
+    status: watching
+    license: Apache-2.0
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "90c4539", commit_date: 2026-12-22, release: , stars: 282, archived: false}
+    used_in: [wiki/guides/choose-an-ai-pcb-design-workflow.md]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. A pre-release (0.3.0) with an unsigned Windows installer. Documents read, not run. Look again at a stable release.
+    history:
+      - {date: 2026-12-23, event: registered, note: added to the AI PCB design guide}
+      - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
+
   - id: robotics-antigravity-plugin
     url: https://github.com/google-deepmind/robotics-antigravity-plugin
     kind: skill

@@ -309,6 +309,13 @@ of W7 whose content comes from a later step of the restructure waits for that st
 **The site is published by a push to `main`, so that needs the owner's word.** Until then `uv run tools/build_site.py --serve` shows it on the
 PC.
 
+### Decisions made on the way
+
+| Date | Decision |
+|---|---|
+| 2026-12-24 | The font comes from the tag 2.0.27 as the Google version of the variable file, because the release's own file draws some letters differently from the mockup. Its licence keeps the name "Mona" for the unchanged font, so the cut-down one is called "Wiki Sans". It has no Ω: a system font draws that sign |
+| 2026-12-24 | The border of a field is `--muted`: the mockup's lighter grey has too little contrast for a control |
+
 ## 10. Checks
 
 | Check | Must be | Found |

@@ -1143,3 +1143,26 @@ sources:
     notes: Thirty-six skills for generating images, video, audio and 3D on fal.ai's paid hosted models; no local path; the genmedia CLI installs by curl piped to a shell and updates itself. Generated footage cannot show a real robot and breaks the rule that every fact has a source.
     history:
       - {date: 2026-11-19, event: rejected, note: paid generative media only}
+
+  # ---- the website ----
+
+  - id: mona-sans
+    url: https://github.com/github/mona-sans
+    kind: tool
+    area: docs
+    relation: copied
+    status: in-use
+    license: OFL-1.1
+    pinned: {version: v2.0.27, commit: "0f7dc66"}
+    baseline: {as_of: 2026-12-24, commit: "4bc6ba8", commit_date: 2026-09-29, release: v2.0.27, stars: 4251, archived: false}
+    used_in: [tools/site/fonts]
+    benchmark:
+    last_checked: 2026-12-24
+    notes: The font of the website, one variable file cut down to the letters and signs of the pages. tools/site/fonts/README.md has the command, and upstream.md beside it says what was changed.
+    notice: >
+      Copyright 2022 The Mona Sans Project Authors, SIL Open Font License 1.1.
+      tools/site/fonts/mona-sans.woff2 is a cut-down version of its variable font, renamed
+      "Wiki Sans" inside the file, because the licence reserves the name "Mona". The licence
+      is in tools/site/fonts/OFL.txt.
+    history:
+      - {date: 2026-12-24, event: registered, note: "copied for the new look of the website, step W1 of docs/robotics-wiki-website-redesign.md"}

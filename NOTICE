@@ -31,5 +31,11 @@ This product includes material adapted from the projects below.
   checklist of features for skills/cad-freecad-scripting; no text or code
   was taken.
 
+- mona-sans (https://github.com/github/mona-sans), OFL-1.1.
+  Copyright 2022 The Mona Sans Project Authors, SIL Open Font License 1.1.
+  tools/site/fonts/mona-sans.woff2 is a cut-down version of its variable
+  font, renamed "Wiki Sans" inside the file, because the licence reserves
+  the name "Mona". The licence is in tools/site/fonts/OFL.txt.
+
 Every outside source is recorded in sources/registry.yaml. This file is
 generated from it by tools/build_index.py: edit the registry, not this file.

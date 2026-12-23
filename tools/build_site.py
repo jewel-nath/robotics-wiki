@@ -40,20 +40,21 @@ LOOK = ROOT / "tools" / "site"
 SITE_URL = "https://jewel-nath.github.io/robotics-wiki/"
 REPO_URL = "https://github.com/jewel-nath/robotics-wiki"
 PORT = 8765
+FONT = "fonts/mona-sans.woff2"
 FIRST_BUDGET = 1000  # in US dollars, where the board on the front page starts; home.html says it too
 
-# The sections of the site: their folder, their name, and whether they stand in the bar at the top.
+# The sections of the site: their folder, their name, and whether they stand in the bar at the top. The foot lists all of them.
 SECTIONS = [
     ("wiki/robots", "Robots", True),
-    ("wiki/build-with-ai", "Build with AI", True),
-    ("wiki/guides", "Guides", True),
     ("wiki/components", "Components", True),
+    ("wiki/build-with-ai", "Build with AI", True),
     ("wiki/software", "Software", True),
     ("wiki/robot-learning", "Robot Learning", True),
-    ("wiki/concepts", "Concepts", False),
-    ("wiki/applications", "Applications", True),
-    ("playbooks", "Playbooks", False),
+    ("wiki/guides", "Guides", True),
     ("skills", "Skills", True),
+    ("wiki/applications", "Applications", True),
+    ("wiki/concepts", "Concepts", False),
+    ("playbooks", "Playbooks", False),
     ("mcp", "Connections", False),
     ("wiki", "All sections", False),
 ]
@@ -307,7 +308,7 @@ def facts(page: Page) -> str:
         name, meaning = EVIDENCE[evidence]
         rows.append(("How sure", f'<span class="sure {evidence}"></span>{esc(name)}: {esc(meaning)}'))
     rows.append(("Checked", esc(page.checked)))
-    listed = "".join(f"<dt>{label}</dt><dd>{value}</dd>" for label, value in rows if value)
+    listed = "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows if value)
     return f'<dl class="facts">{listed}</dl>' if listed else ""
 
 
@@ -326,13 +327,13 @@ def template(name: str) -> string.Template:
     return string.Template(read_text(LOOK / name))
 
 
-def navigation(page: Page, pages: dict[str, Page]) -> str:
+def section_links(page: Page, pages: dict[str, Page], only_bar: bool) -> list[str]:
     links = []
     for folder, name, in_bar in SECTIONS:
-        if in_bar and f"{folder}/README.md" in pages:
+        if (in_bar or not only_bar) and f"{folder}/README.md" in pages:
             here = ' aria-current="true"' if page.section[0] == folder else ""
             links.append(f'<a href="{relative(page.address, folder + "/index.html")}"{here}>{name}</a>')
-    return "".join(links)
+    return links
 
 
 def structured_data(page: Page) -> str:
@@ -345,32 +346,51 @@ def structured_data(page: Page) -> str:
 
 def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str, str], title: str) -> str:
     root = relative(page.address, "index.html").removesuffix("index.html")
+    copy = esc(posixpath.basename(page.path))
+    in_wiki = page.path in pages  # all but the page for a wrong address, which has no file to correct or to read
     return template("page.html").substitute(
         title=esc(title),
         description=esc(textwrap.shorten(page.summary, 300, placeholder=" …")),
         address=SITE_URL + page.address.removesuffix("index.html"),
-        markdown=esc(posixpath.basename(page.path)),
+        alternate=f'<link rel="alternate" type="text/markdown" href="{copy}" title="This page as Markdown">' if in_wiki else "",
         root=root,
+        font=versions[FONT],
         style=versions["style.css"],
         script=versions["site.js"],
         data=structured_data(page),
-        navigation=navigation(page, pages),
+        navigation="".join(section_links(page, pages, only_bar=True)),
+        sections="".join(section_links(page, pages, only_bar=False)),
         main=main,
-        edit=f"{REPO_URL}/edit/main/{page.path}",
+        own=f'<a href="{REPO_URL}/edit/main/{page.path}">Correct this page</a><a href="{copy}">This page as Markdown</a>' if in_wiki else "",
         repo=REPO_URL,
     )
 
 
-def article(page: Page, body: str) -> str:
-    folder, name = page.section
-    front = f"{folder}/index.html"
-    crumb = "" if page.address == front else f'<p class="crumb"><a href="{relative(page.address, front)}">{esc(name)}</a></p>'
-    beside = "" if page.is_list else facts(page) + contents(page)
-    if not beside:
-        return f'<div class="article wide"><article>{crumb}{body}</article></div>'
-    title, end, rest = body.partition("</h1>")  # the facts come right after the title, which is where a phone shows them
-    aside = f'<aside aria-label="Facts and contents">{beside}</aside>'
-    return f'<div class="article"><article>{crumb}{title}{end}{aside}{rest}</article></div>'
+def crumbs(page: Page, pages: dict[str, Page]) -> str:
+    """The way to the page: its section, and each folder between that has a list of its own."""
+    section, name = page.section
+    steps = [step for step in page.folder.removeprefix(section).split("/") if step]
+    links = []
+    for depth in range(len(steps) + 1):
+        above = pages.get(posixpath.join(section, *steps[:depth], "README.md"))
+        if above and above is not page:
+            links.append(f'<a href="{relative(page.address, above.address)}">{esc(above.title if depth else name)}</a>')
+    return f'<nav class="crumb" aria-label="Path">{" / ".join(links)}</nav>' if links else ""
+
+
+def article(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """A page of text: its head with path, title and summary, then its facts, its contents and its text."""
+    before, end, text = body.partition("</h1>")
+    title = before + end
+    lead = f'<p class="lead">{esc(page.summary)}</p>'
+    if not (page.data.get("summary") or page.data.get("description")):  # the first paragraph is the summary: it moves up, with its links
+        first = re.match(r"\s*<p>(.*?)</p>", text, re.S)
+        lead = f'<p class="lead">{first.group(1)}</p>' if first else ""
+        text = text[first.end() :] if first else text
+    head = f'<header class="top">{crumbs(page, pages)}{title}{lead}</header>'
+    beside = "" if page.is_list else contents(page)
+    wide = "" if beside else " wide"
+    return f'<article>{head}{"" if page.is_list else facts(page)}<div class="read{wide}">{beside}<div class="text">{text}</div></div></article>'
 
 
 def embedded(value) -> str:
@@ -534,12 +554,19 @@ def broken_links() -> list[str]:
     return broken
 
 
+def version(content: bytes) -> str:
+    """Goes into the address of a file, so that a browser takes a changed one anew."""
+    return hashlib.sha256(content).hexdigest()[:8]
+
+
 def build() -> tuple[dict[str, Page], list[str]]:
     """The pages, and what is wrong with the redirects."""
     if SITE.exists():
         shutil.rmtree(SITE)
     pages = load_pages()
-    versions = {name: hashlib.sha256((LOOK / name).read_bytes()).hexdigest()[:8] for name in ("style.css", "site.js")}
+    versions = {FONT: version((LOOK / FONT).read_bytes())}
+    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js")}
+    versions |= {name: version(text.encode()) for name, text in looks.items()}
     md = markdown()
     for page in pages.values():
         if page.path == "README.md":
@@ -549,14 +576,16 @@ def build() -> tuple[dict[str, Page], list[str]]:
             body = render(md, page, pages)
             if page.path == "wiki/robots/README.md":
                 body = with_filters(body, pages)
-            text = whole_page(page, article(page, body), pages, versions, f"{page.title} | Robotics Wiki")
+            text = whole_page(page, article(page, body, pages), pages, versions, f"{page.title} | Robotics Wiki")
         write_text(SITE / page.address, text)
         write_text(SITE / page.path, markdown_copy(page, pages))
     missing = Page("404.md", {"name": "This page is not here"}, "")
-    text = whole_page(missing, read_text(LOOK / "404.html"), pages, versions, "Not found | Robotics Wiki")
+    sections = "".join(f"<li>{link}</li>" for link in section_links(missing, pages, only_bar=False))
+    text = whole_page(missing, template("404.html").substitute(sections=sections), pages, versions, "Not found | Robotics Wiki")
     write_text(SITE / "404.html", re.sub(r'(href|src)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
-    for name in versions:
-        shutil.copyfile(LOOK / name, SITE / name)
+    for name, text in looks.items():
+        write_text(SITE / name, text)
+    shutil.copytree(LOOK / "fonts", SITE / "fonts", ignore=shutil.ignore_patterns("*.md", "*.py", "__pycache__"))
     entries = [search_entry(page) for page in pages.values()] + model_entries(pages)
     write_text(SITE / "search.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
     write_text(SITE / "sitemap.xml", sitemap(pages))

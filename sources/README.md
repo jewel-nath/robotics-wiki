@@ -98,7 +98,7 @@ limit and lists the pages it skipped.
 ## Summary
 
 <!-- index:start -->
-### In use (35)
+### In use (36)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
@@ -112,6 +112,7 @@ limit and lists the pages it skipped.
 | [text-to-cad](https://github.com/earthtojake/text-to-cad) | tool | cad | installed | MIT | 0.11.16 | 2026-12-23 | Used for drawings, manufacturing checks and stress checks, never as a modeller. |
 | [awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) | research-source | control | referenced | CC0-1.0 | — | 2026-11-18 | Robotics libraries and software - simulators, dynamics, kinematics, motion planning, optimisation, SLAM and vision. |
 | [awesome-robotics](https://github.com/kiloreux/awesome-robotics) | research-source | docs | referenced | custom | — | 2026-11-18 | General robotics list - courses, books, software, competitions and companies. |
+| [mona-sans](https://github.com/github/mona-sans) | tool | docs | copied | OFL-1.1 | v2.0.27 | 2026-12-24 | The font of the website, one variable file cut down to the letters and signs of the pages. |
 | [awesome-canbus](https://github.com/iDoka/awesome-canbus) | research-source | firmware | referenced | CC0-1.0 | — | 2026-11-26 | CAN bus tools, DBC tools, protocol libraries and USB-CAN, MCU, SBC and FPGA hardware, written for car reverse engineering; for robots its S… |
 | [awesome-embedded-software](https://github.com/iDoka/awesome-embedded-software) | research-source | firmware | referenced | CC0-1.0 | — | 2026-11-26 | Microcontroller firmware libraries - RTOSes, storage, protocols, DSP, crypto, GUI, USB and CAN stacks, bootloaders and compilers; it leaves… |
 | [awesome-robot-learning](https://github.com/RayYoh/Awesome-Robot-Learning) | research-source | learning | referenced | MIT | — | 2026-11-18 | Robot learning resources, mainly for manipulation - surveys, policies, benchmarks and datasets. |

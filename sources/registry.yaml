@@ -58,7 +58,7 @@ sources:
       - {date: 2026-11-12, event: registered, note: from NOTICE during the Phase 0 legacy audit}
       - {date: 2026-11-18, event: re-filed, note: "legacy/commands/ros2.md retired; wiki/tools/ros2.md gives its own CLI reference (Phase 4)"}
 
-  # ---- cad and pcb: MCP servers used by OrbiBot (their guides come to mcp/ later) ----
+  # ---- cad and pcb: MCP servers ----
 
   - id: freecad-mcp
     url: https://github.com/neka-nat/freecad-mcp
@@ -68,33 +68,237 @@ sources:
     status: in-use
     license: MIT
     pinned: {version: 0.1.28, commit: }
-    baseline: {as_of: 2026-11-12, commit: "ec8abf2", commit_date: 2026-11-07, release: , stars: 3304, archived: false}
-    used_in: [.mcp.example.json]
+    baseline: {as_of: 2026-12-23, commit: "987dfb4", commit_date: 2026-12-14, release: , stars: 3839, archived: false}
+    used_in: [skills/cad-freecad-mcp, mcp/freecad.md, .mcp.example.json]
     benchmark:
     install: uvx freecad-mcp@0.1.28, plus the FreeCADMCP addon 0.1.28 in FreeCAD's Mod folder
-    last_checked: 2026-11-17
-    notes: Version pinned in OrbiBot since 2026-11-03. No GitHub releases; uvx installs the version from PyPI.
+    last_checked: 2026-12-23
+    notes: No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. 0.1.34 is the newest tag. The headless build was run on FreeCAD 26.3.0; the live window was not.
     history:
       - {date: 2026-11-03, event: adopted, note: in OrbiBot, pinned at 0.1.28}
       - {date: 2026-11-12, event: registered, note: workspace MCP config}
+      - {date: 2026-12-23, event: updated, note: "set-up guide and skill written; baseline read again"}
 
   - id: konnect
     url: https://github.com/mixelpixx/Konnect
     kind: mcp
     area: pcb
     relation: installed
-    status: in-use
+    status: retired
     license: AGPL-3.0
     pinned: {version: v0.13.0, commit: }
-    baseline: {as_of: 2026-11-12, commit: "676efce", commit_date: 2026-11-02, release: v0.13.0, stars: 1459, archived: true}
-    used_in: [.mcp.example.json]
+    baseline: {as_of: 2026-12-23, commit: "676efce", commit_date: 2026-11-02, release: v0.13.0, stars: 1467, archived: true}
+    used_in: [skills/pcb-kicad-mcp]
     benchmark:
     install: KiCad plugin; the konnect binary from its last release
-    last_checked: 2026-11-17
-    notes: Upstream archived on 2026-11-02, so v0.13.0 is final. Its successor and the open fallbacks are watched in OrbiBot's toolkit page, and come here when that page does.
+    last_checked: 2026-12-23
+    notes: Upstream archived on 2026-11-02 and gone closed source, so v0.13.0 is the last open release. Its open fork, copperpour, takes its place.
     history:
       - {date: 2026-11-03, event: adopted, note: in OrbiBot, pinned at v0.13.0}
       - {date: 2026-11-12, event: registered, note: workspace MCP config}
+      - {date: 2026-12-23, event: retired, note: "replaced by copperpour"}
+
+  # ---- cad, pcb and simulation: the tools behind the cad-, pcb- and sim-mujoco skills ----
+
+  - id: freecad
+    url: https://github.com/FreeCAD/FreeCAD
+    kind: tool
+    area: cad
+    relation: installed
+    status: in-use
+    license: LGPL-2.1
+    pinned: {version: 26.3.0, commit: }
+    baseline: {as_of: 2026-12-23, commit: "984d1a3", commit_date: 2026-12-22, release: 26.3, stars: 36843, archived: false}
+    used_in: [skills/cad-freecad-scripting, skills/cad-freecad-parametric, skills/cad-freecad-mcp, skills/cad-design-checks]
+    benchmark:
+    install: its installer for each system
+    last_checked: 2026-12-23
+    notes: The CAD tool behind the cad- skills. After an update run skills/cad-freecad-scripting/scripts/run-recipes.py and skills/cad-freecad-parametric/scripts/test-library.py.
+    history:
+      - {date: 2026-11-03, event: adopted, note: "1.1.3, then 1.1.4, for private robot builds"}
+      - {date: 2026-12-23, event: updated, note: "26.3.0: 13 of 14 recipes and all 18 library cases pass; the FEA recipe needs 1.1"}
+
+  - id: awesome-copilot
+    url: https://github.com/github/awesome-copilot
+    kind: skill
+    area: cad
+    relation: distilled
+    status: in-use
+    license: MIT
+    pinned: {version: , commit: "61fa1fa"}
+    baseline: {as_of: 2026-12-23, commit: "72b50b3", commit_date: 2026-12-23, release: , stars: 42377, archived: false}
+    used_in: [skills/cad-freecad-scripting]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: "Only its freecad-scripts skill was used: the Part, Sketcher, mesh and FEM calls. Its GUI examples are for PySide2."
+    notice: >
+      By GitHub and its contributors, MIT. skills/cad-freecad-scripting draws on its freecad-scripts skill,
+      in our own words, with every recipe run and several corrected.
+    history:
+      - {date: 2026-11-03, event: distilled, note: "read for private robot builds; every recipe kept was run on FreeCAD"}
+      - {date: 2026-12-23, event: registered, note: "came with skills/cad-freecad-scripting"}
+
+  - id: openharness
+    url: https://github.com/autonomous-ai/openharness
+    kind: skill
+    area: cad
+    relation: distilled
+    status: in-use
+    license: MIT
+    pinned: {version: , commit: "438a858"}
+    baseline: {as_of: 2026-12-23, commit: "7f0db10", commit_date: 2026-12-23, release: , stars: 1607, archived: false}
+    used_in: [skills/cad-design-checks, skills/cad-freecad-scripting, skills/cad-freecad-parametric/scripts/cad_checks.py]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: "Only its FreeCAD skill was used: which checks a shape needs and how a bore is probed."
+    notice: >
+      By autonomous-ai and its contributors, MIT. The kinds of check in skills/cad-design-checks and its
+      library, and some recipes of skills/cad-freecad-scripting, are distilled from its FreeCAD skill and
+      written anew.
+    history:
+      - {date: 2026-11-03, event: distilled, note: "read for private robot builds; the checks were written and tested anew"}
+      - {date: 2026-12-23, event: registered, note: "came with skills/cad-design-checks"}
+
+  - id: cli-anything
+    url: https://github.com/HKUDS/CLI-Anything
+    kind: skill
+    area: cad
+    relation: distilled
+    status: in-use
+    license: Apache-2.0
+    pinned: {version: , commit: "34f5195"}
+    baseline: {as_of: 2026-12-23, commit: "34f5195", commit_date: 2026-09-22, release: , stars: 75456, archived: false}
+    used_in: [skills/cad-freecad-scripting]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: Only its FreeCAD skill was used, as a checklist of features and export formats.
+    notice: >
+      By HKUDS and its contributors, Apache-2.0. Its FreeCAD skill served as a checklist of features for
+      skills/cad-freecad-scripting; no text or code was taken.
+    history:
+      - {date: 2026-11-03, event: distilled, note: "read for private robot builds"}
+      - {date: 2026-12-23, event: registered, note: "came with skills/cad-freecad-scripting"}
+
+  - id: copperpour
+    url: https://github.com/Copperpour/Copperpour
+    kind: mcp
+    area: pcb
+    relation: installed
+    status: in-use
+    license: AGPL-3.0
+    pinned: {version: 0.18.0, commit: }
+    baseline: {as_of: 2026-12-23, commit: "a4ce0d3", commit_date: 2026-12-23, release: v0.21.1, stars: 80, archived: false}
+    used_in: [skills/pcb-kicad-mcp, mcp/copperpour.md, .mcp.example.json, wiki/guides/choose-an-ai-pcb-design-workflow.md]
+    benchmark:
+    install: one program from its release archive; see mcp/copperpour.md
+    last_checked: 2026-12-23
+    notes: Open fork of Konnect, beta. 0.16.1 to 0.18.0 were used on a private four-layer board. 0.21.1 is the newest; a fix for footprints whose keep-out stays behind was merged after it.
+    history:
+      - {date: 2026-11-20, event: adopted, note: "in a private build, in place of Konnect"}
+      - {date: 2026-12-23, event: registered, note: "came with skills/pcb-kicad-mcp"}
+
+  - id: kicad
+    url: https://gitlab.com/kicad/code/kicad
+    kind: tool
+    area: pcb
+    relation: installed
+    status: in-use
+    license: GPL-3.0-or-later
+    pinned: {version: 10.0.8, commit: }
+    baseline: {as_of: 2026-12-23, commit: "060c233", commit_date: 2026-12-23, release: , stars: 3345, archived: false}
+    used_in: [skills/pcb-kicad-checks, skills/pcb-kicad-mcp, skills/pcb-freeze-gate, skills/pcb-design-review]
+    benchmark:
+    install: its installer for each system
+    last_checked: 2026-12-23
+    notes: Baseline read from its GitHub mirror, KiCad/kicad-source-mirror. On GitLab, so the source check flags it to be checked by hand. After an update run the self-tests in skills/pcb-kicad-checks.
+    history:
+      - {date: 2026-11-03, event: adopted, note: "10.0.5, then 10.0.8 on 2026-11-20, for private boards"}
+      - {date: 2026-12-23, event: registered, note: "came with the pcb- skills"}
+
+  - id: kicad-happy
+    url: https://github.com/aklofas/kicad-happy
+    kind: skill
+    area: pcb
+    relation: installed
+    status: in-use
+    license: MIT
+    pinned: {version: 3.0.2, commit: "6b9767e"}
+    baseline: {as_of: 2026-12-23, commit: "84dd153", commit_date: 2026-12-20, release: v3.0.3, stars: 2137, archived: false}
+    used_in: [skills/pcb-design-review, wiki/guides/choose-an-ai-pcb-design-workflow.md]
+    benchmark:
+    install: git clone; nothing to install
+    last_checked: 2026-12-23
+    notes: Read-only analyzers for KiCad files. 3.0.2 was run on two private boards and agreed with KiCad's netlists.
+    history:
+      - {date: 2026-11-03, event: adopted, note: "2.3.2, then 3.0.2, in private builds"}
+      - {date: 2026-12-23, event: registered, note: "came with skills/pcb-design-review"}
+
+  - id: jlcsearch
+    url: https://github.com/tscircuit/jlcsearch
+    kind: tool
+    area: pcb
+    relation: referenced
+    status: in-use
+    license: MIT
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "6aa16b6", commit_date: 2026-12-22, release: , stars: 45, archived: false}
+    used_in: [skills/pcb-kicad-checks, skills/pcb-freeze-gate]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: A free, unofficial web service over JLCPCB's catalogue. Its answers can lag by weeks; the part's own page decides.
+    history:
+      - {date: 2026-11-10, event: adopted, note: "for sourcing audits in private builds"}
+      - {date: 2026-12-23, event: registered, note: "came with skills/pcb-freeze-gate"}
+
+  - id: mujoco
+    url: https://github.com/google-deepmind/mujoco
+    kind: tool
+    area: sim
+    relation: installed
+    status: in-use
+    license: Apache-2.0
+    pinned: {version: 4.0.1, commit: }
+    baseline: {as_of: 2026-12-23, commit: "f81249d", commit_date: 2026-12-23, release: 4.2.0, stars: 19201, archived: false}
+    used_in: [skills/sim-mujoco, wiki/tools/mujoco.md]
+    benchmark:
+    install: pip install mujoco
+    last_checked: 2026-12-23
+    notes: The simulator behind skills/sim-mujoco. After an update run its scripts/check-tilt-table.py.
+    history:
+      - {date: 2026-11-03, event: adopted, note: "3.14.0, then 4.0.1 on 2026-11-12, in private builds"}
+      - {date: 2026-12-23, event: registered, note: "came with skills/sim-mujoco"}
+
+  - id: diagram-design
+    url: https://github.com/cathrynlavery/diagram-design
+    kind: skill
+    area: docs
+    relation: referenced
+    status: watching
+    license: MIT
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "aadb033", commit_date: 2026-12-22, release: , stars: 83714, archived: false}
+    used_in: [skills/diagram-figures]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: An agent skill for static figures with geometry and accessibility checks. Read at 2.6.153, not used yet.
+    history:
+      - {date: 2026-12-23, event: registered, note: "named by skills/diagram-figures"}
+
+  - id: architecture-diagram
+    url: https://github.com/konraddzbik/architecture-diagram-skill
+    kind: skill
+    area: docs
+    relation: referenced
+    status: watching
+    license: MIT
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "7ae6a5e", commit_date: 2026-12-03, release: , stars: 205, archived: false}
+    used_in: [skills/diagram-figures]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: An agent skill for pages that show a data flow step by step. Read at 1.5.0, not used yet.
+    history:
+      - {date: 2026-12-23, event: registered, note: "named by skills/diagram-figures"}
 
   # ---- robots: awesome lists read for the Robot Atlas (Phase 3) ----
 

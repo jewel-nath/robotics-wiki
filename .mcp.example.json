@@ -6,11 +6,11 @@
       "args": [
         "freecad-mcp@0.1.28",
         "--freecadcmd",
-        "<path to freecadcmd, for example C:/Program Files/FreeCAD 1.1/bin/freecadcmd.exe>"
+        "\"<path to freecadcmd, for example C:/Program Files/FreeCAD 26.3/bin/freecadcmd.exe>\""
       ]
     },
-    "konnect": {
-      "command": "<KiCad 3rd-party plugins folder>/com_github_mixelpixx_konnect/bin/konnect.exe",
+    "copperpour": {
+      "command": "<folder of the unpacked release>/copperpour.exe",
       "env": {
         "KICAD_API_SOCKET": "<KiCad IPC socket, for example ipc://<temp folder>/kicad/api.sock>"
       }

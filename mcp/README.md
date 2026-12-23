@@ -1,7 +1,7 @@
 # MCP servers
 
 MCP servers let the agent drive engineering tools instead of only advising. This folder has one
-setup guide per server, named after it: `freecad.md`, `konnect.md`.
+setup guide per server, named after it: [freecad.md](freecad.md) for CAD and [copperpour.md](copperpour.md) for KiCad.
 
 Each guide says:
 
@@ -27,6 +27,3 @@ Then fill in the `<…>` placeholders, which are paths on your own machine. The 
 `.mcp.json` is gitignored; another folder's may not be (`git check-ignore .mcp.json` prints nothing
 then). Keep your machine paths out of a shared file, for example with Claude Code's
 `claude mcp add --scope local`, which keeps a server for you alone.
-
-The FreeCAD and Konnect guides are written in Phase 5, or move here from OrbiBot if it comes in
-first.

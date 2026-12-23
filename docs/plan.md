@@ -108,7 +108,7 @@ Notes:
   nested category folders are not.
 - **The repo ships as a Claude Code plugin** (Phase 7), so its skills load in the wiki and in any
   project, and can be installed without cloning.
-- **MCP config is per machine.** `.mcp.json` holds local paths (for example a `konnect.exe` location),
+- **MCP config is per machine.** `.mcp.json` holds local paths (for example where `copperpour.exe` is),
   so only `.mcp.example.json` and the setup guides in `mcp/` are committed.
 
 ## 5. Projects
@@ -213,7 +213,7 @@ sources: []
 
 | Tier | Meaning | Tools |
 |---|---|---|
-| **First-class** | Skills, tested setup, MCP where one exists | FreeCAD Python (headless `freecadcmd` build scripts; FreeCAD MCP for live GUI work), KiCad with the Konnect MCP, MuJoCo, Gazebo, ROS 2 |
+| **First-class** | Skills, tested setup, MCP where one exists | FreeCAD Python (headless `freecadcmd` build scripts; FreeCAD MCP for live GUI work), KiCad with the Copperpour MCP, MuJoCo, Gazebo, ROS 2 |
 | **Documented** | A wiki page only | Fusion 360, EasyEDA, build123d, CadQuery, OpenSCAD, Isaac Sim |
 | **Video** | See [Video track](#10-video-track) | explainroo and video-director (core), huashu-motion and HyperFrames (trial), earshot and claude-video (later) |
 
@@ -581,7 +581,7 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
    fills its "Used in" column.
 4. **Konnect.** Its upstream was archived on 2026-11-02, so v0.13.0 is final. The PCB batch
    compares it with its successor and the other KiCad MCP servers before writing the guide, and
-   the registry records the choice.
+   the registry records the choice. Settled 2026-12-23: Copperpour, its open fork, used on a real board.
 5. **Moved upstreams.** Cite the new homes: micro-ROS's docs moved to micro.vulcanexus.org
    (micro.ros.org redirects there), xesscorp/kicad-3rd-party-tools to devbisme, and FreeCAD's
    addon index to FreeCAD/Addons (FreeCAD-addons is the index from before FreeCAD 1.0). The
@@ -598,6 +598,7 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
 |---|---|---|
 | Triage | 2026-11-26 | The 121 deferred rows decided and the eight new lists read (1,270 rows); 43 pages wait across seven batches (firmware 10, control 5, actuators 4, sensors 3, CAD 7, PCB 9, CAD-to-sim 5), plus the pages below |
 | Firmware and MCU | 2026-11-27 | 12 tool pages (micro-ROS, FreeRTOS, Zephyr, ESP-IDF, Arduino, PlatformIO, PX4, ArduPilot, can-utils, python-can, CANopenNode, ros2_canopen), the first 6 part pages (ESP32-S3, RP2040, Teensy 4.1, Nucleo-F446RE, Arduino Mega 2560, OpenCR) linked from 11 Atlas robots, the [MCU and firmware guide](../wiki/guides/choose-an-mcu-and-firmware-stack.md), 3 skills re-filed |
+| CAD, PCB and MuJoCo skills | 2026-12-23 | 12 skills with tested scripts and two MCP guides, promoted from private robot builds: five `cad-`, five `pcb-`, `sim-mujoco` and `diagram-figures`. Tool pages, part pages and guides for these areas are still to write |
 | PCB and electronics, first page | 2026-12-23 | The [AI PCB design workflow guide](../wiki/guides/choose-an-ai-pcb-design-workflow.md), written ahead of the batch; two sources registered. The batch still owes its nine pages, the KiCad MCP comparison and `pcb-kicad` |
 
 **Pages with no list row.** Written from official docs and the Atlas survey, as ROS 2 was in

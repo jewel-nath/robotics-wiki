@@ -72,7 +72,8 @@ python -m mujoco.viewer --mjcf=scene.xml   # interactive viewer; without --mjcf,
 
 ## How an agent works with it
 
-The `sim-mujoco` skill (a later batch) will hold full recipes. The core loop [3]:
+The [sim-mujoco](../../skills/sim-mujoco/SKILL.md) skill has tested helpers, the first tests to run on a
+robot and the traps. The core loop [3]:
 
 ```python
 import mujoco

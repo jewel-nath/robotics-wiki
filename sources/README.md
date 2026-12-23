@@ -84,13 +84,17 @@ limit and lists the pages it skipped.
 ## Summary
 
 <!-- index:start -->
-### In use (26)
+### In use (34)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
+| [awesome-copilot](https://github.com/github/awesome-copilot) | skill | cad | distilled | MIT | 61fa1fa | 2026-12-23 | Only its freecad-scripts skill was used: the Part, Sketcher, mesh and FEM calls. |
+| [cli-anything](https://github.com/HKUDS/CLI-Anything) | skill | cad | distilled | Apache-2.0 | 34f5195 | 2026-12-23 | Only its FreeCAD skill was used, as a checklist of features and export formats. |
 | [cool-code-cad](https://github.com/kylegrover/cool-code-cad) | research-source | cad | referenced | CC0-1.0 | — | 2026-11-26 | A field guide to code CAD (B-rep, CSG, SDF), kernels, CAM, slicers, G-code tools and CNC firmware; one maintainer, its data in data.js. |
+| [freecad](https://github.com/FreeCAD/FreeCAD) | tool | cad | installed | LGPL-2.1 | 26.3.0 | 2026-12-23 | The CAD tool behind the cad- skills. |
 | [freecad-addons-index](https://github.com/FreeCAD/Addons) | research-source | cad | referenced | CC0-1.0 | — | 2026-11-26 | The Addon Manager index for FreeCAD 1.0 and later (Data/Index.json, 182 addons); data CC0-1.0, code LGPL-2.1. |
-| [freecad-mcp](https://github.com/neka-nat/freecad-mcp) | mcp | cad | installed | MIT | 0.1.28 | 2026-11-17 | Version pinned in OrbiBot since 2026-11-03. |
+| [freecad-mcp](https://github.com/neka-nat/freecad-mcp) | mcp | cad | installed | MIT | 0.1.28 | 2026-12-23 | No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. |
+| [openharness](https://github.com/autonomous-ai/openharness) | skill | cad | distilled | MIT | 438a858 | 2026-12-23 | Only its FreeCAD skill was used: which checks a shape needs and how a bore is probed. |
 | [awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) | research-source | control | referenced | CC0-1.0 | — | 2026-11-18 | Robotics libraries and software - simulators, dynamics, kinematics, motion planning, optimisation, SLAM and vision. |
 | [awesome-robotics](https://github.com/kiloreux/awesome-robotics) | research-source | docs | referenced | custom | — | 2026-11-18 | General robotics list - courses, books, software, competitions and companies. |
 | [awesome-canbus](https://github.com/iDoka/awesome-canbus) | research-source | firmware | referenced | CC0-1.0 | — | 2026-11-26 | CAN bus tools, DBC tools, protocol libraries and USB-CAN, MCU, SBC and FPGA hardware, written for car reverse engineering; for robots its S… |
@@ -101,8 +105,11 @@ limit and lists the pages it skipped.
 | [awesome-robotics-manipulation](https://github.com/BaiShuanghao/Awesome-Robotics-Manipulation) | research-source | manip | referenced | MIT | — | 2026-11-18 | Robot manipulation papers with code and project links, grouped by method. |
 | [awesome-mobile-robotics](https://github.com/mathiasmantelli/awesome-mobile-robotics) | research-source | nav | referenced | none | — | 2026-11-18 | Mobile robotics courses, books, software, papers and datasets. |
 | [awesome-kicad](https://github.com/joanbono/awesome-kicad) | research-source | pcb | referenced | GPL-3.0 | — | 2026-11-26 | KiCad add-ons, libraries, tools and tutorials; also published as a third-party KiCad PCM repository. |
+| [copperpour](https://github.com/Copperpour/Copperpour) | mcp | pcb | installed | AGPL-3.0 | 0.18.0 | 2026-12-23 | Open fork of Konnect, beta. |
+| [jlcsearch](https://github.com/tscircuit/jlcsearch) | tool | pcb | referenced | MIT | — | 2026-12-23 | A free, unofficial web service over JLCPCB's catalogue. |
+| [kicad](https://gitlab.com/kicad/code/kicad) | tool | pcb | installed | GPL-3.0-or-later | 10.0.8 | 2026-12-23 | Baseline read from its GitHub mirror, KiCad/kicad-source-mirror. |
+| [kicad-happy](https://github.com/aklofas/kicad-happy) | skill | pcb | installed | MIT | 3.0.2 | 2026-12-23 | Read-only analyzers for KiCad files. |
 | [kicad-pcm-index](https://gitlab.com/kicad/addons/metadata) | research-source | pcb | referenced | GPL-3.0 | — | 2026-11-26 | Metadata of KiCad's official Plugin and Content Manager - 150 packages (115 plugins, 17 libraries, 18 colour themes). |
-| [konnect](https://github.com/mixelpixx/Konnect) | mcp | pcb | installed | AGPL-3.0 | v0.13.0 | 2026-11-17 | Upstream archived on 2026-11-02, so v0.13.0 is final. |
 | [list-of-robot-electronics](https://github.com/cajt/list_of_robot_electronics) | research-source | pcb | referenced | BSD-2-Clause | — | 2026-11-26 | Open robot electronics - motor drivers, actuators, BMS, FPGA, bus systems and sensors - plus open robot projects; mostly hardware from 2011… |
 | [awesome-robotics-3d](https://github.com/zubair-irshad/Awesome-Robotics-3D) | research-source | perception | referenced | none | — | 2026-11-18 | Papers on 3D vision for robotics - policies, representations, pretraining and simulation. |
 | [awesome-robot-descriptions](https://github.com/robot-descriptions/awesome-robot-descriptions) | research-source | robots | referenced | CC0-1.0 | — | 2026-11-17 | URDF, MJCF and Xacro models of about 160 robots, by type, with each model's licence. |
@@ -112,6 +119,7 @@ limit and lists the pages it skipped.
 | [awesome-robotic-tooling](https://github.com/Ly0n/awesome-robotic-tooling) | research-source | ros2 | referenced | CC0-1.0 | — | 2026-11-18 | Development tooling for robotics in C++ and Python, with ROS, simulation, perception, autonomous driving and operations sections. |
 | [robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | skill | ros2 | distilled | Apache-2.0 | — | 2026-11-17 | The commit the old skills were adapted from was never recorded; this baseline is the upstream head at registration. |
 | [ros2-claude-code-template](https://github.com/harunkurtdev/ros2-claude-code-template) | skill | ros2 | distilled | Apache-2.0 | — | 2026-11-17 | Licence stated in its README only; the repo has no licence file GitHub recognises. |
+| [mujoco](https://github.com/google-deepmind/mujoco) | tool | sim | installed | Apache-2.0 | 4.0.1 | 2026-12-23 | The simulator behind skills/sim-mujoco. |
 | [mujoco-menagerie](https://github.com/google-deepmind/mujoco_menagerie) | research-source | sim | referenced | Apache-2.0 | — | 2026-11-26 | DeepMind's curated MJCF robot models (73 in its gallery). |
 | [awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | research-source | video | referenced | CC0-1.0 | — | 2026-11-19 | A catalogue of 526 agent video skills, regenerated every 8 hours by its maintainer's Agent Skills Hub, so partly self-promotion. |
 
@@ -126,11 +134,13 @@ limit and lists the pages it skipped.
 | [hyperframes](https://github.com/heygen-com/hyperframes) | tool | video | installed | Apache-2.0 | — | 2026-11-19 | Trial as the renderer for video-cad-exploded. |
 | [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | — | 2026-11-17 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
 
-### Watching (12)
+### Watching (14)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
 | [openai-community-plugins](https://github.com/openai/community-plugins) | skill | cad | referenced | Apache-2.0 | — | 2026-12-23 | Codex plugins; of use here are Physical Engineering (a preview, tested on macOS), PCBA Engineering, Autodesk Fusion and Siemens NX. |
+| [architecture-diagram](https://github.com/konraddzbik/architecture-diagram-skill) | skill | docs | referenced | MIT | — | 2026-12-23 | An agent skill for pages that show a data flow step by step. |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | skill | docs | referenced | MIT | — | 2026-12-23 | An agent skill for static figures with geometry and accessibility checks. |
 | [kicad-pcb-workflow](https://github.com/hminhphi/kicad-pcb-workflow) | skill | pcb | referenced | MIT | — | 2026-12-23 | Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controll… |
 | [openpe](https://github.com/Open-Power-Electronics/OpenPE) | tool | pcb | referenced | Apache-2.0 | — | 2026-12-23 | Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. |
 | [pcbl](https://github.com/dberget/pcbl) | tool | pcb | referenced | Apache-2.0 | — | 2026-12-23 | A small language for circuit boards, made for AI agents, with a checker proved in Rattle. |
@@ -155,6 +165,12 @@ limit and lists the pages it skipped.
 | [take-one](https://github.com/talsiach/take-one) | skill | video | referenced | MIT | — | 2026-11-17 | Overlaps huashu-motion; aimed at product ads; 1-2 hours and 0.4-0.7M tokens per 30 s film; suggests paid services through affiliate links;… |
 | [video-editor-skills](https://github.com/appariciojunior/video-editor-skills) | skill | video | referenced | CC-BY-NC-4.0 | — | 2026-11-19 | Twelve prose skills for editing talking-head videos through DaVinci Resolve Studio, which is paid (the free Resolve has no external scripti… |
 | [video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | skill | video | referenced | Apache-2.0 | — | 2026-11-19 | Promo films of web and desktop products from 124 shot cards, built on Remotion. |
+
+### Retired (1)
+
+| Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
+|---|---|---|---|---|---|---|---|
+| [konnect](https://github.com/mixelpixx/Konnect) | mcp | pcb | installed | AGPL-3.0 | v0.13.0 | 2026-12-23 | Upstream archived on 2026-11-02 and gone closed source, so v0.13.0 is the last open release. |
 
 ### Triage notes
 

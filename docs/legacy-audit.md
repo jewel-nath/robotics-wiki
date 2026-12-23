@@ -49,7 +49,7 @@ it.
 | `ros2-web-bridge` | 1072 | — | robotics-agent-skills | `skills/ros2-web-bridge` | re-filed 2026-11-18 |
 | `robot-modeling` | 594 | — | — | `skills/ros2-robot-description` | re-filed 2026-11-18 |
 | `gazebo` | 599 | Humble | — | `skills/sim-gazebo` | re-filed 2026-11-19; Classic → migration note |
-| `mujoco` | 988 | — | — | `skills/sim-mujoco` | re-file in Phase 5 from upstream; OrbiBot's `mujoco-sim` adds its lessons through `/promote` later |
+| `mujoco` | 988 | — | — | `skills/sim-mujoco` | the new skill was written 2026-12-23 from private robot builds; what the old one adds (MPC, learning, identification) is still to merge |
 | `isaac-sim` | 676 | Humble | — | `wiki/tools/isaac-sim.md` | re-filed 2026-11-19 to the wiki (documented tier) |
 | `sim-to-real` | 550 | Humble, Jazzy | — | `skills/sim-to-real` | re-filed 2026-11-19, merged with `guides/sim-to-real-pipeline.md` |
 | `camera-vision` | 557 | Humble | robotics-agent-skills | `skills/perception-camera` | re-filed 2026-11-23 |

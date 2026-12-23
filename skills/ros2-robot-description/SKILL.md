@@ -26,8 +26,8 @@ differences are at the end.
 - RViz shows missing links, white models or "No transform"; the TF tree is broken or wrong.
 
 Elsewhere: controllers and hardware plugins in [ros2-control](../ros2-control/SKILL.md); nodes,
-launch and QoS in [ros2-core](../ros2-core/SKILL.md); running simulations in `sim-gazebo` and
-`sim-mujoco` (later skills).
+launch and QoS in [ros2-core](../ros2-core/SKILL.md); running simulations in
+[sim-gazebo](../sim-gazebo/SKILL.md) and [sim-mujoco](../sim-mujoco/SKILL.md).
 
 ## Quick start
 
@@ -173,7 +173,8 @@ Before reporting the description done:
   [Foxglove](../../wiki/tools/foxglove.md).
 - Skills: [ros2-control](../ros2-control/SKILL.md), [ros2-core](../ros2-core/SKILL.md),
   [ros2-web-bridge](../ros2-web-bridge/SKILL.md), [sim-gazebo](../sim-gazebo/SKILL.md),
-  [manip-moveit2](../manip-moveit2/SKILL.md); later `sim-mujoco`, `cad-freecad`.
+  [manip-moveit2](../manip-moveit2/SKILL.md), [sim-mujoco](../sim-mujoco/SKILL.md),
+  [cad-freecad-parametric](../cad-freecad-parametric/SKILL.md).
 - Upstream: REP 103 and REP 105 (ros.org/reps); the Jazzy URDF tutorials on docs.ros.org, which
   also list CAD exporters (FreeCAD, Fusion 360, Onshape, SolidWorks, Blender); MuJoCo's
   "URDF extensions" in its modeling guide.

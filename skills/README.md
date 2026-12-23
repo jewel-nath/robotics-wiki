@@ -98,5 +98,5 @@ Read a skill's `SKILL.md` before you start the work. `built` means that its comm
 | [sim-mujoco](sim-mujoco/SKILL.md) | Simulate a wheeled or two-armed robot in MuJoCo from its CAD | built | 2026-12-24 |
 | [sim-to-real](sim-to-real/SKILL.md) | Take a controller or learned policy from simulation to a real robot | researched | 2026-11-19 |
 | [video-blender](video-blender/SKILL.md) | Make a robot's GLB light enough for a web page, and render studio pictures and films of a robot, with Blender run from scripts and no window | built | 2026-12-24 |
-| [wiki-lookup](wiki-lookup/SKILL.md) | Look up robots, parts, tools and design methods in the Robotics Wiki that comes with this skill | built | 2026-12-23 |
+| [wiki-lookup](wiki-lookup/SKILL.md) | Look up robots, components, software and ways to build with AI in the Robotics Wiki that comes with this skill | built | 2026-12-23 |
 <!-- index:end -->

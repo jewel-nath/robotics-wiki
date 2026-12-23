@@ -1,7 +1,7 @@
 ---
 name: wiki-lookup
 description: >-
-  Look up robots, parts, tools and design methods in the Robotics Wiki that comes with this skill: open robots to copy
+  Look up robots, components, software and ways to build with AI in the Robotics Wiki that comes with this skill: open robots to copy
   (cost, arms, drive, files), which arm, motor, lidar, camera, computer, battery, simulator, SLAM system or policy to choose, and every way
   to make circuit boards, 3D models, drawings and simulations with AI. Use when somebody plans, compares, buys or builds a
   robot, or asks which robot, part or tool is better, before searching the web.

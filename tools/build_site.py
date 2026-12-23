@@ -9,7 +9,8 @@
   uv run tools/build_site.py --serve    build it, and show it at http://localhost:8765
 
 Every page keeps its place: wiki/robots/so-101.md becomes wiki/robots/so-101.html, with the plain Markdown beside it for AI
-agents. The pages are the README, wiki/, skills/ and mcp/; a link to any other file goes to GitHub. The look is in tools/site/.
+agents. The pages are the README, wiki/, playbooks/, skills/ and mcp/; a link to any other file goes to GitHub. A section without a
+page stays out. Each old address in tools/moved.yaml leads to the page's new one. The look is in tools/site/.
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from common import ROOT, cost_words, dig, heading_slug, is_empty, load_frontmatter, read_text, rel, strip_frontmatter, utf8_output, write_text
+from common import ROOT, cost_words, dig, heading_slug, is_empty, load_frontmatter, load_yaml, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -41,19 +42,20 @@ REPO_URL = "https://github.com/jewel-nath/robotics-wiki"
 PORT = 8765
 FIRST_BUDGET = 1000  # in US dollars, where the board on the front page starts; home.html says it too
 
-# The parts of the site: their folder, their name, and whether they stand in the bar at the top.
+# The sections of the site: their folder, their name, and whether they stand in the bar at the top.
 SECTIONS = [
     ("wiki/robots", "Robots", True),
-    ("wiki/build-with-ai", "Design with AI", True),
+    ("wiki/build-with-ai", "Build with AI", True),
     ("wiki/guides", "Guides", True),
-    ("wiki/components", "Parts", True),
+    ("wiki/components", "Components", True),
     ("wiki/software", "Software", True),
-    ("wiki/robot-learning", "Learning", False),
+    ("wiki/robot-learning", "Robot Learning", True),
     ("wiki/concepts", "Concepts", False),
     ("wiki/applications", "Applications", True),
+    ("playbooks", "Playbooks", False),
     ("skills", "Skills", True),
     ("mcp", "Connections", False),
-    ("wiki", "All parts", False),
+    ("wiki", "All sections", False),
 ]
 EVIDENCE = {
     "built": ("Built", "somebody built or ran it"),
@@ -134,14 +136,19 @@ def esc(value) -> str:
 
 def load_pages() -> dict[str, Page]:
     files = [ROOT / "README.md"]
-    for folder in ("wiki", "skills", "mcp"):
+    for folder in ("wiki", "playbooks", "skills", "mcp"):
         files += sorted((ROOT / folder).rglob("*.md"), key=rel)  # by the written path, so that Windows and Linux agree
     pages = {}
     for file in files:
         data, _ = load_frontmatter(file)
         body = re.sub(r"<!--.*?-->\n?", "", strip_frontmatter(read_text(file)), flags=re.S)
         pages[rel(file)] = Page(rel(file), data or {}, body)
-    return pages
+    return {path: page for path, page in pages.items() if not (page.is_list and is_alone(page, pages))}
+
+
+def is_alone(page: Page, pages: dict[str, Page]) -> bool:
+    """A list with no page under its folder: its section stays out of the site until the first one is written."""
+    return not any(path != page.path and path.startswith(posixpath.join(page.folder, "")) for path in pages)
 
 
 # ---- links ----
@@ -319,10 +326,10 @@ def template(name: str) -> string.Template:
     return string.Template(read_text(LOOK / name))
 
 
-def navigation(page: Page) -> str:
+def navigation(page: Page, pages: dict[str, Page]) -> str:
     links = []
     for folder, name, in_bar in SECTIONS:
-        if in_bar:
+        if in_bar and f"{folder}/README.md" in pages:
             here = ' aria-current="true"' if page.section[0] == folder else ""
             links.append(f'<a href="{relative(page.address, folder + "/index.html")}"{here}>{name}</a>')
     return "".join(links)
@@ -336,7 +343,7 @@ def structured_data(page: Page) -> str:
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
-def whole_page(page: Page, main: str, versions: dict[str, str], title: str) -> str:
+def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str, str], title: str) -> str:
     root = relative(page.address, "index.html").removesuffix("index.html")
     return template("page.html").substitute(
         title=esc(title),
@@ -347,7 +354,7 @@ def whole_page(page: Page, main: str, versions: dict[str, str], title: str) -> s
         style=versions["style.css"],
         script=versions["site.js"],
         data=structured_data(page),
-        navigation=navigation(page),
+        navigation=navigation(page, pages),
         main=main,
         edit=f"{REPO_URL}/edit/main/{page.path}",
         repo=REPO_URL,
@@ -449,6 +456,40 @@ def sitemap(pages: dict[str, Page]) -> str:
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n"
 
 
+REDIRECT = string.Template("""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$title | Robotics Wiki</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="$address">
+<script>location.replace("$link" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=$link">
+</head>
+<body><p>This page has moved: <a href="$link">$title</a>.</p></body>
+</html>
+""")
+
+
+def write_redirects(pages: dict[str, Page]) -> list[str]:
+    """At each old address in tools/moved.yaml, a page that leads to the new one, and a note beside it at the old address of the
+    Markdown, because a plain file cannot redirect. Returns what is wrong with the map."""
+    by_address = {page.address: page for page in pages.values()}
+    wrong = []
+    for old, new in load_yaml(ROOT / "tools" / "moved.yaml").items():
+        page = by_address.get(new)
+        old_markdown = re.sub(r"index\.html$", "README.html", old).removesuffix(".html") + ".md"
+        if not page:
+            wrong.append(f"tools/moved.yaml: {old} leads to {new}, which is no page")
+        elif old in by_address or old_markdown in pages:
+            wrong.append(f"tools/moved.yaml: a page stands at the old address {old}")
+        else:
+            address = SITE_URL + new.removesuffix("index.html")
+            write_text(SITE / old, REDIRECT.substitute(title=esc(page.title), address=address, link=relative(old, new)))
+            write_text(SITE / old_markdown, f"# {page.title}\n\nThis page has moved: read [{page.path}]({relative(old_markdown, page.path)}).\n")
+    return wrong
+
+
 def broken_links() -> list[str]:
     """Every link of the built site that leads to no file or to no heading."""
     built = {path.relative_to(SITE).as_posix(): read_text(path) for path in SITE.rglob("*.html")}
@@ -468,7 +509,8 @@ def broken_links() -> list[str]:
     return broken
 
 
-def build() -> dict[str, Page]:
+def build() -> tuple[dict[str, Page], list[str]]:
+    """The pages, and what is wrong with the redirects."""
     if SITE.exists():
         shutil.rmtree(SITE)
     pages = load_pages()
@@ -477,16 +519,16 @@ def build() -> dict[str, Page]:
     for page in pages.values():
         if page.path == "README.md":
             page.body = readme_body(page)
-            text = whole_page(page, home(page, render(md, page, pages), pages), versions, "Robotics Wiki: the open wiki for building robots with AI")
+            text = whole_page(page, home(page, render(md, page, pages), pages), pages, versions, "Robotics Wiki: the open wiki for building robots with AI")
         else:
             body = render(md, page, pages)
             if page.path == "wiki/robots/README.md":
                 body = with_filters(body, pages)
-            text = whole_page(page, article(page, body), versions, f"{page.title} | Robotics Wiki")
+            text = whole_page(page, article(page, body), pages, versions, f"{page.title} | Robotics Wiki")
         write_text(SITE / page.address, text)
         write_text(SITE / page.path, markdown_copy(page, pages))
     missing = Page("404.md", {"name": "This page is not here"}, "")
-    text = whole_page(missing, read_text(LOOK / "404.html"), versions, "Not found | Robotics Wiki")
+    text = whole_page(missing, read_text(LOOK / "404.html"), pages, versions, "Not found | Robotics Wiki")
     write_text(SITE / "404.html", re.sub(r'(href|src)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
     for name in versions:
         shutil.copyfile(LOOK / name, SITE / name)
@@ -494,7 +536,7 @@ def build() -> dict[str, Page]:
     write_text(SITE / "search.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
     write_text(SITE / "sitemap.xml", sitemap(pages))
     write_text(SITE / ".nojekyll", "")  # GitHub Pages then serves the files as they are, the Markdown too
-    return pages
+    return pages, write_redirects(pages)
 
 
 def main() -> int:
@@ -503,8 +545,8 @@ def main() -> int:
     args = parser.parse_args()
     utf8_output()
 
-    pages = build()
-    broken = broken_links()
+    pages, wrong = build()
+    broken = wrong + broken_links()
     print("\n".join(broken[:40]))
     print(f"{len(pages)} pages in {rel(SITE)}/, {len(broken)} broken link(s)")
     if args.serve:

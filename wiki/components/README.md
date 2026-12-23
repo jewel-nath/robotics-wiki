@@ -1,6 +1,6 @@
-# Parts
+# Components
 
-The parts robots are built from, with the robots that use each one. Not sure which kind you need? Start with a guide:
+What ends up in the robot, with the robots that use each one. Not sure which kind you need? Start with a guide:
 [base and motors](../guides/choose-a-base-and-its-motors.md), [joint motor](../guides/choose-a-joint-motor.md),
 [lidar and depth camera](../guides/choose-a-lidar-and-a-depth-camera.md), [computer](../guides/choose-a-robot-computer.md),
 [microcontroller](../guides/choose-an-mcu-and-firmware-stack.md), [lift](../guides/choose-a-lift.md) or
@@ -9,7 +9,7 @@ The parts robots are built from, with the robots that use each one. Not sure whi
 <!-- index:start -->
 ## Motors
 
-| Part | Kind | Bus or plug | Cost from | Used in | Verified |
+| Component | Kind | Bus or plug | Cost from | Used in | Verified |
 |---|---|---|---|---|---|
 | [Damiao DM-J joint motors](motors/damiao-dm-j.md) | CAN joint motor | CAN | $120 (2026-12-23) | [MABEL](../robots/mabel.md), [Pixel](../robots/cmu-pixel.md) | 2026-12-23 |
 | [Feetech STS3215](motors/feetech-sts3215.md) | serial bus servo | TTL bus | $16.99 (2026-12-23) | [AM-ARM200](../robots/am-arm200.md), [AhaRobot](../robots/aharobot.md), [AlohaMini and AlohaMini2](../robots/alohamini.md), [Haller](../robots/haller.md), [LeKiwi](../robots/lekiwi.md), [MOSS](../robots/moss.md), [Nori A3](../robots/nori-a3.md), [OHHO OmniBot](../robots/ohho-omnibot.md), [Open Duck Mini v2](../robots/open-duck-mini.md), [Robonine parallel gripper for SO-ARM100 and SO-ARM101](../robots/robonine-parallel-gripper.md), [SO-101](../robots/so-101.md), [SO-ARM 102](../robots/so-arm-102.md), [XLeRobot](../robots/xlerobot.md), [XLeRobot-Pro](../robots/xlerobot-pro.md) | 2026-12-23 |
@@ -23,7 +23,7 @@ The parts robots are built from, with the robots that use each one. Not sure whi
 
 ## Motor drivers
 
-| Part | Kind | Bus or plug | Cost from | Used in | Verified |
+| Component | Kind | Bus or plug | Cost from | Used in | Verified |
 |---|---|---|---|---|---|
 | [ODrive motor controllers (S1, Pro, Micro)](motor-drivers/odrive.md) | BLDC driver | CAN, USB, UART, step dir, RS485 encoder, SPI encoder, hall | $149 (2026-12-23) | [AhaRobot](../robots/aharobot.md), [XLeRobot](../robots/xlerobot.md) | 2026-12-23 |
 | [Small DC motor drivers (DRV8833, TB6612FNG, L298N, BTS7960)](motor-drivers/dc-motor-driver.md) | brushed DC driver | PWM | $4.95 (2026-12-23) | [FastBot](../robots/fastbot.md), [MABEL](../robots/mabel.md), [MOSS](../robots/moss.md), [YOR](../robots/yor.md) | 2026-12-23 |
@@ -31,7 +31,7 @@ The parts robots are built from, with the robots that use each one. Not sure whi
 
 ## Sensors
 
-| Part | Kind | Bus or plug | Cost from | Used in | Verified |
+| Component | Kind | Bus or plug | Cost from | Used in | Verified |
 |---|---|---|---|---|---|
 | [CEVA BNO085 IMU](sensors/ceva-bno085.md) | IMU | I2C, SPI, UART | $29.50 (2026-12-23) | [Berkeley Humanoid Lite](../robots/berkeley-humanoid-lite.md), [Hello Robot Stretch](../robots/hello-robot-stretch.md), [MABEL](../robots/mabel.md), [Stanford Doggo](../robots/stanford-doggo.md), [Stanford Pupper v3](../robots/pupper-v3.md), [ToddlerBot](../robots/toddlerbot.md) | 2026-12-23 |
 | [LDROBOT LD19](sensors/ldrobot-ld19.md) | 2D lidar | UART | $95.99 (2026-12-23) | [Makerspet Mini, Loki, Fido and Snoopy](../robots/makerspet.md), [ROSMO](../robots/rosmo.md) | 2026-12-23 |
@@ -44,14 +44,14 @@ The parts robots are built from, with the robots that use each one. Not sure whi
 
 ## Computers
 
-| Part | Kind | Bus or plug | Cost from | Used in | Verified |
+| Component | Kind | Bus or plug | Cost from | Used in | Verified |
 |---|---|---|---|---|---|
 | [NVIDIA Jetson Orin and Thor](computers/nvidia-jetson-orin.md) | GPU module | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | $399 (2026-12-23) | [Booster T1](../robots/booster-t1.md), [F1TENTH](../robots/f1tenth.md), [Haller](../robots/haller.md), [MABEL](../robots/mabel.md), [MOSS](../robots/moss.md), [OpenAMRobot 2.0](../robots/openamrobot.md), [ROBOTIS AI Worker](../robots/robotis-ai-worker.md), [ToddlerBot](../robots/toddlerbot.md), [Unitree G1](../robots/unitree-g1.md), [Unitree Go1 and Go2](../robots/unitree-go2.md), [Unitree H1 and H1-2](../robots/unitree-h1.md), [XLeRobot-Pro](../robots/xlerobot-pro.md), [YOR](../robots/yor.md) | 2026-12-23 |
 | [Raspberry Pi 5](computers/raspberry-pi.md) | single board computer | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | $175 (2026-12-23) | [AlohaMini and AlohaMini2](../robots/alohamini.md), [LeKiwi](../robots/lekiwi.md), [MABEL](../robots/mabel.md), [MOSS](../robots/moss.md), [Nori A3](../robots/nori-a3.md), [OHHO OmniBot](../robots/ohho-omnibot.md), [OpenAMRobot 2.0](../robots/openamrobot.md), [Stanford Pupper v3](../robots/pupper-v3.md), [XLeRobot](../robots/xlerobot.md), [YOR](../robots/yor.md) | 2026-12-23 |
 
 ## Microcontrollers
 
-| Part | Kind | Bus or plug | Cost from | Used in | Verified |
+| Component | Kind | Bus or plug | Cost from | Used in | Verified |
 |---|---|---|---|---|---|
 | [Arduino Mega 2560 Rev3](microcontrollers/arduino-mega-2560.md) | MCU board | UART, I2C, SPI, USB | $49.90 (2026-11-27) | [BCN3D Moveo](../robots/bcn3d-moveo.md), [InMoov](../robots/inmoov.md), [Thor](../robots/angellm-thor.md) | 2026-11-27 |
 | [Espressif ESP32-S3](microcontrollers/espressif-esp32-s3.md) | wireless MCU | UART, I2C, SPI, CAN, USB, Wi-Fi, bluetooth, SDIO | $19.95 (2026-11-27) | [Aero Hand Open](../robots/aero-hand-open.md), [Coglet](../robots/coglet.md), [MOSS](../robots/moss.md), [ROSMO](../robots/rosmo.md), [Sesame](../robots/sesame.md), [Stack-chan](../robots/stack-chan.md), [Yahboom MicroROS V2 and ESP32 MicroROS car](../robots/yahboom-microros-cars.md) | 2026-11-27 |

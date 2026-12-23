@@ -68,8 +68,8 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `datasheet` | URL |
 | `alternatives` | list of part slugs |
 
-The parts index lists the robots that use each part, read from the robot pages' `stack`, so a
-part page does not list them itself. Parts live in the folder that matches their `category`.
+The list of components names the robots that use each part, read from the robot pages' `stack`, so a
+part page does not list them itself. A page lives in the folder of `wiki/components/` that matches its `category`.
 
 ## `type: tool`
 

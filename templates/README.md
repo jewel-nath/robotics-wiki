@@ -7,7 +7,7 @@ are guidance; delete them as you fill each section.
 | Template | For | Goes to |
 |---|---|---|
 | [robot.md](robot.md) | A Robot Atlas profile | `wiki/robots/` |
-| [part.md](part.md) | A part profile | `wiki/components/<folder>/` |
+| [part.md](part.md) | A component's profile | `wiki/components/<folder>/` |
 | [tool.md](tool.md) | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/`, `wiki/robot-learning/<folder>/` |
 | [concept.md](concept.md) | How something works | `wiki/concepts/` |
 | [guide.md](guide.md) | A decision guide | `wiki/guides/` |

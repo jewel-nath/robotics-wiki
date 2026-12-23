@@ -59,7 +59,7 @@ huashu-motion and earshot are not.
 
 ## Waiting for a page
 
-<!-- Video tools get pages in wiki/software/video/ when the video track adopts them. -->
+<!-- Video tools get pages when the video track adopts them. -->
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|

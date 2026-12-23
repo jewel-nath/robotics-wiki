@@ -1,6 +1,6 @@
 # Robotics Wiki — agent guide
 
-The open wiki for building robots with AI: researched pages about robots, parts, tools and designs, and skills that say how an
+The open wiki for building robots with AI: researched pages about robots, components, software and designs, and skills that say how an
 agent does the work. All of it is plain Markdown, so open and search the files directly.
 
 ## Find an answer
@@ -10,7 +10,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | a robot to copy or compare: arms, cost, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
 | to choose or size: an arm, base, motor, lidar, computer, battery, board, server, voice, licence, simulator, SLAM, policy | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
 | to make a circuit board, 3D model, drawing or simulation with AI | [wiki/build-with-ai/README.md](wiki/build-with-ai/README.md) |
-| one part, tool, library, policy, model or dataset | the lists of [parts](wiki/components/README.md), [tools and software](wiki/software/README.md) and [learning](wiki/robot-learning/README.md) |
+| one component, program, library, policy, model or dataset | the lists of [components](wiki/components/README.md), [software](wiki/software/README.md) and [robot learning](wiki/robot-learning/README.md) |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
 | to connect an agent to FreeCAD or KiCad | [mcp/README.md](mcp/README.md) |
 | an idea: problems, products and gaps in farming, health, industry, schools and more | [wiki/applications/README.md](wiki/applications/README.md) |
@@ -35,7 +35,7 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | You have | Put it in | Template |
 |---|---|---|
 | Facts about a robot | `wiki/robots/<slug>.md` | `templates/robot.md` |
-| Facts about a part | `wiki/components/<folder>/<maker>-<model>.md` | `templates/part.md` |
+| Facts about a component | `wiki/components/<folder>/<maker>-<model>.md` | `templates/part.md` |
 | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/` or `wiki/robot-learning/<folder>/` | `templates/tool.md` |
 | How something works | `wiki/concepts/<slug>.md` | `templates/concept.md` |
 | Options compared, with a recommendation | `wiki/guides/<slug>.md` | `templates/guide.md` |

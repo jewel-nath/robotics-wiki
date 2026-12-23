@@ -7,13 +7,14 @@ The knowledge half of Robotics Wiki: **one entity per page**, each with frontmat
 | Section | Holds | Template |
 |---|---|---|
 | [robots/](robots/) | The Robot Atlas: one research profile per robot | [robot.md](../templates/robot.md) |
-| [components/](components/) | Actuators, MCUs, drivers, sensors, compute, power, materials | [part.md](../templates/part.md) |
+| [components/](components/) | What ends up in the robot: actuators, MCUs, drivers, sensors, compute, power, materials | [part.md](../templates/part.md) |
 | [software/](software/) | The programs and platforms you work in, and the libraries and packages you build on: simulators, ROS 2, Nav2, MoveIt 2, slam_toolbox, OpenCV | [tool.md](../templates/tool.md) |
 | [robot-learning/](robot-learning/) | Policies, foundation models, datasets | [tool.md](../templates/tool.md) |
-| [concepts/](concepts/) | How things work: kinematics, PID, power budgets, design for printing | [concept.md](../templates/concept.md) |
 | [guides/](guides/) | Decision guides that compare options and recommend one | [guide.md](../templates/guide.md) |
 | [build-with-ai/](build-with-ai/) | How to do each job with an AI agent: every way, compared, with steps and faults to look for | [ai-design.md](../templates/ai-design.md) |
 | [applications/](applications/) | Application areas such as agriculture and defense: existing products, gaps and project ideas | [application.md](../templates/application.md) |
+
+<!-- concepts/ (how things work; templates/concept.md) joins this table with its first page. -->
 
 ## Rules
 

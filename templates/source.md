@@ -39,7 +39,7 @@ counts: {entries: , pages: , waiting: , index_only: , deferred: , rejected: }
 
 ## Deferred
 
-<!-- Outside this phase: software, parts or learning resources, with the phase that triages them. -->
+<!-- Outside this phase: software, components or robot learning, with the phase that triages them. -->
 
 | Entry | What it is | Phase |
 |---|---|---|

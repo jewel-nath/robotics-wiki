@@ -1,6 +1,6 @@
-# Learning
+# Robot Learning
 
-Robot learning: policies, foundation models, datasets, frameworks and benchmarks. A model shows two licences, because the terms of its
+Policies, foundation models, datasets, frameworks and benchmarks. A model shows two licences, because the terms of its
 weights decide whether a product may use it. This field changes every month, so mind the date.
 
 <!-- index:start -->

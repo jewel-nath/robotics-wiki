@@ -1,7 +1,7 @@
 {
   "name": "robotics-wiki",
   "displayName": "Robotics Wiki",
-  "description": "Skills for building robots with an AI agent (CAD, circuit boards, firmware, ROS 2, simulation, robot learning), and the wiki behind them: researched pages about open robots, parts, tools and every way to design with AI.",
+  "description": "Skills for building robots with an AI agent (CAD, circuit boards, firmware, ROS 2, simulation, robot learning), and the wiki behind them: researched pages about open robots, components, software and every way to build with AI.",
   "author": {
     "name": "Jewel Nath",
     "url": "https://github.com/jewel-nath"

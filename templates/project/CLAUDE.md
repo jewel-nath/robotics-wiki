@@ -21,7 +21,7 @@ the wiki, say so and ask where it is; never answer from memory instead.
 
 - **Commits:** files in this folder are committed to this repo, never to the wiki.
 - **Look it up first.** Before choosing a robot to copy, a part, a tool or an approach, read what
-  `WIKI/wiki/` has on it: the Robot Atlas, parts, tools, guides and application areas.
+  `WIKI/wiki/` has on it: the Robot Atlas, components, software, guides and application areas.
 - **Skills:** when a task matches a skill in `WIKI/skills/`, read its `SKILL.md` first. Skills only
   this project needs live in `.claude/skills/`.
 - **Give back.** A general finding (a part's real numbers, a tool trap and its fix, a cost, a robot

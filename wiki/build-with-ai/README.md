@@ -1,4 +1,4 @@
-# Design with AI
+# Build with AI
 
 How to do each job of building a robot with an AI agent. One page a job: every way to do it, what each way has
 really shown, which is better for whom, the steps to follow, and the faults to look for.
@@ -6,10 +6,10 @@ really shown, which is better for whom, the steps to follow, and the faults to l
 <!-- index:start -->
 | Job | Best answer today | Ways | Tools | Evidence | Verified |
 |---|---|---|---|---|---|
-| [Make 2D drawings with AI](2d-drawing/README.md) | Never let an AI draw sizes from its head. For a part, let an agent write a script that draws from the 3D model; for a laser, export the flat shape from the same model; for a diagram, let it write text such as Mermaid or a draw.io file. Then look at the result. | 8 | 13 | built | 2026-12-23 |
-| [Make a circuit board with AI](pcb-design/README.md) | An AI agent working in KiCad, from a brief with numbers in it, with a person approving the placement and someone else checking the result. EasyEDA Pro is the shorter road to an assembled board. | 8 | 31 | researched | 2026-12-23 |
-| [Model parts in 3D with AI](3d-cad/README.md) | An AI agent that writes the part as a script from sizes you measured, in FreeCAD for a whole robot or in build123d or OpenSCAD for a single part, and a small test print before the real one. Mesh generators are for looks only. | 8 | 18 | researched | 2026-12-23 |
-| [Simulate with AI](simulation/README.md) | An agent that writes the simulation as a script from the numbers in your CAD or schematic, with the limits written down before the run, a sum by hand beside it, and a second agent that tests it. Then build it and measure. | 8 | 14 | built | 2026-12-23 |
+| [2D Drawing](2d-drawing/README.md) | Never let an AI draw sizes from its head. For a part, let an agent write a script that draws from the 3D model; for a laser, export the flat shape from the same model; for a diagram, let it write text such as Mermaid or a draw.io file. Then look at the result. | 8 | 13 | built | 2026-12-23 |
+| [3D CAD](3d-cad/README.md) | An AI agent that writes the part as a script from sizes you measured, in FreeCAD for a whole robot or in build123d or OpenSCAD for a single part, and a small test print before the real one. Mesh generators are for looks only. | 8 | 18 | researched | 2026-12-23 |
+| [PCB Design](pcb-design/README.md) | An AI agent working in KiCad, from a brief with numbers in it, with a person approving the placement and someone else checking the result. EasyEDA Pro is the shorter road to an assembled board. | 8 | 31 | researched | 2026-12-23 |
+| [Simulation](simulation/README.md) | An agent that writes the simulation as a script from the numbers in your CAD or schematic, with the limits written down before the run, a sum by hand beside it, and a second agent that tests it. Then build it and measure. | 8 | 14 | built | 2026-12-23 |
 <!-- index:end -->
 
 **Next:** firmware. Until that page is written, start with [Choose an MCU and firmware stack](../guides/choose-an-mcu-and-firmware-stack.md).

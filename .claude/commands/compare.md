@@ -1,5 +1,5 @@
 ---
-description: Compare robots, parts or tools from their wiki pages, or answer a question such as "SO-101 vs Koch on cost and payload".
+description: Compare robots, components or software from their wiki pages, or answer a question such as "SO-101 vs Koch on cost and payload".
 argument-hint: <slugs, names, or a question>
 ---
 

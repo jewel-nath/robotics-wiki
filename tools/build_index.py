@@ -174,7 +174,12 @@ def plain_words(slug: str | None) -> str:
     return " ".join(w.upper() if w in ABBREVIATIONS else {"wifi": "Wi-Fi", "2d": "2D", "3d": "3D"}.get(w, w) for w in str(slug or "").split("-"))
 
 
-ABBREVIATIONS = {"can", "pwm", "dc", "bldc", "mcu", "gpu", "imu", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio"}
+ABBREVIATIONS = {"can", "pwm", "dc", "bldc", "mcu", "gpu", "imu", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio", "pcb", "cad"}
+
+
+def job_name(path: Path) -> str:
+    """'pcb-design' as the lists show it: PCB Design."""
+    return " ".join(word[0].upper() + word[1:] for word in plain_words(page_slug(path)).split())
 
 
 def components_index() -> str:
@@ -196,7 +201,7 @@ def components_index() -> str:
                 cell(d.get("last_verified")),
             ]
         )
-    headers = ["Part", "Kind", "Bus or plug", "Cost from", "Used in", "Verified"]
+    headers = ["Component", "Kind", "Bus or plug", "Cost from", "Used in", "Verified"]
     return "\n\n".join(f"## {name}\n\n{table(headers, rows[kind])}" for kind, name in PART_KINDS.items() if kind in rows)
 
 
@@ -249,14 +254,14 @@ def ai_design_index() -> str:
     base = ROOT / "wiki" / "build-with-ai"
     rows = [
         [
-            name_link(path, d, base),
+            f"[{job_name(path)}]({href(path, base)})",
             cell(d.get("answer")),
             cell(d.get("ways")),
             cell(d.get("tools")),
             cell(d.get("evidence")),
             cell(d.get("last_verified")),
         ]
-        for path, d in sorted(pages("build-with-ai"), key=by("name"))
+        for path, d in sorted(pages("build-with-ai"), key=lambda item: page_slug(item[0]))
     ]
     return table(["Job", "Best answer today", "Ways", "Tools", "Evidence", "Verified"], rows)
 
@@ -310,18 +315,22 @@ def front_page() -> str:
     """The wiki's own table of contents, with today's numbers."""
     count = {section: len(pages(section)) for section in WIKI_SECTIONS}
     skills = len(list((ROOT / "skills").glob("*/SKILL.md")))
-    programs = count["software"] + count["robot-learning"]
-    rows = [
-        ["[Robots](wiki/robots/README.md)", f"{count['robots']} robots", "what each one is, how it works and moves, what it costs, what to copy from it"],
-        ["[Design with AI](wiki/build-with-ai/README.md)", f"{count['build-with-ai']} jobs", "every way to make a circuit board, a 3D model, a drawing or a simulation with an AI agent, compared, with the steps and the faults to look for"],
-        ["[Guides](wiki/guides/README.md)", f"{count['guides']} guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"],
-        ["[Software](wiki/software/README.md), [learning](wiki/robot-learning/README.md)", f"{programs} pages", "simulators, ROS 2 packages, firmware, libraries, policies, models and datasets"],
-        ["[Parts](wiki/components/README.md)", f"{count['components']} pages", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"],
-        ["[Applications](wiki/applications/README.md)", f"{count['applications']} areas", "problems, products, gaps and project ideas, from farming to schools"],
-        ["[Skills](skills/README.md)", f"{skills} skills", "steps an agent follows, many of them with tested scripts"],
-        ["[Connections](mcp/README.md)", "FreeCAD, KiCad", "how to let an agent work in the real program"],
+    playbooks = len([path for path in (ROOT / "playbooks").glob("*.md") if path.name != "README.md"])
+    rows = [  # link, how many pages, their name, what you find
+        ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
+        ("[Build with AI](wiki/build-with-ai/README.md)", count["build-with-ai"], "jobs", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for"),
+        ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"),
+        ("[Components](wiki/components/README.md)", count["components"], "pages", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"),
+        ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
+        ("[Robot Learning](wiki/robot-learning/README.md)", count["robot-learning"], "pages", "policies, models, datasets, frameworks and benchmarks"),
+        ("[Concepts](wiki/concepts/README.md)", count["concepts"], "pages", "how things work, explained for builders"),
+        ("[Applications](wiki/applications/README.md)", count["applications"], "areas", "problems, products, gaps and project ideas, from farming to schools"),
+        ("[Playbooks](playbooks/README.md)", playbooks, "stages", "the path from an idea to a working robot"),
+        ("[Skills](skills/README.md)", skills, "skills", "steps an agent follows, many of them with tested scripts"),
     ]
-    return table(["Part", "Holds", "What you find"], rows)
+    shown = [[link, f"{number} {unit}", find] for link, number, unit, find in rows if number]  # a section without a page stays out
+    shown.append(["[Connections](mcp/README.md)", "FreeCAD, KiCad", "how to let an agent work in the real program"])
+    return table(["Section", "Holds", "What you find"], shown)
 
 
 def headline(description) -> str:

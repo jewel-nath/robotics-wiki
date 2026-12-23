@@ -643,7 +643,7 @@ answered most of it: the smallest Claude model, which had never seen the wiki, a
   skill does not ask for the right to read every file: Claude asks the person once per session instead.
 - **A page lists its sources once,** in the numbered list at its end that the `[1]` in the text points to. The header held the same list,
   with the same dates, on all 238 pages. The lint now checks the numbers, links, dates and every citation.
-- **The website is made by one script of our own,** about 450 lines of Python, one stylesheet and one small script, instead of a website
+- **The website is made by one script of our own,** about 500 lines of Python, one stylesheet and one small script, instead of a website
   framework. The pages are plain Markdown with a header, so little is needed, and a framework would bring its own updates. The lists put
   their table first and their rules last, for the site's visitors and for AIs alike.
 - **The name stays Robotics Wiki.** It says what this is, to people and to AI. "Vault" was considered and sounds private. The name is

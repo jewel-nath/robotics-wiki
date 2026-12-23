@@ -13,7 +13,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 WIKI_SECTIONS = ("robots", "parts", "tools", "software", "learning", "concepts", "guides", "design-with-ai", "applications")
-SKIP_DIRS = {".git", "vendor", "node_modules", ".venv", "__pycache__"}
+SKIP_DIRS = {".git", "vendor", "node_modules", ".venv", "__pycache__", "site"}
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 INDEX_START = "<!-- index:start -->"
 INDEX_END = "<!-- index:end -->"

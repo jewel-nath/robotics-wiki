@@ -18,7 +18,7 @@ for flip gestures and a battery? For teams planning a pet from
 [desktop pets and focus companions](../applications/desktop-pets.md). Prices are USD with their
 year; "(search summary)" marks a figure from a search summary of a page that refused fetching.
 The [xiaozhi](https://github.com/78/xiaozhi-esp32) support column was checked against its board
-folders at commit `71add18` [9].
+folders at commit `71add18` [9]; the three larger Waveshare boards were added and checked on 2026-12-24.
 
 ## Short answer
 

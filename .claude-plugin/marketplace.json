@@ -1,0 +1,15 @@
+{
+  "name": "robotics-wiki",
+  "description": "The open wiki for building robots with AI",
+  "owner": {
+    "name": "Jewel Nath",
+    "url": "https://github.com/jewel-nath"
+  },
+  "plugins": [
+    {
+      "name": "robotics-wiki",
+      "source": "./",
+      "description": "Skills for building robots with an AI agent (CAD, circuit boards, firmware, ROS 2, simulation, robot learning), and the wiki behind them: researched pages about open robots, parts, tools and every way to design with AI."
+    }
+  ]
+}

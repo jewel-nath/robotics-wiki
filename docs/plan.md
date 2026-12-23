@@ -80,6 +80,7 @@ robotics-wiki/
 ├── CLAUDE.md                ← agent entry: how to navigate, ingest, query, lint, commit
 ├── AGENTS.md                ← the same for Cursor, Codex and other agents
 ├── README.md
+├── .claude-plugin/, .agents/, plugin.json   ← the same folder as a plugin for Claude Code and Codex
 ├── .mcp.example.json        ← copied to .mcp.json (gitignored, machine-specific paths)
 ├── wiki/
 │   ├── robots/              ← Robot Atlas: one profile per robot + generated index
@@ -106,8 +107,8 @@ Notes:
 
 - **Skills are flat with a category prefix.** That is the layout Claude Code discovers reliably;
   nested category folders are not.
-- **The repo ships as a Claude Code plugin** (Phase 7), so its skills load in the wiki and in any
-  project, and can be installed without cloning.
+- **The repo is also a plugin** for Claude Code (`.claude-plugin/`) and Codex (`plugin.json`, `.agents/plugins/`), so its skills
+  load in any project, with the pages beside them ([how to install](../README.md#use-it)).
 - **MCP config is per machine.** `.mcp.json` holds local paths (for example where `copperpour.exe` is),
   so only `.mcp.example.json` and the setup guides in `mcp/` are committed.
 
@@ -632,11 +633,14 @@ answered most of it: the smallest Claude model, which had never seen the wiki, a
 |---|---|---|---|---|
 | 1 | **Less to read:** delete `legacy/`, list each page's sources once, make `AGENTS.md` start with where to look, list the skills and how each robot moves | the test's searches landed in `legacy/`; a page gave its source list twice; a fifth of `AGENTS.md` was a status report; nothing listed the skills, or the robots by their drive | the folder is gone, the lint knows one list, and a new agent finds its page from the first screen | **done 2026-12-23:** a page is 15 % shorter (2,364 tokens on average, was 2,793), `AGENTS.md` 34 % (1,512, was 2,287), and `legacy/` took 72,000 with it |
 | 2 | **A fixed test:** 20 questions with checked answers, for Claude and for ChatGPT's Codex ([tools/ai-test](../tools/ai-test/README.md)) | without it, "better for AI" is an opinion | the questions, the answers and the results are in `tools/ai-test/`, and it runs after every large change | **done 2026-12-23:** the smallest models of both companies answer 18 to 20 of 20 in half a minute. The first runs found four gaps in the pages, all closed: the licence of a model's weights, the number of arms, a simulated value and the thickness missing from a DXF |
-| 3 | **A plugin** for Claude Code and Codex | the skills load only when somebody opens this folder | installed from this repository, a skill loads in a project somewhere else | open |
+| 3 | **A plugin** for Claude Code and Codex: the repository itself, so an installed copy holds the skills and every page | the skills load only when somebody opens this folder | installed from this repository, a skill loads in a project somewhere else | **built 2026-12-23:** both programs install it from the folder. From an empty folder, Claude's smallest model answered a question about swerve robots from the installed pages in 18 s, and one about ordering a board from the skill in 6 s. Still to try after a push: installing from GitHub, and a session in Codex |
 | 4 | **A website** from the same files, on GitHub Pages | an AI in a browser finds pages by searching the web, not by cloning a repository | every page is there as HTML and as plain Markdown, with a search and a sitemap, and each push updates it | open. It goes online only on the maintainer's word, after a look at it on a computer |
 
 **Decided with it:**
 
+- **The whole repository is the plugin,** 5 MB, not a folder with a copy of the skills. The skills link to the pages, and an agent in a
+  project can open both. It carries no version number, so every push is an update. It starts no MCP server and has no hooks, and the lookup
+  skill does not ask for the right to read every file: Claude asks the person once per session instead.
 - **A page lists its sources once,** in the numbered list at its end that the `[1]` in the text points to. The header held the same list,
   with the same dates, on all 238 pages. The lint now checks the numbers, links, dates and every citation.
 - **The name stays Robotics Wiki.** It says what this is, to people and to AI. "Vault" was considered and sounds private. The name is

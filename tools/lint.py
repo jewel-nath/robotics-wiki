@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import re
 import sys
 import urllib.parse
@@ -357,6 +358,21 @@ def check_ai_test(report: Report) -> None:
                     report.error(where, "E016", f"'{pattern}' is no longer on its pages: correct the answer")
 
 
+def check_manifests(report: Report) -> None:
+    """The plugin says the same thing in Claude Code's manifest and in the shared one that Codex reads."""
+    claude, shared, claude_shop, codex_shop = (
+        json.loads(read_text(ROOT / path))
+        for path in (".claude-plugin/plugin.json", "plugin.json", ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json")
+    )
+    for field in ("name", "description", "author", "homepage", "repository", "license", "keywords"):
+        if claude.get(field) != shared.get(field):
+            report.error("plugin.json", "E017", f"'{field}' differs from .claude-plugin/plugin.json")
+    if claude_shop["plugins"][0].get("description") != claude["description"]:
+        report.error(".claude-plugin/marketplace.json", "E017", "the plugin's description differs from .claude-plugin/plugin.json")
+    if {shop["plugins"][0].get("name") for shop in (claude_shop, codex_shop)} != {claude["name"]}:
+        report.error(".agents/plugins/marketplace.json", "E017", "the plugin's name differs from .claude-plugin/plugin.json")
+
+
 def check_generated(report: Report) -> None:
     try:
         stale = build_index.out_of_date()
@@ -381,6 +397,7 @@ def main() -> int:
     check_skills(report, schema, registry)
     check_links(report)
     check_ai_test(report)
+    check_manifests(report)
     check_generated(report)
 
     for level, where, code, message in sorted(report.items, key=lambda item: (item[0] != "error", item[1], item[2])):

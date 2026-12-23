@@ -9,6 +9,9 @@ the shared brain. A project can sit in one of three places; pick the one that fi
 | **Wiki inside the project** | `<name>/robotics-wiki/` | the project | `./robotics-wiki` |
 | **Side by side**, in a workspace folder of your own | `<workspace>/robotics-wiki/` and `<workspace>/<name>/` | the workspace folder, or the project | `../robotics-wiki` |
 
+A fourth way needs no folder at all: [install the wiki as a plugin](../README.md#use-it) in the project. That copy is for reading; to
+give something back, clone the wiki.
+
 Neither repo ever commits the other: the wiki ignores everything in this folder except this file,
 and the project template ignores a `robotics-wiki/` folder.
 

@@ -22,6 +22,7 @@ How an agent does the work. Each skill is a folder with a `SKILL.md` in the
 | `ops-` | Bringup, fleets, Docker and CI |
 | `video-` | Video production |
 | `diagram-` | Diagrams and figures |
+| `wiki-` | The wiki itself: how to look something up |
 
 - Every skill lists the registry ids it was taken or distilled from in `metadata.sources`, and a
   skill that keeps upstream files has an `upstream.md`.
@@ -72,4 +73,5 @@ Read a skill's `SKILL.md` before you start the work. `built` means that its comm
 | [sim-gazebo](sim-gazebo/SKILL.md) | Run a ROS 2 Jazzy robot in Gazebo Harmonic | researched | 2026-11-19 |
 | [sim-mujoco](sim-mujoco/SKILL.md) | Simulate a wheeled or two-armed robot in MuJoCo from its CAD | built | 2026-12-23 |
 | [sim-to-real](sim-to-real/SKILL.md) | Take a controller or learned policy from simulation to a real robot | researched | 2026-11-19 |
+| [wiki-lookup](wiki-lookup/SKILL.md) | Look up robots, parts, tools and design methods in the Robotics Wiki that comes with this skill | built | 2026-12-23 |
 <!-- index:end -->

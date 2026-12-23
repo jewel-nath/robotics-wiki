@@ -91,7 +91,7 @@ registry:
 skill:
   required: [name, description]
   evidence: [built, researched]
-  prefixes: [ros2, sim, cad, pcb, fw, perception, nav, manip, control, learn, arch, ops, video, diagram]
+  prefixes: [ros2, sim, cad, pcb, fw, perception, nav, manip, control, learn, arch, ops, video, diagram, wiki]
 
 project:
   stage: [idea, requirements, design, build, bringup, learning, deployed, paused]

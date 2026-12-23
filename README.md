@@ -20,7 +20,7 @@ robot learning.
 | [Tools](wiki/tools/README.md), [software](wiki/software/README.md), [learning](wiki/learning/README.md) | 105 pages | simulators, ROS 2 packages, firmware, libraries, policies, models and datasets |
 | [Parts](wiki/parts/README.md) | 6 pages | microcontrollers so far; motors, sensors and power come next |
 | [Applications](wiki/applications/README.md) | 8 areas | problems, products, gaps and project ideas, from farming to desk pets |
-| [Skills](skills/README.md) | 36 skills | steps an agent follows, many of them with tested scripts |
+| [Skills](skills/README.md) | 37 skills | steps an agent follows, many of them with tested scripts |
 | [Connections](mcp/README.md) | FreeCAD, KiCad | how to let an agent work in the real program |
 <!-- index:end -->
 
@@ -29,15 +29,45 @@ documents or the paper, and `vendor-claim` that only the maker says so. Every pa
 
 ## Use it
 
+**In your own project,** install it as a plugin. It brings the skills and every page of the wiki, runs no program by itself and
+connects to nothing. In Claude Code, from your robot's folder:
+
 ```bash
-git clone https://github.com/jewel-nath/robotics-wiki.git
+claude plugin marketplace add jewel-nath/robotics-wiki
 ```
 
-Open the folder in Claude Code, Codex or any other agent that reads `AGENTS.md`, and ask. For example:
+```bash
+claude plugin install robotics-wiki@robotics-wiki --scope project
+```
+
+In Codex:
+
+```bash
+codex plugin marketplace add jewel-nath/robotics-wiki
+```
+
+```bash
+codex plugin add robotics-wiki@robotics-wiki
+```
+
+Then ask as you would ask a colleague:
 
 - "Which open two-armed robots cost less than $2,000 in parts, and how do they move?"
 - "Which AI tool should I use to design my circuit board?"
-- "Make a drawing of this STEP file for a workshop."
+- "My KiCad board passes DRC. What else has to be true before I order it?"
+
+| Good to know | |
+|---|---|
+| Permission | The first time, Claude asks to read the plugin's folder. Allow it for the session |
+| Cost | The names of the skills take about 4,000 tokens of every session, so install it for the robot's project and not for everything |
+| Update in Claude Code | `claude plugin marketplace update robotics-wiki`, then `claude plugin update robotics-wiki@robotics-wiki` |
+| Update in Codex | `codex plugin marketplace upgrade robotics-wiki`, then the `add` line again |
+
+**Or open the wiki itself** in any agent that reads `AGENTS.md`:
+
+```bash
+git clone https://github.com/jewel-nath/robotics-wiki.git
+```
 
 Your own robot is a git repository of its own, so your work stays yours. Keep it inside the wiki, around it or beside it:
 [projects/](projects/README.md) explains the three.

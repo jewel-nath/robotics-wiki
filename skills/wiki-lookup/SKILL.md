@@ -1,0 +1,43 @@
+---
+name: wiki-lookup
+description: >-
+  Look up robots, parts, tools and design methods in the Robotics Wiki that comes with this skill: open robots to copy
+  (cost, arms, drive, files), which arm, microcontroller, simulator, SLAM system, planner or policy to choose, and every way
+  to make circuit boards, 3D models, drawings and simulations with AI. Use when somebody plans, compares, buys or builds a
+  robot, or asks which robot, part or tool is better, before searching the web.
+license: Apache-2.0
+metadata:
+  sources: []
+  evidence: built
+  last_verified: 2026-12-23
+---
+
+# Look something up in the Robotics Wiki
+
+The wiki is on this computer: it is the folder two levels above this skill's own folder (`../../`). Its pages have a source for every
+number and the date when each was checked.
+
+## Steps
+
+1. **Open `../../AGENTS.md`.** The table "Find an answer" says which list to open for which question.
+2. **Open that list,** such as `../../wiki/robots/README.md`. Its table often holds the answer already.
+3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.
+4. **Answer with the page's name, its `evidence` and its date.** `built` means that somebody built or ran it, `researched` that it was
+   read in the repository, the documents or the paper, and `vendor-claim` that only the maker says so. Link a page by its public
+   address, which works for everybody: `https://github.com/jewel-nath/robotics-wiki/blob/main/` and the path, such as
+   `wiki/robots/mabel.md`.
+5. **Look prices and versions up again** at the maker's page before anybody buys: they are as old as `last_verified`.
+6. **Not in the wiki? Say so,** and only then search the web.
+
+## Traps
+
+- **Do not answer from memory** when the wiki has a page. Prices, versions and licences change, and the page has the date.
+- **A list shows the licence of a model's code and of its weights** separately. The weights decide whether a product may use it.
+- **Reading is refused?** The wiki lies outside the project's folder. Ask the person to allow reading it for this session, and do not
+  answer from memory instead. A script gives the folder with `--add-dir`.
+- **This copy is as old as its last update.** The commands are in [the README](../../README.md#use-it).
+
+## Checks
+
+From a folder that is not the wiki, ask: "Which open robots use swerve modules, and what do their parts cost?" The answer names six
+robots with costs and dates. On 2026-12-23 Claude's smallest model did it in 18 seconds, from the installed plugin.

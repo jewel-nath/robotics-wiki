@@ -4,8 +4,8 @@
 
 ## Claude Code notes
 
-- Skills in `skills/` are not loaded automatically until the repo ships as a plugin (Phase 7).
-  When a task matches a skill's area, read its `SKILL.md` before starting.
+- Skills in `skills/` load by themselves only where the wiki is installed as a plugin ([README](README.md#use-it)).
+  In this folder, read a skill's `SKILL.md` before starting the work it covers.
 - MCP servers load from `.mcp.json` in the folder you open in Claude Code. Copy
   `.mcp.example.json` there, or add its servers to the one already there, and fill in the paths
   ([mcp/README.md](mcp/README.md)).

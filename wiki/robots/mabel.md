@@ -12,7 +12,7 @@ year: 2026
 license: {hardware: CERN-OHL-S-2.0, software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/robotmabel/open_mabel", docs: "https://robotmabel.github.io/website/docs/", cad: "https://github.com/robotmabel/open_mabel/tree/main/hardware", paper: "https://arxiv.org/abs/2611.04083", site: "https://robotmabel.github.io/website/"}
 specs: {arms: 2, dof: 56, payload_kg: , reach_mm: , mass_kg: 61.8, size_mm: "490 x 490 x 1160-1800", speed_mps: 1.0, runtime_h: 4}
-stack: {actuators: "REV NEO and NEO 550 in three REV 3 in MAXSwerve modules; FlexiSpot E7 Pro desk column on a BTS7960; Damiao DM-J10422P (torso), DM-J8009P, DM-J4340 and DM-J4310 (arms), DM-J4310 (neck yaw); Dynamixel 2XL430-W250-T (neck pitch and roll); Feetech HL-3915 and HL-3930 (hands)", mcu: "two Teensy 4.1 (base; arms, torso and neck) and a Raspberry Pi Pico (lift)", compute: "Raspberry Pi 5, Jetson Orin NX or Jetson AGX Thor by build tier; the robot code is set up for a Jetson AGX Thor", sensors: ["stereo head camera", "two wrist cameras", "2D lidar", "RealSense D435i base camera (Maximum build)", "BNO085 IMU on the base board (no released firmware reads it)"], sim_models: ["MJCF (mabel_full.xml, the master model, with ORCA hands)", "URDF generated from it (ros/src/mabel_description)"], ros2: jazzy}
+stack: {actuators: [robotis-dynamixel-x, damiao-dm-j, rev-maxswerve, dc-motor-driver, "REV NEO and NEO 550 in three REV 3 in MAXSwerve modules; FlexiSpot E7 Pro desk column on a BTS7960; Damiao DM-J10422P (torso), DM-J8009P, DM-J4340 and DM-J4310 (arms), DM-J4310 (neck yaw); Dynamixel 2XL430-W250-T (neck pitch and roll); Feetech HL-3915 and HL-3930 (hands)"], mcu: "two Teensy 4.1 (base; arms, torso and neck) and a Raspberry Pi Pico (lift)", compute: [raspberry-pi-5, nvidia-jetson-orin, "Raspberry Pi 5, Jetson Orin NX or Jetson AGX Thor by build tier; the robot code is set up for a Jetson AGX Thor"], sensors: [realsense-d400, ceva-bno085, "stereo head camera", "two wrist cameras", "2D lidar", "RealSense D435i base camera (Maximum build)", "BNO085 IMU on the base board (no released firmware reads it)"], sim_models: ["MJCF (mabel_full.xml, the master model, with ORCA hands)", "URDF generated from it (ros/src/mabel_description)"], ros2: jazzy}
 cost: {type: bom, usd: 8056.03, as_of: 2026-07-31, source: "https://github.com/robotmabel/open_mabel/tree/main/hardware/bom"}
 build: {difficulty: 5, hours: , print_hours: }
 maturity: {last_commit: 2026-12-18, stars: 86, active: true}
@@ -39,16 +39,17 @@ but its files alone are not enough to build it: read [Building it](#building-it)
 | Lift | 0.635 m; about 37 mm/s up and 36 mm/s down at full power, measured by the authors on NOVA, their other robot | [1][2] |
 | Torso | Pitches from −60° to +15°; motor rated 100 N·m, 400 N·m peak | [1][2] |
 | Payload per arm | "Model load limit" about 3.5 kg, at no stated reach (paper); 6.0 kg peak (parts list) | [1][3] |
-| Payload, arm straight out | About 0.4 to 1.0 kg continuously, 2 to 3 kg briefly (computed from [2], see below) | [2] |
+| Payload, arm straight out | About 0.4 to 0.5 kg continuously, 2.1 to 3.3 kg briefly, 0.68 m from the shoulder (computed from [2], see below) | [2] |
 | Arm accuracy | Median repeatability 1.65 mm, best 0.46 mm; path shape held to 3.7 to 6.7 mm RMS, or 15 to 19 mm with time lag (authors' tests; position from the joint encoders, so backlash does not show) | [1][4] |
 | Wheel odometry | 13.5 mm RMS from the ZED camera's tracking over 5.72 m, 17.7 mm over 1.55 m (authors' test) | [1] |
 | Speed | Software cap 1.0 m/s and 2.0 rad/s; forward, the tip check allows 0.80 m/s with the lift down and 0.47 m/s with it up (computed from the constants in [2]) | [9][2] |
 | Running time | About 4 h on a 24 V pack, about 2 h on 40 V power-tool batteries (authors; test not described) | [1] |
 | Video delay | 137 ± 5 ms from camera to headset over the robot's own Wi-Fi (authors' test) | [1] |
 
-**Payload.** With the arm level and straight (0.52 m from shoulder to palm, hand on), gravity alone uses
-about 5 to 7 N·m of a DM-J4340 motor's 9 N·m rating, depending on how the elbow is turned. The computed
-row is what the motors' rated (20, 9 and 3 N·m) and peak torques (40, 27 and 7 N·m) leave [2]. The 6.0 kg
+**Payload.** With the arm level and straight and the hand on, the palm is 0.68 m from the shoulder. The arm's
+own weight then takes about 17 of the shoulder motor's 20 N·m, so 0.4 to 0.5 kg is left, however the elbow is
+turned. With the hand level and 0.45 m out it holds 0.45 to 1.3 kg. This is computed on the authors' model [2]
+from the motors' rated (20, 9 and 3 N·m) and peak torques (40, 27 and 7 N·m). The 6.0 kg
 matches OpenArm's one-second peak; its one-minute rating is 4.1 kg, and both include the end effector [10].
 
 ## How it works

@@ -12,7 +12,7 @@ year: 2022
 license: {hardware: CC-BY-NC-2.0, software: CC-BY-NC-2.0, docs: CC-BY-NC-2.0}
 links: {repo: https://github.com/robot-soccer-kit/robot-soccer-kit, docs: https://robot-soccer-kit.github.io/, cad: https://cad.onshape.com/documents/81e7adfaf4d8d74f2936fbd5/w/97141f458dee8c3b80cbf3d2/e/5e1ff591ff562de3da8ed2af, paper: https://arxiv.org/abs/2510.11552, site: https://robot-soccer-kit.github.io/}
 specs: {dof: 3, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 0.2, runtime_h: }
-stack: {actuators: "3x GA12-N20 gearmotors (6 V, 1:100) with Hall encoders, plus a JF-0530B solenoid kicker", mcu: ESP32-WROOM-32E on a custom board, compute: host PC running the Python game controller, sensors: [GA12-N20 Hall wheel encoders, battery voltage sense, overhead USB camera with ArUco markers (off-board)], sim_models: ["MJCF (MuJoCo Menagerie)", "URDF (Rhoban/onshape-to-robot-examples)", "2D simulator (rsk game controller)"], ros2: none}
+stack: {actuators: [dc-gear-motor, "3x GA12-N20 gearmotors (6 V, 1:100) with Hall encoders, plus a JF-0530B solenoid kicker"], mcu: ESP32-WROOM-32E on a custom board, compute: host PC running the Python game controller, sensors: [GA12-N20 Hall wheel encoders, battery voltage sense, overhead USB camera with ArUco markers (off-board)], sim_models: ["MJCF (MuJoCo Menagerie)", "URDF (Rhoban/onshape-to-robot-examples)", "2D simulator (rsk game controller)"], ros2: none}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-05-28, stars: 49, active: true}

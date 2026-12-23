@@ -12,7 +12,7 @@ year: 2024
 license: {hardware: , software: MulanPSL-2.0 AND BSD-3-Clause, docs: }
 links: {repo: "https://github.com/AgibotTech/agibot_x1_hardware", docs: "https://www.agibot.com/DOCS/OS", cad: "https://github.com/AgibotTech/agibot_x1_hardware", paper: , site: "https://agibot.com/products/X1"}
 specs: {arms: 2, dof: 31, payload_kg: 0.5, reach_mm: , mass_kg: 33, size_mm: , speed_mps: 1, runtime_h: 2}
-stack: {actuators: "AgiBot PowerFlow: 6 x R86-3, 9 x R86-2, 10 x R52 rotary and 4 x L28 linear; 2 OmniPicker grippers", mcu: "2 x Xyber DCU (EtherCAT to FDCAN)", compute: "Intel i7-13620H mini PC", sensors: ["Intel RealSense D435", "2 x YIS320 IMU"], sim_models: ["URDF (agibot_x1_train, 12 leg joints)", "MJCF (agibot_x1_train and agibot_x1_infer, 12 leg joints)"], ros2: official}
+stack: {actuators: "AgiBot PowerFlow: 6 x R86-3, 9 x R86-2, 10 x R52 rotary and 4 x L28 linear; 2 OmniPicker grippers", mcu: "2 x Xyber DCU (EtherCAT to FDCAN)", compute: "Intel i7-13620H mini PC", sensors: [realsense-d400, "Intel RealSense D435", "2 x YIS320 IMU"], sim_models: ["URDF (agibot_x1_train, 12 leg joints)", "MJCF (agibot_x1_train and agibot_x1_infer, 12 leg joints)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2025-04-18, stars: 1083, active: false}

@@ -12,7 +12,7 @@ year: 2025
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/SIGRobotics-UIUC/LeKiwi", docs: "https://huggingface.co/docs/lerobot/en/lekiwi", cad: "https://a360.co/4k1P8yO", paper: , site: }
 specs: {arms: 1, dof: 9, payload_kg: , reach_mm: , mass_kg: , size_mm: "300 x 300 x 230", speed_mps: 0.27, runtime_h: }
-stack: {actuators: "9 x Feetech STS3215 serial-bus servos on one bus: 6 in the arm, 3 on the omni wheels", mcu: "none; one Waveshare bus servo adapter (USB to serial bus) for arm and wheels", compute: "Raspberry Pi 5 (4 GB) on the robot; a PC for the leader arm and policies", sensors: ["2 USB colour cameras (front, wrist)", "servo encoders"], sim_models: ["URDF (LeKiwi repo; steel masses, fixed omni rollers)", "MJCF (LeKiwi-sim, no licence, same faults)"], ros2: community}
+stack: {actuators: [feetech-sts3215, "9 x Feetech STS3215 serial-bus servos on one bus: 6 in the arm, 3 on the omni wheels"], mcu: "none; one Waveshare bus servo adapter (USB to serial bus) for arm and wheels", compute: [raspberry-pi-5, "Raspberry Pi 5 (4 GB) on the robot; a PC for the leader arm and policies"], sensors: ["2 USB colour cameras (front, wrist)", "servo encoders"], sim_models: ["URDF (LeKiwi repo; steel masses, fixed omni rollers)", "MJCF (LeKiwi-sim, no licence, same faults)"], ros2: community}
 cost: {type: bom, usd: 482, as_of: 2026-12-18, source: "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/BOM.md"}
 build: {difficulty: 2, hours: 2, print_hours: 34}
 maturity: {last_commit: 2026-08-05, stars: 1571, active: true}

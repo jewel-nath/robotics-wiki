@@ -157,27 +157,46 @@ def drives_table(base: Path) -> str:
     return table(["Drive", "What it is", "Robots"], rows)
 
 
+PART_KINDS = {  # in the order of the list
+    "actuator": "Motors",
+    "driver": "Motor drivers",
+    "sensor": "Sensors",
+    "compute": "Computers",
+    "mcu": "Microcontrollers",
+    "power": "Power",
+    "material": "Materials",
+}
+
+
+def plain_words(slug: str | None) -> str:
+    """'can-joint-motor' as people write it: CAN joint motor."""
+    return " ".join(w.upper() if w in ABBREVIATIONS else {"wifi": "Wi-Fi", "2d": "2D", "3d": "3D"}.get(w, w) for w in str(slug or "").split("-"))
+
+
+ABBREVIATIONS = {"can", "pwm", "dc", "bldc", "mcu", "gpu", "imu", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio"}
+
+
 def parts_index() -> str:
     base = ROOT / "wiki" / "parts"
     users: dict[str, list[tuple[str, Path]]] = {}
     for path, d in pages("robots"):
         for slug in strings_in(d.get("stack")):
-            users.setdefault(slug, []).append((str(d.get("name") or path.stem), path))
-    rows = []
-    for path, d in sorted(pages("parts"), key=by("category", "name")):
+            users.setdefault(slug, []).append((re.sub(r"\s*\([^)]*\)$", "", str(d.get("name") or path.stem)), path))
+    rows: dict[str, list[list[str]]] = {}
+    for path, d in sorted(pages("parts"), key=by("name")):
         used = ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(users.get(path.stem, [])))
-        rows.append(
+        rows.setdefault(str(d.get("category")), []).append(
             [
                 name_link(path, d, base),
-                cell(d.get("category")),
-                cell(d.get("subcategory")),
-                cell(d.get("interfaces")),
+                cell(plain_words(d.get("subcategory"))),
+                cell(", ".join(map(plain_words, d.get("interfaces") or []))),
                 cost_text(d.get("cost")),
                 used or "—",
                 cell(d.get("last_verified")),
             ]
         )
-    return table(["Part", "Category", "Subcategory", "Interfaces", "Cost", "Used in", "Verified"], rows)
+    headers = ["Part", "Kind", "Bus or plug", "Cost from", "Used in", "Verified"]
+    return "\n\n".join(f"## {name}\n\n{table(headers, rows[kind])}" for kind, name in PART_KINDS.items() if kind in rows)
 
 
 def licence_text(data: dict) -> str:
@@ -294,9 +313,9 @@ def front_page() -> str:
     rows = [
         ["[Robots](wiki/robots/README.md)", f"{count['robots']} robots", "what each one is, how it works and moves, what it costs, what to copy from it"],
         ["[Design with AI](wiki/design-with-ai/README.md)", f"{count['design-with-ai']} jobs", "every way to make a circuit board, a 3D model, a drawing or a simulation with an AI agent, compared, with the steps and the faults to look for"],
-        ["[Guides](wiki/guides/README.md)", f"{count['guides']} guides", "which arm, microcontroller, simulator, SLAM system, planner or policy to take, and why"],
+        ["[Guides](wiki/guides/README.md)", f"{count['guides']} guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, how to size the power, and why"],
         ["[Tools](wiki/tools/README.md), [software](wiki/software/README.md), [learning](wiki/learning/README.md)", f"{tools} pages", "simulators, ROS 2 packages, firmware, libraries, policies, models and datasets"],
-        ["[Parts](wiki/parts/README.md)", f"{count['parts']} pages", "microcontrollers so far; motors, sensors and power come next"],
+        ["[Parts](wiki/parts/README.md)", f"{count['parts']} pages", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"],
         ["[Applications](wiki/applications/README.md)", f"{count['applications']} areas", "problems, products, gaps and project ideas, from farming to desk pets"],
         ["[Skills](skills/README.md)", f"{skills} skills", "steps an agent follows, many of them with tested scripts"],
         ["[Connections](mcp/README.md)", "FreeCAD, KiCad", "how to let an agent work in the real program"],

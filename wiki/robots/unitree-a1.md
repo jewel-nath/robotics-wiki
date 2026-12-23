@@ -12,7 +12,7 @@ year: 2020
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/unitreerobotics/unitree_ros", docs: , cad: , paper: , site: "https://www.unitree.com/a1/"}
 specs: {dof: 12, payload_kg: 5, reach_mm: , mass_kg: 12, size_mm: "500 x 300 x 400", speed_mps: 3.3, runtime_h: 1}
-stack: {actuators: "12 Unitree joint motors, 33.5 N·m and 21 rad/s each (reseller listing)", mcu: , compute: "Raspberry Pi (Basic) or NVIDIA TX2 / NX (Explorer) for perception, per a reseller listing", sensors: ["Intel RealSense depth camera", "optional 2D lidar"], sim_models: ["URDF (unitree_ros: a1, aliengo, laikago)", "MJCF (MuJoCo Menagerie unitree_a1)", "Isaac Gym (legged_gym a1 task)", "USD (Isaac Lab A1 velocity task)"], ros2: none}
+stack: {actuators: "12 Unitree joint motors, 33.5 N·m and 21 rad/s each (reseller listing)", mcu: , compute: "Raspberry Pi (Basic) or NVIDIA TX2 / NX (Explorer) for perception, per a reseller listing", sensors: [realsense-d400, "Intel RealSense depth camera", "optional 2D lidar"], sim_models: ["URDF (unitree_ros: a1, aliengo, laikago)", "MJCF (MuJoCo Menagerie unitree_a1)", "Isaac Gym (legged_gym a1 task)", "USD (Isaac Lab A1 velocity task)"], ros2: none}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-13, stars: 1650, active: true}

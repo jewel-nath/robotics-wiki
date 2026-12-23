@@ -12,7 +12,7 @@ year: 2023
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/unitreerobotics/unitree_ros2", docs: "https://github.com/unitreerobotics/unitree_sdk2", cad: , paper: , site: "https://www.unitree.com/go2/"}
 specs: {dof: 12, payload_kg: , reach_mm: , mass_kg: 15, size_mm: "700 x 310 x 400", speed_mps: 3.7, runtime_h: 2}
-stack: {actuators: "12 Unitree joint motors, about 45 N·m peak on the largest joint", mcu: , compute: "8-core CPU; EDU: optional compute module such as NVIDIA Jetson Orin (40–100 TOPS)", sensors: ["Unitree 4D LiDAR L1 (360° x 90°)", "EDU: depth camera", "EDU: foot-end force sensors"], sim_models: ["URDF (unitree_ros: go1_description, go2_description)", "MJCF (MuJoCo Menagerie: unitree_go1, unitree_go2)", "MJCF (unitree_mujoco: go2, with an SDK2 bridge)", "Isaac Gym (unitree_rl_gym: go2)", "USD (Isaac Lab: Go1 and Go2 velocity tasks)"], ros2: official}
+stack: {actuators: "12 Unitree joint motors, about 45 N·m peak on the largest joint", mcu: , compute: [nvidia-jetson-orin, "8-core CPU; EDU: optional compute module such as NVIDIA Jetson Orin (40–100 TOPS)"], sensors: ["Unitree 4D LiDAR L1 (360° x 90°)", "EDU: depth camera", "EDU: foot-end force sensors"], sim_models: ["URDF (unitree_ros: go1_description, go2_description)", "MJCF (MuJoCo Menagerie: unitree_go1, unitree_go2)", "MJCF (unitree_mujoco: go2, with an SDK2 bridge)", "Isaac Gym (unitree_rl_gym: go2)", "USD (Isaac Lab: Go1 and Go2 velocity tasks)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-07-02, stars: 899, active: true}

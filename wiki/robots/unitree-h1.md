@@ -12,7 +12,7 @@ year: 2023
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/unitreerobotics/unitree_ros2", docs: "https://support.unitree.com/main/en", cad: , paper: , site: "https://www.unitree.com/h1"}
 specs: {arms: 2, dof: 19, payload_kg: , reach_mm: , mass_kg: 47, size_mm: "1805 x 570 x 220", speed_mps: 1.5, runtime_h: }
-stack: {actuators: "Unitree joint motors and gearing; about 360 N·m at the knee, 220 N·m hip, 59 N·m ankle, 75 N·m arm (maker's claims)", mcu: , compute: "Intel Core i5 for motion control and Intel Core i7 for user development; Core i7 or NVIDIA Jetson Orin NX as options", sensors: ["3D lidar", "depth camera"], sim_models: ["URDF and MJCF (unitree_ros h1_description, h1_2_description, with or without hands)", "MJCF (MuJoCo Menagerie unitree_h1)", "URDF and MJCF (unitree_rl_gym: h1, h1_2)"], ros2: official}
+stack: {actuators: "Unitree joint motors and gearing; about 360 N·m at the knee, 220 N·m hip, 59 N·m ankle, 75 N·m arm (maker's claims)", mcu: , compute: [nvidia-jetson-orin, "Intel Core i5 for motion control and Intel Core i7 for user development; Core i7 or NVIDIA Jetson Orin NX as options"], sensors: ["3D lidar", "depth camera"], sim_models: ["URDF and MJCF (unitree_ros h1_description, h1_2_description, with or without hands)", "MJCF (MuJoCo Menagerie unitree_h1)", "URDF and MJCF (unitree_rl_gym: h1, h1_2)"], ros2: official}
 cost: {type: retail, usd: 90000, as_of: 2024-05-15, source: "https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-07-02, stars: 899, active: true}

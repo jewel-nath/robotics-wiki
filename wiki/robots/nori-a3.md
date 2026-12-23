@@ -12,7 +12,7 @@ year: 2026
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/Nori-Robotics/nori_description", docs: "https://docs.norirobotics.com/guide/a3", cad: "https://github.com/Nori-Robotics/nori-printables", paper: "https://arxiv.org/abs/2605.16537", site: "https://www.norirobotics.com"}
 specs: {arms: 2, dof: 19, payload_kg: 1.5, reach_mm: 550, mass_kg: 22.9, size_mm: "450 x 450 x 690", speed_mps: , runtime_h: 6}
-stack: {actuators: "Feetech serial-bus servos: 6 x STS3095, 2 x STS3250 and 10 x STS3215 (16 in the arms and grippers, 2 on the wheels); one unnamed electric motor in the lifting column", mcu: [raspberry-pi-rp2040, "Raspberry Pi Pico for the lift, the IMU and battery voltage"], compute: "Raspberry Pi 5, 4 GB; policies run on a laptop or server", sensors: ["4 x 720p RGB cameras (two wrists, overhead, front)", "2D LiDAR, 12 m", "IMU"], sim_models: ["URDF/xacro with ros2_control (nori_description)"], ros2: official}
+stack: {actuators: [feetech-sts3215, "Feetech serial-bus servos: 6 x STS3095, 2 x STS3250 and 10 x STS3215 (16 in the arms and grippers, 2 on the wheels); one unnamed electric motor in the lifting column"], mcu: [raspberry-pi-rp2040, "Raspberry Pi Pico for the lift, the IMU and battery voltage"], compute: [raspberry-pi-5, "Raspberry Pi 5, 4 GB; policies run on a laptop or server"], sensors: ["4 x 720p RGB cameras (two wrists, overhead, front)", "2D LiDAR, 12 m", "IMU"], sim_models: ["URDF/xacro with ros2_control (nori_description)"], ros2: official}
 cost: {type: retail, usd: 1688, as_of: 2026-11-05, source: "https://www.norirobotics.com"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-12-01, stars: 5, active: true}

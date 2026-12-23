@@ -11,7 +11,7 @@ year: 2023
 license: {hardware: MIT, software: MIT, docs: }
 links: {repo: "https://github.com/tonyzhaozh/aloha", docs: "https://docs.google.com/document/d/1sgRZmpS7HMcZTPfGy3kAxDrqFMtNNzmK-yVtX5cKYME/edit", cad: "https://github.com/tonyzhaozh/aloha/tree/main/aloha2", paper: "https://arxiv.org/abs/2304.13705", site: "https://aloha-2.github.io/"}
 specs: {arms: 2, dof: 14, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "Dynamixel X-series servos, 9 per arm; XM430-W350 on the follower gripper, XC430-W150 on ALOHA 2's leader gripper", mcu: none, compute: "one desktop PC with at least six USB 3 ports", sensors: ["4 x Logitech C922x webcams (ALOHA)", "4 x Intel RealSense D405 (ALOHA 2)", "servo encoders"], sim_models: ["MJCF (MuJoCo Menagerie, aloha, the ALOHA 2 cell)"], ros2: "Trossen's fork only; the original is ROS 1 Noetic"}
+stack: {actuators: [robotis-dynamixel-x, "Dynamixel X-series servos, 9 per arm; XM430-W350 on the follower gripper, XC430-W150 on ALOHA 2's leader gripper"], mcu: none, compute: "one desktop PC with at least six USB 3 ports", sensors: [realsense-d400, "4 x Logitech C922x webcams (ALOHA)", "4 x Intel RealSense D405 (ALOHA 2)", "servo encoders"], sim_models: ["MJCF (MuJoCo Menagerie, aloha, the ALOHA 2 cell)"], ros2: "Trossen's fork only; the original is ROS 1 Noetic"}
 cost: {type: bom, usd: 27067.41, as_of: 2024-01-01, source: "https://docs.google.com/spreadsheets/d/1mibobot-dKf3M0cO71KjR7yZXrTZGx0kQ4Enj80XqoU/edit?resourcekey=0-YgOJx3JKd2HEAeZUwuH-0w"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2024-04-19, stars: 2386, active: false}

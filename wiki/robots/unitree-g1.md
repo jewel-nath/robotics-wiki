@@ -12,7 +12,7 @@ year: 2024
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/unitreerobotics/unitree_ros2", docs: "https://support.unitree.com/home/en/G1_developer", cad: , paper: , site: "https://www.unitree.com/g1"}
 specs: {arms: 2, dof: 29, payload_kg: 3, reach_mm: , mass_kg: 35, size_mm: , speed_mps: , runtime_h: 2}
-stack: {actuators: "Unitree joint motors in five sizes (5010-16, 5019-16, 6010-32, 7519-14.3, 7519-22.5), two encoders per joint", mcu: , compute: "NVIDIA Jetson Orin NX, 100 TOPS (EDU)", sensors: ["Livox MID-360 3D lidar", "Intel RealSense D435i depth camera"], sim_models: ["URDF and MJCF (unitree_ros g1_description: 23 and 29 DoF, hand variants)", "MJCF and MJX (MuJoCo Menagerie unitree_g1)", "URDF and MJCF (unitree_rl_gym: 12, 23 and 29 DoF)"], ros2: official}
+stack: {actuators: "Unitree joint motors in five sizes (5010-16, 5019-16, 6010-32, 7519-14.3, 7519-22.5), two encoders per joint", mcu: , compute: [nvidia-jetson-orin, "NVIDIA Jetson Orin NX, 100 TOPS (EDU)"], sensors: [livox-mid-360, realsense-d400, "Livox MID-360 3D lidar", "Intel RealSense D435i depth camera"], sim_models: ["URDF and MJCF (unitree_ros g1_description: 23 and 29 DoF, hand variants)", "MJCF and MJX (MuJoCo Menagerie unitree_g1)", "URDF and MJCF (unitree_rl_gym: 12, 23 and 29 DoF)"], ros2: official}
 cost: {type: retail, usd: 53900, as_of: 2026-11-18, source: "https://www.robotshop.com/products/unitree-g1-edu-advanced-u2-humanoid-robot-us"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-07-02, stars: 899, active: true}

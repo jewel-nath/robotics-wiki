@@ -12,7 +12,7 @@ year: 2019
 license: {hardware: MIT, software: , docs: MIT}
 links: {repo: "https://github.com/Nate711/StanfordDoggoProject", docs: "https://github.com/Nate711/StanfordDoggoProject", cad: "https://a360.co/30j7ANn", paper: "https://arxiv.org/abs/1905.04254", site: }
 specs: {dof: 8, payload_kg: , reach_mm: , mass_kg: 4.8, size_mm: , speed_mps: 0.9, runtime_h: }
-stack: {actuators: "8 T-Motor MN5212 brushless motors with 3:1 GT2 belt reduction, two per leg driving a coaxial five-bar leg", mcu: "Teensy 3.5 main controller; four ODrive v3.5 dual-motor controllers with custom firmware", compute: , sensors: ["AS5047P magnetic encoder per motor (incremental mode)", "BNO080 IMU"], sim_models: [], ros2: none}
+stack: {actuators: "8 T-Motor MN5212 brushless motors with 3:1 GT2 belt reduction, two per leg driving a coaxial five-bar leg", mcu: "Teensy 3.5 main controller; four ODrive v3.5 dual-motor controllers with custom firmware", compute: , sensors: [ceva-bno085, "AS5047P magnetic encoder per motor (incremental mode)", "BNO080 IMU"], sim_models: [], ros2: none}
 cost: {type: bom, usd: 2971.02, as_of: 2026-11-18, source: "https://docs.google.com/spreadsheets/d/1MQRoZCfsMdJhHQ-ht6YvhzNvye6xDXO8vhWQql2HtlI/edit#gid=726381752"}
 build: {difficulty: 4, hours: , print_hours: }
 maturity: {last_commit: 2024-07-08, stars: 2580, active: false}

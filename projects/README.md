@@ -36,6 +36,47 @@ The project's agent takes the first of these folders that holds `wiki/`, `skills
 Set `wiki:` only when the wiki sits somewhere else or under another folder name. The rule is in the
 project template's `CLAUDE.md`, so every new project has it.
 
+## All the skills in one workspace
+
+Opened in a workspace folder, Claude Code finds neither the wiki's skills nor those in a project's own `.claude/skills/`. Two small
+files in the workspace folder load them all. Each skill is read from its own folder: there is no copy to keep in step, and a changed
+skill is there in the next session.
+
+`.claude-plugin/marketplace.json` names the folders:
+
+```json
+{
+  "name": "workspace-skills",
+  "description": "The skills of every project here",
+  "owner": { "name": "<you>" },
+  "plugins": [
+    { "name": "robotics-wiki", "source": "./robotics-wiki" },
+    { "name": "rover", "source": "./rover/.claude" }
+  ]
+}
+```
+
+`.claude/settings.json` switches them on. If the file is there already, add these two entries to it:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "workspace-skills": { "source": { "source": "directory", "path": "./" } }
+  },
+  "enabledPlugins": {
+    "robotics-wiki@workspace-skills": true,
+    "rover@workspace-skills": true
+  }
+}
+```
+
+- **The first session on a computer only takes note of the list.** From the second on the skills are there, as `robotics-wiki:sim-mujoco`
+  or `rover:<skill>` (run on Windows with Claude Code 2.1.355, 2026-12-24).
+- **A skill does not show, or shows without a description?** Its header is broken: `claude plugin validate rover/.claude/skills` says where.
+  A description over several lines needs `>-` after `description:`, and indented lines.
+- **One home for each skill.** What any robot builder could use belongs in the wiki, what holds for one robot alone in that project. The same
+  skill in both has to be corrected twice.
+
 ## Start a project
 
 - **Inside the wiki:** in Claude Code at the wiki's root, run `/new-project <name> [what it is for]`.

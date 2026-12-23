@@ -8,8 +8,8 @@ description: >-
 license: Apache-2.0
 metadata:
   sources: [diagram-design, architecture-diagram]
-  evidence: researched
-  last_verified: 2026-12-23
+  evidence: built
+  last_verified: 2026-12-24
 ---
 
 # Figures for a robot
@@ -29,9 +29,30 @@ metadata:
 | A sketch drawn in chat that is worth keeping | [chat-figure.py](scripts/chat-figure.py), which embeds the chat's styles | an SVG or HTML file that stands alone |
 | What the robot looks like | a [render of the CAD](../cad-freecad-parametric/SKILL.md#the-library), never drawn by hand | a PNG |
 
-Neither drawing skill has been used here yet: this is from reading them (2026-11-10). A third, coleam00's excalidraw skill, was
-turned down: it has no licence and does not check its own geometry. Install one from its own repository, and read its scripts
-before running them.
+diagram-design was set up here in a robot's own colours, and its checks were run (2026-11-10, again 2026-12-24); no figure is kept with it
+yet. architecture-diagram was only read. A third, coleam00's excalidraw skill, was turned down: it has no licence and does not check its own
+geometry.
+
+## Set up diagram-design
+
+In Claude Code, from your project's folder ([other agents](https://github.com/cathrynlavery/diagram-design#install)):
+
+```bash
+claude plugin marketplace add cathrynlavery/diagram-design
+```
+
+```bash
+claude plugin install diagram-design@diagram-design --scope project
+```
+
+- **Your colours, once.** They all stand in `references/style-guide.md`. An update overwrites that file, so keep yours in a profile, or copy
+  the skill into `.claude/skills/` and write down the commit you took. Then run `verify-contrast.py`: it checks 20 pairs of colours, and it
+  refused a pale accent at 1.98:1.
+- **Its checks, in `scripts/`:** `self_check.py` (labels, one file that stands alone, nothing cut off) and `verify_geometry.py` (crooked
+  arrows, arrows on top of each other, labels under boxes). Each was seen to fail a broken copy.
+- **For a paper or a README,** `export_svg.py` writes the drawing alone. `export_png.py` needs Playwright and a browser.
+- **It has 45 kinds of diagram.** For a robot, sixteen are worth knowing: architecture, layers, flowchart, sequence, state, timeline, Gantt,
+  tree, bar, radar, line, Sankey, waterfall, treemap, exploded view, and a before and after.
 
 ## Workflow
 

@@ -444,8 +444,10 @@ repo from `orbibot-workspace` to `orbibot` is optional.
 | `freecad-mcp-bridge` | `skills/cad-freecad-mcp` |
 | `kicad-project-rules` | `skills/pcb-kicad` + `mcp/konnect.md`; where OrbiBot's board lives stays in the project |
 | `mujoco-sim` | merged into `skills/sim-mujoco` + `wiki/tools/mujoco.md`; the twin stays in the project |
-| `diagram-design` | `skills/diagram-design` with colours as a theme |
-| `toolkit-review` + `docs/ai-toolkit.md` | `/review-sources` + the source registry |
+| `part-drawings-and-checks` | `skills/cad-drawings-and-checks` |
+| `blender-scripts` | `skills/video-blender` |
+| `diagram-design` | `skills/diagram-figures`: how to set the maker's own skill up in your colours; the coloured copy stays in the project |
+| `toolkit-review` + `docs/ai-toolkit.md` | `/review-sources`, the source registry and [what to look at before you take something](../sources/README.md#before-you-take-something-from-outside) |
 | `.mcp.json` (Konnect, freecad-mcp) | `mcp/` guides + `.mcp.example.json` |
 | Robot studies in `research/` and `references/robots/*` | first Atlas profiles (linking to the original repos, not copying them) |
 | `research/motor-research.md`, `base-drive-options.md` | `wiki/parts/`, `wiki/guides/` |
@@ -610,6 +612,7 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
 | Old files | 2026-12-23 | `legacy/` deleted: the rule files are covered by the ROS 2 skills, and [the table above](#the-first-version-of-this-repo) lists what is still to be rewritten |
 | Actuators, sensors, compute and power | 2026-12-23 | 22 part pages, written from makers' pages and the day's prices and linked from 60 robots, and six guides: [base and motors](../wiki/guides/choose-a-base-and-its-motors.md), [joint motor](../wiki/guides/choose-a-joint-motor.md), [lidar and depth camera](../wiki/guides/choose-a-lidar-and-a-depth-camera.md), [computer](../wiki/guides/choose-a-robot-computer.md), [lift](../wiki/guides/choose-a-lift.md), [power and emergency stop](../wiki/guides/size-the-power-and-the-emergency-stop.md). They took in the two concepts and calculators on torque and power planned below. Still open: the skills `fw-motor-control`, `fw-peripherals` and `fw-drivers`, the servo SDKs, and the page on the U2D2 and other bus adapters |
 | PCB and electronics, first page | 2026-12-23 | A guide to designing a PCB with an AI agent, written ahead of the batch; two sources registered. The same day it became [Make a circuit board with AI](../wiki/design-with-ai/circuit-boards.md), which also compares the KiCad MCP servers. The batch still owes its nine tool pages |
+| The last skills of the private builds | 2026-12-24 | The general part of every skill the private builds had is here now, once. New: `video-blender`, with two tested scripts; in `sim-mujoco`, how to make a motor limp or a floor slippery while the robot runs, and a check for parts that cannot collide; bent sheet in `cad-drawings-and-checks`; how to set up each skill's program ([Set up](../skills/README.md#set-up)) |
 | Lessons of two private builds | 2026-12-24 | A talking desk gadget with its server, and a learning board. Five guides: [make or buy a board](../wiki/guides/make-or-buy-a-controller-board.md), [voice firmware](../wiki/guides/choose-voice-firmware.md), [a device and its server](../wiki/guides/connect-a-device-to-the-cloud.md), [import into Bangladesh](../wiki/guides/import-electronics-into-bangladesh.md), [licences](../wiki/guides/choose-a-licence-for-an-open-robot.md); the application page on [education](../wiki/applications/education.md); the skill [pcb-esp32-board](../skills/pcb-esp32-board/SKILL.md); pages for [one board](../wiki/parts/mcu/waveshare-esp32-s3-touch-lcd-1-54.md), [xiaozhi-esp32](../wiki/software/xiaozhi-esp32.md) and [LVGL](../wiki/software/lvgl.md). The pin checker learned Espressif's rule for analog pins at the start. Still open: pages for ESP-SR and RoboEyes |
 
 **Pages with no list row.** Written from official docs and the Atlas survey, as ROS 2 was in

@@ -1,4 +1,4 @@
-"""Write test files whose answers are known: a good plate, two parts built to fail, and a bar with a hand-worked answer.
+"""Write test files whose answers are known: a good plate and bracket, three parts built to fail, and a bar for a stress check.
 
     cad run known-cases.py
 
@@ -14,6 +14,8 @@ from cad import model
 
 OUT = Path(os.environ.get("CAD_EXAMPLES_OUT", tempfile.gettempdir()))
 CENTRE_BASE = (bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)
+CORNER_BASE = (bd.Align.MIN, bd.Align.CENTER, bd.Align.MIN)
+SHEET, BEND = 2.0, 2.0          # mm: the bracket's thickness and the inside radius of its bend
 
 
 @model
@@ -41,6 +43,31 @@ def narrow_slot_plate():
     return bd.Rectangle(100, 60) - bd.SlotCenterToCenter(30, 0.1)
 
 
+def legs():
+    # two legs of 2 mm sheet, 60 and 30 mm long, with a sharp corner between them
+    return bd.Box(60, 40, SHEET, align=CORNER_BASE) + bd.Box(SHEET, 40, 30, align=CORNER_BASE)
+
+
+@model
+def sharp_bracket():
+    # no brake bends a sharp corner
+    part = legs()
+    part.label = "sharp_bracket"
+    return part
+
+
+@model
+def bracket():
+    # the same with a real bend: an inside and an outside radius about one axis
+    part = legs()
+    along = part.edges().filter_by(bd.Axis.Y)
+    inside = [e for e in along if abs(e.center().X - SHEET) < 1e-6 and abs(e.center().Z - SHEET) < 1e-6]
+    outside = [e for e in along if abs(e.center().X) < 1e-6 and abs(e.center().Z) < 1e-6]
+    part = part.fillet(BEND, inside).fillet(BEND + SHEET, outside)
+    part.label = "bracket"
+    return part
+
+
 @model
 def cantilever():
     # a 100 x 10 x 10 mm bar along X: held at x = 0, loaded at x = 100
@@ -53,4 +80,6 @@ if __name__ == "__main__":
     plate().export(str(OUT / "plate.step"))
     thin_wall_box().export(str(OUT / "thin-wall-box.step"))
     narrow_slot_plate().export(str(OUT / "narrow-slot.dxf"))
+    sharp_bracket().export(str(OUT / "sharp-bracket.step"))
+    bracket().export(str(OUT / "bracket.step"))
     cantilever().export(str(OUT / "cantilever.step"))

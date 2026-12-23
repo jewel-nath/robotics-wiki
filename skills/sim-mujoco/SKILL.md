@@ -1,15 +1,16 @@
 ---
 name: sim-mujoco
 description: >-
-  Simulate a wheeled or two-armed robot in MuJoCo from its CAD: build the model, check it against the CAD, run the
-  first tests (tilt table, push, braking, motor torque, steps), sense and film it, with tested Python helpers and the
-  traps that cost time. Use when asked to simulate, tip-test, drive-test or film a robot, to check tipping, braking,
-  wheel loads or motor torque, when upgrading MuJoCo, or when an MJCF, mesh, contact or viewer problem comes up.
+  Simulate a wheeled or two-armed robot in MuJoCo from its CAD: build the model, check it against the CAD, find parts
+  that cannot collide, run the first tests (tilt table, push, braking, motor torque, steps), make a motor limp or a floor
+  slippery while it runs, sense and film it, with tested Python helpers and the traps that cost time. Use when asked to
+  simulate, tip-test, drive-test or film a robot, to check tipping, braking, wheel loads or motor torque, to test a robot's
+  software against its simulation, when upgrading MuJoCo, or when an MJCF, mesh, contact or viewer problem comes up.
 license: Apache-2.0
 metadata:
-  sources: [mujoco]
+  sources: [mujoco, robotics-antigravity-plugin]
   evidence: built
-  last_verified: 2026-12-23
+  last_verified: 2026-12-24
 ---
 
 # MuJoCo for a robot you are designing
@@ -42,6 +43,8 @@ end with `0 wrong`. `--video tip.mp4` records it (needs ffmpeg), `--view` shows 
 | [mujoco_sim.py](scripts/mujoco_sim.py) | wheel brakes, wheel loads and contacts, the support polygon, a live viewer, an MP4 recorder |
 | [tilt_table.py](scripts/tilt_table.py) | the tilt-table test: the steepest table the robot stands on, in any direction, and the same angle by hand |
 | [example_robot.py](scripts/example_robot.py) | the stand-in robot |
+| [check-colliders.py](scripts/check-colliders.py) | the drawn parts of any model that cannot collide; two robots of 60 and 213 drawn parts took 2 s each |
+| [check-run-time.py](scripts/check-run-time.py) | a limp motor, a push, a slope and a slippery tyre, each against a hand calculation |
 
 The helpers expect a root body `chassis` with a free joint `root`, and wheels named `wheel_*` and `caster_*`.
 
@@ -54,7 +57,9 @@ The helpers expect a root body `chassis` with a free joint `root`, and wheels na
 2. Write the MJCF by script: the chassis on a free joint with every part that does not move on it, and each wheel or moving
    part on its own body and joint.
 3. **Collide with simple shapes** (a cylinder tyre, a sphere for a caster, boxes) and only draw the CAD meshes
-   (`contype="0" conaffinity="0"`). A part without a collision shape meets nothing, so list which parts have one.
+   (`contype="0" conaffinity="0"`). A part without a collision shape passes through the floor, the robot and the
+   scene, and nothing says so: `check-colliders.py robot.xml` lists them. The first time two robots were checked like this,
+   both arms of one and most of the lift of both had none.
 4. **Refuse a stale export:** if the fingerprint no longer matches the dimensions, stop. A run on an old model looks like
    evidence.
 
@@ -78,7 +83,12 @@ show here: one model weighed 28.651 kg against the CAD's 28.650, and a wheel lai
 
 Print the numbers plainly, and keep each run (numbers, video, versions, commit) in a dated folder.
 
-### 4. Film or sense
+### 4. Test the robot's software
+
+Motors that go limp, brakes, pushes, slopes and slippery floors while the robot runs, many runs at once, and what MuJoCo makes of a URDF:
+[references/at-run-time.md](references/at-run-time.md).
+
+### 5. Film or sense
 
 Recording, cameras, a lidar and putting robots into scenes: [references/traps.md](references/traps.md).
 

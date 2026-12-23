@@ -56,6 +56,19 @@ Commit ids are quoted (`commit: "0272906"`), so YAML never reads one as a number
 - **`NOTICE` is generated** by `tools/build_index.py` from the `notice` of each `copied` and
   `distilled` entry. Edit the registry, never `NOTICE`.
 
+## Before you take something from outside
+
+A skill, an MCP server or a script runs as you, with your files. For each one:
+
+1. **Read the facts at its source,** not on a list: licence, last change, archived or not, newest release.
+2. **Download it into a new, empty folder and do not run it.** Read it for calls to the network and where they go, shell commands, `eval`,
+   `exec` and `pickle`, hooks, files written outside its own folder, and installers piped into a shell (`curl | sh`, `irm | iex`).
+3. **Pin the version,** and switch off its automatic updates and its telemetry.
+4. **Run every command you mean to keep** on a copy of your work. Where a check says it finds a fault, keep a case it must find.
+5. **Write your own short skill from it.** Do not paste. A reference too large to rewrite may stay as its makers wrote it, at one commit,
+   with an `upstream.md` that says what was kept, changed and left out.
+6. **Turned it down?** Say why in the registry, so nobody reads it twice.
+
 ## Checking sources
 
 ```bash
@@ -84,7 +97,7 @@ limit and lists the pages it skipped.
 ## Summary
 
 <!-- index:start -->
-### In use (34)
+### In use (35)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
@@ -122,6 +135,7 @@ limit and lists the pages it skipped.
 | [mujoco](https://github.com/google-deepmind/mujoco) | tool | sim | installed | Apache-2.0 | 4.0.1 | 2026-12-23 | The simulator behind skills/sim-mujoco. |
 | [mujoco-menagerie](https://github.com/google-deepmind/mujoco_menagerie) | research-source | sim | referenced | Apache-2.0 | — | 2026-11-26 | DeepMind's curated MJCF robot models (73 in its gallery). |
 | [awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | research-source | video | referenced | CC0-1.0 | — | 2026-11-19 | A catalogue of 526 agent video skills, regenerated every 8 hours by its maintainer's Agent Skills Hub, so partly self-promotion. |
+| [blender](https://projects.blender.org/blender/blender) | tool | video | installed | GPL-3.0-or-later | 5.3.1 | 2026-12-24 | Run without a window, for lighter web models and for stills and films. |
 
 ### Planned (6)
 

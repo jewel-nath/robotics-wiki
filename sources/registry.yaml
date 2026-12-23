@@ -299,9 +299,10 @@ sources:
     used_in: [skills/diagram-figures]
     benchmark:
     last_checked: 2026-12-23
-    notes: An agent skill for static figures with geometry and accessibility checks. Read at 2.6.153, not used yet.
+    notes: An agent skill for static figures with geometry and accessibility checks. Set up at 2.6.153 (f2496ac) in a private build, in its own colours; its checks pass a sample and fail broken copies of it (run again 2026-12-24). No figure is kept with it yet.
     history:
       - {date: 2026-12-23, event: registered, note: "named by skills/diagram-figures"}
+      - {date: 2026-12-24, event: tried, note: "its set-up and its checks written into skills/diagram-figures"}
 
   - id: architecture-diagram
     url: https://github.com/konraddzbik/architecture-diagram-skill
@@ -734,10 +735,10 @@ sources:
     license: Apache-2.0
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "d4a1de7", commit_date: 2026-12-18, release: , stars: 618, archived: false}
-    used_in: [wiki/guides/choose-ai-tools-for-robot-hardware.md]
+    used_in: [wiki/guides/choose-ai-tools-for-robot-hardware.md, skills/sim-mujoco]
     benchmark:
     last_checked: 2026-12-23
-    notes: Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. Read, not run. A candidate source for `sim-mujoco` and the arm start-up steps.
+    notes: Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. Two of its MuJoCo scripts, mujoco-showcase-shot and mujoco-audit, were run on two robots of private builds (3dde338, 2026-11-22); the rest was read. A candidate source for the arm start-up steps.
     history:
       - {date: 2026-12-23, event: registered, note: read for the AI hardware tools guide}
       - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
@@ -758,6 +759,26 @@ sources:
     history:
       - {date: 2026-12-23, event: registered, note: read for the AI hardware tools guide}
       - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
+
+  # ---- video: the tool behind skills/video-blender ----
+
+  - id: blender
+    url: https://projects.blender.org/blender/blender
+    kind: tool
+    area: video
+    relation: installed
+    status: in-use
+    license: GPL-3.0-or-later
+    pinned: {version: 5.3.1, commit: }
+    baseline: {as_of: 2026-12-24, commit: "fd54482", commit_date: 2026-12-23, release: 5.3.1, stars: 24169, archived: false}
+    used_in: [skills/video-blender]
+    benchmark:
+    install: its portable zip or installer for each system
+    last_checked: 2026-12-24
+    notes: Run without a window, for lighter web models and for stills and films. Baseline read from its GitHub mirror, blender/blender. Not on GitHub itself, so the source check flags it to be checked by hand. After an update run lighten-glb.py -- --self-test in skills/video-blender.
+    history:
+      - {date: 2026-11-23, event: adopted, note: "5.2.4, for the films and web models of a private build"}
+      - {date: 2026-12-24, event: registered, note: "5.3.1; came with skills/video-blender"}
 
   # ---- video: reviewed 2026-11-12 (plan section 10) ----
 

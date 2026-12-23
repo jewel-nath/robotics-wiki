@@ -134,3 +134,9 @@ run on 26.3.0 too (2026-12-23), as trap 1 does.
 28. **A cached `.pyc` can bring an old dimension back:** one written in the same second as
     the edit is taken as current. Run builds with `PYTHONDONTWRITEBYTECODE=1`, though
     FreeCAD's own Python ignores it and leaves `__pycache__` folders (1.1.4).
+29. **A STEP export can print warnings that change nothing (26.3.0):** `Cannot find RI for
+    TopoDS_TSolid`, 273 times for one module, whose file read back as the same 308 valid
+    solids. Believe the read-back (recipe 9), not the messages (seen 2026-12-23).
+30. **Sizes move in their last places from one version to the next.** With the same solids,
+    26.3.0 put a tight box up to 0.0003 mm, a loose box 0.012 mm and an area 0.0000007 cm2
+    away from 1.1.4. Compare two versions within a tolerance, never for equality.

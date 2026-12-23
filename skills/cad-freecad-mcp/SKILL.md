@@ -9,7 +9,7 @@ license: Apache-2.0
 metadata:
   sources: [freecad-mcp, freecad]
   evidence: built
-  last_verified: 2026-12-23
+  last_verified: 2026-12-24
 ---
 
 # FreeCAD through its MCP server
@@ -53,8 +53,12 @@ survives.
 - **A timed-out `execute_code` is not cancelled** (documented). It keeps running and its result is lost. Check
   `get_rpc_status` before trying again.
 - **`GUI_DISPATCH_STUCK`** (documented): new live calls are refused until the stuck one returns. Wait for `healthy`; if
-  it never comes, the person closes FreeCAD with File, Exit, and starts it again.
+  it never comes, the person stops and starts the RPC server from the addon's menu. If that does not help, they close
+  FreeCAD with File, Exit, open it, make an empty document and start the server again.
+- **Calls that waited run when it wakes up** (seen on 1.1.3). Look for documents that nobody meant to make.
 - **An open document may be older than its file.** Reload it, or read the file headless.
+- **Old bridges stay behind.** Each session starts a `freecad-mcp` process of its own, and those of closed sessions pile up.
+- **`execute_code` sends a picture back every time.** Pass `include_screenshot=False` when there is nothing to see (documented).
 - **Never kill someone's FreeCAD or close their documents.** Ask.
 
 ## When a call hangs

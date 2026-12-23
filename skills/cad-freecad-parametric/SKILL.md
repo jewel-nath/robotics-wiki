@@ -10,7 +10,7 @@ license: Apache-2.0
 metadata:
   sources: [freecad, openharness]
   evidence: built
-  last_verified: 2026-12-23
+  last_verified: 2026-12-24
 ---
 
 # Parametric CAD as scripts
@@ -59,6 +59,10 @@ PYTHONDONTWRITEBYTECODE=1 "<FreeCAD>/bin/freecadcmd.exe" <robot>/mechanical/buil
    weighed another, because one place does both.
 7. **A failed build must not replace the last good file.** Save it as `<name>.candidate.FCStd` until every check passes.
 8. **Give a layout an explicit version** before a printed or cut part changes shape.
+9. **Measure a heavy vendor model once,** into JSON that the builds read. Reading one robot's whole STEP took 9 to 14 minutes,
+   too long for every build.
+10. **Hold the documents to the numbers.** Keep a list of each figure a document quotes and the output it comes from, and a check that
+    fails when the two differ. Without it the README keeps last month's weight.
 
 A spreadsheet inside FreeCAD is a poor master: studies, checks and the simulation must read the numbers with no CAD
 running. Write one from `params.py` if someone wants a table to look at, never the reverse.

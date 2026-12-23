@@ -98,7 +98,7 @@ published other AutoCAD servers; none was tried here.
 |---|---|---|
 | [FreeCAD by script](../../skills/cad-freecad-scripting/SKILL.md) | LGPL-2.1-or-later | exports the flat face of the model you already have |
 | [ezdxf](https://github.com/mozman/ezdxf) | MIT | Python that writes and reads DXF; the usual choice for an agent, and good for checking a file: layers, closed outlines, size |
-| `cad dxf dfm` in [text-to-cad](../../skills/cad-drawings-and-checks/SKILL.md) | MIT | finds slots narrower than the cut and thin webs. It refused a 0.1 mm slot, as it must (run here) |
+| `cad dxf dfm` in [text-to-cad](../../skills/cad-drawings-and-checks/SKILL.md) | MIT | finds slots narrower than the cut and thin webs. It refused a 0.1 mm slot, as it must (run here). For a bent part, `cad step dfm --process sheet` checks the STEP and gives the size of the flat piece |
 
 ### 5 and 6. Diagrams
 

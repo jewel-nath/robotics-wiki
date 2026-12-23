@@ -3,7 +3,7 @@ name: cad-freecad-scripting
 description: >-
   Write and debug FreeCAD Python scripts run headless by freecadcmd: Part solids, booleans, fillets, sketches,
   sweeps, placement, shape checks, clearance and overlap, mass, STEP, STL and DXF export with a read-back, vendor
-  STEP import, documents and a short FEA, with 14 tested recipes and 28 traps. Use when writing a FreeCAD script,
+  STEP import, documents and a short FEA, with 14 tested recipes and 30 traps. Use when writing a FreeCAD script,
   when a boolean, sketch, export or clearance number looks wrong, before trusting freecadcmd's exit code, and
   after a FreeCAD update, to test that the recipes still hold.
 license: Apache-2.0

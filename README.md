@@ -23,7 +23,7 @@ search and a slider that shows which robots you can build for your money.
 | [Tools](wiki/tools/README.md), [software](wiki/software/README.md), [learning](wiki/learning/README.md) | 107 pages | simulators, ROS 2 packages, firmware, libraries, policies, models and datasets |
 | [Parts](wiki/parts/README.md) | 29 pages | motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each |
 | [Applications](wiki/applications/README.md) | 9 areas | problems, products, gaps and project ideas, from farming to schools |
-| [Skills](skills/README.md) | 38 skills | steps an agent follows, many of them with tested scripts |
+| [Skills](skills/README.md) | 39 skills | steps an agent follows, many of them with tested scripts |
 | [Connections](mcp/README.md) | FreeCAD, KiCad | how to let an agent work in the real program |
 <!-- index:end -->
 
@@ -63,6 +63,8 @@ Then ask as you would ask a colleague:
 |---|---|
 | Permission | The first time, Claude asks to read the plugin's folder. Allow it for the session |
 | Cost | The names of the skills take about 4,000 tokens of every session, so install it for the robot's project and not for everything |
+| The wiki is on your computer already | Add its folder in place of the address: `claude plugin marketplace add ./robotics-wiki`. Claude Code then reads the skills from the folder itself: a change or a `git pull` is there in the next session, with no update to run. For several projects in one folder: [two small files](projects/README.md#all-the-skills-in-one-workspace) |
+| Programs | A skill works with a program, such as FreeCAD, KiCad or MuJoCo. [Which skill needs what](skills/README.md#set-up), and how to check it |
 | In a team | Each person runs the lines once, on their own computer. The second line also writes the plugin into the project's settings |
 | Update in Claude Code | `claude plugin marketplace update robotics-wiki`, then `claude plugin update robotics-wiki@robotics-wiki` |
 | Update in Codex | `codex plugin marketplace upgrade robotics-wiki`, then the `add` line again |

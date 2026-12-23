@@ -59,6 +59,10 @@ steered wheels. Versions are given where they matter; the rest was seen on 4.0.1
 
 ## Pictures and video
 
+- **Studio pictures** without Blender: [mujoco-showcase-shot](https://github.com/google-deepmind/robotics-antigravity-plugin/tree/d4a1de7/plugins/robotics_simulation/skills/mujoco-showcase-shot),
+  a script by Google DeepMind (Apache-2.0), lights a robot softly in MuJoCo's Filament renderer: seven views in 4 s. On Windows make it use
+  OpenGL (`GRAPHICS_API_OPENGL`): it asks for Vulkan, which MuJoCo 4.0.1 does not have there, and the process dies without a Python
+  error. From a script of your own, call `flags.FLAGS(sys.argv[:1])` first. Its front is +X.
 - **The frame must fit the off-screen buffer:** `<visual><global offwidth="1920" offheight="1080"/></visual>`, or `Renderer`
   raises "Image width > framebuffer width".
 - **A directional light speckles a wide floor.** A spotlight high above casts clean shadows. The skybox is not lit, so a flat one

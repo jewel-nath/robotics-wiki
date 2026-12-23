@@ -30,12 +30,19 @@ cansend can0 602#4000100000000000   # SDO read 0x1000:00 (device type) from node
 cansend can0 602#2B17100064000000   # SDO write 0x1017:00 = 100 ms (2 bytes) to node 2
 ```
 
-| Heartbeat byte | NMT state | | SDO command byte | Meaning |
-|---|---|---|---|---|
-| 0x00 | boot-up | | 0x40 | upload (read) request |
-| 0x7F | pre-operational | | 0x43 / 0x47 / 0x4B / 0x4F | read reply with 4 / 3 / 2 / 1 bytes |
-| 0x05 | operational | | 0x23 / 0x27 / 0x2B / 0x2F | write request with 4 / 3 / 2 / 1 bytes |
-| 0x04 | stopped | | 0x60 / 0x80 | write confirmed / abort (code in bytes 4 to 7) |
+| Heartbeat byte | NMT state |
+| --- | --- |
+| 0x00 | boot-up |
+| 0x7F | pre-operational |
+| 0x05 | operational |
+| 0x04 | stopped |
+
+| SDO command byte | Meaning |
+| --- | --- |
+| 0x40 | upload (read) request |
+| 0x43 / 0x47 / 0x4B / 0x4F | read reply with 4 / 3 / 2 / 1 bytes |
+| 0x23 / 0x27 / 0x2B / 0x2F | write request with 4 / 3 / 2 / 1 bytes |
+| 0x60 / 0x80 | write confirmed / abort (code in bytes 4 to 7) |
 
 SDO bytes 1 and 2 are the index (low byte first), byte 3 the sub-index. Use
 `can_probe.py` from [can-linux.md](can-linux.md) to script the same.

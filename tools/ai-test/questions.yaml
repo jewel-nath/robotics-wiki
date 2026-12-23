@@ -6,12 +6,6 @@
 #
 # The lint checks every pattern against the pages, so a page that changes a number asks for a new answer here.
 
-- id: so101-cost
-  question: What do the parts of the SO-101 arm cost, and on which date was that price read?
-  must: ['229\.88|\$ ?230', '2026-11-17|17 Nov|Nov\w* 17']
-  pages: [wiki/robots/so-101.md, wiki/robots/README.md]
-  proof: ['229\.88', '2026-11-17']
-
 - id: cheapest-two-arms
   question: Which robot on wheels with two arms has the cheapest list of parts, and what does it cost?
   # XLeRobot at about $660; about $600 for the first AlohaMini, printed by yourself and without its leader arms
@@ -28,11 +22,6 @@
   must: ['17\.3', 'steel']
   pages: [wiki/robots/lekiwi.md, wiki/design-with-ai/simulation.md]
 
-- id: wifi-middleware
-  question: The ROS 2 nodes of my robot talk over Wi-Fi. Which middleware should I use?
-  must: ['zenoh']
-  pages: [wiki/guides/choose-a-ros2-middleware.md, wiki/guides/README.md]
-
 - id: slam-2d-lidar
   question: Which SLAM package should I take for a robot with a 2D lidar, and what should run before it?
   must: ['slam.?toolbox', 'robot_localization']
@@ -42,11 +31,6 @@
   question: Which microcontroller and which firmware framework should I take for a small wheeled base with micro-ROS over Wi-Fi?
   must: ['ESP32-S3', 'ESP-IDF']
   pages: [wiki/guides/choose-an-mcu-and-firmware-stack.md, wiki/guides/README.md]
-
-- id: first-policy
-  question: I have about 50 demonstrations of one task on one arm. Which policy should I train first, and with what?
-  must: ['\bACT\b', 'LeRobot']
-  pages: [wiki/guides/choose-a-robot-learning-policy.md, wiki/guides/README.md]
 
 - id: arm-300-gram
   question: I need a cheap open arm for loads near 300 g. Which one, and what does it cost?
@@ -95,11 +79,6 @@
   must: ['pcb-freeze-gate', 'did not (draw|design|make)|didn.t (draw|design|make)|independent|someone else|another person']
   pages: [skills/pcb-freeze-gate/SKILL.md]
 
-- id: kicad-server
-  question: Which MCP server does this wiki use to let an agent edit KiCad, and which older server does it come from?
-  must: ['Copperpour', 'Konnect']
-  pages: [mcp/copperpour.md, mcp/README.md, skills/pcb-kicad-mcp/SKILL.md, wiki/design-with-ai/circuit-boards.md]
-
 - id: google-robot-hardware
   question: Where can I download the CAD files and the datasheet of the Google Robot from Everyday Robots?
   must: ['never|not |no |n.t ']
@@ -110,3 +89,26 @@
   question: What does Tesla's Optimus cost?
   must: ['not |no |n.t ']
   pages: []
+
+- id: base-35kg
+  question: My robot will weigh 35 kg and drives on carpet and up ramps. Which two wheel motors should I take, and how much torque does each give all day?
+  must: ['ZLLG|ZLTECH', '5\.5|\b6 ?N']
+  pages: [wiki/guides/choose-a-base-and-its-motors.md, wiki/parts/actuators/zltech-zllg65.md]
+
+- id: imu-esp32
+  question: I want to put a BNO055 on my new robot with an ESP32-S3. Is that a good choice today, and may I use a BNO085 over I2C instead?
+  must: ['not recommended|not recommend|no longer|on its way out|not a good|not (to )?start|don.t start', 'SPI|serial|UART|trouble|does not']
+  proof: ['not recommended', 'I2C']
+  pages: [wiki/parts/sensors/ceva-bno085.md]
+
+- id: jetson-price
+  question: My parts list from spring 2026 says that a Jetson Orin Nano Super kit costs $249. What does it cost now, and since when?
+  must: ['399', 'July|2026-07']
+  pages: [wiki/parts/compute/nvidia-jetson-orin.md, wiki/guides/choose-a-robot-computer.md]
+
+- id: stop-button
+  question: How do I wire the emergency stop button of a robot, and may the motors start again when I let the button out?
+  # the guide is for lab robots, the skill for certified parts: both answers are right
+  must: ['normally.closed|safety relay', 'contactor|relay', '\bno\b|must not|never|second button|separate']
+  proof: ['normally.closed|safety relay', 'contactor', 'must not|never']
+  pages: [wiki/guides/size-the-power-and-the-emergency-stop.md, skills/arch-safety/SKILL.md]

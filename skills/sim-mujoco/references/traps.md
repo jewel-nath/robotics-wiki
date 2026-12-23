@@ -24,7 +24,7 @@ steered wheels. Versions are given where they matter; the rest was seen on 4.0.1
   robot, or a robot read from text, finds no meshes.
 - **`MjSpec.attach` keeps each model's own folder,** so attached robots keep their meshes. A model written into another
   folder needs its `meshdir` restated from there.
-- **A hollow part closes up,** since each collision mesh is wrapped in one convex hull. Split it (CoACD does), and first close
+- **A hollow part closes up:** nothing falls into a tray, a cup or a gripper, since each collision mesh is wrapped in one convex hull. Split it (CoACD does), and first close
   an open shell, or it comes back as a hundred thin walls. Then test both ways: drawn surface inside the pieces, and
   no piece outside the drawn surface.
 

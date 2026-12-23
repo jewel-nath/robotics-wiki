@@ -337,6 +337,16 @@ def check_links(report: Report) -> None:
                 report.error(where, "E007", f"no heading for '#{anchor}' in {file_part or path.name}")
 
 
+def check_tables(report: Report) -> None:
+    """Every column of a table has a name, because a screen reader and an AI read a cell by it."""
+    for path in iter_markdown():
+        text = re.sub(r"^(```|~~~).*?^\1", "", read_text(path), flags=re.S | re.M)  # a name may be written as code, so only blocks go
+        lines = text.splitlines()
+        for head, rule in zip(lines, lines[1:]):
+            if re.fullmatch(r"\|(?:\s*:?-+:?\s*\|)+\s*", rule) and not all(cell.strip() for cell in head.strip()[1:-1].split("|")):
+                report.error(rel(path), "E018", f"a column has no name: {head.strip()[:60]}")
+
+
 def check_ai_test(report: Report) -> None:
     """The answers of the AI test must still stand on the pages they name."""
     path = ROOT / "tools" / "ai-test" / "questions.yaml"
@@ -390,6 +400,7 @@ def main() -> int:
     check_source_notes(report, schema, registry)
     check_skills(report, schema, registry)
     check_links(report)
+    check_tables(report)
     check_ai_test(report)
     check_manifests(report)
     check_generated(report)

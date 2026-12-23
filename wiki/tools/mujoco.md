@@ -116,8 +116,8 @@ print(d.time, d.qpos)                           # fields are views: .copy() what
   and `solref` 0.02 s. Start with `cone="elliptic"`, `impratio="10"`, `solref` 0.004 to 0.01 and
   `condim` 4 or 6 on grasp pads; `solref` is clamped to at least twice the timestep, so a longer
   timestep also softens contacts [5]. Stiffening contacts to hide model bugs causes chatter [5].
-- **A mesh collides as a solid blob.** Collision uses each mesh's convex hull, so a cup cannot hold
-  a ball [6]; show convex hulls in the viewer to see it [5]. Split concave parts into convex pieces
+- **A mesh collides as a solid blob.** Collision uses each mesh's convex hull, so nothing falls
+  into a cup or a tray [6]; show convex hulls in the viewer to see it [5]. Split concave parts into convex pieces
   (CoACD is one tool) or primitives, and keep detailed meshes in a visual-only
   `contype`/`conaffinity` class [5][7]. For MJX-JAX, set `maxhullvert` to 64 or less [8].
 - **Rendering fails on a server or in a container** (`glfw` cannot open a window, or "Failed to

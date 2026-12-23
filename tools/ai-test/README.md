@@ -40,9 +40,13 @@ Two runs each, with four sessions side by side.
 | 2026-12-23 | the same | GPT-6 Luna, medium effort | 16, 18 | 18, 20 | 43, 26 |
 | 2026-12-23 | robots sorted by cost | Claude Haiku 5.5 | 20, 20 | 20, 20 | 25, 26 |
 | 2026-12-23 | the same | GPT-6 Luna, medium effort | 19, 18 | 20, 18 | 29, 26 |
+| 2026-12-23 | parts and six guides added, four questions swapped | Claude Haiku 5.5 | 19, 18 | 19, 19 | 29, 29 |
+| 2026-12-23 | the same | GPT-6 Luna, medium effort | 18, 18 | 19, 19 | 29, 26 |
+| 2026-12-23 | after the fixes that these runs asked for | Claude Haiku 5.5 | 20, 20 | 19, 20 | 31, 35 |
+| 2026-12-23 | the same | GPT-6 Luna, medium effort | 20, 19 | 20, 20 | 37, 31 |
 
-**What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's missed one
-answer in eight runs. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an
+**What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's gets 18 to 20
+of 20. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an
 improvement. What the test is good for is finding faults:
 
 **What the test changed on its first day:**
@@ -51,6 +55,8 @@ improvement. What the test is good for is finding faults:
   older versions are not. The list now shows both.
 - The robot list did not say how many arms a robot has, and one model offered a one-armed robot as the cheapest with two. It has a column now,
   and each kind of robot starts with the cheapest.
+- The page on MuJoCo said that a hollow part "closes up", but not that nothing falls into it, which is what people see and ask.
+- The guide on the emergency stop and the safety skill did not know of each other.
 - The circuit board page gave a measured noise without the simulated one beside it, and the drawing skill did not say that a DXF holds no
   thickness.
 

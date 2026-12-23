@@ -5,6 +5,7 @@ summary: Agility's bipedal humanoid with Cassie-style spring legs, used in human
 tags: [humanoid, biped, digit, agility-robotics, warehouse, raas, reinforcement-learning, commercial]
 category: humanoid
 tier: B
+drive: [legs]
 openness: closed-reference
 maker: Agility Robotics (renamed Agility in 2026)
 year: 2019
@@ -18,17 +19,6 @@ maturity: {last_commit: , stars: , active: }
 use_cases: [research, reinforcement-learning, locomotion, manipulation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.agilityrobotics.com/solutions/digit-5", title: "Agility: Digit 5 product page (preliminary specifications)", accessed: 2026-11-18}
-  - {url: "https://robotsguide.com/robots/digit", title: "IEEE Robots guide: Digit", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/the-evolution-of-digit-agility-robotics-journey-from-cassie-to-digit-5/", title: "The Robot Report: The evolution of Digit, from Cassie to Digit 5 (2026-09-16)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/agilitys-digit-5-humanoid-has-new-legs-batteries-safety-upgrades/", title: "The Robot Report: Agility's Digit 5 humanoid has new legs, batteries, safety upgrades (2026-09-15)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/agility-robotics-reports-18m-revenue-ahead-of-humanoid-spac/", title: "The Robot Report: Agility Robotics reports $1.8M revenue ahead of humanoid SPAC (2026-09-07)", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2303.03381", title: Real-World Humanoid Locomotion with Reinforcement Learning, accessed: 2026-11-18}
-  - {url: "https://github.com/adubredu/DigitRobot.jl", title: DigitRobot.jl README, accessed: 2026-11-18}
-  - {url: "https://github.com/carlosferrazza/humanoid-bench", title: HumanoidBench repository, accessed: 2026-11-18}
-  - {url: "https://github.com/MindSpaceInc/Digit-MuJoCo-ROS2", title: Digit-MuJoCo-ROS2 README, accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/Agility_Robotics", title: "Wikipedia: Agility Robotics", accessed: 2026-11-18}
 ---
 
 # Agility Digit

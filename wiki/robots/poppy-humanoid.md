@@ -5,6 +5,7 @@ summary: 3D-printed 84 cm, 3.5 kg humanoid from Inria's Flowers lab with 25 Dyna
 tags: [3d-printed, dynamixel, pypot, python, raspberry-pi, education, inria, poppy-torso, poppy-ergo-jr, dormant]
 category: humanoid
 tier: B
+drive: [legs]
 openness: full
 maker: Inria Flowers laboratory (Poppy Project), now hosted by the Poppy Station non-profit
 year: 2013
@@ -18,15 +19,6 @@ maturity: {last_commit: 2021-12-06, stars: 1107, active: false}
 use_cases: [research, education, locomotion, hri]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/poppy-project/poppy-humanoid", title: Poppy Humanoid repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/poppy-project/poppy-humanoid/blob/master/software/poppy_humanoid/configuration/poppy_humanoid.json", title: Poppy Humanoid motor configuration, accessed: 2026-11-18}
-  - {url: "https://inria.hal.science/hal-01096338", title: "Lapeyre et al. (2014): Poppy Project, open-source fabrication of 3D printed humanoid robot for science, education and art", accessed: 2026-11-18}
-  - {url: "https://github.com/poppy-project/pypot", title: pypot repository, accessed: 2026-11-18}
-  - {url: "https://github.com/poppy-project/poppy-torso", title: Poppy Torso repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/poppy-project/poppy-ergo-jr", title: Poppy Ergo Jr repository README and BOM, accessed: 2026-11-18}
-  - {url: "https://github.com/poppy-project/poppy_controllers", title: poppy_controllers (ROS Noetic) README, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
 ---
 
 # Poppy Humanoid

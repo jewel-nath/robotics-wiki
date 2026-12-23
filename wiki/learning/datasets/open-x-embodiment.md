@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/google-deepmind/open_x_embodiment", title: "open_x_embodiment repository: README, LICENSE, colabs, models, commit history and issues", accessed: 2026-11-25}
-  - {url: "https://robotics-transformer-x.github.io/", title: "Open X-Embodiment project page: dataset and RT-X models", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2310.08864", title: "Open X-Embodiment: Robotic Learning Datasets and RT-X Models (arXiv 2310.08864, v9)", accessed: 2026-11-25}
-  - {url: "https://docs.google.com/spreadsheets/d/1rPBD77tk60AEIGZrGSODwyyzs5FgCU9Uz3h-3_t2A9g", title: "Open X-Embodiment dataset spreadsheet: per-dataset robot, episodes, size, cameras, action space, control rate", accessed: 2026-11-25}
-  - {url: "https://github.com/google-deepmind/open_x_embodiment/issues/104", title: "open_x_embodiment issue 104: only 27 of 55 datasets available", accessed: 2026-11-25}
-  - {url: "https://storage.googleapis.com/storage/v1/b/gresearch/o?prefix=robotics/&delimiter=/", title: "Google Cloud Storage listings and dataset_info.json files: gs://gresearch/robotics and gs://gdm-robotics-open-x-embodiment", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/collections/lerobot/open-x-embodiment", title: "Hugging Face: LeRobot Open X-Embodiment collection", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/lerobot", title: "Hugging Face: lerobot dataset cards and meta/info.json files (licence tags, format version, cameras)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/lerobot-dataset-v3", title: "LeRobot docs: LeRobotDataset v3.0", accessed: 2026-11-25}
-  - {url: "https://github.com/kpertsch/rlds_dataset_mod", title: "rlds_dataset_mod repository: README and prepare_open_x.sh", accessed: 2026-11-25}
-  - {url: "https://github.com/octo-models/octo", title: "Octo repository: README and OXE standardisation transforms", accessed: 2026-11-25}
-  - {url: "https://github.com/openvla/openvla", title: "OpenVLA repository: README (data mixtures, fine-tuning on RLDS datasets)", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2406.09246", title: "OpenVLA: An Open-Source Vision-Language-Action Model (arXiv 2406.09246)", accessed: 2026-11-25}
-  - {url: "https://github.com/SudeepDasari/RoboNet", title: "RoboNet repository: README data licence and LICENSE", accessed: 2026-11-25}
 ---
 
 # Open X-Embodiment

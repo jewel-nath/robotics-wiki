@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://www.coppeliarobotics.com", title: "CoppeliaSim website: editions, Edu terms and downloads", accessed: 2026-11-19}
-  - {url: "https://manual.coppeliarobotics.com/en/versionInfo.htm", title: "CoppeliaSim manual: Version history", accessed: 2026-11-19}
-  - {url: "https://github.com/CoppeliaRobotics/CoppeliaSimLib", title: "CoppeliaSimLib repository: license.txt, tags and commit history", accessed: 2026-11-19}
-  - {url: "https://github.com/CoppeliaRobotics/zmqRemoteApi", title: "zmqRemoteApi repository: licence, Python client README and pyproject, PROTOCOL.md", accessed: 2026-11-19}
-  - {url: "https://manual.coppeliarobotics.com/en/commandLine.htm", title: "CoppeliaSim manual: Commands and settings", accessed: 2026-11-19}
-  - {url: "https://manual.coppeliarobotics.com/en/ros2Tutorial.htm", title: "CoppeliaSim manual: ROS 2 tutorial", accessed: 2026-11-19}
-  - {url: "https://github.com/CoppeliaRobotics/simROS2", title: "simROS2 repository: README and licence", accessed: 2026-11-19}
-  - {url: "https://manual.coppeliarobotics.com/en/importExport.htm", title: "CoppeliaSim manual: Import/export", accessed: 2026-11-19}
 ---
 
 # CoppeliaSim

@@ -9,31 +9,6 @@ counts: {products: 20, projects: 14, ideas: 14}
 related: [espressif-esp32-s3, esp-idf, yolo, opencv, so-101, lerobot, choose-an-mcu-and-firmware-stack]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://bdnews24.com/health/7d4zguh4hx", title: "bdnews24: dengue hospitalisations and deaths 2023-2026", accessed: 2026-11-29}
-  - {url: "https://www.who.int/southeastasia/news/detail/18-11-2025-south-east-asia-leads-global-tb-cases-who-urges-swift-action-to-address-gaps-and-boost-progress", title: "WHO SEARO: South-East Asia leads global TB cases (2025)", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/node/3856466", title: "Daily Star: missed TB cases in Bangladesh", accessed: 2026-11-29}
-  - {url: "https://www.unicef.org/bangladesh/en/press-releases/bangladesh-faces-critical-challenges-maternal-and-newborn-care-over-100000-child", title: "UNICEF: over 100,000 child deaths, maternal and newborn care", accessed: 2026-11-29}
-  - {url: "https://www.unicef.org/bangladesh/en/press-releases/uncertainty-aid-commitments-threatens-bangladeshs-progress-maternal-health-unicef", title: "UNICEF, UNFPA, WHO: maternal mortality estimates for Bangladesh", accessed: 2026-11-29}
-  - {url: "https://jogh.org/wp-content/uploads/2023/08/jogh-13-07005.pdf", title: "Journal of Global Health: causes of maternal death in Bangladesh", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/bangladesh/health/only-29-children-get-minimum-diet-health-survey-615022", title: "TBS: BDHS 2022 child nutrition", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/opinion/views/news/fixing-public-hospitals-could-start-making-leaders-rely-them-4236561", title: "Daily Star: district hospitals at 178% occupancy", accessed: 2026-11-29}
-  - {url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8594093/", title: "PMC: antibiotic dispensing and informal pharmacies in Bangladesh", accessed: 2026-11-29}
-  - {url: "https://www.unicef.org/bangladesh/en/press-releases/unicef-concerned-more-half-children-disabilities-bangladesh-do-not-go-school", title: "UNICEF: National Survey on Persons with Disabilities 2021", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/opinion/editorial/news/the-state-must-take-better-care-elderly-citizens-3099226", title: "Daily Star: 15.3 million elderly citizens", accessed: 2026-11-29}
-  - {url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8686824", title: "PMC: AI chest X-ray TB triage evaluated on Dhaka data", accessed: 2026-11-29}
-  - {url: "https://htain-audit.icmr.org.in/images/pdf/Policy_Documents/6.Cost_effectiveness_analysis_of_Hypothermia_detection_devices.pdf", title: "ICMR: cost-effectiveness of hypothermia detection devices", accessed: 2026-11-29}
-  - {url: "https://cordis.europa.eu/article/id/442848-smartphone-app-monitors-jaundice-in-newborns", title: "CORDIS: smartphone app monitors jaundice in newborns", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/node/2139841", title: "Daily Star: BUET's OxyJet gets limited approval", accessed: 2026-11-29}
-  - {url: "https://thefinancialexpress.com.bd/national/drones-deployed-to-identify-aedes-breeding-grounds-in-dhakas-rooftop-gardens", title: "Financial Express: drones find Aedes breeding grounds on Dhaka rooftops", accessed: 2026-11-29}
-  - {url: "https://prakashlab.stanford.edu/projects/octopi", title: "Prakash Lab: Octopi automated microscope", accessed: 2026-11-29}
-  - {url: "https://thefinancialexpress.com.bd/sci-tech/du-researchers-develop-ai-powered-trap-to-monitor-dengue-mosquitoes", title: "Financial Express: Dhaka University AI trap for dengue mosquitoes (2026)", accessed: 2026-11-29}
-  - {url: "https://stoptb.org/file/10022/download", title: "Stop TB Partnership: icddr,b TB screening centres", accessed: 2026-11-29}
-  - {url: "https://nam.edu/perspectives/access-to-medical-devices-in-low-income-countries-addressing-sustainability-challenges-in-medical-device-donations/", title: "National Academy of Medicine: donated medical devices out of service", accessed: 2026-11-29}
-  - {url: "https://aiforgood.itu.int/robotics-for-good-challenge", title: "ITU: Robotics for Good Youth Challenge", accessed: 2026-11-29}
-  - {url: "https://iriic.uiu.ac.bd/harvard-hsil-hackthon-2026/", title: "UIU: Harvard HSIL Hackathon 2026, Dhaka hub", accessed: 2026-11-29}
-  - {url: "https://github.com/Welthungerhilfe/ChildGrowthMonitor", title: "Child Growth Monitor repository", accessed: 2026-11-29}
-  - {url: "https://enablingthefuture.org/faqs/", title: "e-NABLE: frequently asked questions", accessed: 2026-11-29}
 ---
 
 # Health and care

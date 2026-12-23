@@ -18,18 +18,6 @@ maturity: {last_commit: 2026-12-18, stars: 111, active: true}
 use_cases: [teleop, imitation-learning, data-collection, manipulation, education]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/liyiteng/AM-ARM", title: "AM-ARM repository README", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AM-ARM/blob/main/am-arm200/bom.md", title: "AM-ARM200 bill of materials", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AM-ARM/tree/main/am-arm200/urdf", title: "AM-ARM200 URDF and meshes (the Pro's are in am-arm200-pro/urdf)", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AM-ARM/blob/main/am-arm200/3d-print.md", title: "AM-ARM200 3D printing guide", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AM-ARM/blob/main/am-arm200/hardware_assembly.md", title: "AM-ARM200 hardware assembly guide", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/lerobot_alohamini", title: "lerobot_alohamini, the LeRobot fork", accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot/blob/main/docs/source/integrate_hardware.mdx", title: "LeRobot 0.7.2 docs: integrate your own hardware", accessed: 2026-12-18}
-  - {url: "https://www.feetechrc.com/525603.html", title: "Feetech servo pages: ST-3215-C018 (linked) and ST-3095-C001 (its page 555959)", accessed: 2026-12-18}
-  - {url: "https://openelab.io/products/feetech-st3095-c002-serial-servo", title: "OpenELAB: Feetech ST3095-C002 listing", accessed: 2026-11-05}
-  - {url: "https://servodatabase.com/servo/feetech/sts3095", title: "Servo Database: Feetech STS3095", accessed: 2026-11-05}
-  - {url: "https://github.com/TheRobotStudio/SO-ARM100", title: "SO-ARM100 repository: SO-101 URDF and BOM", accessed: 2026-12-18}
 ---
 
 # AM-ARM200

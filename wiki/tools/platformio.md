@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/platformio/platformio-core", title: "PlatformIO Core repository: README, LICENSE, HISTORY.rst and issues", accessed: 2026-11-27}
-  - {url: "https://docs.platformio.org/en/latest/core/installation/methods/installer-script.html", title: "PlatformIO docs: installer script", accessed: 2026-11-27}
-  - {url: "https://docs.platformio.org/en/latest/core/installation/udev-rules.html", title: "PlatformIO docs: 99-platformio-udev.rules", accessed: 2026-11-27}
-  - {url: "https://docs.platformio.org/en/latest/core/userguide/cmd_test.html", title: "PlatformIO docs: pio test", accessed: 2026-11-27}
-  - {url: "https://docs.platformio.org/en/latest/platforms/espressif32.html", title: "PlatformIO docs: Espressif 32 platform", accessed: 2026-11-27}
-  - {url: "https://github.com/platformio/platform-espressif32", title: "platform-espressif32 repository: README, platform.json, boards, ESP-IDF builder and v8.0.0 release notes", accessed: 2026-11-27}
-  - {url: "https://github.com/pioarduino/platform-espressif32", title: "pioarduino platform-espressif32: README, platform.json and releases", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_platformio", title: "micro_ros_platformio README and CI platformio.ini", accessed: 2026-11-27}
 ---
 
 # PlatformIO

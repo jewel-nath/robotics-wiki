@@ -14,17 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/introlab/rtabmap", title: "RTAB-Map repository: README, LICENSE, CMakeLists.txt build options and licence summary", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap/releases", title: RTAB-Map releases, accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap_ros/tree/ros2", title: "rtabmap_ros ros2 branch: README and LICENSE", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap_ros/blob/ros2/rtabmap_slam/README.md", title: "rtabmap_slam README: frames, database, update rate, odometry, mapping and localization", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap_ros/blob/ros2/rtabmap_slam/doc/rtabmap.md", title: "rtabmap node documentation: inputs, topics, services, parameters", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap_ros/blob/jazzy-devel/rtabmap_launch/launch/rtabmap.launch.py", title: "rtabmap.launch.py, jazzy-devel branch", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap_ros/blob/jazzy-devel/rtabmap_examples/launch/lidar3d.launch.py", title: "rtabmap_examples lidar3d.launch.py, jazzy-devel branch", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap/blob/jazzy-devel/corelib/include/rtabmap/core/Parameters.h", title: "RTAB-Map Parameters.h, jazzy-devel branch", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap/tree/jazzy-devel/tools", title: "RTAB-Map command-line tools (Export, DatabaseViewer, Recovery), jazzy-devel branch", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
 ---
 
 # RTAB-Map

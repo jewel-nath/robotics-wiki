@@ -5,6 +5,7 @@ summary: The most deployed commercial quadruped, with over 1,500 in customer han
 tags: [quadruped, spot, spot-arm, inspection, spot-sdk, ros2, mujoco, isaac-lab, commercial]
 category: legged
 tier: B
+drive: [legs]
 openness: closed-reference
 maker: Boston Dynamics
 year: 2020
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-10-14, stars: 297, active: true}
 use_cases: [research, navigation, locomotion, reinforcement-learning, manipulation, teleop]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://bostondynamics.com/products/spot/", title: Boston Dynamics Spot product page and specifications, accessed: 2026-11-18}
-  - {url: "https://github.com/boston-dynamics/spot-sdk", title: "Spot SDK repository (README, LICENSE, v5.2.0)", accessed: 2026-11-18}
-  - {url: "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/about_spot.md", title: "Spot SDK docs: About Spot", accessed: 2026-11-18}
-  - {url: "https://github.com/boston-dynamics/spot-sdk/blob/master/docs/concepts/joint_control/README.md", title: "Spot SDK docs: Joint Control API", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/boston-dynamics-spot-robot-dog-now-available", title: "IEEE Spectrum: Spot is now available for $74,500 (2020-06-16)", accessed: 2026-11-18}
-  - {url: "https://github.com/rai-opensource/spot_ros2", title: spot_ros2 README and LICENSE, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot", title: "MuJoCo Menagerie: boston_dynamics_spot", accessed: 2026-11-18}
-  - {url: "https://github.com/isaac-sim/IsaacLab", title: "Isaac Lab: Spot asset config and velocity task", accessed: 2026-11-18}
-  - {url: "https://github.com/rai-opensource/spot_description", title: spot_description repository, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2504.17857", title: "High-Performance Reinforcement Learning on Spot: Optimizing Simulation Parameters with Distributional Measures", accessed: 2026-11-18}
 ---
 
 # Boston Dynamics Spot

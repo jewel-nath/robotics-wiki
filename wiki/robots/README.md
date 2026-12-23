@@ -19,6 +19,8 @@ is to build, and what is worth reusing. Template: [templates/robot.md](../../tem
 ## Index
 
 <!-- index:start -->
+### All robots
+
 | Robot | Category | Tier | Openness | DOF | Payload (kg) | Cost (USD) | Evidence | Verified |
 |---|---|---|---|---|---|---|---|---|
 | [AgileX PiPER](agilex-piper.md) | arm | B | software-only | 7 | 1.5 | 3500 retail (2026-11-18) | researched | 2026-11-18 |
@@ -124,6 +126,20 @@ is to build, and what is worth reusing. Template: [templates/robot.md](../../tem
 | [Reachy Mini](reachy-mini.md) | social | B | partial | 9 | — | 499 retail (2026-11-18) | researched | 2026-11-18 |
 | [Stack-chan](stack-chan.md) | social | A | full | 2 | — | 99 retail (2026-11-17) | researched | 2026-11-17 |
 | [Vector (Anki, Digital Dream Labs)](anki-vector.md) | social | B | software-only | 4 | — | 265.98 retail (2026-11-18) | researched | 2026-11-18 |
+
+### By how they move
+
+| Drive | What it is | Robots |
+|---|---|---|
+| `differential` | two driven wheels, with casters or balancing | [AhaRobot](aharobot.md), [Clearpath research bases](clearpath-robots.md), [FastBot](fastbot.md), [Fetch Robotics Fetch and Freight](fetch.md), [Haller](haller.md), [Hello Robot Stretch](hello-robot-stretch.md), [Interbotix LoCoBot](locobot.md), [Makerspet Mini, Loki, Fido and Snoopy](makerspet.md), [Mobile ALOHA](mobile-aloha.md), [Nori A3](nori-a3.md), [OpenAMRobot 2.0](openamrobot.md), [PAL Robotics TIAGo, TIAGo++ and TIAGo Pro](tiago.md), [TurtleBot](turtlebot.md), [TurtleBot3](turtlebot3.md), [XLeRobot](xlerobot.md), [Yahboom MicroROS V2 and ESP32 MicroROS car](yahboom-microros-cars.md) |
+| `skid-steer` | four or more driven wheels that do not steer | [Clearpath research bases](clearpath-robots.md), [OpenBot](openbot.md), [ROSMO](rosmo.md), [Yahboom MicroROS V2 and ESP32 MicroROS car](yahboom-microros-cars.md) |
+| `omni` | three or more omni wheels; moves sideways | [AlohaMini and AlohaMini2](alohamini.md), [Hello Robot Stretch](hello-robot-stretch.md), [LeKiwi](lekiwi.md), [Reachy and Reachy 2](reachy.md), [Robot Soccer Kit](robot-soccer-kit.md), [XLeRobot](xlerobot.md), [XLeRobot-Pro](xlerobot-pro.md) |
+| `mecanum` | four mecanum wheels; moves sideways | [Clearpath research bases](clearpath-robots.md), [KUKA youBot](kuka-youbot.md), [OHHO OmniBot](ohho-omnibot.md), [PAL Robotics TIAGo, TIAGo++ and TIAGo Pro](tiago.md), [XLeRobot](xlerobot.md) |
+| `swerve` | wheels that are driven and steered, powered casters among them; moves sideways | [MABEL](mabel.md), [Pixel](cmu-pixel.md), [ROBOTIS AI Worker](robotis-ai-worker.md), [Stanford TidyBot and TidyBot++](tidybot.md), [Willow Garage PR2](pr2.md), [YOR](yor.md) |
+| `ackermann` | steers with some of its wheels, like a car | [AutoRally](autorally.md), [F1TENTH](f1tenth.md), [JPL Open Source Rover](jpl-open-source-rover.md) |
+| `tracks` | two tracks | [MOSS](moss.md), [NanoSaur](nanosaur.md), [Vector](anki-vector.md) |
+| `legs` | walks | [AgiBot X1](agibot-x1.md), [Agility Digit](agility-digit.md), [Agility Robotics Cassie](cassie.md), [ANYmal B, C, D and X](anymal.md), [Berkeley Humanoid Lite](berkeley-humanoid-lite.md), [Booster T1](booster-t1.md), [Boston Dynamics Atlas](boston-dynamics-atlas.md), [Boston Dynamics Spot](boston-dynamics-spot.md), [Fourier GR-1 and GR-2](fourier-gr-1.md), [iCub](icub.md), [Kayra](kayra.md), [Microban](microban.md), [MIT Mini Cheetah](mini-cheetah.md), [NAO](nao.md), [ODRI Solo-8, Solo-12 and Bolt](odri-solo.md), [Open Duck Mini v2](open-duck-mini.md), [PAL Robotics TALOS](pal-talos.md), [Petoi Nybble and Bittle](petoi-nybble-bittle.md), [Poppy Humanoid](poppy-humanoid.md), [ROBOTIS OP3](robotis-op3.md), [Sesame](sesame.md), [Stanford Doggo](stanford-doggo.md), [Stanford Pupper v3](pupper-v3.md), [ToddlerBot](toddlerbot.md), [Unitree A1, Aliengo and Laikago](unitree-a1.md), [Unitree G1](unitree-g1.md), [Unitree Go1 and Go2](unitree-go2.md), [Unitree H1 and H1-2](unitree-h1.md), [Upkie](upkie.md) |
+| `flying` | flies | [Bitcraze Crazyflie 2.x](crazyflie.md) |
 <!-- index:end -->
 
 ## Looked at, no page

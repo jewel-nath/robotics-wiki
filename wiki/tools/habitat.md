@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://github.com/facebookresearch/habitat-sim", title: "habitat-sim repository: README, LICENSE, BUILD_FROM_SOURCE.md, DATASETS.md, examples, tags", accessed: 2026-11-19}
-  - {url: "https://github.com/facebookresearch/habitat-lab", title: "habitat-lab repository: README, LICENSE, requirements, rearrange grasp manager, kinematic humanoid", accessed: 2026-11-19}
-  - {url: "https://anaconda.org/aihabitat/habitat-sim", title: "habitat-sim on the aihabitat conda channel", accessed: 2026-11-19}
-  - {url: "https://arxiv.org/abs/2310.13724", title: "Habitat 3.0: A Co-Habitat for Humans, Avatars and Robots", accessed: 2026-11-19}
-  - {url: "https://aihabitat.org/datasets/hm3d/", title: "Habitat-Matterport 3D Research Dataset (HM3D)", accessed: 2026-11-19}
-  - {url: "https://aihabitat.org/datasets/replica_cad/", title: ReplicaCAD dataset, accessed: 2026-11-19}
-  - {url: "https://huggingface.co/datasets/hssd/hssd-hab", title: "HSSD-hab dataset card", accessed: 2026-11-19}
 ---
 
 # Habitat

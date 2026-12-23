@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/rpng/open_vins", title: "open_vins repository: ReadMe, LICENSE, package.xml, workflows, Dockerfiles, config, ROS2Visualizer and history", accessed: 2026-11-23}
-  - {url: "https://docs.openvins.com/gs-installing.html", title: "OpenVINS docs: Installation guide (ROS 1 and ROS 2)", accessed: 2026-11-23}
-  - {url: "https://docs.openvins.com/gs-calibration.html", title: "OpenVINS docs: Sensor calibration", accessed: 2026-11-23}
-  - {url: "https://github.com/ethz-asl/kalibr/wiki/yaml-formats", title: "Kalibr wiki: YAML formats", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/image_common/tree/jazzy/image_transport/include/image_transport", title: "image_common, jazzy branch: image_transport headers", accessed: 2026-11-23}
-  - {url: "https://github.com/ros2/geometry2/tree/jazzy/tf2_geometry_msgs/include/tf2_geometry_msgs", title: "geometry2, jazzy branch: tf2_geometry_msgs headers", accessed: 2026-11-23}
-  - {url: "https://github.com/ros2-gbp/vision_opencv-release/tree/release/jazzy/cv_bridge/4.1.0-1", title: "cv_bridge 4.1.0, Jazzy release: include/cv_bridge", accessed: 2026-11-23}
 ---
 
 # OpenVINS

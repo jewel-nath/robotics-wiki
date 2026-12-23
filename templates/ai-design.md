@@ -9,7 +9,6 @@ ways:              # how many ways the page compares
 tools:             # how many tools it names in its tables
 evidence:          # built | researched | vendor-claim
 last_verified:
-sources: []        # - {url: , title: , accessed: }
 ---
 
 # <The job> with AI
@@ -61,3 +60,7 @@ software's own checks only. Claimed: only the maker says so. -->
 |---|---|
 
 ## Sources
+
+<!-- The page's only list of sources. Cite an entry in the text as [1] or [2][5], and link and date every entry. -->
+
+1. [<title>](https://example.org/page), accessed YYYY-MM-DD

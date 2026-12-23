@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://www.cvlibs.net/datasets/kitti/", title: "KITTI Vision Benchmark Suite website: overview, licence, changelog and sensor setup pages", accessed: 2026-11-23}
-  - {url: "https://www.cvlibs.net/datasets/kitti/eval_odometry.php", title: "KITTI visual odometry / SLAM benchmark", accessed: 2026-11-23}
-  - {url: "https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=3d", title: "KITTI 3D object detection benchmark", accessed: 2026-11-23}
-  - {url: "https://www.cvlibs.net/datasets/kitti-360/", title: "KITTI-360 website: sensors, annotations, benchmarks, licence, changelog", accessed: 2026-11-23}
-  - {url: "https://github.com/MichaelGrupp/evo", title: "evo repository: README, LICENSE, KITTI file reader and APE checks", accessed: 2026-11-23}
-  - {url: "https://github.com/MOLAorg/mola_academic_datasets", title: "mola_academic_datasets repository: kitti_metrics_eval and mola_input_kitti_dataset", accessed: 2026-11-23}
-  - {url: "https://github.com/MOLAorg/mola", title: "MOLA repository: mola_demos KITTI replay launch and config", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: mola and mola_academic_datasets entries, humble to rolling", accessed: 2026-11-23}
 ---
 
 # KITTI and KITTI-360

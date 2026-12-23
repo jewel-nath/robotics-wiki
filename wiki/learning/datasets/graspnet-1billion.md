@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://graspnet.net/", title: "GraspNet home: GraspNet-1Billion overview, related datasets, news", accessed: 2026-11-25}
-  - {url: "https://graspnet.net/datasets.html", title: "GraspNet: dataset downloads, sizes, object list and file layout", accessed: 2026-11-25}
-  - {url: "https://graspnet.net/evaluation.html", title: "GraspNet: dataset split and evaluation metric", accessed: 2026-11-25}
-  - {url: "https://graspnet.net/about", title: "GraspNet: about and licence", accessed: 2026-11-25}
-  - {url: "https://github.com/graspnet/graspnetAPI", title: "graspnetAPI repository: README, LICENSE, setup.py history, evaluation code, docs source, bundled Dex-Net licence headers", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/graspnetAPI/", title: "PyPI: graspnetAPI releases", accessed: 2026-11-25}
-  - {url: "https://github.com/graspnet/graspnet-baseline", title: "graspnet-baseline repository: README, LICENSE, data loader, history", accessed: 2026-11-25}
-  - {url: "https://github.com/graspnet/anygrasp_sdk", title: "AnyGrasp SDK repository: README and licence registration", accessed: 2026-11-25}
 ---
 
 # GraspNet-1Billion

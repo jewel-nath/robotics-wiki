@@ -5,6 +5,7 @@ summary: Twelve-joint brushless teaching quadruped from Stanford with a Raspberr
 tags: [quadruped, brushless, raspberry-pi, ros2, reinforcement-learning, mujoco, education, companion, stanford]
 category: legged
 tier: B
+drive: [legs]
 openness: partial
 maker: Stanford University students (Nathan Kau, Gabrael Levine), supported by Hands-On Robotics
 year: 2024
@@ -18,16 +19,6 @@ maturity: {last_commit: 2026-07-25, stars: 77, active: true}
 use_cases: [education, reinforcement-learning, locomotion, companion, research, hobby]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://pupper-v3-documentation.readthedocs.io/en/latest/", title: Pupper v3 documentation (home), accessed: 2026-11-18}
-  - {url: "https://pupper-v3-documentation.readthedocs.io/en/latest/learn_more/tech_specs.html", title: Pupper v3 tech specs, accessed: 2026-11-18}
-  - {url: "https://pupper-v3-documentation.readthedocs.io/en/latest/guide/sourcing_parts.html", title: Pupper v3 sourcing parts, accessed: 2026-11-18}
-  - {url: "https://docs.google.com/spreadsheets/d/1e6Hyhc8V6_9mfPMaPCI1v3W4uGBJp4r0xIzH3rUtAeI/edit?usp=sharing", title: Pupper v3 bill of materials (Google Sheets), accessed: 2026-11-18}
-  - {url: "https://pupper-v3-documentation.readthedocs.io/en/latest/guide/building.html", title: "Pupper v3 building guide (CAD links, flashing)", accessed: 2026-11-18}
-  - {url: "https://github.com/Nate711/pupperv3-monorepo", title: pupperv3-monorepo README and licences, accessed: 2026-11-18}
-  - {url: "https://pupper-v3-documentation.readthedocs.io/en/latest/course/course.html", title: "Pupper v3 docs: Robotics & AI course (Stanford CS 123)", accessed: 2026-11-18}
-  - {url: "https://github.com/Nate711/StanfordDoggoProject", title: "Stanford Doggo README (2024 end-of-life notice with early Pupper v3 specs)", accessed: 2026-11-18}
-  - {url: "https://github.com/stanfordroboticsclub/Pupper-Raspi-PDB", title: Pupper power distribution board for Raspberry Pi, accessed: 2026-11-18}
 ---
 
 # Stanford Pupper v3

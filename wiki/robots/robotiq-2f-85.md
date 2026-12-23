@@ -18,24 +18,6 @@ maturity: {last_commit: 2026-11-17, stars: 13, active: true}
 use_cases: [manipulation, research, imitation-learning, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://robotiq.com/products/adaptive-grippers", title: Robotiq Adaptive Grippers product page, accessed: 2026-11-18}
-  - {url: "https://blog.robotiq.com/hubfs/Product-sheets/Adaptive%20Grippers/Product-sheet-Adaptive-Grippers-EN.pdf", title: "Robotiq Adaptive Grippers product sheet (May 2025)", accessed: 2026-11-18}
-  - {url: "https://blog.robotiq.com/hubfs/press%20releases/2F-85%20&%202F-140_Press_Release.docx.pdf", title: "Robotiq press release: next-generation 2F-85 and 2F-140 (2018-11-07)", accessed: 2026-11-18}
-  - {url: "https://github.com/robotiq/robotiq-ros", title: robotiq-ros repository README, accessed: 2026-11-18}
-  - {url: "https://blog.robotiq.com/robotiq-releases-ros-2-packages-for-adaptive-grippers/", title: "Robotiq blog: Robotiq releases ROS 2 packages for adaptive grippers (2026-08-26)", accessed: 2026-11-18}
-  - {url: "https://github.com/robotiq/robotiq-sdk/tree/main/grippers", title: Robotiq grippers C++ SDK and docs, accessed: 2026-11-18}
-  - {url: "https://github.com/PickNikRobotics/ros2_robotiq_gripper", title: PickNik ros2_robotiq_gripper README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotiq_2f85", title: MuJoCo Menagerie robotiq_2f85, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotiq_2f85_v4", title: MuJoCo Menagerie robotiq_2f85_v4, accessed: 2026-11-18}
-  - {url: "https://github.com/robotiq/isaacsim_assets", title: Robotiq Isaac Sim assets README, accessed: 2026-11-18}
-  - {url: "https://robosuite.ai/docs/modules/robots.html", title: robosuite robots and grippers, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2403.12945", title: "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset", accessed: 2026-11-18}
-  - {url: "https://www.robotics247.com/article/robotiq-launches-tsf-85-tactile-sensor-fingertips-for-2f-85-adaptive-gripper", title: "Robotics 24/7: Robotiq launches TSF-85 tactile sensor fingertips (2026-02-02)", accessed: 2026-11-18}
-  - {url: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85", title: "Automation Distribution: Robotiq 2F-85 basic adaptive gripper unit", accessed: 2026-11-18}
-  - {url: "https://automationdistribution.com/robotiq-2-finger-85-gripper-universal-robots-installation-kit-agc-ur-kit-002", title: "Automation Distribution: Robotiq 2F-85 Universal Robots installation kit", accessed: 2026-11-18}
-  - {url: "https://umi-gripper.github.io/", title: UMI project page, accessed: 2026-11-18}
-  - {url: "https://github.com/Kinovarobotics/ros2_kortex", title: Kinova ros2_kortex README, accessed: 2026-11-18}
 ---
 
 # Robotiq 2F-85

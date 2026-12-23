@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://github.com/AtsushiSakai/PythonRobotics", title: "PythonRobotics repository: README, LICENSE, requirements, CI workflows, tests, sample code, history and tags", accessed: 2026-11-24}
-  - {url: "https://github.com/AtsushiSakai/PythonRobotics/issues", title: PythonRobotics issue tracker, accessed: 2026-11-24}
-  - {url: "https://atsushisakai.github.io/PythonRobotics/index.html", title: "PythonRobotics textbook (documentation site)", accessed: 2026-11-24}
-  - {url: "https://atsushisakai.github.io/PythonRobotics/modules/0_getting_started/1_what_is_python_robotics.html", title: "PythonRobotics textbook: What is PythonRobotics?", accessed: 2026-11-24}
-  - {url: "https://atsushisakai.github.io/PythonRobotics/modules/0_getting_started/2_how_to_run_sample_codes.html", title: "PythonRobotics textbook: How to run sample codes", accessed: 2026-11-24}
-  - {url: "https://arxiv.org/abs/1808.10703", title: "Sakai et al., PythonRobotics: a Python code collection of robotics algorithms (arXiv 1808.10703)", accessed: 2026-11-24}
-  - {url: "https://pypi.org/project/numpy/2.5.4/", title: "PyPI metadata of the pinned requirements: numpy 2.5.4 and scipy 1.18.1 (Python 3.12 or later)", accessed: 2026-11-24}
 ---
 
 # PythonRobotics

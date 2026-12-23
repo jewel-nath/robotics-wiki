@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/isl-org/Open3D", title: "Open3D repository: LICENSE, CHANGELOG, examples and docs sources (v0.19.0 and v0.20.0 tags, main)", accessed: 2026-11-23}
-  - {url: "https://www.open3d.org/docs/latest/getting_started.html", title: "Open3D docs: Getting started", accessed: 2026-11-23}
-  - {url: "https://pypi.org/project/open3d/", title: "open3d on PyPI (release history and wheel files)", accessed: 2026-11-23}
-  - {url: "https://www.open3d.org/docs/latest/arm.html", title: "Open3D docs: ARM support", accessed: 2026-11-23}
-  - {url: "https://www.open3d.org/docs/latest/tutorial/visualization/cpu_rendering.html", title: "Open3D docs: CPU (software) rendering", accessed: 2026-11-23}
-  - {url: "https://www.open3d.org/docs/latest/tutorial/visualization/headless_rendering.html", title: "Open3D docs: Headless rendering (legacy OpenGL)", accessed: 2026-11-23}
-  - {url: "https://www.open3d.org/docs/latest/sycl.html", title: "Open3D docs: SYCL backend (legacy versus tensor types)", accessed: 2026-11-23}
-  - {url: "https://www.open3d.org/docs/latest/tutorial/t_pipelines/t_icp_registration.html", title: "Open3D docs: ICP registration (tensor)", accessed: 2026-11-23}
-  - {url: "https://github.com/isl-org/Open3D/issues", title: "Open3D issue tracker", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/perception_open3d", title: "perception_open3d repository: README, open3d_conversions package (ros2 branch)", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: distribution files and rosdep base.yaml and python.yaml", accessed: 2026-11-23}
-  - {url: "https://packages.ubuntu.com/search?keywords=open3d&searchon=names&suite=all&section=all", title: "Ubuntu packages: open3d", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/How-To-Guides/Using-Python-Packages.html", title: "ROS 2 docs (Jazzy): Using Python packages with ROS 2", accessed: 2026-11-23}
-  - {url: "https://github.com/ros2/common_interfaces/blob/jazzy/sensor_msgs_py/sensor_msgs_py/point_cloud2.py", title: "sensor_msgs_py point_cloud2.py, jazzy branch", accessed: 2026-11-23}
 ---
 
 # Open3D

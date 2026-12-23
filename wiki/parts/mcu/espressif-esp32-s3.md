@@ -17,15 +17,6 @@ datasheet: "https://www.espressif.com/sites/default/files/documentation/esp32-s3
 alternatives: [raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf", title: "ESP32-S3 Series Datasheet v2.2", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", title: "ESP32-S3-DevKitC-1 v1.1 user guide, with its dimension drawing", accessed: 2026-11-27}
-  - {url: "https://www.adafruit.com/product/5364", title: "Adafruit: ESP32-S3-DevKitC-1, ESP32-S3-WROOM-2, 32MB flash, 16MB PSRAM", accessed: 2026-11-27}
-  - {url: "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf", title: "ESP32 Series Datasheet v5.3", accessed: 2026-11-27}
-  - {url: "https://docs.platformio.org/en/latest/boards/espressif32/esp32-s3-devkitc-1.html", title: "PlatformIO docs: Espressif ESP32-S3-DevKitC-1-N8", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS: Supported Hardware", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README, kilted and jazzy branches", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_espidf_component/tree/jazzy", title: "micro_ros_espidf_component README, jazzy branch", accessed: 2026-11-27}
 ---
 
 # Espressif ESP32-S3

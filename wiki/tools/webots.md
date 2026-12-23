@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://github.com/cyberbotics/webots", title: "Webots repository: README, LICENSE, releases, develop history and docs/reference", accessed: 2026-11-19}
-  - {url: "https://cyberbotics.com/doc/guide/system-requirements", title: "Webots User Guide: System requirements", accessed: 2026-11-19}
-  - {url: "https://cyberbotics.com/doc/guide/installation-procedure", title: "Webots User Guide: Installation procedure", accessed: 2026-11-19}
-  - {url: "https://cyberbotics.com/doc/guide/running-extern-robot-controllers", title: "Webots User Guide: Running extern robot controllers", accessed: 2026-11-19}
-  - {url: "https://cyberbotics.com/doc/guide/using-python", title: "Webots User Guide: Using Python", accessed: 2026-11-19}
-  - {url: "https://github.com/cyberbotics/webots_ros2", title: "webots_ros2 repository: README, package.xml files, driver utils.py and importer", accessed: 2026-11-19}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: humble, jazzy, kilted and lyrical distribution.yaml (webots_ros2)", accessed: 2026-11-19}
 ---
 
 # Webots

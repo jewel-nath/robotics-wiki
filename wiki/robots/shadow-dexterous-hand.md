@@ -18,31 +18,6 @@ maturity: {last_commit: 2025-01-09, stars: 36, active: false}
 use_cases: [research, reinforcement-learning, manipulation]
 evidence: vendor-claim
 last_verified: 2026-11-18
-sources:
-  - {url: "https://shadowrobot.com/dexterous-hand-series/", title: Shadow Dexterous Hand series page, accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/", title: Shadow Dexterous Hand documentation, accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/md_motor_unit.html", title: "Shadow Dexterous Hand documentation: motor unit", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/md_position_sensors.html", title: "Shadow Dexterous Hand documentation: position sensors", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/ed_chipset.html", title: "Shadow Dexterous Hand documentation: chipset", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/sd_fingertips.html", title: "Shadow Dexterous Hand documentation: fingertips", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/fc_changelog.html", title: "Shadow Dexterous Hand documentation: changelog", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/sd_robot_description.html", title: "Shadow Dexterous Hand documentation: robot descriptions", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/mh_re_installing_the_software.html", title: "Shadow Dexterous Hand documentation: reinstalling the software", accessed: 2026-11-18}
-  - {url: "https://github.com/shadow-robot/sr_common", title: sr_common repository README and licence, accessed: 2026-11-18}
-  - {url: "https://github.com/shadow-robot/sr_core", title: sr_core repository, accessed: 2026-11-18}
-  - {url: "https://github.com/shadow-robot/sr_interface", title: sr_interface repository, accessed: 2026-11-18}
-  - {url: "https://github.com/shadow-robot", title: Shadow Robot GitHub organisation, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_hand", title: "MuJoCo Menagerie: Shadow Hand E3M5 description", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee", title: "MuJoCo Menagerie: Shadow DEX-EE description", accessed: 2026-11-18}
-  - {url: "https://shadowrobot.com/DEX-EE/", title: Shadow DEX-EE product page, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1808.00177", title: Learning Dexterous In-Hand Manipulation, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1910.07113", title: "Solving Rubik's Cube with a Robot Hand", accessed: 2026-11-18}
-  - {url: "https://robotics.farama.org/envs/shadow_dexterous_hand/", title: "Gymnasium Robotics: Shadow Dexterous Hand environments", accessed: 2026-11-18}
-  - {url: "https://github.com/isaac-sim/IsaacGymEnvs/blob/main/isaacgymenvs/tasks/shadow_hand.py", title: IsaacGymEnvs ShadowHand task, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2309.06440", title: "LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2504.13165", title: "RUKA: Rethinking the Design of Humanoid Hands with Learning", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/md_finger.html", title: "Shadow Dexterous Hand documentation: finger", accessed: 2026-11-18}
-  - {url: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/user_guide/sd_repositories.html", title: "Shadow Dexterous Hand documentation: repositories", accessed: 2026-11-18}
 ---
 
 # Shadow Dexterous Hand

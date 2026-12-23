@@ -14,11 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/mees/calvin", title: "CALVIN repository: README, LICENSE, install.sh, dataset/README.md, evaluate_policy.py, requirements, history, issues", accessed: 2026-11-25}
-  - {url: "https://github.com/mees/calvin_env", title: "calvin_env repository: LICENSE, requirements.txt, history", accessed: 2026-11-25}
-  - {url: "https://ar5iv.labs.arxiv.org/html/2112.03227", title: "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks (paper)", accessed: 2026-11-25}
-  - {url: "http://calvin.cs.uni-freiburg.de/", title: "CALVIN website: leaderboard and code licence note", accessed: 2026-11-25}
 ---
 
 # CALVIN

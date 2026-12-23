@@ -14,12 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/ethz-asl/kalibr", title: "ethz-asl/kalibr: README, LICENSE, Dockerfiles, package.xml files, source headers, history and issue list", accessed: 2026-11-23}
-  - {url: "https://github.com/ethz-asl/kalibr/wiki/ROS2-Calibration-Using-Kalibr", title: "Kalibr wiki: ROS2 Calibration Using Kalibr, Installation, Bag format", accessed: 2026-11-23}
-  - {url: "https://github.com/ethz-asl/kalibr/wiki", title: "Kalibr wiki: Camera IMU calibration, Multiple camera calibration, Calibration targets, Supported models, YAML formats", accessed: 2026-11-23}
-  - {url: "https://ternaris.gitlab.io/rosbags/topics/convert.html", title: "rosbags: Convert docs and convert CLI source (cli.py)", accessed: 2026-11-23}
-  - {url: "https://www.ros.org/reps/rep-0003.html", title: "REP 3: Target platforms (Noetic, May 2020 to May 2025)", accessed: 2026-11-23}
 ---
 
 # Kalibr

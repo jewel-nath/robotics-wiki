@@ -5,6 +5,7 @@ summary: Open wheeled biped on mjbots actuators and a Raspberry Pi, with FreeCAD
 tags: [wheeled-biped, wheel-legged, mjbots, qdd100, moteus, raspberry-pi, gymnasium, pybullet, freecad, 3d-printed]
 category: legged
 tier: A
+drive: [legs]
 openness: full
 maker: Stéphane Caron and contributors (Inria)
 year: 2022
@@ -18,34 +19,6 @@ maturity: {last_commit: 2026-11-03, stars: 464, active: true}
 use_cases: [research, reinforcement-learning, locomotion]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: "https://github.com/upkie/upkie", title: "upkie/upkie repository README", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/build-your-own.html", title: "Upkie docs, Build your own", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/bill-of-materials.html", title: "Upkie docs, Bill of materials", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/getting-started.html", title: "Upkie docs, Getting started", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/printing-3d.html", title: "Upkie docs, 3D printing", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/assembly.html", title: "Upkie docs, Assembly", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/kinematics.html", title: "Upkie docs, Kinematics and joint limits", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/spines.html", title: "Upkie docs, Spines", accessed: 2026-11-17}
-  - {url: "https://upkie.github.io/upkie/gym-environments.html", title: "Upkie docs, Gym environments", accessed: 2026-11-17}
-  - {url: "https://github.com/upkie/upkie/blob/main/CHANGELOG.md", title: "upkie/upkie changelog", accessed: 2026-11-17}
-  - {url: "https://github.com/upkie/upkie_parts", title: "upkie_parts repository README and changelog", accessed: 2026-11-17}
-  - {url: "https://github.com/upkie/upkie_description", title: "upkie_description repository", accessed: 2026-11-17}
-  - {url: "https://hackaday.io/project/185729-upkie-wheeled-biped-robots", title: "Upkie wheeled biped robots on Hackaday.io", accessed: 2026-11-17}
-  - {url: "https://mjbots.com/products/qdd100-beta-3", title: "mjbots qdd100 beta 3 servo product page", accessed: 2026-11-17}
-  - {url: "https://mjbots.com/products/moteus-r4-11-developer-kit", title: "mjbots moteus r4.11 developer kit product page", accessed: 2026-11-17}
-  - {url: "https://mjbots.com/products/mjbots-pi3hat-r4-5", title: "mjbots pi3hat r4.5 product page", accessed: 2026-11-17}
-  - {url: "https://mjbots.com/products/mjbots-power-dist-r4-5b", title: "mjbots power dist r4.5b product page", accessed: 2026-11-17}
-  - {url: "https://github.com/upkie/upkie/discussions/559", title: "Upkie discussion 559, Motors requirements", accessed: 2026-11-17}
-  - {url: "https://github.com/upkie/upkie/discussions", title: "Upkie discussions forum", accessed: 2026-11-17}
-  - {url: "https://github.com/upkie/upkie/discussions/545", title: "Upkie discussion 545, Robot Cookie", accessed: 2026-11-17}
-  - {url: "https://github.com/MichaelMathieu/upkie-T-public", title: "upkie-T-public repository (Cookie)", accessed: 2026-11-17}
-  - {url: "https://codeberg.org/upkie/cookie_description", title: "cookie_description repository", accessed: 2026-11-17}
-  - {url: "https://inria-paris-robotics-lab.github.io/Robots/Upkie.html", title: "Inria Paris robotics lab, Upkie", accessed: 2026-11-17}
-  - {url: "https://arxiv.org/abs/2410.12345", title: "Gökbakan, Dümbgen and Caron, A Data-driven Contact Estimation Method for Wheeled-Biped Robots", accessed: 2026-11-17}
-  - {url: "https://github.com/MarcDcls/mjlab_upkie", title: "MjLab Upkie repository", accessed: 2026-11-17}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: "robot_descriptions.py README", accessed: 2026-11-17}
-  - {url: "https://github.com/upkie/upkie/discussions/464", title: "Upkie discussion 464, Alternative BLDC motors?", accessed: 2026-11-17}
 ---
 
 # Upkie

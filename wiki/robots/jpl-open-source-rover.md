@@ -5,6 +5,7 @@ summary: Six-wheel rocker-bogie rover from NASA JPL built from goBILDA aluminium
 tags: [rocker-bogie, six-wheel, mars-rover, gobilda, raspberry-pi, roboclaw, ros2, kicad, onshape, outdoor]
 category: mobile-base
 tier: A
+drive: [ackermann]
 openness: full
 maker: NASA Jet Propulsion Laboratory (JPL)
 year: 2018
@@ -18,26 +19,6 @@ maturity: {last_commit: 2026-11-06, stars: 9787, active: true}
 use_cases: [education, hobby, research, teleop, navigation]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/nasa-jpl/open-source-rover, title: "JPL Open Source Rover repository README", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/parts_list/README.md, title: "OSR parts list", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/electrical/pcb/README.md, title: "OSR control board assembly v2.0.3", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/electrical/wiring/README.md, title: "OSR wiring guide", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/mechanical/README.md, title: "OSR mechanical overview", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/mechanical/wheel_assembly/README.md, title: "OSR wheel assembly guide", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/mechanical/servo_gear_replacement/README.md, title: "OSR servo gear replacement guide", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/mechanical/body/laser_cut_parts/README.md, title: "OSR laser-cut body plates", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/osr-rover-code, title: "OSR rover code repository README", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/osr-rover-code/blob/master/ROS/README.md, title: "OSR rover code: ROS overview", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/osr-rover-code/blob/master/ROS/osr_gazebo/README.md, title: "OSR rover code: Gazebo simulation package", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/osr-rover-code/blob/master/setup/rpi.md, title: "OSR rover code: Raspberry Pi setup", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/osr-rover-code/blob/master/setup/rover_bringup.md, title: "OSR rover code: rover bringup and servo calibration", accessed: 2026-11-17}
-  - {url: https://certification.oshwa.org/us002551.html, title: "OSHWA certification US002551", accessed: 2026-11-17}
-  - {url: https://techcrunch.com/2018/08/01/nasas-open-source-rover-lets-you-build-your-own-planetary-exploration-platform/, title: "TechCrunch: NASA's Open Source Rover (2018)", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/examples/README.md, title: "OSR builders' gallery", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/open-source-rover/blob/master/expansion/mast/README.md, title: "OSR mast expansion", accessed: 2026-11-17}
-  - {url: https://github.com/0xD0M1M0/ExoMy, title: "ExoMy repository (community-maintained successor of ESA's version)", accessed: 2026-11-17}
-  - {url: https://github.com/nasa-jpl/osr-rover-code/blob/master/ROS/osr_control/osr_control/kinematics.py, title: "OSR rover code: kinematics module", accessed: 2026-11-17}
 ---
 
 # JPL Open Source Rover

@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/ros2/sros2", title: "sros2 repository: README, SROS2_Linux.md, LICENSE, CHANGELOG, package.xml, keystore and policy code, issues", accessed: 2026-11-25}
-  - {url: "https://design.ros2.org/articles/ros2_dds_security.html", title: "ROS 2 design: ROS 2 DDS-Security integration (2019)", accessed: 2026-11-25}
-  - {url: "https://design.ros2.org/articles/ros2_security_enclaves.html", title: "ROS 2 design: ROS 2 Security Enclaves (2020)", accessed: 2026-11-25}
-  - {url: "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Security.html", title: "ROS 2 docs (Jazzy): ROS 2 Security, read from the ros2_documentation source", accessed: 2026-11-25}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Advanced/Security/Security-Main.html", title: "ROS 2 docs (Jazzy): security tutorials - setup, access controls, network traffic, deployment guidelines; read from the ros2_documentation source", accessed: 2026-11-25}
-  - {url: "https://github.com/ros2/rmw_zenoh/tree/rolling/zenoh_security_tools", title: "rmw_zenoh: zenoh_security_tools README, source and changelogs per distro branch; pull request 1007", accessed: 2026-11-25}
-  - {url: "https://fast-dds.docs.eprosima.com/en/latest/fastdds/transport/datasharing.html", title: "Fast DDS docs: Data-sharing delivery", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
 ---
 
 # SROS2

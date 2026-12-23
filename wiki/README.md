@@ -19,8 +19,8 @@ The knowledge half of Robotics Wiki: **one entity per page**, each with frontmat
 ## Rules
 
 - **File name = slug**, kebab-case: `so-101.md`, `feetech-sts3215.md`.
-- **Every page** has `sources`, `evidence` and `last_verified`. A number without a source does not
-  go in.
+- **Every page** has `evidence`, `last_verified` and one numbered list of sources at its end. A number
+  without a source does not go in.
 - **Our own words.** Summarise facts; link to other people's files instead of copying them.
 - **Index sections are generated.** Text between `<!-- index:start -->` and `<!-- index:end -->`
   is rewritten by `uv run tools/build_index.py`; do not edit it by hand.

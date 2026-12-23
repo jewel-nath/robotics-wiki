@@ -9,31 +9,6 @@ counts: {products: 19, projects: 18, ideas: 13}
 related: [espressif-esp32-s3, esp-idf, arduino, yolo, opencv, choose-an-mcu-and-firmware-stack]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://en.prothomalo.com/bangladesh/ftnjdkzcda", title: "Prothom Alo: national survey of road-crash deaths and disability (2023-24)", accessed: 2026-11-29}
-  - {url: "https://unb.com.bd/category/Bangladesh/7359-people-killed-in-road-accidents-in-2025-road-safety-foundations-count-almost-static/177075", title: "UNB: Road Safety Foundation count for 2025", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/city/dhaka-traffic-jam-congestion-eats-32-million-working-hours-everyday-world-bank-1435630", title: "Daily Star: congestion eats 3.2 million working hours a day (World Bank, 2017)", accessed: 2026-11-29}
-  - {url: "https://blogs.worldbank.org/en/endpovertyinsouthasia/bangladesh-urgent-call-clean-air", title: "World Bank: Bangladesh, an urgent call for clean air", accessed: 2026-11-29}
-  - {url: "https://news.stanford.edu/stories/2021/04/ai-empowers-environmental-regulators", title: "Stanford: AI finds illegal brick kilns in Bangladesh (2021)", accessed: 2026-11-29}
-  - {url: "https://online-d11.thedailystar.net/opinion/news/strategic-roadmap-dhakas-solid-waste-management-4147151", title: "Daily Star: a roadmap for Dhaka's solid waste (2026)", accessed: 2026-11-29}
-  - {url: "https://mdpi.com/2673-7590/3/1/5", title: "MDPI: renewable-powered automatic level crossing for Bangladesh (2023)", accessed: 2026-11-29}
-  - {url: "https://today.thefinancialexpress.com.bd/print/unmanned-level-crossings-mostly-cause-train-accidents-1661181015", title: "Financial Express: unmanned level crossings cause most train deaths", accessed: 2026-11-29}
-  - {url: "https://en.prothomalo.com/bangladesh/accident/o9857h7tqw", title: "Prothom Alo: waterway deaths 2019 to June 2024", accessed: 2026-11-29}
-  - {url: "https://www.dhakatribune.com/bangladesh/347252/unsafe-waters-sadarghat-launches-trawlers-lack", title: "Dhaka Tribune: launches and trawlers lack safety gear (2024)", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/node/3254801", title: "Daily Star: gas-related fire deaths in Narayanganj", accessed: 2026-11-29}
-  - {url: "https://www.dhakatribune.com/business/408819/battery-run-rickshaws-strain-bangladesh-s-power", title: "Dhaka Tribune: battery rickshaws strain the power grid", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/bangladesh/bangla-tesla-boom-drains-nearly-tk4000-crore-power-theft-year-dhaka-1300686", title: "TBS: e-rickshaw boom and Tk 4,000 crore of power theft in Dhaka", accessed: 2026-11-29}
-  - {url: "https://unctad.org/system/files/non-official-document/smep_battery-value-chains_e-mobility_south_asia.pdf", title: "UNCTAD: battery value chains for e-mobility in South Asia", accessed: 2026-11-29}
-  - {url: "https://www.arabnews.com/node/2648890/world", title: "Arab News: Dhaka's AI traffic-signal pilot (2026)", accessed: 2026-11-29}
-  - {url: "https://en.bonikbarta.com/bangladesh/pr9vkrHF2gQOeBrq", title: "Bonik Barta: the history of Dhaka's failed signal projects", accessed: 2026-11-29}
-  - {url: "https://sites.research.google/gr/greenlight/", title: "Google Research: Project Green Light", accessed: 2026-11-29}
-  - {url: "https://solshare.com/wp-content/uploads/2025/07/SOLshare-2024-Annual-Report.pdf", title: "SOLshare annual report 2024", accessed: 2026-11-29}
-  - {url: "https://inc42.com/features/inside-battery-smarts-playbook-for-building-battery-swapping-network-across-50-cities/", title: "Inc42: Battery Smart's battery-swapping network", accessed: 2026-11-29}
-  - {url: "https://www.weforum.org/stories/2022/06/ugandan-researchers-low-cost-sensors-air-pollution/", title: "WEF: AirQo low-cost air sensors in Uganda (2022)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/bangladesh/khamarbari-mirpur-road-without-lights-turns-snatching-hotspot-415534", title: "TBS: a road left dark becomes a snatching hotspot", accessed: 2026-11-29}
-  - {url: "https://theprint.in/india/all-unmanned-level-crossings-on-railways-broad-gauge-track-network-eliminated-govt/1875011", title: "ThePrint: India removes all unmanned broad-gauge level crossings", accessed: 2026-11-29}
-  - {url: "https://datasetninja.com/dhaka-ai", title: "Dataset Ninja: Dhaka AI vehicle dataset", accessed: 2026-11-29}
-  - {url: "https://www.genglobal.org/bangladesh/news/gen-bangladesh-awards-best-innovators-solving-real-world-problems-gew-2025", title: "GEN Bangladesh: Global Entrepreneurship Week 2025 winners", accessed: 2026-11-29}
 ---
 
 # Cities and transport

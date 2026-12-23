@@ -5,6 +5,7 @@ summary: KUKA's omnidirectional teaching mobile manipulator from 2010, a mecanum
 tags: [mobile-manipulator, mecanum, omnidirectional, 5-dof, ethercat, ros1, webots, coppeliasim, robocup, discontinued, kuka]
 category: mobile-manipulator
 tier: B
+drive: [mecanum]
 openness: software-only
 maker: KUKA
 year: 2010
@@ -18,13 +19,6 @@ maturity: {last_commit: 2013-10-10, stars: 66, active: false}
 use_cases: [education, research, manipulation, navigation, competition]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://spectrum.ieee.org/scoop-kukas-youbot", title: "IEEE Spectrum: Scoop: KUKA's youBot (2010-06-11)", accessed: 2026-11-18}
-  - {url: "https://github.com/youbot/youbot_driver", title: "youbot_driver repository (youBot API)", accessed: 2026-11-18}
-  - {url: "https://github.com/youbot/youbot_description", title: "youbot_description repository (hydro-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/cyberbotics/webots/blob/master/projects/robots/kuka/youbot/protos/Youbot.proto", title: "Webots: Youbot PROTO", accessed: 2026-11-18}
-  - {url: "http://hades.mech.northwestern.edu/index.php/Mobile_Manipulation_Capstone", title: "Modern Robotics: Mobile Manipulation Capstone (Northwestern)", accessed: 2026-11-18}
-  - {url: "https://lists.robocup.org/archives/list/rc-work@lists.robocup.org/thread/YDRGSB3A3XD5MIGZOBLNLLZSSQ2ZYCFB/", title: "RoboCup@Work mailing list: alternatives to the youBot (2019)", accessed: 2026-11-18}
 ---
 
 # KUKA youBot

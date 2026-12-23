@@ -5,6 +5,7 @@ summary: A palm-sized, fully printed tracked robot on an NVIDIA Jetson Nano for 
 tags: [jetson, ros2, isaac-ros, tracked, 3d-printed, docker, oled-eyes, education]
 category: mobile-base
 tier: A
+drive: [tracks]
 openness: full
 maker: Raffaello Bonghi
 year: 2020
@@ -18,23 +19,6 @@ maturity: {last_commit: 2026-06-19, stars: 276, active: true}
 use_cases: [education, hobby, navigation]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/rnanosaur/nanosaur, title: NanoSaur repository README (nanosaur2 branch), accessed: 2026-11-17}
-  - {url: https://github.com/rnanosaur/nanosaur/blob/nanosaur2/CHANGELOG.md, title: NanoSaur changelog, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/, title: nanosaur.ai home page, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/make/bill-of-materials/, title: NanoSaur bill of materials, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/make/3d-print/, title: NanoSaur 3D print guide, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/make/electronics/, title: NanoSaur electronics guide, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/make/expansion-board/, title: NanoSaur expansion board guide, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/make/assembly/, title: NanoSaur assembly guide, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/license/, title: NanoSaur licence page, accessed: 2026-11-17}
-  - {url: https://github.com/rnanosaur/nanosaur-exp-board, title: NanoSaur expansion board repository, accessed: 2026-11-17}
-  - {url: https://github.com/rnanosaur/nanosaur/tree/nanosaur2/nanosaur_description/urdf, title: NanoSaur 2 URDF (nanosaur2 branch), accessed: 2026-11-17}
-  - {url: https://github.com/rnanosaur/nanosaur/tree/master/nanosaur_description, title: NanoSaur v1 description package (master branch), accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/events/MFR2020/, title: NanoSaur at Maker Faire Rome 2020, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/posts/, title: "NanoSaur posts, courses and press", accessed: 2026-11-17}
-  - {url: https://github.com/rnanosaur/nanosaur/issues, title: NanoSaur issue tracker, accessed: 2026-11-17}
-  - {url: https://nanosaur.ai/buy/, title: NanoSaur buy page, accessed: 2026-11-17}
 ---
 
 # NanoSaur

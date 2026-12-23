@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/FreeRTOS/FreeRTOS-Kernel", title: "FreeRTOS-Kernel repository: README, LICENSE.md, History.txt, template FreeRTOSConfig.h, headers and portable/ThirdParty ports", accessed: 2026-11-27}
-  - {url: "https://github.com/FreeRTOS/FreeRTOS-LTS", title: "FreeRTOS-LTS repository: README and CHANGELOG, 202604-LTS and 202406-LTS branches", accessed: 2026-11-27}
-  - {url: "https://www.freertos.org/Documentation/02-Kernel/01-About-the-FreeRTOS-kernel/04-Licensing", title: "FreeRTOS: License details", accessed: 2026-11-27}
-  - {url: "https://www.freertos.org/Why-FreeRTOS/FAQs/Amazon", title: "FreeRTOS FAQ: Amazon", accessed: 2026-11-27}
-  - {url: "https://www.freertos.org/Documentation/02-Kernel/03-Supported-devices/04-Demos/ARM-Cortex/RTOS-Cortex-M3-M4", title: "FreeRTOS: Running the RTOS on an ARM Cortex-M core", accessed: 2026-11-27}
-  - {url: "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/01-Memory-management", title: "FreeRTOS: Heap memory management", accessed: 2026-11-27}
-  - {url: "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking", title: "FreeRTOS: Stack usage and stack overflow checking", accessed: 2026-11-27}
-  - {url: "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Queues-mutexes-and-semaphores/04-Mutexes", title: "FreeRTOS: Mutexes", accessed: 2026-11-27}
-  - {url: "https://github.com/FreeRTOS/FreeRTOS/tree/main/FreeRTOS/Demo/Posix_GCC", title: "FreeRTOS repository: Posix_GCC demo README and Makefile", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/freertos.html", title: "ESP-IDF v6.1.1 (ESP32-S3): FreeRTOS overview", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/freertos_idf.html", title: "ESP-IDF v6.1.1 (ESP32-S3): FreeRTOS (IDF)", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README and config folder (kilted branch)", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_stm32cubemx_utils", title: "micro-ROS utils for STM32CubeMX and STM32CubeIDE: README and branches", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_espidf_component", title: "micro-ROS component for ESP-IDF: README, examples (jazzy and rolling branches)", accessed: 2026-11-27}
 ---
 
 # FreeRTOS

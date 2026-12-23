@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/NVlabs/FoundationPose", title: "FoundationPose repository: README, LICENSE, run_demo.py, datareader.py, docker, history", accessed: 2026-11-23}
-  - {url: "https://github.com/NVlabs/FoundationPose/issues/44", title: "FoundationPose issue 44: unreasonable results (mesh units, RGB-D alignment, intrinsics)", accessed: 2026-11-23}
-  - {url: "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation", title: "Isaac ROS Pose Estimation repository: README, LICENSE, tags v4.6-0 to v5.1-0, FoundationPose node and model script", accessed: 2026-11-23}
-  - {url: "https://nvidia-isaac-ros.github.io/v/release-4.6/repositories_and_packages/isaac_ros_pose_estimation/isaac_ros_foundationpose/index.html", title: "Isaac ROS 4.6 docs: isaac_ros_foundationpose", accessed: 2026-11-23}
-  - {url: "https://nvidia-isaac-ros.github.io/v/release-4.6/getting_started/index.html", title: "Isaac ROS 4.6 getting started: ROS 2 Jazzy and platform requirements", accessed: 2026-11-23}
-  - {url: "https://nvidia-isaac-ros.github.io/releases/index.html", title: "Isaac ROS release notes (4.0 to 5.1)", accessed: 2026-11-23}
-  - {url: "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/isaac/models/foundationpose", title: "NVIDIA NGC: Isaac FoundationPose model card", accessed: 2026-11-23}
 ---
 
 # FoundationPose

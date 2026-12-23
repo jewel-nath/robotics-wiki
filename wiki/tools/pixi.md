@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://pixi.prefix.dev/latest/installation/", title: Pixi installation guide, accessed: 2026-11-18}
-  - {url: "https://github.com/prefix-dev/pixi/blob/main/CHANGELOG.md", title: Pixi changelog, accessed: 2026-11-18}
-  - {url: "https://pixi.prefix.dev/latest/tutorials/ros2/", title: "Pixi tutorial: develop a ROS 2 package", accessed: 2026-11-18}
-  - {url: "https://pixi.prefix.dev/latest/reference/cli/pixi/install/", title: pixi install command reference, accessed: 2026-11-18}
-  - {url: "https://robostack.github.io/GettingStarted.html", title: RoboStack Getting Started, accessed: 2026-11-18}
-  - {url: "https://robostack.github.io/FAQ.html", title: RoboStack FAQ, accessed: 2026-11-18}
-  - {url: "https://robostack.github.io/Monorepo.html", title: The RoboStack monorepo, accessed: 2026-11-18}
-  - {url: "https://github.com/RoboStack/robostack/blob/main/shared/vinca.yaml", title: "RoboStack package list for all distributions (shared/vinca.yaml)", accessed: 2026-11-18}
 ---
 
 # Pixi (with RoboStack)

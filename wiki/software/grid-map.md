@@ -14,13 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://github.com/ANYbotics/grid_map/tree/jazzy", title: "grid_map jazzy branch: README, LICENSE, package.xml files, grid_map_ros and grid_map_costmap_2d headers and sources", accessed: 2026-11-24}
-  - {url: "https://github.com/ANYbotics/grid_map", title: "grid_map repository: branches, tags, rolling CHANGELOG, master history, issue tracker", accessed: 2026-11-24}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-24}
-  - {url: "https://github.com/ANYbotics/grid_map/issues/544", title: "grid_map issue 544: Release grid_map for ROS 2 Lyrical", accessed: 2026-11-24}
-  - {url: "https://github.com/ANYbotics/elevation_mapping", title: "ANYbotics elevation_mapping repository (archived)", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_costmap_2d", title: "nav2_costmap_2d, jazzy branch: StaticLayer and Costmap2DROS parameters", accessed: 2026-11-24}
 ---
 
 # grid_map

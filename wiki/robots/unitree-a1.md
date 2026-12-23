@@ -5,6 +5,7 @@ summary: Unitree's early quadrupeds; the 12 kg A1 was the legged-RL workhorse of
 tags: [quadruped, unitree, a1, aliengo, laikago, legged-gym, isaac-lab, mujoco, rma, commercial, discontinued]
 category: legged
 tier: B
+drive: [legs]
 openness: software-only
 maker: Unitree Robotics
 year: 2020
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-11-13, stars: 1650, active: true}
 use_cases: [research, reinforcement-learning, locomotion]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://newatlas.com/robotics/unitree-a1-quadruped-robot/", title: "New Atlas: Unitree A1 quadruped robot (2020-05-04)", accessed: 2026-11-18}
-  - {url: "https://www.mybotshop.de/Unitree-A1-Quadruped_1", title: "MYBOTSHOP (reseller): Unitree A1 product page", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_ros", title: unitree_ros README and robot descriptions, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_legged_sdk", title: unitree_legged_sdk README (v3.8.6) and v3.3.1 release, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_a1", title: "MuJoCo Menagerie: unitree_a1", accessed: 2026-11-18}
-  - {url: "https://github.com/leggedrobotics/legged_gym", title: legged_gym README and task registry, accessed: 2026-11-18}
-  - {url: "https://github.com/isaac-sim/IsaacLab", title: "Isaac Lab: Unitree asset configs and A1 velocity task", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2107.04034", title: "RMA: Rapid Motor Adaptation for Legged Robots", accessed: 2026-11-18}
-  - {url: "https://shop.unitree.com/", title: Unitree shop product list, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_mujoco", title: unitree_mujoco README and robot list, accessed: 2026-11-18}
 ---
 
 # Unitree A1, Aliengo and Laikago

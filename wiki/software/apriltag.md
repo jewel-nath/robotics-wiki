@@ -14,12 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/AprilRobotics/apriltag", title: "AprilRobotics/apriltag: README, LICENSE.md, package.xml, tags, master history", accessed: 2026-11-23}
-  - {url: "https://github.com/christianrauch/apriltag_ros", title: "christianrauch/apriltag_ros: README, LICENSE, package.xml, cfg/tags_36h11.yaml, AprilTagNode.cpp, tags", accessed: 2026-11-23}
-  - {url: "https://github.com/AprilRobotics/apriltag_ros", title: "AprilRobotics/apriltag_ros (ROS 1 wrapper): README, package.xml, history", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: humble, jazzy, kilted, lyrical and rolling distribution.yaml", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-misc-utilities/apriltag_detector", title: "ros-misc-utilities/apriltag_detector README; apriltag_mit package.xml", accessed: 2026-11-23}
 ---
 
 # AprilTag

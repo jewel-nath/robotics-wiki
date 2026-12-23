@@ -9,28 +9,6 @@ counts: {products: 29, projects: 22, ideas: 10}
 related: [stack-chan, coglet, sesame, espressif-esp32-s3, esp-idf, arduino, freertos, platformio, choose-an-mcu-and-firmware-stack, choose-a-desk-pet-board-and-parts, cost-and-price-a-desk-pet-in-bangladesh]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://github.com/78/xiaozhi-esp32", title: "xiaozhi-esp32 repository and README", accessed: 2026-11-29}
-  - {url: "https://github.com/xinnan-tech/xiaozhi-esp32-server", title: "xiaozhi-esp32-server repository", accessed: 2026-11-29}
-  - {url: "https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/benchmark/README.html", title: "ESP-SR benchmark on ESP32-S3", accessed: 2026-11-29}
-  - {url: "https://arxiv.org/pdf/2105.09148", title: "Online Labour Index 2020 paper", accessed: 2026-11-29}
-  - {url: "https://support.upwork.com/hc/en-us/articles/211068288", title: "Upwork Help: Hourly Payment Protection", accessed: 2026-11-29}
-  - {url: "https://ijere.iaescore.com/index.php/IJERE/article/view/34651", title: "Hossain et al. 2025: smartphone use among Bangladeshi undergraduates", accessed: 2026-11-29}
-  - {url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8663732/", title: "Islam et al. 2021: sleep and problematic internet use among students", accessed: 2026-11-29}
-  - {url: "https://en.prothomalo.com/youth/education/r6tkmcmv9o", title: "Prothom Alo: HSC 2025 results", accessed: 2026-11-29}
-  - {url: "https://www.universityofcalifornia.edu/news/how-sharpen-your-attention-and-meet-your-goals-2024", title: "UC Newsroom: Gloria Mark on attention (2024)", accessed: 2026-11-29}
-  - {url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12292963/", title: "Smits, Wenzel and de Bruin 2025: Pomodoro, Flowtime and self-regulated breaks", accessed: 2026-11-29}
-  - {url: "https://arxiv.org/abs/2401.06289", title: "O'Connell et al. 2024: robot schoolwork companion for students with ADHD", accessed: 2026-11-29}
-  - {url: "https://terpconnect.umd.edu/~choe/download/CHI-2016-Kim-TimeAware.pdf", title: "Kim et al., CHI 2016: TimeAware", accessed: 2026-11-29}
-  - {url: "https://eu.36kr.com/en/p/3589547973394439", title: "36Kr: xiaozhi boxes and plush AI toys (2025)", accessed: 2026-11-29}
-  - {url: "https://www.caixinglobal.com/2026-01-08/in-depth-chinas-ai-toy-story-102401645.html", title: "Caixin: China's AI toy story (2026)", accessed: 2026-11-29}
-  - {url: "https://www.bandainamco.co.jp/en/ir/library/newsletter82_special.html", title: "Bandai Namco IR: 100 million Tamagotchi", accessed: 2026-11-29}
-  - {url: "https://techcrunch.com/2019/04/29/cozmo-maker-anki-is-shutting-its-doors/", title: "TechCrunch: Anki shuts down (2019)", accessed: 2026-11-29}
-  - {url: "https://gizmodo.com/moxies-799-robot-companion-for-children-is-going-to-die-2000536581", title: "Gizmodo: Moxie shuts down (2024)", accessed: 2026-11-29}
-  - {url: "https://techcrunch.com/2025/02/18/humanes-ai-pin-is-dead-as-hp-buys-startups-assets-for-116m", title: "TechCrunch: Humane AI Pin is dead (2025)", accessed: 2026-11-29}
-  - {url: "https://www.cnx-software.com/2026/01/13/m5stack-stackchan-is-a-cute-open-source-ai-desktop-robot/", title: "CNX Software: M5Stack StackChan (2026)", accessed: 2026-11-29}
-  - {url: "https://www.cnx-software.com/2025/09/26/espressif-echoear-esp32-s3-voice-controlled-ai-chatbot-with-circular-touchscreen-and-mic-array/", title: "CNX Software: Espressif EchoEar (2025)", accessed: 2026-11-29}
-  - {url: "https://www.waveshare.com/esp32-s3-touch-amoled-1.75.htm", title: "Waveshare ESP32-S3-Touch-AMOLED-1.75", accessed: 2026-11-29}
 ---
 
 # Desktop pets and focus companions

@@ -14,20 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/stack-of-tasks/pinocchio", title: "Pinocchio repository: README, LICENSE, CHANGELOG, package.xml, examples, Python bindings, headers, porting guides, history and tags", accessed: 2026-11-25}
-  - {url: "https://github.com/stack-of-tasks/pinocchio/issues", title: "Pinocchio issue tracker", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
-  - {url: "https://stack-of-tasks.github.io/pinocchio/download.html", title: "Pinocchio website: installation procedure", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/pin/", title: "pin on PyPI: releases, wheels and dependencies", accessed: 2026-11-25}
-  - {url: "https://anaconda.org/conda-forge/pinocchio", title: "pinocchio on conda-forge: versions and platforms", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/pinocchio/", title: "pinocchio on PyPI (an unrelated nose plugin)", accessed: 2026-11-25}
-  - {url: "https://github.com/loco-3d/crocoddyl", title: "Crocoddyl repository: README, LICENSE, package.xml, tags", accessed: 2026-11-25}
-  - {url: "https://github.com/stack-of-tasks/tsid", title: "TSID repository: README, LICENSE, tags", accessed: 2026-11-25}
-  - {url: "https://github.com/Simple-Robotics/aligator", title: "Aligator repository: README, LICENSE, tags", accessed: 2026-11-25}
-  - {url: "https://github.com/Simple-Robotics/proxsuite", title: "ProxSuite repository: README, LICENSE, tags", accessed: 2026-11-25}
-  - {url: "https://github.com/coal-library/coal", title: "Coal repository: README, LICENSE, package.xml, tags", accessed: 2026-11-25}
-  - {url: "https://github.com/open-planning/roboplan", title: "RoboPlan repository: README, LICENSE, tags", accessed: 2026-11-25}
 ---
 
 # Pinocchio

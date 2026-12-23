@@ -5,6 +5,7 @@ summary: Industrial quadruped from ANYbotics, the anchor of legged research at E
 tags: [quadruped, anymal-b, anymal-c, anymal-d, anymal-x, anydrive, legged-gym, isaac-lab, mujoco, eth-zurich, inspection, commercial]
 category: legged
 tier: B
+drive: [legs]
 openness: software-only
 maker: ANYbotics
 year: 2019
@@ -18,17 +19,6 @@ maturity: {last_commit: 2023-05-12, stars: 75, active: false}
 use_cases: [research, reinforcement-learning, locomotion, navigation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://spectrum.ieee.org/anybotics-introduces-sleek-new-anymal-c-quadruped", title: "IEEE Spectrum: ANYbotics introduces sleek new ANYmal C quadruped (2019-08-22)", accessed: 2026-11-18}
-  - {url: "https://newatlas.com/robotics/anybotics-anymal-d-walking-robot-inspection/", title: "New Atlas: ANYmal D inspection robot (2021-04-21)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/anybotics-begins-delivering-anymal-x-legged-robot-explosive-atmospheres/", title: "The Robot Report: ANYbotics begins delivering ANYmal X (2026-10-27)", accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/ANYbotics", title: "Wikipedia: ANYbotics", accessed: 2026-11-18}
-  - {url: "https://www.anymal-research.org/", title: ANYmal Research community, accessed: 2026-11-18}
-  - {url: "https://github.com/ANYbotics/anymal_c_simple_description", title: anymal_c_simple_description README and LICENSE, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: "MuJoCo Menagerie: anybotics_anymal_b and anybotics_anymal_c", accessed: 2026-11-18}
-  - {url: "https://github.com/leggedrobotics/legged_gym", title: legged_gym README and task registry, accessed: 2026-11-18}
-  - {url: "https://github.com/isaac-sim/IsaacLab", title: "Isaac Lab: ANYmal asset configs and velocity tasks", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2201.08117", title: Learning robust perceptive locomotion for quadrupedal robots in the wild, accessed: 2026-11-18}
 ---
 
 # ANYmal B, C, D and X

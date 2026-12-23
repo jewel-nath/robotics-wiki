@@ -5,6 +5,7 @@ summary: Open two-armed mobile manipulator in development at Botshare, a sheet-s
 tags: [mobile-manipulator, bimanual, lifting-column, hexalift, openarm, hub-motor, zltech, zlac8015d, differential-drive, sheet-metal, ros2, jazzy, nav2, moveit, micro-ros, in-development]
 category: mobile-manipulator
 tier: B
+drive: [differential]
 openness: partial
 maker: Botshare Ltd (Cyprus and Berlin)
 year:
@@ -18,15 +19,6 @@ maturity: {last_commit: 2026-12-20, stars: 10, active: true}
 use_cases: [research, manipulation, navigation, logistics]
 evidence: researched
 last_verified: 2026-11-05
-sources:
-  - {url: "https://github.com/openAMRobot/openamr-upperbody-hw", title: "openamr-upperbody-hw: README and mounting notes, commit e760126", accessed: 2026-11-05}
-  - {url: "https://github.com/openAMRobot/openamr-upperbody-sw", title: "openamr-upperbody-sw: robot model and software, commit 17cf693", accessed: 2026-11-05}
-  - {url: "https://github.com/openAMRobot/openamr-platform-hw", title: "openamr-platform-hw: base CAD, BOM, electrical documents and datasheets, commit 8ed2b06", accessed: 2026-11-05}
-  - {url: "https://github.com/openAMRobot/openamr-platform-sw", title: "openamr-platform-sw: model of the 2.0 base, commit 4926f40", accessed: 2026-11-05}
-  - {url: "https://docs.openamrobot.ai", title: "OpenAMRobot docs site and roadmap, snapshot of 2026-11-02", accessed: 2026-11-05}
-  - {url: "https://github.com/orgs/openAMRobot/discussions/27", title: OpenAMRobot release discussion, accessed: 2026-11-05}
-  - {url: "https://botshare.ai/openamrobot", title: Botshare shop page for OpenAMRobot, accessed: 2026-11-05}
-  - {url: "https://github.com/openAMRobot/openamr-platform-hw/blob/main/CHANGELOG.md", title: "openamr-platform-hw: changelog and 2.0 revision 23, commit 0038149 (2026-12-14)", accessed: 2026-12-23}
 ---
 
 # OpenAMRobot 2.0

@@ -18,16 +18,6 @@ maturity: {last_commit: 2026-05-26, stars: 1645, active: true}
 use_cases: [data-collection, imitation-learning, manipulation, research]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://arxiv.org/abs/2402.10329", title: "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots (arXiv v3, 2024-03-06)", accessed: 2026-11-18}
-  - {url: "https://umi-gripper.github.io/", title: UMI project page, accessed: 2026-11-18}
-  - {url: "https://docs.google.com/document/d/1TPYwV9sNVPAi0ZlAupDMkXZ4CA1hsZx7YDMSmcEy6EU/edit", title: UMI hardware building guide, accessed: 2026-11-18}
-  - {url: "https://github.com/real-stanford/universal_manipulation_interface", title: UMI repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/real-stanford/universal_manipulation_interface/blob/main/franka_instruction.md", title: UMI Franka deployment instructions, accessed: 2026-11-18}
-  - {url: "https://github.com/cheng-chi/ORB_SLAM3", title: UMI fork of ORB-SLAM3, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/umi_gripper", title: MuJoCo Menagerie umi_gripper, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2407.10353", title: "UMI on Legs: Making Manipulation Policies Mobile with Manipulation-Centric Whole-body Controllers", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2410.18647", title: Data Scaling Laws in Imitation Learning for Robotic Manipulation, accessed: 2026-11-18}
 ---
 
 # UMI gripper (Universal Manipulation Interface)

@@ -14,14 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/linux-can/can-utils", title: "can-utils README, LICENSES and SPDX file headers", accessed: 2026-11-27}
-  - {url: "https://docs.kernel.org/networking/can.html", title: "Linux kernel docs: SocketCAN", accessed: 2026-11-27}
-  - {url: "https://packages.ubuntu.com/noble/can-utils", title: "Ubuntu 24.04 package: can-utils", accessed: 2026-11-27}
-  - {url: "https://github.com/candle-usb/candleLight_fw", title: candleLight_fw README, accessed: 2026-11-27}
-  - {url: "https://github.com/CANopenNode/CANopenLinux", title: "CANopenLinux README: CAN interfaces", accessed: 2026-11-27}
-  - {url: "https://ros-industrial.github.io/ros2_canopen/manual/rolling/quickstart/operation.html", title: "ros2_canopen manual: setup CAN controller", accessed: 2026-11-27}
-  - {url: "https://www.ni.com/en/support/documentation/supplemental/09/can-physical-layer-and-termination-guide.html", title: "NI: CAN physical layer and termination guide", accessed: 2026-11-27}
 ---
 
 # can-utils and SocketCAN

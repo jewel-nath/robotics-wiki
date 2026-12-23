@@ -5,6 +5,7 @@ summary: Fetch Robotics' single-arm research mobile manipulator (2015) and its F
 tags: [single-arm, ros1, differential-drive, fetch-robotics, zebra, discontinued, gazebo, moveit, habitat]
 category: mobile-manipulator
 tier: B
+drive: [differential]
 openness: software-only
 maker: Fetch Robotics
 year: 2015
@@ -18,17 +19,6 @@ maturity: {last_commit: 2024-06-07, stars: 205, active: false}
 use_cases: [research, manipulation, navigation, reinforcement-learning, education]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://fetchrobotics.github.io/docs/introduction.html", title: "Fetch & Freight Research Edition manual: Introduction", accessed: 2026-11-18}
-  - {url: "https://fetchrobotics.github.io/docs/robot_hardware.html", title: "Fetch & Freight Research Edition manual: Robot Hardware Overview", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/fetch-robotics-introduces-fetch-and-freight-your-warehouse-is-now-automated", title: "IEEE Spectrum: Fetch Robotics introduces Fetch and Freight (2015-04-29)", accessed: 2026-11-18}
-  - {url: "https://robotsguide.com/robots/fetch", title: "IEEE Robots guide: Fetch", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/zebra-technologies-winding-down-fetch-based-mobile-robot-group/", title: "The Robot Report: Zebra Technologies winding down Fetch-based mobile robot group (2025-12-12)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/skild-acquires-fetch-robotics-assets-from-zebra-automation/", title: "The Robot Report: Skild acquires Fetch Robotics assets from Zebra (2026-04-16)", accessed: 2026-11-18}
-  - {url: "https://github.com/fetchrobotics/fetch_ros", title: "fetchrobotics/fetch_ros (ros1)", accessed: 2026-11-18}
-  - {url: "https://github.com/fetchrobotics/fetch_gazebo", title: "fetchrobotics/fetch_gazebo", accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2106.14405", title: "Szot et al.: Habitat 2.0, training home assistants to rearrange their habitat (2021)", accessed: 2026-11-18}
 ---
 
 # Fetch Robotics Fetch and Freight

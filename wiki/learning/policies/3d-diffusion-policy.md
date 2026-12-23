@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://arxiv.org/abs/2403.03954", title: "Ze et al.: 3D Diffusion Policy: Generalizable Visuomotor Policy Learning via Simple 3D Representations (arXiv 2403.03954, RSS 2024)", accessed: 2026-11-25}
-  - {url: "https://github.com/YanjieZe/3D-Diffusion-Policy", title: "DP3 repository: README, INSTALL.md, LICENSE, dp3.yaml, simple_dp3.yaml, task configs, scripts, history, issues", accessed: 2026-11-25}
-  - {url: "https://github.com/YanjieZe/Improved-3D-Diffusion-Policy", title: "iDP3 repository: README, LICENSE, history", accessed: 2026-11-25}
-  - {url: "https://www.therobotreport.com/intel-issues-end-of-life-notice-realsense-lidar/", title: "The Robot Report: Intel issues end-of-life notice for RealSense LiDAR (2021-09-01)", accessed: 2026-11-25}
-  - {url: "https://github.com/RoboTwin-Platform/RoboTwin", title: "RoboTwin repository: README news and XPolicyLab submodule", accessed: 2026-11-25}
-  - {url: "https://github.com/XPolicyLab/XPolicyLab", title: "XPolicyLab repository: policy folder", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot", title: "LeRobot repository: policy list and source tree (no point-cloud policy)", accessed: 2026-11-25}
-  - {url: "https://github.com/haosulab/ManiSkill", title: "ManiSkill repository: examples/baselines", accessed: 2026-11-25}
 ---
 
 # 3D Diffusion Policy (DP3)

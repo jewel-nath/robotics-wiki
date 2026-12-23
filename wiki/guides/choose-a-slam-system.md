@@ -8,21 +8,6 @@ options: [slam-toolbox, cartographer, rtab-map, kiss-icp, lio-sam, orb-slam3, vi
 recommendation: "Fuse wheel odometry and IMU with robot_localization first; then SLAM Toolbox for a 2D lidar, RTAB-Map for an RGB-D or stereo camera or a 3D lidar (KISS-ICP, or RKO-LIO when an IMU is fitted, as its odometry), and OpenVINS for a camera plus IMU if GPL-3.0 suits you."
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
-  - {url: "https://github.com/SteveMacenski/slam_toolbox/tree/jazzy", title: "slam_toolbox jazzy and ros2 branches: README, LICENSE, package.xml, config and launch files", accessed: 2026-11-23}
-  - {url: "https://github.com/cartographer-project/cartographer", title: "Cartographer repository: README (A Note for ROS Users), LICENSE and history", accessed: 2026-11-23}
-  - {url: "https://github.com/introlab/rtabmap", title: "RTAB-Map repository: README, LICENSE, CMakeLists.txt options and licence summary, tags", accessed: 2026-11-23}
-  - {url: "https://github.com/PRBonn/kiss-icp", title: "KISS-ICP repository: README, LICENSE, ROS CI workflow, tags and history", accessed: 2026-11-23}
-  - {url: "https://github.com/TixiaoShan/LIO-SAM/tree/ros2", title: "LIO-SAM ros2 and master branches: README, LICENSE and history", accessed: 2026-11-23}
-  - {url: "https://github.com/hku-mars/FAST_LIO", title: "FAST_LIO repository, ROS2 branch: README, LICENSE and package.xml", accessed: 2026-11-23}
-  - {url: "https://github.com/PRBonn/rko_lio", title: "RKO-LIO repository: README, LICENSE and package.xml", accessed: 2026-11-23}
-  - {url: "https://github.com/UZ-SLAMLab/ORB_SLAM3", title: "ORB_SLAM3 repository: README, LICENSE, source headers, tags and history", accessed: 2026-11-23}
-  - {url: "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion", title: "VINS-Fusion repository: README, LICENCE, source headers and history", accessed: 2026-11-23}
-  - {url: "https://github.com/rpng/open_vins", title: "open_vins repository: ReadMe, LICENSE, ROS 2 workflow, Dockerfiles, tags and history", accessed: 2026-11-23}
-  - {url: "https://github.com/cra-ros-pkg/robot_localization", title: "robot_localization repository: jazzy-devel and lyrical-devel branches, LICENSE, package.xml, CHANGELOG, launch and params", accessed: 2026-11-23}
-  - {url: "https://github.com/nvidia-isaac/cuVSLAM", title: "cuVSLAM repository: README (tracking modes, install) and LICENSE", accessed: 2026-11-23}
-  - {url: "https://github.com/MichaelGrupp/evo", title: "evo repository: README, LICENSE, pyproject.toml, APE and RPE parsers", accessed: 2026-11-23}
 ---
 
 # Choose a SLAM system

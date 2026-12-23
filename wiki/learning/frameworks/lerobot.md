@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/huggingface/lerobot", title: "LeRobot repository: README, LICENSE, pyproject.toml, docs/source (cheat sheet, ACT, SmolVLA, GR00T, pi0 pages), docker/README, source tree at v0.7.0 and main, history, issues", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/lerobot/", title: "PyPI: lerobot release history", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/installation", title: "LeRobot docs: Installation", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/il_robots", title: "LeRobot docs: Imitation Learning on Real-World Robots", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/lerobot-dataset-v3", title: "LeRobot docs: LeRobotDataset v3.0", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/hardware_guide", title: "LeRobot docs: Compute Hardware Guide", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/inference", title: "LeRobot docs: Policy Deployment (lerobot-rollout)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/remote_inference", title: "LeRobot docs: Remote Inference", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/backwardcomp", title: "LeRobot docs: Backward compatibility (PR #777 calibration, PR #1452 normalisation)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/main/third_party_robots", title: "LeRobot docs: Third-Party Robots & Teleoperators, including ROS 2 bridges", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/pi05", title: "LeRobot docs: pi0.5 (Pi05), with the gated PaliGemma tokenizer note", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/lerobot/pi05_base", title: "Hugging Face cards: lerobot/pi05_base, lerobot/pi0_base, lerobot/smolvla_base, nvidia/GR00T-N1.7-3B, lerobot/svla_so101_pickplace (licence fields)", accessed: 2026-11-25}
-  - {url: "https://github.com/iblnkn/rosetta", title: "Rosetta repository: README status, LICENSE, pixi.toml", accessed: 2026-11-25}
-  - {url: "https://github.com/ngres/leros2", title: "leros2 repository: README, LICENSE, pyproject.toml", accessed: 2026-11-25}
 ---
 
 # LeRobot

@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://github.com/bulletphysics/bullet3", title: "Bullet repository: README, LICENSE.txt, setup.py, examples, commits, tags and releases", accessed: 2026-11-19}
-  - {url: "https://pypi.org/project/pybullet/#files", title: "pybullet on PyPI: release history and wheel files", accessed: 2026-11-19}
-  - {url: "https://anaconda.org/conda-forge/pybullet", title: "pybullet on conda-forge", accessed: 2026-11-19}
-  - {url: "https://docs.google.com/document/d/10sXEhzFRSnvFcl3XxNGhnD4N2SedqwdAvK3dsihxVUA/edit", title: PyBullet Quickstart Guide, accessed: 2026-11-19}
-  - {url: "https://www.ros.org/reps/rep-2000.html", title: "REP 2000: ROS 2 releases and target platforms", accessed: 2026-11-19}
-  - {url: "https://gymnasium.farama.org/environments/mujoco/", title: "Gymnasium docs: MuJoCo environments", accessed: 2026-11-19}
 ---
 
 # PyBullet

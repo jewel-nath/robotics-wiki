@@ -18,25 +18,6 @@ maturity: {last_commit: 2015-12-30, stars: 60, active: false}
 use_cases: [research, manipulation, education, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://spectrum.ieee.org/rethink-robotics-baxter-robot-factory-worker", title: "IEEE Spectrum: How Rethink Robotics Built Its New Baxter Robot Worker (2012-09-18)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/rethink-robotics-baxter-research-robot", title: "IEEE Spectrum: Rethink Robotics Opens Up Baxter Robot for Researchers (2013-05-06)", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20181219111522/https://www.rethinkrobotics.com/baxter/tech-specs/", title: "Rethink Robotics: Baxter tech specs (archived 2018-12-19)", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20221126215159/https://sdk.rethinkrobotics.com/wiki/Hardware_Specifications", title: "Baxter SDK wiki: Hardware Specifications (archived 2022-11-26)", accessed: 2026-11-18}
-  - {url: "https://robotsguide.com/robots/baxter", title: "IEEE Robots guide: Baxter", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/rethink-robotics-pioneer-of-collaborative-robots-shuts-down", title: "IEEE Spectrum: Rethink Robotics, Pioneer of Collaborative Robots, Shuts Down (2018-10-04)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/rethink-robotics-cobots-get-continuing-support/", title: "The Robot Report: Rethink Robotics cobots get continuing support (2018-10-25)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/rethink-robotics-shuts-down-again/", title: "The Robot Report: Rethink Robotics shuts down, again (2025-09-16)", accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/baxter_common", title: RethinkRobotics baxter_common repository, accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/baxter", title: RethinkRobotics Baxter SDK repository and changelog, accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/baxter_simulator", title: RethinkRobotics baxter_simulator repository, accessed: 2026-11-18}
-  - {url: "https://github.com/CentraleNantesRobotics/baxter_common_ros2", title: CentraleNantesRobotics baxter_common_ros2 README, accessed: 2026-11-18}
-  - {url: "https://discourse.openrobotics.org/t/using-baxter-after-2025/25272", title: "ROS Discourse: Using Baxter after 2025", accessed: 2026-11-18}
-  - {url: "https://robosuite.ai/docs/modules/robots.html", title: robosuite robots and grippers, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1509.06825", title: "Supersizing Self-supervision: Learning to Grasp from 50K Tries and 700 Robot Hours", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1910.11215", title: "RoboNet: Large-Scale Multi-Robot Learning", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20260315180906/https://rethinkrobotics.com/", title: "rethinkrobotics.com (archived 2026-03-15, parked domain)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/rethink-robotics-relaunches-with-cobots-amrs-mobile-manipulation/", title: "The Robot Report: Rethink Robotics relaunches with cobots, AMRs, mobile manipulation (2024-09-09)", accessed: 2026-11-18}
 ---
 
 # Baxter

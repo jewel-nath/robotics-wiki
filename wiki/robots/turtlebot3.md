@@ -5,6 +5,7 @@ summary: Small modular ROS 2 robot from ROBOTIS with Onshape CAD and an open con
 tags: [ros2, differential-drive, dynamixel, opencr, raspberry-pi, lidar, slam, nav2, onshape, kit]
 category: mobile-base
 tier: A
+drive: [differential]
 openness: partial
 maker: ROBOTIS
 year: 2017
@@ -18,31 +19,6 @@ maturity: {last_commit: 2026-11-12, stars: 2107, active: true}
 use_cases: [education, research, navigation, teleop, manipulation, reinforcement-learning, competition]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/ROBOTIS-GIT/turtlebot3, title: "TurtleBot3 repository README", accessed: 2026-11-17}
-  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/features/, title: "ROBOTIS e-Manual: TurtleBot3 features", accessed: 2026-11-17}
-  - {url: https://docs.robotis.com/docs/systems/turtlebot3/features, title: "ROBOTIS Docs: TurtleBot3 features", accessed: 2026-11-17}
-  - {url: https://docs.robotis.com/docs/systems/turtlebot3/overview/, title: "ROBOTIS Docs: TurtleBot3 overview", accessed: 2026-11-17}
-  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/opensource/, title: "ROBOTIS e-Manual: TurtleBot3 open source and licences", accessed: 2026-11-17}
-  - {url: https://github.com/ROBOTIS-GIT/OpenCR-Hardware, title: "OpenCR-Hardware repository README", accessed: 2026-11-17}
-  - {url: https://github.com/ROBOTIS-GIT/OpenCR, title: "OpenCR firmware repository", accessed: 2026-11-17}
-  - {url: https://discourse.openrobotics.org/t/tb3-turtlebot3-hardware-free-for-you/1444, title: "Open Robotics Discourse: TurtleBot3 hardware on Onshape", accessed: 2026-11-17}
-  - {url: https://robotis.us/products/turtlebot-3-burger-rpi4-4gb-us, title: "ROBOTIS US store: TurtleBot 3 Burger RPi4 4GB", accessed: 2026-11-17}
-  - {url: https://robotis.us/products/turtlebot-3-waffle-pi-rpi4-4gb-us, title: "ROBOTIS US store: TurtleBot 3 Waffle Pi RPi4 4GB", accessed: 2026-11-17}
-  - {url: "https://robotis.us/search?q=turtlebot3&type=product", title: "ROBOTIS US store: TurtleBot3 products and spare parts", accessed: 2026-11-17}
-  - {url: https://robotis.us/products/dynamixel-xl430-w250-t, title: "ROBOTIS US store: DYNAMIXEL XL430-W250-T", accessed: 2026-11-17}
-  - {url: https://docs.robotis.com/docs/systems/turtlebot3/more_info/lds_03, title: "ROBOTIS Docs: LDS-03 laser distance sensor", accessed: 2026-11-17}
-  - {url: https://github.com/ROBOTIS-GIT/turtlebot3/blob/main/turtlebot3/CHANGELOG.rst, title: "turtlebot3 package changelog", accessed: 2026-11-17}
-  - {url: https://github.com/ROBOTIS-GIT/turtlebot3/blob/main/turtlebot3_bringup/launch/robot.launch.py, title: "turtlebot3_bringup robot launch file", accessed: 2026-11-17}
-  - {url: https://github.com/ROBOTIS-GIT/turtlebot3_simulations, title: "turtlebot3_simulations repository", accessed: 2026-11-17}
-  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/hardware_setup/, title: "ROBOTIS e-Manual: TurtleBot3 hardware assembly", accessed: 2026-11-17}
-  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/faq/, title: "ROBOTIS e-Manual: TurtleBot3 FAQ", accessed: 2026-11-17}
-  - {url: https://spectrum.ieee.org/review-robotis-turtlebot-3, title: "IEEE Spectrum: TurtleBot 3 launch prices (2017)", accessed: 2026-11-17}
-  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/manipulation/, title: "ROBOTIS e-Manual: TurtleBot3 manipulation", accessed: 2026-12-18}
-  - {url: https://github.com/ROBOTIS-GIT/turtlebot3_manipulation, title: "turtlebot3_manipulation repository, humble branch", accessed: 2026-12-18}
-  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/home_service_challenge/, title: "ROBOTIS e-Manual: TurtleBot3 Home Service Challenge", accessed: 2026-12-18}
-  - {url: https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/, title: "ROBOTIS e-Manual: OpenMANIPULATOR-X specification", accessed: 2026-12-18}
-  - {url: https://robotis.us/products/openmanipulator-x-rm-x52-tnm, title: "ROBOTIS US store: OpenMANIPULATOR-X (RM-X52-TNM)", accessed: 2026-12-18}
 ---
 
 # TurtleBot3

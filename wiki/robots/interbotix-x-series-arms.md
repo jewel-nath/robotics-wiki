@@ -18,20 +18,6 @@ maturity: {last_commit: 2024-07-10, stars: 184, active: false}
 use_cases: [imitation-learning, teleop, data-collection, research, manipulation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html", title: "Trossen docs: ViperX-300 6DOF specifications", accessed: 2026-11-18}
-  - {url: "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html", title: "Trossen docs: WidowX-250 6DOF specifications", accessed: 2026-11-18}
-  - {url: "https://trossenrobotics.com/_files/ugd/d3716d_9a5b59ecd8c74582926054578d3b9896.pdf", title: WidowX 250 S datasheet (PDF), accessed: 2026-11-18}
-  - {url: "https://github.com/Interbotix/interbotix_ros_manipulators", title: interbotix_ros_manipulators repository and X-Series arms README, accessed: 2026-11-18}
-  - {url: "https://docs.trossenrobotics.com/interbotix_xsarms_docs/ros_interface/ros2.html", title: "Trossen docs: X-Series arms ROS 2 interface", accessed: 2026-11-18}
-  - {url: "https://trossenrobotics.com/viperx-300", title: Trossen ViperX 300 S product page, accessed: 2026-11-18}
-  - {url: "https://www.trossenrobotics.com/widowx-250", title: Trossen WidowX 250 S product page, accessed: 2026-11-18}
-  - {url: "https://www.trossenrobotics.com/post/honoring-the-past-building-the-future-trossen-legacy-hardware-reaches-end-of-life", title: "Trossen: legacy hardware reaches end of life", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2304.13705", title: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ALOHA), accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2308.12952", title: "BridgeData V2: A Dataset for Robot Learning at Scale", accessed: 2026-11-18}
-  - {url: "https://rail-berkeley.github.io/bridgedata/", title: BridgeData V2 project page, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: MuJoCo Menagerie model list, accessed: 2026-11-18}
-  - {url: "https://github.com/huggingface/lerobot", title: LeRobot repository README, accessed: 2026-11-18}
 ---
 
 # Interbotix X-Series arms (ViperX 300 S, WidowX 250 S)

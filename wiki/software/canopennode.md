@@ -14,13 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/CANopenNode/CANopenNode", title: "CANopenNode README, LICENSE, doc/deviceSupport.md, CANopen.h, 301/CO_driver.h and example OD files", accessed: 2026-11-27}
-  - {url: "https://github.com/CANopenNode/CANopenLinux", title: CANopenLinux README, accessed: 2026-11-27}
-  - {url: "https://github.com/CANopenNode/CANopenEditor", title: "CANopenEditor README, LICENSE and EDSSharp CLI", accessed: 2026-11-27}
-  - {url: "https://github.com/CANopenNode/CanOpenSTM32", title: CANopenSTM32 README and LICENSE, accessed: 2026-11-27}
-  - {url: "https://github.com/zephyrproject-rtos/CANopenNodeZephyr", title: "CANopenNodeZephyr README, Kconfig and submodule pin", accessed: 2026-11-27}
-  - {url: "https://github.com/CANopenNode/CANopenNode/issues", title: CANopenNode issue tracker, accessed: 2026-11-27}
 ---
 
 # CANopenNode

@@ -5,6 +5,7 @@ summary: Open torque-controlled research quadrupeds from the Open Dynamic Robot 
 tags: [quadruped, biped, torque-control, brushless, belt-drive, 3d-printed, odri, solo-12, bolt, open-hardware, research]
 category: legged
 tier: B
+drive: [legs]
 openness: full
 maker: Open Dynamic Robot Initiative (Max Planck Institute for Intelligent Systems, New York University, LAAS-CNRS)
 year: 2019
@@ -18,14 +19,6 @@ maturity: {last_commit: 2022-09-06, stars: 1531, active: false}
 use_cases: [research, locomotion, reinforcement-learning]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware", title: "ODRI open_robot_actuator_hardware repository (README; Solo-8, Solo-12, Bolt, actuator and µDriver pages)", accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/master-board", title: ODRI master board README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1910.00093", title: An Open Torque-Controlled Modular Robot Architecture for Legged Locomotion Research, accessed: 2026-11-18}
-  - {url: "https://solo.pal-robotics.com/solo", title: PAL Robotics SOLO 12 page, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/robot_properties_solo", title: robot_properties_solo README, accessed: 2026-11-18}
-  - {url: "https://github.com/stack-of-tasks/ros2_hardware_interface_odri", title: ros2_hardware_interface_odri README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2309.16683", title: Controlling the Solo12 Quadruped Robot with Deep Reinforcement Learning, accessed: 2026-11-18}
 ---
 
 # ODRI Solo-8, Solo-12 and Bolt

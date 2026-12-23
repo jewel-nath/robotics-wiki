@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://control.ros.org/jazzy/doc/getting_started/getting_started.html", title: "ros2_control (Jazzy): Getting started", accessed: 2026-11-18}
-  - {url: "https://github.com/ros-controls/ros2_control", title: ros2_control repository README and branch table, accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html", title: "Controller manager user documentation (Jazzy)", accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/lifecycle_of_a_hardware_component.html", title: Lifecycle of a hardware component, accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/mock_components_userdoc.html", title: Mock components, accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_control/ros2controlcli/doc/userdoc.html", title: "ros2controlcli: the ros2 control command", accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_controllers/doc/controllers_index.html", title: "ros2_controllers index (Jazzy)", accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_control/doc/migration.html", title: "ros2_control migration guide: Humble to Jazzy", accessed: 2026-11-18}
-  - {url: "https://control.ros.org/master/doc/ros2_control/doc/migration.html", title: "ros2_control migration guide and release notes: Kilted to Lyrical", accessed: 2026-11-18}
-  - {url: "https://github.com/ros-controls/ros2_control/blob/jazzy/hardware_interface/CHANGELOG.rst", title: "hardware_interface changelog (jazzy branch)", accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_controllers/doc/migration.html", title: "ros2_controllers migration guide: Humble to Jazzy", accessed: 2026-11-18}
-  - {url: "https://control.ros.org/master/doc/ros2_controllers/doc/migration.html", title: "ros2_controllers migration guide: Kilted to Lyrical", accessed: 2026-11-18}
-  - {url: "https://github.com/ros-controls/gz_ros2_control", title: gz_ros2_control README and documentation, accessed: 2026-11-18}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files (humble, jazzy, kilted, lyrical)", accessed: 2026-11-18}
 ---
 
 # ros2_control

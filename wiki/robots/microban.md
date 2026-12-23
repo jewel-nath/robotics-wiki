@@ -5,6 +5,7 @@ summary: A 30 cm, 19-DoF humanoid with fully 3D-printed parts and Dynamixel XL33
 tags: [humanoid, biped, dynamixel, xl330, raspberry-pi, 3d-printed, reinforcement-learning, mujoco, onnx]
 category: humanoid
 tier: A
+drive: [legs]
 openness: full
 maker: Marc Duclusaud, Rhoban team (LaBRI, University of Bordeaux)
 year: 2026
@@ -18,22 +19,6 @@ maturity: {last_commit: 2026-09-10, stars: 692, active: true}
 use_cases: [education, research, reinforcement-learning, locomotion, hobby]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/Rhoban/microban, title: "Microban repository (README, pyproject.toml, source tree)", accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/blob/main/docs/bom.md, title: Microban bill of materials, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/blob/main/docs/printing.md, title: Microban printing guide, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/blob/main/docs/assembly.md, title: Microban assembly guide, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/blob/main/docs/deployment.md, title: Microban deployment guide, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/blob/main/docs/usage.md, title: Microban usage guide, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/blob/main/LICENSE, title: Microban licence summary (LICENSE and cad/LICENSE), accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/tree/main/src/model, title: Microban MJCF and URDF models, accessed: 2026-11-17}
-  - {url: https://github.com/MarcDcls/mjlab_microban, title: mjlab_microban training environments, accessed: 2026-11-17}
-  - {url: https://github.com/pollen-robotics/elec_RPI_Robot_HAT, title: Pollen Robotics RPI Robot HAT repository, accessed: 2026-11-17}
-  - {url: "https://en.robotis.com/shop_en/item.php?it_id=902-0163-000", title: ROBOTIS shop page for the XL330-M288-T, accessed: 2026-11-17}
-  - {url: https://doi.org/10.5281/zenodo.20784789, title: Microban v1.0.0 Zenodo record, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/discussions, title: Microban GitHub Discussions, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/discussions/6, title: "Discussion 6, sim-to-real gap with Feetech STS3215", accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/microban/discussions/16, title: "Discussion 16, a build that does not walk well", accessed: 2026-11-17}
 ---
 
 # Microban

@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://github.com/isaac-sim/IsaacSim", title: "IsaacSim repository at v6.2.0: README, LICENSE, releases, extension docs and examples", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/requirements.html", title: "Isaac Sim 6.2.0: Isaac Sim requirements", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/install_python.html", title: "Isaac Sim 6.2.0: Python environment installation", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/install_workstation.html", title: "Isaac Sim 6.2.0: Workstation installation", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/install_container.html", title: "Isaac Sim 6.2.0: Container installation", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/install_ros.html", title: "Isaac Sim 6.2.0: ROS 2 installation", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/installation/accessing_assets.html", title: "Isaac Sim 6.2.0: Accessing assets", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/common/license-faq.html", title: "Isaac Sim 6.2.0: License FAQ", accessed: 2026-11-19}
-  - {url: "https://www.nvidia.com/en-us/agreements/enterprise-software/isaac-sim-additional-software-and-materials-license/", title: NVIDIA Isaac Sim Additional Software and Materials License, accessed: 2026-11-19}
-  - {url: "https://docs.omniverse.nvidia.com/dev-guide/latest/common/technical-requirements.html", title: Omniverse technical requirements, accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.0.0/overview/release_notes.html", title: "Isaac Sim 6.0.0: Release notes", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/migration_guides/isaac_sim_6_0/urdf_mjcf_importer_exporter_pipeline.html", title: "Isaac Sim 6.0 migration: URDF, MJCF and robot asset pipeline changes", accessed: 2026-11-19}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/overview/release_notes.html", title: "Isaac Sim 6.2.0: Release notes", accessed: 2026-11-19}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html", title: Isaac Lab installation, accessed: 2026-11-19}
 ---
 
 # Isaac Sim

@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/ARISE-Initiative/robomimic", title: "robomimic repository: README, LICENSE, setup.py, Dockerfile, algo and config modules, scripts, docs sources (algorithms, dataset structure), tags and history", accessed: 2026-11-25}
-  - {url: "https://robomimic.github.io/docs/introduction/installation.html", title: "robomimic docs: Installation", accessed: 2026-11-25}
-  - {url: "https://robomimic.github.io/docs/datasets/robomimic_v0.1.html", title: "robomimic docs: robomimic v0.1 datasets", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/robomimic/robomimic_datasets", title: "Hugging Face: robomimic datasets card", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/robomimic/", title: "PyPI: robomimic release history; mink and mujoco Python requirements", accessed: 2026-11-25}
-  - {url: "https://github.com/ARISE-Initiative/robomimic/issues", title: "robomimic issues, including 322 (eval on checkpoint config) and 323 (egl_probe and CMake 4)", accessed: 2026-11-25}
 ---
 
 # robomimic

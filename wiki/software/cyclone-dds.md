@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/eclipse-cyclonedds/cyclonedds", title: "Cyclone DDS repository: README, LICENSE, package.xml and release notes", accessed: 2026-11-18}
-  - {url: "https://cyclonedds.io/docs/cyclonedds/latest/config/index.html", title: "Cyclone DDS manual: configuration (network interfaces, multicasting, discovery)", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/rmw_cyclonedds", title: "rmw_cyclonedds README and rmw_node.cpp (jazzy branch)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/How-To-Guides/DDS-tuning.html", title: "ROS 2 docs: Addressing common DDS tuning issues", accessed: 2026-11-18}
-  - {url: "https://reps.openrobotics.org/rep-2000/", title: "REP 2000: ROS 2 Releases and Target Platforms", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/lyrical/Releases/lyrical/supported-platforms.html", title: Lyrical Luth supported platforms and middleware, accessed: 2026-11-18}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_ros2", title: unitree_ros2 README, accessed: 2026-11-18}
 ---
 
 # Cyclone DDS

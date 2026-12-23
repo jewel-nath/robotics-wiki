@@ -5,6 +5,7 @@ summary: Small printed tracked rover with an SO-101 arm, a bin, a 2D lidar and a
 tags: [tracked, rover, litter, outdoor, so-101, jgb37-520, esp32-s3, jetson-orin-nano, dimos, lidar-odometry, 3d-printed, skid-steer]
 category: mobile-manipulator
 tier: B
+drive: [tracks]
 openness: full
 maker: Laurent Genoud (Show Robotics), Thailand
 year: 2026
@@ -18,19 +19,6 @@ maturity: {last_commit: 2026-12-22, stars: 187, active: true}
 use_cases: [hobby, teleop, manipulation, navigation, data-collection]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/metrox-eth/moss", title: MOSS repository README, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/blob/main/BOM.md", title: MOSS bill of materials (R92), accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/blob/main/Software.md", title: MOSS software guide, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/blob/main/docs/base.md", title: MOSS tracked base guide, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/blob/main/docs/build/WIRING.md", title: MOSS wiring guide, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/blob/main/docs/litter.md", title: MOSS litter mission guide, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/blob/main/docs/arm.md", title: MOSS arm guide, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/blob/main/CHANGELOG.md", title: MOSS changelog, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/tree/main/simulation/dual_shoulder", title: MOSS shoulder load and tipping simulations, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/tree/main/hardware/power/custom-3s4p-battery", title: MOSS custom battery guide, accessed: 2026-12-18}
-  - {url: "https://www.showrobotics.ai/moss/", title: MOSS project page and build log, accessed: 2026-12-18}
-  - {url: "https://github.com/metrox-eth/moss/issues/2", title: "MOSS issue #2: shoulder strength and weights", accessed: 2026-12-18}
 ---
 
 # MOSS

@@ -14,19 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/Physical-Intelligence/openpi", title: "openpi repository: README, LICENSE, LICENSE_GEMMA.txt, pyproject.toml, docs (norm_stats, remote_inference, docker), model, policy and serving code, history", accessed: 2026-11-25}
-  - {url: "https://github.com/Physical-Intelligence/openpi/issues", title: "openpi issues and merged pull requests", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2410.24164", title: "Black et al., π0: A Vision-Language-Action Flow Model for General Robot Control (arXiv 2410.24164)", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2504.16054", title: "Physical Intelligence et al., π0.5: a Vision-Language-Action Model with Open-World Generalization (arXiv 2504.16054)", accessed: 2026-11-25}
-  - {url: "https://www.pi.website/blog/pi07", title: "Physical Intelligence: π0.7, a Steerable Model with Emergent Capabilities (blog listing)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/lerobot/pi0_base", title: "Hugging Face model card: lerobot/pi0_base", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/lerobot/pi05_base", title: "Hugging Face model card: lerobot/pi05_base", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/google/paligemma-3b-pt-224", title: "Hugging Face model card: google/paligemma-3b-pt-224 (gated)", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/tree/main/docs/source", title: "LeRobot repository: docs pi0.mdx, pi0fast.mdx, pi05.mdx, installation.mdx, pyproject.toml, dataset format code, tags", accessed: 2026-11-25}
-  - {url: "https://www.jetson-ai-lab.com/tutorials/openpi_on_thor", title: "NVIDIA Jetson AI Lab: OpenPi π0.5 on Jetson Thor", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/blob/main/src/lerobot/remote_inference/README.md", title: "LeRobot remote inference: design notes and policy support table", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/openpi-client/", title: "PyPI: openpi-client", accessed: 2026-11-25}
 ---
 
 # π0 family (openpi)

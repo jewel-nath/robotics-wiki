@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/NVIDIA/Isaac-GR00T", title: "Isaac-GR00T repository: README, LICENSE, FAQ, CLAUDE.md, pyproject.toml, tags, branches and issues", accessed: 2026-11-25}
-  - {url: "https://github.com/NVIDIA/Isaac-GR00T/blob/main/getting_started/hardware_recommendation.md", title: "Isaac-GR00T: Hardware Recommendations (N1.7)", accessed: 2026-11-25}
-  - {url: "https://github.com/NVIDIA/Isaac-GR00T/blob/main/scripts/deployment/README.md", title: "Isaac-GR00T: Deployment and Inference Guide (TensorRT, Jetson Thor and Orin, DGX Spark)", accessed: 2026-11-25}
-  - {url: "https://github.com/NVIDIA/Isaac-GR00T/tree/main/getting_started", title: "Isaac-GR00T getting-started guides: policy API, data config, fine-tuning a new embodiment", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/nvidia/GR00T-N1.7-3B", title: "Hugging Face: nvidia/GR00T-N1.7-3B model card and LICENSE", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/nvidia/GR00T-N1.6-3B", title: "Hugging Face: nvidia/GR00T-N1.6-3B model card and LICENSE (NVIDIA License, non-commercial)", accessed: 2026-11-25}
-  - {url: "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/", title: "NVIDIA Open Model License Agreement (version of 2025-10-24)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/nvidia/Cosmos-Reason2-2B", title: "Hugging Face: nvidia/Cosmos-Reason2-2B model card (gated)", accessed: 2026-11-25}
-  - {url: "https://developer.nvidia.com/isaac/gr00t/llm-info.md", title: "NVIDIA: LLM Info - NVIDIA Isaac GR00T (version history, licences, N2 status)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/blog/nvidia/nvidia-isaac-teleop-and-gr00t17-in-lerobot", title: "Hugging Face blog: NVIDIA Isaac Teleop and GR00T 1.7 open VLA model available in LeRobot (2026-07-07)", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/releases/index.html", title: "Isaac ROS release notes (4.4 to 5.1): GR00T workflows for Unitree G1", accessed: 2026-11-25}
-  - {url: "https://research.nvidia.com/labs/gear/gr00t-2/", title: "NVIDIA GEAR: GR00T 2 world-action model page", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim", title: "Hugging Face: nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim dataset card (CC-BY-4.0)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-Teleop-Sim", title: "Hugging Face: nvidia/PhysicalAI-Robotics-GR00T-Teleop-Sim dataset card (CC-BY-NC-4.0)", accessed: 2026-11-25}
 ---
 
 # Isaac GR00T

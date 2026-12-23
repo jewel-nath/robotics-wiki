@@ -5,6 +5,7 @@ summary: Two-armed mobile robot from Tianjin University with each arm on its own
 tags: [mobile-manipulator, bimanual, vertical-rail, belt-drive, scara, feetech, sts3215, backlash, hub-motor, odrive, differential-drive, apriltag, teleoperation, imitation-learning, ros2, non-commercial]
 category: mobile-manipulator
 tier: B
+drive: [differential]
 openness: partial
 maker: Haiqin Cui, Yifu Yuan, Yan Zheng and Jianye Hao, Tianjin University
 year: 2025
@@ -18,14 +19,6 @@ maturity: {last_commit: 2026-10-12, stars: 26, active: true}
 use_cases: [teleop, data-collection, imitation-learning, research]
 evidence: researched
 last_verified: 2026-11-05
-sources:
-  - {url: "https://arxiv.org/abs/2503.10070", title: "AhaRobot paper, version 2 (2026-05-05)", accessed: 2026-11-05}
-  - {url: "https://aha-robot.github.io", title: AhaRobot project page, accessed: 2026-11-05}
-  - {url: "https://aharobot.readthedocs.io/en/latest/get_parts.html", title: "AhaRobot docs: parts list and assembly guide", accessed: 2026-11-05}
-  - {url: "https://github.com/hilookas/astra_ws", title: "astra_ws: ROS 2 workspace, commit 4d648e4", accessed: 2026-11-05}
-  - {url: "https://github.com/hilookas/Astra_Hardwares", title: "Astra_Hardwares: CAD and URDF, commit 27528e9", accessed: 2026-11-05}
-  - {url: "https://github.com/hilookas/AstraFirmwares", title: "AstraFirmwares: index of the firmware repositories", accessed: 2026-11-05}
-  - {url: "https://github.com/hilookas/AstraLiftController", title: "AstraLiftController: lift firmware, commit 24f9b73", accessed: 2026-11-05}
 ---
 
 # AhaRobot

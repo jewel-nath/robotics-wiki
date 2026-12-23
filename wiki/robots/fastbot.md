@@ -5,6 +5,7 @@ summary: The Construct's small two-wheeled ROS 2 teaching robot with a Raspberry
 tags: [raspberry-pi, arduino-nano, ros-arduino-bridge, differential-drive, lidar, leishen-n10, ros2-humble, nav2, cartographer, gazebo-classic, docker, kit, education]
 category: mobile-base
 tier: B
+drive: [differential]
 openness: partial
 maker: The Construct (kit); Dmitri Manajev (open workspaces)
 year:
@@ -18,12 +19,6 @@ maturity: {last_commit: 2025-12-23, stars: 2, active: false}
 use_cases: [education, navigation, hobby]
 evidence: researched
 last_verified: 2026-12-14
-sources:
-  - {url: "https://github.com/legalaspro/fastbot_ros2", title: "fastbot_ros2: robot workspace and build guide", accessed: 2026-12-14}
-  - {url: "https://github.com/legalaspro/fastbot", title: "fastbot: Docker, SLAM, Nav2 and web app workspace", accessed: 2026-12-14}
-  - {url: "https://github.com/joshnewans/ros_arduino_bridge", title: "ros_arduino_bridge motor firmware (joshnewans fork)", accessed: 2026-12-14}
-  - {url: "https://www.theconstruct.ai/wp-content/uploads/2025/05/FastBot-User-Manual.pdf", title: "The Construct: FastBot user manual (PDF)", accessed: 2026-12-14}
-  - {url: "https://www.theconstruct.ai/fastbot/", title: "The Construct: FastBot product page", accessed: 2026-12-14}
 ---
 
 # FastBot

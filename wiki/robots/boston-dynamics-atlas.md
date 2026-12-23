@@ -5,6 +5,7 @@ summary: Boston Dynamics' humanoid line, covering the 28-DoF hydraulic DRC Atlas
 tags: [humanoid, hydraulic, darpa-robotics-challenge, drc, boston-dynamics, gazebo, drake, electric-atlas, commercial]
 category: humanoid
 tier: B
+drive: [legs]
 openness: closed-reference
 maker: Boston Dynamics
 year: 2013
@@ -18,16 +19,6 @@ maturity: {last_commit: 2016-07-13, stars: 21, active: false}
 use_cases: [research, competition, locomotion, manipulation, teleop]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.darpa.mil/news/2013/atlas-robot-unveiled", title: "DARPA: Atlas robot unveiled (2013-07-11)", accessed: 2026-11-18}
-  - {url: "https://www.darpa.mil/news/2015/atlas-robot-wireless", title: "DARPA: upgraded Atlas robot goes wireless (2015-01-20)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/next-generation-of-boston-dynamics-atlas-robot", title: "IEEE Spectrum: Next generation of Boston Dynamics' Atlas robot (2016-02-23)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/boston-dynamics-atlas-retires", title: "IEEE Spectrum: Boston Dynamics retires its legendary humanoid robot (2024-04-16)", accessed: 2026-11-18}
-  - {url: "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf", title: "Boston Dynamics: Atlas spec sheet (January 2026)", accessed: 2026-11-18}
-  - {url: "https://robotsguide.com/robots/atlas", title: "IEEE Robots guide: Atlas", accessed: 2026-11-18}
-  - {url: "https://dair.seas.upenn.edu/assets/pdf/Fallon2015.pdf", title: "Fallon et al.: An Architecture for Online Affordance-based Perception and Whole-body Planning (MIT, DRC Trials)", accessed: 2026-11-18}
-  - {url: "https://github.com/osrf/drcsim", title: OSRF DRC Simulator (drcsim) repository, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
 ---
 
 # Boston Dynamics Atlas

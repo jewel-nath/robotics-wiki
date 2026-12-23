@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/dusty-nv/jetson-containers", title: "jetson-containers repository: README, LICENSE.md, CITATION.cff, run.sh, commit history, issues", accessed: 2026-11-25}
-  - {url: "https://github.com/dusty-nv/jetson-containers/tree/master/docs", title: "jetson-containers docs: system setup, building and running containers", accessed: 2026-11-25}
-  - {url: "https://github.com/dusty-nv/jetson-containers/tree/master/jetson_containers", title: "jetson-containers build code: l4t_version.py and container.py", accessed: 2026-11-25}
-  - {url: "https://github.com/dusty-nv/jetson-containers/tree/master/packages/physicalAI/ros", title: "jetson-containers ROS package: README and version.py", accessed: 2026-11-25}
-  - {url: "https://github.com/dusty-nv/jetson-containers/issues/1736", title: "jetson-containers issue 1736: JetPack 7.2 / CUDA 13.2 Orin build issues", accessed: 2026-11-25}
-  - {url: "https://developer.nvidia.com/embedded/jetpack-archive", title: NVIDIA JetPack archive, accessed: 2026-11-25}
-  - {url: "https://catalog.ngc.nvidia.com/orgs/nvidia/containers/l4t-jetpack", title: "NGC catalog: l4t-jetpack container", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/getting_started/index.html", title: "Isaac ROS docs: Getting started", accessed: 2026-11-25}
 ---
 
 # jetson-containers

@@ -17,15 +17,6 @@ datasheet: "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
 alternatives: [espressif-esp32-s3, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf", title: "RP2040 Datasheet, build of 2026-11-19", accessed: 2026-11-27}
-  - {url: "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf", title: "Raspberry Pi Pico Datasheet, build of 2026-11-19", accessed: 2026-11-27}
-  - {url: "https://www.raspberrypi.com/products/raspberry-pi-pico/", title: "Raspberry Pi Pico product page", accessed: 2026-11-27}
-  - {url: "https://www.adafruit.com/product/4864", title: "Adafruit: Raspberry Pi Pico RP2040", accessed: 2026-11-27}
-  - {url: "https://github.com/earlephilhower/arduino-pico", title: "arduino-pico README, Arduino core for RP2040 and RP2350", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS: Supported Hardware", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README, kilted and jazzy branches", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_raspberrypi_pico_sdk", title: "micro_ros_raspberrypi_pico_sdk README, kilted branch", accessed: 2026-11-27}
 ---
 
 # Raspberry Pi RP2040

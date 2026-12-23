@@ -5,6 +5,7 @@ summary: Holonomic mobile manipulator from Princeton and Stanford; TidyBot (2023
 tags: [mobile-manipulator, holonomic, powered-casters, swerve, kinova-gen3, imitation-learning, diffusion-policy, llm, mujoco, stanford, princeton]
 category: mobile-manipulator
 tier: B
+drive: [swerve]
 openness: partial
 maker: Jimmy Wu and colleagues, Princeton University and Stanford University
 year: 2023
@@ -18,17 +19,6 @@ maturity: {last_commit: 2025-03-27, stars: 626, active: false}
 use_cases: [imitation-learning, teleop, manipulation, navigation, data-collection, research]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://tidybot.cs.princeton.edu/", title: TidyBot project page, accessed: 2026-11-18}
-  - {url: "https://github.com/jimmyyhwu/tidybot", title: tidybot repository (2023 code release), accessed: 2026-11-18}
-  - {url: "https://tidybot2.github.io/", title: TidyBot++ project page, accessed: 2026-11-18}
-  - {url: "https://tidybot2.github.io/docs/", title: TidyBot++ assembly guide, accessed: 2026-11-18}
-  - {url: "https://tidybot2.github.io/docs/bom/", title: TidyBot++ bill of materials, accessed: 2026-11-18}
-  - {url: "https://tidybot2.github.io/docs/can-system/", title: TidyBot++ assembly guide, CAN system, accessed: 2026-11-18}
-  - {url: "https://github.com/jimmyyhwu/tidybot2", title: tidybot2 repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/jimmyyhwu/tidybot2-resources", title: tidybot2-resources (STEP, print, laser-cut and machining files), accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2412.10447", title: "TidyBot++: An Open-Source Holonomic Mobile Manipulator for Robot Learning", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/stanford_tidybot", title: "MuJoCo Menagerie: stanford_tidybot", accessed: 2026-11-18}
 ---
 
 # Stanford TidyBot and TidyBot++

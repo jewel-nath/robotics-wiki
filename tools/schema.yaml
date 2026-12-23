@@ -5,7 +5,7 @@ areas: &areas [cad, pcb, sim, ros2, firmware, perception, nav, manip, control, l
 robot_categories: &robot_categories [arm, mobile-base, mobile-manipulator, humanoid, legged, social, gripper, other]
 
 common:
-  # Every wiki page also needs at least one entry in `sources`, each with a url.
+  # Every wiki page also ends with one numbered list under "## Sources"; the lint checks it.
   required: [type, name, summary, evidence, last_verified]
   evidence: [built, researched, vendor-claim]
 
@@ -27,6 +27,7 @@ types:
     enums:
       category: *robot_categories
       tier: [A, B]
+      drive: [differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying]
       openness: [full, partial, software-only, closed-reference]
   part:
     required: [category]

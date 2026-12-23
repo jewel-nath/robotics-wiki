@@ -5,6 +5,7 @@ summary: Hello Robot's light home mobile manipulator with a lift and a telescopi
 tags: [telescoping-arm, home-robot, assistive, ros2, python, mujoco, dynamixel, hello-robot]
 category: mobile-manipulator
 tier: B
+drive: [differential, omni]
 openness: partial
 maker: Hello Robot
 year:
@@ -18,19 +19,6 @@ maturity: {last_commit: 2026-10-06, stars: 129, active: true}
 use_cases: [research, manipulation, navigation, hri, teleop]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.therobotreport.com/stretch-3-mobile-manipulator-hello-robot-designed-open-source-development/", title: "The Robot Report: Stretch 3 mobile manipulator from Hello Robot (2024-02-15)", accessed: 2026-11-18}
-  - {url: "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/", title: "Hello Robot docs (archive): Stretch 3 hardware guide", accessed: 2026-11-18}
-  - {url: "https://hello-robot.com/purchase", title: "Hello Robot: purchase page", accessed: 2026-11-18}
-  - {url: "https://hello-robot.com/wp-content/uploads/2026/05/HelloRobot-DataSheet-Stretch-4-Rev5_AsLaunched.pdf", title: "Hello Robot: Stretch 4 data sheet (Rev 5, as launched)", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2109.10892", title: "Kemp et al.: The design of Stretch, a compact, lightweight mobile manipulator for indoor human environments (ICRA 2022)", accessed: 2026-11-18}
-  - {url: "https://github.com/hello-robot/stretch_ros2", title: "hello-robot/stretch_ros2 (humble)", accessed: 2026-11-18}
-  - {url: "https://github.com/hello-robot/stretch_body", title: "hello-robot/stretch_body", accessed: 2026-11-18}
-  - {url: "https://github.com/hello-robot/stretch_firmware", title: "hello-robot/stretch_firmware", accessed: 2026-11-18}
-  - {url: "https://github.com/hello-robot/stretch_tool_share", title: "hello-robot/stretch_tool_share", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: "MuJoCo Menagerie: hello_robot_stretch and hello_robot_stretch_3", accessed: 2026-11-18}
-  - {url: "https://github.com/hello-robot", title: "Hello Robot on GitHub: the Stretch 4 repositories", accessed: 2026-11-05}
-  - {url: "https://hello-robot.com/stretch-4/", title: "Hello Robot: Stretch 4 page", accessed: 2026-11-05}
 ---
 
 # Hello Robot Stretch

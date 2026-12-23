@@ -14,14 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/SteveMacenski/slam_toolbox/tree/jazzy", title: "slam_toolbox jazzy branch: README, LICENSE, package.xml, config, launch and source files", accessed: 2026-11-23}
-  - {url: "https://github.com/SteveMacenski/slam_toolbox", title: "slam_toolbox repository: branches, release tags, ros2 branch package.xml", accessed: 2026-11-23}
-  - {url: "https://docs.nav2.org/tutorials/docs/navigation2_with_slam.html", title: "Nav2 docs: (SLAM) Navigating While Mapping", accessed: 2026-11-23}
-  - {url: "https://docs.nav2.org/setup_guides/sensors/mapping_localization.html", title: "Nav2 docs: Mapping and Localization", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
-  - {url: "https://www.ros.org/reps/rep-0105.html", title: "REP 105: Coordinate frames for mobile platforms", accessed: 2026-11-23}
-  - {url: "https://github.com/SteveMacenski/slam_toolbox/issues", title: slam_toolbox issue tracker, accessed: 2026-11-23}
 ---
 
 # SLAM Toolbox

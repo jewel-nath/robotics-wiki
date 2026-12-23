@@ -5,6 +5,7 @@ summary: Unitree's low-cost quadrupeds and the common entry-level research platf
 tags: [quadruped, unitree, go1, go2, go2-edu, unitree-sdk2, ros2, lidar, mujoco, isaac-lab, commercial]
 category: legged
 tier: B
+drive: [legs]
 openness: software-only
 maker: Unitree Robotics
 year: 2023
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-07-02, stars: 899, active: true}
 use_cases: [research, reinforcement-learning, locomotion, navigation, education]
 evidence: vendor-claim
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.unitree.com/go2/", title: "Unitree Go2 product page and spec table", accessed: 2026-11-18}
-  - {url: "https://shop.unitree.com/products/unitree-go2", title: "Unitree shop: Go2 product page", accessed: 2026-11-18}
-  - {url: "https://prnewswire.co.uk/news-releases/future-explorer-unitree-go2---quadruped-robot-of-embodied-ai-301879707.html", title: "Unitree press release: Go2 launch (2023-07-18)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/unitrees-go1-robot-dog-looks-pretty-great-costs-just-usd-2700", title: "IEEE Spectrum: Unitree's Go1 costs just US $2,700 (2021-06-09)", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_sdk2", title: unitree_sdk2 README, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_ros2", title: unitree_ros2 README, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_mujoco", title: unitree_mujoco README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: "MuJoCo Menagerie: unitree_go1 and unitree_go2", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_rl_gym", title: unitree_rl_gym README, accessed: 2026-11-18}
-  - {url: "https://github.com/isaac-sim/IsaacLab", title: "Isaac Lab: Unitree asset configs and Go1 and Go2 velocity tasks", accessed: 2026-11-18}
 ---
 
 # Unitree Go1 and Go2

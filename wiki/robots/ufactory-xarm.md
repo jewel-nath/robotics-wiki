@@ -18,19 +18,6 @@ maturity: {last_commit: 2026-10-20, stars: 284, active: true}
 use_cases: [research, manipulation, teleop, imitation-learning, education, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.ufactory.cc/xarm-collaborative-robot/", title: UFACTORY xArm series page, accessed: 2026-11-18}
-  - {url: "https://docs.xarm.ufactory.cc/8.technical_specifications.html", title: xArm user manual, technical specifications, accessed: 2026-11-18}
-  - {url: "https://www.ufactory.cc/lite-6-collaborative-robot/", title: UFACTORY Lite 6 page, accessed: 2026-11-18}
-  - {url: "https://www.ufactory.cc/", title: UFACTORY home page with product prices, accessed: 2026-11-18}
-  - {url: "https://www.ufactory.cc/about-us/", title: UFACTORY about page, accessed: 2026-11-18}
-  - {url: "https://github.com/xArm-Developer/xarm_ros2", title: xarm_ros2 README, accessed: 2026-11-18}
-  - {url: "https://github.com/xArm-Developer/xArm-Python-SDK", title: xArm-Python-SDK repository, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7", title: "MuJoCo Menagerie: ufactory_xarm7", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_lite6", title: "MuJoCo Menagerie: ufactory_lite6", accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://wuphilipp.github.io/gello_site/", title: GELLO project page, accessed: 2026-11-18}
-  - {url: "https://www.robotshop.com/products/xarm-6-dof-robotic-arm", title: "RobotShop: UFACTORY xArm 6 with AC control box and 1.5 m cables", accessed: 2026-11-18}
 ---
 
 # UFACTORY xArm and Lite 6

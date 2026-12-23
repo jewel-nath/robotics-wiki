@@ -9,23 +9,6 @@ ways: 8
 tools: 14
 evidence: built
 last_verified: 2026-12-23
-sources:
-  - {url: "https://people.ee.ethz.ch/~atuzlak/ai-hardware/", title: "A. Tuzlak: Can an AI design real hardware? A measured test (December 2026)", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2609.38982", title: "SimEX: Simulation-Integrated Robotics AutoResearch, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2406.01967", title: "DrEureka: Language Model Guided Sim-To-Real Transfer, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2611.21176", title: "Scientific Coding with LLMs: Evidence from Finite Element Analysis, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2603.21011", title: "ALL-FEM: agents that write finite element code, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2504.06260", title: "FEABench: language models driving COMSOL, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2612.06015", title: "CADAgentBench, abstract", accessed: 2026-12-23}
-  - {url: "https://icml.cc/virtual/2026/77908", title: "EDA Bench (ICML 2026), abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2605.14700", title: "SR-Platform: MuJoCo scenes from plain English, abstract", accessed: 2026-12-23}
-  - {url: "https://github.com/google-deepmind/robotics-antigravity-plugin", title: "Google DeepMind: robotics plugins 0.2.0 at d4a1de7", accessed: 2026-12-23}
-  - {url: "https://github.com/openai/community-plugins", title: "OpenAI community-plugins at a90599f: Physical Engineering 0.5.0-preview.3", accessed: 2026-12-23}
-  - {url: "https://docs.isaacsim.omniverse.nvidia.com/6.3.0/development_tools/isaac_sim_mcp.html", title: "NVIDIA: Isaac Sim MCP server", accessed: 2026-12-23}
-  - {url: "https://github.com/robotmcp/ros-mcp-server", title: "ROS-MCP-Server README (3.1.2)", accessed: 2026-12-23}
-  - {url: "https://docs.wokwi.com/wokwi-ci/mcp-support", title: "Wokwi: MCP support", accessed: 2026-12-23}
-  - {url: "https://github.com/earthtojake/text-to-cad/tree/main/skills/fea", title: "text-to-cad: the stress-check skill", accessed: 2026-12-23}
-  - {url: "https://claude.com/resources/articles/claude-3d-builds", title: "Anthropic: Claude 3D Builds", accessed: 2026-12-23}
 ---
 
 # Simulate with AI

@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/eProsima/Fast-DDS", title: "Fast DDS repository: README, LICENSE, RELEASE_SUPPORT.md, PLATFORM_SUPPORT.md, source", accessed: 2026-11-18}
-  - {url: "https://github.com/eProsima/Fast-DDS/blob/master/versions.md", title: Fast DDS changelog (versions.md), accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/rmw_fastrtps", title: "rmw_fastrtps README, jazzy and rolling branches", accessed: 2026-11-18}
-  - {url: "https://reps.openrobotics.org/rep-2000/", title: "REP 2000: ROS 2 Releases and Target Platforms", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/lyrical/Releases/lyrical/supported-platforms.html", title: Lyrical Luth supported platforms and middleware, accessed: 2026-11-18}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Advanced/Discovery-Server/Discovery-Server.html", title: "ROS 2 docs: Using Fast DDS Discovery Server as discovery protocol", accessed: 2026-11-18}
-  - {url: "https://fast-dds.docs.eprosima.com/en/latest/docker/shm_docker.html", title: "Fast DDS docs: Leveraging Fast DDS SHM in Docker deployments", accessed: 2026-11-18}
 ---
 
 # Fast DDS

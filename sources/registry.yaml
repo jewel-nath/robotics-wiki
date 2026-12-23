@@ -9,7 +9,7 @@ notice_header: |
 
 sources:
 
-  # ---- legacy: the sources of the old skills ----
+  # ---- the sources of the first skills ----
 
   - id: robotics-agent-skills
     url: https://github.com/arpitg1304/robotics-agent-skills
@@ -43,20 +43,21 @@ sources:
     kind: skill
     area: ros2
     relation: distilled
-    status: in-use
+    status: retired
     license: Apache-2.0
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-12, commit: "5b3a43d", commit_date: 2026-06-03, release: , stars: 215, archived: false}
-    used_in: [legacy/rules]
+    used_in: []
     benchmark:
     last_checked: 2026-11-17
     notes: Licence stated in its README only; the repo has no licence file GitHub recognises. Commit taken was never recorded.
     notice: >
-      By harunkurtdev; its README states the Apache License 2.0. The files in legacy/rules/ are
-      adapted from its .claude/rules files, renamed, reorganised and rewritten in places.
+      By harunkurtdev; its README states the Apache License 2.0. The old rule files, in git until
+      099fb17, were adapted from its .claude/rules files, renamed, reorganised and rewritten in places.
     history:
       - {date: 2026-11-12, event: registered, note: from NOTICE during the Phase 0 legacy audit}
       - {date: 2026-11-18, event: re-filed, note: "legacy/commands/ros2.md retired; wiki/tools/ros2.md gives its own CLI reference (Phase 4)"}
+      - {date: 2026-12-23, event: retired, note: "the six old rule files were deleted; skills/ros2-core and the other ROS 2 skills cover them"}
 
   # ---- cad and pcb: MCP servers ----
 

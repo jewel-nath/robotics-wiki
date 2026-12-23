@@ -18,25 +18,6 @@ maturity: {last_commit: 2026-09-15, stars: 1107, active: true}
 use_cases: [research, reinforcement-learning, teleop, manipulation, education]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open", title: Aero Hand Open repository README, accessed: 2026-11-17}
-  - {url: "https://arxiv.org/abs/2608.28578", title: "Aero Hand Open: A Simulation-Ready Tendon-Driven Hand for Dexterous Manipulation Learning", accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/hardware/Assembly/BOM.csv", title: Aero Hand Open bill of materials, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/hardware/Assembly/Tools.csv", title: Aero Hand Open tool list, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/LICENSE.md", title: Aero Hand Open licensing guide, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/RELEASE_NOTES.md", title: Aero Hand Open release notes, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/firmware/README.md", title: Aero Hand Open firmware README, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/ros2/README.md", title: Aero Hand Open ROS 2 README, accessed: 2026-11-17}
-  - {url: "https://docs.tetheria.ai/docs/intro", title: Aero Hand Open documentation, introduction, accessed: 2026-11-17}
-  - {url: "https://docs.tetheria.ai/docs/hardware_setup", title: Aero Hand Open documentation, hardware setup, accessed: 2026-11-17}
-  - {url: "https://chestnut-robotics.github.io/aero-hand-open/", title: Aero Hand Open project page, accessed: 2026-11-17}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: MuJoCo Menagerie model list, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/sim_rl/README.md", title: Aero Hand Open simulation and RL README, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/hardware/PCB/Aero_hand_open_right/Aero-Hand-Open-Right-BOM.csv", title: Aero Hand Open carrier board BOM (right hand), accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/hardware/CAD/mount_adapters/readme.md", title: Aero Hand Open mount adapters, accessed: 2026-11-17}
-  - {url: "https://shop.tetheria.ai/", title: Chestnut Robotics shop, accessed: 2026-11-17}
-  - {url: "https://chestnut.bot", title: Chestnut Robotics website, accessed: 2026-11-17}
-  - {url: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/ros2/src/manus_glove_pkg/README.md", title: Manus ROS 2 package README (in the Aero Hand repo), accessed: 2026-11-17}
 ---
 
 # Aero Hand Open

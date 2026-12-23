@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://docs.docker.com/desktop/setup/install/linux/", title: "Docker docs: Install Docker Desktop on Linux", accessed: 2026-11-25}
-  - {url: "https://docs.docker.com/engine/install/ubuntu/", title: "Docker docs: Install Docker Engine on Ubuntu", accessed: 2026-11-25}
-  - {url: "https://github.com/moby/moby", title: "moby/moby repository: LICENSE and release tags", accessed: 2026-11-25}
-  - {url: "https://github.com/osrf/docker_images", title: "osrf/docker_images: README, ros/manifest.yaml and Dockerfiles behind the ros images", accessed: 2026-11-25}
-  - {url: "https://docs.docker.com/reference/cli/docker/container/run/", title: "Docker docs: docker container run reference", accessed: 2026-11-25}
-  - {url: "https://docs.docker.com/engine/containers/resource_constraints/", title: "Docker docs: Resource constraints, real-time scheduler", accessed: 2026-11-25}
-  - {url: "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html", title: NVIDIA Container Toolkit installation guide, accessed: 2026-11-25}
-  - {url: "https://fast-dds.docs.eprosima.com/en/latest/docker/shm_docker.html", title: "Fast DDS docs: Leveraging Fast DDS SHM in Docker deployments", accessed: 2026-11-25}
 ---
 
 # Docker

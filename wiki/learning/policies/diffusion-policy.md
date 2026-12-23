@@ -14,19 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/real-stanford/diffusion_policy", title: "diffusion_policy repository: README, LICENSE, conda_environment.yaml, configs, eval_real_robot.py, Push-T env and runner, history", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2303.04137", title: "Chi et al.: Diffusion Policy: Visuomotor Policy Learning via Action Diffusion (arXiv v5, extended RSS 2023 paper)", accessed: 2026-11-25}
-  - {url: "https://diffusion-policy.cs.columbia.edu/", title: "Diffusion Policy project site: training data and experiment checkpoints", accessed: 2026-11-25}
-  - {url: "https://github.com/real-stanford/diffusion_policy/issues", title: "diffusion_policy issues, including 167 (cached_download import error)", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/tree/v0.7.0/src/lerobot/policies/diffusion", title: "LeRobot v0.7.0 diffusion policy: configuration, model, README; config defaults compared at v0.3.3 to v0.7.0; train config; pyproject.toml", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/installation", title: "LeRobot docs: Installation", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/lerobot/", title: "PyPI: lerobot release history and extras", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/main/hardware_guide", title: "LeRobot docs: Compute HW Guide for LeRobot Training", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2602.22818", title: "Cadene et al.: LeRobot: An Open-Source Library for End-to-End Robot Learning (inference latency table)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/lerobot/diffusion_pusht", title: "Hugging Face: lerobot/diffusion_pusht model card and config, with the lerobot/pusht dataset card", accessed: 2026-11-25}
-  - {url: "https://robomimic.github.io/docs/tutorials/training_diffusion_policy.html", title: "robomimic docs: Training Diffusion Policy, with diffusion_policy_config.py", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/multi_task_dit", title: "LeRobot docs: Multitask DiT Policy", accessed: 2026-11-25}
 ---
 
 # Diffusion Policy

@@ -5,6 +5,7 @@ summary: Willow Garage's two-armed research mobile manipulator, sold from 2010 a
 tags: [dual-arm, ros1, ethercat, willow-garage, clearpath, discontinued, gazebo, moveit]
 category: mobile-manipulator
 tier: B
+drive: [swerve]
 openness: partial
 maker: Willow Garage
 year: 2010
@@ -18,17 +19,6 @@ maturity: {last_commit: 2025-01-14, stars: 45, active: false}
 use_cases: [research, manipulation, navigation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.clearpathrobotics.com/assets/downloads/pr2/pr2_manual_r321.pdf", title: "Willow Garage: PR2 User Manual (2012-10-05)", accessed: 2026-11-18}
-  - {url: "https://robotsguide.com/robots/pr2", title: "IEEE Robots guide: PR2", accessed: 2026-11-18}
-  - {url: "https://www.engadget.com/2010-09-08-willow-garage-now-selling-the-pr2-for-400k-a-pop.html", title: "Engadget: Willow Garage now selling the PR2 for $400k a pop (2010-09-08)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/clearpath-robotics-to-provide-pr2-support-through-2016", title: "IEEE Spectrum: Clearpath Robotics to provide PR2 support through 2016 (2014-01-15)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/full-set-design-files-released-pr2-robot/", title: "The Robot Report: Full set of design files released for PR2 robot (2023-03-14)", accessed: 2026-11-18}
-  - {url: "https://docs.clearpathrobotics.com/docs_robots/legacy/pr2", title: "Clearpath Robotics docs: PR2 design files", accessed: 2026-11-18}
-  - {url: "https://github.com/PR2/pr2_common", title: "PR2/pr2_common (melodic-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/moveit/moveit_resources/tree/ros2/pr2_description", title: "moveit_resources: pr2_description (ros2 branch)", accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://people.eecs.berkeley.edu/~pabbeel/papers/Maitin-ShepardCusumano-TownerLeiAbbeel_ICRA2010.pdf", title: "Maitin-Shepard et al.: Cloth grasp point detection with application to robotic towel folding (ICRA 2010)", accessed: 2026-11-18}
 ---
 
 # Willow Garage PR2

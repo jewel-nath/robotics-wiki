@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/DLR-RM/stable-baselines3", title: "stable-baselines3 repository: README, LICENSE, NOTICE, docs sources (install, algos, rl_tips, examples, export, imitation, RL Zoo, SB3-Contrib), on_policy_algorithm.py, tags, issues", accessed: 2026-11-25}
-  - {url: "https://stable-baselines3.readthedocs.io/en/master/modules/ppo.html", title: "SB3 docs: PPO", accessed: 2026-11-25}
-  - {url: "https://stable-baselines3.readthedocs.io/en/master/guide/vec_envs.html", title: "SB3 docs: Vectorized Environments", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/stable-baselines3/", title: "PyPI: stable-baselines3, sb3-contrib, rl-zoo3, rsl-rl-lib and rl-games release histories", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/concepts/reinforcement_learning.html", title: "Isaac Lab docs: Reinforcement Learning (choosing an RL library)", accessed: 2026-11-25}
-  - {url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_rl/isaaclab_rl/sb3.py", title: "Isaac Lab Stable-Baselines3 wrapper source", accessed: 2026-11-25}
 ---
 
 # Stable-Baselines3

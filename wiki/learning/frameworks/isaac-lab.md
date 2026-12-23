@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/isaac-sim/IsaacLab", title: "IsaacLab repository: README, LICENSE, LICENSE-mimic, pyproject.toml, docs/licenses, task configs, CHANGELOG, tags, issues", accessed: 2026-11-25}
-  - {url: "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0", title: "Isaac Lab v3.0.0 release notes", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/installation.html", title: "Isaac Lab docs: Installation (main, and its source at the v3.0.0 tag)", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/migrating.html", title: "Isaac Lab docs: Migrating to 3.0", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/concepts/task_workflows.html", title: "Isaac Lab docs: Direct and Manager MDP", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/concepts/reinforcement_learning.html", title: "Isaac Lab docs: Reinforcement Learning", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/concepts/backends_and_presets.html", title: "Isaac Lab docs: Backends and Presets", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/features/imitation-learning/teleop_imitation.html", title: "Isaac Lab docs: Isaac Lab Mimic, SkillGen and humanoid imitation", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/policy_deployment/index.html", title: "Isaac Lab docs: Sim2Real deployment (LEAPP export, SO-101 typing, G1 visual locomotion, policy inference)", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/concepts/actuators.html", title: "Isaac Lab docs: Actuators", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/how-to/transfer_policies_between_physx_and_newton.html", title: "Isaac Lab docs: Transfer policies between PhysX and Newton", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_deploy/index.html", title: "Isaac ROS docs: Isaac ROS Deploy", accessed: 2026-11-25}
-  - {url: "https://github.com/NVlabs/curobo/tree/ebb71702f3f70e767f40fd8e050674af0288abe8", title: "cuRobo at commit ebb71702 (the one SkillGen pins): LICENSE", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/isaaclab/", title: "PyPI: isaaclab, rsl-rl-lib, skrl and rl-games release histories", accessed: 2026-11-25}
 ---
 
 # Isaac Lab

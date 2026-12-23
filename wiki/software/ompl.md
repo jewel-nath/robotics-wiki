@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/ompl/ompl", title: "OMPL repository: README, LICENSE, package.xml, CMakeLists.txt, py-bindings, demos, CI workflows, tags and history", accessed: 2026-11-25}
-  - {url: "https://github.com/ompl/ompl/blob/main/doc/markdown/releaseNotes.md", title: "OMPL release notes (1.7.0 to 2.0.2)", accessed: 2026-11-25}
-  - {url: "https://github.com/ompl/ompl/blob/main/doc/markdown/installation.md", title: "OMPL installation page source (main branch)", accessed: 2026-11-25}
-  - {url: "https://ompl.kavrakilab.org/core/installation.html", title: "OMPL website: Installation", accessed: 2026-11-25}
-  - {url: "https://github.com/ompl/ompl/blob/main/doc/markdown/planners.md", title: "OMPL docs source: Available Planners", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/ompl/", title: "ompl on PyPI: releases and wheels", accessed: 2026-11-25}
-  - {url: "https://anaconda.org/conda-forge/ompl", title: "ompl on conda-forge", accessed: 2026-11-25}
-  - {url: "https://packages.ubuntu.com/search?keywords=libompl-dev&searchon=names&suite=all&section=all", title: "Ubuntu packages: libompl-dev", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
-  - {url: "https://github.com/moveit/moveit2/tree/jazzy/moveit_planners/ompl", title: "moveit2 jazzy branch: moveit_planners_ompl and moveit_configs_utils default configs", accessed: 2026-11-25}
-  - {url: "https://moveit.picknik.ai/main/doc/examples/ompl_interface/ompl_interface_tutorial.html", title: "MoveIt docs: OMPL Planner", accessed: 2026-11-25}
-  - {url: "https://moveit.picknik.ai/main/doc/how_to_guides/using_ompl_constrained_planning/ompl_constrained_planning.html", title: "MoveIt docs: Using OMPL Constrained Planning", accessed: 2026-11-25}
-  - {url: "https://github.com/KavrakiLab/vamp", title: "VAMP repository: README, LICENSE", accessed: 2026-11-25}
-  - {url: "https://github.com/ompl/ompl/issues", title: "OMPL issue tracker", accessed: 2026-11-25}
 ---
 
 # OMPL

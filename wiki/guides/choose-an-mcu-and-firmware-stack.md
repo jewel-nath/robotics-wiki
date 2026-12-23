@@ -8,21 +8,6 @@ options: [espressif-esp32-s3, raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f4
 recommendation: "No MCU when smart serial-bus servos or CAN drives reach the computer through a USB adapter (ros2_control on the computer); otherwise an ESP32-S3 on ESP-IDF with micro-ROS on Jazzy, over USB or Wi-Fi, for a small base or servo robot; a Teensy 4.1 or STM32 Nucleo with a framed serial or CAN link into ros2_control for fast loops, many encoders or CAN joints; PX4 or ArduPilot on a flight controller for drones and outdoor rovers."
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS docs: Supported hardware", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro-ROS-Agent", title: "micro-ROS-Agent README and branches (humble, jazzy, kilted, lyrical): cmake/SuperBuild.cmake", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/rmw_microxrcedds/tree/jazzy", title: "rmw_microxrcedds README (jazzy branch)", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_espidf_component/tree/jazzy", title: "micro_ros_espidf_component README (jazzy branch)", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_platformio", title: "micro_ros_platformio README", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README and config folder (kilted branch)", accessed: 2026-11-27}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files (humble, jazzy, kilted, lyrical)", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/license/", title: "micro-ROS docs: License overview", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/middleware/uxrce_dds.html", title: "PX4 docs: uXRCE-DDS (PX4-ROS 2/DDS bridge)", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/ros2/user_guide.html", title: "PX4 docs: ROS 2 user guide", accessed: 2026-11-27}
-  - {url: "https://ardupilot.org/dev/docs/ros2-interfaces.html", title: "ArduPilot dev docs: ROS 2 interfaces", accessed: 2026-11-27}
-  - {url: "https://github.com/ArduPilot/ardupilot/blob/master/Tools/ros2/README.md", title: "ArduPilot Tools/ros2 README (master)", accessed: 2026-11-27}
-  - {url: "https://ardupilot.org/dev/docs/ros2-pi.html", title: "ArduPilot dev docs: ROS 2 on Raspberry Pi", accessed: 2026-11-27}
-  - {url: "https://github.com/ros-industrial/ros2_canopen", title: "ros2_canopen README, package.xml and LICENSE files (master)", accessed: 2026-11-27}
 ---
 
 # Choose an MCU and firmware stack

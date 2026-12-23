@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://github.com/google-deepmind/mujoco", title: "MuJoCo repository: README, LICENSE, release tags and Python rendering backends", accessed: 2026-11-19}
-  - {url: "https://mujoco.readthedocs.io/en/stable/changelog.html", title: MuJoCo changelog, accessed: 2026-11-19}
-  - {url: "https://mujoco.readthedocs.io/en/stable/python.html", title: "MuJoCo docs: Python bindings", accessed: 2026-11-19}
-  - {url: "https://pypi.org/project/mujoco-core/", title: "PyPI: mujoco-core 4.0.1 wheels", accessed: 2026-11-19}
-  - {url: "https://mujoco.readthedocs.io/en/stable/modeling.html", title: "MuJoCo docs: Modeling (URDF extensions, model tuning)", accessed: 2026-11-19}
-  - {url: "https://mujoco.readthedocs.io/en/stable/XMLreference.html", title: "MuJoCo docs: XML reference", accessed: 2026-11-19}
-  - {url: "https://mujoco.readthedocs.io/en/stable/computation/index.html", title: "MuJoCo docs: Computation (collision detection)", accessed: 2026-11-19}
-  - {url: "https://mujoco.readthedocs.io/en/stable/mjx.html", title: "MuJoCo docs: MuJoCo XLA (MJX)", accessed: 2026-11-19}
-  - {url: "https://mujoco.readthedocs.io/en/stable/mjwarp/index.html", title: "MuJoCo docs: MuJoCo Warp", accessed: 2026-11-19}
-  - {url: "https://pypi.org/project/mujoco-warp/", title: "PyPI: mujoco-warp 4.0.1", accessed: 2026-11-19}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: "MuJoCo Menagerie repository: README, model list and CHANGELOG", accessed: 2026-11-19}
-  - {url: "https://github.com/ros-controls/mujoco_ros2_control", title: "mujoco_ros2_control repository: README, docs and CHANGELOG", accessed: 2026-11-19}
-  - {url: "https://index.ros.org/p/mujoco_ros2_control/", title: "ROS Index: mujoco_ros2_control", accessed: 2026-11-19}
-  - {url: "https://github.com/pal-robotics/mujoco_vendor", title: "mujoco_vendor repository: CMakeLists.txt and package.xml", accessed: 2026-11-19}
 ---
 
 # MuJoCo

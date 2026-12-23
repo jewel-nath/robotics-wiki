@@ -18,17 +18,6 @@ maturity: {last_commit: , stars: , active: }
 use_cases: [research, manipulation, imitation-learning, reinforcement-learning, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://x.company/blog/posts/introducing-the-everyday-robot-project/", title: "X blog: Introducing the Everyday Robot Project (2019-11-21)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/alphabet-closes-everyday-robots-among-layoffs/", title: "The Robot Report: Alphabet closes Everyday Robots among layoffs (2023-02-24)", accessed: 2026-11-18}
-  - {url: "https://ar5iv.labs.arxiv.org/html/2212.06817", title: "RT-1: Robotics Transformer for Real-World Control at Scale (paper, ar5iv)", accessed: 2026-11-18}
-  - {url: "https://robotics-transformer1.github.io/", title: RT-1 project page, accessed: 2026-11-18}
-  - {url: "https://say-can.github.io/", title: "SayCan: Do As I Can, Not As I Say project page", accessed: 2026-11-18}
-  - {url: "https://ar5iv.labs.arxiv.org/html/2307.15818", title: "RT-2: Vision-Language-Action Models (paper, ar5iv)", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/google_robot", title: "MuJoCo Menagerie: google_robot", accessed: 2026-11-18}
-  - {url: "https://github.com/simpler-env/SimplerEnv", title: SimplerEnv README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/open_x_embodiment", title: Open X-Embodiment repository README, accessed: 2026-11-18}
-  - {url: "https://www.tensorflow.org/datasets/catalog/fractal20220817_data", title: "TensorFlow Datasets: fractal20220817_data", accessed: 2026-11-18}
 ---
 
 # Google Robot (Everyday Robots mobile manipulator)

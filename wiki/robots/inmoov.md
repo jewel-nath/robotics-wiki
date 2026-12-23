@@ -18,14 +18,6 @@ maturity: {last_commit: 2026-06-11, stars: 37, active: true}
 use_cases: [hobby, education, hri, research]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://inmoov.fr/project/", title: InMoov project page (inmoov.fr), accessed: 2026-11-18}
-  - {url: "https://inmoov.fr/default-hardware-map/", title: InMoov default hardware map and BOM, accessed: 2026-11-18}
-  - {url: "https://inmoov.fr/inmoov-stl-parts-viewer/", title: InMoov STL parts library, accessed: 2026-11-18}
-  - {url: "https://github.com/MyRobotLab/myrobotlab", title: MyRobotLab repository, accessed: 2026-11-18}
-  - {url: "https://github.com/MyRobotLab/InMoov2", title: InMoov2 service for MyRobotLab, accessed: 2026-11-18}
-  - {url: "https://github.com/Sentience-Robotics/inmoov_urdf", title: "Sentience Robotics inmoov_urdf (community ROS 2 description)", accessed: 2026-11-18}
-  - {url: "https://makezine.com/2015/06/19/in-our-image/", title: "Make: InMoov, the life-size humanoid robot you can print at home (2015)", accessed: 2026-11-18}
 ---
 
 # InMoov

@@ -5,6 +5,7 @@ summary: 51 cm, 20-DoF kid-size humanoid from ROBOTIS on Dynamixel XM430-W350-R 
 tags: [kid-size, dynamixel, xm430, opencr, intel-nuc, robocup, ros, ros2, mujoco, commercial]
 category: humanoid
 tier: B
+drive: [legs]
 openness: partial
 maker: ROBOTIS
 year: 2017
@@ -18,16 +19,6 @@ maturity: {last_commit: 2024-12-13, stars: 165, active: false}
 use_cases: [research, competition, reinforcement-learning, locomotion, education]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://emanual.robotis.com/docs/en/platform/op3/introduction/", title: ROBOTIS e-Manual, OP3 introduction and specifications, accessed: 2026-11-18}
-  - {url: "https://emanual.robotis.com/docs/en/platform/op3/hardware/", title: ROBOTIS e-Manual, OP3 hardware data, accessed: 2026-11-18}
-  - {url: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3", title: ROBOTIS-OP3 repository (master), accessed: 2026-11-18}
-  - {url: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3/tree/jazzy-devel", title: ROBOTIS-OP3 jazzy-devel branch, accessed: 2026-11-18}
-  - {url: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3-Common", title: ROBOTIS-OP3-Common repository (description and Gazebo), accessed: 2026-11-18}
-  - {url: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP-Series-Data", title: ROBOTIS-OP-Series-Data repository, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3", title: "MuJoCo Menagerie: robotis_op3", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2304.13653", title: "Haarnoja et al.: Learning Agile Soccer Skills for a Bipedal Robot with Deep Reinforcement Learning", accessed: 2026-11-18}
-  - {url: "https://hsl.robocup.org/wp-content/uploads/2026/03/small_Blenders_FC-specs-698052b2b0901.pdf", title: "RoboCup Humanoid League team spec: Hardware specification for Robotis OP3 (2026)", accessed: 2026-11-18}
 ---
 
 # ROBOTIS OP3

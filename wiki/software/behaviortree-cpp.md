@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://github.com/BehaviorTree/BehaviorTree.CPP", title: "BehaviorTree.CPP repository, master and v3.8 branches: README, LICENSE, package.xml, CHANGELOG, CMakeLists, headers, sources, 3rdparty; issue tracker", accessed: 2026-11-24}
-  - {url: "https://www.behaviortree.dev/docs/migration", title: "BT.CPP docs: Migration from BT.CPP 3.x to 4.x", accessed: 2026-11-24}
-  - {url: "https://www.behaviortree.dev/docs/nodes-library/SequenceNode", title: "BT.CPP docs: Sequences", accessed: 2026-11-24}
-  - {url: "https://www.behaviortree.dev/docs/tutorial-basics/tutorial_02_basic_ports", title: "BT.CPP docs: Blackboard and ports", accessed: 2026-11-24}
-  - {url: "https://www.behaviortree.dev/groot", title: "Groot2 page: features, Free and PRO tiers, downloads, FAQ", accessed: 2026-11-24}
-  - {url: "https://github.com/BehaviorTree/Groot2", title: "Groot2 repository: README changelog and issue tracker (no source code)", accessed: 2026-11-24}
-  - {url: "https://github.com/BehaviorTree/Groot", title: "Groot (version 1) repository: README with deprecation notice and licence", accessed: 2026-11-24}
-  - {url: "https://github.com/BehaviorTree/BehaviorTree.ROS2", title: "BehaviorTree.ROS2 repository: README, LICENSE, package.xml, docs", accessed: 2026-11-24}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2", title: "Nav2 repository, humble and jazzy branches: nav2_behavior_tree package.xml, default BT XML, bt_navigator and BT engine sources, nav2_params.yaml", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/configuring_bt_navigator/", title: "Nav2 docs (Jazzy): Behavior-Tree Navigator configuration", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/jazzy/tutorials/plugin_tutorials/writing_new_bt_plugin/", title: "Nav2 docs (Jazzy): Writing a New Behavior Tree Plugin", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/jazzy/tutorials/general_tutorials/groot_tutorials/groot2/groot2/", title: "Nav2 docs (Jazzy): Groot2, interacting with behavior trees", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/jazzy/configuration_and_development/migration_guides/iron/Iron/", title: "Nav2 docs: Iron to Jazzy migration guide", accessed: 2026-11-24}
 ---
 
 # BehaviorTree.CPP

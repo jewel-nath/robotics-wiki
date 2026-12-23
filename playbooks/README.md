@@ -18,5 +18,4 @@ that names the skills, wiki pages and tools the stage uses, and says what "done"
 | 11 | Deployment | Production setup, updates, fleets |
 | 12 | Showing it | Documentation and videos |
 
-Playbooks are written in Phase 6. Until then, the old guides are in
-[legacy/guides/](../legacy/guides/).
+Not written yet: they are Phase 6 of [the plan](../docs/plan.md#12-roadmap), which also lists the drafts they start from.

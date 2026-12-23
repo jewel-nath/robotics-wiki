@@ -14,20 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/PointCloudLibrary/pcl", title: "PCL repository: README, LICENSE.txt, CHANGES.md, CMake options, common/memory.h, conversions.h (master)", accessed: 2026-11-23}
-  - {url: "https://pointclouds.org/downloads/", title: "PCL downloads", accessed: 2026-11-23}
-  - {url: "https://pcl.readthedocs.io/projects/tutorials/en/master/", title: "PCL tutorials", accessed: 2026-11-23}
-  - {url: "https://pcl.readthedocs.io/projects/tutorials/en/master/adding_custom_ptype.html", title: "PCL tutorial: Adding your own custom PointT type", accessed: 2026-11-23}
-  - {url: "https://github.com/PointCloudLibrary/pcl/pulls?q=is%3Apr+is%3Amerged", title: "PCL merged pull requests", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/perception_pcl", title: "perception_pcl repository: README, package.xml, CMakeLists and changelogs (jazzy and ros2 branches)", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/perception_pcl/blob/jazzy/pcl_ros/src/pcl_ros/filters/filter.cpp", title: "pcl_ros filter base class source, jazzy branch", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/perception_pcl/blob/jazzy/pcl_ros/src/pcl_ros/filters/voxel_grid.cpp", title: "pcl_ros VoxelGrid source, jazzy branch", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: distribution files (humble, jazzy, kilted, lyrical, rolling) and rosdep/base.yaml", accessed: 2026-11-23}
-  - {url: "https://packages.ubuntu.com/search?keywords=libpcl-dev&searchon=names&suite=all&section=all", title: "Ubuntu packages: libpcl-dev and pcl-tools", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html", title: "ROS 2 docs (Jazzy): Quality of Service settings", accessed: 2026-11-23}
-  - {url: "https://bugs.launchpad.net/ubuntu/+source/pcl/+bug/1771124", title: "Launchpad bug 1771124: libpcl cflags -march=native make user programs crash", accessed: 2026-11-23}
-  - {url: "https://github.com/strawlab/python-pcl", title: "python-pcl repository (archived)", accessed: 2026-11-23}
 ---
 
 # PCL (Point Cloud Library)

@@ -5,6 +5,7 @@ summary: A $50 printed four-wheel body that turns an Android phone into the robo
 tags: [smartphone, android, arduino, esp32, tt-motor, 3d-printed, tflite, imitation-learning]
 category: mobile-base
 tier: A
+drive: [skid-steer]
 openness: full
 maker: Intel Labs (Matthias Müller and Vladlen Koltun); now maintained by the OpenBot Foundation
 year: 2020
@@ -18,25 +19,6 @@ maturity: {last_commit: 2026-11-16, stars: 3671, active: true}
 use_cases: [education, research, imitation-learning, navigation, data-collection, teleop]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/ob-f/OpenBot, title: OpenBot repository README, accessed: 2026-11-17}
-  - {url: https://arxiv.org/abs/2008.10631, title: "OpenBot: Turning Smartphones into Robots (ICRA 2021)", accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body, title: OpenBot robot body overview, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body/diy, title: OpenBot DIY body and BOM, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body/diy/cad/regular_body, title: OpenBot regular body print settings, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body/diy/pcb, title: OpenBot custom PCB, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body/rtr, title: OpenBot ready-to-run vehicles, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body/compact, title: OpenBot Compact body, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body/lite, title: OpenBot Lite and education curriculum, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/body/mtv, title: OpenBot multi-terrain vehicle, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/firmware, title: OpenBot firmware, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/robot, title: OpenBot robot apps, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/tree/master/policy, title: OpenBot driving policy training, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/blob/master/LICENSE, title: OpenBot licence, accessed: 2026-11-17}
-  - {url: https://www.openbot.org/, title: openbot.org, accessed: 2026-11-17}
-  - {url: https://github.com/ob-f, title: OpenBot Foundation GitHub organisation, accessed: 2026-11-17}
-  - {url: https://arxiv.org/abs/2405.07515, title: "OpenBot-Fleet: A System for Collective Learning with Real Robots", accessed: 2026-11-17}
-  - {url: https://github.com/ob-f/OpenBot/commits/master, title: OpenBot commit history, accessed: 2026-11-17}
 ---
 
 # OpenBot

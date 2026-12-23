@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://github.com/Genesis-Embodied-AI/genesis-world", title: "Genesis World repository: README, LICENSE, pyproject.toml, RELEASE.md, solver options, examples", accessed: 2026-11-19}
-  - {url: "https://pypi.org/project/genesis-world/#history", title: "genesis-world on PyPI: release history", accessed: 2026-11-19}
-  - {url: "https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html", title: "Genesis docs: Installation", accessed: 2026-11-19}
-  - {url: "https://genesis-world.readthedocs.io/en/latest/user_guide/getting_started/hello_genesis.html", title: "Genesis docs: Hello, Genesis", accessed: 2026-11-19}
-  - {url: "https://github.com/Genesis-Embodied-AI/genesis-world/blob/v0.2.1/README.md", title: "Genesis v0.2.1 README: launch speed claim", accessed: 2026-11-19}
-  - {url: "https://placid-walkover-0cc.notion.site/genesis-performance-benchmarking", title: "Genesis team: A Detailed Performance Benchmarking Report on Genesis (January 2025)", accessed: 2026-11-19}
-  - {url: "https://stoneztao.substack.com/p/the-new-hyped-genesis-simulator-is", title: "Stone Tao: How fast is the new hyped Genesis simulator? (December 2024)", accessed: 2026-11-19}
-  - {url: "https://arxiv.org/abs/2607.13059", title: "GPUSimBench: Towards Scalable and Reliable GPU-Accelerated Simulators in Embodied AI (IROS 2026)", accessed: 2026-11-19}
 ---
 
 # Genesis

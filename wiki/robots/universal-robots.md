@@ -18,26 +18,6 @@ maturity: {last_commit: 2026-11-13, stars: 847, active: true}
 use_cases: [research, manipulation, teleop, imitation-learning, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/", title: "UR5e technical specification (updated October 2026)", accessed: 2026-11-18}
-  - {url: "https://www.universal-robots.com/media/1828033/ur5_tech_spec_web_en.pdf", title: UR5 (CB3) technical details, accessed: 2026-11-18}
-  - {url: "https://www.universal-robots.com/products/e-series/", title: Universal Robots e-Series product page, accessed: 2026-11-18}
-  - {url: "https://www.universal-robots.com/products/ur-series/", title: Universal Robots UR Series product page, accessed: 2026-11-18}
-  - {url: "https://www.universal-robots.com/products/g-series/", title: Universal Robots g-Series product page, accessed: 2026-11-18}
-  - {url: "https://www.universal-robots.com/products/faq", title: Universal Robots product FAQ, accessed: 2026-11-18}
-  - {url: "https://www.universal-robots.com/articles/ur/documentation/product-notice-cb3-end-of-sale-announcement/", title: CB3 end-of-sale announcement, accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/Universal_Robots", title: "Wikipedia: Universal Robots", accessed: 2026-11-18}
-  - {url: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver", title: Universal_Robots_ROS2_Driver README, accessed: 2026-11-18}
-  - {url: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_robot_driver/doc/features.rst", title: UR ROS 2 driver feature list, accessed: 2026-11-18}
-  - {url: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_robot_driver/doc/usage/force_torque_control.rst", title: UR ROS 2 driver force and torque control guide, accessed: 2026-11-18}
-  - {url: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_robot_driver/doc/usage/simulation.rst", title: UR ROS 2 driver simulation guide (URSim and mock hardware), accessed: 2026-11-18}
-  - {url: "https://docs.universal-robots.com/tutorials/communication-protocol-tutorials/rtde-guide.html", title: UR RTDE guide, accessed: 2026-11-18}
-  - {url: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description", title: Universal_Robots_ROS2_Description README, accessed: 2026-11-18}
-  - {url: "https://github.com/UniversalRobots/Universal_Robots_Client_Library", title: Universal_Robots_Client_Library repository, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e", title: "MuJoCo Menagerie: universal_robots_ur5e", accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://github.com/real-stanford/universal_manipulation_interface", title: Universal Manipulation Interface repository README, accessed: 2026-11-18}
-  - {url: "https://wuphilipp.github.io/gello_site/", title: GELLO project page, accessed: 2026-11-18}
 ---
 
 # Universal Robots UR3, UR5, UR10 and e-Series

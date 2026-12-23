@@ -5,6 +5,7 @@ summary: Full-size 1.8 m, 47 kg electric humanoid from Unitree with knee joints 
 tags: [humanoid, unitree, h1, h1-2, unitree-sdk2, ros2, dds, mujoco, isaac-gym, reinforcement-learning, teleoperation, commercial]
 category: humanoid
 tier: B
+drive: [legs]
 openness: software-only
 maker: Unitree Robotics
 year: 2023
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-07-02, stars: 899, active: true}
 use_cases: [research, reinforcement-learning, locomotion, teleop, imitation-learning, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.generationrobots.com/en/404154-h1-humanoid-robot.html", title: "Generation Robots: H1 humanoid robot", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/unitree-teases-new-h1-humanoid-robot/", title: "The Robot Report: Unitree teases new H1 humanoid robot (2023-08-15)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/", title: "The Robot Report: Unitree Robotics unveils G1 humanoid for $16k (2024-05-15)", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots", title: "unitree_ros: robot descriptions (h1_description, h1_2_description)", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_sdk2", title: unitree_sdk2 repository, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_ros2", title: unitree_ros2 README, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_rl_gym", title: unitree_rl_gym README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1", title: "MuJoCo Menagerie: unitree_h1", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/xr_teleoperate", title: xr_teleoperate README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2403.04436", title: "He et al., Learning Human-to-Humanoid Real-Time Whole-Body Teleoperation (H2O, 2024)", accessed: 2026-11-18}
 ---
 
 # Unitree H1 and H1-2

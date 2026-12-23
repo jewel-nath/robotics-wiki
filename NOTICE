@@ -15,12 +15,6 @@ This product includes material adapted from the projects below.
   renamed, merged into larger skills, reorganised, and rewritten and
   extended in places.
 
-- ros2-claude-code-template
-  (https://github.com/harunkurtdev/ros2-claude-code-template), Apache-2.0.
-  By harunkurtdev; its README states the Apache License 2.0. The files in
-  legacy/rules/ are adapted from its .claude/rules files, renamed,
-  reorganised and rewritten in places.
-
 - awesome-copilot (https://github.com/github/awesome-copilot), MIT.
   By GitHub and its contributors, MIT. skills/cad-freecad-scripting draws on
   its freecad-scripts skill, in our own words, with every recipe run and

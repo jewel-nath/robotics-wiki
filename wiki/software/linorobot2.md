@@ -14,12 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://github.com/linorobot/linorobot2", title: "linorobot2 repository, jazzy, lyrical and humble branches: README, LICENSE, install.bash, configs, launch files, tags, issues", accessed: 2026-11-24}
-  - {url: "https://github.com/linorobot/linorobot2_hardware", title: "linorobot2_hardware repository, jazzy and lyrical branches: README, LICENSE, platformio.ini, firmware, tags, issues", accessed: 2026-11-24}
-  - {url: "https://linorobot.github.io/linorobot2/", title: "linorobot2 documentation: overview, installation, base controller, navigation, Docker", accessed: 2026-11-24}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/navigation_plugins/", title: "Nav2 docs: Navigation Plugins (controller drivetrain support)", accessed: 2026-11-24}
 ---
 
 # linorobot2

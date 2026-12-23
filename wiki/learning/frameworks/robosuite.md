@@ -14,19 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/ARISE-Initiative/robosuite", title: "robosuite repository: README, LICENSE, setup.py, docs/changelog.md, macros, controller configs, environments, robots, renderers, tags and history", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/robosuite/", title: "PyPI: robosuite release history and 1.5.2 requirements", accessed: 2026-11-25}
-  - {url: "https://robosuite.ai/docs/installation.html", title: "robosuite docs: Installation", accessed: 2026-11-25}
-  - {url: "https://robosuite.ai/docs/overview.html", title: "robosuite docs: Overview (v1.5)", accessed: 2026-11-25}
-  - {url: "https://robosuite.ai/docs/modules/controllers.html", title: "robosuite docs: Controllers", accessed: 2026-11-25}
-  - {url: "https://robosuite.ai/docs/modules/renderers.html", title: "robosuite docs: Renderers", accessed: 2026-11-25}
-  - {url: "https://github.com/ARISE-Initiative/robosuite/issues/831", title: "robosuite issue 831: 1.5.2 from PyPI fails with current MuJoCo", accessed: 2026-11-25}
-  - {url: "https://github.com/ARISE-Initiative/robosuite/issues", title: "robosuite issues: open issue list", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/mujoco/", title: "PyPI: mujoco release history", accessed: 2026-11-25}
-  - {url: "https://robomimic.github.io/docs/introduction/installation.html", title: "robomimic docs: Installation (robosuite v1.5.1 for released datasets)", accessed: 2026-11-25}
-  - {url: "https://github.com/Lifelong-Robot-Learning/LIBERO", title: "LIBERO repository: requirements.txt", accessed: 2026-11-25}
-  - {url: "https://github.com/robocasa/robocasa", title: "RoboCasa repository: README and setup.py", accessed: 2026-11-25}
 ---
 
 # robosuite

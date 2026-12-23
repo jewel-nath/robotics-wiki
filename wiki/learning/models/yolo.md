@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/ultralytics/ultralytics", title: "Ultralytics repository: README, LICENSE, pyproject.toml, tags and docs (YOLO26, export, TensorRT, Jetson, ROS)", accessed: 2026-11-23}
-  - {url: "https://www.ultralytics.com/license", title: "Ultralytics Licensing: AGPL-3.0 and Enterprise License", accessed: 2026-11-23}
-  - {url: "https://github.com/mgonzs13/yolo_ros", title: "yolo_ros repository: README, LICENSE, package.xml files, config/yolo.yaml, tags", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: humble, jazzy, kilted, lyrical and rolling distribution.yaml (no yolo_ros entry)", accessed: 2026-11-23}
-  - {url: "https://github.com/Megvii-BaseDetection/YOLOX", title: "YOLOX repository: README, LICENSE, deployment demos", accessed: 2026-11-23}
-  - {url: "https://github.com/lyuwenyu/RT-DETR", title: "RT-DETR repository: README and LICENSE", accessed: 2026-11-23}
-  - {url: "https://github.com/roboflow/rf-detr", title: "RF-DETR repository: README licence notes and benchmark table, LICENSE", accessed: 2026-11-23}
-  - {url: "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_object_detection", title: "Isaac ROS Object Detection repository: package list", accessed: 2026-11-23}
 ---
 
 # YOLO

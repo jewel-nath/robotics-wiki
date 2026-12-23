@@ -18,22 +18,6 @@ maturity: {last_commit: 2026-11-06, stars: 277, active: true}
 use_cases: [research, manipulation, education, hri]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iiwa", title: KUKA LBR iiwa product page, accessed: 2026-11-18}
-  - {url: "https://git.phschoen.de/phschoen/lwr_server/raw/commit/1debece1117ae5d940d2f15c0647304bf45473c6/lwrserv/doc/LBRiiwa_en.pdf", title: "KUKA LBR iiwa brochure with technical data (undated KUKA PDF, copy in a third-party repository)", accessed: 2026-11-18}
-  - {url: "https://www.kuka.com/en-de/industries/health-care/kuka-medical-robotics/lbr-med", title: KUKA LBR Med product page, accessed: 2026-11-18}
-  - {url: "https://www.dlr.de/en/rm/research/robotic-systems/arms/lwr-iii/history-of-the-dlr-lwr", title: "DLR: History of the DLR LWR", accessed: 2026-11-18}
-  - {url: "https://github.com/lbr-stack/lbr_fri_ros2_stack", title: lbr_fri_ros2_stack README, accessed: 2026-11-18}
-  - {url: "https://doi.org/10.21105/joss.06138", title: "LBR-Stack: ROS 2 and Python Integration of KUKA FRI for Med and IIWA Robots (JOSS, 2024)", accessed: 2026-11-18}
-  - {url: "https://github.com/lbr-stack/lbr_fri_ros2_stack/blob/jazzy/lbr_ros2_control/doc/lbr_ros2_control.rst", title: lbr_ros2_control documentation, accessed: 2026-11-18}
-  - {url: "https://github.com/lbr-stack/lbr_fri_ros2_stack/blob/jazzy/lbr_fri_ros2_stack/doc/hardware_setup.rst", title: LBR-Stack hardware setup guide, accessed: 2026-11-18}
-  - {url: "https://github.com/lbr-stack/fri", title: "lbr-stack/fri: CMake support for KUKA's FRI client SDK", accessed: 2026-11-18}
-  - {url: "https://github.com/kroshu/kuka_drivers", title: kroshu/kuka_drivers README, accessed: 2026-11-18}
-  - {url: "https://github.com/kroshu/kuka_drivers/blob/master/doc/wiki/3_Sunrise_FRI.md", title: kuka_drivers Sunrise FRI driver guide, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kuka_iiwa_14", title: "MuJoCo Menagerie: kuka_iiwa_14", accessed: 2026-11-18}
-  - {url: "https://github.com/RobotLocomotion/models/tree/master/iiwa_description", title: Drake models repository, iiwa_description, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://manipulation.csail.mit.edu/robot.html", title: "Robotic Manipulation (MIT course notes), chapter 2: Let's get you a robot", accessed: 2026-11-18}
 ---
 
 # KUKA LBR iiwa and LBR Med

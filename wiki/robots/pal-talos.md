@@ -5,6 +5,7 @@ summary: PAL Robotics' 1.75 m, 32-DoF research humanoid with joint torque sensin
 tags: [humanoid, torque-control, ethercat, ros2, ros2-control, gazebo, mujoco, pal-robotics, research]
 category: humanoid
 tier: B
+drive: [legs]
 openness: software-only
 maker: PAL Robotics
 year: 2017
@@ -18,15 +19,6 @@ maturity: {last_commit: 2026-02-19, stars: 26, active: false}
 use_cases: [research, locomotion, manipulation, hri]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://pal-robotics.com/robots/talos/", title: "PAL Robotics: TALOS product page", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/talos-humanoid-now-available-from-pal-robotics", title: "IEEE Spectrum: TALOS humanoid now available from PAL Robotics (2017-03-07)", accessed: 2026-11-18}
-  - {url: "https://doi.org/10.1109/HUMANOIDS.2017.8246947", title: "Stasse et al.: TALOS, a new humanoid research platform targeted for industrial applications (Humanoids 2017)", accessed: 2026-11-18}
-  - {url: "https://github.com/pal-robotics/talos_robot", title: "pal-robotics talos_robot (humble-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/pal-robotics/talos_simulation", title: "pal-robotics talos_simulation (humble-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/stack-of-tasks/talos-data", title: stack-of-tasks talos-data README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos", title: "MuJoCo Menagerie: pal_talos", accessed: 2026-11-18}
-  - {url: "https://www.tu-darmstadt.de/universitaet/aktuelles_meldungen/news_archive/news_details_en_496896.en.jsp", title: "TU Darmstadt: Extraordinary employee, humanoid robot TALOS (2025-02-28)", accessed: 2026-11-18}
 ---
 
 # PAL Robotics TALOS

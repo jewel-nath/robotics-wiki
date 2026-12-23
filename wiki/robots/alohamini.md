@@ -5,6 +5,7 @@ summary: Open two-armed mobile robot with a motorised lift on three servo-driven
 tags: [mobile-manipulator, bimanual, lift, rack-and-pinion, omni-wheels, holonomic, feetech, sts3215, sts3095, lerobot, 3d-printed, low-cost, so-101, am-arm200]
 category: mobile-manipulator
 tier: A
+drive: [omni]
 openness: full
 maker: Li Yiteng and Wu Zhiyong
 year: 2025
@@ -18,21 +19,6 @@ maturity: {last_commit: 2026-12-18, stars: 1138, active: true}
 use_cases: [teleop, imitation-learning, data-collection, research, hobby]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/liyiteng/AlohaMini", title: "AlohaMini repository and README (AlohaMini2)", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini1/README.md", title: AlohaMini1 README, accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini1/docs/BOM.md", title: AlohaMini1 bill of materials, accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini1/docs/hardware_assembly.md", title: AlohaMini1 assembly guide, accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini2/docs/BOM.md", title: AlohaMini2 bill of materials, accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini2/docs/assembly_guide.md", title: "AlohaMini2 assembly guide, with photos", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini2/docs/print_guide.md", title: AlohaMini2 print guide, accessed: 2026-11-05}
-  - {url: "https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini1/simulation", title: "AlohaMini1 simulation package and URDF", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini2/urdf", title: AlohaMini2 and AlohaMini2 Pro URDFs, accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/lerobot_alohamini", title: "lerobot_alohamini, the LeRobot fork (docs, robot classes, debug scripts)", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/issues", title: AlohaMini issue tracker, accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/lerobot_alohamini/pulls", title: lerobot_alohamini pull requests, accessed: 2026-12-18}
-  - {url: "https://github.com/Minko82/xlerobot-pro/blob/main/src/xlerobot_pro/firmware_limits.py", title: "XLeRobot-Pro servo limits, quoting the STS3215 datasheet", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AlohaMini/tree/main/examples/pi0.5_openpi", title: "Pi-0.5 on AlohaMini, fine-tuning example", accessed: 2026-12-18}
 ---
 
 # AlohaMini and AlohaMini2

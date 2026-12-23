@@ -5,6 +5,7 @@ summary: A small three-omniwheel robot with a solenoid kicker, located by an ove
 tags: [omniwheel, holonomic, esp32, kicker, aruco, overhead-camera, robocup, python, education]
 category: mobile-base
 tier: A
+drive: [omni]
 openness: full
 maker: Rhoban team (LaBRI, University of Bordeaux)
 year: 2022
@@ -18,25 +19,6 @@ maturity: {last_commit: 2026-05-28, stars: 49, active: true}
 use_cases: [education, competition, navigation]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/robot-soccer-kit/robot-soccer-kit, title: Robot Soccer Kit repository README and licence, accessed: 2026-11-17}
-  - {url: https://robot-soccer-kit.github.io/, title: Robot Soccer Kit documentation, accessed: 2026-11-17}
-  - {url: https://robot-soccer-kit.github.io/hardware-robots, title: RSK robot hardware, accessed: 2026-11-17}
-  - {url: https://robot-soccer-kit.github.io/electronics, title: RSK electronics, accessed: 2026-11-17}
-  - {url: https://robot-soccer-kit.github.io/hardware-setup, title: RSK field setup hardware, accessed: 2026-11-17}
-  - {url: https://arxiv.org/abs/2510.11552, title: "Robot Soccer Kit: Omniwheel Tracked Soccer Robots for Education (ICARSC 2022)", accessed: 2026-11-17}
-  - {url: https://github.com/robot-soccer-kit/robot-soccer-kit/blob/master/firmware/src/config.h, title: RSK firmware configuration, accessed: 2026-11-17}
-  - {url: https://github.com/robot-soccer-kit/robot-soccer-kit/blob/master/rsk/constants.py, title: RSK game controller constants, accessed: 2026-11-17}
-  - {url: https://github.com/robot-soccer-kit/robot-soccer-kit/blob/master/pyproject.toml, title: RSK Python package metadata, accessed: 2026-11-17}
-  - {url: https://github.com/robot-soccer-kit/robot-soccer-kit/tree/master/electronics/rev3, title: RSK mainboard rev3 files and BOM, accessed: 2026-11-17}
-  - {url: https://pypi.org/project/robot-soccer-kit/, title: robot-soccer-kit on PyPI, accessed: 2026-11-17}
-  - {url: https://github.com/google-deepmind/mujoco_menagerie/tree/main/robot_soccer_kit, title: MuJoCo Menagerie Robot Soccer Kit model, accessed: 2026-11-17}
-  - {url: https://github.com/Rhoban/onshape-to-robot-examples/tree/master/rsk_urdf, title: Rhoban onshape-to-robot RSK URDF example, accessed: 2026-11-17}
-  - {url: https://github.com/robot-descriptions/awesome-robot-descriptions, title: awesome-robot-descriptions, accessed: 2026-11-17}
-  - {url: https://ent2d.ac-bordeaux.fr/disciplines/sti-college/2024/10/24/concours-robot-soccer-kit/2/, title: Académie de Bordeaux Robot Soccer Kit competition, accessed: 2026-11-17}
-  - {url: https://github.com/robot-soccer-kit/robot-soccer-kit/issues, title: RSK issue tracker, accessed: 2026-11-17}
-  - {url: https://robot-soccer-kit.github.io/assembly, title: RSK assembly instructions, accessed: 2026-11-17}
-  - {url: https://www.proceedings.com/64195.html, title: ICARSC 2022 proceedings listing, accessed: 2026-11-17}
 ---
 
 # Robot Soccer Kit (RSK)

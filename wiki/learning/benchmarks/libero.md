@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/Lifelong-Robot-Learning/LIBERO", title: "LIBERO repository: README, LICENSE, setup.py, requirements.txt, env_wrapper.py, eval config, history, issues", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets", title: "Hugging Face dataset card: yifengzhu-hf/LIBERO-datasets", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/libero", title: "LeRobot docs: LIBERO", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/LIBERO", title: "Hugging Face LIBERO fork (hf-libero): README, pyproject.toml, history, tag v0.1.5", accessed: 2026-11-25}
-  - {url: "https://github.com/openvla/openvla", title: "OpenVLA repository: README LIBERO section, run_libero_eval.py, libero_utils.py, regenerate_libero_dataset.py", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/libero_plus", title: "LeRobot docs: LIBERO-plus", accessed: 2026-11-25}
 ---
 
 # LIBERO

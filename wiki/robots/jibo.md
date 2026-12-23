@@ -18,14 +18,6 @@ maturity: {last_commit: , stars: , active: }
 use_cases: [companion, hri, research]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://prnewswire.com/news-releases/meet-jibo-your-new-best-friend-introducing-the-first-social-robot-for-the-home-300542856.html", title: "PR Newswire: Meet Jibo, your new best friend (2017-10-25)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/jibo-social-robot-assets-acquired-ntt-disruption/", title: "The Robot Report: Jibo social robot assets acquired by NTT Disruption (2020-03-18)", accessed: 2026-11-18}
-  - {url: "https://www.engadget.com/2019-03-04-social-robot-jibo-shutting-down-message.html", title: "Engadget: Social robot Jibo does one last dance before its servers shut down (2019-03-04)", accessed: 2026-11-18}
-  - {url: "https://www.bartneck.de/2024/01/10/jibo-is-dead-again/", title: "Christoph Bartneck: Jibo is dead (again) (2024-01-10)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/jibo-is-as-good-as-social-robots-get-but-is-that-good-enough", title: "IEEE Spectrum: Jibo is as good as social robots get. But is that good enough? (2015-12-23)", accessed: 2026-11-18}
-  - {url: "https://hri2024.jibo.media.mit.edu/", title: "MIT Media Lab: Jibo Community Social Robot Research Platform, HRI 2024 tutorial", accessed: 2026-11-18}
-  - {url: "https://github.com/transcendentsoftware-jd/JiboExperiments", title: JiboExperiments (OpenJibo) repository README and LICENSE, accessed: 2026-11-18}
 ---
 
 # Jibo

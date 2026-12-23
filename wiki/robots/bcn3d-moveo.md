@@ -18,13 +18,6 @@ maturity: {last_commit: 2016-10-03, stars: 2025, active: false}
 use_cases: [education, hobby]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/BCN3D/BCN3D-Moveo", title: BCN3D Moveo repository README and licence, accessed: 2026-11-18}
-  - {url: "https://github.com/BCN3D/BCN3D-Moveo/tree/master/BOM", title: BCN3D Moveo BOM (PDF), accessed: 2026-11-18}
-  - {url: "https://github.com/BCN3D/BCN3D-Moveo/tree/master/USER%20MANUAL", title: BCN3D Moveo user manual (PDF), accessed: 2026-11-18}
-  - {url: "https://github.com/BCN3D/BCN3D-Moveo/tree/master/FIRMWARE/Marlin_BCN3D_Moveo", title: BCN3D Moveo Marlin firmware, accessed: 2026-11-18}
-  - {url: "https://hackaday.io/project/3800-3d-printable-robot-arm", title: "Andreas Hölldorfer: 3D printable robot arm (Hackaday.io)", accessed: 2026-11-18}
-  - {url: "https://github.com/jesseweisberg/moveo_ros", title: moveo_ros community ROS packages README, accessed: 2026-11-18}
 ---
 
 # BCN3D Moveo

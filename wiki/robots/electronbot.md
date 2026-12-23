@@ -18,11 +18,6 @@ maturity: {last_commit: 2025-02-08, stars: 9609, active: false}
 use_cases: [companion, hobby, education]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/peng-zhihui/ElectronBot", title: ElectronBot repository README (Chinese) and files, accessed: 2026-11-18}
-  - {url: "https://github.com/peng-zhihui/ElectronBot/blob/main/enREADME.md", title: ElectronBot English README, accessed: 2026-11-18}
-  - {url: "https://github.com/peng-zhihui/ElectronBot/blob/main/LICENSE", title: ElectronBot LICENSE file, accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/AgiBot", title: "Wikipedia: AgiBot", accessed: 2026-11-18}
 ---
 
 # ElectronBot

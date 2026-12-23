@@ -48,6 +48,10 @@ FENCED_CODE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1[^\n]*$", re.S | re.M)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 HEADING = re.compile(r"^#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)
+SOURCES_HEADING = "\n## Sources\n"
+SOURCE_ENTRY = re.compile(r"^(\d+)\. (.*(?:\n(?!\d+\. |\n).*)*)", re.M)
+SOURCE_LINK = re.compile(r"\]\(https?://")
+CITATION = re.compile(r"(?<![\w!])\[(\d{1,2}(?:[,–-] ?\d{1,2})*)\](?![(\[:])|(?<![\w!])\[(\d{1,2})\](?=\[\d)")
 
 
 class Report:
@@ -65,8 +69,9 @@ class Report:
 
 
 def check_enum(report: Report, where: str, field: str, value, allowed: list) -> None:
-    if not is_empty(value) and value not in allowed:
-        report.error(where, "E003", f"'{field}' is '{value}'; allowed: {', '.join(map(str, allowed))}")
+    for item in value if isinstance(value, list) else [value]:
+        if not is_empty(item) and item not in allowed:
+            report.error(where, "E003", f"'{field}' is '{item}'; allowed: {', '.join(map(str, allowed))}")
 
 
 def check_date(report: Report, where: str, field: str, value) -> dt.date | None:
@@ -78,15 +83,33 @@ def check_date(report: Report, where: str, field: str, value) -> dt.date | None:
     return date
 
 
-def check_sources_field(report: Report, where: str, sources) -> None:
-    if not isinstance(sources, list) or not sources:
-        report.error(where, "E002", "'sources' needs at least one entry: {url, title, accessed}")
+def cited_numbers(text: str) -> set[int]:
+    """Every source number the text cites, as in [3], [1, 4] or [2-5]."""
+    found: set[int] = set()
+    for match in CITATION.finditer(strip_code(text)):
+        for part in (match.group(1) or match.group(2)).split(","):
+            ends = [int(number) for number in re.findall(r"\d+", part)]
+            found.update(range(ends[0], ends[-1] + 1))
+    return found
+
+
+def check_source_list(report: Report, where: str, text: str) -> None:
+    """A page ends with its one numbered list of sources, and cites only what is in it."""
+    body, heading, listed = text.partition(SOURCES_HEADING)
+    if not heading or "\n## " in listed:
+        report.error(where, "E002", "the page must end with one '## Sources' section")
         return
-    for item in sources:
-        if not isinstance(item, dict) or is_empty(item.get("url")):
-            report.error(where, "E002", "every entry in 'sources' needs a url")
-        else:
-            check_date(report, where, "sources.accessed", item.get("accessed"))
+    entries = SOURCE_ENTRY.findall(listed)
+    if [int(number) for number, _ in entries] != list(range(1, len(entries) + 1)) or not entries:
+        report.error(where, "E002", "the sources must be numbered 1, 2, 3 ... without a gap")
+        return
+    for number, entry in entries:
+        if not SOURCE_LINK.search(entry):
+            report.error(where, "E002", f"source {number} has no link")
+        if not re.search(r"\b\d{4}-\d\d-\d\d\b", entry):
+            report.error(where, "E004", f"source {number} has no date of access")
+    for number in sorted(cited_numbers(body) - set(range(1, len(entries) + 1))):
+        report.error(where, "E015", f"[{number}] is cited, but the list ends at {len(entries)}")
 
 
 def check_pages(report: Report, schema: dict) -> None:
@@ -115,7 +138,9 @@ def check_pages(report: Report, schema: dict) -> None:
             check_enum(report, where, "evidence", data.get("evidence"), schema["common"]["evidence"])
             for field, allowed in (rules.get("enums") or {}).items():
                 check_enum(report, where, field, data.get(field), allowed)
-            check_sources_field(report, where, data.get("sources"))
+            if "sources" in data:
+                report.error(where, "E002", "list the sources once, under '## Sources', not in the frontmatter")
+            check_source_list(report, where, read_text(path))
 
             verified = check_date(report, where, "last_verified", data.get("last_verified"))
             limit = stale_days.get(section, stale_days["default"])

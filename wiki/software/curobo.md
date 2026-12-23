@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/NVlabs/curobo", title: "cuRobo repository: README, LICENSE and its history, LICENSE_ASSETS, CHANGELOG, pyproject.toml, examples, tags, issues", accessed: 2026-11-25}
-  - {url: "https://nvlabs.github.io/curobo/latest/getting-started/installation.html", title: "cuRobo docs: Installation", accessed: 2026-11-25}
-  - {url: "https://nvlabs.github.io/curobo/latest/reference/benchmarks.html", title: "cuRobo docs: Benchmarks & Profiling", accessed: 2026-11-25}
-  - {url: "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_cumotion", title: "isaac_ros_cumotion repository: README, LICENSE, package.xml files, release branches", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_cumotion/index.html", title: "Isaac ROS docs: Isaac ROS cuMotion", accessed: 2026-11-25}
-  - {url: "https://github.com/nvidia-isaac/cumotion", title: "NVIDIA cuMotion repository: README, LICENSE", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
 ---
 
 # cuRobo

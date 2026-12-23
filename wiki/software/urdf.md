@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/ros/urdfdom", title: "urdfdom README: URDF versions 1.0, 1.1 and 1.2", accessed: 2026-11-18}
-  - {url: "https://github.com/ros/urdfdom/tree/jazzy/urdf_parser", title: "urdfdom parser and tools, jazzy branch (model.cpp, joint.cpp, check_urdf, urdf_to_graphviz)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Building-a-Visual-Robot-Model-with-URDF-from-Scratch.html", title: "ROS 2 docs (Jazzy): Building a visual robot model with URDF from scratch", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Adding-Physical-and-Collision-Properties-to-a-URDF-Model.html", title: "ROS 2 docs (Jazzy): Adding physical and collision properties", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/URDF/Using-Xacro-to-Clean-Up-a-URDF-File.html", title: "ROS 2 docs (Jazzy): Using xacro to clean up your code", accessed: 2026-11-18}
-  - {url: "https://github.com/ros/xacro/wiki", title: xacro wiki, accessed: 2026-11-18}
-  - {url: "https://github.com/ros/robot_state_publisher/tree/jazzy", title: "robot_state_publisher README (jazzy)", accessed: 2026-11-18}
-  - {url: "https://github.com/ros/joint_state_publisher", title: joint_state_publisher README, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Releases/Release-Lyrical-Luth.html", title: "ROS 2 Lyrical Luth release notes: URDF and robot_state_publisher", accessed: 2026-11-18}
-  - {url: "https://github.com/gazebosim/sdf_tutorials/blob/master/docs/urdf/sdf_extensions.md", title: "SDFormat extensions to URDF (the gazebo tag)", accessed: 2026-11-18}
-  - {url: "https://github.com/gazebosim/sdformat/blob/main/src/parser_urdf.cc", title: "libsdformat URDF parser source (massless link handling)", accessed: 2026-11-18}
-  - {url: "https://mujoco.readthedocs.io/en/stable/modeling.html#curdf", title: "MuJoCo documentation: URDF extensions", accessed: 2026-11-18}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files (humble, jazzy, lyrical)", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/ros2/blob/jazzy/ros2.repos", title: "ROS 2 Jazzy core repos file", accessed: 2026-11-18}
 ---
 
 # URDF and xacro

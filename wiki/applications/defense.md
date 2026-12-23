@@ -9,31 +9,6 @@ counts: {products: 32, projects: 31, ideas: 17}
 related: [espressif-esp32-s3, esp-idf, arduino, yolo, opencv, ardupilot, px4, mavros, slam-toolbox, choose-an-mcu-and-firmware-stack, choose-a-slam-system]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://www.militaryaerospace.com/defense-executive/article/16721772/army-ugv-order-marks-first-buy-of-irobot-packbot-510-unmanned-ground-vehicles", title: "Military Aerospace: US Army PackBot 510 order", accessed: 2026-11-29}
-  - {url: "https://bostondynamics.com/solutions/safety/eod/", title: "Boston Dynamics: Spot for EOD and bomb squads", accessed: 2026-11-29}
-  - {url: "https://www.reconrobotics.com/products/throwbot-2-robot/", title: "ReconRobotics: Throwbot 2", accessed: 2026-11-29}
-  - {url: "https://www.defensedaily.com/cbp-awards-anduril-363-million-for-extended-range-surveillance-towers", title: "Defense Daily: CBP awards Anduril $363M for surveillance towers (Dec 2025)", accessed: 2026-11-29}
-  - {url: "https://dsiac.dtic.mil/technical-inquiries/notable/unattended-ground-sensor-survey/", title: "DSIAC: Unattended ground sensor survey (2018)", accessed: 2026-11-29}
-  - {url: "https://www.shephardmedia.com/news/landwarfareintl/milrem-outlines-havoc-and-vector-plans-as-ukrainian-themis-numbers-set-to-double/", title: "Shephard: THeMIS numbers in Ukraine set to double", accessed: 2026-11-29}
-  - {url: "https://warontherocks.com/2026/09/ukraines-ground-robots-and-the-economics-of-survival/", title: "War on the Rocks: Ukraine's ground robots and the economics of survival (Sep 2026)", accessed: 2026-11-29}
-  - {url: "https://mwi.westpoint.edu/networked-for-war-lessons-from-ukraines-ground-robots/", title: "Modern War Institute: Networked for war, lessons from Ukraine's ground robots", accessed: 2026-11-29}
-  - {url: "https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-95904.html", title: "Swiss Federal Council: DIGGER D-250 for Ukraine (2023)", accessed: 2026-11-29}
-  - {url: "https://spectrum.ieee.org/ukraine-drones", title: "IEEE Spectrum: drones and AI for demining in Ukraine", accessed: 2026-11-29}
-  - {url: "https://www.the-monitor.org/api/assets/reports/Landmine-Monitors/LMM2025/Downloads/LM2025-press-release_EN.pdf", title: "Landmine Monitor 2025 press release", accessed: 2026-11-29}
-  - {url: "https://www.darpa.mil/news/features/sigma", title: "DARPA: SIGMA networked radiation detection", accessed: 2026-11-29}
-  - {url: "https://www.darpa.mil/news/2026/triage-finals-winners", title: "DARPA: Triage Challenge finals winners (Nov 2026)", accessed: 2026-11-29}
-  - {url: "https://www.jpl.nasa.gov/news/new-technology-can-detect-heartbeats-in-rubble/", title: "NASA JPL: FINDER detects heartbeats in rubble", accessed: 2026-11-29}
-  - {url: "https://www.ll.mit.edu/partner-us/available-technologies/monitoring-system-preventing-heat-illness", title: "MIT Lincoln Laboratory: heat injury prevention system", accessed: 2026-11-29}
-  - {url: "https://www.defenseone.com/technology/2015/12/us-marines-wont-be-using-googles-robot-dogs-because-they-fail-pretty-basic-test/124775/", title: "Defense One: US Marines shelve the LS3 robot mule (2015)", accessed: 2026-11-29}
-  - {url: "https://www.dote.osd.mil/Portals/97/pub/reports/FY2010/army/2010eibctugs.pdf", title: "DOT&E FY2010: FCS unattended ground sensors", accessed: 2026-11-29}
-  - {url: "https://www.binghamton.edu/news/story/1205/drones-could-be-used-to-detect-dangerous-butterfly-landmines-in-post-confli", title: "Binghamton University: drones to detect butterfly landmines", accessed: 2026-11-29}
-  - {url: "https://github.com/mariomlz99/MineInsight", title: "MineInsight dataset repository", accessed: 2026-11-29}
-  - {url: "https://caverescue.eu/wp-content/uploads/2026/03/ECRA-Communications-Meshtastic-1.00.pdf", title: "European Cave Rescue Association: Meshtastic for cave rescue (2026)", accessed: 2026-11-29}
-  - {url: "https://github.com/meshtastic/firmware", title: "Meshtastic firmware repository", accessed: 2026-11-29}
-  - {url: "https://oarkit.intelligentrobots.org/home/wp-content/uploads/2023/10/RoboCupRescue-RMRC-2024-Rulebook-working-draft-2023-10-15.pdf", title: "RoboCup Rescue RMRC 2024 rulebook", accessed: 2026-11-29}
-  - {url: "https://jmeditec.utm.my/index.php/jmeditec/article/download/80/64/617", title: "UTM: vital-sign and hydration wearable for soldiers (2026)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/node/863181", title: "TBS News: RUET bomb-disposal robot Hades-X-ZeroThree (2024)", accessed: 2026-11-29}
 ---
 
 # Defense and security

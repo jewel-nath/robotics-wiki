@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/NVlabs/contact_graspnet", title: "Contact-GraspNet repository: README, License.pdf, conda file, inference and estimator code, config, history, issues (issue 19)", accessed: 2026-11-25}
-  - {url: "https://github.com/elchun/contact_graspnet_pytorch", title: "contact_graspnet_pytorch (unofficial PyTorch port): README, License.pdf, conda file, history", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/cgn-pytorch/", title: "PyPI: cgn-pytorch releases and metadata, with its sebbyjp/cgn_pytorch repository", accessed: 2026-11-25}
-  - {url: "https://github.com/frankaemika/franka_ros/blob/develop/franka_description/robots/common/franka_hand.xacro", title: "franka_description: franka_hand.xacro finger joint axes", accessed: 2026-11-25}
-  - {url: "https://github.com/moveit/moveit2_tutorials", title: "moveit2_tutorials (main): MTC pick-and-place tutorial and Deep Grasps page", accessed: 2026-11-25}
-  - {url: "https://github.com/NVlabs/GraspGenX", title: "GraspGenX repository: README, LICENSE, Hugging Face checkpoint licence", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/releases/index.html", title: "Isaac ROS release notes (5.0.0 and 5.1.0)", accessed: 2026-11-25}
 ---
 
 # Contact-GraspNet

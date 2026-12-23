@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/opencv/opencv", title: "opencv repository: LICENSE, release tags 4.4.0 to 5.1.0, 4.x and 5.x branches", accessed: 2026-11-23}
-  - {url: "https://github.com/opencv/opencv/wiki/OpenCV-Change-Logs", title: "OpenCV change logs (5.1.0, 5.0-alpha licence note, 4.5.0)", accessed: 2026-11-23}
-  - {url: "https://github.com/opencv/opencv/wiki/Branches", title: "OpenCV wiki: Branches and contribution policies", accessed: 2026-11-23}
-  - {url: "https://github.com/opencv/opencv/wiki/OpenCV-4-to-5-migration", title: "OpenCV wiki: OpenCV 4 to 5 migration", accessed: 2026-11-23}
-  - {url: "https://docs.opencv.org/4.x/db/d05/tutorial_config_reference.html", title: "OpenCV configuration options reference (CUDA, DNN backends)", accessed: 2026-11-23}
-  - {url: "https://github.com/opencv/opencv_contrib", title: "opencv_contrib repository: LICENSE and module list, 4.x and 5.x branches", accessed: 2026-11-23}
-  - {url: "https://github.com/opencv/opencv-python", title: "opencv-python repository: README, LICENSE, pyproject.toml", accessed: 2026-11-23}
-  - {url: "https://pypi.org/project/opencv-python/", title: "PyPI: opencv-python release history", accessed: 2026-11-23}
-  - {url: "https://packages.ubuntu.com/search?keywords=libopencv-dev&searchon=names&suite=all&section=all", title: "Ubuntu packages: libopencv-dev in jammy, noble and resolute", accessed: 2026-11-23}
-  - {url: "https://www.ros.org/reps/rep-2000.html", title: "REP 2000: ROS 2 releases and target platforms", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/vision_opencv", title: "vision_opencv repository (cv_bridge, image_geometry), rolling branch", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: distribution files and rosdep base.yaml and python.yaml", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/How-To-Guides/Using-Python-Packages.html", title: "ROS 2 docs (Jazzy): Using Python packages with ROS 2", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/image_pipeline/blob/jazzy/camera_calibration/src/camera_calibration/calibrator.py", title: "camera_calibration calibrator.py, jazzy branch (ArUco API switch)", accessed: 2026-11-23}
 ---
 
 # OpenCV

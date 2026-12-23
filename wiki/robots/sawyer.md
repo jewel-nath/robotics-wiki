@@ -18,26 +18,6 @@ maturity: {last_commit: 2021-08-09, stars: 44, active: false}
 use_cases: [research, manipulation, reinforcement-learning, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.roboticstomorrow.com/news/2015/03/19/automate-2015--rethink-robotics-unveils-its-newest-smart-collaborative-robot-/5757/", title: "Robotics Tomorrow: Rethink Robotics unveils its newest smart, collaborative robot (2015-03-19)", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20190307192142/https://www.rethinkrobotics.com/sawyer/tech-specs/", title: "Rethink Robotics: Sawyer tech specs (archived 2019-03-07)", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20240614185427/https://www.rethinkrobotics.com/sawyer/", title: "Rethink Robotics: Sawyer BLACK Edition page (archived 2024-06-14)", accessed: 2026-11-18}
-  - {url: "https://robotsguide.com/robots/sawyer", title: "IEEE Robots guide: Sawyer", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/sawyer-black-edition-debut-rethink-robotics-new-ceo/", title: "The Robot Report: Sawyer BLACK Edition debuts (2019-10-16)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/rethink-robotics-pioneer-of-collaborative-robots-shuts-down", title: "IEEE Spectrum: Rethink Robotics, Pioneer of Collaborative Robots, Shuts Down (2018-10-04)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/rethink-robotics-cobots-get-continuing-support/", title: "The Robot Report: Rethink Robotics cobots get continuing support (2018-10-25)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/rethink-robotics-relaunches-with-cobots-amrs-mobile-manipulation/", title: "The Robot Report: Rethink Robotics relaunches with cobots, AMRs, mobile manipulation (2024-09-09)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/rethink-robotics-shuts-down-again/", title: "The Robot Report: Rethink Robotics shuts down, again (2025-09-16)", accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/intera_sdk", title: RethinkRobotics Intera SDK repository and changelog, accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/intera_sdk/issues/160", title: "Intera SDK issue 160: Support for ROS2?", accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/sawyer_robot", title: RethinkRobotics sawyer_robot repository, accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/sawyer_simulator", title: RethinkRobotics sawyer_simulator repository, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/rethink_robotics_sawyer", title: MuJoCo Menagerie rethink_robotics_sawyer, accessed: 2026-11-18}
-  - {url: "https://robosuite.ai/docs/modules/robots.html", title: robosuite robots and grippers, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1910.10897", title: "Meta-World: A Benchmark and Evaluation for Multi-Task and Meta Reinforcement Learning", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1910.11215", title: "RoboNet: Large-Scale Multi-Robot Learning", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20260315180906/https://rethinkrobotics.com/", title: "rethinkrobotics.com (archived 2026-03-15, parked domain)", accessed: 2026-11-18}
-  - {url: "https://github.com/RethinkRobotics/intera_common", title: RethinkRobotics intera_common repository, accessed: 2026-11-18}
 ---
 
 # Sawyer

@@ -8,17 +8,6 @@ options: [apt-systemd, own-debs, docker-compose, podman-quadlet, jetson-containe
 recommendation: "Native for the first robot: ROS 2 Jazzy from apt, a colcon workspace and a hand-written systemd unit; from the second robot or the first field deployment, versioned releases - Docker Engine and Compose images deployed by digest, or your own debs on small hosts - with a health-gated rollout and rollback; jetson-containers or Isaac ROS images for CUDA on Jetson; an A/B OS update tool only when a failed OS update must never strand a robot."
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical (robot_upstart, rmf_ros2, fastrtps, fastdds)", accessed: 2026-11-25}
-  - {url: "https://github.com/clearpathrobotics/robot_upstart", title: "robot_upstart tag 1.0.4 and jazzy branch: systemd unit, start and stop templates, job.py", accessed: 2026-11-25}
-  - {url: "https://docs.docker.com/subscription/desktop-license/", title: "Docker docs: Docker Desktop license agreement", accessed: 2026-11-25}
-  - {url: "https://docs.docker.com/engine/network/drivers/host/", title: "Docker docs: Host network driver (platform support, Docker Desktop limitations)", accessed: 2026-11-25}
-  - {url: "https://docs.podman.io/en/latest/markdown/podman-auto-update.1.html", title: "Podman docs: podman-auto-update(1); containers/podman LICENSE", accessed: 2026-11-25}
-  - {url: "https://github.com/canonical/snapcraft/tree/main/snapcraft/extensions", title: "snapcraft repository (main): ROS 2 Humble, Jazzy and Lyrical extensions", accessed: 2026-11-25}
-  - {url: "https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/", title: "Snapcraft docs: Manage updates", accessed: 2026-11-25}
-  - {url: "https://github.com/lopsided98/nix-ros-overlay", title: "nix-ros-overlay repository (develop): README, LICENSE", accessed: 2026-11-25}
-  - {url: "https://mender.io/pricing", title: "Mender pricing and plan comparison", accessed: 2026-11-25}
-  - {url: "https://www.balena.io/pricing", title: "balenaCloud pricing", accessed: 2026-11-25}
 ---
 
 # Choose a deployment method

@@ -5,6 +5,7 @@ summary: Open two-armed mobile robot from NYU, UC Berkeley and CUNY, with four s
 tags: [bimanual, swerve, maxswerve, lift, agilex-piper, nero, meta-quest, teleoperation, imitation-learning, slam]
 category: mobile-manipulator
 tier: B
+drive: [swerve]
 openness: partial
 maker: "New York University, UC Berkeley and CUNY"
 year: 2026
@@ -18,13 +19,6 @@ maturity: {last_commit: 2026-03-09, stars: 117, active: true}
 use_cases: [teleop, imitation-learning, data-collection, mobile-manipulation, research]
 evidence: researched
 last_verified: 2026-11-05
-sources:
-  - {url: "https://arxiv.org/abs/2602.11150", title: "YOR: Your Own Mobile Manipulator for Generalizable Robotics", accessed: 2026-11-05}
-  - {url: "https://yourownrobot.ai", title: YOR project site, accessed: 2026-11-05}
-  - {url: "https://build.yourownrobot.ai/", title: YOR build guide, accessed: 2026-11-05}
-  - {url: "https://docs.google.com/spreadsheets/d/1GDxBS6ucfL-fw-ZQtKJndYl2ijbO_JREO6FNqKc-5tE/edit?gid=0#gid=0", title: YOR parts list spreadsheet, accessed: 2026-11-05}
-  - {url: "https://github.com/YOR-robot/YOR", title: "YOR code repository, commit 2cc6dd2", accessed: 2026-11-05}
-  - {url: "https://www.revrobotics.com/rev-21-3005/", title: "REV 3 in MAXSwerve module (REV-21-3005)", accessed: 2026-11-05}
 ---
 
 # YOR

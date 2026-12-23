@@ -5,6 +5,7 @@ summary: Wheeled two-armed research humanoid from Carnegie Mellon, designed toge
 tags: [humanoid, wheeled-humanoid, bimanual, mobile-manipulator, swerve, lift, desk-column, agilex-nero, whole-body-control, geometric-fabrics, imitation-learning, wearable-data-collection, cmu, unreleased]
 category: humanoid
 tier: B
+drive: [swerve]
 openness: closed-reference
 maker: Carnegie Mellon University (Tao, Liu, Salakhutdinov and Pathak)
 year: 2026
@@ -18,9 +19,6 @@ maturity: {last_commit: , stars: , active: }
 use_cases: [research, imitation-learning, teleop, data-collection, manipulation, home]
 evidence: researched
 last_verified: 2026-11-05
-sources:
-  - {url: "https://arxiv.org/abs/2611.03648", title: "Pixel: A Co-Designed Full-Stack Robot System for Learning General-Purpose Mobile Manipulation (version 1, 2026-11-02)", accessed: 2026-11-05}
-  - {url: "https://pixel-robot.com/pixel/", title: Pixel project page and its 3D model, accessed: 2026-11-04}
 ---
 
 # Pixel (Carnegie Mellon)

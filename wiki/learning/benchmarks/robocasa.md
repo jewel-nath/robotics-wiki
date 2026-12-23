@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/robocasa/robocasa", title: "RoboCasa repository: README, LICENSE, setup.py, kitchen.py, env_utils.py, download scripts, tags, history", accessed: 2026-11-25}
-  - {url: "https://robocasa.ai/docs/build/html/benchmarking/benchmarking_overview.html", title: "RoboCasa docs: Benchmarking overview", accessed: 2026-11-25}
-  - {url: "https://robocasa.ai/docs/build/html/datasets/datasets_overview.html", title: "RoboCasa docs: Datasets overview", accessed: 2026-11-25}
-  - {url: "https://robocasa.ai/docs/build/html/datasets/using_datasets.html", title: "RoboCasa docs: Using datasets", accessed: 2026-11-25}
-  - {url: "https://robocasa.ai/leaderboard.html", title: "RoboCasa365 leaderboard", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/robocasa", title: "LeRobot docs: RoboCasa365", accessed: 2026-11-25}
 ---
 
 # RoboCasa (RoboCasa365)

@@ -5,6 +5,7 @@ summary: Stanford's 0.56 m, 30-DoF 3D-printed Dynamixel humanoid with a Jetson O
 tags: [humanoid, dynamixel, jetson, 3d-printed, reinforcement-learning, imitation-learning, mujoco, mjx, teleop, loco-manipulation]
 category: humanoid
 tier: A
+drive: [legs]
 openness: full
 maker: Stanford University (Haochen Shi, Weizhuo Wang, Shuran Song, C. Karen Liu)
 year: 2025
@@ -18,22 +19,6 @@ maturity: {last_commit: 2026-11-16, stars: 804, active: true}
 use_cases: [research, reinforcement-learning, imitation-learning, teleop, locomotion, manipulation, data-collection]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/hshi74/toddlerbot, title: "ToddlerBot repository (README, pyproject.toml, source tree)", accessed: 2026-11-17}
-  - {url: https://github.com/hshi74/toddlerbot/blob/main/CHANGELOG.md, title: ToddlerBot changelog (2.0 release), accessed: 2026-11-17}
-  - {url: https://arxiv.org/abs/2502.00893, title: "ToddlerBot paper, arXiv 2502.00893 v4", accessed: 2026-11-17}
-  - {url: https://toddlerbot.github.io/, title: ToddlerBot project website, accessed: 2026-11-17}
-  - {url: https://hshi74.github.io/toddlerbot/, title: ToddlerBot documentation, accessed: 2026-11-17}
-  - {url: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQmoxJnTnUaQ_-WAAjnchBhaX5HZ4ElUV5pXksEV6GEbeEjiie1E_BdN9XCMt6FtfBaopXoaeSOeMDg/pubhtml", title: ToddlerBot BOM (Release) spreadsheet, accessed: 2026-11-17}
-  - {url: https://hshi74.github.io/toddlerbot/hardware/03_3d_printing.html, title: ToddlerBot docs 3D printing, accessed: 2026-11-17}
-  - {url: https://hshi74.github.io/toddlerbot/hardware/02_pcb8ch.html, title: ToddlerBot docs PCB (8ch) sourcing, accessed: 2026-11-17}
-  - {url: https://hshi74.github.io/toddlerbot/hardware/04_assembly_manual.html, title: ToddlerBot docs assembly, accessed: 2026-11-17}
-  - {url: https://hshi74.github.io/toddlerbot/sections/05_tips_and_tricks.html, title: ToddlerBot docs tips and tricks, accessed: 2026-11-17}
-  - {url: https://hshi74.github.io/toddlerbot/features/03_diy_battery.html, title: ToddlerBot docs DIY battery, accessed: 2026-11-17}
-  - {url: https://arxiv.org/abs/2601.03607, title: "Locomotion Beyond Feet, arXiv 2601.03607", accessed: 2026-11-17}
-  - {url: https://cad.onshape.com/documents/565bc33af293a651f66e88d2, title: ToddlerBot Onshape document, accessed: 2026-11-17}
-  - {url: https://makerworld.com/en/models/1733983, title: ToddlerBot MakerWorld release, accessed: 2026-11-17}
-  - {url: https://github.com/hshi74/toddlerbot/issues, title: ToddlerBot GitHub issues, accessed: 2026-11-17}
 ---
 
 # ToddlerBot

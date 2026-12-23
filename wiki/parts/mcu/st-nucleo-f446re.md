@@ -17,15 +17,6 @@ datasheet: "https://www.st.com/resource/en/datasheet/stm32f446re.pdf"
 alternatives: [pjrc-teensy-4-1, espressif-esp32-s3, robotis-opencr, arduino-mega-2560, raspberry-pi-rp2040]
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html", title: "Zephyr docs: ST Nucleo F446RE", accessed: 2026-11-27}
-  - {url: "https://www.digikey.com/en/products/detail/stmicroelectronics/NUCLEO-F446RE/5347712", title: "DigiKey: STMicroelectronics NUCLEO-F446RE", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README, kilted branch", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS docs: supported hardware", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_stm32cubemx_utils", title: "micro_ros_stm32cubemx_utils README, kilted branch", accessed: 2026-11-27}
-  - {url: "https://stm32duino.github.io/dev/supported-boards/", title: "STM32duino: supported boards", accessed: 2026-11-27}
-  - {url: "https://docs.platformio.org/en/latest/boards/ststm32/nucleo_f446re.html", title: "PlatformIO docs: nucleo_f446re board", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/boards/st/nucleo_g474re/doc/index.html", title: "Zephyr docs: ST Nucleo G474RE", accessed: 2026-11-27}
 ---
 
 # ST NUCLEO-F446RE

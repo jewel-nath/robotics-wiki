@@ -18,17 +18,6 @@ maturity: {last_commit: 2026-06-22, stars: 21, active: true}
 use_cases: [hri, research, education]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://en.wikipedia.org/wiki/Pepper_(robot)", title: "Wikipedia: Pepper (robot)", accessed: 2026-11-18}
-  - {url: "https://www.pcworld.com/article/428175/1000-pepper-robots-sell-out-in-a-minute-on-launch-day.html", title: "PCWorld: 1000 Pepper robots sell out in a minute on launch day (2015-06-20)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/maxvision-buys-core-robot-assets-including-nao-pepper-aldebaran/", title: "The Robot Report: Maxvision buys core robot assets, including NAO and Pepper, from Aldebaran (2025-07-19)", accessed: 2026-11-18}
-  - {url: "https://maxtronics.com/en/pepper", title: "Maxtronics: Pepper support page", accessed: 2026-11-18}
-  - {url: "http://doc.aldebaran.com/2-5/family/pepper_technical/motors_pep.html", title: "Aldebaran Pepper developer guide: motors", accessed: 2026-11-18}
-  - {url: "http://doc.aldebaran.com/2-5/family/pepper_technical/motherboard_pep.html", title: "Aldebaran Pepper developer guide: motherboard", accessed: 2026-11-18}
-  - {url: "https://github.com/ros-naoqi/naoqi_driver2", title: naoqi_driver2 README and changelog, accessed: 2026-11-18}
-  - {url: "https://github.com/ros-naoqi/pepper_robot", title: ros-naoqi pepper_robot repository, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://www.robotlab.com/store/pepper-robot-for-research", title: "RobotLAB: Softbank Pepper Robot", accessed: 2026-11-18}
 ---
 
 # Pepper

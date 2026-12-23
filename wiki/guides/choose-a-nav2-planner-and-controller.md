@@ -8,21 +8,6 @@ options: [navfn, smac-2d, smac-hybrid, smac-lattice, theta-star, dwb, regulated-
 recommendation: "Smac 2D (or the shipped NavFn) with MPPI for a circular differential or omni base; Smac Hybrid-A* with MPPI or Regulated Pure Pursuit for a car-like or legged robot; Smac State Lattice with a footprint polygon for a non-circular base in tight spaces; Regulated Pure Pursuit when the CPU is small."
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://docs.nav2.org/jazzy/configuration_and_development/tuning_guide/", title: "Nav2 docs (Jazzy): Tuning Guide", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/jazzy/configuration_and_development/navigation_plugins/", title: "Nav2 docs (Jazzy): Navigation Plugins", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/navigation_plugins/setup_navigation_plugins/", title: "Nav2 docs (Jazzy): Setting Up Navigation Plugins", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_smac_planner", title: "nav2_smac_planner, jazzy branch: README, source and sample lattice primitives", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_mppi_controller", title: "nav2_mppi_controller, jazzy branch: README, package.xml, CMakeLists.txt and critics", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/controller_plugins/mppi_controller/configuring_mppic/", title: "Nav2 docs (Jazzy): Model Predictive Path Integral Controller", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_regulated_pure_pursuit_controller", title: "nav2_regulated_pure_pursuit_controller, jazzy branch: README and parameter handler", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_rotation_shim_controller", title: "nav2_rotation_shim_controller, jazzy branch: README and source", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_graceful_controller", title: "nav2_graceful_controller, jazzy branch: README and source", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy", title: "navigation2 jazzy branch: nav2_bringup params, planner and controller servers, default BT XML, DWB, NavFn, Theta* and docking packages", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/migration_guides/jazzy/Jazzy/", title: "Nav2 docs: Jazzy to Kilted migration guide", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/migration_guides/kilted/Kilted/", title: "Nav2 docs: Kilted to Lyrical migration guide", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2", title: "navigation2 repository: kilted, lyrical and main branches; tags 1.3.14, 1.4.2 and 1.5.3", accessed: 2026-11-24}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical", accessed: 2026-11-24}
 ---
 
 # Choose a Nav2 planner and controller

@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/ros2/rmw_zenoh", title: "rmw_zenoh README, LICENSE and package files, rolling and jazzy branches", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/rmw_zenoh/blob/rolling/docs/design.md", title: rmw_zenoh design document, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Installation/RMW-Implementations/Non-DDS-Implementations/Working-with-Zenoh.html", title: "ROS 2 docs: Working with Zenoh", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/kilted/Releases/Release-Kilted-Kaiju.html", title: "ROS 2 docs: Kilted Kaiju release notes", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/lyrical/Releases/lyrical/supported-platforms.html", title: Lyrical Luth supported platforms and middleware, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/lyrical/ROS-Framework/middleware/About-Different-Middleware-Vendors.html", title: "ROS 2 docs: Different ROS 2 middleware vendors (Lyrical)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Advanced/Improved-Dynamic-Discovery.html", title: "ROS 2 docs: Improved Dynamic Discovery", accessed: 2026-11-18}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-18}
 ---
 
 # rmw_zenoh

@@ -18,25 +18,6 @@ maturity: {last_commit: 2026-11-14, stars: 1884, active: true}
 use_cases: [companion, hri, education, hobby]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/stack-chan/stack-chan, title: Stack-chan repository README, accessed: 2026-11-17}
-  - {url: https://github.com/stack-chan/stack-chan/blob/develop/case/README.md, title: Stack-chan case v0 guide, accessed: 2026-11-17}
-  - {url: https://github.com/stack-chan/stack-chan/blob/develop/case/v1/dynamixel.md, title: Stack-chan case v1.0 (DYNAMIXEL) assembly guide, accessed: 2026-11-17}
-  - {url: https://github.com/stack-chan/stack-chan/blob/develop/schematics/README.md, title: Stack-chan schematics README, accessed: 2026-11-17}
-  - {url: https://github.com/stack-chan/stack-chan/blob/develop/firmware/README.md, title: Stack-chan firmware README, accessed: 2026-11-17}
-  - {url: https://github.com/stack-chan/stack-chan/blob/develop/firmware/docs/flashing-firmware.md, title: Stack-chan guide to building and writing programs, accessed: 2026-11-17}
-  - {url: https://github.com/stack-chan/stack-chan/blob/develop/docs/release-notes/v2.0.0.md, title: Stack-chan v2.0.0 release notes, accessed: 2026-11-17}
-  - {url: https://docs.m5stack.com/en/StackChan, title: M5Stack StackChan (K151) product documentation, accessed: 2026-11-17}
-  - {url: https://github.com/m5stack/StackChan, title: M5Stack StackChan open-source repository, accessed: 2026-11-17}
-  - {url: https://www.cnx-software.com/2026/01/13/m5stack-stackchan-is-a-cute-open-source-ai-desktop-robot/, title: "CNX Software: M5Stack StackChan is a cute open-source AI desktop robot (2026-01-13)", accessed: 2026-11-17}
-  - {url: https://www.robotshop.com/products/m5stackchan-ai-desktop-robot-esp32-s3, title: RobotShop listing for the M5StackChan AI Desktop Robot, accessed: 2026-11-17}
-  - {url: https://certification.oshwa.org/jp000017.html, title: OSHWA certification JP000017 for Stack-chan, accessed: 2026-11-17}
-  - {url: https://hackaday.io/project/181344-stack-chan-javascript-driven-super-kawaii-robot, title: Stack-chan project page on Hackaday.io, accessed: 2026-11-17}
-  - {url: https://github.com/Ar-Ray-code/rostack-chan, title: rostack-chan ROS 2 interface repository, accessed: 2026-11-17}
-  - {url: https://github.com/A-Uta/StackChan_Minimal, title: StackChan Minimal repository, accessed: 2026-11-17}
-  - {url: https://www.elektormagazine.com/articles/m5stack-stackchan-esp32-control, title: "Elektor: controlling M5Stack StackChan with ESP32 examples", accessed: 2026-11-17}
-  - {url: https://github.com/stack-chan/stack-chan/issues, title: Stack-chan issue tracker, accessed: 2026-11-17}
-  - {url: https://shop.m5stack.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot, title: M5Stack store listing for M5StackChan K151, accessed: 2026-11-17}
 ---
 
 # Stack-chan

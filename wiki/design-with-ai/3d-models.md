@@ -9,25 +9,6 @@ ways: 8
 tools: 18
 evidence: researched
 last_verified: 2026-12-23
-sources:
-  - {url: "https://arxiv.org/abs/2611.02659", title: "Parametric CAD Bench v3 (agents working in FreeCAD), abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2612.06015", title: "CADAgentBench: LLM agents on whole mechanical engineering tasks, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2605.18430", title: "Text2CAD-Bench, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2605.10865", title: "BenchCAD, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2606.11152", title: "P3D-Bench, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2605.07807", title: "Text-to-CAD Evaluation with CADTests, abstract", accessed: 2026-12-23}
-  - {url: "https://dev.classmethod.jp/en/articles/summer-project-2026-claude-code-openscad-3dprint/", title: "Classmethod: a printed hook with Claude Code and OpenSCAD (August 2026)", accessed: 2026-12-23}
-  - {url: "https://openai.com/index/accelerating-engineering-for-the-physical-world/", title: "OpenAI: Accelerating engineering for the physical world (2026-11-03)", accessed: 2026-12-23}
-  - {url: "https://3dprintingindustry.com/news/review-meshy-ai-tested-across-six-practical-3d-modelling-tests-254447/", title: "3D Printing Industry: Meshy tested in six tasks", accessed: 2026-12-23}
-  - {url: "https://vibehackers.io/blog/vibe-3d-printing", title: "Vibehackers: from prompt to plastic, a gyroid lamp", accessed: 2026-12-23}
-  - {url: "https://github.com/earthtojake/text-to-cad", title: "text-to-cad: README, skills and privacy policy", accessed: 2026-12-23}
-  - {url: "https://github.com/pzfreo/build123d-mcp", title: "build123d-mcp README", accessed: 2026-12-23}
-  - {url: "https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm", title: "Autodesk: Fusion's MCP servers", accessed: 2026-12-23}
-  - {url: "https://www.onshape.com/en/features/featurescript-mcp", title: "Onshape: FeatureScript MCP server", accessed: 2026-12-23}
-  - {url: "https://www.solidworks.com/product/solidworks-design/ai-virtual-companions", title: "SolidWorks: AI Virtual Companions", accessed: 2026-12-23}
-  - {url: "https://zoo.dev/blog/announcing-zookeeper", title: "Zoo: announcing Zookeeper", accessed: 2026-12-23}
-  - {url: "https://claude.com/resources/articles/claude-3d-builds", title: "Anthropic: Claude 3D Builds", accessed: 2026-12-23}
-  - {url: "https://github.com/openai/community-plugins", title: "OpenAI community-plugins at a90599f: Physical Engineering 0.5.0-preview.3, with its drone example", accessed: 2026-12-23}
 ---
 
 # Model parts in 3D with AI

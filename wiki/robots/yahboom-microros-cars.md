@@ -5,6 +5,7 @@ summary: Yahboom's two ESP32-S3 teaching cars, which send lidar, IMU and odometr
 tags: [yahboom, esp32-s3, micro-ros, wifi, lidar, ydlidar-t-mini-plus, orbbec-ms200, laserscan, qos, mtu, differential-drive, skid-steer, ros2-humble, kit, education]
 category: mobile-base
 tier: B
+drive: [differential, skid-steer]
 openness: closed-reference
 maker: Yahboom
 year:
@@ -18,15 +19,6 @@ maturity: {last_commit: 2026-12-11, stars: 3, active: true}
 use_cases: [education, navigation, teleop]
 evidence: researched
 last_verified: 2026-12-14
-sources:
-  - {url: "https://www.yahboom.net/study/MicroROS-V2", title: "Yahboom MicroROS V2 course: pages, and the ROS 2 code 1.0.1 and factory firmware v1.1.0 it links to", accessed: 2026-12-14}
-  - {url: "https://github.com/YahboomTechnology/MicroROS-V2-Robot-Car", title: "MicroROS-V2-Robot-Car repository: V2's lessons as PDFs", accessed: 2026-12-14}
-  - {url: "https://github.com/YahboomTechnology/Mirco-Ros-Car_VM", title: "Mirco-Ros-Car_VM repository: the ESP32 car's lessons as PDFs", accessed: 2026-12-14}
-  - {url: "https://www.yahboom.net/study/MicroROS-Board", title: "Yahboom MicroROS-Board course: pages, and the factory firmware and ROS code it links to", accessed: 2026-12-14}
-  - {url: "https://github.com/micro-ROS/rmw_microxrcedds", title: "rmw_microxrcedds, humble branch: rmw_publish.c", accessed: 2026-12-14}
-  - {url: "https://github.com/eProsima/Micro-XRCE-DDS-Client", title: "Micro-XRCE-DDS-Client, ros2 branch: CMakeLists.txt and write_access.c", accessed: 2026-12-14}
-  - {url: "https://github.com/YahboomTechnology/520-Motor", title: "Yahboom 520-Motor repository: motor parameters", accessed: 2026-11-04}
-  - {url: "https://www.robotshop.com/products/yahboom-yahboom-esp32-microros-robot-car-virtual-machine-controller-standard-version", title: "RobotShop: Yahboom ESP32 MicroROS Robot Car, Standard", accessed: 2026-12-14}
 ---
 
 # Yahboom MicroROS V2 and ESP32 MicroROS car

@@ -14,13 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/CloudCompare/CloudCompare", title: "CloudCompare repository: README, license.txt, CHANGELOG, BUILD.md, qCC command-line sources, plugin CMake options (master)", accessed: 2026-11-23}
-  - {url: "https://github.com/CloudCompare/CCCoreLib", title: "CCCoreLib repository: README, LICENSE.txt and CCTypes.h", accessed: 2026-11-23}
-  - {url: "https://www.cloudcompare.org/release/index.html", title: "CloudCompare downloads (stable and beta)", accessed: 2026-11-23}
-  - {url: "https://www.cloudcompare.org/doc/wiki/index.php/Command_line_mode", title: "CloudCompare wiki: Command line mode", accessed: 2026-11-23}
-  - {url: "https://www.cloudcompare.org/doc/wiki/index.php/Cloud-to-Cloud_Distance", title: "CloudCompare wiki: Cloud-to-Cloud distance", accessed: 2026-11-23}
-  - {url: "https://packages.ubuntu.com/search?keywords=cloudcompare&searchon=names&suite=all&section=all", title: "Ubuntu packages: cloudcompare", accessed: 2026-11-23}
 ---
 
 # CloudCompare

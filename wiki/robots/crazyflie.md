@@ -5,6 +5,7 @@ summary: Bitcraze's palm-sized open quadcopter (Crazyflie 2.1+ and 2.1 Brushless
 tags: [drone, quadcopter, nano-drone, swarm, stm32, nrf51, crazyswarm2, ros2, mujoco, bitcraze]
 category: other
 tier: B
+drive: [flying]
 openness: partial
 maker: Bitcraze AB
 year: 2014
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-11-16, stars: 1577, active: true}
 use_cases: [research, education, reinforcement-learning, navigation, hobby]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.bitcraze.io/products/crazyflie-2-1-plus/", title: "Bitcraze: Crazyflie 2.1+ product page", accessed: 2026-11-18}
-  - {url: "https://www.bitcraze.io/products/crazyflie-2-1-brushless/", title: "Bitcraze: Crazyflie 2.1 Brushless product page", accessed: 2026-11-18}
-  - {url: "https://www.bitcraze.io/products/old-products/crazyflie-2-1/", title: "Bitcraze: Crazyflie 2.1 (discontinued) product page", accessed: 2026-11-18}
-  - {url: "https://www.robotshop.com/products/bitcraze-crazyflie-21", title: "RobotShop US: Bitcraze Crazyflie 2.1+", accessed: 2026-11-18}
-  - {url: "https://github.com/bitcraze/crazyflie-firmware", title: "crazyflie-firmware repository", accessed: 2026-11-18}
-  - {url: "https://www.bitcraze.io/open-source-philosophy/", title: "Bitcraze: open source philosophy", accessed: 2026-11-18}
-  - {url: "https://github.com/IMRCLab/crazyswarm2", title: "Crazyswarm2 repository and docs", accessed: 2026-11-18}
-  - {url: "https://crazyswarm.readthedocs.io/en/latest/", title: "Crazyswarm (version 1) documentation, citing Preiss et al., ICRA 2017", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2", title: "MuJoCo Menagerie: bitcraze_crazyflie_2", accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/Crazyflie_2.0", title: "Wikipedia: Crazyflie 2.0", accessed: 2026-11-18}
 ---
 
 # Bitcraze Crazyflie 2.x

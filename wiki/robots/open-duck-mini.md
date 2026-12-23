@@ -5,6 +5,7 @@ summary: A 42 cm, 3D-printed biped in the style of Disney's BD-X droid, with Ons
 tags: [biped, bd-x, feetech, sts3215, 3d-printed, reinforcement-learning, sim-to-real, mujoco, onshape, raspberry-pi]
 category: legged
 tier: A
+drive: [legs]
 openness: full
 maker: Antoine Pirrone and contributors
 year: 2024
@@ -18,24 +19,6 @@ maturity: {last_commit: 2026-01-31, stars: 4753, active: false}
 use_cases: [reinforcement-learning, locomotion, hobby]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: "https://github.com/apirrone/Open_Duck_Mini", title: "Open_Duck_Mini repository README (v2 branch)", accessed: 2026-11-17}
-  - {url: "https://docs.google.com/spreadsheets/d/1gq4iWWHEJVgAA_eemkTEsshXqrYlFxXAPwO515KpCJc/edit?usp=sharing", title: "Open Duck Mini v2 bill of materials (Google Sheet)", accessed: 2026-11-17}
-  - {url: "https://cad.onshape.com/documents/64074dfcfa379b37d8a47762/w/3650ab4221e215a4f65eb7fe/e/0505c262d882183a25049d05", title: "Open Duck Mini v2 Onshape document", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_Mini/blob/v2/docs/print_guide.md", title: "Open Duck Mini print guide", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_Mini/blob/v2/docs/assembly_guide.md", title: "Open Duck Mini assembly guide", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_Mini/blob/v2/docs/configure_motors.md", title: "Open Duck Mini motor configuration guide", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_Mini/blob/v2/docs/sim2real.md", title: "Open Duck Mini sim2real notes", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_Mini_Runtime/tree/v2", title: "Open_Duck_Mini_Runtime repository (v2 branch)", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_Playground", title: "Open_Duck_Playground repository", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_reference_motion_generator", title: "Open Duck reference motion generator", accessed: 2026-11-17}
-  - {url: "https://arxiv.org/abs/2501.05204", title: "Grandia et al., Design and Control of a Bipedal Robotic Character (RSS 2024)", accessed: 2026-11-17}
-  - {url: "https://github.com/rimim/AWD", title: "rimim/AWD repository README and LICENSE", accessed: 2026-11-17}
-  - {url: "https://tnkr.ai/explore/docs/open-duck-mini/open-duck-mini-v2", title: "Tnkr Open Duck Mini v2 build guide and kit", accessed: 2026-11-17}
-  - {url: "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=2&format=csvdata", title: "ECB euro reference rate, USD", accessed: 2026-11-17}
-  - {url: "https://hackaday.com/2025/04/05/disneys-bipedal-bdx-series-droid-gets-the-diy-treatment", title: "Hackaday, Disney's bipedal BDX-series droid gets the DIY treatment", accessed: 2026-11-17}
-  - {url: "https://github.com/apirrone/Open_Duck_Mini/issues", title: "Open_Duck_Mini issue tracker", accessed: 2026-11-17}
-  - {url: "https://techcrunch.com/2026/08/27/hugging-face-is-selling-a-cute-399-open-source-duck-robot-microduck/", title: "TechCrunch, Hugging Face is selling a 399 USD open-source duck robot", accessed: 2026-11-17}
 ---
 
 # Open Duck Mini v2

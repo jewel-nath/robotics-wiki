@@ -5,6 +5,7 @@ summary: 9 kg quadruped from MIT's Biomimetic Robotics Lab built on low-cost, ba
 tags: [quadruped, mini-cheetah, mit, proprioceptive-actuator, planetary-gearbox, motor-driver, mpc, whole-body-control, backflip, cheetah-software]
 category: legged
 tier: B
+drive: [legs]
 openness: partial
 maker: MIT Biomimetic Robotics Lab
 year: 2019
@@ -18,17 +19,6 @@ maturity: {last_commit: 2019-11-21, stars: 3336, active: false}
 use_cases: [research, locomotion, reinforcement-learning]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://news.mit.edu/2019/mit-mini-cheetah-first-four-legged-robot-to-backflip-0304", title: "MIT News: Mini cheetah is the first four-legged robot to do a backflip (2019-03-04)", accessed: 2026-11-18}
-  - {url: "https://ieeexplore.ieee.org/document/8793865", title: "Katz, Di Carlo, Kim: Mini Cheetah: A Platform for Pushing the Limits of Dynamic Quadruped Control (ICRA 2019)", accessed: 2026-11-18}
-  - {url: "https://dspace.mit.edu/handle/1721.1/118671", title: "Katz: A low cost modular actuator for dynamic robots (MIT S.M. thesis, 2018)", accessed: 2026-11-18}
-  - {url: "https://dspace.mit.edu/handle/1721.1/119863", title: "Wensing et al.: Proprioceptive Actuator Design in the MIT Cheetah (IEEE T-RO, 2017)", accessed: 2026-11-18}
-  - {url: "https://github.com/mit-biomimetics/Cheetah-Software", title: Cheetah-Software repository, accessed: 2026-11-18}
-  - {url: "https://github.com/bgkatz/3phase_integrated", title: "bgkatz/3phase_integrated: motor driver hardware", accessed: 2026-11-18}
-  - {url: "https://github.com/bgkatz/motorcontrol", title: "bgkatz/motorcontrol: motor driver firmware", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1909.06586", title: Highly Dynamic Quadruped Locomotion via Whole-Body Impulse Control and Model Predictive Control, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2205.02824", title: Rapid Locomotion via Reinforcement Learning, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
 ---
 
 # MIT Mini Cheetah

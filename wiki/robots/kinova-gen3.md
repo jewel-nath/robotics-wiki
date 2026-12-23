@@ -18,19 +18,6 @@ maturity: {last_commit: 2026-09-18, stars: 135, active: true}
 use_cases: [research, manipulation, imitation-learning, teleop, education, hri]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf", title: Kinova Gen3 technical specifications one-pager (2026), accessed: 2026-11-18}
-  - {url: "https://store.clearpathrobotics.com/products/kinova-gen-3", title: Clearpath Robotics store, Kinova Gen3 page, accessed: 2026-11-18}
-  - {url: "https://store.clearpathrobotics.com/products/gen3-lite", title: Clearpath Robotics store, Kinova Gen3 lite page, accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/rbr50-company/kinovas-gen3-family-of-robotic-arms-supports-research-efforts-and-spurs-commercial-development/", title: "The Robot Report (RBR50): Kinova's Gen3 family of robotic arms", accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/Kinova", title: "Wikipedia: Kinova", accessed: 2026-11-18}
-  - {url: "https://github.com/Kinovarobotics/ros2_kortex", title: ros2_kortex README, accessed: 2026-11-18}
-  - {url: "https://github.com/Kinovarobotics/kortex", title: Kinova Kortex API repository, accessed: 2026-11-18}
-  - {url: "https://github.com/Kinovarobotics/kinova-ros", title: "kinova-ros (Gen2: JACO, JACO2, MICO) README", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3", title: "MuJoCo Menagerie: kinova_gen3", accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2502.13142", title: Pre-training Auto-regressive Robotic Models with 4D Representations, accessed: 2026-11-18}
-  - {url: "https://www.kinovarobotics.com/product/gen3-lite-robots", title: "Kinova Gen3 lite product page (title only readable)", accessed: 2026-11-18}
 ---
 
 # Kinova Gen3, Gen3 lite and Gen2

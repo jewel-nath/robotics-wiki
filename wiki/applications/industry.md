@@ -9,31 +9,6 @@ counts: {products: 21, projects: 13, ideas: 14}
 related: [so-101, lerobot, agilex-piper, yolo, opencv, espressif-esp32-s3, esp-idf, choose-an-mcu-and-firmware-stack, choose-a-robot-learning-policy]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://ieomsociety.org/proceedings/bangladesh2025/288.pdf", title: "KUET, IEOM 2025: sewing defects and efficiency before and after SOPs", accessed: 2026-11-29}
-  - {url: "https://www.banglajol.info/index.php/MuMCJ/article/view/82869/54351", title: "Mugda Medical College Journal: musculoskeletal disorders in garment workers (2025)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/bangladesh/over-27000-fires-2025-75-day-average-fire-service-report-1357271", title: "TBS: over 27,000 fires in 2025, Fire Service report", accessed: 2026-11-29}
-  - {url: "https://rsc-bd.org/wp-content/uploads/2025/10/Monthly-Report-August-2025.pdf", title: "RMG Sustainability Council: monthly report, August 2025", accessed: 2026-11-29}
-  - {url: "https://thefinancialexpress.com.bd/national/workplace-deaths-soar-in-2025-as-safety-situation-worsens", title: "Financial Express: workplace deaths in 2025", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/bangladesh/shipbreaking-deaths-fall-sharply-2025-accidents-remain-widespread-bils-1316651", title: "TBS: ship-breaking accidents in 2025 (BILS)", accessed: 2026-11-29}
-  - {url: "https://gcaptain.com/nine-workers-killed-at-hong-kong-convention-certified-shipbreaking-yard-in-bangladesh", title: "gCaptain: nine workers killed at a certified ship-breaking yard (2026)", accessed: 2026-11-29}
-  - {url: "https://www.dhakatribune.com/bangladesh/nation/23769/boiler-blast-kills-13-workers-in-gazipur-factory", title: "Dhaka Tribune: boiler blast kills 13 in Gazipur (2017)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/node/1477596", title: "TBS: official review of the Savar tannery estate (2026)", accessed: 2026-11-29}
-  - {url: "https://www.unicef.org/bangladesh/en/stories/i-forget-lot-things-while-im-studying-lead-poisoning-wreaks-havoc-childrens-lives", title: "UNICEF: lead poisoning and children in Bangladesh", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/economy/rmg/automation-rmg-sector-led-3058-decline-workforce-study-1024546", title: "TBS: automation cut the RMG workforce by 30.58%", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/business/news/female-workforce-garment-industry-slips-53-3771696", title: "Daily Star: female share of the garment workforce slips to 53% (BIDS)", accessed: 2026-11-29}
-  - {url: "https://futurestartup.com/?p=49314", title: "Future Startup: Cloth Scanner for cut-panel inspection", accessed: 2026-11-29}
-  - {url: "https://www.context.news/?p=95286", title: "Context: Nidle and AI on Bangladesh's garment lines (2025)", accessed: 2026-11-29}
-  - {url: "https://theaiinsider.tech/2025/08/14/softwear-automation-secures-20-million-in-series-b1-funding-round-led-by-bestseller/", title: "AI Insider: SoftWear Automation raises $20M (2025)", accessed: 2026-11-29}
-  - {url: "https://www.ufactory.cc/lite-6-collaborative-robot/", title: "UFACTORY: Lite 6 collaborative robot", accessed: 2026-11-29}
-  - {url: "https://www.mercomindia.com/robotic-cleaning-cuts-om-costs-by-40-boosts-solar-generation-by-up-to-15-interview", title: "Mercom: TAYPRO robotic panel cleaning interview", accessed: 2026-11-29}
-  - {url: "https://solshare.com/wp-content/uploads/2025/08/SOLshare-2025-Company-Profile.pdf", title: "SOLshare company profile 2025", accessed: 2026-11-29}
-  - {url: "https://thefinancialexpress.com.bd/trade/bangladeshi-startup-threadbridge-wins-global-change-award-for-fabric-defect-detection", title: "Financial Express: threadBridge wins the Global Change Award (2026)", accessed: 2026-11-29}
-  - {url: "https://data.mendeley.com/datasets/z49cc7zvfc", title: "Mendeley Data: BDFD9 knit fabric defect dataset", accessed: 2026-11-29}
-  - {url: "https://arxiv.org/abs/2608.14727", title: "arXiv: two-stage edge fabric inspection for small mills (2026)", accessed: 2026-11-29}
-  - {url: "https://github.com/TheRobotStudio/SO-ARM100", title: "SO-ARM100 repository", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/economy/naogaon-husking-mills-losing-ground-auto-rice-mills-322750", title: "TBS: Naogaon husking mills lose ground to auto rice mills", accessed: 2026-11-29}
-  - {url: "https://bgmea.com.bd/page/Textile_Talent_Hunt_Season_9_Grand_Finale_Showcases_Innovation_and_Youth_Research", title: "BGMEA: Textile Talent Hunt Season 9 grand finale", accessed: 2026-11-29}
 ---
 
 # Industry and manufacturing

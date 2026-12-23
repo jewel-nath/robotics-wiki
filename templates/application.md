@@ -9,7 +9,6 @@ counts: {products: , projects: , ideas: }
 related: []        # slugs of robots, parts, tools and guides the ideas build on
 evidence:          # researched
 last_verified:
-sources: []        # - {url: , title: , accessed: }
 ---
 
 # <Application area>
@@ -74,3 +73,7 @@ Price the parts list before buying. -->
 <!-- Topics judges have seen many times, and the twists that made winning entries stand out. -->
 
 ## Sources
+
+<!-- The page's only list of sources. Cite an entry in the text as [1] or [2][5], and link and date every entry. -->
+
+1. [<title>](https://example.org/page), accessed YYYY-MM-DD

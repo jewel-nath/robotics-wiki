@@ -5,6 +5,7 @@ summary: Low-cost two-armed household robot with two SO-101 arms and a two-servo
 tags: [mobile-manipulator, bimanual, ikea-raskog, so-101, lekiwi, omni-wheels, differential-drive, mecanum, feetech, sts3215, odrive, hub-motor, lerobot, low-cost, household]
 category: mobile-manipulator
 tier: A
+drive: [differential, omni, mecanum]
 openness: full
 maker: Gaotian (Vector) Wang and contributors
 year: 2025
@@ -18,23 +19,6 @@ maturity: {last_commit: 2026-12-08, stars: 5979, active: true}
 use_cases: [teleop, imitation-learning, data-collection, education, research, hobby]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/Vector-Wangel/XLeRobot", title: XLeRobot repository and README, accessed: 2026-12-18}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/blob/b017b5e6354b/docs/en/source/index.md", title: "XLeRobot docs, home page of October 2026", accessed: 2026-10-22}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/blob/main/docs/en/source/hardware/hardware_intro/index.md", title: "XLeRobot docs, hardware intro (0.3)", accessed: 2026-12-18}
-  - {url: "https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/material.html", title: "XLeRobot docs, bill of materials (0.3)", accessed: 2026-12-18}
-  - {url: "https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/assemble.html", title: "XLeRobot docs, assembly (0.3)", accessed: 2026-12-18}
-  - {url: "https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/assemble_2wheel.html", title: "XLeRobot docs, dual-wheel assembly (0.4)", accessed: 2026-12-18}
-  - {url: "https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/3d.html", title: "XLeRobot docs, 3D printing", accessed: 2026-12-18}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/tree/main/software", title: "XLeRobot software: robot classes, LeRobot plugins, examples", accessed: 2026-12-18}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/tree/main/software/examples/odrive", title: "XLeRobot ODrive guide and controller scripts", accessed: 2026-12-18}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/tree/main/simulation", title: XLeRobot simulation models, accessed: 2026-12-18}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/issues", title: XLeRobot issues and pull requests, accessed: 2026-12-18}
-  - {url: "https://arxiv.org/abs/2603.09051", title: "Shaw et al.: Cutting the Cord (the XLeRobot-Pro paper), version 2", accessed: 2026-12-18}
-  - {url: "https://github.com/Minko82/xlerobot-pro", title: "XLeRobot-Pro repository", accessed: 2026-12-18}
-  - {url: "https://www.ikea.com/us/en/p/raskog-utility-cart-black-40582181/", title: "IKEA: RÅSKOG utility cart", accessed: 2026-12-18}
-  - {url: "https://www.ankersolix.com/products/c300-dc", title: "Anker: SOLIX C300 DC power station", accessed: 2026-12-18}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/blob/main/docs/community_usecases/data.json", title: "XLeRobot community papers and projects", accessed: 2026-12-18}
 ---
 
 # XLeRobot

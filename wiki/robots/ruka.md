@@ -18,19 +18,6 @@ maturity: {last_commit: 2025-08-11, stars: 202, active: false}
 use_cases: [research, teleop, reinforcement-learning, manipulation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/ruka-hand/RUKA", title: RUKA repository README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2504.13165", title: "RUKA: Rethinking the Design of Humanoid Hands with Learning", accessed: 2026-11-18}
-  - {url: "https://ruka-hand.github.io", title: RUKA project page, accessed: 2026-11-18}
-  - {url: "https://ruka.gitbook.io/instructions", title: RUKA hardware instructions, introduction, accessed: 2026-11-18}
-  - {url: "https://docs.google.com/spreadsheets/d/1bi4XM1knMoRTz975P-abTXNx2L5BT7-KNwVOGFRxrvw/edit?gid=1155455594", title: RUKA single-hand bill of materials (sheet), accessed: 2026-11-18}
-  - {url: "https://ruka.gitbook.io/instructions/hardware/bill-of-materials", title: RUKA bill of materials and tools page, accessed: 2026-11-18}
-  - {url: "https://ruka.gitbook.io/instructions/hardware/3d-print-parts", title: RUKA 3D print parts, accessed: 2026-11-18}
-  - {url: "https://ruka.gitbook.io/instructions/hardware/power-supply-and-wiring-harness-assembly", title: RUKA power supply and wiring harness assembly, accessed: 2026-11-18}
-  - {url: "https://ruka.gitbook.io/instructions/hardware/robot-arm-mounts", title: RUKA robot arm mounts, accessed: 2026-11-18}
-  - {url: "https://cad.onshape.com/documents/6be13b87a3aad01bd61ef6ab/w/86f8cbb4c7b89f36daabaded/e/5b18eb8a388f7b1857d3fdb3", title: RUKA Onshape CAD, accessed: 2026-11-18}
-  - {url: "https://github.com/ruka-hand/RUKA/blob/main/LICENSE", title: RUKA licence file, accessed: 2026-11-18}
-  - {url: "https://osf.io/hwajz/", title: RUKA controller checkpoints and data (OSF), accessed: 2026-11-18}
 ---
 
 # RUKA

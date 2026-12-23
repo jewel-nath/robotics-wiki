@@ -5,6 +5,7 @@ summary: Two-armed wheeled home robot sold assembled for $1,688, with both arms 
 tags: [mobile-manipulator, bimanual, lifting-column, desk-column, differential-drive, feetech, sts3215, sts3250, sts3095, servo-protection, webrtc, lerobot, home-robot]
 category: mobile-manipulator
 tier: B
+drive: [differential]
 openness: software-only
 maker: Nori Robotics
 year: 2026
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-12-01, stars: 5, active: true}
 use_cases: [teleop, data-collection, imitation-learning, home]
 evidence: researched
 last_verified: 2026-11-05
-sources:
-  - {url: "https://arxiv.org/abs/2605.16537", title: "Nori A3: A Bimanual Mobile Manipulator at the Appliance Price Point (version 2, 2026-08-22)", accessed: 2026-11-05}
-  - {url: "https://arxiv.org/abs/2605.16537v1", title: "Nori Bot: A Sub-$1,000 Floor-to-Counter Mobile Manipulator (version 1, 2026-05-15)", accessed: 2026-11-05}
-  - {url: "https://github.com/Nori-Robotics/nori_description", title: "nori_description: A3 robot model 0.2.0, commit b00c80b", accessed: 2026-12-23}
-  - {url: "https://github.com/Nori-Robotics/nori-printables", title: "nori-printables: printable A3 parts", accessed: 2026-11-05}
-  - {url: "https://github.com/Nori-Robotics/Nori-Protocol", title: "Nori-Protocol: schemas and example messages, commit b779005", accessed: 2026-11-05}
-  - {url: "https://github.com/Nori-Robotics/nori-sdk-py", title: "nori-sdk-py: Python SDK 1.1.0, commit be990c3", accessed: 2026-11-05}
-  - {url: "https://github.com/Nori-Robotics/Nori-Lab", title: "Nori-Lab: laptop app and source of the docs", accessed: 2026-11-05}
-  - {url: "https://docs.norirobotics.com/guide/a3", title: "Nori docs: A3 and the guide pages", accessed: 2026-11-05}
-  - {url: "https://www.norirobotics.com", title: Nori Robotics site, accessed: 2026-11-05}
-  - {url: "https://github.com/Nori-Robotics/feetech-motorlab", title: "feetech-motorlab: servo bench", accessed: 2026-11-05}
 ---
 
 # Nori A3

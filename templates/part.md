@@ -15,7 +15,6 @@ datasheet:
 alternatives: []
 evidence:          # built | researched | vendor-claim
 last_verified:
-sources: []        # - {url: , title: , accessed: }
 ---
 
 # <Part name>
@@ -40,3 +39,7 @@ sources: []        # - {url: , title: , accessed: }
 <!-- When to pick something else, linking to their pages. -->
 
 ## Sources
+
+<!-- The page's only list of sources. Cite an entry in the text as [1] or [2][5], and link and date every entry. -->
+
+1. [<title>](https://example.org/page), accessed YYYY-MM-DD

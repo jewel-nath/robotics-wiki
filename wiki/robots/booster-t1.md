@@ -5,6 +5,7 @@ summary: 1.18 m, 30 kg research humanoid from Booster Robotics with 23 DoF, Jets
 tags: [humanoid, booster, t1, robocup, booster-gym, isaac-gym, isaac-lab, mujoco, webots, reinforcement-learning, ros2, commercial]
 category: humanoid
 tier: B
+drive: [legs]
 openness: software-only
 maker: Booster Robotics
 year:
@@ -18,17 +19,6 @@ maturity: {last_commit: 2025-12-23, stars: 308, active: false}
 use_cases: [research, reinforcement-learning, locomotion, competition]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://docs.booster.tech/docs/product-manual/t1/getting-started/specifications", title: "Booster docs: T1 Specifications", accessed: 2026-11-18}
-  - {url: "https://www.robotshop.com/products/booster-t1-humanoid-robot-standard", title: "RobotShop: Booster T1 Humanoid Robot (Standard)", accessed: 2026-11-18}
-  - {url: "https://github.com/BoosterRobotics/booster_gym", title: booster_gym README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2506.15132", title: "Wang et al., Booster Gym: An End-to-End Reinforcement Learning Framework for Humanoid Robot Locomotion (2025)", accessed: 2026-11-18}
-  - {url: "https://github.com/BoosterRobotics/booster_robotics_sdk", title: booster_robotics_sdk README, accessed: 2026-11-18}
-  - {url: "https://github.com/BoosterRobotics/booster_robotics_sdk_ros2", title: booster_robotics_sdk_ros2 README, accessed: 2026-11-18}
-  - {url: "https://github.com/BoosterRobotics/booster_assets", title: booster_assets README, accessed: 2026-11-18}
-  - {url: "https://github.com/BoosterRobotics/booster_train", title: booster_train README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1", title: "MuJoCo Menagerie: booster_t1", accessed: 2026-11-18}
-  - {url: "https://news.cgtn.com/news/2025-07-23/Two-Chinese-teams-sweep-1-2-in-adult-size-at-Robo-Cup-Humanoid-League-1FeWW0KezmM/share_amp.html", title: "CGTN: Two Chinese teams sweep 1-2 in adult size at RoboCup Humanoid League (2025-07-23)", accessed: 2026-11-18}
 ---
 
 # Booster T1

@@ -5,6 +5,7 @@ summary: Pollen Robotics' research humanoid torso with two 7-DoF arms built from
 tags: [humanoid, torso, mobile-manipulator, orbita, parallel-actuator, ros2, lerobot, vr-teleoperation, pollen-robotics, hugging-face, gazebo, mujoco]
 category: humanoid
 tier: B
+drive: [omni]
 openness: software-only
 maker: Pollen Robotics (part of Hugging Face since 2025)
 year: 2020
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-04-07, stars: 25, active: false}
 use_cases: [research, teleop, imitation-learning, manipulation, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.pollen-robotics.com/reachy/", title: Pollen Robotics Reachy 2 product page, accessed: 2026-11-18}
-  - {url: "https://docs.pollen-robotics.com/hardware-guide/specifications/general/", title: "Reachy 2 docs: general specifications", accessed: 2026-11-18}
-  - {url: "https://docs.pollen-robotics.com/hardware-guide/specifications/mobile-base/", title: "Reachy 2 docs: mobile base specifications", accessed: 2026-11-18}
-  - {url: "https://github.com/pollen-robotics/reachy2_core", title: reachy2_core ROS 2 workspace README, accessed: 2026-11-18}
-  - {url: "https://github.com/pollen-robotics/reachy2-sdk", title: reachy2-sdk Python SDK README, accessed: 2026-11-18}
-  - {url: "https://huggingface.co/docs/lerobot/reachy2", title: "LeRobot docs: Reachy 2", accessed: 2026-11-18}
-  - {url: "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition", title: "Hugging Face blog: acquisition of Pollen Robotics (2025-04-14)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/pollen-robotics-debuts-reachy-2-humanoid-at-ces-2025/", title: "The Robot Report: Pollen Robotics debuts Reachy 2 humanoid at CES 2025 (2025-01-08)", accessed: 2026-11-18}
-  - {url: "https://www.engadget.com/2020/01/05/reachy-is-an-expressive-open-source-robot/", title: "Engadget: Reachy is an expressive, open-source robot (2020-01-05)", accessed: 2026-11-18}
-  - {url: "https://forum.pollen-robotics.com/t/3d-cad-models-release/90", title: "Pollen forum: 3D CAD models release (2020-07-07)", accessed: 2026-11-18}
 ---
 
 # Reachy and Reachy 2

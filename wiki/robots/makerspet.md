@@ -5,6 +5,7 @@ summary: Round two-wheeled ROS 2 robots on the open Kaia.ai platform, 124 to 300
 tags: [kaia-ai, esp32, micro-ros, wifi, lidar, ld14p, n20, differential-drive, ros2, nav2, cartographer, kit, education]
 category: mobile-base
 tier: B
+drive: [differential]
 openness: partial
 maker: Makerspet (Kaia.ai)
 year: 2023
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-08-17, stars: 9, active: true}
 use_cases: [education, hobby, navigation]
 evidence: researched
 last_verified: 2026-12-14
-sources:
-  - {url: "https://github.com/kaiaai/firmware", title: "Kaia.ai ESP32 firmware, iron branch, v0.8.6-iron", accessed: 2026-12-14}
-  - {url: "https://github.com/kaiaai/kaiaai_telemetry", title: "kaiaai_telemetry, the PC node, iron branch", accessed: 2026-12-14}
-  - {url: "https://github.com/makerspet/makerspet_mini", title: "makerspet_mini robot package, jazzy branch", accessed: 2026-12-14}
-  - {url: "https://github.com/makerspet/store", title: "Makerspet boards: schematics, board configs, STEP files", accessed: 2026-12-14}
-  - {url: "https://github.com/kaiaai/LDS", title: "Kaia.ai LDS lidar library, v0.6.5", accessed: 2026-12-14}
-  - {url: "https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/", title: "Makerspet shop: 120 mm robot build pack", accessed: 2026-12-14}
-  - {url: "https://makerspet.com/blog/bld-120mm-pack/", title: "Makerspet blog: build and troubleshooting post (2025-02-11)", accessed: 2026-12-14}
-  - {url: "https://github.com/makerspet/makerspet_loki", title: "makerspet_loki robot package, iron branch", accessed: 2026-12-14}
-  - {url: "https://github.com/makerspet/makerspet_fido", title: "makerspet_fido robot package, iron branch", accessed: 2026-12-14}
-  - {url: "https://github.com/makerspet/makerspet_snoopy", title: "makerspet_snoopy robot package, iron branch", accessed: 2026-12-14}
 ---
 
 # Makerspet Mini, Loki, Fido and Snoopy

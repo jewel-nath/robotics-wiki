@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/google-research/robotics_transformer", title: "robotics_transformer repository: README, LICENSE, requirements.txt, .gitattributes, archive banner, issues", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2212.06817", title: "Brohan et al., RT-1: Robotics Transformer for Real-World Control at Scale (arXiv, v2 2023-08-11)", accessed: 2026-11-25}
-  - {url: "https://robotics-transformer1.github.io/", title: "RT-1 project page", accessed: 2026-11-25}
-  - {url: "https://github.com/google-deepmind/open_x_embodiment", title: "Open X-Embodiment repository: README (RT-1-X checkpoints, licences), colabs, models/rt1.py", accessed: 2026-11-25}
-  - {url: "https://github.com/simpler-env/SimplerEnv", title: "SimplerEnv repository: README (RT-1 and RT-1-X checkpoints, TensorFlow 2.15)", accessed: 2026-11-25}
-  - {url: "https://www.tensorflow.org/datasets/catalog/fractal20220817_data", title: "TensorFlow Datasets: fractal20220817_data (the RT-1 dataset)", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/tree/main/src/lerobot/policies", title: "LeRobot policies folder (no RT-1 policy)", accessed: 2026-11-25}
 ---
 
 # RT-1 (Robotics Transformer 1)

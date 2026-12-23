@@ -5,6 +5,7 @@ summary: A palm-sized ESP32 quadruped with eight MG90S servos and an OLED face, 
 tags: [quadruped, esp32, mg90s, hobby-servo, oled-face, 3d-printed, arduino, wifi, beginner]
 category: legged
 tier: A
+drive: [legs]
 openness: full
 maker: Dorian Todd
 year: 2026
@@ -18,23 +19,6 @@ maturity: {last_commit: 2026-11-08, stars: 5086, active: true}
 use_cases: [hobby, education, companion]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/dorianborian/sesame-robot, title: Sesame Robot Project repository README, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/blob/main/hardware/bom/README.md, title: Sesame bill of materials, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md, title: Sesame build guide, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/blob/main/docs/wiring-guide/README.md, title: Sesame wiring guide, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/blob/main/hardware/pcb/README.md, title: Sesame Distro Board (PCB) README, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/blob/main/hardware/printing/README.md, title: Sesame 3D printing guide, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/blob/main/hardware/cad/README.md, title: Sesame CAD files README, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/blob/main/firmware/README.md, title: Sesame firmware README, accessed: 2026-11-17}
-  - {url: https://www.doriantodd.com/sesame, title: Sesame project page on doriantodd.com, accessed: 2026-11-17}
-  - {url: https://www.doriantodd.com/sesame/kit, title: Sesame build kit page, accessed: 2026-11-17}
-  - {url: https://hackaday.com/2026/01/24/building-a-little-quadruped-robot, title: "Hackaday, Building A Little Quadruped Robot (2026-01-24)", accessed: 2026-11-17}
-  - {url: https://circuitdigest.com/news/sesame-robot-open-source-quadruped-for-every-maker, title: "Circuit Digest, Sesame Robot open-source quadruped (2026-01-19)", accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-studio, title: Sesame Studio repository, accessed: 2026-11-17}
-  - {url: https://one-for-all.github.io/sesame-robot-sim/, title: Sesame Simulator, accessed: 2026-11-17}
-  - {url: https://github.com/lukehollis/sesame-ml, title: Sesame ML tools repository, accessed: 2026-11-17}
-  - {url: https://github.com/dorianborian/sesame-robot/issues, title: Sesame GitHub issues, accessed: 2026-11-17}
 ---
 
 # Sesame

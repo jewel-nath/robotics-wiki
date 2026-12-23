@@ -17,15 +17,6 @@ datasheet: "https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-av
 alternatives: [pjrc-teensy-4-1, st-nucleo-f446re, espressif-esp32-s3, raspberry-pi-rp2040]
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://docs.arduino.cc/hardware/mega-2560/", title: "Arduino Docs: Mega 2560 Rev3, tech specs and datasheet", accessed: 2026-11-27}
-  - {url: "https://ww1.microchip.com/downloads/en/devicedoc/atmel-2549-8-bit-avr-microcontroller-atmega640-1280-1281-2560-2561_datasheet.pdf", title: "Microchip: ATmega640/1280/1281/2560/2561 datasheet", accessed: 2026-11-27}
-  - {url: "https://www.digikey.com/en/products/detail/arduino/A000067/2639006", title: "DigiKey: Arduino A000067 (Mega 2560 Rev3)", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS docs: supported hardware", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_arduino", title: "micro_ros_arduino README, kilted branch", accessed: 2026-11-27}
-  - {url: "https://reprap.org/wiki/RAMPS_1.4", title: "RepRap wiki: RAMPS 1.4", accessed: 2026-11-27}
-  - {url: "https://docs.platformio.org/en/latest/boards/atmelavr/megaatmega2560.html", title: "PlatformIO docs: megaatmega2560 board", accessed: 2026-11-27}
-  - {url: "https://www.digikey.com/en/maker/tutorials/2026/how-to-install-ch340-drivers", title: "Maker.io (SparkFun): How to install CH340 drivers", accessed: 2026-11-27}
 ---
 
 # Arduino Mega 2560 Rev3

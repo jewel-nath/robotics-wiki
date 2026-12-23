@@ -5,6 +5,7 @@ summary: The ROS reference robot line other than TurtleBot3; TurtleBot 1 (iRobot
 tags: [ros2, differential-drive, create3, kobuki, raspberry-pi, lidar, oak-d, nav2, slam, clearpath, education]
 category: mobile-base
 tier: B
+drive: [differential]
 openness: partial
 maker: Willow Garage (TurtleBot 1); Kobuki base by Yujin Robot (TurtleBot 2); Clearpath Robotics with Open Robotics (TurtleBot 4)
 year: 2010
@@ -18,17 +19,6 @@ maturity: {last_commit: 2025-09-09, stars: 168, active: false}
 use_cases: [education, research, navigation, teleop]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.turtlebot.com/about/", title: "TurtleBot website: about and history", accessed: 2026-11-18}
-  - {url: "https://turtlebot.github.io/turtlebot4-user-manual/overview/features.html", title: "TurtleBot 4 User Manual: features", accessed: 2026-11-18}
-  - {url: "https://github.com/turtlebot/turtlebot4", title: "turtlebot4 repository (jazzy branch)", accessed: 2026-11-18}
-  - {url: "https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_simulator.html", title: "TurtleBot 4 User Manual: turtlebot4_simulator", accessed: 2026-11-18}
-  - {url: "https://github.com/turtlebot/turtlebot4-hardware", title: "turtlebot4-hardware repository", accessed: 2026-11-18}
-  - {url: "https://store.clearpathrobotics.com/blogs/blog/clearpath-robotics-launches-turtlebot-4", title: "Clearpath Robotics: Clearpath Robotics launches TurtleBot 4 (2022)", accessed: 2026-11-18}
-  - {url: "https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot", title: "RobotShop US: Clearpath Robotics TurtleBot 4", accessed: 2026-11-18}
-  - {url: "https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-lite-mobile-robot", title: "RobotShop US: Clearpath Robotics TurtleBot 4 Lite", accessed: 2026-11-18}
-  - {url: "https://github.com/kobuki-base/kobuki_ros", title: "kobuki_ros repository (Kobuki ROS 2 driver)", accessed: 2026-11-18}
-  - {url: "https://iroboteducation.github.io/create3_docs/", title: "iRobot Create 3 documentation", accessed: 2026-11-18}
 ---
 
 # TurtleBot (1, 2 and 4)

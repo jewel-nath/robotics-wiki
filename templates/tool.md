@@ -14,7 +14,6 @@ agent_access:      # script | mcp | cli | api | gui-only
 registry:          # source registry id, if we install or take from it
 evidence:          # built | researched | vendor-claim
 last_verified:
-sources: []        # - {url: , title: , accessed: }
 ---
 
 # <Name>
@@ -42,3 +41,7 @@ real to say. -->
 ## Alternatives
 
 ## Sources
+
+<!-- The page's only list of sources. Cite an entry in the text as [1] or [2][5], and link and date every entry. -->
+
+1. [<title>](https://example.org/page), accessed YYYY-MM-DD

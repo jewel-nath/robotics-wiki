@@ -5,6 +5,7 @@ summary: Child-size open research humanoid from IIT with 53 DoF, dexterous hands
 tags: [research-humanoid, yarp, tactile-skin, force-torque, cognitive-robotics, iit, robotcub, icub3, ergocub, gazebo]
 category: humanoid
 tier: B
+drive: [legs]
 openness: partial
 maker: Istituto Italiano di Tecnologia (IIT), from the EU RobotCub project
 year: 2008
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-11-03, stars: 121, active: true}
 use_cases: [research, hri, manipulation, locomotion, teleop]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.iit.it/documents/175012/528824/Technical-specs_iCub_robot_Rev_2.3_05082019+%282%29.pdf/56ccea3f-af0d-8ecf-f1f5-a387d2223a45", title: "IIT: Technical specifications of the iCub platform, Rev 2.5 (2019)", accessed: 2026-11-18}
-  - {url: "https://icub.iit.it/products/product-catalog", title: iCub product catalogue (IIT), accessed: 2026-11-18}
-  - {url: "https://www.robotcub.org/misc/papers/08_Metta_Sandini_Vernon_etal.pdf", title: "Metta et al. (2008): The iCub humanoid robot, an open platform for research in embodied cognition", accessed: 2026-11-18}
-  - {url: "https://github.com/robotology/icub-main", title: icub-main repository, accessed: 2026-11-18}
-  - {url: "https://github.com/robotology/yarp", title: YARP repository, accessed: 2026-11-18}
-  - {url: "https://github.com/robotology/yarp-devices-ros2", title: yarp-devices-ros2 repository, accessed: 2026-11-18}
-  - {url: "https://github.com/robotology/icub-models", title: icub-models repository, accessed: 2026-11-18}
-  - {url: "https://github.com/mesh-iit/cad-mechanics-public", title: cad-mechanics-public (IIT public CAD subset), accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2203.06972", title: "Dafarra et al.: iCub3 Avatar System", accessed: 2026-11-18}
-  - {url: "https://github.com/icub-tech-iit/ergocub-software", title: ergocub-software repository, accessed: 2026-11-18}
 ---
 
 # iCub

@@ -14,12 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/hardbyte/python-can", title: "python-can repository: README, LICENSE.txt, pyproject.toml, changelog and SocketCAN source (main and v4.6.1)", accessed: 2026-11-27}
-  - {url: "https://pypi.org/project/python-can/", title: "PyPI: python-can", accessed: 2026-11-27}
-  - {url: "https://python-can.readthedocs.io/en/stable/", title: "python-can 4.6.1 docs: SocketCAN, configuration, gs_usb, notifier and listeners", accessed: 2026-11-27}
-  - {url: "https://packages.ubuntu.com/noble/python3-can", title: "Ubuntu 24.04 package: python3-can", accessed: 2026-11-27}
-  - {url: "https://github.com/hardbyte/python-can/issues/2121", title: "python-can issue 2121: slcan on Windows loses frames on 4.6.1", accessed: 2026-11-27}
 ---
 
 # python-can

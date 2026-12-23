@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://gazebosim.org/docs/latest/releases/", title: Gazebo Releases, accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/latest/ros_installation/", title: Installing Gazebo with ROS, accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/latest/getstarted/", title: Getting Started with Gazebo, accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/jetty/install/", title: "Gazebo Jetty installation: overview, Ubuntu, Windows and macOS pages", accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/harmonic/install/", title: "Gazebo Harmonic installation: overview, Windows and macOS pages", accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/harmonic/troubleshooting/", title: "Gazebo Harmonic: Troubleshooting", accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/latest/install_gz11_side_by_side/", title: Installing Gazebo11 side by side with new Gazebo, accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/latest/migrating_gazebo_classic_ros2_packages/", title: Migrating ROS 2 packages that use Gazebo Classic, accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/harmonic/migration_from_ignition/", title: "Gazebo Harmonic: Migration from Ignition", accessed: 2026-11-19}
-  - {url: "https://gazebosim.org/docs/latest/ros2_gz_vendor_pkgs/", title: ROS 2 Gazebo vendor packages, accessed: 2026-11-19}
-  - {url: "https://github.com/gazebosim/gz-sim", title: "gz-sim repository: LICENSE, release tags, gz sim and gz model help, SimulationRunner (gz-sim8)", accessed: 2026-11-19}
-  - {url: "https://github.com/gazebosim/gz-transport", title: "gz-transport repository: gz topic and gz service CLI, environment variables (gz-transport13)", accessed: 2026-11-19}
-  - {url: "https://github.com/gazebosim/sdformat", title: "sdformat repository: gz sdf CLI (sdf14)", accessed: 2026-11-19}
-  - {url: "https://github.com/gazebosim/ros_gz", title: "ros_gz repository: README, ros_gz_bridge and ros_gz_sim (jazzy branch)", accessed: 2026-11-19}
 ---
 
 # Gazebo

@@ -5,6 +5,7 @@ summary: LeRobot's low-cost mobile manipulator, one SO-101 arm on a printed base
 tags: [lerobot, omni-wheels, kiwi-drive, holonomic, feetech, sts3215, so-101, so-100, raspberry-pi-5, 3d-printed, low-cost, dynamixel, nav2]
 category: mobile-manipulator
 tier: A
+drive: [omni]
 openness: full
 maker: SIGRobotics at the University of Illinois Urbana-Champaign, with Hugging Face
 year: 2025
@@ -18,24 +19,6 @@ maturity: {last_commit: 2026-08-05, stars: 1571, active: true}
 use_cases: [teleop, imitation-learning, data-collection, manipulation, education, research]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi", title: LeKiwi repository README, accessed: 2026-12-18}
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/BOM.md", title: LeKiwi bill of materials, accessed: 2026-12-18}
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/Assembly.md", title: LeKiwi assembly guide, accessed: 2026-12-18}
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/3DPrinting.md", title: LeKiwi 3D printing guide, accessed: 2026-12-18}
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/URDF/LeKiwi.urdf", title: LeKiwi URDF, accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot/tree/main/src/lerobot/robots/lekiwi", title: "LeRobot 0.7.2: LeKiwi driver, host and client", accessed: 2026-12-18}
-  - {url: "https://huggingface.co/docs/lerobot/en/lekiwi", title: LeRobot LeKiwi guide, accessed: 2026-12-18}
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi/issues", title: LeKiwi issues and pull requests, accessed: 2026-12-18}
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi/tree/main/DynamixelLeKiwi", title: Dynamixel LeKiwi documents, accessed: 2026-12-18}
-  - {url: "https://github.com/SIGRobotics-UIUC/LeKiwi-sim", title: LeKiwi-sim repository, accessed: 2026-12-18}
-  - {url: "https://www.seeedstudio.com/LeKiwi-Full-Kit-12V-Verision.html", title: Seeed Studio LeKiwi kit page, accessed: 2026-12-18}
-  - {url: "https://foxglove.dev/blog/upgrading-the-lekiwi-into-a-lidar-equipped-explorer", title: "Kamath: Upgrading the LeKiwi into a LiDAR-equipped explorer (February 2026)", accessed: 2026-12-18}
-  - {url: "https://foxglove.dev/blog/autonomous-navigation-with-lekiwi-and-nav2", title: "Kamath: Autonomous Navigation with LeKiwi (June 2026)", accessed: 2026-12-18}
-  - {url: "https://foxglove.dev/blog/autonomous-navigation-with-lekiwi-part-2", title: "Kamath: Autonomous Navigation with LeKiwi, Part 2 (July 2026)", accessed: 2026-12-18}
-  - {url: "https://github.com/adityakamath/lekiwi_ros2", title: lekiwi_ros2 repository README, accessed: 2026-12-18}
-  - {url: "https://github.com/Vector-Wangel/XLeRobot/issues", title: "XLeRobot issue tracker (issue #45)", accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot/blob/main/docs/source/integrate_hardware.mdx", title: "LeRobot 0.7.2 docs: Bring Your Own Hardware", accessed: 2026-12-18}
 ---
 
 # LeKiwi

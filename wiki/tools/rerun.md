@@ -14,15 +14,6 @@ agent_access: api
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/rerun-io/rerun", title: "Rerun repository: README, LICENSE files, changelog and release tags", accessed: 2026-11-18}
-  - {url: "https://rerun.io/docs/reference/cli", title: Rerun CLI reference, accessed: 2026-11-18}
-  - {url: "https://rerun.io/docs/getting-started/install-rerun/python", title: "Rerun docs: Python SDK install and requirements", accessed: 2026-11-18}
-  - {url: "https://rerun.io/docs/howto/visualization/limit-ram", title: "Rerun docs: Limit the viewer's memory usage", accessed: 2026-11-18}
-  - {url: "https://rerun.io/docs/howto/logging-and-ingestion/mcap", title: "Rerun docs: Working with MCAP", accessed: 2026-11-18}
-  - {url: "https://rerun.io/docs/howto/integrations/ros2-nav-turtlebot", title: "Rerun docs: Use Rerun with ROS 2", accessed: 2026-11-18}
-  - {url: "https://github.com/huggingface/lerobot", title: "LeRobot repository: pyproject.toml and lerobot_dataset_viz.py", accessed: 2026-11-18}
-  - {url: "https://www.ros.org/reps/rep-2000.html", title: "REP 2000: ROS 2 releases and target platforms", accessed: 2026-11-18}
 ---
 
 # Rerun

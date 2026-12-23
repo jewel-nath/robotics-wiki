@@ -5,6 +5,7 @@ summary: 1.32 m, 35 kg research humanoid from Unitree with 23 to 43 DoF; the EDU
 tags: [humanoid, unitree, g1, g1-edu, unitree-sdk2, ros2, dds, mujoco, isaac-gym, reinforcement-learning, teleoperation, commercial]
 category: humanoid
 tier: B
+drive: [legs]
 openness: software-only
 maker: Unitree Robotics
 year: 2024
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-07-02, stars: 899, active: true}
 use_cases: [research, reinforcement-learning, locomotion, teleop, imitation-learning, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.robotshop.com/products/unitree-g1-edu-advanced-u2-humanoid-robot-us", title: "RobotShop: Unitree G1 EDU Advanced (U2)", accessed: 2026-11-18}
-  - {url: "https://heise.de/-9720187", title: "heise online: Humanoid robot Unitree G1 costs 16,000 dollars (2024-05-16)", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_sdk2", title: unitree_sdk2 repository, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_ros2", title: unitree_ros2 README, accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/g1_description", title: "unitree_ros: g1_description", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/unitree_rl_gym", title: unitree_rl_gym README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1", title: "MuJoCo Menagerie: unitree_g1", accessed: 2026-11-18}
-  - {url: "https://github.com/unitreerobotics/xr_teleoperate", title: xr_teleoperate README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2502.01143", title: "He et al., ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills (2025)", accessed: 2026-11-18}
-  - {url: "https://www.robotshop.com/products/unitree-g1-edu-standard-u1-humanoid-robot-us", title: "RobotShop: Unitree G1 EDU Standard (U1)", accessed: 2026-11-18}
 ---
 
 # Unitree G1

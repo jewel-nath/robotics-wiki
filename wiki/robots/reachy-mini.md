@@ -18,16 +18,6 @@ maturity: {last_commit: 2026-11-18, stars: 1673, active: true}
 use_cases: [hri, companion, education, hobby, research]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.pollen-robotics.com/reachy-mini/", title: Pollen Robotics Reachy Mini page (prices), accessed: 2026-11-18}
-  - {url: "https://techcrunch.com/2025/07/09/hugging-face-opens-up-orders-for-its-reachy-mini-desktop-robots/", title: "TechCrunch: Hugging Face opens up orders for its Reachy Mini desktop robots (2025-07-09)", accessed: 2026-11-18}
-  - {url: "https://huggingface.co/blog/reachy-mini", title: "Hugging Face blog: Reachy Mini launch (2025-07-09)", accessed: 2026-11-18}
-  - {url: "https://github.com/pollen-robotics/reachy_mini", title: reachy_mini repository README and licence, accessed: 2026-11-18}
-  - {url: "https://huggingface.co/docs/reachy_mini/platforms/reachy_mini/hardware", title: Reachy Mini (Wireless) hardware datasheet, accessed: 2026-11-18}
-  - {url: "https://huggingface.co/docs/reachy_mini/platforms/reachy_mini_lite/hardware", title: Reachy Mini Lite hardware datasheet, accessed: 2026-11-18}
-  - {url: "https://huggingface.co/docs/reachy_mini/troubleshooting", title: Reachy Mini troubleshooting and FAQ, accessed: 2026-11-18}
-  - {url: "https://huggingface.co/docs/reachy_mini/platforms/simulation/get_started", title: Reachy Mini simulation guide, accessed: 2026-11-18}
-  - {url: "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition", title: "Hugging Face blog: acquisition of Pollen Robotics (2025-04-14)", accessed: 2026-11-18}
 ---
 
 # Reachy Mini

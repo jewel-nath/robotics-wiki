@@ -5,6 +5,7 @@ summary: Stanford's two-armed mobile manipulator, ALOHA's four arms on an AgileX
 tags: [mobile-manipulator, bimanual, teleoperation, whole-body, leader-follower, viperx, widowx, agilex-tracer, act, co-training, imitation-learning, stanford]
 category: mobile-manipulator
 tier: B
+drive: [differential]
 openness: partial
 maker: Zipeng Fu, Tony Z. Zhao and Chelsea Finn, Stanford University
 year: 2024
@@ -18,12 +19,6 @@ maturity: {last_commit: 2024-01-03, stars: 4495, active: false}
 use_cases: [teleop, imitation-learning, data-collection, manipulation, research]
 evidence: researched
 last_verified: 2026-11-05
-sources:
-  - {url: "https://arxiv.org/abs/2401.02117", title: "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation (arXiv v1, 4 January 2024)", accessed: 2026-11-05}
-  - {url: "https://mobile-aloha.github.io", title: "Mobile ALOHA project page, with its build tutorial and BOM", accessed: 2026-11-05}
-  - {url: "https://github.com/MarkFzp/mobile-aloha", title: "mobile-aloha repository (commit 0e40324)", accessed: 2026-11-05}
-  - {url: "https://arxiv.org/abs/2412.10447", title: "TidyBot++: An Open-Source Holonomic Mobile Manipulator for Robot Learning", accessed: 2026-11-05}
-  - {url: "https://arxiv.org/abs/2503.10070", title: "AhaRobot: A Low-Cost Open-Source Bimanual Mobile Manipulator for Embodied AI (arXiv v2)", accessed: 2026-11-05}
 ---
 
 # Mobile ALOHA

@@ -17,15 +17,6 @@ datasheet: "https://www.st.com/resource/en/datasheet/stm32f746zg.pdf"
 alternatives: [st-nucleo-f446re, pjrc-teensy-4-1, espressif-esp32-s3]
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://docs.robotis.com/docs/parts/controller/opencr10/", title: "ROBOTIS Docs: OpenCR 1.0", accessed: 2026-11-27}
-  - {url: "https://github.com/ROBOTIS-GIT/OpenCR", title: "OpenCR repository: README, licence, board package index and commit history", accessed: 2026-11-27}
-  - {url: "https://github.com/ROBOTIS-GIT/OpenCR-Hardware", title: "OpenCR-Hardware repository", accessed: 2026-11-27}
-  - {url: "https://emanual.robotis.com/docs/en/platform/turtlebot3/opencr_setup/", title: "ROBOTIS e-Manual: TurtleBot3 OpenCR setup (Jazzy tab)", accessed: 2026-11-27}
-  - {url: "https://github.com/ROBOTIS-GIT/turtlebot3/tree/jazzy/turtlebot3_node", title: "turtlebot3_node, jazzy branch: package.xml, param/burger.yaml, control_table.hpp", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS docs: supported hardware", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_arduino", title: "micro_ros_arduino README, kilted branch", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README, kilted branch", accessed: 2026-11-27}
 ---
 
 # ROBOTIS OpenCR 1.0

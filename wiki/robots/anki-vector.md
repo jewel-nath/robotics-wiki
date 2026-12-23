@@ -5,6 +5,7 @@ summary: Palm-sized tracked home robot with a lift, a screen face and a time-of-
 tags: [anki, digital-dream-labs, desk-robot, companion, screen-face, tracked, python-sdk, wire-pod, cloud-dependent, commercial]
 category: social
 tier: B
+drive: [tracks]
 openness: software-only
 maker: Anki (2018–2019); Digital Dream Labs since 2019
 year: 2018
@@ -18,16 +19,6 @@ maturity: {last_commit: 2026-11-17, stars: 849, active: true}
 use_cases: [companion, hri, education, hobby]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://techcrunch.com/2018/08/08/vector-is-cozmo-for-grownups/", title: "TechCrunch: Vector is Cozmo for grownups (2018-08-08)", accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/Anki_(American_company)", title: "Wikipedia: Anki (American company)", accessed: 2026-11-18}
-  - {url: "https://www.robotics247.com/article/digital_dream_labs_ships_upgraded_vector_2_0_social_robot", title: "Robotics 24/7: Digital Dream Labs to ship upgraded Vector 2.0 social robot (2022-12-29)", accessed: 2026-11-18}
-  - {url: "https://www.techtimes.com/articles/316086/20260422/anki-back-this-time-timing-might-actually-right.htm", title: "TechTimes: Anki Is Back, and This Time the Timing Might Actually Be Right (2026-04-22)", accessed: 2026-11-18}
-  - {url: "https://github.com/kercre123/wire-pod", title: wire-pod repository README and LICENSE, accessed: 2026-11-18}
-  - {url: "https://github.com/anki/vector-python-sdk", title: Anki Vector Python SDK repository and module docs, accessed: 2026-11-18}
-  - {url: "https://www.robotshop.com/products/vector-20-ai-robot-companion", title: "RobotShop: Vector 2.0 AI Robot Companion (Black)", accessed: 2026-11-18}
-  - {url: "https://github.com/digital-dream-labs/vector", title: Digital Dream Labs Vector robot source repository and LICENSE, accessed: 2026-11-18}
-  - {url: "https://github.com/CtfChan/vector_ros2", title: vector_ros2 community ROS 2 driver, accessed: 2026-11-18}
 ---
 
 # Vector (Anki, Digital Dream Labs)

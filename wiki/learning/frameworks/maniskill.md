@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/mani-skill/ManiSkill", title: "ManiSkill repository: README, LICENSE, setup.py, PPO baseline README, task and robot code, docs sources, tags", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/getting_started/installation.html", title: "ManiSkill docs: Installation", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/reinforcement_learning/setup.html", title: "ManiSkill docs: Reinforcement learning setup", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/reinforcement_learning/baselines.html", title: "ManiSkill docs: Reinforcement learning baselines", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/learning_from_demos/setup.html", title: "ManiSkill docs: Learning from demonstrations, setup and baselines", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/datasets/demos.html", title: "ManiSkill docs: Demonstrations", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/datasets/replay.html", title: "ManiSkill docs: Replaying and converting trajectories", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/robots/index.html", title: "ManiSkill docs: Robots", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/tasks/index.html", title: "ManiSkill docs: Tasks", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/tutorials/sim2real/index.html", title: "ManiSkill docs: Sim2Real", accessed: 2026-11-25}
-  - {url: "https://maniskill.readthedocs.io/en/latest/user_guide/additional_resources/performance_benchmarking.html", title: "ManiSkill docs: Performance benchmarking", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/haosulab/ManiSkill_Demonstrations", title: "Hugging Face dataset card: haosulab/ManiSkill_Demonstrations", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/mani-skill/", title: "PyPI: mani-skill, mani-skill-nightly and sapien release histories and wheels", accessed: 2026-11-25}
-  - {url: "https://github.com/mani-skill/ManiSkill/issues", title: "ManiSkill issues, including 1489 (asset server unreachable)", accessed: 2026-11-25}
 ---
 
 # ManiSkill

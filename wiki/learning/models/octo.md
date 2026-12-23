@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/octo-models/octo", title: "Octo repository: README, LICENSE, requirements.txt, examples, octo_model.py, gym_wrappers.py, finetune config, tags, history", accessed: 2026-11-25}
-  - {url: "https://github.com/octo-models/octo/issues", title: "Octo issues", accessed: 2026-11-25}
-  - {url: "https://github.com/octo-models/octo/issues/174", title: "Octo issue 174: scipy.linalg has no attribute tril after installation", accessed: 2026-11-25}
-  - {url: "https://github.com/octo-models/octo/issues/176", title: "Octo issue 176: arbitrary callables loaded from a checkpoint config", accessed: 2026-11-25}
-  - {url: "https://docs.scipy.org/doc/scipy/release/1.13.0-notes.html", title: "SciPy 1.13.0 release notes (scipy.linalg.tri, triu, tril removed)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/rail-berkeley/octo-base-1.5", title: "Hugging Face model card: rail-berkeley/octo-base-1.5", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2405.12213", title: "Octo Model Team, Octo: An Open-Source Generalist Robot Policy (arXiv 2405.12213, v2 HTML)", accessed: 2026-11-25}
 ---
 
 # Octo

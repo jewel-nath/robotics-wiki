@@ -14,13 +14,6 @@ agent_access:
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://robotics-transformer2.github.io/", title: "RT-2 project page", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2307.15818", title: "Brohan et al., RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (arXiv, 2023-07-28)", accessed: 2026-11-25}
-  - {url: "https://deepmind.google/discover/blog/rt-2-new-model-translates-vision-and-language-into-action/", title: "Google DeepMind blog: RT-2, new model translates vision and language into action (2023-07-28)", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2406.09246", title: "Kim et al., OpenVLA: An Open-Source Vision-Language-Action Model (arXiv, 2024)", accessed: 2026-11-25}
-  - {url: "https://github.com/google-deepmind/open_x_embodiment", title: "Open X-Embodiment repository: README (only RT-1-X checkpoints released)", accessed: 2026-11-25}
-  - {url: "https://deepmind.google/models/gemini-robotics/", title: "Google DeepMind: Gemini Robotics models and access", accessed: 2026-11-25}
 ---
 
 # RT-2 (Robotics Transformer 2)

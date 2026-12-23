@@ -18,21 +18,6 @@ maturity: {last_commit: 2026-11-12, stars: 237, active: true}
 use_cases: [teleop, imitation-learning, data-collection, education, research]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: "https://github.com/roboninecom/SO-ARM102", title: SO-ARM 102 repository README, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/specifications.md", title: SO-ARM 102 specifications and test results, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/bom.md", title: SO-ARM 102 bill of materials, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/printing.md", title: SO-ARM 102 printing guide, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/assembly-guide.md", title: SO-ARM 102 assembly guide, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/lerobot.md", title: SO-ARM 102 LeRobot setup, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/LICENSING.md", title: SO-ARM 102 licensing map, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/NOTICE", title: SO-ARM 102 NOTICE (design lineage), accessed: 2026-11-17}
-  - {url: "https://robonine.com/shop/so-arm102-robotic-arm-kit/", title: Robonine SO-ARM102 kit page, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM-102-Lerobot", title: SO-ARM 102 LeRobot plugin README, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", title: Robonine SO-ARM100/101 Parallel Gripper README, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/RELICENSING.md", title: Parallel gripper relicensing record, accessed: 2026-11-17}
-  - {url: "https://github.com/TheRobotStudio/SO-ARM100", title: SO-ARM100 repository README (SO-101), accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM102/tree/c5acaa5", title: "SO-ARM 102 repository at c5acaa5: ROS 2 packages, MuJoCo model, booklet", accessed: 2026-12-18}
 ---
 
 # SO-ARM 102

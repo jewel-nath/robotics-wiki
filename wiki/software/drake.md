@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/RobotLocomotion/drake", title: "Drake repository: README, LICENSE.TXT, headers (planning, multibody, geometry, solvers, manipulation), release tags, issue tracker", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/installation.html", title: "Drake docs: Installation and Quickstart (supported configurations)", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/pip.html", title: "Drake docs: Installation via Pip", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/apt.html", title: "Drake docs: Installation via APT", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/drake/", title: "drake on PyPI: releases, wheels and dependencies", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/release_notes/release_notes.html", title: "Drake release notes, v1.52.0 to v1.59.0, and end-of-support releases", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/doxygen_cxx/group__solvers.html", title: "Drake docs: Formulating and Solving Optimization Problems (solver table)", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/bazel.html#proprietary-solvers", title: "Drake docs: Bazel build system, proprietary solvers", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/doxygen_cxx/group__multibody__parsing.html", title: "Drake docs: Parsing models for MultibodyPlant", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/doxygen_cxx/group__geometry__file__formats.html", title: "Drake docs: Geometry file formats", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu", title: "Drake documentation home", accessed: 2026-11-25}
-  - {url: "https://drake.mit.edu/troubleshooting.html", title: "Drake docs: Troubleshooting", accessed: 2026-11-25}
-  - {url: "https://github.com/RobotLocomotion/drake-ros", title: "drake-ros repository: README, drake_ros and drake_ros_examples packages, setup, CI, LICENSE", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
 ---
 
 # Drake

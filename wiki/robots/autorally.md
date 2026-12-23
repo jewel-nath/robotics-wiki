@@ -5,6 +5,7 @@ summary: Georgia Tech's 1:5-scale off-road autonomous rally car, an HPI Baja 5SC
 tags: [autonomous-driving, rc-car, ackermann, off-road, mppi, rtk-gps, gtsam, gazebo, ros1, georgia-tech]
 category: mobile-base
 tier: B
+drive: [ackermann]
 openness: partial
 maker: Georgia Institute of Technology (AutoRally project)
 year: 2016
@@ -18,15 +19,6 @@ maturity: {last_commit: 2021-08-16, stars: 793, active: false}
 use_cases: [research, navigation, reinforcement-learning, data-collection]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://autorally.github.io/specs/", title: "AutoRally website: platform specs", accessed: 2026-11-18}
-  - {url: "https://autorally.github.io/build/", title: "AutoRally website: build your own platform", accessed: 2026-11-18}
-  - {url: "https://autorally.github.io/history/", title: "AutoRally website: project history", accessed: 2026-11-18}
-  - {url: "https://github.com/AutoRally/autorally", title: "autorally repository (melodic-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/AutoRally/autorally_platform_instructions", title: "autorally_platform_instructions repository (V1.4)", accessed: 2026-11-18}
-  - {url: "https://github.com/AutoRally/autorally_platform_instructions/blob/V1.4/autorally_platform_parts_list.xlsx", title: "AutoRally platform parts list, version 1.4 (2018-03-01)", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1806.00678", title: "AutoRally: An Open Platform for Aggressive Autonomous Driving (Goldfain et al., IEEE Control Systems Magazine 2019)", accessed: 2026-11-18}
-  - {url: "https://ieeexplore.ieee.org/document/7487277", title: "Aggressive driving with model predictive path integral control (Williams et al., ICRA 2016)", accessed: 2026-11-18}
 ---
 
 # AutoRally

@@ -18,20 +18,6 @@ maturity: {last_commit: 2026-11-14, stars: 72, active: true}
 use_cases: [imitation-learning, teleop, data-collection, research, manipulation, education]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://global.agilex.ai/products/piper", title: AgileX PiPER product page, accessed: 2026-11-18}
-  - {url: "https://www.generationrobots.com/en/404258-6-axis-robotic-arm-piper.html", title: Generation Robots PiPER product page, accessed: 2026-11-18}
-  - {url: "https://github.com/agilexrobotics/piper_sdk", title: piper_sdk repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/agilexrobotics/piper_sdk/blob/master/assets/double_piper.MD", title: piper_sdk master-slave (leader-follower) guide, accessed: 2026-11-18}
-  - {url: "https://github.com/agilexrobotics/piper_ros/tree/humble", title: "piper_ros repository, humble branch README", accessed: 2026-11-18}
-  - {url: "https://github.com/agilexrobotics/agx_arm_ros", title: agx_arm_ros repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/agilexrobotics/pyAgxArm", title: pyAgxArm repository README and licence, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: MuJoCo Menagerie model list, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://github.com/huggingface/lerobot", title: LeRobot repository README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2605.28231", title: "ProgVLA: Progress-Aware Robot Manipulation Skill Learning", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2607.25731", title: Tri-Manual Visuomotor Imitation Learning of Robot Policies, accessed: 2026-11-18}
-  - {url: "https://www.roboticscenter.ai/store/product/agilex-agilex-piper", title: Robotics Center store PiPER page, accessed: 2026-11-18}
 ---
 
 # AgileX PiPER

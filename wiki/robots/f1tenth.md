@@ -5,6 +5,7 @@ summary: A 1/10-scale autonomous race car built from an RC chassis, a lidar, a V
 tags: [ros2, ackermann, rc-car, vesc, jetson, lidar, autonomous-racing, traxxas, roboracer]
 category: mobile-base
 tier: A
+drive: [ackermann]
 openness: partial
 maker: RoboRacer community (formerly F1TENTH), started by the University of Pennsylvania, University of Virginia and UNIMORE
 year: 2016
@@ -18,30 +19,6 @@ maturity: {last_commit: 2026-09-11, stars: 129, active: true}
 use_cases: [education, research, competition, navigation, reinforcement-learning]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/f1tenth/f1tenth_system, title: "f1tenth_system repository README (jazzy-devel)", accessed: 2026-11-17}
-  - {url: https://github.com/f1tenth/f1tenth_doc, title: "f1tenth_doc repository and licence", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/intro.html, title: "RoboRacer build docs: introduction", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/build_car/index.html, title: "RoboRacer build docs: building the car", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/build_car/bom.html, title: "RoboRacer build docs: bill of materials", accessed: 2026-11-17}
-  - {url: https://docs.google.com/spreadsheets/d/e/2PACX-1vRuF3GM3UmTwcYbOtr3AtgkkBH2fq1R16bCkxm6pkRqP4Z7zXDOd5xkseBmqETPhQ/pubhtml, title: "RoboRacer Master BOM (updated 2026-05-15)", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/build_car/all_together.html, title: "RoboRacer build docs: putting it all together", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/firmware/firmware_vesc.html, title: "RoboRacer build docs: configuring the VESC", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/firmware/drive_workspace.html, title: "RoboRacer build docs: driver stack setup", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/faq.html, title: "RoboRacer build docs: FAQ", accessed: 2026-11-17}
-  - {url: https://roboracer.ai/, title: "RoboRacer website", accessed: 2026-11-17}
-  - {url: https://arxiv.org/abs/1901.08567, title: "F1/10: An Open-Source Autonomous Cyber-Physical Platform (O'Kelly et al. 2019)", accessed: 2026-11-17}
-  - {url: https://arxiv.org/abs/2506.15899, title: "Survey of the RoboRacer (F1TENTH) platform (2025)", accessed: 2026-11-17}
-  - {url: https://github.com/f1tenth/f1tenth_gym, title: "f1tenth_gym repository", accessed: 2026-11-17}
-  - {url: https://github.com/f1tenth/f1tenth_gym_ros, title: "f1tenth_gym_ros repository", accessed: 2026-11-17}
-  - {url: https://news.mit.edu/2015/students-autonomous-robots-race-mit-tunnels-0406, title: "MIT News: student autonomous robots race in MIT tunnels (2015)", accessed: 2026-11-17}
-  - {url: https://mit-racecar.github.io/hardware, title: "MIT RACECAR hardware page", accessed: 2026-11-17}
-  - {url: https://github.com/mlab-upenn/f1tenthpublic, title: "mlab-upenn/f1tenthpublic (archived hardware files)", accessed: 2026-11-17}
-  - {url: https://f1tenth-coursekit.readthedocs.io/en/latest/, title: "RoboRacer course kit", accessed: 2026-11-17}
-  - {url: https://github.com/f1tenth/f1tenth_system/blob/jazzy-devel/f1tenth_stack/config/vesc.yaml, title: "f1tenth_stack VESC configuration", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/software_setup/optional_software_nx.html, title: "RoboRacer build docs: configuring the Jetson", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/build_car/lower_level_chassis.html, title: "RoboRacer build docs: lower level chassis", accessed: 2026-11-17}
-  - {url: https://f1tenth.readthedocs.io/en/main/getting_started/build_car/upper_level_chassis.html, title: "RoboRacer build docs: upper level chassis", accessed: 2026-11-17}
 ---
 
 # F1TENTH (RoboRacer)

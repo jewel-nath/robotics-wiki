@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://github.com/carla-simulator/carla", title: "CARLA repository: README, LICENSE, releases (1.0 notes), Docs, AGENTS.md and Skills/", accessed: 2026-11-19}
-  - {url: "https://carla-ue5.readthedocs.io/en/latest/start_quickstart/", title: "CARLA 1.0 docs: Quick start", accessed: 2026-11-19}
-  - {url: "https://carla-ue5.readthedocs.io/en/latest/ros2_native/", title: "CARLA 1.0 docs: ROS 2 native interface", accessed: 2026-11-19}
-  - {url: "https://carla-ue5.readthedocs.io/en/latest/core_synchrony/", title: "CARLA 1.0 docs: Synchrony and time-step", accessed: 2026-11-19}
-  - {url: "https://carla-ue5.readthedocs.io/en/latest/scenario_runner/", title: "CARLA 1.0 docs: ScenarioRunner", accessed: 2026-11-19}
-  - {url: "https://carla.readthedocs.io/en/latest/start_quickstart/", title: "CARLA 0.9.x docs: Quick start", accessed: 2026-11-19}
-  - {url: "https://pypi.org/project/carla/", title: "PyPI: carla release history", accessed: 2026-11-19}
-  - {url: "https://github.com/carla-simulator/ros-bridge", title: "carla-ros-bridge repository: commit history", accessed: 2026-11-19}
 ---
 
 # CARLA

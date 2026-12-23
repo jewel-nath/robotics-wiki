@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/moveit/moveit2/tree/jazzy", title: "moveit2 jazzy branch: LICENSE, package.xml files, moveit_configs_utils, ompl_interface, Servo, MoveItPy and Setup Assistant sources", accessed: 2026-11-25}
-  - {url: "https://github.com/moveit/moveit2", title: "moveit2 repository: README branch policy, DISTRO_COMPAT_POLICY.md, MIGRATION.md, tags, issues and pull requests", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
-  - {url: "https://moveit.ai/install-moveit2/binary/", title: "MoveIt 2 Binary Install (Linux), with its linked Windows page", accessed: 2026-11-25}
-  - {url: "https://moveit.ai/", title: "MoveIt home page: release versions, licence, PickNik", accessed: 2026-11-25}
-  - {url: "https://github.com/moveit/moveit2_tutorials", title: "moveit2_tutorials repository: branches, AGENTS.md, Getting Started and tutorial sources", accessed: 2026-11-25}
-  - {url: "https://moveit.picknik.ai/main/doc/examples/setup_assistant/setup_assistant_tutorial.html", title: "MoveIt docs: MoveIt Setup Assistant", accessed: 2026-11-25}
-  - {url: "https://moveit.picknik.ai/main/doc/examples/motion_planning_python_api/motion_planning_python_api_tutorial.html", title: "MoveIt docs: Motion Planning Python API", accessed: 2026-11-25}
-  - {url: "https://moveit.picknik.ai/main/doc/examples/realtime_servo/realtime_servo_tutorial.html", title: "MoveIt docs: Realtime Servo", accessed: 2026-11-25}
-  - {url: "https://moveit.picknik.ai/main/doc/concepts/hybrid_planning/hybrid_planning.html", title: "MoveIt docs: Hybrid Planning", accessed: 2026-11-25}
-  - {url: "https://github.com/moveit/moveit_resources/tree/ros2", title: "moveit_resources ros2 branch: panda_moveit_config", accessed: 2026-11-25}
-  - {url: "https://github.com/moveit/moveit_task_constructor", title: "MoveIt Task Constructor repository: README, LICENSE, branches", accessed: 2026-11-25}
-  - {url: "https://picknik.ai/pro", title: "PickNik: MoveIt Pro", accessed: 2026-11-25}
-  - {url: "https://www.therobotreport.com/qualcomm-acquires-picknik-robotics-keep-moveit-open-source/", title: "The Robot Report: Qualcomm acquires PickNik Robotics, to keep MoveIt open source (2026-09-23)", accessed: 2026-11-25}
 ---
 
 # MoveIt 2

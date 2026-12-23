@@ -5,8 +5,8 @@
 # ///
 """Write the wiki's generated sections.
 
-Generated: the index table in each wiki section's README, the summary in sources/README.md, and
-NOTICE (from the registry's distilled and copied entries). The text between the index markers and
+Generated: the tables in README.md, in each wiki section's README and in skills/README.md, the
+summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries). The text between the index markers and
 the whole of NOTICE are overwritten, so edit the pages and the registry, never the output.
 
   uv run tools/build_index.py           write whatever changed
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 import textwrap
 from pathlib import Path
@@ -24,6 +25,7 @@ from typing import Callable
 
 from common import (
     ROOT,
+    WIKI_SECTIONS,
     dig,
     load_frontmatter,
     load_yaml,
@@ -42,6 +44,20 @@ STATUS_TITLES = {
     "watching": "Watching",
     "rejected": "Rejected",
     "retired": "Retired",
+}
+
+
+# The ways a robot moves, in the order of the Atlas's second table; tools/schema.yaml allows the same words.
+DRIVES = {
+    "differential": "two driven wheels, with casters or balancing",
+    "skid-steer": "four or more driven wheels that do not steer",
+    "omni": "three or more omni wheels; moves sideways",
+    "mecanum": "four mecanum wheels; moves sideways",
+    "swerve": "wheels that are driven and steered, powered casters among them; moves sideways",
+    "ackermann": "steers with some of its wheels, like a car",
+    "tracks": "two tracks",
+    "legs": "walks",
+    "flying": "flies",
 }
 
 
@@ -121,7 +137,21 @@ def robots_index() -> str:
         for path, d in sorted(pages("robots"), key=by("category", "name"))
     ]
     headers = ["Robot", "Category", "Tier", "Openness", "DOF", "Payload (kg)", "Cost (USD)", "Evidence", "Verified"]
-    return table(headers, rows)
+    return f"### All robots\n\n{table(headers, rows)}\n\n### By how they move\n\n{drives_table(base)}"
+
+
+def drives_table(base: Path) -> str:
+    """One row per way of moving, with every robot whose page names it in `drive`."""
+    robots = [
+        (d.get("drive") or [], re.sub(r"\s*\([^)]*\)$", "", str(d.get("name") or path.stem)), path)
+        for path, d in sorted(pages("robots"), key=by("name"))
+    ]
+    rows = []
+    for drive, meaning in DRIVES.items():
+        users = [f"[{cell(name)}]({href(path, base)})" for drives, name, path in robots if drive in drives]
+        if users:
+            rows.append([f"`{drive}`", meaning, ", ".join(users)])
+    return table(["Drive", "What it is", "Robots"], rows)
 
 
 def parts_index() -> str:
@@ -218,6 +248,23 @@ def applications_index() -> str:
     return table(["Application", "Scope", "Products", "Projects", "Ideas", "Verified"], rows)
 
 
+def skills_index() -> str:
+    base = ROOT / "skills"
+    rows = []
+    for path in sorted(base.glob("*/SKILL.md")):
+        data, _ = load_frontmatter(path)
+        if data:
+            rows.append(
+                [
+                    f"[{cell(data.get('name'))}]({href(path, base)})",
+                    cell(headline(data.get("description"))),
+                    cell(dig(data, "metadata", "evidence")),
+                    cell(dig(data, "metadata", "last_verified")),
+                ]
+            )
+    return table(["Skill", "What it does", "Evidence", "Verified"], rows)
+
+
 def registry() -> dict:
     return load_yaml(ROOT / "sources" / "registry.yaml") or {}
 
@@ -228,6 +275,30 @@ def first_sentence(text, limit: int = 140) -> str:
     if end >= 0:
         text = text[: end + 1]
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def front_page() -> str:
+    """The wiki's own table of contents, with today's numbers."""
+    count = {section: len(pages(section)) for section in WIKI_SECTIONS}
+    skills = len(list((ROOT / "skills").glob("*/SKILL.md")))
+    tools = count["tools"] + count["software"] + count["learning"]
+    rows = [
+        ["[Robots](wiki/robots/README.md)", f"{count['robots']} robots", "what each one is, how it works and moves, what it costs, what to copy from it"],
+        ["[Design with AI](wiki/design-with-ai/README.md)", f"{count['design-with-ai']} jobs", "every way to make a circuit board, a 3D model, a drawing or a simulation with an AI agent, compared, with the steps and the faults to look for"],
+        ["[Guides](wiki/guides/README.md)", f"{count['guides']} guides", "which arm, microcontroller, simulator, SLAM system, planner or policy to take, and why"],
+        ["[Tools](wiki/tools/README.md), [software](wiki/software/README.md), [learning](wiki/learning/README.md)", f"{tools} pages", "simulators, ROS 2 packages, firmware, libraries, policies, models and datasets"],
+        ["[Parts](wiki/parts/README.md)", f"{count['parts']} pages", "microcontrollers so far; motors, sensors and power come next"],
+        ["[Applications](wiki/applications/README.md)", f"{count['applications']} areas", "problems, products, gaps and project ideas, from farming to desk pets"],
+        ["[Skills](skills/README.md)", f"{skills} skills", "steps an agent follows, many of them with tested scripts"],
+        ["[Connections](mcp/README.md)", "FreeCAD, KiCad", "how to let an agent work in the real program"],
+    ]
+    return table(["Part", "Holds", "What you find"], rows)
+
+
+def headline(description) -> str:
+    """A skill's description up to its first dash, colon or full stop, without the lists in brackets."""
+    text = re.sub(r"\s*\([^)]*\)", "", " ".join(str(description or "").split()))
+    return re.split(r" - |: |\. |; ", text, maxsplit=1)[0].rstrip(".")
 
 
 def sources_summary() -> str:
@@ -315,6 +386,7 @@ def notice() -> str:
 
 
 SECTIONS: dict[str, Callable[[], str]] = {
+    "README.md": front_page,
     "wiki/robots/README.md": robots_index,
     "wiki/parts/README.md": parts_index,
     "wiki/tools/README.md": tools_index("tools"),
@@ -324,6 +396,7 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "wiki/guides/README.md": guides_index,
     "wiki/design-with-ai/README.md": ai_design_index,
     "wiki/applications/README.md": applications_index,
+    "skills/README.md": skills_index,
     "sources/README.md": sources_summary,
 }
 

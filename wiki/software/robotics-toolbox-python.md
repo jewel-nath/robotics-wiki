@@ -14,11 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/petercorke/robotics-toolbox-python", title: "Robotics Toolbox for Python repository: README, LICENSE, CHANGELOG, pyproject.toml, models, backends, trajectory and IK sources, CI, history and tags", accessed: 2026-11-25}
-  - {url: "https://github.com/petercorke/robotics-toolbox-python/issues", title: "Robotics Toolbox for Python issue tracker", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/roboticstoolbox-python/", title: "roboticstoolbox-python on PyPI: release history and wheels", accessed: 2026-11-25}
-  - {url: "https://github.com/jhavl/swift", title: "Swift repository: README, LICENSE, history", accessed: 2026-11-25}
 ---
 
 # Robotics Toolbox for Python

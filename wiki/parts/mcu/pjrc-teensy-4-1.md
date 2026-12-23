@@ -17,15 +17,6 @@ datasheet: "https://www.nxp.com/docs/en/nxp/data-sheets/IMXRT1060CEC.pdf"
 alternatives: [st-nucleo-f446re, espressif-esp32-s3, raspberry-pi-rp2040, robotis-opencr]
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://www.pjrc.com/store/teensy41.html", title: "PJRC: Teensy 4.1 development board, with schematic and dimensions", accessed: 2026-11-27}
-  - {url: "https://www.pjrc.com/teensy/card11a_rev4_web.pdf", title: "PJRC: Teensy 4.1 pinout card, front", accessed: 2026-11-27}
-  - {url: "https://www.nxp.com/docs/en/nxp/data-sheets/IMXRT1060CEC.pdf", title: "NXP: i.MX RT1060 Crossover Processors for Consumer Products, Rev. 4, 04/2024", accessed: 2026-11-27}
-  - {url: "https://www.sparkfun.com/teensy-4-1.html", title: "SparkFun: Teensy 4.1 (DEV-16771)", accessed: 2026-11-27}
-  - {url: "https://www.pjrc.com/store/teensy35.html", title: "PJRC: Teensy 3.5, with the Teensy 3.x supply notice", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS: Supported Hardware", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README, kilted and jazzy branches", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_platformio", title: "micro_ros_platformio README", accessed: 2026-11-27}
 ---
 
 # PJRC Teensy 4.1

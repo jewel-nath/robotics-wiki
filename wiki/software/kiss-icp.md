@@ -14,13 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/PRBonn/kiss-icp", title: "KISS-ICP repository: README, LICENSE, CI workflows, tags and history", accessed: 2026-11-23}
-  - {url: "https://github.com/PRBonn/kiss-icp/tree/main/ros", title: "KISS-ICP ROS 2 wrapper: README, odometry.launch.py, config.yaml, OdometryServer and Utils sources", accessed: 2026-11-23}
-  - {url: "https://github.com/PRBonn/kiss-icp/tree/main/python", title: "KISS-ICP Python package: README, pyproject.toml, pipeline and dataloaders", accessed: 2026-11-23}
-  - {url: "https://pypi.org/project/kiss-icp/", title: "kiss-icp on PyPI: releases and wheels", accessed: 2026-11-23}
-  - {url: "https://github.com/PRBonn/kiss-slam", title: "KISS-SLAM repository: README, LICENSE, pyproject.toml", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
 ---
 
 # KISS-ICP

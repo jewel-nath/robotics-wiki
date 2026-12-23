@@ -5,6 +5,7 @@ summary: XLeRobot rebuilt by a university team with a Jetson Orin Nano Super on 
 tags: [mobile-manipulator, bimanual, xlerobot, so-101, sts3215, omni-wheels, jetson-orin-nano, realsense, brownout, servo-limits, measured, act, smolvla, lerobot]
 category: mobile-manipulator
 tier: B
+drive: [omni]
 openness: full
 maker: Artemis Shaw and seven co-authors, with the Correll Lab at CU Boulder
 year: 2026
@@ -18,15 +19,6 @@ maturity: {last_commit: 2026-10-27, stars: 15, active: true}
 use_cases: [teleop, imitation-learning, data-collection, research]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/Minko82/xlerobot-pro", title: XLeRobot-Pro repository and README, accessed: 2026-12-18}
-  - {url: "https://arxiv.org/abs/2603.09051", title: "Shaw et al.: Cutting the Cord, version 2 (2026-03-21)", accessed: 2026-12-18}
-  - {url: "https://github.com/Minko82/xlerobot-pro-data", title: "xlerobot-pro-data: raw logs, results tables and protocols", accessed: 2026-12-18}
-  - {url: "https://minko82.github.io/xlerobot-pro-website/", title: "XLeRobot-Pro site: components and build guide", accessed: 2026-12-18}
-  - {url: "https://github.com/Minko82/xlerobot-pro/blob/main/hardware/README.md", title: XLeRobot-Pro print settings and link tests, accessed: 2026-12-18}
-  - {url: "https://github.com/Minko82/xlerobot-pro/blob/main/src/xlerobot_pro/firmware_limits.py", title: "XLeRobot-Pro servo limits, with their reasons", accessed: 2026-12-18}
-  - {url: "https://github.com/Minko82/xlerobot-pro/blob/main/benchmarks/README.md", title: XLeRobot-Pro inference benchmarks, accessed: 2026-12-18}
-  - {url: "https://github.com/Minko82/xlerobot-pro/blob/main/diagnostics/README.md", title: XLeRobot-Pro diagnostics, accessed: 2026-12-18}
 ---
 
 # XLeRobot-Pro

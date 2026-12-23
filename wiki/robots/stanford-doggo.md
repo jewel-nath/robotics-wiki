@@ -5,6 +5,7 @@ summary: Eight-joint quasi-direct-drive quadruped from Stanford Student Robotics
 tags: [quadruped, quasi-direct-drive, brushless, odrive, teensy, belt-drive, jumping, five-bar-leg, stanford]
 category: legged
 tier: B
+drive: [legs]
 openness: partial
 maker: Stanford Student Robotics (Nathan Kau, Aaron Schultz, Natalie Ferrante, Patrick Slade)
 year: 2019
@@ -18,12 +19,6 @@ maturity: {last_commit: 2024-07-08, stars: 2580, active: false}
 use_cases: [research, locomotion, education, hobby]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/Nate711/StanfordDoggoProject", title: StanfordDoggoProject README and licence, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/1905.04254", title: "Stanford Doggo: An Open-Source, Quasi-Direct-Drive Quadruped (ICRA 2019)", accessed: 2026-11-18}
-  - {url: "https://docs.google.com/spreadsheets/d/1MQRoZCfsMdJhHQ-ht6YvhzNvye6xDXO8vhWQql2HtlI/edit#gid=726381752", title: Stanford Doggo bill of materials (Google Sheets), accessed: 2026-11-18}
-  - {url: "https://github.com/Nate711/Doggo", title: Doggo Teensy code repository, accessed: 2026-11-18}
-  - {url: "https://github.com/Nate711/ODrive/tree/PD_CONTROL", title: "Doggo ODrive firmware fork (PD_CONTROL branch)", accessed: 2026-11-18}
 ---
 
 # Stanford Doggo

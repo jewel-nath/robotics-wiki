@@ -5,6 +5,7 @@ summary: Open 56-DoF mobile two-armed robot from NYU with a three-module swerve 
 tags: [bimanual, swerve, lift, openarm, orca-hand, damiao, vision-pro, whole-body, teleoperation, mujoco, lerobot, tip-over]
 category: mobile-manipulator
 tier: A
+drive: [swerve]
 openness: full
 maker: "New York University (CREO), University of Toronto and LAAS-CNRS"
 year: 2026
@@ -18,20 +19,6 @@ maturity: {last_commit: 2026-12-18, stars: 86, active: true}
 use_cases: [teleop, imitation-learning, data-collection, mobile-manipulation, research]
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://arxiv.org/abs/2611.04083", title: "MABEL: An Open Anthropomorphic Mobile Bimanual Platform for Teleoperation and Learning", accessed: 2026-11-05}
-  - {url: "https://github.com/robotmabel/open_mabel", title: "open_mabel repository, commit 2f9229f", accessed: 2026-11-09}
-  - {url: "https://github.com/robotmabel/open_mabel/tree/main/hardware/bom/data", title: "MABEL bill of materials data (CSV)", accessed: 2026-11-05}
-  - {url: "https://robotmabel.github.io/website/hardware.html", title: "MABEL site, hardware page", accessed: 2026-11-24}
-  - {url: "https://robotmabel.github.io/website/", title: "MABEL site, overview", accessed: 2026-11-24}
-  - {url: "https://robotmabel.github.io/website/docs/", title: "MABEL build guide", accessed: 2026-11-09}
-  - {url: "https://robotmabel.github.io/website/order.html", title: "MABEL site, order page", accessed: 2026-11-05}
-  - {url: "https://github.com/robotmabel/website", title: "MABEL website repository, with the Wiring Guide PDF", accessed: 2026-11-24}
-  - {url: "https://robotmabel.github.io/website/simulation.html", title: "MABEL site, simulation page", accessed: 2026-11-24}
-  - {url: "https://docs.openarm.dev/", title: "OpenArm documentation, versions 1.0 and 2.0", accessed: 2026-11-06}
-  - {url: "https://github.com/orcahand/orcahand_hardware", title: "ORCA Hand hardware repository", accessed: 2026-11-06}
-  - {url: "https://www.revrobotics.com/rev-21-1650/", title: "REV: NEO Brushless Motor V1.1 (REV-21-1650)", accessed: 2026-12-23}
-  - {url: "https://github.com/robotmabel/open_mabel/tree/bc27966/hardware/sheet_metal", title: "open_mabel: sheet-metal files and v4 upper assembly, commit bc27966 (2026-12-18)", accessed: 2026-12-23}
 ---
 
 # MABEL

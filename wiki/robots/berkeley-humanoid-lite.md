@@ -5,6 +5,7 @@ summary: Open 0.8 m, 16 kg humanoid from UC Berkeley whose 22 joints use 3D-prin
 tags: [humanoid, cycloidal-gearbox, 3d-printed-actuator, bldc, can-bus, isaac-lab, mujoco, onshape, reinforcement-learning, teleoperation]
 category: humanoid
 tier: A
+drive: [legs]
 openness: full
 maker: Hybrid Robotics, UC Berkeley
 year: 2025
@@ -18,27 +19,6 @@ maturity: {last_commit: 2026-03-10, stars: 2016, active: false}
 use_cases: [research, reinforcement-learning, locomotion, teleop, education]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: "https://github.com/HybridRobotics/berkeley-humanoid-lite", title: "berkeley-humanoid-lite repository README", accessed: 2026-11-17}
-  - {url: "https://arxiv.org/abs/2504.17249", title: "Chi et al., Demonstrating Berkeley Humanoid Lite (RSS 2025)", accessed: 2026-11-17}
-  - {url: "https://lite.berkeley-humanoid.org/", title: "Berkeley Humanoid Lite project site", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs", title: "Berkeley Humanoid Lite documentation", accessed: 2026-11-17}
-  - {url: "https://docs.google.com/spreadsheets/d/1AQEHcH_nPkXYfor2-h7bwNIUMmsePtAm53epnsWgZXc/edit?usp=sharing", title: "Berkeley Humanoid Lite bill of materials (Google Sheet)", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs/releases", title: "Berkeley Humanoid Lite docs, Releases", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/preparing-the-tools", title: "Berkeley Humanoid Lite docs, Preparing the tools", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/3d-printing-instructions", title: "Berkeley Humanoid Lite docs, 3D printing instructions", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/flashing-the-motor-controllers", title: "Berkeley Humanoid Lite docs, Flashing the motor controllers", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-software/the-on-board-computer", title: "Berkeley Humanoid Lite docs, The on-board computer", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs/in-depth-contents/joint-id-mapping", title: "Berkeley Humanoid Lite docs, Joint ID mapping", accessed: 2026-11-17}
-  - {url: "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets", title: "Berkeley-Humanoid-Lite-Assets repository", accessed: 2026-11-17}
-  - {url: "https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Lowlevel", title: "Berkeley-Humanoid-Lite-Lowlevel repository", accessed: 2026-11-17}
-  - {url: "https://github.com/T-K-233/Recoil-Motor-Controller-BESC", title: "Recoil Motor Controller BESC firmware repository", accessed: 2026-11-17}
-  - {url: "https://github.com/HybridRobotics/berkeley-humanoid-lite/issues", title: "berkeley-humanoid-lite issue tracker", accessed: 2026-11-17}
-  - {url: "https://arxiv.org/abs/2407.21781", title: "Liao et al., Berkeley Humanoid, A Research Platform for Learning-based Control", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid.com/", title: "Berkeley Humanoid project site", accessed: 2026-11-17}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: "MuJoCo Menagerie README", accessed: 2026-11-17}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: "robot_descriptions.py README", accessed: 2026-11-17}
-  - {url: "https://berkeley-humanoid-lite.gitbook.io/docs/getting-started-with-hardware/materials-and-parts-bom", title: "Berkeley Humanoid Lite docs, Materials and parts (BOM)", accessed: 2026-11-17}
 ---
 
 # Berkeley Humanoid Lite

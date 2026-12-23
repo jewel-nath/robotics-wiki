@@ -14,14 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/openvla/openvla", title: "OpenVLA repository: README, LICENSE, pyproject.toml, vla-scripts, experiments, history", accessed: 2026-11-25}
-  - {url: "https://github.com/openvla/openvla/issues", title: "OpenVLA issues", accessed: 2026-11-25}
-  - {url: "https://github.com/openvla/openvla/issues/346", title: "OpenVLA issue 346: OpenVLA-7B silently ignores the image on transformers 4.50 and later", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/openvla/openvla-7b", title: "Hugging Face model card: openvla/openvla-7b", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2406.09246", title: "Kim et al., OpenVLA: An Open-Source Vision-Language-Action Model (arXiv 2406.09246, v3 HTML)", accessed: 2026-11-25}
-  - {url: "https://ai.meta.com/llama/license/", title: "Meta: Llama 2 Community License Agreement", accessed: 2026-11-25}
-  - {url: "https://github.com/moojink/openvla-oft", title: "OpenVLA-OFT repository: README, SETUP.md, LIBERO.md, ALOHA.md, LICENSE, prismatic/vla/constants.py, history", accessed: 2026-11-25}
 ---
 
 # OpenVLA

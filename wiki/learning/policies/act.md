@@ -14,19 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/tonyzhaozh/act", title: "ACT repository: README, LICENSE, conda_env.yaml, imitate_episodes.py, constants.py, utils.py, history", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2304.13705", title: "Zhao, Kumar, Levine, Finn: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (arXiv 2304.13705, read in the ar5iv HTML render)", accessed: 2026-11-25}
-  - {url: "https://docs.google.com/document/d/1FVIZfoALXg_ZkYKaYVh-qOlaXveq5CtvJHXkY25eYhs/edit", title: "ACT tuning tips (Google Doc linked from the ACT README)", accessed: 2026-11-25}
-  - {url: "https://github.com/tonyzhaozh/act/issues", title: "ACT repository issues", accessed: 2026-11-25}
-  - {url: "https://github.com/MarkFzp/act-plus-plus", title: "act-plus-plus (Mobile ALOHA) repository: README, LICENSE, history", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/act", title: "LeRobot docs: ACT (Action Chunking with Transformers)", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/tree/main/src/lerobot", title: "LeRobot source: policies/act (configuration_act.py, modeling_act.py), configs (train.py, dataset.py), robots/so_follower config", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/hardware_guide", title: "LeRobot docs: Compute Hardware Guide", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/il_robots", title: "LeRobot docs: Imitation Learning on Real-World Robots", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/remote_inference", title: "LeRobot docs: Remote Inference", accessed: 2026-11-25}
-  - {url: "https://github.com/haosulab/ManiSkill", title: "ManiSkill repository: examples/baselines (act, diffusion_policy)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/lerobot/aloha_sim_transfer_cube_human", title: "Hugging Face dataset card: lerobot/aloha_sim_transfer_cube_human (licence field)", accessed: 2026-11-25}
 ---
 
 # ACT (Action Chunking with Transformers)

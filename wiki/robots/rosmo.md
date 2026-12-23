@@ -5,6 +5,7 @@ summary: A 100 x 80 mm teaching robot whose circuit board is also its chassis, w
 tags: [esp32-s3, micro-ros, wifi, n20, skid-steer, pcb-chassis, kicad, lidar, ld19, udp, linorobot2, microblocks, education]
 category: mobile-base
 tier: B
+drive: [skid-steer]
 openness: full
 maker: rosmo-robot project
 year:
@@ -18,12 +19,6 @@ maturity: {last_commit: 2024-06-16, stars: 5, active: false}
 use_cases: [education, hobby]
 evidence: researched
 last_verified: 2026-12-14
-sources:
-  - {url: "https://github.com/rosmo-robot/rosmo-firmware", title: "rosmo-firmware repository: config.h, platformio.ini, lidar code", accessed: 2026-12-14}
-  - {url: "https://github.com/rosmo-robot/rosmo", title: "rosmo hardware repository: board, BOM, Gerbers, schematic", accessed: 2026-12-14}
-  - {url: "https://rosmo-robot.github.io", title: "ROSMO docs site: parts list, build guide, software, lessons", accessed: 2026-12-14}
-  - {url: "https://github.com/hippo5329/linorobot2", title: "hippo5329's linorobot2 fork, jazzy branch: lidar launch file and install script", accessed: 2026-12-14}
-  - {url: "https://github.com/MOGI-ROS/Week-7-8-ROS2-Navigation", title: "BME MOGI-ROS course, weeks 7 and 8: ROS 2 navigation", accessed: 2026-12-14}
 ---
 
 # ROSMO

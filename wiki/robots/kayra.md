@@ -5,6 +5,7 @@ summary: Small 3D-printed community humanoid by Ramin Assadollahi, designed in F
 tags: [3d-printed, freecad, mujoco, hobby-servo, micropython, rp2040, servo-2040, biped, community]
 category: humanoid
 tier: B
+drive: [legs]
 openness: full
 maker: Ramin Assadollahi and the Kayra community
 year: 2022
@@ -18,14 +19,6 @@ maturity: {last_commit: 2026-09-13, stars: 62, active: true}
 use_cases: [hobby, education, locomotion]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/assadollahi/kayra", title: Kayra repository README and licence, accessed: 2026-11-18}
-  - {url: "https://github.com/assadollahi/kayra/blob/main/WIRING.md", title: Kayra WIRING.md, accessed: 2026-11-18}
-  - {url: "https://github.com/assadollahi/kayra/blob/main/software/README.md", title: Kayra software README and servoMap.json, accessed: 2026-11-18}
-  - {url: "https://github.com/assadollahi/kayra/tree/main/mujoco", title: Kayra MuJoCo folder and readme, accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20231204203915/https://kayra.org/what-to-buy/", title: "kayra.org: Materials (archived 2023-12-04)", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20231204201903/https://kayra.org/design-goals/", title: "kayra.org: Design Goals (archived 2023-12-04)", accessed: 2026-11-18}
-  - {url: "https://web.archive.org/web/20240304192625/https://kayra.org/roadmap-4th-jan-2024/", title: "kayra.org: Roadmap 4th Jan 2024 (archived)", accessed: 2026-11-18}
 ---
 
 # Kayra

@@ -18,17 +18,6 @@ maturity: {last_commit: 2026-11-18, stars: 230, active: true}
 use_cases: [manipulation, teleop, imitation-learning, education]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", title: "Robonine parallel gripper: repository README and product drawings", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/docs/specifications.md", title: "Parallel gripper specifications", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/docs/bom.md", title: "Parallel gripper bill of materials", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/docs/assembly-guide.md", title: "Parallel gripper assembly guide", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/tree/main/models", title: "Parallel gripper models: STL and STEP files, print settings", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/RELICENSING.md", title: "Parallel gripper relicensing record", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/issues", title: "Parallel gripper issues and pull requests", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/tree/main/simulation", title: "Parallel gripper simulation package and status table", accessed: 2026-12-18}
-  - {url: "https://github.com/TheRobotStudio/SO-ARM100", title: "SO-ARM100 repository: SO-101 URDF", accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot/blob/main/src/lerobot/robots/so_follower/so_follower.py", title: "LeRobot 0.7.2: SO follower driver", accessed: 2026-12-18}
 ---
 
 # Robonine parallel gripper for SO-ARM100 and SO-ARM101

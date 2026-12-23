@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/thu-ml/RoboticsDiffusionTransformer", title: "RDT-1B repository: README, LICENSE, configs/base.yaml, requirements.txt, history and issues", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/robotics-diffusion-transformer/rdt-1b", title: "Hugging Face: robotics-diffusion-transformer/rdt-1b model card", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2410.07864", title: "Liu et al., RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation (ICLR 2025)", accessed: 2026-11-25}
-  - {url: "https://github.com/thu-ml/RDT2", title: "RDT2 repository: README, LICENSE, requirements.txt, deploy and examples, history and issues", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/robotics-diffusion-transformer/RDT2-FM", title: "Hugging Face: RDT2-FM model card (and RDT2-VQ, RVQActionTokenizer licence fields)", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/tree/main/src/lerobot/policies", title: "LeRobot policies folder (no RDT policy)", accessed: 2026-11-25}
 ---
 
 # RDT (RDT-1B and RDT2)

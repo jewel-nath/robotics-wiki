@@ -5,6 +5,7 @@ summary: ROS 2 Jazzy mobile manipulator from OHHO Robotics, one SO-101 arm on a 
 tags: [mecanum, holonomic, ros2, jazzy, nav2, slam-toolbox, moveit2, so-101, yahboom, raspberry-pi-5, gazebo, docker, vla, smolvla, openvla]
 category: mobile-manipulator
 tier: B
+drive: [mecanum]
 openness: software-only
 maker: OHHO ROBOTICS LTD
 year: 2026
@@ -18,18 +19,6 @@ maturity: {last_commit: 2026-12-01, stars: 9, active: true}
 use_cases: [research, teleop, manipulation, navigation, data-collection]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot", title: OmniBot repository README, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/docs/architecture.md", title: "OmniBot architecture, with known limitations", accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/docs/frame-launch.md", title: OmniBot launch architecture and evaluation status, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/docs/safety.md", title: OmniBot command and policy safety, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/omnibot-ros2/omnibot_navigation/docs/SENSOR_INTEGRATION.md", title: OmniBot sensor integration guide, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/omnibot-ros2/omnibot_description/urdf/omnibot.urdf.xacro", title: OmniBot URDF, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/omnibot-ros2/omnibot_driver/scripts/yahboom_controller_node.py", title: OmniBot base driver, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/docs/vla-gazebo-eval.md", title: OmniBot policy tests in Gazebo, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/docs/vr-vs-leader-quality.md", title: OmniBot dataset quality note, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/issues", title: OmniBot issues, accessed: 2026-12-18}
-  - {url: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/omnibot-ros2/omnibot_bringup/launch/master/omnibot_pi.launch.py", title: OmniBot Raspberry Pi launch file, accessed: 2026-12-18}
 ---
 
 # OHHO OmniBot

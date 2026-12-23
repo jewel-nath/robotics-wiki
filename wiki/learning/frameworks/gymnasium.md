@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/Farama-Foundation/Gymnasium", title: "Gymnasium repository: README, LICENSE, pyproject.toml, vector and registration source, tags, issues", accessed: 2026-11-25}
-  - {url: "https://github.com/Farama-Foundation/Gymnasium/releases", title: "Gymnasium releases v1.0.0 to v1.4.0", accessed: 2026-11-25}
-  - {url: "https://gymnasium.farama.org/introduction/migration_guide/", title: "Gymnasium docs: Migration guide (Gym v0.21 to v0.26+)", accessed: 2026-11-25}
-  - {url: "https://gymnasium.farama.org/environments/mujoco/", title: "Gymnasium docs: MuJoCo environments", accessed: 2026-11-25}
-  - {url: "https://farama.org/Vector-Autoreset-Mode", title: "Farama: Vector autoreset modes (2025-02-20)", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/gymnasium/", title: "PyPI: gymnasium, gym, shimmy and gymnasium-robotics release histories", accessed: 2026-11-25}
 ---
 
 # Gymnasium

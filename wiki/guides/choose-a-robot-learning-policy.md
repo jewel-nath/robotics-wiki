@@ -8,20 +8,6 @@ options: [act, diffusion-policy, 3d-diffusion-policy, smolvla, pi0, gr00t, openv
 recommendation: "ACT in LeRobot from about 50 demonstrations for one task on one arm; SmolVLA when one policy must follow language across tasks on a consumer GPU; pi0.5 or GR00T N1.7 only with a 40 GB-class training GPU and their weight terms read; Isaac Lab with RSL-RL PPO for locomotion, balance and in-hand skills nobody can teleoperate."
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/huggingface/lerobot/tree/main/docs/source", title: "LeRobot main (b07adcc): docs hardware_guide, act, smolvla, pi0, pi05, groot, inference, libero; pi0, pi05 and pi0_fast configs; pyproject.toml", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/blob/main/src/lerobot/remote_inference/README.md", title: "LeRobot remote inference: design reference and policy support table", accessed: 2026-11-25}
-  - {url: "https://github.com/Physical-Intelligence/openpi", title: "openpi main (215abfb): README, LICENSE, LICENSE_GEMMA.txt, pyproject.toml", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/lerobot/pi05_base", title: "Hugging Face licence tags: lerobot/pi0_base, lerobot/pi05_base, lerobot/smolvla_base, google/paligemma-3b-pt-224, LIBERO and DROID dataset copies", accessed: 2026-11-25}
-  - {url: "https://github.com/NVIDIA/Isaac-GR00T", title: "Isaac-GR00T main (708617f): README, FAQ, hardware recommendation, real-world deployment guide, deployment README", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/nvidia/GR00T-N1.7-3B", title: "Hugging Face nvidia/GR00T-N1.7-3B: model card, LICENSE and commit history; N1.5 and N1.6 LICENSE files", accessed: 2026-11-25}
-  - {url: "https://developer.nvidia.com/isaac/gr00t/llm-info.md", title: "NVIDIA: LLM Info - NVIDIA Isaac GR00T (last updated August 2026)", accessed: 2026-11-25}
-  - {url: "https://isaac-sim.github.io/IsaacLab/main/source/isaaclab/environments.html", title: "Isaac Lab docs (main): available environments", accessed: 2026-11-25}
-  - {url: "https://github.com/mani-skill/ManiSkill", title: "ManiSkill repository: README licence section", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/releases/index.html", title: "Isaac ROS release notes (4.0.0 to 5.1.0)", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/v/release-4.6/repositories_and_packages/isaac_ros_deploy/index.html", title: "Isaac ROS docs: Isaac ROS Deploy (release 4.6, and latest)", accessed: 2026-11-25}
-  - {url: "https://docs.nvidia.com/deeplearning/tensorrt/latest/api/migration/tensorrt-10x-to-11x-jetson.html", title: "TensorRT: migrating from 10.x to 11.x on Jetson/JetPack", accessed: 2026-11-25}
-  - {url: "https://github.com/Lifelong-Robot-Learning/LIBERO", title: "LIBERO repository: README licence table", accessed: 2026-11-25}
 ---
 
 # Choose a robot learning policy

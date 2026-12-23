@@ -8,21 +8,6 @@ options: [gazebo, mujoco, isaac-sim, webots, coppeliasim, carla, genesis, pybull
 recommendation: "Gazebo (Harmonic on Jazzy, Jetty on Lyrical) for a ROS 2 robot; MuJoCo for contact-rich control and learning; Isaac Sim only for photoreal sensors on an RTX GPU; CARLA for cars, Webots for teaching, Habitat only for embodied-AI navigation benchmarks."
 evidence: researched
 last_verified: 2026-11-19
-sources:
-  - {url: "https://gazebosim.org/docs/latest/ros_installation/", title: Installing Gazebo with ROS, accessed: 2026-11-19}
-  - {url: "https://github.com/gazebosim/gz-sim", title: "gz-sim repository: LICENSE, release tags, gz sim and gz model help, SimulationRunner (gz-sim8)", accessed: 2026-11-19}
-  - {url: "https://github.com/google-deepmind/mujoco", title: "MuJoCo repository: README, LICENSE, release tags and Python rendering backends", accessed: 2026-11-19}
-  - {url: "https://github.com/ros-controls/mujoco_ros2_control", title: "mujoco_ros2_control repository: README, docs and CHANGELOG", accessed: 2026-11-19}
-  - {url: "https://github.com/isaac-sim/IsaacSim", title: "IsaacSim repository at v6.2.0: README, LICENSE, releases, extension docs and examples", accessed: 2026-11-19}
-  - {url: "https://github.com/cyberbotics/webots", title: "Webots repository: README, LICENSE, releases, develop history and docs/reference", accessed: 2026-11-19}
-  - {url: "https://www.coppeliarobotics.com", title: "CoppeliaSim website: editions, Edu terms and downloads", accessed: 2026-11-19}
-  - {url: "https://github.com/carla-simulator/carla", title: "CARLA repository: README, LICENSE, releases (1.0 notes), Docs, AGENTS.md and Skills/", accessed: 2026-11-19}
-  - {url: "https://pypi.org/project/carla/", title: "PyPI: carla release history", accessed: 2026-11-19}
-  - {url: "https://github.com/Genesis-Embodied-AI/genesis-world", title: "Genesis World repository: README, LICENSE, pyproject.toml, RELEASE.md, solver options, examples", accessed: 2026-11-19}
-  - {url: "https://stoneztao.substack.com/p/the-new-hyped-genesis-simulator-is", title: "Stone Tao: How fast is the new hyped Genesis simulator? (December 2024)", accessed: 2026-11-19}
-  - {url: "https://github.com/bulletphysics/bullet3", title: "Bullet repository: README, LICENSE.txt, setup.py, examples, commits, tags and releases", accessed: 2026-11-19}
-  - {url: "https://pypi.org/project/pybullet/#files", title: "pybullet on PyPI: release history and wheel files", accessed: 2026-11-19}
-  - {url: "https://github.com/facebookresearch/habitat-lab", title: "habitat-lab repository: README, LICENSE, requirements, rearrange grasp manager, kinematic humanoid", accessed: 2026-11-19}
 ---
 
 # Choose a robot simulator

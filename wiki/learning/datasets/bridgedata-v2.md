@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://rail-berkeley.github.io/bridgedata/", title: "BridgeData V2 project page: contents, cameras, control rate, licence", accessed: 2026-11-25}
-  - {url: "https://github.com/rail-berkeley/bridge_data_v2", title: "bridge_data_v2 repository: README, LICENSE, commit history and issues", accessed: 2026-11-25}
-  - {url: "https://rail.eecs.berkeley.edu/datasets/bridge_release/data/", title: "BridgeData release directory: raw archives, TFDS bridge_dataset 1.0.0 and its dataset_info.json", accessed: 2026-11-25}
-  - {url: "https://www.tensorflow.org/datasets/catalog/bridge", title: "TensorFlow Datasets catalog: bridge (the Open X-Embodiment copy)", accessed: 2026-11-25}
-  - {url: "https://github.com/rail-berkeley/bridge_data_robot", title: "bridge_data_robot repository: README, Dockerfile, LICENSE", accessed: 2026-11-25}
-  - {url: "https://github.com/octo-models/octo/blob/main/octo/data/oxe/oxe_standardization_transforms.py", title: "Octo: OXE standardisation transforms (Bridge) and data utilities", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/IPEC-COMMUNITY/bridge_orig_lerobot", title: "Hugging Face IPEC-COMMUNITY/bridge_orig_lerobot: card and meta/info.json", accessed: 2026-11-25}
-  - {url: "https://github.com/simpler-env/SimplerEnv", title: "SimplerEnv repository: README (WidowX Bridge tasks)", accessed: 2026-11-25}
 ---
 
 # BridgeData V2

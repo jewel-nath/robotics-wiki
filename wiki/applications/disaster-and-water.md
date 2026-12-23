@@ -9,31 +9,6 @@ counts: {products: 21, projects: 12, ideas: 13}
 related: [espressif-esp32-s3, esp-idf, arduino, yolo, opencv, ardupilot, slam-toolbox, choose-an-mcu-and-firmware-stack]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://reliefweb.int/report/bangladesh/bangladesh-eastern-flash-floods-2024-situation-report-no-02-30-august-2024", title: "OCHA: Bangladesh eastern flash floods 2024, situation report 2", accessed: 2026-11-29}
-  - {url: "https://en.prothomalo.com/bangladesh/c64ir024gd", title: "Prothom Alo: why the Feni flood was not forecast", accessed: 2026-11-29}
-  - {url: "https://today.thefinancialexpress.com.bd/print/297-killed-by-lightning-strikes-in-eight-months-1728147029", title: "Financial Express: 297 killed by lightning in eight months (2024)", accessed: 2026-11-29}
-  - {url: "https://en.prothomalo.com/bangladesh/1c65wqsm48", title: "Prothom Alo: lightning deaths, the failed palm-tree and sensor projects", accessed: 2026-11-29}
-  - {url: "https://bangladesh.un.org/bn/node/273038", title: "UN Bangladesh: Cyclone Remal impact (2024)", accessed: 2026-11-29}
-  - {url: "https://today.thefinancialexpress.com.bd/print/bd-sees-26659-fires-in-2024-that-kill-140-persons-injure-341-1738087730", title: "Financial Express: 26,659 fires in 2024", accessed: 2026-11-29}
-  - {url: "https://www.dawn.com/news/1956996/the-jolt-that-lays-bare-dhakas-fragility", title: "Dawn: the jolt that lays bare Dhaka's fragility", accessed: 2026-11-29}
-  - {url: "https://www.worldbank.org/en/news/press-release/2025/09/16/bangladesh-faces-health-and-economic-risks-from-rising-temperature-world-bank", title: "World Bank: Bangladesh faces health and economic risks from rising temperature (2025)", accessed: 2026-11-29}
-  - {url: "https://washdata.org/report/bangladesh-2019-mics-report", title: "JMP: Bangladesh MICS 2019 water quality report", accessed: 2026-11-29}
-  - {url: "https://news.mongabay.com/2026/09/bangladeshs-rohingya-refugee-camps-become-increasingly-vulnerable-to-landslides/", title: "Mongabay: Rohingya camps increasingly vulnerable to landslides (2026)", accessed: 2026-11-29}
-  - {url: "https://bdnews24.com/bangladesh/mdn5s98nt1", title: "bdnews24: CEGIS riverbank erosion forecast", accessed: 2026-11-29}
-  - {url: "https://thefinancialexpress.com.bd/national/projects-roll-on-billions-are-spent-on-drains-and-canals-but-dhakas-rainwater-still-struggles-to-escape", title: "Financial Express: billions spent on Dhaka's drains", accessed: 2026-11-29}
-  - {url: "https://en.prothomalo.com/environment/pollution/30000-tonnes-of-plastic-in-4-rivers", title: "Prothom Alo: 30,000 tonnes of plastic in four rivers", accessed: 2026-11-29}
-  - {url: "https://thefinancialexpress.com.bd/views/how-to-save-the-lives-of-septic-tank-workers-1676039616", title: "Financial Express: how to save the lives of septic-tank workers", accessed: 2026-11-29}
-  - {url: "https://wmo.int/node/25420", title: "WMO: Bangladesh flood forecasting lead times", accessed: 2026-11-29}
-  - {url: "https://news.mongabay.com/2022/09/for-lightning-prone-communities-in-bangladesh-new-warning-system-may-not-be-enough/", title: "Mongabay: HIWAT lightning warnings may not be enough (2022)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/node/435186", title: "TBS: Fire Service remote-controlled firefighting robots", accessed: 2026-11-29}
-  - {url: "https://www.businesstoday.in/specials/coolest-start-ups-2019/story/robo-in-the-pit-208927-2019-06-24", title: "Business Today: Genrobotics Bandicoot (2019)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/node/1454516", title: "TBS: community landslide warnings in the hill tracts", accessed: 2026-11-29}
-  - {url: "https://news.umich.edu/new-study-finds-inaccuracies-in-arsenic-test-kits-in-bangladesh", title: "University of Michigan: inaccurate arsenic test kits in Bangladesh", accessed: 2026-11-29}
-  - {url: "https://github.com/floodnet-nyc/flood-sensor", title: "FloodNet flood sensor repository", accessed: 2026-11-29}
-  - {url: "https://clareprogramme.org/?p=145581", title: "CLARE: SURF-IT storm-surge forecasting in Bangladesh", accessed: 2026-11-29}
-  - {url: "https://www.thenewhumanitarian.org/investigation/2021/12/2/how-Bangladesh-is-beating-the-odds-on-climate-disaster-deaths", title: "The New Humanitarian: how Bangladesh beat the odds on cyclone deaths (2021)", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/tech-startup/news/three-bangladeshi-teams-win-intl-innovation-competition-3949001", title: "Daily Star: three Bangladeshi teams win the Xylem challenge (2025)", accessed: 2026-11-29}
 ---
 
 # Disaster, climate and water

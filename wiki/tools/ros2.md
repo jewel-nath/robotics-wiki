@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://docs.ros.org/en/rolling/Releases.html", title: ROS 2 Distributions, accessed: 2026-11-18}
-  - {url: "https://reps.openrobotics.org/rep-2000/", title: "REP 2000: ROS 2 Releases and Target Platforms", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/lyrical/Releases/lyrical/supported-platforms.html", title: Lyrical Luth Supported Platforms, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/rolling/Get-Started/Installation.html", title: ROS 2 Rolling installation overview, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html", title: "Jazzy: Ubuntu (deb packages)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Installation/Windows-Install-Binary.html", title: "Jazzy: Windows (binary)", accessed: 2026-11-18}
-  - {url: "https://robostack.github.io/GettingStarted.html", title: RoboStack Getting Started, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/rolling/Releases/Release-Iron-Irwini.html", title: Iron Irwini release notes, accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/rosbag2/blob/jazzy/README.md", title: rosbag2 README (jazzy branch), accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/rolling/Releases/Release-Lyrical-Luth.html", title: Lyrical Luth release notes, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html", title: "Jazzy: Quality of Service settings", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Concepts/Basic/About-Command-Line-Tools.html", title: "Jazzy: Introspection with command line tools", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/How-To-Guides/Installation-Troubleshooting.html", title: "Jazzy: Installation troubleshooting", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/rclcpp/blob/rolling/LICENSE", title: rclcpp LICENSE, accessed: 2026-11-18}
 ---
 
 # ROS 2

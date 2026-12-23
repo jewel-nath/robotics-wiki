@@ -18,25 +18,6 @@ maturity: {last_commit: 2025-10-20, stars: 179, active: false}
 use_cases: [research, reinforcement-learning, teleop, imitation-learning, manipulation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/leap-hand/LEAP_Hand_API", title: LEAP Hand API repository README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2309.06440", title: "LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning", accessed: 2026-11-18}
-  - {url: "https://v1.leaphand.com/parts", title: LEAP Hand v1 parts list, accessed: 2026-11-18}
-  - {url: "https://v1.leaphand.com/", title: LEAP Hand v1 website, accessed: 2026-11-18}
-  - {url: "https://v1.leaphand.com/cad_request", title: LEAP Hand v1 CAD request form, accessed: 2026-11-18}
-  - {url: "https://v1.leaphand.com/leap_cad", title: LEAP Hand v1 CAD downloads, accessed: 2026-11-18}
-  - {url: "https://v1.leaphand.com/assembly", title: LEAP Hand v1 assembly guide, accessed: 2026-11-18}
-  - {url: "https://v1.leaphand.com/purchase", title: LEAP Hand v1 purchase page, accessed: 2026-11-18}
-  - {url: "https://github.com/leap-hand/LEAP_Hand_API/blob/main/LICENSE", title: LEAP Hand API licence file, accessed: 2026-11-18}
-  - {url: "https://github.com/leap-hand/LEAP_Hand_API/tree/main/ros2_module", title: LEAP Hand ROS 2 module README, accessed: 2026-11-18}
-  - {url: "https://github.com/leap-hand/LEAP_Hand_Sim", title: LEAP Hand simulation repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/leap-hand/LEAP_Hand_Isaac_Lab", title: LEAP Hand Isaac Lab repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand", title: "MuJoCo Menagerie: LEAP Hand description", accessed: 2026-11-18}
-  - {url: "https://v2.leaphand.com/", title: LEAP Hand v2 website, accessed: 2026-11-18}
-  - {url: "https://github.com/leap-hand/LEAP_Hand_V2_API", title: LEAP Hand v2 API repository README, accessed: 2026-11-18}
-  - {url: "https://v2-adv.leaphand.com/", title: LEAP Hand v2 Advanced website, accessed: 2026-11-18}
-  - {url: "https://github.com/leap-hand/LEAP_Hand_V2_Adv_API", title: LEAP Hand v2 Advanced API repository README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2504.13165", title: "RUKA: Rethinking the Design of Humanoid Hands with Learning", accessed: 2026-11-18}
 ---
 
 # LEAP Hand

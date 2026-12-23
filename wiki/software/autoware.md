@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://github.com/autowarefoundation/autoware", title: "Autoware repository: README, LICENSE, DISCLAIMER, repositories/autoware.repos, ansible roles, docker/README.md, tags; autoware_core and autoware_universe LICENSE files", accessed: 2026-11-24}
-  - {url: "https://github.com/autowarefoundation/autoware/releases", title: "Autoware release notes: 2.0.0 and 2.1.0", accessed: 2026-11-24}
-  - {url: "https://docs.autoware.org/main/installation/", title: "Autoware docs: Installation", accessed: 2026-11-24}
-  - {url: "https://docs.autoware.org/main/installation/autoware/source-installation/", title: "Autoware docs: Source installation", accessed: 2026-11-24}
-  - {url: "https://docs.autoware.org/main/installation/autoware/docker-installation/", title: "Autoware docs: Docker installation", accessed: 2026-11-24}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-24}
-  - {url: "https://huggingface.co/AutowareFoundation", title: "AutowareFoundation on Hugging Face: model repositories and licence tags", accessed: 2026-11-24}
-  - {url: "https://gitlab.com/autowarefoundation/autoware.auto/AutowareAuto", title: "Autoware.Auto repository on GitLab: README and last commit", accessed: 2026-11-24}
 ---
 
 # Autoware

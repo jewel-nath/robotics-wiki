@@ -5,6 +5,7 @@ summary: Agility Robotics' 2017 research biped with spring legs and no torso or 
 tags: [biped, cassie, agility-robotics, discontinued, reinforcement-learning, mujoco, spring-legs, udp]
 category: legged
 tier: B
+drive: [legs]
 openness: software-only
 maker: Agility Robotics
 year: 2017
@@ -18,16 +19,6 @@ maturity: {last_commit: 2023-04-13, stars: 309, active: false}
 use_cases: [research, reinforcement-learning, locomotion]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://spectrum.ieee.org/agility-robotics-introduces-cassie-a-dynamic-and-talented-robot-delivery-ostrich", title: "IEEE Spectrum: Agility Robotics Introduces Cassie (2017-02-09)", accessed: 2026-11-18}
-  - {url: "https://robotsguide.com/robots/cassie", title: "IEEE Robots guide: Cassie", accessed: 2026-11-18}
-  - {url: "https://oregonbusiness.com/?p=18182", title: "Oregon Business: I, Robot (2017-05-04)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/the-evolution-of-digit-agility-robotics-journey-from-cassie-to-digit-5/", title: "The Robot Report: The evolution of Digit, from Cassie to Digit 5 (2026-09-16)", accessed: 2026-11-18}
-  - {url: "https://github.com/agilityrobotics/cassie-doc", title: Agility Robotics Cassie documentation and software release repository, accessed: 2026-11-18}
-  - {url: "https://github.com/osudrl/cassie-mujoco-sim", title: osudrl cassie-mujoco-sim README, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/cassie_description", title: cassie_description README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/agility_cassie", title: "MuJoCo Menagerie: agility_cassie", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2103.14295", title: Reinforcement Learning for Robust Parameterized Locomotion Control of Bipedal Robots, accessed: 2026-11-18}
 ---
 
 # Agility Robotics Cassie

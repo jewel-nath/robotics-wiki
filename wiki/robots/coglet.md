@@ -18,23 +18,6 @@ maturity: {last_commit: 2026-11-14, stars: 448, active: true}
 use_cases: [companion, hri, hobby]
 evidence: researched
 last_verified: 2026-11-17
-sources:
-  - {url: https://github.com/will-cogley/Coglet, title: Coglet repository README and parts list, accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/blob/main/CogNogDatasheet.md, title: CogNog board datasheet, accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/blob/main/LICENSE, title: Coglet LICENSE file, accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/blob/main/CogletESP/docs/coglet-power.md, title: Coglet power-up and standby power notes, accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/blob/main/CogletESP/docs/coglet-web-flasher.md, title: Coglet web flasher guide, accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/tree/main/CogletESP/RP2040, title: Coglet RP2040 MicroPython firmware (servoclass.py, vision.py), accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/tree/main/3D%20Printing%20Files, title: Coglet 3D printing files (STL and Bambu Studio 3MF), accessed: 2026-11-17}
-  - {url: https://nmrobots.com/pages/coglet, title: NMRobotics Coglet knowledge database, accessed: 2026-11-17}
-  - {url: https://nmrobots.com/products/coglet-2, title: NMRobotics Coglet Complete Kit listing, accessed: 2026-11-17}
-  - {url: https://nmrobots.com/collections/coglet, title: NMRobotics Coglet parts collection, accessed: 2026-11-17}
-  - {url: "https://api.frankfurter.dev/v1/latest?from=GBP&to=USD", title: Frankfurter ECB reference rate GBP to USD for 2026-11-17, accessed: 2026-11-17}
-  - {url: https://kicktraq.com/projects/willcogley/coglet-open-source-3d-printable-robot-companion-kit/, title: Kicktraq statistics for the Coglet Kickstarter campaign, accessed: 2026-11-17}
-  - {url: https://www.roboticgizmos.com/coglet/, title: "Robotic Gizmos: Coglet (2026-03-23)", accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/issues, title: Coglet issue tracker, accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/NMWorkbench, title: NMWorkbench local backend repository, accessed: 2026-11-17}
-  - {url: https://github.com/will-cogley/Coglet/blob/main/CogletESP/README.md, title: CogletESP README (XiaoZhi AI chatbot firmware), accessed: 2026-11-17}
 ---
 
 # Coglet

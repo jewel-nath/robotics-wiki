@@ -14,20 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/cra-ros-pkg/robot_localization/tree/jazzy-devel", title: "robot_localization repository, jazzy-devel: README, LICENSE, package.xml, CHANGELOG, params, launch and src", accessed: 2026-11-23}
-  - {url: "https://github.com/cra-ros-pkg/robot_localization/blob/rolling-devel/CHANGELOG.rst", title: "robot_localization CHANGELOG, rolling-devel (4.0.0)", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/robot_localization/state_estimation_nodes.html", title: "robot_localization docs: State estimation nodes", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/robot_localization/preparing_sensor_data.html", title: "robot_localization docs: Preparing your data", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/robot_localization/configuring_robot_localization.html", title: "robot_localization docs: Configuring robot_localization", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/robot_localization/integrating_gps.html", title: "robot_localization docs: Integrating GPS data", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/robot_localization/navsat_transform_node.html", title: "robot_localization docs: navsat_transform_node", accessed: 2026-11-23}
-  - {url: "https://docs.nav2.org/jazzy/configuration_and_development/first_time_robot_setup_guide/odom/setup_robot_localization/", title: "Nav2 docs (Jazzy): Smoothing odometry using robot_localization", accessed: 2026-11-23}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html", title: "diff_drive_controller user documentation (Jazzy)", accessed: 2026-11-23}
-  - {url: "https://www.ros.org/reps/rep-0103.html", title: "REP 103: Standard units of measure and coordinate conventions", accessed: 2026-11-23}
-  - {url: "https://www.ros.org/reps/rep-0105.html", title: "REP 105: Coordinate frames for mobile platforms", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-infrastructure/rep/blob/master/rep-0145.rst", title: "REP 145: Conventions for IMU sensor drivers (draft)", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
 ---
 
 # robot_localization

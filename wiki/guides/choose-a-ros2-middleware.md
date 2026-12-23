@@ -8,19 +8,6 @@ options: [fast-dds, cyclone-dds, rmw-zenoh]
 recommendation: "Keep the default Fast DDS on one machine or a wired LAN; move the whole system to rmw_zenoh when nodes talk over Wi-Fi or across networks (Tier 1 from Kilted, so on Lyrical); use Cyclone DDS when the robot's SDK speaks it."
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://reps.openrobotics.org/rep-2000/", title: "REP 2000: ROS 2 Releases and Target Platforms", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/lyrical/Releases/lyrical/supported-platforms.html", title: Lyrical Luth supported platforms and middleware, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/lyrical/ROS-Framework/middleware/About-Different-Middleware-Vendors.html", title: "ROS 2 docs: Different ROS 2 middleware vendors (Lyrical)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/How-To-Guides/Working-with-multiple-RMW-implementations.html", title: "ROS 2 docs: Working with multiple RMW implementations", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Getting-Started-With-Ros2doctor.html", title: "ROS 2 docs: Using ros2doctor to identify issues", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/How-To-Guides/DDS-tuning.html", title: "ROS 2 docs: Addressing common DDS tuning issues", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Advanced/Improved-Dynamic-Discovery.html", title: "ROS 2 docs: Improved Dynamic Discovery", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/rmw_zenoh", title: "rmw_zenoh README, rolling and jazzy branches", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/rmw_fastrtps", title: "rmw_fastrtps README, jazzy and rolling branches", accessed: 2026-11-18}
-  - {url: "https://fast-dds.docs.eprosima.com/en/latest/docker/shm_docker.html", title: "Fast DDS docs: Leveraging Fast DDS SHM in Docker deployments", accessed: 2026-11-18}
-  - {url: "https://discourse.openrobotics.org/t/ros-2-alternative-middleware-report/33771", title: "Open Robotics Discourse: ROS 2 Alternative middleware report (2023-09-27)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Domain-ID.html", title: "ROS 2 docs: The ROS_DOMAIN_ID", accessed: 2026-11-18}
 ---
 
 # Choose a ROS 2 middleware

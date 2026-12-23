@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/espressif/esp-idf", title: "ESP-IDF repository: README, SUPPORT_POLICY.md, LICENSE, .gitmodules and releases", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/linux-macos-start-project.html", title: "ESP-IDF docs: Start a project on Linux and macOS", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/linux-setup.html", title: "ESP-IDF docs: Installation on Linux with EIM", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/tools/idf-py.html", title: "ESP-IDF docs: IDF frontend, idf.py", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/build-system.html", title: "ESP-IDF docs: Build system", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/freertos_idf.html", title: "ESP-IDF docs: FreeRTOS (IDF)", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_espidf_component/tree/jazzy", title: "micro_ros_espidf_component README and manifest, jazzy branch", accessed: 2026-11-27}
-  - {url: "https://docs.espressif.com/projects/arduino-esp32/en/latest/esp-idf_component.html", title: "Arduino-ESP32 docs: Arduino as an ESP-IDF component", accessed: 2026-11-27}
 ---
 
 # ESP-IDF

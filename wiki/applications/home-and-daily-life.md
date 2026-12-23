@@ -9,31 +9,6 @@ counts: {products: 22, projects: 16, ideas: 12}
 related: [espressif-esp32-s3, esp-idf, arduino, platformio, yolo, choose-an-mcu-and-firmware-stack]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://bdnews24.com/bangladesh/c224c27c2bb9", title: "bdnews24: Fire Service data for 2025", accessed: 2026-11-29}
-  - {url: "https://today.thefinancialexpress.com.bd/print/bd-sees-26659-fires-in-2024-that-kill-140-persons-injure-341-1738087730", title: "Financial Express: 26,659 fires in 2024", accessed: 2026-11-29}
-  - {url: "https://bdnews24.com/bangladesh/fc9997ac2143", title: "bdnews24: burn deaths and admissions in 2024", accessed: 2026-11-29}
-  - {url: "https://www.dhakatribune.com/bangladesh/375700/siddique-bazar-explosion-investigation-still", title: "Dhaka Tribune: Siddique Bazar explosion investigation", accessed: 2026-11-29}
-  - {url: "https://development.asia/case-study/enhancing-energy-security-smart-prepaid-gas-meters", title: "ADB Development Asia: smart prepaid gas meters", accessed: 2026-11-29}
-  - {url: "https://www.dhakatribune.com/bangladesh/power-energy/421121/lpg-shortage-deepens-despite-operators%E2%80%99-%E2%80%98no", title: "Dhaka Tribune: LPG shortage deepens (2026)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/bangladesh/power-crisis-deepens-rural-areas-face-hours-long-load-shedding-1513056", title: "TBS: rural areas face hours-long load shedding (2026)", accessed: 2026-11-29}
-  - {url: "https://www.bdstall.com/battery/rahimafrooz/", title: "bdstall: Rahimafrooz IPS battery prices", accessed: 2026-11-29}
-  - {url: "https://www.dhakatribune.com/bangladesh/dhaka/415162/wasa%E2%80%99s-groundwater-reliance-pushes-dhaka-deeper", title: "Dhaka Tribune: WASA's groundwater reliance pushes Dhaka deeper", accessed: 2026-11-29}
-  - {url: "https://data.unwomen.org/sites/default/files/documents/Publications/2024/Bangladesh_TUS-Summary-Brief_0524.pdf", title: "UN Women: Bangladesh Time Use Survey 2021 brief", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/news/bangladesh/news/50pc-fresh-produce-lost-every-year-3185281", title: "Daily Star: 50% of fresh produce lost every year (2022)", accessed: 2026-11-29}
-  - {url: "https://www.hishabee.io/impact", title: "Hishabee: impact report", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/bangladesh/13-businesses-fined-tk183-lakh-weight-fraud-160228", title: "TBS: businesses fined for weight fraud", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/node/486406", title: "TBS: Stata IT smart gas sensor and valve (2022)", accessed: 2026-11-29}
-  - {url: "https://othoba.com/kitchensafe-gas-leakage-alarm-gas-detector-made-in-bangladesh-udvabony-bd-473180", title: "Othoba: KitchenSafe gas leakage alarm", accessed: 2026-11-29}
-  - {url: "https://techcrunch.com/2025/05/06/meet-posha-a-countertop-robot-that-cooks-your-meals-for-you", title: "TechCrunch: Posha countertop cooking robot (2025)", accessed: 2026-11-29}
-  - {url: "https://techcrunch.com/2019/04/23/the-company-behind-laundroid-files-for-bankruptcy/", title: "TechCrunch: Laundroid maker files for bankruptcy (2019)", accessed: 2026-11-29}
-  - {url: "https://www.coldhubs.com/", title: "ColdHubs: solar cold rooms", accessed: 2026-11-29}
-  - {url: "https://analytics.home-assistant.io/", title: "Home Assistant: opt-in installation analytics", accessed: 2026-11-29}
-  - {url: "https://github.com/esphome/esphome", title: "ESPHome repository", accessed: 2026-11-29}
-  - {url: "https://github.com/blakeblackshear/frigate", title: "Frigate repository", accessed: 2026-11-29}
-  - {url: "https://www.mdpi.com/2673-4591/2/1/28", title: "MDPI: NSU LPG leak detection and stop within 2 s (2020)", accessed: 2026-11-29}
-  - {url: "https://www.worldbank.org/en/news/press-release/2021/04/07/bangladesh-solar-home-systems-provide-clean-energy-for-20-million-people", title: "World Bank: solar home systems for 20 million people (2021)", accessed: 2026-11-29}
-  - {url: "https://www.tbsnews.net/economy/street-vendors-business-still-broken-155608", title: "TBS: street vendors' business", accessed: 2026-11-29}
 ---
 
 # Home, shops and daily life

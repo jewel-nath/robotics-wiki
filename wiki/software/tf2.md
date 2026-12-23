@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/ros2/geometry2", title: "geometry2 repository (tf2, tf2_ros, tf2_ros_py, tf2_tools)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Introduction-To-Tf2.html", title: "ROS 2 docs (Jazzy): Introducing tf2", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Static-Broadcaster-Py.html", title: "ROS 2 docs (Jazzy): Writing a static broadcaster (Python)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html", title: "ROS 2 docs (Jazzy): Writing a listener (Python)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Learning-About-Tf2-And-Time-Cpp.html", title: "ROS 2 docs (Jazzy): Using time (C++)", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Debugging-Tf2-Problems.html", title: "ROS 2 docs (Jazzy): Debugging tf2 problems", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Using-Stamped-Datatypes-With-Tf2-Ros-MessageFilter.html", title: "ROS 2 docs (Jazzy): Using stamped datatypes with tf2_ros::MessageFilter", accessed: 2026-11-18}
-  - {url: "https://www.ros.org/reps/rep-0103.html", title: "REP 103: Standard units of measure and coordinate conventions", accessed: 2026-11-18}
-  - {url: "https://www.ros.org/reps/rep-0105.html", title: "REP 105: Coordinate frames for mobile platforms", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/geometry2/blob/jazzy/tf2_ros/src/static_transform_broadcaster_program.cpp", title: "static_transform_publisher source, jazzy branch", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/geometry2/blob/lyrical/tf2_ros/src/static_transform_broadcaster_program.cpp", title: "static_transform_publisher source, lyrical branch", accessed: 2026-11-18}
-  - {url: "https://github.com/ros2/geometry2/blob/jazzy/tf2/src/buffer_core.cpp", title: "tf2 BufferCore source, jazzy branch", accessed: 2026-11-18}
-  - {url: "https://control.ros.org/jazzy/doc/ros2_controllers/diff_drive_controller/doc/userdoc.html", title: "diff_drive_controller user documentation (Jazzy)", accessed: 2026-11-18}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files (humble, jazzy, lyrical)", accessed: 2026-11-18}
 ---
 
 # tf2

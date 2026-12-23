@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/stepjam/RLBench", title: "RLBench repository: README, LICENSE, setup.py, rlbench/__init__.py, tasks, tags, history, issues", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/1909.12271", title: "RLBench: The Robot Learning Benchmark & Learning Environment (arXiv)", accessed: 2026-11-25}
-  - {url: "https://github.com/stepjam/PyRep", title: "PyRep repository: README, LICENSE, history", accessed: 2026-11-25}
-  - {url: "https://www.coppeliarobotics.com", title: "CoppeliaSim website: editions and Edu terms", accessed: 2026-11-25}
-  - {url: "https://github.com/peract/peract", title: "PerAct repository: README (RLBench setup, data, 18-task protocol)", accessed: 2026-11-25}
-  - {url: "https://github.com/NVlabs/RVT", title: "RVT and RVT-2 repository: README (CoppeliaSim, PerAct data)", accessed: 2026-11-25}
 ---
 
 # RLBench

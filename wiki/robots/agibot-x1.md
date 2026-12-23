@@ -5,6 +5,7 @@ summary: 1.3 m, 33 kg humanoid from AgiBot with 29 joint actuators and two gripp
 tags: [humanoid, agibot, zhiyuan, x1, lingxi, powerflow, aimrt, step, solidworks, bom, reinforcement-learning, isaac-gym, mujoco, ros2]
 category: humanoid
 tier: B
+drive: [legs]
 openness: partial
 maker: AgiBot (Zhiyuan Robotics)
 year: 2024
@@ -18,13 +19,6 @@ maturity: {last_commit: 2025-04-18, stars: 1083, active: false}
 use_cases: [research, reinforcement-learning, locomotion]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://agibot.com/products/X1", title: "AgiBot X1 product page", accessed: 2026-11-18}
-  - {url: "https://www.agibot.com/DOCS/OS", title: "AgiBot X1 development guide (open source)", accessed: 2026-11-18}
-  - {url: "https://github.com/AgibotTech/agibot_x1_hardware", title: "agibot_x1_hardware repository (CAD, drawings, BOM, SOP)", accessed: 2026-11-18}
-  - {url: "https://github.com/AgibotTech/agibot_x1_infer", title: agibot_x1_infer README, accessed: 2026-11-18}
-  - {url: "https://github.com/AgibotTech/agibot_x1_train", title: agibot_x1_train README, accessed: 2026-11-18}
-  - {url: "https://rbtx.de/en-GB/components/humanoid/agibot-x1-humanoid-robot-humanoid", title: "RBTX: AGIBOT X1 humanoid robot listing", accessed: 2026-11-18}
 ---
 
 # AgiBot X1 (Lingxi X1)

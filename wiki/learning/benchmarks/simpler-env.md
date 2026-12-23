@@ -14,12 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/simpler-env/SimplerEnv", title: "SimplerEnv repository (main): README, LICENSE, setup.py, requirements_full_install.txt, history, issues 129 and 131", accessed: 2026-11-25}
-  - {url: "https://github.com/simpler-env/SimplerEnv/tree/maniskill3", title: "SimplerEnv repository: maniskill3 branch README", accessed: 2026-11-25}
-  - {url: "https://github.com/simpler-env/ManiSkill2_real2sim", title: "ManiSkill2_real2sim repository: README, LICENSE, setup.py, requirements.txt, data folder", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2405.05941", title: "Evaluating Real-World Robot Manipulation Policies in Simulation (arXiv)", accessed: 2026-11-25}
-  - {url: "https://pypi.org/project/sapien/2.2.2/#files", title: "PyPI: sapien 2.2.2 files", accessed: 2026-11-25}
 ---
 
 # SimplerEnv (SIMPLER)

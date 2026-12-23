@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/zephyrproject-rtos/zephyr", title: "Zephyr repository: LICENSE, README files, VERSION, SDK_VERSION, west.yml, arch/, Kconfig files and devicetree bindings (main and v4.5.0, v3.7.2 tags)", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/releases/index.html", title: "Zephyr docs: Releases and supported releases", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/project/release_process.html", title: "Zephyr docs: Release process, LTS and hardware support tiers", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/develop/getting_started/index.html", title: "Zephyr docs: Getting started guide", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/build/kconfig/setting.html", title: "Zephyr docs: Setting Kconfig configuration values", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/build/dts/howtos.html", title: "Zephyr docs: Devicetree how-tos", accessed: 2026-11-27}
-  - {url: "https://github.com/zephyrproject-rtos/zephyr/tree/main/boards", title: "Zephyr board files and docs: esp32s3_devkitc and espressif/common, rpi_pico, teensy4, nucleo_f446re", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/contribute/bin_blobs.html", title: "Zephyr docs: Binary blobs", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/hardware/peripherals/can/index.html", title: "Zephyr docs: CAN controller and CAN shell", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/hardware/peripherals/sensor/index.html", title: "Zephyr docs: Sensors", accessed: 2026-11-27}
-  - {url: "https://docs.zephyrproject.org/latest/releases/migration-guide-4.5.html", title: "Zephyr docs: Migration guide to Zephyr 4.5", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_zephyr_module", title: "micro-ROS module for Zephyr: README, Kconfig, sample and branches", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README and Zephyr config (kilted branch)", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS docs: Supported hardware", accessed: 2026-11-27}
 ---
 
 # Zephyr

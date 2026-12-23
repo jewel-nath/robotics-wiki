@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/arduino/ArduinoCore-API", title: "ArduinoCore-API repository: README, LICENSE and file headers", accessed: 2026-11-27}
-  - {url: "https://github.com/arduino/arduino-cli", title: "arduino-cli repository: README, LICENSE.txt, docs (getting started, installation, sketch project file) and command flags", accessed: 2026-11-27}
-  - {url: "https://github.com/arduino/arduino-ide", title: "Arduino IDE 2 repository: README and LICENSE.txt", accessed: 2026-11-27}
-  - {url: "https://github.com/espressif/arduino-esp32", title: "Arduino-ESP32 repository: README, LICENSE.md, docs and releases", accessed: 2026-11-27}
-  - {url: "https://github.com/earlephilhower/arduino-pico", title: "Arduino-Pico README and LICENSE", accessed: 2026-11-27}
-  - {url: "https://github.com/stm32duino/Arduino_Core_STM32", title: "STM32duino Arduino_Core_STM32: README and License.md", accessed: 2026-11-27}
-  - {url: "https://www.pjrc.com/teensy/td_download.html", title: "PJRC: Teensyduino download and install", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_arduino", title: "micro_ros_arduino README and branches", accessed: 2026-11-27}
 ---
 
 # Arduino

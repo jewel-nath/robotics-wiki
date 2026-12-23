@@ -14,13 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/huggingface/lerobot", title: "LeRobot repository: LICENSE, docs (smolvla, installation, bring_your_own_policies, simulation), configuration_smolvla.py, tags, history", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/lerobot/smolvla_base", title: "Hugging Face model card: lerobot/smolvla_base", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2506.01844", title: "Shukor et al., SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics (arXiv 2506.01844)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/blog/smolvla", title: "Hugging Face blog: SmolVLA, efficient VLA trained on LeRobot community data (2025-06-03)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/HuggingFaceVLA/community_dataset_v1", title: "Hugging Face dataset card: HuggingFaceVLA/community_dataset_v1", accessed: 2026-11-25}
-  - {url: "https://github.com/huggingface/lerobot/blob/main/docs/source/remote_inference.mdx", title: "LeRobot docs: Remote Inference, with the policy support table in src/lerobot/remote_inference/README.md", accessed: 2026-11-25}
 ---
 
 # SmolVLA

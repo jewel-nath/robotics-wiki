@@ -99,7 +99,6 @@ robotics-wiki/
 ├── tools/                   ← runnable scripts: calculators, index generator, lint, source checks
 ├── .claude/                 ← commands, agents, rules for this wiki
 ├── docs/                    ← this plan and other docs about the wiki itself
-├── legacy/                  ← the old layout, until Phases 4–5 re-file it
 └── projects/                ← gitignored; each project is its own git repo
 ```
 
@@ -178,7 +177,6 @@ maturity: {last_commit: , stars: , active: }
 use_cases: []            # teleop, imitation-learning, education, research …
 evidence: researched     # built | researched | vendor-claim
 last_verified:
-sources: []
 ```
 
 ### Profile body
@@ -281,7 +279,7 @@ tools/check_sources.py       ← compares each source today against what we reco
 | Relation | Meaning | Examples | Updating means |
 |---|---|---|---|
 | installed | Used as-is at a pinned version | explainroo, huashu-motion, earshot, freecad-mcp, Konnect | Move the pin, re-run the benchmark, compare |
-| distilled | We wrote our own skill from it | `freecad-scripting-reference`, the legacy ROS 2 skills | Diff upstream since our commit, carry over improvements |
+| distilled | We wrote our own skill from it | `robotics-agent-skills`, behind several ROS 2 skills | Diff upstream since our commit, carry over improvements |
 | copied | Files kept as-is under their licence | diagram-design's reference files | Diff, re-copy, re-run the checks |
 | referenced | Only summarised and linked | awesome lists | Health check only |
 
@@ -317,7 +315,7 @@ credits stay correct.
 - **Video tools** (2026-11-12): explainroo, video-director, huashu-motion, earshot as `planned`;
   take-one and reanimate as `rejected` (reasons in [Video track](#10-video-track)).
 - **MCP servers in `.mcp.example.json`** (2026-11-12): freecad-mcp and Konnect, as used by OrbiBot.
-- **Sources of the legacy skills**, from `NOTICE`: `arpitg1304/robotics-agent-skills` and
+- **Sources of the first skills**, from `NOTICE`: `arpitg1304/robotics-agent-skills` and
   `harunkurtdev/ros2-claude-code-template`, both Apache-2.0. No commit was recorded when they were
   taken, so their baseline starts at registration.
 - **OrbiBot's toolkit page**: 6 sources taken, 8 watched, 10 rejected — moved when OrbiBot moves
@@ -412,14 +410,22 @@ entry named is where each came from):
 
 ## 11. Migration
 
-### Legacy content of this repo
+### The first version of this repo
 
-In Phase 0 the old layout (skills, guides, rules, commands, scripts, README, CONTRIBUTING) was moved
-into `legacy/` with `git mv` and audited. [legacy-audit.md](legacy-audit.md) records the findings
-and maps every file to its destination. Re-filing was part of Phase 2; with Phase 2 deferred, it
-moves into the phases that cover the same topics: ROS 2, simulation, perception, navigation,
-manipulation, learning and operations skills in Phase 4, firmware, control and MuJoCo skills in
-Phase 5, and the old guides in Phase 6, which turns them into playbooks.
+Before November 2026 this repository was a library of 29 long skills, six guides and six rule files. They were kept in `legacy/`
+while the phases rewrote them, and deleted on 2026-12-23, because an agent that searched the wiki kept landing in them. Git still has
+them at commit `099fb17`. What nobody has rewritten yet:
+
+| Old text | Lines | Becomes | Phase |
+|---|---|---|---|
+| [control-systems](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/control-systems/SKILL.md) | 788 | the skill `control-systems`, which owns PID, and the first concept pages | 5, control |
+| [realtime-motor-control](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/realtime-motor-control/SKILL.md) | 909 | the skill `fw-motor-control` | 5, motors |
+| [gpio-i2c-spi](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/gpio-i2c-spi/SKILL.md) | 1,265 | the skill `fw-peripherals` | 5, sensors |
+| [sensor-actuator-drivers](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/sensor-actuator-drivers/SKILL.md) | 1,267 | the skill `fw-drivers` | 5, sensors |
+| [mujoco](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/mujoco/SKILL.md) | 988 | what `sim-mujoco` still lacks: MPC, learning, system identification | 5, CAD to simulation |
+| The guides on [bringup](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/robot-bringup.md), [hardware integration](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/hardware-integration.md), [calibration](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/sensor-calibration.md), [deployment](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/production-deployment.md) and [testing](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/testing-strategy.md), and the [testing rules](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/rules/robotics-testing.md) | 3,200 | playbooks | 6 |
+
+They were never checked line by line, mix ROS 2 versions and use one robot as their example, so rewrite them and copy nothing.
 
 ### OrbiBot
 
@@ -452,8 +458,8 @@ repo from `orbibot-workspace` to `orbibot` is optional.
 | **1. Tooling** ✅ 2026-11-17 | `/ingest`, `/new-project`, `/promote`, `/compare`, `/review-sources`; `check_sources.py`; benchmark setup; index generator; lint and CI | Research and reviews produce consistent, checked output |
 | **2. OrbiBot** — deferred 2026-11-17 | Move it into `projects/`; general skills, calculators, Atlas profiles; its registry entries. Legacy re-filing moved to Phases 4–5 | OrbiBot works from `projects/orbibot` and its general knowledge is in the wiki |
 | **3. Robot Atlas** ✅ 2026-11-18 | The robot entries of awesome-robot-descriptions, robotics-projects, ros-mobile-robot and social-robots | Every robot entry triaged; tier A/B profiles with generated comparison tables |
-| **4. Software and learning** ✅ 2026-11-25 | robotics-libraries, robotic-tooling, robot-learning, foundation models, datasets, robotics-3D, mobile-robotics, manipulation, the general awesome-robotics list, and the non-robot sections of the Phase 3 lists; ROS 2 from its official docs; re-file the 21 legacy ROS 2, simulation, perception, navigation, manipulation, learning and operations skills ([Phase 4 plan](#phase-4-plan)) | Every Phase 4 list triaged; software and learning pages with a decision guide per topic; those legacy skills re-filed |
-| **5. Gaps** | Firmware and MCUs, motors and controllers, sensor, compute and power parts, control, FreeCAD and KiCad skills, CAD-to-MuJoCo, known-good combinations; re-file the legacy firmware, control and MuJoCo skills ([Phase 5 plan](#phase-5-plan)) | Every deferred row and new list triaged; each batch's pages, guide and skills written; `legacy/` holds only the guides Phase 6 turns into playbooks |
+| **4. Software and learning** ✅ 2026-11-25 | robotics-libraries, robotic-tooling, robot-learning, foundation models, datasets, robotics-3D, mobile-robotics, manipulation, the general awesome-robotics list, and the non-robot sections of the Phase 3 lists; ROS 2 from its official docs; rewrite the 21 old ROS 2, simulation, perception, navigation, manipulation, learning and operations skills ([Phase 4 plan](#phase-4-plan)) | Every Phase 4 list triaged; software and learning pages with a decision guide per topic; those old skills rewritten |
+| **5. Gaps** | Firmware and MCUs, motors and controllers, sensor, compute and power parts, control, FreeCAD and KiCad skills, CAD-to-MuJoCo, known-good combinations; rewrite the old firmware, control and MuJoCo skills ([Phase 5 plan](#phase-5-plan)) | Every deferred row and new list triaged; each batch's pages, guide and skills written |
 | **6. Playbooks** | The idea-to-robot lifecycle with a checklist per stage | A new project can follow it end to end |
 | **7. Distribution** — brought forward 2026-12-23 | Less to read, a fixed test, a plugin for Claude Code and Codex, a website, contributor guide ([Phase 7 plan](#phase-7-plan)) | Others can install and contribute |
 | **Video track** | V1 PID pilot (explainroo + video-director) → V2 huashu-motion trial with an OrbiBot teaser → V3 `video-cad-exploded` (after the FreeCAD skills, Phase 5) → V4 robot explainers (after Phase 3) → V5 earshot | Starts after Phase 1, so its first benchmark lands in the registry |
@@ -485,9 +491,9 @@ and ROS Index instead of a list (see Decisions).
    topic batch.
 2. **Write by topic.** Each batch writes its pages (tools and libraries in `wiki/tools/` and
    `wiki/software/`, policies, models and datasets in `wiki/learning/`, ideas in
-   `wiki/concepts/`), one decision guide in `wiki/guides/`, and re-files its legacy skills:
+   `wiki/concepts/`), one decision guide in `wiki/guides/`, and rewrites its old skills:
 
-   | Batch | Legacy skills re-filed |
+   | Batch | Old skills rewritten |
    |---|---|
    | ROS 2 core and tooling | `ros2-core`, `ros2-control`, `ros2-web-bridge`, `ros2-robot-description`, `ops-docker-ci` |
    | Simulation | `sim-gazebo`, `sim-to-real`; Isaac Sim to `wiki/tools/` |
@@ -498,7 +504,7 @@ and ROS Index instead of a list (see Decisions).
    | Operations and architecture | `ops-bringup`, `ops-fleet`, `arch-robot-architecture`, `arch-safety` |
 
 3. **Each batch** ends with the index generator, the lint and one commit. The MuJoCo, control and
-   firmware skills stay in `legacy/` for Phase 5.
+   firmware skills wait for Phase 5.
 
 **Progress.**
 
@@ -527,7 +533,7 @@ from CAD to a MuJoCo model. It ends with the part stacks that are known to work 
 | The `stack` of the 79 Atlas pages | The parts builders really use. A keyword count on 2026-11-26: Raspberry Pi in 13 robots, Dynamixel X-series servos in 12, ESP32 boards, RealSense cameras and Jetson modules in 9 each, BNO055 or BNO08x IMUs in 8, Feetech serial-bus servos and hobby PWM servos in 6 each |
 | Upstream docs, datasheets and vendor pages | Versions, specs and dated prices, read upstream as in Phase 4 |
 | New lists | The areas no Phase 4 list covers (below) |
-| Eight legacy skills | `microcontrollers`, `gpio-i2c-spi`, `serial-can-protocols`, `rtos-micro-ros`, `sensor-actuator-drivers`, `realtime-motor-control`, `control-systems` and `mujoco`, about 8,400 lines |
+| Eight old skills | `microcontrollers`, `serial-can-protocols` and `rtos-micro-ros`, rewritten since; [the other five](#the-first-version-of-this-repo) are in git only |
 
 **New lists.** Checked on 2026-11-26 from their github.com pages (GitLab for KiCad's index); sizes
 are rough counts of list items. `/ingest` registers each one and records its commit.
@@ -568,9 +574,8 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
    | PCB and electronics | KiCad (first-class), EasyEDA (documented), KiCad helpers (PcbDraw, KiBot), ngspice, WireViz; the `mcp/` guide for the chosen KiCad MCP server | Choose a KiCad MCP server | new: `pcb-kicad` |
    | MuJoCo and CAD-to-sim | MuJoCo Menagerie, mjlab, MuJoCo MCP servers; CAD exporters (onshape-to-robot, phobos, a FreeCAD route) | Choose a way from CAD to a simulation model | `mujoco` → `sim-mujoco`, with the pipeline in [§7](#7-tool-support-tiers) |
    | Known-good combinations | — | One guide per robot class (desktop arm, small mobile base, small legged robot), from the stacks Atlas robots prove | — |
-   | Legacy cleanup | — | — | `rules/` to `.claude/rules/` or dropped on review; `scripts/validate-skills.py` and the old README and CONTRIBUTING deleted |
 
-   Firmware goes first: it re-files three legacy skills and needs nothing else. Control comes
+   Firmware goes first: it rewrites three old skills and needs nothing else. Control comes
    before motor control, which links to its PID; CAD before the CAD-to-sim pipeline, which uses
    the FreeCAD skills; the parts batches before the known-good combinations. The CAD batch also
    unblocks the video track's V3.
@@ -600,6 +605,7 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
 | Triage | 2026-11-26 | The 121 deferred rows decided and the eight new lists read (1,270 rows); 43 pages wait across seven batches (firmware 10, control 5, actuators 4, sensors 3, CAD 7, PCB 9, CAD-to-sim 5), plus the pages below |
 | Firmware and MCU | 2026-11-27 | 12 tool pages (micro-ROS, FreeRTOS, Zephyr, ESP-IDF, Arduino, PlatformIO, PX4, ArduPilot, can-utils, python-can, CANopenNode, ros2_canopen), the first 6 part pages (ESP32-S3, RP2040, Teensy 4.1, Nucleo-F446RE, Arduino Mega 2560, OpenCR) linked from 11 Atlas robots, the [MCU and firmware guide](../wiki/guides/choose-an-mcu-and-firmware-stack.md), 3 skills re-filed |
 | CAD, PCB and MuJoCo skills | 2026-12-23 | 12 skills with tested scripts and two MCP guides, promoted from private robot builds: five `cad-`, five `pcb-`, `sim-mujoco` and `diagram-figures`. Tool pages, part pages and guides for these areas are still to write |
+| Old files | 2026-12-23 | `legacy/` deleted: the rule files are covered by the ROS 2 skills, and [the table above](#the-first-version-of-this-repo) lists what is still to be rewritten |
 | PCB and electronics, first page | 2026-12-23 | A guide to designing a PCB with an AI agent, written ahead of the batch; two sources registered. The same day it became [Make a circuit board with AI](../wiki/design-with-ai/circuit-boards.md), which also compares the KiCad MCP servers. The batch still owes its nine tool pages |
 
 **Pages with no list row.** Written from official docs and the Atlas survey, as ROS 2 was in
@@ -623,13 +629,15 @@ answered most of it: the smallest Claude model, which had never seen the wiki, a
 
 | # | Step | Why | Done when | State |
 |---|---|---|---|---|
-| 1 | **Less to read:** delete `legacy/`, list each page's sources once, make `AGENTS.md` start with where to look | the test's searches landed in `legacy/`; a robot page gave its source list twice, 28 % of its text; a fifth of `AGENTS.md` was a status report | the folder is gone, the lint knows one list, and a new agent finds its page from the first screen | open |
+| 1 | **Less to read:** delete `legacy/`, list each page's sources once, make `AGENTS.md` start with where to look, list the skills and how each robot moves | the test's searches landed in `legacy/`; a page gave its source list twice; a fifth of `AGENTS.md` was a status report; nothing listed the skills, or the robots by their drive | the folder is gone, the lint knows one list, and a new agent finds its page from the first screen | **done 2026-12-23:** a page is 15 % shorter (2,364 tokens on average, was 2,793), `AGENTS.md` 34 % (1,512, was 2,287), and `legacy/` took 72,000 with it |
 | 2 | **A fixed test:** 20 questions with checked answers, for Claude and for ChatGPT's Codex | without it, "better for AI" is an opinion | the questions, the answers and the results are in `tools/ai-test/`, and it runs after every large change | open |
 | 3 | **A plugin** for Claude Code and Codex | the skills load only when somebody opens this folder | installed from this repository, a skill loads in a project somewhere else | open |
-| 4 | **A website** from the same files | an AI in a browser finds pages by searching the web, not by cloning a repository | every page is there as HTML and as plain Markdown, with a search and a sitemap; a maintainer publishes it | open |
+| 4 | **A website** from the same files, on GitHub Pages | an AI in a browser finds pages by searching the web, not by cloning a repository | every page is there as HTML and as plain Markdown, with a search and a sitemap, and each push updates it | open. It goes online only on the maintainer's word, after a look at it on a computer |
 
 **Decided with it:**
 
+- **A page lists its sources once,** in the numbered list at its end that the `[1]` in the text points to. The header held the same list,
+  with the same dates, on all 238 pages. The lint now checks the numbers, links, dates and every citation.
 - **The name stays Robotics Wiki.** It says what this is, to people and to AI. "Vault" was considered and sounds private. The name is
   common, so it is always shown with one line: "The open wiki for building robots with AI".
 - **The format stays plain Markdown with ordinary links,** not an Obsidian vault. A vault is a folder of Markdown files, so anybody can open
@@ -643,7 +651,7 @@ answered most of it: the smallest Claude model, which had never seen the wiki, a
 All dated 2026-11-12.
 
 - The repo is the open-source LLM Wiki for robotics (formerly agentic-robotics); renamed Robotics Wiki on 2026-12-14.
-- **Full redesign.** The old layout is legacy material, audited and re-filed.
+- **Full redesign.** The old layout was set aside, audited and rewritten piece by piece.
 - **Projects** live in `projects/`, gitignored, each its own git repo with a `PROJECT.md` card.
 - **OrbiBot** is private now and public later. Its general research and skills move to the
   wiki; private material does not.
@@ -654,8 +662,6 @@ All dated 2026-11-12.
 - **Video:** explainroo and video-director are core, huashu-motion is a trial, earshot comes later;
   take-one and reanimate are rejected. Plan only — nothing is installed yet.
 - **Every outside source** goes into the source registry with its version, condition and benchmark.
-- **The old layout moved into `legacy/`** in Phase 0, so the new structure starts clean and nothing
-  is lost; Phases 4–5 re-file it.
 - **AGENTS.md is the agent guide** for every tool; CLAUDE.md imports it and adds Claude Code notes.
 - **2026-11-17: Phase 2 is deferred.** OrbiBot is not brought into `projects/` for now. The FreeCAD,
   KiCad and MuJoCo skills are written in Phase 5 instead of being taken from OrbiBot first.
@@ -678,15 +684,14 @@ All dated 2026-11-12.
   repo are still triaged one by one.
 - **2026-11-18: re-filed skills default to ROS 2 Jazzy** (LTS to May 2029) and note where Lyrical
   (the May 2026 LTS) differs.
-- **2026-11-18: the architecture and safety skills join Phase 4's operations batch;** the legacy
-  audit gave them no phase.
+- **2026-11-18: the architecture and safety skills join Phase 4's operations batch.**
 - **2026-11-18: the ROS 2 page lives in `wiki/tools/`,** as §7 makes ROS 2 a first-class tool; its
   packages and middleware go in `wiki/software/`.
 - **2026-11-18: tool pages have length limits:** a tier-A page at most 180 lines and 14 sources, a
   tier-B card at most 90 lines and 8 sources. `version.tested` stays empty until we run it.
 - **2026-11-19: Gazebo is first-class** beside MuJoCo: it is the simulator paired with ROS 2, has
   the `sim-gazebo` skill, and the Nav2 and ros2_control tutorials run in it.
-- **2026-11-19: a legacy skill that falls to the documented tier becomes a wiki page** within the
+- **2026-11-19: an old skill that falls to the documented tier becomes a wiki page** within the
   length limits above, not a copy of the long text: `isaac-sim` became `wiki/tools/isaac-sim.md`.
 - **2026-11-19: no core video tool depends on Remotion.** Its licence charges any for-profit
   company of four or more people, and the video track is meant for any builder. HyperFrames is
@@ -698,9 +703,7 @@ All dated 2026-11-12.
 - **2026-11-26: part pages are written in their topic batch,** not in one catalogue batch, so
   each Phase 5 guide has its options as pages. A part earns a page when two or more Atlas robots
   use it or a guide compares it; robot pages link to it by slug in `stack`.
-- **2026-11-26: the legacy guides wait for Phase 6,** which turns them into playbooks. Phase 5
-  ends with `legacy/` holding only them and `rules/robotics-testing.md`, which joins the testing
-  playbook.
+- **2026-11-26: the old guides wait for Phase 6,** which turns them into playbooks.
 - **2026-11-29: application research lives in `wiki/applications/`,** one page per application
   area: the problems with sourced local numbers, the products and projects that exist, where the
   area is crowded or thin, the gaps, and project ideas in three budget tiers
@@ -711,7 +714,7 @@ All dated 2026-11-12.
   first, then similar countries. Defense pages are non-lethal only: no weapons, targeting or armed
   payloads. Products are table rows, not Atlas pages; an open project that earns a page gets one
   in `wiki/robots/` or `wiki/tools/`. A page is at most 320 lines with 24 sources in its
-  frontmatter; inline links source the table rows.
+  list; inline links source the table rows.
 - **2026-12-14: the repo is Robotics Wiki** (`jewel-nath/robotics-wiki`), an independent
   open-source project for robotics and physical AI agents, with no company's name in it.
 - **2026-12-14: projects can sit in three places:** inside the wiki, holding the wiki, or beside

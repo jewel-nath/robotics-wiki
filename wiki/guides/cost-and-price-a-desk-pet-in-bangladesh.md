@@ -8,31 +8,6 @@ options: ["Waveshare ESP32-S3-Touch-LCD-1.54 bought per unit", "own PCB assemble
 recommendation: "Sell a first batch on Waveshare boards at about Tk 4,490 as made-to-order pre-orders, get the HS code ruled before shipping, and move to your own JLCPCB board at 500-1,000 units to reach about Tk 2,990-3,690; keep pomodoro, time tracking, tasks and the dashboard working offline at no running cost, and sell voice as a capped quota or a small monthly plan on a cheap stack (about Tk 111 per user per month at 5 minutes a day)."
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://bangladeshcustoms.gov.bd/trade_info/operating_center", title: "Bangladesh Customs operative tariff", accessed: 2026-11-29}
-  - {url: "https://bangladeshcustoms.gov.bd/trade_info/duty_calculator?hscode=85176290", title: "Bangladesh Customs duty calculator", accessed: 2026-11-29}
-  - {url: "https://www.bb.org.bd/econdata/exchange_rate/exchange_rate_08_11_2026.pdf", title: "Bangladesh Bank exchange rate, 8 Nov 2026", accessed: 2026-11-29}
-  - {url: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm?sku=33869", title: "Waveshare ESP32-S3-Touch-LCD-1.54 with battery (SKU 33869)", accessed: 2026-11-29}
-  - {url: "https://jlcpcb.com/help/article/pcb-assembly-price", title: "JLCPCB: PCB assembly price", accessed: 2026-11-29}
-  - {url: "https://www.lcsc.com/product-detail/C2913202.html", title: "LCSC: ESP32-S3-WROOM-1-N16R8", accessed: 2026-11-29}
-  - {url: "https://www.rapiddirect.com/blog/injection-molding-costs/", title: "RapidDirect: injection moulding costs (2026)", accessed: 2026-11-29}
-  - {url: "https://topchinafreight.com/?p=35923", title: "Top China Freight: China to Bangladesh shipping", accessed: 2026-11-29}
-  - {url: "https://www.nemko.com/blog/updates-on-regulations-for-telecom-equipment-in-bangladesh", title: "Nemko: Bangladesh telecom equipment rules (2025)", accessed: 2026-11-29}
-  - {url: "https://www.thedailystar.net/node/1567369", title: "Daily Star: BTRC fees for IoT importers (2018)", accessed: 2026-11-29}
-  - {url: "https://mahbub-law.com/key-highlights-of-the-personal-data-protection-ordinance-2025-for-businesses", title: "Mahbub & Co: Personal Data Protection Ordinance 2025", accessed: 2026-11-29}
-  - {url: "https://pathao.com/courier/", title: "Pathao courier rates", accessed: 2026-11-29}
-  - {url: "https://www.alibabacloud.com/help/en/model-studio/model-pricing", title: "Alibaba Model Studio pricing", accessed: 2026-11-29}
-  - {url: "https://cloud.google.com/text-to-speech/pricing", title: "Google Cloud Text-to-Speech pricing", accessed: 2026-11-29}
-  - {url: "https://elevenlabs.io/pricing/api", title: "ElevenLabs API pricing", accessed: 2026-11-29}
-  - {url: "https://deepgram.com/pricing", title: "Deepgram pricing", accessed: 2026-11-29}
-  - {url: "https://platform.claude.com/docs/en/about-claude/pricing", title: "Anthropic: Claude pricing", accessed: 2026-11-29}
-  - {url: "https://www.hetzner.com/cloud/regular-performance", title: "Hetzner Cloud prices", accessed: 2026-11-29}
-  - {url: "https://docs.ai-thinker.com/en/aipi-palchatv2/FAQ.html", title: "AI-Thinker FAQ: xiaozhi commercial licences", accessed: 2026-11-29}
-  - {url: "https://baksho.tech/shop", title: "Baksho desk toy (Bangladesh)", accessed: 2026-11-29}
-  - {url: "https://jamaibouelectronics.com/", title: "Jamai Bou Electronics: Tuki and Toka Pair (Bangladesh)", accessed: 2026-11-29}
-  - {url: "https://www.aliexpress.com/item/1005011937388372.html", title: "AliExpress: ESP32-S3 AI voice chat robot, 1.54-inch desktop companion", accessed: 2026-11-29}
-  - {url: "https://www.aliexpress.com/item/1005012210264651.html", title: "AliExpress: Waveshare ESP32-S3-Touch-LCD-1.54", accessed: 2026-11-29}
-  - {url: "https://www.daraz.com.bd/tag/ai-desktop-robot/", title: "Daraz: AI desktop robot listings", accessed: 2026-11-29}
 ---
 
 # Cost and price a desk pet in Bangladesh

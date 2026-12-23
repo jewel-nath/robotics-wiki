@@ -8,18 +8,6 @@ options: [ompl, pilz-industrial, stomp, chomp, curobo, isaac-ros-cumotion, drake
 recommendation: "MoveIt 2 with OMPL's RRTConnect (the Jazzy default), KDL and TOTG for most ROS 2 arms, adding Pilz LIN for straight approaches; joint or position-only goals on 4- and 5-DoF hobby arms; cuRobo or Isaac ROS cuMotion only with an NVIDIA GPU and a need for millisecond or batched planning; Drake for optimisation work outside ROS."
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/moveit/moveit2/tree/2.12.4", title: "moveit2 tag 2.12.4: package.xml files, moveit_configs_utils default configs, Setup Assistant templates, planning pipeline, OMPL, Pilz, CHOMP, STOMP and Ruckig sources, MIGRATION.md, trajectory_cache README", accessed: 2026-11-25}
-  - {url: "https://github.com/moveit/moveit2_tutorials", title: "moveit2_tutorials (main): Pilz, CHOMP, STOMP, parallel planning, time parameterization, hybrid planning and planning adapter pages", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
-  - {url: "https://github.com/traclabs/trac_ik/tree/jazzy", title: "trac_ik jazzy branch and tag 2.0.2: README, plugin README, generated parameter file, CHANGELOG", accessed: 2026-11-25}
-  - {url: "https://github.com/PickNikRobotics/pick_ik", title: "pick_ik repository (main): README deprecation notice, package.xml", accessed: 2026-11-25}
-  - {url: "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_cumotion", title: "isaac_ros_cumotion release-4.0 to release-5.1 branches: LICENSE, package.xml files, CMakeLists.txt, MoveIt plugin and its config", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/releases/index.html", title: "Isaac ROS release notes (4.0.0 to 5.1.0)", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_cumotion/index.html", title: "Isaac ROS docs: Isaac ROS cuMotion (release 5.1)", accessed: 2026-11-25}
-  - {url: "https://github.com/nvidia-isaac/cumotion", title: "NVIDIA cuMotion library repository: README, LICENSE", accessed: 2026-11-25}
-  - {url: "https://github.com/NVlabs/curobo", title: "cuRobo repository: README, LICENSE, tags, docs/reference/benchmarks.rst", accessed: 2026-11-25}
-  - {url: "https://github.com/RobotLocomotion/drake", title: "Drake repository: LICENSE.TXT, planning/trajectory_optimization headers", accessed: 2026-11-25}
 ---
 
 # Choose an arm motion planner

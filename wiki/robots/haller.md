@@ -5,6 +5,7 @@ summary: Two SO-101 arms driven from a Meta Quest browser, planned for a light t
 tags: [bimanual, so-101, differential-drive, meta-quest, webxr, teleoperation, ros2, jetson-orin-nano, lerobot, act, mujoco, tipping, power-design]
 category: mobile-manipulator
 tier: B
+drive: [differential]
 openness: partial
 maker: Oscar Devos
 year: 2025
@@ -18,19 +19,6 @@ maturity: {last_commit: 2026-09-11, stars: 2, active: true}
 use_cases: [teleop, imitation-learning, data-collection, manipulation, research]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/oscardvs/haller_ws", title: Haller repository README, accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/website/content/docs/base/chassis-design.mdx", title: "Haller docs: chassis geometry and weight distribution", accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/website/content/docs/hardware/bom.mdx", title: "Haller docs: bill of materials", accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/website/content/docs/hardware/build.mdx", title: "Haller docs: build instructions", accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/docs/hardware_inventory.md", title: Haller hardware inventory, accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/docs/power_system.md", title: Haller power system, accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/docs/wiring.md", title: Haller wiring guide, accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/HALLER_ROADMAP.md", title: Haller roadmap (v3), accessed: 2026-12-18}
-  - {url: "https://oscardvs.github.io/haller_ws/docs/", title: Haller documentation site, accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/website/content/docs/data/pi05-run.mdx", title: "Haller docs: the ACT baseline and the π0.5 run", accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/website/content/docs/data/dataset-collection.mdx", title: "Haller docs: dataset collection", accessed: 2026-12-18}
-  - {url: "https://github.com/oscardvs/haller_ws/blob/main/website/content/docs/hmi/quest-vr-teleop.mdx", title: "Haller docs: Quest VR teleoperation", accessed: 2026-12-18}
 ---
 
 # Haller

@@ -9,31 +9,6 @@ ways: 8
 tools: 31
 evidence: researched
 last_verified: 2026-12-23
-sources:
-  - {url: "https://neurips.cc/virtual/2026/poster/139034", title: "PCBInnoBench (NeurIPS 2026), abstract", accessed: 2026-12-23}
-  - {url: "https://neurips.cc/virtual/2026/161602", title: "PCB Gym (NeurIPS 2026 workshop), abstract", accessed: 2026-12-23}
-  - {url: "https://icml.cc/virtual/2026/77908", title: "EDA Bench: Functional Failure Modes in PCB-Generating Agents (ICML 2026), abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2603.18102", title: "HWE-Bench: Can Language Models Perform Board-level Schematic Designs?, abstract", accessed: 2026-12-23}
-  - {url: "https://techdrawai.com/blog/ai-pcb-design", title: "TechDraw AI: three AI models on one KiCad board (2026-12-15)", accessed: 2026-12-23}
-  - {url: "https://people.ee.ethz.ch/~atuzlak/ai-hardware/", title: "A. Tuzlak: Can an AI design real hardware? A measured test (December 2026)", accessed: 2026-12-23}
-  - {url: "https://forum.kicad.info/t/4-layer-usb-bass-audio-interface-designed-by-ai-agents-through-kicads-python-api-and-kicad-cli-built-and-measured/72820", title: "KiCad forum: the same board, with readers' criticism", accessed: 2026-12-23}
-  - {url: "https://jlcpcb.com/blog/gpt-6-astra-ai-designed-pcb-test", title: "JLCPCB: did an AI-designed amplifier work? (2026-12-12)", accessed: 2026-12-23}
-  - {url: "https://jlcpcb.com/blog/easyeda-pro-vs-kicad-gpt-6-astra", title: "JLCPCB: the same amplifier in EasyEDA Pro and KiCad", accessed: 2026-12-23}
-  - {url: "https://jlcpcb.com/blog/claude-code-pcb-design", title: "JLCPCB: Claude Code in EasyEDA Pro (2026-11-10)", accessed: 2026-12-23}
-  - {url: "https://jlcpcb.com/blog/altium-mcp-with-claude-code-pcb-design", title: "JLCPCB: Claude Code in Altium through eda-agent", accessed: 2026-12-23}
-  - {url: "https://jlcpcb.com/blog/kicad-mcp-how-to-design-a-pcb-with-claude-code", title: "JLCPCB: Claude Code in KiCad through kicad-mcp-pro (2026-12-18)", accessed: 2026-12-23}
-  - {url: "https://jlcpcb.com/blog/ai-pcb-design-with-claude-fable-5-2", title: "JLCPCB: Claude Fable 5.2 in KiCad 10", accessed: 2026-12-23}
-  - {url: "https://wccftech.com/claude-fable-5-ai-custom-pcb-design-demonstration/", title: "Wccftech: a board made entirely by Claude Fable 5", accessed: 2026-12-23}
-  - {url: "https://github.com/zhoushoujianwork/easyeda-agent/blob/main/docs/showcase-boards.md", title: "easyeda-agent: five boards from one paragraph each (Chinese)", accessed: 2026-12-23}
-  - {url: "https://www.elektormagazine.com/news/ai-pcb-layout-quilter", title: "Elektor: when Quilter gets component placement wrong (2026-11-03)", accessed: 2026-12-23}
-  - {url: "https://www.quilter.ai/project-speedrun", title: "Quilter: Project Speedrun", accessed: 2026-12-23}
-  - {url: "https://github.com/hminhphi/kicad-pcb-workflow", title: "kicad-pcb-workflow at 7d457cc: README, skills, lessons, case study and current_check.py", accessed: 2026-12-23}
-  - {url: "https://github.com/dberget/pcbl", title: "PCBL at 5425a3d: README, LANGUAGE, PROOFS, INTENT and conformance docs", accessed: 2026-12-23}
-  - {url: "https://github.com/Copperpour/Copperpour", title: "Copperpour README (0.21.1) and issue 1754", accessed: 2026-12-23}
-  - {url: "https://github.com/freerouting/freerouting/releases", title: "Freerouting release notes, 2.5.0 and 2.6.0", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2606.01188", title: "pcbGPT: schematics from written requirements, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2602.00510", title: "PCBSchemaGen: schematics with a strict checker in the loop, abstract", accessed: 2026-12-23}
-  - {url: "https://github.com/Open-Power-Electronics/OpenPE", title: "OpenPE at 90c4539: README, 0.3.0 release notes and documents", accessed: 2026-12-23}
 ---
 
 # Make a circuit board with AI

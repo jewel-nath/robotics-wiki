@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://droid-dataset.github.io/", title: "DROID home page: dataset summary, loading snippet and updates", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2403.12945", title: "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset (arXiv 2403.12945, v2)", accessed: 2026-11-25}
-  - {url: "https://droid-dataset.github.io/droid/the-droid-dataset", title: "DROID docs: The DROID Dataset (downloads, RLDS schema, raw format)", accessed: 2026-11-25}
-  - {url: "https://github.com/droid-dataset/droid", title: "DROID platform repository: README, docs sources, Dockerfiles, commit history and issues", accessed: 2026-11-25}
-  - {url: "https://github.com/droid-dataset/droid/blob/main/docs/hardware-setup/shopping-list.md", title: "DROID docs: hardware shopping list (updated September 2025)", accessed: 2026-11-25}
-  - {url: "https://github.com/droid-dataset/droid_policy_learning", title: "droid_policy_learning repository: README and LICENSE", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/KarlP/droid", title: "Hugging Face KarlP/droid: language annotations, camera calibrations and idle filter", accessed: 2026-11-25}
-  - {url: "https://storage.googleapis.com/gresearch/robotics/droid/1.0.1/dataset_info.json", title: "Google Cloud Storage: DROID dataset_info.json for 1.0.0 and 1.0.1, and bucket listings", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/lerobot/droid_1.0.1", title: "Hugging Face lerobot/droid_1.0.1: card, meta/info.json and discussions", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/docs/lerobot/porting_datasets_v3", title: "LeRobot docs: porting large datasets to LeRobotDataset v3.0 (DROID)", accessed: 2026-11-25}
-  - {url: "https://github.com/Physical-Intelligence/openpi", title: "openpi repository: README (DROID checkpoints, GPU requirements)", accessed: 2026-11-25}
-  - {url: "https://github.com/Physical-Intelligence/openpi/blob/main/examples/droid/README_train.md", title: "openpi: training on the full DROID dataset", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2406.09246", title: "OpenVLA: An Open-Source Vision-Language-Action Model (arXiv 2406.09246)", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/lerobot/droid_100", title: "Hugging Face lerobot/droid_100: card and meta/info.json", accessed: 2026-11-25}
 ---
 
 # DROID

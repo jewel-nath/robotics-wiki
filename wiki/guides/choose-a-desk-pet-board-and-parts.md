@@ -8,31 +8,6 @@ options: [espressif-esp32-s3, "Waveshare ESP32-S3-Touch-LCD-1.54", "Waveshare ES
 recommendation: "Waveshare ESP32-S3-Touch-LCD-1.54 (USD 15-19) for the first pet: touch face, two mics with an ES7210 echo reference, QMI8658 IMU, buttons, battery charging and 8 MB PSRAM, supported by xiaozhi; ESP-VoCat for the best voice, the AMOLED-1.75 for the best face, the AtomS3R kit for the smallest; ESP32-S3 with 8 MB PSRAM for a custom board, ESP32-S31 once its speech support matures."
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://www.waveshare.com/esp32-s3-lcd-1.54.htm", title: "Waveshare ESP32-S3-Touch-LCD-1.54 product page", accessed: 2026-11-29}
-  - {url: "https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.54", title: "Waveshare ESP32-S3-Touch-LCD-1.54 docs", accessed: 2026-11-29}
-  - {url: "https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.83", title: "Waveshare ESP32-S3-Touch-LCD-1.83 wiki", accessed: 2026-11-29}
-  - {url: "https://www.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.75", title: "Waveshare ESP32-S3-Touch-AMOLED-1.75 wiki", accessed: 2026-11-29}
-  - {url: "https://documentation.espressif.com/esp-dev-kits/en/latest/esp32s3/esp-vocat/user_guide_v1.2.html", title: "Espressif ESP-VoCat v1.2 user guide", accessed: 2026-11-29}
-  - {url: "https://docs.m5stack.com/en/core/StickS3", title: "M5Stack StickS3 docs", accessed: 2026-11-29}
-  - {url: "https://docs.m5stack.com/en/core/AtomS3R-AI%20Chatbot", title: "M5Stack AtomS3R AI Chatbot Kit docs", accessed: 2026-11-29}
-  - {url: "https://www.dfrobot.com/product-2899.html", title: "DFRobot ESP32-S3 AI Camera Module (DFR1154)", accessed: 2026-11-29}
-  - {url: "https://github.com/78/xiaozhi-esp32/tree/main/main/boards", title: "xiaozhi-esp32 board folders (commit 71add18)", accessed: 2026-11-29}
-  - {url: "https://github.com/78/xiaozhi-esp32/blob/main/main/Kconfig.projbuild", title: "xiaozhi-esp32 Kconfig: audio front end and device AEC list", accessed: 2026-11-29}
-  - {url: "https://github.com/espressif/esp-sr", title: "ESP-SR repository", accessed: 2026-11-29}
-  - {url: "https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/acoustic_echo_cancellation/README.html", title: "ESP-SR acoustic echo cancellation docs", accessed: 2026-11-29}
-  - {url: "https://www.espressif.com/en/products/socs/esp32-s3", title: "Espressif ESP32-S3", accessed: 2026-11-29}
-  - {url: "https://www.espressif.com/en/news/ESP32_S31_Mass_Production", title: "Espressif: ESP32-S31 in mass production (2026)", accessed: 2026-11-29}
-  - {url: "https://www.cnx-software.com/2025/09/26/espressif-echoear-esp32-s3-voice-controlled-ai-chatbot-with-circular-touchscreen-and-mic-array/", title: "CNX Software: Espressif EchoEar (2025)", accessed: 2026-11-29}
-  - {url: "https://www.cnx-software.com/2026/10/21/esp-mosaico-an-esp32-s31-based-modular-development-platform-for-ai-assisted-hardware-creation/", title: "CNX Software: ESP-Mosaico on ESP32-S31 (2026)", accessed: 2026-11-29}
-  - {url: "https://docs.m5stack.com/en/StackChan", title: "M5Stack StackChan docs", accessed: 2026-11-29}
-  - {url: "https://adm.invensense.tdk.com/mpu-6050-six-axis-gyro-accelerometer", title: "TDK: MPU-6050 product status", accessed: 2026-11-29}
-  - {url: "https://done.land/components/power/powersupplies/battery/chargers/charge-discharge/ip5306/", title: "done.land: IP5306 power-bank chip", accessed: 2026-11-29}
-  - {url: "https://www.cuidevices.com/blog/how-to-design-a-micro-speaker-enclosure", title: "CUI Devices: designing a micro speaker enclosure", accessed: 2026-11-29}
-  - {url: "https://picovoice.ai/guide/voice-agents/voice-ux-latency-turn-taking/", title: "Picovoice: voice latency and turn-taking", accessed: 2026-11-29}
-  - {url: "https://tamagotchi-official.com/us/series/uni/faq/", title: "Tamagotchi Uni FAQ", accessed: 2026-11-29}
-  - {url: "https://os-vector.github.io/vector-docs/5.-Hardware/index.html", title: "Vector hardware docs (community)", accessed: 2026-11-29}
-  - {url: "https://cybernews.com/privacy/eilik-ai-robot-leaks-8-million-private-chats/", title: "Cybernews: Eilik chat leak", accessed: 2026-11-29}
 ---
 
 # Choose a desk pet board and parts

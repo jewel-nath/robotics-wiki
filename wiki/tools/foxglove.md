@@ -14,15 +14,6 @@ agent_access: mcp
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://foxglove.dev/pricing", title: Foxglove pricing, accessed: 2026-11-18}
-  - {url: "https://foxglove.dev/blog/foxglove-vs-foxglove-studio-two-years-on", title: "Foxglove blog: Foxglove vs Foxglove Studio, two years on", accessed: 2026-11-18}
-  - {url: "https://docs.foxglove.dev/docs/getting-started/frameworks/ros2", title: "Foxglove docs: ROS 2", accessed: 2026-11-18}
-  - {url: "https://github.com/foxglove/foxglove-sdk", title: "Foxglove SDK repository: README, LICENSE, foxglove_bridge README and changelog", accessed: 2026-11-18}
-  - {url: "https://foxglove.dev/download", title: Foxglove download page, accessed: 2026-11-18}
-  - {url: "https://docs.foxglove.dev/changelog/tags/foxglove", title: Foxglove app changelog, accessed: 2026-11-18}
-  - {url: "https://github.com/lichtblick-suite/lichtblick", title: Lichtblick repository README and LICENSE, accessed: 2026-11-18}
-  - {url: "https://lichtblick-suite.github.io/docs/docs/connecting-to-data/frameworks/ros2", title: "Lichtblick docs: ROS 2", accessed: 2026-11-18}
 ---
 
 # Foxglove

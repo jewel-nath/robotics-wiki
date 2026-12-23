@@ -9,18 +9,6 @@ ways: 8
 tools: 13
 evidence: built
 last_verified: 2026-12-23
-sources:
-  - {url: "https://github.com/earthtojake/text-to-cad/tree/main/skills/engineering-drawing", title: "text-to-cad: the engineering-drawing skill (cad 0.11.30)", accessed: 2026-12-23}
-  - {url: "https://help.autodesk.com/cloudhelp/ENU/Fusion-Drawing/files/DWG-REF-AUTO-PREFERENCES.htm", title: "Autodesk Fusion help: automation preferences for drawings", accessed: 2026-12-23}
-  - {url: "https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-AutoCADCivil3DMcp/files/ADSKMCP_AutoCADCivil3DMcp_autodesk_autocad_civil_3d_mcp_html.html", title: "Autodesk: AutoCAD and Civil 3D MCP server", accessed: 2026-12-23}
-  - {url: "https://www.solidworks.com/product/solidworks-design/ai-virtual-companions", title: "SolidWorks: AI Virtual Companions", accessed: 2026-12-23}
-  - {url: "https://www.drawio.com/docs/manual/generate/drawio-mcp-server/", title: "draw.io: MCP server and plugins for AI assistants", accessed: 2026-12-23}
-  - {url: "https://github.com/robotmabel/open_mabel/tree/bc27966/hardware/sheet_metal", title: "MABEL: sheet-metal files and cut list, commit bc27966 (2026-12-18)", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2611.02659", title: "Parametric CAD Bench v3, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2612.06015", title: "CADAgentBench, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2605.30794", title: "MechVQA: questions about mechanical drawings, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2612.16158", title: "AutoMind-DCAD: geometric questions answered from DXF files, abstract", accessed: 2026-12-23}
-  - {url: "https://arxiv.org/abs/2602.18296", title: "Mapping drawing notes to 3D CAD features with LLM-assisted reasoning, abstract", accessed: 2026-12-23}
 ---
 
 # Make 2D drawings with AI

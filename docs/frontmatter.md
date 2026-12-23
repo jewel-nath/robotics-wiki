@@ -25,7 +25,16 @@ and the schema together.
 | `tags` | list | Free search words |
 | `evidence` | `built`, `researched`, `vendor-claim` | `built`: we built or ran it. `researched`: read from its repo, docs or paper. `vendor-claim`: only the maker's word |
 | `last_verified` | date | When the facts were last checked against the sources |
-| `sources` | list of `{url, title, accessed}` | Where the facts come from |
+
+The sources are not in the header. Every page ends with one numbered list, and the text points to it with `[1]`, `[2][5]` or `[3-6]`:
+
+```markdown
+## Sources
+
+1. [Title of the page](https://example.org/page), accessed 2026-12-23
+```
+
+The lint checks the numbers, the links, the dates and that every citation has its entry.
 
 ## `type: robot`
 
@@ -34,6 +43,7 @@ and the schema together.
 | `category` | `arm`, `mobile-base`, `mobile-manipulator`, `humanoid`, `legged`, `social`, `gripper`, `other` |
 | `tier` | `A` (full profile), `B` (short card) |
 | `openness` | `full`, `partial`, `software-only`, `closed-reference` |
+| `drive` | list of `differential`, `skid-steer`, `omni`, `mecanum`, `swerve`, `ackermann`, `tracks`, `legs`, `flying`; empty when it stands still or nobody says how it moves. The Atlas's table "By how they move" is made from it |
 | `maker`, `year` | who made it, first public year |
 | `license` | `{hardware, software, docs}`, SPDX ids where they exist |
 | `links` | `{repo, docs, cad, paper, site}` |

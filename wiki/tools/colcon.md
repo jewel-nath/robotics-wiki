@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/colcon/colcon-core", title: colcon-core repository, accessed: 2026-11-18}
-  - {url: "https://colcon.readthedocs.io/en/released/reference/verb/build.html", title: "colcon docs: build verb", accessed: 2026-11-18}
-  - {url: "https://colcon.readthedocs.io/en/released/reference/package-selection-arguments.html", title: "colcon docs: package selection arguments", accessed: 2026-11-18}
-  - {url: "https://colcon.readthedocs.io/en/released/reference/executor-arguments.html", title: "colcon docs: executor arguments", accessed: 2026-11-18}
-  - {url: "https://colcon.readthedocs.io/en/released/user/log-files.html", title: "colcon docs: log files", accessed: 2026-11-18}
-  - {url: "https://colcon.readthedocs.io/en/released/reference/verb/test-result.html", title: "colcon docs: test-result verb", accessed: 2026-11-18}
-  - {url: "https://colcon.readthedocs.io/en/released/user/configuration.html", title: "colcon docs: configuration", accessed: 2026-11-18}
-  - {url: "https://github.com/colcon/colcon-override-check", title: colcon-override-check repository, accessed: 2026-11-18}
-  - {url: "https://github.com/colcon/colcon-cmake/blob/master/colcon_cmake/task/cmake/build.py", title: colcon-cmake CMake build task, accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Colcon-Tutorial.html", title: "Jazzy: Using colcon to build packages", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace.html", title: "Jazzy: Creating a workspace", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html", title: "Jazzy: Managing dependencies with rosdep", accessed: 2026-11-18}
-  - {url: "https://docs.ros.org/en/jazzy/How-To-Guides/Using-Python-Packages.html", title: "Jazzy: Using Python packages with ROS 2", accessed: 2026-11-18}
-  - {url: "https://discourse.openrobotics.org/t/uv-on-ros-2-a-field-report-on-workspace-level-virtual-environments-five-failure-modes-and-minimal-colcon-ament-proposals/57111", title: "ROS Discourse: uv on ROS 2, a field report on workspace-level virtual environments", accessed: 2026-11-18}
 ---
 
 # colcon

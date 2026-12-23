@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/IDEA-Research/GroundingDINO", title: "GroundingDINO repository: README, LICENSE, setup.py, util/inference.py, config, tags", accessed: 2026-11-23}
-  - {url: "https://github.com/IDEA-Research/Grounding-DINO-1.5-API", title: "Grounding DINO 1.5 API repository: README (1.5 Pro, 1.5 Edge, 1.6 Pro, API tokens)", accessed: 2026-11-23}
-  - {url: "https://github.com/IDEA-Research/Grounded-SAM-2", title: "Grounded SAM 2 repository: README and LICENSE", accessed: 2026-11-23}
-  - {url: "https://github.com/IDEA-Research/Grounded-Segment-Anything", title: "Grounded-Segment-Anything repository: README, LICENSE, history", accessed: 2026-11-23}
-  - {url: "https://huggingface.co/IDEA-Research/grounding-dino-tiny", title: "Hugging Face model card: IDEA-Research/grounding-dino-tiny", accessed: 2026-11-23}
-  - {url: "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_object_detection", title: "Isaac ROS Object Detection repository: packages and Grounding DINO model install script, release-4.6 and main", accessed: 2026-11-23}
-  - {url: "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/tao/models/grounding_dino", title: "NVIDIA NGC: TAO Grounding DINO model card", accessed: 2026-11-23}
-  - {url: "https://nvidia-isaac-ros.github.io/v/release-4.6/getting_started/index.html", title: "Isaac ROS 4.6 getting started: ROS 2 Jazzy and platform requirements", accessed: 2026-11-23}
 ---
 
 # Grounding DINO

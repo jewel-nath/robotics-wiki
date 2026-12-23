@@ -14,13 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion", title: "VINS-Fusion repository: README, LICENCE, package.xml, source headers and history", accessed: 2026-11-23}
-  - {url: "https://github.com/zinuok/VINS-Fusion-ROS2", title: "zinuok/VINS-Fusion-ROS2: README, CMakeLists, launch, config, source and history", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
-  - {url: "http://ceres-solver.org/version_history.html", title: "Ceres Solver version history (2.1.0 and 2.2.0)", accessed: 2026-11-23}
-  - {url: "https://packages.ubuntu.com/noble/libceres-dev", title: "Ubuntu 24.04 package: libceres-dev", accessed: 2026-11-23}
-  - {url: "https://github.com/ros2-gbp/vision_opencv-release/tree/release/jazzy/cv_bridge/4.1.0-1", title: "cv_bridge 4.1.0, Jazzy release: include/cv_bridge", accessed: 2026-11-23}
 ---
 
 # VINS-Fusion

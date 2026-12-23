@@ -18,25 +18,6 @@ maturity: {last_commit: 2026-10-27, stars: 396, active: true}
 use_cases: [research, manipulation, imitation-learning, reinforcement-learning, data-collection, teleop, hri]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://download.franka.de/documents/100010_Product%20Manual%20Franka%20Emika%20Robot_10.21_EN.pdf", title: "Product Manual Franka Emika Robot (Panda), v10.21, October 2021", accessed: 2026-11-18}
-  - {url: "https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_2.6_EN_July%202026.pdf", title: "Datasheet Franka Research 3, Arm v2.1 and v2.2 (R02212 2.6, July 2026)", accessed: 2026-11-18}
-  - {url: "https://franka.de/hubfs/Datasheet%20Franka%20Research%203_R02212_1.4_EN_June%202026.pdf", title: "Datasheet Franka Research 3, Arm v1 (R02212 1.4, June 2026)", accessed: 2026-11-18}
-  - {url: "https://franka.de/documents", title: Franka Robotics product documentation page, accessed: 2026-11-18}
-  - {url: "https://franka.de/franka-research-3", title: Franka Research 3 product page, accessed: 2026-11-18}
-  - {url: "https://ramagazine.ieee.org/2024/12/12/the-franka-emika-robot-a-standard-platform-in-robotics-research-survey/", title: "IEEE RAM: The Franka Emika Robot, a standard platform in robotics research (survey, 2024)", accessed: 2026-11-18}
-  - {url: "https://doi.org/10.1109/MRA.2021.3138382", title: "The Franka Emika Robot: A Reference Platform for Robotics Research and Education (IEEE RAM, 2022)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/agile-robots-acquires-franka-emika/", title: "The Robot Report: Agile Robots acquires Franka Emika", accessed: 2026-11-18}
-  - {url: "https://github.com/frankarobotics/libfranka", title: libfranka README and changelog, accessed: 2026-11-18}
-  - {url: "https://github.com/frankarobotics/franka_ros2", title: franka_ros2 README and changelog, accessed: 2026-11-18}
-  - {url: "https://github.com/frankarobotics/franka_description", title: franka_description README, accessed: 2026-11-18}
-  - {url: "https://github.com/srl-ethz/multipanda_ros2", title: multipanda_ros2 repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: "MuJoCo Menagerie model list (franka_emika_panda, franka_fr3, franka_fr3_v2, franka_fr3_duo)", accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
-  - {url: "https://droid-dataset.github.io/", title: DROID dataset project page, accessed: 2026-11-18}
-  - {url: "https://github.com/real-stanford/universal_manipulation_interface", title: Universal Manipulation Interface repository README, accessed: 2026-11-18}
-  - {url: "https://wuphilipp.github.io/gello_site/", title: GELLO project page, accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/franka-a-robot-arm-thats-safe-low-cost-and-can-replicate-itself", title: "IEEE Spectrum: Franka, a robot arm that's safe, low cost, and can replicate itself (29 December 2016)", accessed: 2026-11-18}
 ---
 
 # Franka Emika Panda and Franka Research 3

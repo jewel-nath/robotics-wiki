@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://index.ros.org/p/mavros/", title: "ROS Index: mavros versions per distro", accessed: 2026-11-18}
-  - {url: "https://github.com/mavlink/mavros/blob/ros2/README.md", title: MAVROS README (ros2 branch), accessed: 2026-11-18}
-  - {url: "https://github.com/mavlink/mavros/blob/ros2/docs/connection_urls.md", title: MAVROS connection URLs, accessed: 2026-11-18}
-  - {url: "https://github.com/mavlink/mavros/blob/ros2/docs/frames.md", title: MAVROS coordinate frames, accessed: 2026-11-18}
-  - {url: "https://github.com/mavlink/mavros/blob/ros2/docs/plugins/std/sys_status.md", title: MAVROS sys_status plugin reference, accessed: 2026-11-18}
-  - {url: "https://docs.px4.io/main/en/ros2/user_guide.html", title: PX4 ROS 2 user guide, accessed: 2026-11-18}
-  - {url: "https://docs.px4.io/main/en/flight_modes/offboard.html", title: PX4 Offboard mode, accessed: 2026-11-18}
-  - {url: "https://github.com/ArduPilot/ardupilot/blob/master/Tools/ros2/README.md", title: ArduPilot ROS 2 packages README, accessed: 2026-11-18}
 ---
 
 # MAVROS

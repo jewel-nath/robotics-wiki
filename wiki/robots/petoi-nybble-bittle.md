@@ -5,6 +5,7 @@ summary: Palm-sized servo robot cat (Nybble) and dog (Bittle) kits from Petoi on
 tags: [quadruped, robot-pet, servo, kit, opencat, esp32, biboard, arduino, education, petoi]
 category: legged
 tier: B
+drive: [legs]
 openness: partial
 maker: Petoi
 year: 2018
@@ -18,16 +19,6 @@ maturity: {last_commit: 2026-11-18, stars: 552, active: true}
 use_cases: [education, hobby, locomotion, reinforcement-learning, research]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled", title: "Petoi shop: Bittle X V2 (variants and prices)", accessed: 2026-11-18}
-  - {url: "https://www.petoi.com/pages/robot-dog-bittle-x-technical-specifications", title: Petoi Bittle X technical specifications, accessed: 2026-11-18}
-  - {url: "https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot", title: OpenCatESP32 README and licence, accessed: 2026-11-18}
-  - {url: "https://github.com/PetoiCamp/OpenCat", title: OpenCat (NyBoard) README and licence, accessed: 2026-11-18}
-  - {url: "https://docs.petoi.com/biboard/biboard-v0", title: Petoi docs, BiBoard V0, accessed: 2026-11-18}
-  - {url: "https://github.com/PetoiCamp/NonCodeFiles/tree/master/stl", title: Petoi NonCodeFiles, printable parts, accessed: 2026-11-18}
-  - {url: "https://github.com/PetoiCamp/ros_opencat", title: "ros_opencat (ROS 1) README and models", accessed: 2026-11-18}
-  - {url: "https://www.petoi.com/products/petoi-nybble-q-robot-cat", title: "Petoi shop: Nybble Q", accessed: 2026-11-18}
-  - {url: "https://www.petoi.com/blogs/blog/petoi-bittle-the-palm-sized-trick-playing-robot-dog-successfully-raised-567k-on-kickstarter", title: "Petoi blog: Bittle raised $567K on Kickstarter (2020)", accessed: 2026-11-18}
 ---
 
 # Petoi Nybble and Bittle

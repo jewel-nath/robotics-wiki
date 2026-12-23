@@ -9,31 +9,6 @@ counts: {products: 36, projects: 28, ideas: 14}
 related: [espressif-esp32-s3, esp-idf, arduino, platformio, yolo, opencv, ardupilot, px4, choose-an-mcu-and-firmware-stack]
 evidence: researched
 last_verified: 2026-11-29
-sources:
-  - {url: "https://johnkoetsier.com/laser-weeding/", title: "John Koetsier: Carbon Robotics LaserWeeder price and payback (Aug 2025)", accessed: 2026-11-29}
-  - {url: "https://www.croplife.com/smart-tech/john-deere-customers-use-see--spray-technology-across-five-million-acres-in-2025/", title: "CropLife: See & Spray across five million acres in 2025", accessed: 2026-11-29}
-  - {url: "https://agritechobservatory.review.fao.org/en/farmdroid-fd20", title: "FAO Agritech Observatory: FarmDroid FD20", accessed: 2026-11-29}
-  - {url: "https://techcrunch.com/2026/04/15/monarch-tractors-collapse-ends-in-with-an-acquisition-by-caterpillar/", title: "TechCrunch: Monarch Tractor's collapse ends in an acquisition by Caterpillar", accessed: 2026-11-29}
-  - {url: "https://agfundernews.com/salad-giant-taylor-farms-acquires-beleaguered-ai-powered-weeding-startup-farmwise", title: "AgFunder News: Taylor Farms acquires FarmWise", accessed: 2026-11-29}
-  - {url: "https://www.therobotreport.com/agtech-startup-small-robot-company-shutting-down/", title: "The Robot Report: Small Robot Company shutting down", accessed: 2026-11-29}
-  - {url: "https://en.wikipedia.org/wiki/EFishery", title: "Wikipedia: eFishery", accessed: 2026-11-29}
-  - {url: "https://www.nutreco.com/en/news/nutreco-scales-intelligent-shrimp-farming-ecosystem-as-price-volatility-pressures-global-producers/", title: "Nutreco: Eruvaka shrimp farming ecosystem (May 2026)", accessed: 2026-11-29}
-  - {url: "https://www.perennia.ca/wp-content/uploads/2025/08/Smart-Pest-Traps-Ag-Tech-Blog-Post-5.pdf", title: "Perennia: Smart pest traps (2025)", accessed: 2026-11-29}
-  - {url: "https://www.halterhq.com/en-au/dairy/pricing", title: "Halter: dairy pricing (Australia)", accessed: 2026-11-29}
-  - {url: "https://www.globalseafood.org/advocate/aqua-insights-excerpt-smart-water-quality-sensors-for-aquaculture/", title: "Global Seafood Alliance: smart water-quality sensors for aquaculture", accessed: 2026-11-29}
-  - {url: "https://meta.farm.bot/v2025/farmbot/intro/licensing", title: "FarmBot docs: licensing", accessed: 2026-11-29}
-  - {url: "https://github.com/geezacoleman/OpenWeedLocator", title: "OpenWeedLocator repository", accessed: 2026-11-29}
-  - {url: "https://www.dlg.org/en/detail/-field-robot-event-2026-winners-announced-international-FRE", title: "DLG: Field Robot Event 2026 winners", accessed: 2026-11-29}
-  - {url: "https://www.hortidaily.com/article/9730438/student-teams-win-big-at-2025-farm-robotics-challenge", title: "HortiDaily: 2025 Farm Robotics Challenge winners", accessed: 2026-11-29}
-  - {url: "https://arxiv.org/pdf/1604.03169.pdf", title: "Mohanty et al.: Using deep learning for image-based plant disease detection (2016)", accessed: 2026-11-29}
-  - {url: "https://cgspace.cgiar.org/server/api/core/bitstreams/fe955214-2ee7-490a-9f63-1d5a7fa09f96/content", title: "CGIAR: low-cost NPK sensors against laboratory tests", accessed: 2026-11-29}
-  - {url: "https://www.frontiersin.org/articles/10.3389/fpls.2020.590889/full", title: "Frontiers in Plant Science: Nuru field accuracy against extension agents (2020)", accessed: 2026-11-29}
-  - {url: "https://mdpi.com/2073-4441/14/24/4128", title: "MDPI Water: wireless alternate wetting and drying in rice (2022)", accessed: 2026-11-29}
-  - {url: "https://academic.oup.com/tas/article/5/2/txab010/6119691", title: "Translational Animal Science: low-cost LoRa livestock sensor (2021)", accessed: 2026-11-29}
-  - {url: "https://news.mongabay.com/2026/07/monkey-vs-machine-nepal-tests-ai-to-fight-crop-raiding-macaques/", title: "Mongabay: Nepal tests AI against crop-raiding macaques (Jul 2026)", accessed: 2026-11-29}
-  - {url: "https://rikmakershub.github.io/RikAgriculture-Pro/sentinel.html", title: "RikMakersHub: Pulse Sentinel bill of materials", accessed: 2026-11-29}
-  - {url: "https://mdpi.com/2075-1702/10/1/52", title: "MDPI Machines: ESP32-CAM add-on for pheromone traps (2022)", accessed: 2026-11-29}
-  - {url: "https://hackaday.com/2020/05/21/open-agriculture-initiative-shuttered-amid-scandal", title: "Hackaday: MIT Open Agriculture Initiative shut down", accessed: 2026-11-29}
 ---
 
 # Agriculture

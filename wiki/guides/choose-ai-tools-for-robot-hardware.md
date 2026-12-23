@@ -8,12 +8,6 @@ options: [robotics-antigravity-plugin, openai-physical-engineering, claude-3d-bu
 recommendation: "Google DeepMind's robotics plugins first, for MuJoCo work, printed parts and starting a supported arm such as the SO-101; OpenAI's Physical Engineering plugin for its way of tracing a change through CAD, board and simulation; Claude 3D Builds for jigs and quick shapes, with your parametric CAD kept as the master; and with all of them, your own checks before printing, power and motion."
 evidence: researched
 last_verified: 2026-12-23
-sources:
-  - {url: "https://github.com/google-deepmind/robotics-antigravity-plugin", title: "robotics-antigravity-plugin 0.2.0 at d4a1de7: README, safety rules, skills and scripts", accessed: 2026-12-23}
-  - {url: "https://github.com/openai/community-plugins", title: "OpenAI community-plugins at a90599f: Physical Engineering 0.5.0-preview.3, PCBA Engineering and Autodesk Fusion", accessed: 2026-12-23}
-  - {url: "https://openai.com/index/accelerating-engineering-for-the-physical-world/", title: "OpenAI: Accelerating engineering for the physical world (2026-11-03)", accessed: 2026-12-23}
-  - {url: "https://claude.com/resources/articles/claude-3d-builds", title: "Anthropic: Claude 3D Builds (2026-12-21)", accessed: 2026-12-23}
-  - {url: "https://support.claude.com/en/articles/19151300", title: "Claude Help Center: Get started with Claude 3D Builds", accessed: 2026-12-23}
 ---
 
 # Choose AI tools for robot hardware

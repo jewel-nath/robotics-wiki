@@ -18,14 +18,6 @@ maturity: {last_commit: 2025-05-09, stars: 1653, active: false}
 use_cases: [education, hobby, manipulation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/AngelLM/Thor", title: Thor repository README and licence, accessed: 2026-11-18}
-  - {url: "http://thor.angel-lm.com/documentation/bom/", title: Thor bill of materials, accessed: 2026-11-18}
-  - {url: "http://thor.angel-lm.com/faq/", title: Thor frequently asked questions, accessed: 2026-11-18}
-  - {url: "http://thor.angel-lm.com/documentation/firmware/", title: "Thor firmware: installation and configuration", accessed: 2026-11-18}
-  - {url: "https://github.com/AngelLM/Thor-ROS", title: Thor-ROS README and packages, accessed: 2026-11-18}
-  - {url: "https://github.com/AngelLM/ThorControlPCB", title: ThorControlPCB repository, accessed: 2026-11-18}
-  - {url: "https://hackaday.io/project/12989-thor", title: "Thor on Hackaday.io (2016 Hackaday Prize entry)", accessed: 2026-11-18}
 ---
 
 # Thor (AngelLM)

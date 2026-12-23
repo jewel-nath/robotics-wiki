@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/NVIDIA/TensorRT", title: "TensorRT OSS repository: README (11.x migration notes), LICENSE, CHANGELOG, VERSION, tags, trtexec sources", accessed: 2026-11-25}
-  - {url: "https://docs.nvidia.com/deeplearning/tensorrt/latest/reference/sla.html", title: "TensorRT: License Agreement for NVIDIA Software Development Kits, with TensorRT supplement", accessed: 2026-11-25}
-  - {url: "https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/support-matrix.html", title: "TensorRT 11.5 Support Matrix", accessed: 2026-11-25}
-  - {url: "https://docs.nvidia.com/deeplearning/tensorrt/latest/installing-tensorrt/installing.html", title: "TensorRT: Installing TensorRT", accessed: 2026-11-25}
-  - {url: "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/engine-compatibility.html", title: "TensorRT: Engine Compatibility", accessed: 2026-11-25}
-  - {url: "https://developer.nvidia.com/embedded/jetpack/downloads", title: "NVIDIA JetPack SDK downloads and archive notes (JetPack 7.0, 7.2, 7.2.2)", accessed: 2026-11-25}
-  - {url: "https://developer.nvidia.com/embedded/jetpack-sdk-62", title: "NVIDIA JetPack 6.2 components", accessed: 2026-11-25}
-  - {url: "https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_dnn_inference/isaac_ros_tensor_rt/index.html", title: "Isaac ROS docs: isaac_ros_tensor_rt (release 5.1)", accessed: 2026-11-25}
 ---
 
 # TensorRT

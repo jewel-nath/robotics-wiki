@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/open-rmf/rmf", title: "Open-RMF rmf repository: README, LICENSE, docs/Project-Roles.md, docs/Development-and-Release.md, branches and tags", accessed: 2026-11-25}
-  - {url: "https://github.com/open-rmf/rmf_ros2", title: "rmf_ros2 repository: README, LICENSE.md, package.xml files, CHANGELOGs, EasyFullControl.hpp, StandardNames.hpp, tags, issues", accessed: 2026-11-25}
-  - {url: "https://github.com/open-rmf/fleet_adapter_template", title: "fleet_adapter_template repository: full-control and traffic-light templates, READMEs, LICENSE", accessed: 2026-11-25}
-  - {url: "https://github.com/open-rmf/free_fleet", title: "free_fleet repository: README, LICENSE, tags", accessed: 2026-11-25}
-  - {url: "https://github.com/open-rmf/rmf-web", title: "rmf-web repository: README, LICENSE.md, api-server README, default_config.py and routes", accessed: 2026-11-25}
-  - {url: "https://github.com/osrf/rmf_core", title: "rmf_core repository (archived 2021-07-22): README", accessed: 2026-11-25}
-  - {url: "https://discourse.openrobotics.org/t/next-generation-open-rmf-roadmap/53820", title: "Open Robotics Discourse: Next Generation Open-RMF Roadmap (2026-04-06)", accessed: 2026-11-25}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-25}
 ---
 
 # Open-RMF

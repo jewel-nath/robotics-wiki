@@ -5,6 +5,7 @@ summary: Trossen Robotics' ready-built ROS mobile manipulator for teaching and r
 tags: [trossen, interbotix, locobot, create3, kobuki, dynamixel, widowx, pincherx, pyrobot, nav2, moveit, realsense, rplidar]
 category: mobile-manipulator
 tier: B
+drive: [differential]
 openness: software-only
 maker: Trossen Robotics (Interbotix)
 year: 2019
@@ -18,17 +19,6 @@ maturity: {last_commit: 2023-05-18, stars: 48, active: false}
 use_cases: [research, education, navigation, manipulation, teleop]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/", title: "Trossen docs: X-Series LoCoBots", accessed: 2026-12-18}
-  - {url: "https://github.com/Interbotix/interbotix_ros_rovers", title: "interbotix_ros_rovers repository (main branch, ROS 1)", accessed: 2026-12-18}
-  - {url: "https://github.com/Interbotix/interbotix_ros_rovers/tree/humble", title: "interbotix_ros_rovers, humble branch (ROS 2)", accessed: 2026-12-18}
-  - {url: "https://iroboteducation.github.io/create3_docs/", title: iRobot Create 3 documentation, accessed: 2026-12-18}
-  - {url: "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications.html", title: "Trossen docs: X-Series arm specifications", accessed: 2026-12-18}
-  - {url: "https://www.trossenrobotics.com/", title: "Trossen Robotics store, live catalogue and Internet Archive captures of LoCoBot listings (2022 to 2026)", accessed: 2026-12-18}
-  - {url: "https://arxiv.org/abs/1906.08236", title: "Murali et al.: PyRobot paper (arXiv:1906.08236)", accessed: 2026-12-18}
-  - {url: "https://github.com/facebookresearch/pyrobot", title: PyRobot repository README, accessed: 2026-12-18}
-  - {url: "https://github.com/Interbotix/interbotix_ros_rovers/issues", title: interbotix_ros_rovers issues and pull requests, accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot", title: LeRobot 0.7.2 repository, accessed: 2026-12-18}
 ---
 
 # Interbotix LoCoBot

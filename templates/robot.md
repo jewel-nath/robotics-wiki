@@ -5,6 +5,7 @@ summary:
 tags: []
 category:          # arm | mobile-base | mobile-manipulator | humanoid | legged | social | gripper | other
 tier:              # A | B
+drive: []          # how it moves: differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying; empty if it stands
 openness:          # full | partial | software-only | closed-reference
 maker:
 year:
@@ -18,7 +19,6 @@ maturity: {last_commit: , stars: , active: }
 use_cases: []
 evidence:          # built | researched | vendor-claim
 last_verified:
-sources: []        # - {url: , title: , accessed: }
 ---
 
 # <Robot name>
@@ -74,4 +74,6 @@ real to say. -->
 
 ## Sources
 
-<!-- Number every claim's source here if it is not in a table above. -->
+<!-- The page's only list of sources. Cite an entry in the text as [1] or [2][5], and link and date every entry. -->
+
+1. [<title>](https://example.org/page), accessed YYYY-MM-DD

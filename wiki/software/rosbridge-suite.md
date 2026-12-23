@@ -14,15 +14,6 @@ agent_access: api
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://index.ros.org/p/rosbridge_server/", title: "ROS Index: rosbridge_server versions per distro", accessed: 2026-11-18}
-  - {url: "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosapi/README.md", title: rosapi README (jazzy branch), accessed: 2026-11-18}
-  - {url: "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/ROSBRIDGE_PROTOCOL.md", title: rosbridge v2.1.0 protocol specification (jazzy branch), accessed: 2026-11-18}
-  - {url: "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosbridge_server/launch/rosbridge_websocket_launch.xml", title: rosbridge_websocket launch file (jazzy branch), accessed: 2026-11-18}
-  - {url: "https://github.com/RobotWebTools/rosbridge_suite/blob/jazzy/rosbridge_server/CHANGELOG.rst", title: rosbridge_server changelog (jazzy branch), accessed: 2026-11-18}
-  - {url: "https://www.tornadoweb.org/en/stable/netutil.html", title: "Tornado netutil: bind_sockets", accessed: 2026-11-18}
-  - {url: "https://github.com/RobotWebTools/roslibjs/blob/develop/packages/roslib/README.md", title: roslibjs README, accessed: 2026-11-18}
-  - {url: "https://github.com/gramaziokohler/roslibpy/blob/main/README.rst", title: roslibpy README, accessed: 2026-11-18}
 ---
 
 # rosbridge_suite

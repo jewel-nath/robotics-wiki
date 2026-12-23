@@ -18,29 +18,6 @@ maturity: {last_commit: 2026-10-29, stars: 0, active: true}
 use_cases: [research, reinforcement-learning, manipulation, teleop]
 evidence: vendor-claim
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.allegrohand.com/sub/product/p.php?idx=1", title: Allegro Hand V4 product page, accessed: 2026-11-18}
-  - {url: "https://www.allegrohand.com/", title: Allegro Hand website (product line), accessed: 2026-11-18}
-  - {url: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4", title: allegro_hand_ros2_v4 repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/blob/main/allegro_hand_bringup/getting_started_v4.md", title: Allegro Hand V4 ROS 2 user guide, accessed: 2026-11-18}
-  - {url: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v5", title: allegro_hand_ros2_v5 repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v5/blob/master-4finger/AllegroHandV5%284F%29UserManual_v1.2.1.pdf", title: "Allegro Hand V5 (4F) user manual v1.2.1", accessed: 2026-11-18}
-  - {url: "https://www.allegrohand.com/sub/product/p.php?idx=3", title: Allegro Hand V5 product page, accessed: 2026-11-18}
-  - {url: "https://www.allegrohand.com/sub/product/p.php?idx=4", title: Allegro Hand V5 Plus product page, accessed: 2026-11-18}
-  - {url: "https://www.allegrohand.com/sub/product/p.php?idx=22", title: Allegro Hand V5 Sense product page, accessed: 2026-11-18}
-  - {url: "https://www.allegrohand.com/sub/product/p.php?idx=25", title: Allegro Hand V6 F product page, accessed: 2026-11-18}
-  - {url: "https://www.venturesquare.net/en/1110501/", title: "Venture Square: Wonik Robotics launches 5-finger robot hand V6 F", accessed: 2026-11-18}
-  - {url: "https://github.com/orgs/Wonikrobotics-git/repositories", title: Wonik Robotics GitHub repositories, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/wonik_allegro", title: "MuJoCo Menagerie: Allegro Hand V3 description", accessed: 2026-11-18}
-  - {url: "https://github.com/Wonikrobotics-git/allegro_hand_model_v4", title: allegro_hand_model_v4 repository, accessed: 2026-11-18}
-  - {url: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/blob/main/allegro_hand_hardwares/gazebo/plugin/readme.md", title: Allegro Hand Gazebo Harmonic plugin README, accessed: 2026-11-18}
-  - {url: "https://github.com/isaac-sim/IsaacGymEnvs/blob/main/isaacgymenvs/tasks/allegro_hand.py", title: IsaacGymEnvs AllegroHand task, accessed: 2026-11-18}
-  - {url: "https://github.com/Wonikrobotics-git/allegro_inhand_rotation", title: allegro_inhand_rotation repository README, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2210.04887", title: In-Hand Object Rotation via Rapid Motor Adaptation, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2309.06440", title: "LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2504.13165", title: "RUKA: Rethinking the Design of Humanoid Hands with Learning", accessed: 2026-11-18}
-  - {url: "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4", title: Knox Labs Allegro Hand V4 listing, accessed: 2026-11-18}
-  - {url: "https://github.com/RobotLocomotion/models/tree/master/allegro_hand_description", title: RobotLocomotion models, allegro_hand_description, accessed: 2026-11-18}
 ---
 
 # Allegro Hand

@@ -14,17 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/ros-perception/image_pipeline/tree/jazzy", title: "image_pipeline repository, jazzy branch: README, LICENSE, package.xml files, launch files, source, history", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/image_pipeline/", title: "image_pipeline docs (Jazzy): overview, Camera Info, tutorials, changelog notes", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/image_proc/", title: "image_proc docs (Jazzy): components and tutorials", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/camera_calibration/", title: "camera_calibration docs (Jazzy): nodes, monocular and stereo tutorials", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/depth_image_proc/", title: "depth_image_proc docs (Jazzy): components", accessed: 2026-11-23}
-  - {url: "https://docs.ros.org/en/jazzy/p/stereo_image_proc/", title: "stereo_image_proc docs (Jazzy): components", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/image_common/tree/jazzy", title: "image_common repository, jazzy branch: image_transport and camera_info_manager", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro: humble, jazzy, kilted, lyrical and rolling distribution.yaml", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/image_pipeline/tree/jazzy/camera_calibration/src/camera_calibration", title: "camera_calibration source, jazzy branch: cameracalibrator options and calibrator.py", accessed: 2026-11-23}
-  - {url: "https://github.com/ros-perception/vision_opencv/blob/rolling/image_geometry/src/pinhole_camera_model.cpp", title: "image_geometry pinhole_camera_model.cpp, vision_opencv rolling branch (Jazzy release 4.1.0)", accessed: 2026-11-23}
 ---
 
 # image_pipeline

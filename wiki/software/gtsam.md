@@ -14,21 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/borglab/gtsam", title: "GTSAM repository, develop: README, LICENSE, LICENSE.BSD, package.xml, CMakeLists.txt and cmake/", accessed: 2026-11-23}
-  - {url: "https://github.com/borglab/gtsam/blob/develop/INSTALL.md", title: "GTSAM installation guide", accessed: 2026-11-23}
-  - {url: "https://github.com/borglab/gtsam/blob/develop/python/README.md", title: "GTSAM Python wrapper README", accessed: 2026-11-23}
-  - {url: "https://github.com/borglab/gtsam/tree/develop/python/gtsam/examples", title: "GTSAM Python examples: Pose2ISAM2Example, ImuFactorISAM2Example, CombinedImuFactorExample", accessed: 2026-11-23}
-  - {url: "https://github.com/borglab/gtsam/blob/develop/gtsam/navigation/PreintegrationParams.h", title: "GTSAM PreintegrationParams.h", accessed: 2026-11-23}
-  - {url: "https://github.com/borglab/gtsam/releases/tag/4.3.0", title: "GTSAM 4.3.0 release notes", accessed: 2026-11-23}
-  - {url: "https://github.com/borglab/gtsam/tree/4.2.0/cmake", title: "GTSAM 4.2.0 tag: HandleEigen.cmake and GtsamBuildTypes.cmake", accessed: 2026-11-23}
-  - {url: "https://pypi.org/project/gtsam/", title: "gtsam on PyPI (4.3.0 wheels)", accessed: 2026-11-23}
-  - {url: "https://borglab.github.io/gtsam/", title: "GTSAM documentation site", accessed: 2026-11-23}
-  - {url: "https://launchpad.net/~borglab/+archive/ubuntu/gtsam-release-4.2/+packages", title: "BorgLab PPA gtsam-release-4.2: published packages", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling (gtsam)", accessed: 2026-11-23}
-  - {url: "https://github.com/TixiaoShan/LIO-SAM/blob/ros2/README.md", title: "LIO-SAM README, ros2 branch", accessed: 2026-11-23}
-  - {url: "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion", title: "VINS-Fusion README (Ceres Solver)", accessed: 2026-11-23}
-  - {url: "https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/master/Dependencies.md", title: "ORB-SLAM3 Dependencies.md (g2o)", accessed: 2026-11-23}
 ---
 
 # GTSAM

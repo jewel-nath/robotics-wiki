@@ -18,14 +18,6 @@ maturity: {last_commit: 2024-09-17, stars: 737, active: false}
 use_cases: [teleop, imitation-learning, data-collection, education, hobby]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/jess-moss/koch-v1-1", title: Koch v1.1 repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/AlexanderKoch-Koch/low_cost_robot", title: Low-Cost Robot Arm (original) repository README, accessed: 2026-11-18}
-  - {url: "https://huggingface.co/docs/lerobot/koch", title: LeRobot Koch v1.1 guide, accessed: 2026-11-18}
-  - {url: "https://github.com/huggingface/lerobot/blob/e64fad2224ba01e21ed698b1a07a8ead81252177/examples/7_get_started_with_real_robot.md", title: "LeRobot real-robot tutorial, February 2025 version", accessed: 2026-11-18}
-  - {url: "https://github.com/huggingface/lerobot", title: LeRobot repository README and robot drivers, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/low_cost_robot_arm", title: "MuJoCo Menagerie: Low-Cost Robot Arm model", accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
 ---
 
 # Koch v1.1

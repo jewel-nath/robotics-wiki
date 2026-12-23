@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/PX4/PX4-Autopilot", title: "PX4-Autopilot repository: README, LICENSE, release tags and issues", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/dev_setup/building_px4.html", title: "PX4 docs: Building PX4 software", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/flight_controller/autopilot_pixhawk_standard.html", title: "PX4 docs: Pixhawk Standard autopilots", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/ros2/user_guide.html", title: "PX4 docs: ROS 2 user guide", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/middleware/uxrce_dds.html", title: "PX4 docs: uXRCE-DDS (PX4-ROS 2/DDS bridge)", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/frames_rover/", title: "PX4 docs: Rovers", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/flying/pre_flight_checks.html", title: "PX4 docs: Pre-flight checks", accessed: 2026-11-27}
-  - {url: "https://docs.px4.io/main/en/releases/1.18.html", title: "PX4 docs: v1.18 release notes and upgrade guide", accessed: 2026-11-27}
 ---
 
 # PX4

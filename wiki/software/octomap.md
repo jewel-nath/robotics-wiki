@@ -14,14 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/OctoMap/octomap", title: "OctoMap repository: README, LICENSE files, CHANGELOG, CMake config, OcTreeBaseImpl (devel, v1.10.1 and v2.0.0 tags)", accessed: 2026-11-23}
-  - {url: "https://octomap.github.io", title: "OctoMap project site and paper reference", accessed: 2026-11-23}
-  - {url: "https://github.com/OctoMap/octomap_mapping", title: "octomap_mapping repository: README, octomap_server source, launch file, changelog (ros2 branch)", accessed: 2026-11-23}
-  - {url: "https://github.com/OctoMap/octomap_rviz_plugins", title: "octomap_rviz_plugins repository (ros2 branch)", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
-  - {url: "https://packages.ubuntu.com/search?keywords=liboctomap-dev&searchon=names&suite=all&section=all", title: "Ubuntu packages: liboctomap-dev", accessed: 2026-11-23}
-  - {url: "https://moveit.picknik.ai/main/doc/examples/perception_pipeline/perception_pipeline_tutorial.html", title: "MoveIt 2 docs: Perception pipeline tutorial", accessed: 2026-11-23}
 ---
 
 # OctoMap

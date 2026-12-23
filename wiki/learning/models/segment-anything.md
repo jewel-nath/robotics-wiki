@@ -14,15 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/facebookresearch/segment-anything", title: "segment-anything (SAM) repository: README, LICENSE, history", accessed: 2026-11-23}
-  - {url: "https://github.com/facebookresearch/sam2", title: "sam2 repository: README, LICENSE, image predictor, history", accessed: 2026-11-23}
-  - {url: "https://github.com/facebookresearch/sam3", title: "sam3 repository: README, LICENSE (SAM License), RELEASE_SAM3p1.md, history", accessed: 2026-11-23}
-  - {url: "https://arxiv.org/abs/2511.16719", title: "SAM 3: Segment Anything with Concepts (arXiv 2511.16719, v2)", accessed: 2026-11-23}
-  - {url: "https://pypi.org/project/sam3/", title: "PyPI: sam3 release history", accessed: 2026-11-23}
-  - {url: "https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_image_segmentation", title: "Isaac ROS Image Segmentation repository: README and package list", accessed: 2026-11-23}
-  - {url: "https://github.com/facebookresearch/EdgeTAM", title: "EdgeTAM repository: README and LICENSE", accessed: 2026-11-23}
-  - {url: "https://github.com/ChaoningZhang/MobileSAM", title: "MobileSAM repository: README and LICENSE", accessed: 2026-11-23}
 ---
 
 # Segment Anything

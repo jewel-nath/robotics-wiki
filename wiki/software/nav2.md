@@ -14,19 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-24
-sources:
-  - {url: "https://github.com/ros-navigation/navigation2/tree/jazzy", title: "navigation2 jazzy branch: README, LICENSE, package.xml files, nav2_bringup launch and params, source", accessed: 2026-11-24}
-  - {url: "https://github.com/ros-navigation/navigation2", title: "navigation2 repository: branches (humble, jazzy, kilted, lyrical, main), release tags, issue tracker", accessed: 2026-11-24}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/getting_started/quickstart/quickstart/", title: "Nav2 docs: Quickstart", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/first_time_robot_setup_guide/transformation/setup_transforms/", title: "Nav2 docs: Setting Up Transformations", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/first_time_robot_setup_guide/odom/setup_odom/", title: "Nav2 docs: Setting Up Odometry", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/navigation_plugins/", title: "Nav2 docs: Navigation Plugins", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/migration_guides/Humble/", title: "Nav2 docs: Humble to Iron migration guide", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/migration_guides/iron/Iron/", title: "Nav2 docs: Iron to Jazzy migration guide", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/migration_guides/jazzy/Jazzy/", title: "Nav2 docs: Jazzy to Kilted migration guide", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/migration_guides/kilted/Kilted/", title: "Nav2 docs: Kilted to Lyrical migration guide", accessed: 2026-11-24}
-  - {url: "https://docs.nav2.org/lyrical/configuration_and_development/simple_commander_api/simple_commander_api/", title: "Nav2 docs: Simple Commander API", accessed: 2026-11-24}
 ---
 
 # Nav2

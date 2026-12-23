@@ -18,22 +18,6 @@ maturity: {last_commit: , stars: , active: }
 use_cases: [research, manipulation, teleop, imitation-learning, data-collection]
 evidence: vendor-claim
 last_verified: 2026-11-05
-sources:
-  - {url: "https://userguide-galaxea.github.io/Product_User_Guide/Guide/R1/Hardware_Guide", title: "Galaxea: R1 hardware guide", accessed: 2026-11-05}
-  - {url: "https://rbtx.de/en-GB/components/humanoid/galaxea-r1-pro-humanoid-robot-26-dof", title: "RBTX: Galaxea R1 Pro listing (retailer)", accessed: 2026-11-05}
-  - {url: "https://rainbow-robotics.com/en/products/rb-y1/", title: "Rainbow Robotics: RB-Y1 product page", accessed: 2026-11-05}
-  - {url: "https://github.com/RainbowRobotics/rby1-sdk", title: "RainbowRobotics/rby1-sdk (v0.10.1, commit 300a585)", accessed: 2026-11-05}
-  - {url: "https://www.trossenrobotics.com/mobile-ai", title: "Trossen Robotics: Mobile AI product page", accessed: 2026-11-05}
-  - {url: "https://docs.trossenrobotics.com/trossen_arm/main/specifications/mobile_ai.html", title: "Trossen docs: Mobile AI dimension drawings", accessed: 2026-11-05}
-  - {url: "https://docs.trossenrobotics.com/trossen_arm/main/specifications/wxai.html", title: "Trossen docs: WidowX AI specifications", accessed: 2026-11-05}
-  - {url: "https://www.roboticscenter.ai/store/product/i2rt-linearbot/", title: "Robotics Center: i2RT LinearBot listing (reseller)", accessed: 2026-11-05}
-  - {url: "https://cone-e.pages.dev", title: "Cone-E project page", accessed: 2026-11-05}
-  - {url: "https://www.sunday.ai/blog/act-2-preview", title: "Sunday Robotics: ACT-2 preview (2026-07-17)", accessed: 2026-11-05}
-  - {url: "https://www.sunday.ai/blog/no-robot-data", title: "Sunday Robotics: a robot foundation model trained on zero robot data (2025-11-19)", accessed: 2026-11-05}
-  - {url: "https://humanoid.guide/product/memo/", title: "humanoid.guide: Memo (database entry, marked not verified)", accessed: 2026-11-05}
-  - {url: "https://www.designboom.com/technology/half-bodied-personal-home-robot-memo-cartoon-character-humanoid-sunday-11-20-2025/", title: "Designboom: Sunday's home robot Memo (2025-11-20)", accessed: 2026-11-05}
-  - {url: "https://gigazine.net/gsc_news/en/20251121-sunday-memo-robot-ai", title: "Gigazine: Sunday's Memo robot (2025-11-21)", accessed: 2026-11-05}
-  - {url: "https://www.theneuron.ai/explainer-articles/this-home-robot-learned-to-do-your-dishes-from-10-million-real-family-routines", title: "The Neuron: explainer on Memo and its training data", accessed: 2026-11-05}
 ---
 
 # Wheeled robots with a lift, from their makers' pages

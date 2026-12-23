@@ -5,6 +5,7 @@ summary: PAL Robotics' modular research mobile manipulator (2015) with a lifting
 tags: [single-arm, dual-arm, ros2, ros2-control, gazebo, mujoco, moveit, nav2, pal-robotics, robocup]
 category: mobile-manipulator
 tier: B
+drive: [differential, mecanum]
 openness: software-only
 maker: PAL Robotics
 year: 2015
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-04-24, stars: 74, active: false}
 use_cases: [research, manipulation, navigation, hri, competition, education]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://pal-robotics.com/robots/tiago/", title: "PAL Robotics: TIAGo product page", accessed: 2026-11-18}
-  - {url: "https://pal-robotics.com/datasheet/tiago/", title: "PAL Robotics: TIAGo technical specifications (datasheet)", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/pal-robotics-introduces-tiago-mobile-manipulator", title: "IEEE Spectrum: PAL Robotics introduces TIAGo mobile manipulator (2015-02-04)", accessed: 2026-11-18}
-  - {url: "https://pal-robotics.com/robots/tiago-pro/", title: "PAL Robotics: TIAGo Pro product page", accessed: 2026-11-18}
-  - {url: "https://github.com/pal-robotics/tiago_robot", title: "pal-robotics/tiago_robot (humble-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/pal-robotics/tiago_simulation", title: "pal-robotics/tiago_simulation (humble-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/pal-robotics/tiago_pro_robot", title: "pal-robotics/tiago_pro_robot (humble-devel)", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago", title: "MuJoCo Menagerie: pal_tiago", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago_dual", title: "MuJoCo Menagerie: pal_tiago_dual", accessed: 2026-11-18}
-  - {url: "https://pal-robotics.com/blog/ready-steady-tiago-pal-robotics-at-robocup-2024", title: "PAL Robotics blog: Ready, steady, TIAGo! PAL Robotics at RoboCup 2024 (2024-07-23)", accessed: 2026-11-18}
 ---
 
 # PAL Robotics TIAGo, TIAGo++ and TIAGo Pro

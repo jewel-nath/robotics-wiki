@@ -5,6 +5,7 @@ summary: Commercial semi-humanoid from ROBOTIS with two 7-DoF arms, a head and a
 tags: [humanoid, semi-humanoid, bimanual, mobile-manipulator, swerve, lift, dynamixel, dynamixel-y, robotis, ffw, ros2, jazzy, zenoh, isaac-gr00t, imitation-learning, mujoco, commercial]
 category: humanoid
 tier: B
+drive: [swerve]
 openness: software-only
 maker: ROBOTIS
 year: 2025
@@ -18,18 +19,6 @@ maturity: {last_commit: 2026-12-21, stars: 211, active: true}
 use_cases: [industry, research, teleop, imitation-learning, data-collection, manipulation, navigation]
 evidence: researched
 last_verified: 2026-11-05
-sources:
-  - {url: "https://docs.robotis.com/docs/systems/aiworker/introduction", title: "ROBOTIS docs: AI Worker", accessed: 2026-11-05}
-  - {url: "https://github.com/ROBOTIS-GIT/ai_worker/tree/8c4f8c7", title: "ai_worker repository, release 2.3.0, commit 8c4f8c7", accessed: 2026-10-22}
-  - {url: "https://github.com/ROBOTIS-GIT/ai_worker/blob/8c4f8c7/ffw_bringup/config/ffw_sg2_rev1_follower/ffw_sg2_follower_ai_hardware_controller.yaml", title: "ai_worker: SG2 controller settings", accessed: 2026-10-22}
-  - {url: "https://github.com/ROBOTIS-GIT/cyclo_intelligence", title: Cyclo Intelligence repository, accessed: 2026-11-05}
-  - {url: "https://github.com/ROBOTIS-GIT/cyclo_control", title: Cyclo Control repository, accessed: 2026-11-05}
-  - {url: "https://robotis.us/ai-worker-ffw-sg2-us/", title: "ROBOTIS US: AI Worker FFW-SG2", accessed: 2026-10-22}
-  - {url: "https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html", title: "Generation Robots: ROBOTIS AI Worker", accessed: 2026-10-22}
-  - {url: "https://humanoid.guide/?p=4056", title: "humanoid.guide: ROBOTIS AI Worker", accessed: 2026-10-22}
-  - {url: "https://www.generationrobots.com/en/404235-dynamixel-ym070-210-r099-rh-servo-.html", title: "Generation Robots: DYNAMIXEL YM070-210-R099-RH", accessed: 2026-10-22}
-  - {url: "https://www.robotshop.com/products/robotis-dynamixel-ph42-020-s300-r-smart-servo-actuator", title: "RobotShop: DYNAMIXEL PH42-020-S300-R", accessed: 2026-10-22}
-  - {url: "https://www.robotshop.com/products/robotis-hand-rh-p12-rn-robotic-hand", title: "RobotShop: ROBOTIS HAND RH-P12-RN", accessed: 2026-10-22}
 ---
 
 # ROBOTIS AI Worker (FFW SG2 and BG2)

@@ -18,20 +18,6 @@ maturity: {last_commit: 2026-11-18, stars: 679, active: true}
 use_cases: [education, research, manipulation, teleop]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/", title: "ROBOTIS e-Manual: OpenMANIPULATOR-X specification", accessed: 2026-11-18}
-  - {url: "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/overview/", title: "ROBOTIS e-Manual: OpenMANIPULATOR-X overview", accessed: 2026-11-18}
-  - {url: "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/assembly/", title: "ROBOTIS e-Manual: OpenMANIPULATOR-X assembly and part list", accessed: 2026-11-18}
-  - {url: "https://robotis.us/openmanipulator-x-rm-x52-tnm", title: "ROBOTIS US store: OpenManipulator-X (RM-X52-TNM)", accessed: 2026-11-18}
-  - {url: "https://github.com/ROBOTIS-GIT/open_manipulator", title: open_manipulator repository README and changelog, accessed: 2026-11-18}
-  - {url: "https://emanual.robotis.com/docs/en/platform/turtlebot3/opensource/", title: "ROBOTIS e-Manual: TurtleBot3 open source and licences", accessed: 2026-11-18}
-  - {url: "https://discourse.openrobotics.org/t/introducing-the-openmanipulator/2595", title: "Open Robotics Discourse: Introducing the OpenManipulator", accessed: 2026-11-18}
-  - {url: "https://ai.robotis.com/omx/introduction_omx.html", title: "ROBOTIS AI docs: OMX introduction", accessed: 2026-11-18}
-  - {url: "https://ai.robotis.com/omx/hardware_omx.html", title: "ROBOTIS AI docs: OMX hardware", accessed: 2026-11-18}
-  - {url: "https://ai.robotis.com/omy/hardware_omy.html", title: "ROBOTIS AI docs: OMY hardware", accessed: 2026-11-18}
-  - {url: "https://huggingface.co/docs/lerobot/omx", title: LeRobot OMX guide, accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: MuJoCo Menagerie model list, accessed: 2026-11-18}
-  - {url: "https://github.com/robot-descriptions/robot_descriptions.py", title: robot_descriptions model list, accessed: 2026-11-18}
 ---
 
 # OpenManipulator-X

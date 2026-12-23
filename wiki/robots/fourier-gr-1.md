@@ -5,6 +5,7 @@ summary: Full-size 1.65 m humanoid from Fourier with 32 FSA joints of up to 230 
 tags: [humanoid, fourier, gr-1, gr-2, fsa, dexterous-hand, gr00t, robosuite, urdf, commercial]
 category: humanoid
 tier: B
+drive: [legs]
 openness: software-only
 maker: Fourier (Fourier Intelligence)
 year: 2023
@@ -18,15 +19,6 @@ maturity: {last_commit: 2025-11-13, stars: 44, active: false}
 use_cases: [research, imitation-learning, manipulation, locomotion]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/", title: "Fourier support docs: About GR-1", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/fourier-intelligence-launches-production-version-of-gr-1-humanoid-robot/", title: "The Robot Report: Fourier Intelligence launches production version of GR-1 humanoid robot (2023-12-29)", accessed: 2026-11-18}
-  - {url: "https://github.com/FFTAI/Wiki-GRx-Models", title: Wiki-GRx-Models README, accessed: 2026-11-18}
-  - {url: "https://github.com/FFTAI/fourier-grx-client", title: fourier-grx-client README, accessed: 2026-11-18}
-  - {url: "https://github.com/ARISE-Initiative/robosuite", title: "robosuite repository (GR1 robot model)", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2503.14734", title: "NVIDIA, GR00T N1: An Open Foundation Model for Generalist Humanoid Robots (2025)", accessed: 2026-11-18}
-  - {url: "https://technode.global/prnasia/fourier-unveils-the-next-generation-humanoid-robot-gr-2", title: "Fourier unveils the next-generation humanoid robot GR-2 (press release, 2024-09-30)", accessed: 2026-11-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/fourier_n1", title: "MuJoCo Menagerie: fourier_n1", accessed: 2026-11-18}
 ---
 
 # Fourier GR-1 and GR-2

@@ -5,6 +5,7 @@ summary: Rugged research mobile bases from Clearpath Robotics, part of Rockwell 
 tags: [ros2, ugv, skid-steer, mecanum, husky, jackal, dingo, ridgeback, boxer, warthog, gazebo, mobile-manipulation, commercial]
 category: mobile-base
 tier: B
+drive: [differential, skid-steer, mecanum]
 openness: software-only
 maker: Clearpath Robotics (Rockwell Automation since 2023)
 year:
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-11-09, stars: 64, active: true}
 use_cases: [research, navigation, manipulation, teleop, data-collection]
 evidence: vendor-claim
 last_verified: 2026-11-18
-sources:
-  - {url: "https://clearpathrobotics.com/husky-spec-comparison/", title: "Clearpath: Husky A300 vs A200 spec comparison", accessed: 2026-11-18}
-  - {url: "https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/", title: "Clearpath: Husky A300 product page", accessed: 2026-11-18}
-  - {url: "https://clearpathrobotics.com/", title: "Clearpath Robotics home page (product line-up)", accessed: 2026-11-18}
-  - {url: "https://logisticsbusiness.com/materials-handling-warehousing/agv-amr-robots/rockwell-completes-acquisition-of-clearpath-robotics/", title: "Logistics Business: Rockwell completes acquisition of Clearpath Robotics (2023-10-03)", accessed: 2026-11-18}
-  - {url: "https://github.com/clearpathrobotics/clearpath_common", title: "clearpath_common repository (jazzy branch)", accessed: 2026-11-18}
-  - {url: "https://clearpathrobotics.com/jackal-small-unmanned-ground-vehicle/", title: "Clearpath: Jackal product page", accessed: 2026-11-18}
-  - {url: "https://clearpathrobotics.com/dingo-indoor-mobile-robot/", title: "Clearpath: Dingo product page", accessed: 2026-11-18}
-  - {url: "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/", title: "Clearpath: Ridgeback product page", accessed: 2026-11-18}
-  - {url: "https://docs.clearpathrobotics.com/docs_robots/indoor_robots/boxer/user_manual_boxer", title: "Clearpath docs: Boxer user manual", accessed: 2026-11-18}
-  - {url: "https://clearpathrobotics.com/assets/guides/indigo/husky/HuskyDualManip.html", title: "Clearpath: Husky dual UR5 mobile manipulation demo (ROS Indigo tutorial)", accessed: 2026-11-18}
 ---
 
 # Clearpath research bases (Husky, Jackal, Dingo, Ridgeback, Boxer)

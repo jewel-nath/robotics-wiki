@@ -14,12 +14,6 @@ agent_access: script
 registry:
 evidence: researched
 last_verified: 2026-11-25
-sources:
-  - {url: "https://github.com/StanfordVL/BEHAVIOR-1K", title: "BEHAVIOR-1K repository: README, LICENSE, setup.sh (data licence, Isaac Sim pin), OmniGibson/setup.py, docs/challenge (evaluation, dataset, baselines, updates), tags, history", accessed: 2026-11-25}
-  - {url: "https://behavior.stanford.edu/getting_started/installation.html", title: "BEHAVIOR docs: Installation", accessed: 2026-11-25}
-  - {url: "https://arxiv.org/abs/2403.09227", title: "BEHAVIOR-1K: A Human-Centered, Embodied AI Benchmark with 1,000 Everyday Activities and Realistic Simulation (arXiv)", accessed: 2026-11-25}
-  - {url: "https://behavior.stanford.edu/challenge/index.html", title: "BEHAVIOR docs: 2026 BEHAVIOR Challenge", accessed: 2026-11-25}
-  - {url: "https://huggingface.co/datasets/behavior-1k/2026-challenge-demos", title: "Hugging Face dataset card: behavior-1k/2026-challenge-demos", accessed: 2026-11-25}
 ---
 
 # BEHAVIOR-1K (with OmniGibson)

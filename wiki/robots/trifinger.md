@@ -18,26 +18,6 @@ maturity: {last_commit: 2022-09-06, stars: 1531, active: false}
 use_cases: [research, reinforcement-learning, competition, manipulation]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://arxiv.org/abs/2008.03596", title: "TriFinger: An Open-Source Robot for Learning Dexterity", accessed: 2026-11-18}
-  - {url: "https://sites.google.com/view/trifinger", title: TriFinger project page, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/tri_finger_edu_v1/README.md", title: TriFingerEdu v1 hardware documentation, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/finger_edu_v1/README.md", title: FingerEdu v1 hardware documentation, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/mechanics/actuator_module_v1/README.md", title: ODRI brushless actuator module core v1, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/blob/master/electronics/ti_electronics/README.md", title: ODRI Texas Instruments evaluation board electronics, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware", title: Open Robot Actuator Hardware repository README and licence, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/trifinger_simulation", title: trifinger_simulation repository README, accessed: 2026-11-18}
-  - {url: "https://open-dynamic-robot-initiative.github.io/trifinger_simulation/getting_started/finger_types.html", title: "TriFinger simulation documentation: finger types", accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/robot_properties_fingers", title: robot_properties_fingers repository README, accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/robot_fingers", title: robot_fingers repository and documentation, accessed: 2026-11-18}
-  - {url: "https://real-robot-challenge.com/", title: Real Robot Challenge website, accessed: 2026-11-18}
-  - {url: "https://proceedings.mlr.press/v220/gurtler23a.html", title: "Real Robot Challenge 2022: Learning Dexterous Manipulation from Offline Data in the Real World", accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2307.15690", title: Benchmarking Offline Reinforcement Learning on Real-Robot Hardware, accessed: 2026-11-18}
-  - {url: "https://arxiv.org/abs/2108.09779", title: Transferring Dexterous Manipulation from GPU Simulation to a Remote Real-World TriFinger, accessed: 2026-11-18}
-  - {url: "https://github.com/isaac-sim/IsaacGymEnvs/blob/main/isaacgymenvs/tasks/trifinger.py", title: IsaacGymEnvs Trifinger task, accessed: 2026-11-18}
-  - {url: "https://github.com/Gepetto/example-robot-data/tree/master/robots/finger_edu_description", title: "Gepetto example-robot-data: finger_edu_description", accessed: 2026-11-18}
-  - {url: "https://github.com/facebookresearch/differentiable-robot-model/tree/main/diff_robot_data/trifinger_edu_description", title: "differentiable-robot-model: trifinger_edu_description", accessed: 2026-11-18}
-  - {url: "https://github.com/open-dynamic-robot-initiative/trifinger_simulation/blob/master/CHANGELOG.md", title: trifinger_simulation changelog, accessed: 2026-11-18}
 ---
 
 # TriFinger

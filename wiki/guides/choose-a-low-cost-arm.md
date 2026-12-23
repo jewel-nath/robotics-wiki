@@ -8,23 +8,6 @@ options: [so-101, so-arm-102, am-arm200, koch-v1-1]
 recommendation: "For a first pair with LeRobot, an SO-101 with 12 V servos on the follower, bought assembled for about $300, or built from parts if building is part of the goal; the SO-ARM 102 at about $390 for loads near 300 g, a stiffer frame or ROS 2; the AM-ARM200 for a sixth joint or half a kilogram at full reach, if you accept a LeRobot fork and record all your own data."
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/TheRobotStudio/SO-ARM100", title: "SO-ARM100 repository: README with BOM and servo notes, SO-101 URDF", accessed: 2026-12-18}
-  - {url: "https://www.seeedstudio.com/SO-101-Low-Cost-AI-Arm-Kit-Pro-p-6427.html", title: "Seeed SO-ARM101 Pro page and the kit pages it links", accessed: 2026-12-18}
-  - {url: "https://www.hiwonder.com/products/lerobot-so-101", title: "Hiwonder SO-ARM101 page and its HX servo pages", accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot", title: "LeRobot 0.7.2: SO follower, motor bus, hardware and third-party docs", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM102", title: "SO-ARM 102 repository: README, LeRobot notes, URDF and ROS 2 packages", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/specifications.md", title: "SO-ARM 102 specifications and tests against the SO-101", accessed: 2026-12-18}
-  - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/bom.md", title: "SO-ARM 102 bill of materials", accessed: 2026-12-18}
-  - {url: "https://robonine.com/shop/so-arm102-robotic-arm-kit/", title: "Robonine SO-ARM102 kit page", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/AM-ARM", title: "AM-ARM repository: README, BOM and URDF", accessed: 2026-12-18}
-  - {url: "https://github.com/liyiteng/lerobot_alohamini", title: "lerobot_alohamini, the AM-ARM200's LeRobot fork", accessed: 2026-12-18}
-  - {url: "https://github.com/Juxi-Technology/lerobot-7dof", title: "Juxi Technology lerobot-7dof: README, NOTICE and set-up notes", accessed: 2026-12-18}
-  - {url: "https://github.com/FyrbyAdditive/SO-ARM101-STS3250", title: "Fyrby Additive SO-ARM101-STS3250: README and files", accessed: 2026-12-18}
-  - {url: "https://www.feetechrc.com/525603.html", title: "Feetech servo pages: ST-3215-C018 (linked) and ST-3250-C001 (its page 562636)", accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot/issues/3131", title: "LeRobot issue 3131: a Hiwonder SO-ARM101 follower disconnecting", accessed: 2026-12-18}
-  - {url: "https://github.com/walterjansma/umi-101", title: "UMI-101 repository: README and docs", accessed: 2026-12-18}
-  - {url: "https://ispaik06.github.io/Panbot/", title: "Panbot technical article", accessed: 2026-12-18}
 ---
 
 # Choose a low-cost arm

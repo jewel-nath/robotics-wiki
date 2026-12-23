@@ -33,8 +33,8 @@ they say.
    triage by section across subagents; each returns rows in the triage table's format. If more
    than about 15 new pages would come out of it, show the user the list of candidate pages and
    agree a first batch before writing any.
-4. **Write the pages** from the templates, in your own words, with `sources`, `evidence` and
-   `last_verified`. Link other people's files; never copy them. Update an existing page instead
+4. **Write the pages** from the templates, in your own words, with `evidence`, `last_verified` and one
+   numbered, dated list of sources at the end. Link other people's files; never copy them. Update an existing page instead
    of making a second one. Move each written page's row from "Waiting for a page" to "Pages made"
    in every triage note that names it.
 5. **Finish.** Fill `counts` in the triage note's frontmatter, then run

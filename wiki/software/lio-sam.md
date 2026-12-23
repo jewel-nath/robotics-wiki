@@ -14,12 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/TixiaoShan/LIO-SAM", title: "LIO-SAM repository, master branch: README, LICENSE, history, tags", accessed: 2026-11-23}
-  - {url: "https://github.com/TixiaoShan/LIO-SAM/tree/ros2", title: "LIO-SAM ros2 branch: README, LICENSE, package.xml, params.yaml, run.launch.py, Dockerfile, sources, history", accessed: 2026-11-23}
-  - {url: "https://github.com/TixiaoShan/LIO-SAM/issues", title: LIO-SAM issue tracker, accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling (lio_sam absent; gtsam)", accessed: 2026-11-23}
-  - {url: "https://github.com/hku-mars/FAST_LIO", title: "FAST_LIO repository: LICENSE, package.xml and README, main and ROS2 branches", accessed: 2026-11-23}
 ---
 
 # LIO-SAM

@@ -18,18 +18,6 @@ maturity: {last_commit: 2024-04-19, stars: 2386, active: false}
 use_cases: [teleop, imitation-learning, data-collection, manipulation, research]
 evidence: researched
 last_verified: 2026-12-18
-sources:
-  - {url: "https://github.com/tonyzhaozh/aloha", title: "ALOHA repository: README, scripts, configuration and launch files", accessed: 2026-12-18}
-  - {url: "https://docs.google.com/document/d/1sgRZmpS7HMcZTPfGy3kAxDrqFMtNNzmK-yVtX5cKYME/edit", title: "ALOHA hardware assembly tutorial, with its BOM", accessed: 2026-12-18}
-  - {url: "https://docs.google.com/document/d/e/2PACX-1vQAr4fcUgOcmp3efQvwHxh1ua9muOuepyQ8ih7F-zncDaT3aGLIm8sHigDQTf7RRtyo4cuMCJ-YMKL9/pub", title: "ALOHA 2 build tutorial (January 2024)", accessed: 2026-12-18}
-  - {url: "https://docs.google.com/spreadsheets/d/1mibobot-dKf3M0cO71KjR7yZXrTZGx0kQ4Enj80XqoU/edit?resourcekey=0-YgOJx3JKd2HEAeZUwuH-0w", title: "ALOHA 2 bill of materials", accessed: 2026-12-18}
-  - {url: "https://arxiv.org/abs/2405.02292", title: "ALOHA 2: An Enhanced Low-Cost Hardware for Bimanual Teleoperation", accessed: 2026-12-18}
-  - {url: "https://arxiv.org/abs/2304.13705", title: "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ALOHA and ACT)", accessed: 2026-12-18}
-  - {url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/aloha", title: "MuJoCo Menagerie: ALOHA 2 model", accessed: 2026-12-18}
-  - {url: "https://github.com/tonyzhaozh/aloha/issues", title: "ALOHA repository issues", accessed: 2026-12-18}
-  - {url: "https://github.com/Interbotix/aloha", title: "Trossen's ROS 2 fork, Interbotix/aloha", accessed: 2026-12-18}
-  - {url: "https://github.com/huggingface/lerobot", title: "LeRobot 0.7.2: source tree and third-party robot list", accessed: 2026-12-18}
-  - {url: "https://www.trossenrobotics.com/aloha-stationary", title: "Trossen: ALOHA Stationary product page", accessed: 2026-12-18}
 ---
 
 # ALOHA and ALOHA 2

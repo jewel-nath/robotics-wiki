@@ -14,15 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/ArduPilot/ardupilot", title: "ArduPilot repository: README, COPYING.txt, release tags and issues", accessed: 2026-11-27}
-  - {url: "https://ardupilot.org/dev/docs/ros2-interfaces.html", title: "ArduPilot dev docs: ROS 2 interfaces", accessed: 2026-11-27}
-  - {url: "https://github.com/ArduPilot/ardupilot/tree/master/Tools/ros2", title: "ArduPilot Tools/ros2: README, repos files and DDS default parameters", accessed: 2026-11-27}
-  - {url: "https://ardupilot.org/dev/docs/ros2-pi.html", title: "ArduPilot dev docs: ROS 2 on Raspberry Pi", accessed: 2026-11-27}
-  - {url: "https://github.com/ArduPilot/ardupilot/blob/Rover-4.7.3/Rover/ReleaseNotes.txt", title: "ArduPilot Rover release notes up to 4.7.3", accessed: 2026-11-27}
-  - {url: "https://ardupilot.org/dev/docs/license-gplv3.html", title: "ArduPilot dev docs: GPLv3 licence overview", accessed: 2026-11-27}
-  - {url: "https://ardupilot.org/copter/docs/common-lua-scripts.html", title: "ArduPilot docs: Lua scripts", accessed: 2026-11-27}
-  - {url: "https://ardupilot.org/copter/docs/common-prearm-safety-checks.html", title: "ArduPilot docs: Pre-arm safety checks", accessed: 2026-11-27}
 ---
 
 # ArduPilot

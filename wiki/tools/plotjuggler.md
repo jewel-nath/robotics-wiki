@@ -14,21 +14,6 @@ agent_access: gui-only
 registry:
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/PlotJuggler/PlotJuggler", title: PlotJuggler README (main branch, PlotJuggler 4), accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/PlotJuggler/tree/main-3.x", title: "PlotJuggler 3 branch (main-3.x): README, app and plugin source", accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/PlotJuggler/releases", title: PlotJuggler releases, accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/plotjuggler-ros-plugins", title: plotjuggler-ros-plugins README and LICENSE, accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/plotjuggler-ros-plugins/tree/main/src", title: "plotjuggler-ros-plugins source: rosbag2 loader and parser settings", accessed: 2026-11-18}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files (Humble, Jazzy, Kilted, Lyrical, Rolling)", accessed: 2026-11-18}
-  - {url: "http://packages.ros.org/ros2/ubuntu/dists/noble/main/", title: ROS 2 apt repository package index for Ubuntu 24.04 (amd64 and arm64), accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/PlotJuggler/blob/main/docs/BUILDING.md", title: PlotJuggler 4 building from source and PJ3 migration notes, accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/pj-official-plugins/tree/main/data_stream_ros2", title: "pj-official-plugins: ROS 2 Topic Subscriber", accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/PlotJuggler/tree/main/pj_app/src", title: "PlotJuggler 4 app source: command line and layout files", accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/PlotJuggler/blob/main/docs/MCP_SERVER.md", title: "PlotJuggler 4 design doc: AI agents and the MCP server", accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/plotjuggler-agent", title: PlotJuggler agent plugin README, accessed: 2026-11-18}
-  - {url: "https://apt.plotjuggler.io/pj4_install.sh", title: PlotJuggler 4 apt install script, accessed: 2026-11-18}
-  - {url: "https://github.com/PlotJuggler/PlotJuggler/blob/main/docs/TELEMETRY.md", title: PlotJuggler 4 anonymous usage statistics, accessed: 2026-11-18}
 ---
 
 # PlotJuggler

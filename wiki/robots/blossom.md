@@ -18,15 +18,6 @@ maturity: {last_commit: 2022-10-31, stars: 52, active: false}
 use_cases: [hri, research, companion]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://github.com/hrc2/blossom-public", title: Blossom repository README and code (config.py, kinematics.py), accessed: 2026-11-18}
-  - {url: "https://doi.org/10.1145/3310356", title: "Suguitan and Hoffman: Blossom: A Handcrafted Open-Source Robot, ACM THRI 8(1), 2019", accessed: 2026-11-18}
-  - {url: "https://spectrum.ieee.org/blossom-a-creative-handmade-approach-to-social-robotics-from-cornell-and-google", title: "IEEE Spectrum: Blossom, a creative handmade approach to social robotics from Cornell and Google (2017-08-23)", accessed: 2026-11-18}
-  - {url: "https://github.com/hrc2/blossom-public/tree/master/assembly", title: Blossom assembly files and BOM (assembly_files.zip), accessed: 2026-11-18}
-  - {url: "https://github.com/hrc2/blossom-public/wiki", title: Blossom build guide (GitHub wiki), accessed: 2026-11-18}
-  - {url: "https://news.cornell.edu/node/311226", title: "Cornell Chronicle: Soft, social robot brings coziness to home robotics (2019-05-21)", accessed: 2026-11-18}
-  - {url: "https://phys.org/news/2024-02-robot-friend-ai-accessible.html", title: "USC via Phys.org: How to build your own robot friend (2024-02-23)", accessed: 2026-11-18}
-  - {url: "https://github.com/hrc2/blossom-public/blob/master/LICENSE", title: Blossom LICENSE file, accessed: 2026-11-18}
 ---
 
 # Blossom

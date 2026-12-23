@@ -14,12 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/ros-industrial/ros2_canopen", title: "ros2_canopen README, LICENSE and package files, tests, changelog, branches and tags", accessed: 2026-11-27}
-  - {url: "https://ros-industrial.github.io/ros2_canopen/manual/rolling/", title: "ros2_canopen manual (rolling): configuration, CiA 402 driver, CAN controller setup, robot system", accessed: 2026-11-27}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-27}
-  - {url: "https://github.com/ros-industrial/ros2_canopen/issues", title: "ros2_canopen issue tracker (issues 448 and 463)", accessed: 2026-11-27}
-  - {url: "https://gitlab.com/lely_industries/lely-core", title: lely-core repository, accessed: 2026-11-27}
 ---
 
 # ros2_canopen

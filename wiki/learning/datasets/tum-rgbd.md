@@ -14,13 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://cvg.cit.tum.de/data/datasets/rgbd-dataset", title: "TUM RGB-D SLAM Dataset and Benchmark: overview and licence", accessed: 2026-11-23}
-  - {url: "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/file_formats", title: "TUM RGB-D: file formats and intrinsic calibration", accessed: 2026-11-23}
-  - {url: "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download", title: "TUM RGB-D: dataset download (sequence list and sizes)", accessed: 2026-11-23}
-  - {url: "https://cvg.cit.tum.de/data/datasets/rgbd-dataset/tools", title: "TUM RGB-D: useful tools (associate, ATE, RPE, point clouds)", accessed: 2026-11-23}
-  - {url: "https://github.com/MichaelGrupp/evo", title: "evo repository: README, LICENSE and APE/RPE options", accessed: 2026-11-23}
-  - {url: "https://pypi.org/project/rosbags/", title: "PyPI: rosbags (rosbag1 to rosbag2 converter)", accessed: 2026-11-23}
 ---
 
 # TUM RGB-D

@@ -14,13 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-23
-sources:
-  - {url: "https://github.com/UZ-SLAMLab/ORB_SLAM3", title: "ORB_SLAM3 repository: README, LICENSE, Dependencies.md, Changelog, CMakeLists.txt, build.sh, master and c++14_comp branches", accessed: 2026-11-23}
-  - {url: "https://github.com/stevenlovegrove/Pangolin/blob/master/CMakeLists.txt", title: "Pangolin CMakeLists.txt (C++17)", accessed: 2026-11-23}
-  - {url: "https://github.com/Mechazo11/ros2_orb_slam3/tree/jazzy", title: "Mechazo11/ros2_orb_slam3, jazzy branch: README and history", accessed: 2026-11-23}
-  - {url: "https://github.com/suchetanrs/ORB-SLAM3-ROS2-Docker", title: "suchetanrs/ORB-SLAM3-ROS2-Docker: README, package.xml, params and history", accessed: 2026-11-23}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling", accessed: 2026-11-23}
-  - {url: "https://packages.ubuntu.com/noble/libopencv-dev", title: "Ubuntu 24.04 package: libopencv-dev", accessed: 2026-11-23}
 ---
 
 # ORB-SLAM3

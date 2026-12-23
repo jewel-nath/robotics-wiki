@@ -14,21 +14,6 @@ agent_access: cli
 registry:
 evidence: researched
 last_verified: 2026-11-27
-sources:
-  - {url: "https://github.com/micro-ROS/micro_ros_setup", title: "micro_ros_setup README, branches, tags, configs and issues", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/hardware/", title: "micro-ROS docs: Supported hardware", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/overview/license/", title: "micro-ROS docs: License overview", accessed: 2026-11-27}
-  - {url: "https://micro.vulcanexus.org/docs/concepts/benchmarking/memo_prof/", title: "micro-ROS docs: Memory profiling", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro-ROS-Agent", title: "micro-ROS-Agent README, branches, tags and source", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/docker", title: "micro-ROS Docker images: README, agent Dockerfile and Docker Hub tags", accessed: 2026-11-27}
-  - {url: "https://micro-xrce-dds.docs.eprosima.com/en/latest/agent.html", title: "Micro XRCE-DDS docs: Agent", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/rmw_microxrcedds/tree/jazzy", title: "rmw_microxrcedds README (jazzy branch)", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_platformio", title: "micro_ros_platformio README, metas and platform code", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_arduino", title: "micro_ros_arduino README, tags and examples", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_espidf_component/tree/jazzy", title: "micro_ros_espidf_component README and examples (jazzy branch), ESP Component Registry versions", accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_stm32cubemx_utils", title: micro_ros_stm32cubemx_utils README, accessed: 2026-11-27}
-  - {url: "https://github.com/micro-ROS/micro_ros_zephyr_module", title: "micro_ros_zephyr_module README, Kconfig and prj.conf", accessed: 2026-11-27}
-  - {url: "https://github.com/ros/rosdistro", title: "rosdistro distribution files (humble, jazzy, kilted, lyrical)", accessed: 2026-11-27}
 ---
 
 # micro-ROS

@@ -5,6 +5,7 @@ summary: Aldebaran's 58 cm, 25-DoF humanoid (NAO V6 since 2018), for years the R
 tags: [humanoid, small-humanoid, robocup, spl, education, hri, naoqi, ros2, aldebaran, softbank-robotics]
 category: humanoid
 tier: B
+drive: [legs]
 openness: software-only
 maker: Aldebaran (SoftBank Robotics 2015–2022; Maxtronics since 2025)
 year: 2008
@@ -18,17 +19,6 @@ maturity: {last_commit: 2026-06-22, stars: 21, active: true}
 use_cases: [education, research, competition]
 evidence: researched
 last_verified: 2026-11-18
-sources:
-  - {url: "https://www.robotlab.com/store/nao-v6-standard-edition/", title: "RobotLAB: NAO V6 Standard Edition", accessed: 2026-11-18}
-  - {url: "http://doc.aldebaran.com/2-8/family/nao_technical/motors_naov6.html", title: "Aldebaran NAO V6 developer guide: motors", accessed: 2026-11-18}
-  - {url: "https://en.wikipedia.org/wiki/Nao_(robot)", title: "Wikipedia: Nao (robot)", accessed: 2026-11-18}
-  - {url: "https://www.therobotreport.com/maxvision-buys-core-robot-assets-including-nao-pepper-aldebaran/", title: "The Robot Report: Maxvision buys core robot assets, including NAO and Pepper, from Aldebaran (2025-07-19)", accessed: 2026-11-18}
-  - {url: "https://maxtronics.com/en/nao", title: "Maxtronics: NAO6 support center", accessed: 2026-11-18}
-  - {url: "https://github.com/ros-naoqi/naoqi_driver2", title: naoqi_driver2 README and changelog, accessed: 2026-11-18}
-  - {url: "https://github.com/ros-sports/nao_lola", title: nao_lola README, accessed: 2026-11-18}
-  - {url: "https://github.com/ros-naoqi/nao_robot", title: ros-naoqi nao_robot repository, accessed: 2026-11-18}
-  - {url: "https://lists.robocup.org/archives/list/robocup-nao@lists.robocup.org/thread/UKXU72T3LDRS256SOYCASVTVHTGWBNSC/", title: "RoboCup-nao mailing list: Newsletter 1, new RoboCup soccer league (2025-10-07)", accessed: 2026-11-18}
-  - {url: "https://spl.robocup.org/?p=3962", title: "RoboCup SPL: Robot Pricing 2024", accessed: 2026-11-18}
 ---
 
 # NAO

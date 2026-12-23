@@ -2,7 +2,8 @@
 type: tool
 name: Rerun
 summary: Open-source SDK and viewer for multimodal robot data; log images, point clouds, transforms and time series from Python, Rust or C++, save .rrd recordings, and browse MCAP bags and LeRobot datasets.
-tags: [visualization, logging, sdk, rrd, mcap, lerobot, multimodal, datasets, python, rust, cpp]
+tags: [lerobot, visualization, python]
+keywords: [logging, sdk, rrd, mcap, multimodal, datasets, rust, cpp]
 kind: tool
 area: ros2
 support: documented

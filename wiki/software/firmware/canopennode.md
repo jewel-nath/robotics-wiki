@@ -2,7 +2,8 @@
 type: tool
 name: CANopenNode
 summary: Apache-2.0 CANopen protocol stack in C for microcontrollers and Linux (CiA 301 with LSS, gateway and safety objects), with CANopenEditor for the object dictionary and EDS file; for making your own board a CANopen joint, sensor or I/O node.
-tags: [canopen, can, cia301, object-dictionary, eds, canopeneditor, canopenlinux, stm32, zephyr, firmware]
+tags: [can-bus, rtos, stm32]
+keywords: [canopen, can, cia301, object-dictionary, eds, canopeneditor, canopenlinux, zephyr, firmware]
 kind: library
 area: firmware
 support:

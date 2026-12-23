@@ -2,7 +2,8 @@
 type: robot
 name: Agility Robotics Cassie
 summary: Agility Robotics' 2017 research biped with spring legs and no torso or arms, the platform behind much bipedal reinforcement-learning work; no longer supported, with maker-supplied MIT MuJoCo model and open simulation library.
-tags: [biped, cassie, agility-robotics, discontinued, reinforcement-learning, mujoco, spring-legs, udp]
+tags: [discontinued, mujoco]
+keywords: [biped, cassie, agility-robotics, reinforcement-learning, spring-legs, udp]
 types: [other-walker]
 tier: B
 drive: [legs]

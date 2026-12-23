@@ -2,7 +2,8 @@
 type: part
 name: Small DC motor drivers (DRV8833, TB6612FNG, L298N, BTS7960)
 summary: The H-bridge boards between a microcontroller and brushed motors, from 1 A at $5 to 40 A class; take a DRV8833 or TB6612FNG for small wheels and leave the old L298N, which burns about 2 V, on the shelf.
-tags: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, pololu, pwm, gear-motor]
+tags: []
+keywords: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, pololu, pwm, gear-motor]
 kind: dc-driver
 maker: [texas-instruments, toshiba, stmicroelectronics, infineon]
 model: DRV8833, TB6612FNG, L298N, BTS7960

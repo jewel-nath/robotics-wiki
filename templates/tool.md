@@ -2,7 +2,8 @@
 type: tool
 name:
 summary:
-tags: []
+tags: []           # at most 6, the most useful first: the words under tags in tools/words.yaml
+keywords: []       # every other word somebody may search for: models, makers, chips, other names
 kind:              # tool | library | framework | policy | model | dataset
 area:              # cad | pcb | sim | ros2 | firmware | perception | nav | manip | control | learning | video | docs
 support:           # first-class | documented (tools only)

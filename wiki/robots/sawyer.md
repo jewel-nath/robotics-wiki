@@ -2,7 +2,8 @@
 type: robot
 name: Sawyer
 summary: Rethink Robotics' single-arm 7-DoF collaborative robot (2015, $29,000) with series elastic actuators; discontinued, but still the simulated arm in Meta-World and a stock robot in robosuite and MuJoCo Menagerie.
-tags: [cobot, 7-dof, series-elastic-actuator, intera, ros1, rethink-robotics, discontinued, meta-world, robosuite]
+tags: [discontinued, torque-control, ros1, mujoco]
+keywords: [cobot, 7-dof, series-elastic-actuator, intera, rethink-robotics, meta-world, robosuite]
 types: [robot-arm]
 tier: B
 openness: software-only

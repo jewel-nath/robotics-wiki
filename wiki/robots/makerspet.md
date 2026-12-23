@@ -2,7 +2,8 @@
 type: robot
 name: Makerspet Mini, Loki, Fido and Snoopy
 summary: Round two-wheeled ROS 2 robots on the open Kaia.ai platform, 124 to 300 mm across, where an ESP32 streams raw lidar bytes over WiFi and a PC does the rest; only the Mini is still kept up, as a kit of up to $150.
-tags: [kaia-ai, esp32, micro-ros, wifi, lidar, ld14p, n20, differential-drive, ros2, nav2, cartographer, kit, education]
+tags: [ros2, low-cost, nav2, beginner-friendly, slam, micro-ros]
+keywords: [kaia-ai, esp32, wifi, lidar, ld14p, n20, differential-drive, cartographer, kit, education]
 types: [mobile-robot]
 tier: B
 drive: [differential]

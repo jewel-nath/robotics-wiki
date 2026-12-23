@@ -2,7 +2,8 @@
 type: tool
 name: Isaac GR00T
 summary: NVIDIA's open vision-language-action model for humanoids and arms; N1.7 (3B, Cosmos-Reason2 backbone, flow-matching action head) has Apache-2.0 code and weights under the NVIDIA Open Model License, which allows commercial use, while N1.5 and N1.6 weights are non-commercial. Fine-tunes on 40 GB GPUs, runs on 16 GB GPUs and Jetson AGX Thor or Orin with TensorRT; also in LeRobot.
-tags: [gr00t, groot, isaac-gr00t, nvidia, vla, vision-language-action, foundation-model, humanoid, cross-embodiment, flow-matching, cosmos-reason, lerobot, tensorrt, jetson-thor, jetson-orin, unitree-g1, so-101, fine-tuning]
+tags: [vla, lerobot, so-101, edge-ai, jetson]
+keywords: [gr00t, groot, isaac-gr00t, nvidia, vision-language-action, foundation-model, humanoid, cross-embodiment, flow-matching, cosmos-reason, tensorrt, jetson-thor, jetson-orin, unitree-g1, fine-tuning]
 kind: model
 area: learning
 support:

@@ -2,7 +2,8 @@
 type: tool
 name: image_pipeline
 summary: The standard ROS 2 packages between a camera driver and vision code (camera_calibration, image_proc, stereo_image_proc, depth_image_proc, image_view and more); released for Humble to Rolling, 5.0.13 on Jazzy, and used with image_transport and camera_info_manager from image_common.
-tags: [ros2, camera, image-pipeline, camera-calibration, image-proc, rectify, debayer, stereo-image-proc, depth-image-proc, point-cloud, image-view, image-transport, camera-info, camera-info-manager]
+tags: [ros2, depth-vision, point-cloud, calibration]
+keywords: [camera, image-pipeline, camera-calibration, image-proc, rectify, debayer, stereo-image-proc, depth-image-proc, image-view, image-transport, camera-info, camera-info-manager]
 kind: library
 area: perception
 support:

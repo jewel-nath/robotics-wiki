@@ -2,7 +2,8 @@
 type: tool
 name: Genesis
 summary: GPU-parallel multi-physics simulator with a Python API for robot learning (now called Genesis World); loads URDF, MJCF and USD and steps thousands of environments on CUDA, ROCm, Metal or CPU.
-tags: [simulator, gpu, physics, reinforcement-learning, parallel-environments, multi-physics, urdf, mjcf, usd, python]
+tags: [robot-models, nvidia-gpu, python]
+keywords: [simulator, gpu, physics, reinforcement-learning, parallel-environments, multi-physics, urdf, mjcf, usd]
 kind: library
 area: sim
 support: documented

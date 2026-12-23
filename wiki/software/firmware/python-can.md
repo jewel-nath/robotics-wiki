@@ -2,7 +2,8 @@
 type: tool
 name: python-can
 summary: The standard Python CAN library; one Bus API over SocketCAN, slcan, candleLight (gs_usb), PCAN, Kvaser, Vector and other adapters, with listeners, log files and replay; the quick way to test a CAN device before writing a ROS 2 driver.
-tags: [can, python, python-can, socketcan, slcan, gs-usb, pcan, can-fd, logging, cantools]
+tags: [can-bus, python]
+keywords: [can, python-can, socketcan, slcan, gs-usb, pcan, can-fd, logging, cantools]
 kind: library
 area: firmware
 support:

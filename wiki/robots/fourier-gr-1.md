@@ -2,7 +2,8 @@
 type: robot
 name: Fourier GR-1 and GR-2
 summary: Full-size 1.65 m humanoid from Fourier with 32 FSA joints of up to 230 N·m and optional dexterous hands; the reference body for NVIDIA's GR00T N1, with GPL-3.0 URDFs and an MIT client SDK, but no public price.
-tags: [humanoid, fourier, gr-1, gr-2, fsa, dexterous-hand, gr00t, robosuite, urdf, commercial]
+tags: [ready-made, vla]
+keywords: [humanoid, fourier, gr-1, gr-2, fsa, dexterous-hand, gr00t, robosuite, urdf, commercial]
 types: [humanoid]
 tier: B
 drive: [legs]

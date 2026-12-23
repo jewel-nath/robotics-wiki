@@ -2,7 +2,8 @@
 type: tool
 name: ros2_canopen
 summary: ROS-Industrial's CANopen stack for ROS 2 on top of Lely CANopen; a master, proxy and CiA 402 drivers configured from a bus.yml with EDS/DCF files, and ros2_control system interfaces for CiA 402 motor drives; binaries for Humble, Jazzy, Kilted, Lyrical and Rolling.
-tags: [ros2, canopen, cia402, ros2-control, lely, eds, dcf, motor-drive, socketcan, ros-industrial]
+tags: [ros2-control, can-bus, ros2]
+keywords: [canopen, cia402, lely, eds, dcf, motor-drive, socketcan, ros-industrial]
 kind: library
 area: firmware
 support:

@@ -2,7 +2,8 @@
 type: robot
 name: Robonine parallel gripper for SO-ARM100 and SO-ARM101
 summary: Printed parallel-jaw gripper that replaces the SO-101's swinging jaw, one STS3215 servo driving two racks for an 84 mm stroke; about $50 in parts, permissively licensed, strong enough to crack its own clamps and heavy enough to cost the arm payload.
-tags: [gripper, parallel-jaw, rack-and-pinion, feetech, sts3215, so-101, so-100, 3d-printed, low-cost, end-effector]
+tags: [so-101, low-cost, 3d-printed]
+keywords: [gripper, parallel-jaw, rack-and-pinion, feetech, sts3215, so-100, end-effector]
 types: [hand-gripper]
 tier: B
 openness: full

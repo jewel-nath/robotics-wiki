@@ -2,7 +2,8 @@
 type: ai-design
 name:              # the job, for example "Make a circuit board with AI"
 summary:
-tags: []
+tags: []           # at most 6, the most useful first: the words under tags in tools/words.yaml
+keywords: []       # every other word somebody may search for: models, makers, chips, other names
 job:               # circuit-board | 3d-model | 2d-drawing | simulation | firmware
 answer:            # the best way today, in one line, with its condition
 ways:              # how many ways the page compares

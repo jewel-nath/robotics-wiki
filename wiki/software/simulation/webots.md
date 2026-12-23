@@ -2,7 +2,8 @@
 type: tool
 name: Webots
 summary: Apache-2.0 desktop robot simulator from Cyberbotics, with ready robot models, controllers in Python or C/C++, and official ROS 2 packages (webots_ros2) released from Humble to Lyrical.
-tags: [simulator, webots, cyberbotics, webots-ros2, wbt, proto, controllers, education, ros2, headless]
+tags: [ros2, python]
+keywords: [simulator, webots, cyberbotics, webots-ros2, wbt, proto, controllers, education, headless]
 kind: tool
 area: sim
 support: documented

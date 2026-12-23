@@ -2,7 +2,8 @@
 type: robot
 name: TurtleBot (1, 2 and 4)
 summary: The ROS reference robot line other than TurtleBot3; TurtleBot 1 (iRobot Create, 2010), TurtleBot 2 (Kobuki base, 2012) and the current TurtleBot 4 (iRobot Create 3 base, Clearpath, 2022), the stock ROS 2 robot for learning SLAM and Nav2.
-tags: [ros2, differential-drive, create3, kobuki, raspberry-pi, lidar, oak-d, nav2, slam, clearpath, education]
+tags: [ros2, nav2, slam, raspberry-pi, lidar, depth-vision]
+keywords: [differential-drive, create3, kobuki, oak-d, clearpath, education]
 types: [mobile-robot]
 tier: B
 drive: [differential]

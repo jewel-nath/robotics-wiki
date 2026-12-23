@@ -2,7 +2,8 @@
 type: tool
 name: TensorRT
 summary: NVIDIA's inference optimiser and runtime that turns a trained network (usually ONNX) into a GPU-specific engine, the standard way to run detectors, pose models and VLAs fast on Jetson; the GitHub repo (parser, plugins, samples, trtexec source, tools) is Apache-2.0 but the core libraries are proprietary under NVIDIA's SDK licence. 11.5 on x86-64; JetPack 6.2 ships 10.3 and JetPack 7.2.2 ships 11.4.1.
-tags: [tensorrt, nvidia, inference, onnx, trtexec, fp16, int8, fp8, quantization, engine, jetson, jetpack, thor, orin, dla, polygraphy, isaac-ros, deployment, edge-ai]
+tags: [vla, ros2, edge-ai, nvidia-gpu, jetson]
+keywords: [tensorrt, nvidia, inference, onnx, trtexec, fp16, int8, fp8, quantization, engine, jetpack, thor, orin, dla, polygraphy, isaac-ros, deployment]
 kind: library
 area: learning
 support:

@@ -2,7 +2,8 @@
 type: tool
 name: ACT (Action Chunking with Transformers)
 summary: The imitation-learning policy from the ALOHA paper - a small transformer that predicts the next chunk of joint targets from camera images and joint positions, trained from about 50 demonstrations on one GPU; the usual first policy for low-cost arms, run today through LeRobot because the original MIT repo has had no commit since January 2024.
-tags: [act, action-chunking, aloha, imitation-learning, behaviour-cloning, transformer, cvae, temporal-ensembling, lerobot, so-101, koch, bimanual, low-cost-arm]
+tags: [action-policy, lerobot, so-101, bimanual, leader-follower]
+keywords: [act, action-chunking, aloha, imitation-learning, behaviour-cloning, transformer, cvae, temporal-ensembling, koch, low-cost-arm]
 kind: policy
 area: learning
 support:

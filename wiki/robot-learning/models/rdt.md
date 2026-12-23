@@ -2,7 +2,8 @@
 type: tool
 name: RDT (RDT-1B and RDT2)
 summary: Tsinghua's Robotics Diffusion Transformer family for bimanual manipulation; RDT-1B (2024, MIT code, weights and data) is a 1B diffusion policy fine-tuned per robot, and RDT2 (2025, Apache-2.0) is a Qwen2.5-VL-7B VLA trained on UMI data that runs zero-shot only on matching UMI hardware. Research code, no releases, issues mostly unanswered.
-tags: [rdt, rdt-1b, rdt-170m, rdt2, robotics-diffusion-transformer, diffusion-policy, flow-matching, vla, bimanual, aloha, umi, qwen2.5-vl, siglip, t5, tsinghua]
+tags: [vla, action-policy, bimanual]
+keywords: [rdt, rdt-1b, rdt-170m, rdt2, robotics-diffusion-transformer, diffusion-policy, flow-matching, aloha, umi, qwen2.5-vl, siglip, t5, tsinghua]
 kind: model
 area: learning
 support:

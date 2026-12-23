@@ -2,7 +2,8 @@
 type: robot
 name: PAL Robotics TALOS
 summary: PAL Robotics' 1.75 m, 32-DoF research humanoid with joint torque sensing and 2 kHz EtherCAT control, used in European labs for whole-body and multi-contact control; official Apache-2.0 ROS 2 packages and a MuJoCo Menagerie model; price on request, reported near €1 million in 2017.
-tags: [humanoid, torque-control, ethercat, ros2, ros2-control, gazebo, mujoco, pal-robotics, research]
+tags: [ros2, whole-body-control, torque-control, mujoco, gazebo, ros2-control]
+keywords: [humanoid, ethercat, pal-robotics, research]
 types: [humanoid]
 tier: B
 drive: [legs]

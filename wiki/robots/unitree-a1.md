@@ -2,7 +2,8 @@
 type: robot
 name: Unitree A1, Aliengo and Laikago
 summary: Unitree's early quadrupeds; the 12 kg A1 was the legged-RL workhorse of the legged_gym era. The A1 and Laikago are no longer on Unitree's shop, but their URDFs, a legacy SDK and MuJoCo, Isaac Gym and Isaac Lab models remain.
-tags: [quadruped, unitree, a1, aliengo, laikago, legged-gym, isaac-lab, mujoco, rma, commercial, discontinued]
+tags: [discontinued, ready-made, isaac-sim, mujoco]
+keywords: [quadruped, unitree, a1, aliengo, laikago, legged-gym, isaac-lab, rma, commercial]
 types: [robot-dog]
 tier: B
 drive: [legs]

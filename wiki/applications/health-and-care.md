@@ -2,7 +2,8 @@
 type: application
 name: Health and care
 summary: Robots, AI and IoT for dengue, TB, newborn and maternal deaths, malnutrition, crowded wards, unsafe dispensing, disability and ageing - what exists, what failed, the gaps, and project ideas in three budget tiers, framed as screening and alerting aids that need clinical validation.
-tags: [health, healthcare, dengue, aedes, tuberculosis, microscopy, newborn, jaundice, hypothermia, maternal-health, malnutrition, hospital, pharmacy, disability, prosthetics, assistive, elderly, fall-detection, bangladesh, showcase]
+tags: [bangladesh]
+keywords: [health, healthcare, dengue, aedes, tuberculosis, microscopy, newborn, jaundice, hypothermia, maternal-health, malnutrition, hospital, pharmacy, disability, prosthetics, assistive, elderly, fall-detection, showcase]
 scope: Clinics, hospitals, public health, disability and elderly care, with Bangladesh's numbers first; ideas are screening and alerting aids, never treatment, and need a clinical partner and approval before use on patients; disaster rescue is on the defense page.
 segments: [dengue-and-vectors, tuberculosis, malaria, newborn-care, maternal-health, malnutrition, hospital-wards, dispensing, disability-aids, prosthetics, elderly-care]
 counts: {products: 20, projects: 14, ideas: 14}

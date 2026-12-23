@@ -2,7 +2,8 @@
 type: robot
 name: Sesame
 summary: A palm-sized ESP32 quadruped with eight MG90S servos and an OLED face, printed in PLA and built for about USD 50 to 60 in parts, a popular first walking robot.
-tags: [quadruped, esp32, mg90s, hobby-servo, oled-face, 3d-printed, arduino, wifi, beginner]
+tags: [faces-screens, low-cost, 3d-printed, beginner-friendly, esp32, arduino]
+keywords: [quadruped, mg90s, hobby-servo, oled-face, wifi, beginner, companion]
 types: [robot-dog, companion]
 tier: A
 drive: [legs]
@@ -16,7 +17,7 @@ stack: {actuators: [pwm-servo, "8x MG90S 180-degree metal-gear micro servos (PWM
 cost: {type: bom, usd: 60, as_of: 2026-11-17, source: https://github.com/dorianborian/sesame-robot}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-11-08, stars: 5086, active: true}
-use_cases: [hobby, education, companion]
+use_cases: [hobby, education, hri]
 evidence: researched
 last_verified: 2026-11-17
 ---

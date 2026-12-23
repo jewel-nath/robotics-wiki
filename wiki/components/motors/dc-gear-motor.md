@@ -2,7 +2,8 @@
 type: part
 name: Small DC gear motors (TT, N20, 37 mm)
 summary: Brushed motors with a gearbox, from the $3 yellow TT to the $16-60 37 mm motor with an encoder; the wheels of most teaching robots, enough for about 1, 2 and 6 kg, driven by an H-bridge and a PID loop on a microcontroller.
-tags: [gear-motor, tt-motor, n20, jgb37-520, 37d, micro-metal-gearmotor, brushed, encoder, hall, pololu, dfrobot, education, mobile-base]
+tags: [beginner-friendly]
+keywords: [gear-motor, tt-motor, n20, jgb37-520, 37d, micro-metal-gearmotor, brushed, encoder, hall, pololu, dfrobot, education, mobile-base]
 kind: gear-motor
 maker:
 model: TT, N20 and 37 mm sizes

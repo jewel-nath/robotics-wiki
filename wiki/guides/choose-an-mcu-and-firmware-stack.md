@@ -2,7 +2,8 @@
 type: guide
 name: Choose an MCU and firmware stack
 summary: Which microcontroller, firmware stack and ROS 2 link should run a robot's low-level loop - no MCU (a USB adapter to smart servos or CAN drives), ESP32-S3, RP2040, Teensy 4.1, STM32 Nucleo, Arduino Mega or OpenCR; Arduino, ESP-IDF, the vendor SDKs, Zephyr or FreeRTOS; micro-ROS, a framed serial link into ros2_control, CAN and CANopen, or an autopilot's bridge.
-tags: [mcu, firmware, microcontroller, micro-ros, ros2-control, serial, can, canopen, esp32-s3, esp32, rp2040, teensy, stm32, arduino, esp-idf, zephyr, freertos, platformio, px4, ardupilot]
+tags: [micro-ros, can-bus, rtos, ros2, esp32, stm32]
+keywords: [mcu, firmware, microcontroller, ros2-control, serial, can, canopen, esp32-s3, rp2040, teensy, arduino, esp-idf, zephyr, freertos, platformio, px4, ardupilot]
 question: Which microcontroller and firmware stack should run my robot's low-level loop, and how should it talk to ROS 2?
 options: [espressif-esp32-s3, raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560, robotis-opencr, arduino, esp-idf, zephyr, freertos, platformio, micro-ros, ros2-canopen, canopennode, px4, ardupilot]
 recommendation: "No MCU when smart serial-bus servos or CAN drives reach the computer through a USB adapter (ros2_control on the computer); otherwise an ESP32-S3 on ESP-IDF with micro-ROS on Jazzy, over USB or Wi-Fi, for a small base or servo robot; a Teensy 4.1 or STM32 Nucleo with a framed serial or CAN link into ros2_control for fast loops, many encoders or CAN joints; PX4 or ArduPilot on a flight controller for drones and outdoor rovers."

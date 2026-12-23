@@ -2,7 +2,8 @@
 type: robot
 name: LeKiwi
 summary: LeRobot's low-cost mobile manipulator, one SO-101 arm on a printed base with three omni wheels and a Raspberry Pi 5, about $482 in parts with its leader arm. A person or a learned policy drives it; it has no lidar, IMU or odometry of its own.
-tags: [lerobot, omni-wheels, kiwi-drive, holonomic, feetech, sts3215, so-101, so-100, raspberry-pi-5, 3d-printed, low-cost, dynamixel, nav2]
+tags: [so-101, ros2, lerobot, low-cost, 3d-printed, leader-follower]
+keywords: [omni-wheels, kiwi-drive, holonomic, feetech, sts3215, so-100, raspberry-pi-5, dynamixel, nav2]
 types: [mobile-manipulator]
 tier: A
 drive: [omni]

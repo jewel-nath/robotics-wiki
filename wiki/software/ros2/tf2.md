@@ -2,7 +2,8 @@
 type: tool
 name: tf2
 summary: The ROS 2 library that keeps every coordinate frame of a robot in one tree of transforms, buffered over time, so any node can ask where a sensor, wheel or gripper was relative to any other frame at a given moment.
-tags: [ros2, tf2, transforms, coordinate-frames, rep-103, rep-105, static-transform-publisher, view-frames, tf2-echo, message-filter]
+tags: [ros2]
+keywords: [tf2, transforms, coordinate-frames, rep-103, rep-105, static-transform-publisher, view-frames, tf2-echo, message-filter]
 kind: library
 area: ros2
 support:

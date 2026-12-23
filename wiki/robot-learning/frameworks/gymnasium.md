@@ -2,7 +2,8 @@
 type: tool
 name: Gymnasium
 summary: The Farama Foundation's maintained successor to OpenAI Gym - the standard Python API between RL environments and learning code, plus reference tasks such as the MuJoCo set (v5); MIT. Its 0.26/1.x API (reset returning info, step returning terminated and truncated, next-step vector autoreset) breaks old Gym code.
-tags: [gymnasium, gym, openai-gym, farama, reinforcement-learning, environment-api, mujoco, vector-env, shimmy, gymnasium-robotics]
+tags: [mujoco, python]
+keywords: [gymnasium, gym, openai-gym, farama, reinforcement-learning, environment-api, vector-env, shimmy, gymnasium-robotics]
 kind: library
 area: learning
 support:

@@ -2,7 +2,8 @@
 type: robot
 name: XLeRobot
 summary: Low-cost two-armed household robot with two SO-101 arms and a two-servo head on an IKEA cart, on three omni wheels (0.3) or two driven wheels (0.4), powered by a portable power station and run through LeRobot, for about $660 in parts.
-tags: [mobile-manipulator, bimanual, ikea-raskog, so-101, lekiwi, omni-wheels, differential-drive, mecanum, feetech, sts3215, odrive, hub-motor, lerobot, low-cost, household]
+tags: [so-101, bimanual, ros2, lerobot, low-cost]
+keywords: [mobile-manipulator, ikea-raskog, lekiwi, omni-wheels, differential-drive, mecanum, feetech, sts3215, odrive, hub-motor, household]
 types: [mobile-manipulator]
 tier: A
 drive: [differential, omni, mecanum]

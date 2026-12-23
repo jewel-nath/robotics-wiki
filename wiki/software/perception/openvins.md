@@ -2,7 +2,8 @@
 type: tool
 name: OpenVINS
 summary: The University of Delaware RPNG lab's MSCKF visual-inertial estimator (mono, stereo, multi-camera) with online calibration and evaluation tools; GPL-3.0-or-later, builds for ROS 1 and ROS 2 from source, with no rosdistro release.
-tags: [openvins, open-vins, msckf, ekf, visual-inertial-odometry, vio, stereo, imu, kalibr, ov-msckf, ov-eval, gpl]
+tags: [slam, ros2, depth-vision, sensor-fusion, calibration, ros1]
+keywords: [openvins, open-vins, msckf, ekf, visual-inertial-odometry, vio, stereo, imu, kalibr, ov-msckf, ov-eval, gpl]
 kind: library
 area: perception
 support:

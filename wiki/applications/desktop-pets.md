@@ -2,7 +2,8 @@
 type: application
 name: Desktop pets and focus companions
 summary: Screen-face desk pets, small companion robots, ESP32 LLM voice assistants and focus gadgets (pomodoro timers, time trackers, task displays) - what exists, why most companion robots died, the gaps, and ESP-MiniPet project ideas in three budget tiers, with Bangladesh parts prices.
-tags: [desktop-pet, companion-robot, esp32, esp32-s3, xiaozhi, llm, voice-assistant, pomodoro, time-tracking, task-list, productivity, focus, round-display, tamagotchi, freelancer, student, bangladesh, showcase]
+tags: [voice, esp32, bangladesh, faces-screens]
+keywords: [desktop-pet, companion-robot, esp32-s3, xiaozhi, llm, voice-assistant, pomodoro, time-tracking, task-list, productivity, focus, round-display, tamagotchi, freelancer, student, showcase]
 scope: Desktop and pocket companion devices - screen-face pets, desk robots, ESP32 LLM voice assistants and focus gadgets - with Bangladesh's numbers first; education robots get their own page; children's AI toys appear only for their safety lessons; ideas are focus aids, never mental-health or medical devices.
 segments: [desk-robots, screen-pets, keyring-and-car-pets, llm-voice, pomodoro, time-tracking, task-displays, study-and-freelance]
 counts: {products: 29, projects: 22, ideas: 10}

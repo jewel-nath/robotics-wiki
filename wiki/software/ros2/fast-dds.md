@@ -2,7 +2,8 @@
 type: tool
 name: Fast DDS
 summary: eProsima's open-source DDS library (formerly Fast-RTPS) and, as rmw_fastrtps_cpp, the default ROS 2 middleware in Jazzy and Lyrical; works untouched on one machine, needs tuning for Docker, Wi-Fi and large data.
-tags: [ros2, middleware, rmw, dds, rtps, fast-rtps, rmw-fastrtps, discovery-server, shared-memory, eprosima]
+tags: [middleware, ros2]
+keywords: [rmw, dds, rtps, fast-rtps, rmw-fastrtps, discovery-server, shared-memory, eprosima]
 kind: library
 area: ros2
 support:

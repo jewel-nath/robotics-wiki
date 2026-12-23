@@ -2,7 +2,8 @@
 type: tool
 name: KISS-ICP
 summary: MIT-licensed 3D lidar odometry from the University of Bonn that works with few parameters; a pip package plus a ROS 2 node built from source (no rosdistro release). Odometry only, so pair it with a mapping back end.
-tags: [lidar-odometry, 3d-lidar, icp, point-cloud, deskewing, odometry, python, pip, ros2, prbonn, baseline]
+tags: [slam, ros2, lidar, point-cloud, sensor-fusion, python]
+keywords: [lidar-odometry, 3d-lidar, icp, deskewing, odometry, pip, prbonn, baseline]
 kind: library
 area: perception
 support:

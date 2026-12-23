@@ -2,7 +2,8 @@
 type: application
 name: Disaster, climate and water
 summary: Robots, AI and IoT for flash floods, lightning, cyclones, fires, unsafe buildings, heat, arsenic and salty water, landslides, river erosion, clogged drains and septic-tank deaths - what exists, what failed, the gaps, and project ideas in three budget tiers.
-tags: [disaster, climate, flood, flash-flood, lightning, cyclone, fire, building-safety, earthquake, heatwave, arsenic, salinity, landslide, erosion, drainage, sanitation, river-plastic, bangladesh, lora, esp32, showcase]
+tags: [esp32, bangladesh, iot]
+keywords: [disaster, climate, flood, flash-flood, lightning, cyclone, fire, building-safety, earthquake, heatwave, arsenic, salinity, landslide, erosion, drainage, sanitation, river-plastic, lora, showcase]
 scope: Natural and urban hazards and drinking water, with Bangladesh's numbers first; searching collapsed buildings is on the defense page, and hazard ideas are tested only with safe sources and models.
 segments: [flash-floods, river-floods, lightning, cyclones, fires, building-safety, heat, drinking-water, landslides, river-erosion, drainage, sanitation-work, river-plastic]
 counts: {products: 21, projects: 12, ideas: 13}

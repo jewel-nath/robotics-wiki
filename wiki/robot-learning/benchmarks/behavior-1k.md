@@ -2,7 +2,8 @@
 type: tool
 name: BEHAVIOR-1K (with OmniGibson)
 summary: Stanford's benchmark of 1,000 household activities in 50 house-scale scenes, simulated in its own OmniGibson on NVIDIA Isaac Sim, with a yearly challenge on 100 long tasks for a bimanual mobile robot; code MIT, but the scene and object bundle is encrypted and for non-commercial academic research only. Needs an RTX GPU with 8 GB or more.
-tags: [behavior-1k, omnigibson, benchmark, simulation, household, mobile-manipulation, bimanual, isaac-sim, omniverse, bddl, long-horizon, challenge, lerobot, non-commercial-data]
+tags: [isaac-sim, benchmark, lerobot, non-commercial, bimanual, nvidia-gpu]
+keywords: [behavior-1k, omnigibson, simulation, household, mobile-manipulation, omniverse, bddl, long-horizon, challenge, non-commercial-data]
 kind: framework
 area: learning
 support:

@@ -2,7 +2,8 @@
 type: robot
 name: Google Robot (Everyday Robots mobile manipulator)
 summary: One-armed wheeled mobile manipulator from Alphabet's Everyday Robots that collected the RT-1 data behind RT-1, RT-2 and SayCan; never sold and retired with the unit in 2023, it lives on as a MuJoCo Menagerie model, a SimplerEnv benchmark robot and the fractal dataset in Open X-Embodiment.
-tags: [mobile-manipulator, everyday-robots, google, rt-1, rt-2, saycan, vla, simplerenv, open-x-embodiment, mujoco, discontinued]
+tags: [discontinued, vla, mujoco]
+keywords: [mobile-manipulator, everyday-robots, google, rt-1, rt-2, saycan, simplerenv, open-x-embodiment]
 types: [mobile-manipulator]
 tier: B
 openness: closed-reference

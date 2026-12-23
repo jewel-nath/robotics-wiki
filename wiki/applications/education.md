@@ -2,7 +2,8 @@
 type: application
 name: Education, learning boards and kits
 summary: Boards, kits and small robots that teach electronics, programming and robotics - from the micro:bit and ESP32 boards with a screen to open robots under $500 - with what studies found about learning with robots, why labs full of devices stay unused, prices and shops in Bangladesh, and project ideas in three budget tiers.
-tags: [education, stem, learning-kit, school, university, micro-bit, esp32, esp32-s3, unihiker, cyberpi, lego-spike, xrp, otto, open-hardware, physical-ai, teacher-training, robot-olympiad, wro, bangladesh, showcase]
+tags: [esp32, bangladesh, beginner-friendly]
+keywords: [education, stem, learning-kit, school, university, micro-bit, esp32-s3, unihiker, cyberpi, lego-spike, xrp, otto, open-hardware, physical-ai, teacher-training, robot-olympiad, wro, showcase]
 scope: Boards, kits and small robots for learning electronics, code and robotics at school, university or home, with Bangladesh's numbers first; toys for small children, plain programming courses and large research robots are out; desk pets have their own page.
 segments: [school-boards, boards-with-a-screen, game-handhelds, robot-kits, open-robots, physical-ai-kits, competitions]
 counts: {products: 22, projects: 14, ideas: 11}

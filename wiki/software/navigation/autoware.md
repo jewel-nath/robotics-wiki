@@ -2,7 +2,8 @@
 type: tool
 name: Autoware
 summary: The Autoware Foundation's Apache-2.0 self-driving stack on ROS 2 for cars, shuttles and delivery vehicles; 2.1.0 supports Humble and Jazzy, installs from source with Ansible or as Docker images, and only Autoware Core has apt packages. Far too heavy for a small indoor robot, where Nav2 fits.
-tags: [self-driving, autonomous-vehicle, ros2, lanelet2, ndt, point-cloud-map, planning, perception, cuda, tensorrt, docker, ansible]
+tags: [ros2, edge-ai, nvidia-gpu, docker]
+keywords: [self-driving, autonomous-vehicle, lanelet2, ndt, point-cloud-map, planning, perception, cuda, tensorrt, ansible]
 kind: framework
 area: nav
 support:

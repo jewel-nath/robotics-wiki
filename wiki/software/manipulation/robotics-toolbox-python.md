@@ -2,7 +2,8 @@
 type: tool
 name: Robotics Toolbox for Python
 summary: MIT-licensed Python library by Peter Corke and Jesse Haviland for arm kinematics, Jacobians, IK, dynamics and trajectories, plus mobile-robot planning and estimation, with about 50 bundled robot models and the Swift browser visualiser; for teaching and prototyping, with no ROS 2 interface. Active again since mid-2026 after two quiet years.
-tags: [robotics-toolbox, python, kinematics, jacobian, inverse-kinematics, dynamics, rne, trajectory, dh-parameters, ets, urdf, swift, education, prototyping, peter-corke]
+tags: [kinematics, robot-models, python, beginner-friendly]
+keywords: [robotics-toolbox, jacobian, inverse-kinematics, dynamics, rne, trajectory, dh-parameters, ets, urdf, swift, education, prototyping, peter-corke]
 kind: library
 area: manip
 support:

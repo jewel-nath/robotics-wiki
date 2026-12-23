@@ -2,7 +2,8 @@
 type: guide
 name: Size the power and the emergency stop
 summary: How to choose the battery, its voltage, the fuses, the wires and the emergency stop of a robot from 1 to 80 kg, step by step with a table for each and a worked example, and what falls or rolls when the power goes.
-tags: [battery, lifepo4, li-ion, bms, fuse, wire-gauge, awg, contactor, emergency-stop, e-stop, stop-category, iso-13850, iec-60204, power-budget, runtime, regeneration, safety, voltage]
+tags: [safety, power-design]
+keywords: [battery, lifepo4, li-ion, bms, fuse, wire-gauge, awg, contactor, emergency-stop, e-stop, stop-category, iso-13850, iec-60204, power-budget, runtime, regeneration, voltage]
 question: How big must my robot's battery, fuses and wires be, and how does it stop in an emergency?
 options: [damiao-dm-j, zltech-zlac8015d, rev-maxswerve, raspberry-pi, nvidia-jetson-orin]
 recommendation: "Small servo robots: a 3-cell lithium pack at 12 V with its own converter for the computer. Robots from about 20 kg: an 8-cell LiFePO4 pack (22 to 29 V), charged only to 28 V, with a main fuse at the battery, one fuse a branch, and an emergency-stop button that cuts the motors through a contactor while the computer stays on."

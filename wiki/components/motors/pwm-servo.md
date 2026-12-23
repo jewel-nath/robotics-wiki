@@ -2,7 +2,8 @@
 type: part
 name: Hobby PWM servos (SG90, MG90S, MG996R)
 summary: The cheapest way to turn something to an angle, from the 9 g SG90 (0.18 N·m) to the 55 g MG996R (1.1 N·m), set by one pulse wire; good for desk robots, faces and small legs, with no way to know where the joint really is.
-tags: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, education, desk-robot]
+tags: [beginner-friendly]
+keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, education, desk-robot]
 kind: pwm-servo
 maker: towerpro
 model: SG90, MG90S, MG996R

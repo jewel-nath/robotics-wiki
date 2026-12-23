@@ -2,7 +2,8 @@
 type: tool
 name: SLAM Toolbox
 summary: 2D lidar SLAM and localization for ROS 2, the package Nav2's docs recommend; maps from a LaserScan plus odometry, saves lossless pose graphs, and can keep refining or localizing in them.
-tags: [slam, 2d-lidar, mapping, localization, nav2, occupancy-grid, karto, pose-graph, ceres, lifelong-mapping, ros2]
+tags: [slam, nav2, ros2, lidar]
+keywords: [2d-lidar, mapping, localization, occupancy-grid, karto, pose-graph, ceres, lifelong-mapping]
 kind: library
 area: perception
 support:

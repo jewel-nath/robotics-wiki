@@ -2,7 +2,8 @@
 type: robot
 name: Blossom
 summary: Cornell's handcrafted soft social robot (Suguitan and Hoffman), a string-suspended head on five Dynamixel XL-320 servos inside a laser-cut wood frame with a knitted cover; MIT-licensed files and Python software, under USD 250 in parts, inactive since 2022.
-tags: [hri, soft-robot, tensile, handcrafted, laser-cut, dynamixel, xl-320, pypot, knitted, research-platform]
+tags: [low-cost, python]
+keywords: [hri, soft-robot, tensile, handcrafted, laser-cut, dynamixel, xl-320, pypot, knitted, research-platform, companion]
 types: [companion]
 tier: B
 openness: full
@@ -15,7 +16,7 @@ stack: {actuators: "5 Dynamixel XL-320 servos: 3 tower motors that pull the head
 cost: {type: bom, usd: 250, as_of: 2019-05-21, source: "https://news.cornell.edu/node/311226"}
 build: {difficulty: 2, hours: 3, print_hours: }
 maturity: {last_commit: 2022-10-31, stars: 52, active: false}
-use_cases: [hri, research, companion]
+use_cases: [hri, research]
 evidence: researched
 last_verified: 2026-11-18
 ---

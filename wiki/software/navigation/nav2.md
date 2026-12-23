@@ -2,7 +2,8 @@
 type: tool
 name: Nav2
 summary: The ROS 2 navigation stack; lifecycle-managed servers plan, follow and smooth paths over layered costmaps, run recovery behaviours, docking and routes, all driven by behaviour trees. Binaries for Humble to Lyrical, none for Rolling.
-tags: [navigation, nav2, path-planning, path-following, costmap, behavior-tree, amcl, mppi, smac, collision-monitor, docking, route-server, lifecycle, ros2]
+tags: [slam, nav2, motion-planning, ros2]
+keywords: [navigation, path-planning, path-following, costmap, behavior-tree, amcl, mppi, smac, collision-monitor, docking, route-server, lifecycle]
 kind: framework
 area: nav
 support:

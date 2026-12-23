@@ -2,7 +2,8 @@
 type: robot
 name: Boston Dynamics Spot
 summary: The most deployed commercial quadruped, with over 1,500 in customer hands, a Python SDK under Boston Dynamics' own licence, an optional arm, a ROS 2 driver from the RAI Institute and MuJoCo and Isaac Lab models.
-tags: [quadruped, spot, spot-arm, inspection, spot-sdk, ros2, mujoco, isaac-lab, commercial]
+tags: [ros2, ready-made, isaac-sim, mujoco, python]
+keywords: [quadruped, spot, spot-arm, inspection, spot-sdk, isaac-lab, commercial]
 types: [robot-dog]
 tier: B
 drive: [legs]

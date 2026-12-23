@@ -2,7 +2,8 @@
 type: guide
 name: Choose AI tools for robot hardware
 summary: Which AI agent tools help design, simulate, print and start up a robot - Google DeepMind's robotics plugins, OpenAI's Physical Engineering plugin and Claude 3D Builds - what each really does, what to take from it with any agent, and the checks to run before printing, before power and before the first move.
-tags: [ai-agent, agent-skills, cad, 3d-printing, mujoco, sim-to-real, system-identification, so-101, xlerobot, bring-up, safety, antigravity, codex, claude, 3d-builds, step, build123d]
+tags: [ai-agents, mujoco, so-101, sim-to-real, safety, 3d-printed]
+keywords: [ai-agent, agent-skills, cad, 3d-printing, system-identification, xlerobot, bring-up, antigravity, codex, claude, 3d-builds, step, build123d]
 question: Which AI agent tools should I use to design, simulate and start up my robot's hardware, and what must I still check myself?
 options: [robotics-antigravity-plugin, openai-physical-engineering, claude-3d-builds, own-skills]
 recommendation: "Google DeepMind's robotics plugins first, for MuJoCo work, printed parts and starting a supported arm such as the SO-101; OpenAI's Physical Engineering plugin for its way of tracing a change through CAD, board and simulation; Claude 3D Builds for jigs and quick shapes, with your parametric CAD kept as the master; and with all of them, your own checks before printing, power and motion."

@@ -2,7 +2,8 @@
 type: part
 name: SLAMTEC RPLIDAR
 summary: Spinning 2D lidars from the $80 C1 (12 m, 5,000 points a second) to the S3 (40 m, 32,000), each giving a robot one flat slice of the room; the sensor that most small ROS 2 robots map and navigate with.
-tags: [slamtec, rplidar, rplidar-c1, rplidar-a1, rplidar-a2, rplidar-s2, rplidar-s3, 2d-lidar, tof, triangulation, laserscan, slam, nav2]
+tags: [slam, nav2, ros2, lidar]
+keywords: [slamtec, rplidar, rplidar-c1, rplidar-a1, rplidar-a2, rplidar-s2, rplidar-s3, 2d-lidar, tof, triangulation, laserscan]
 kind: 2d-lidar
 maker: slamtec
 model: RPLIDAR C1, A1, A2, S2, S3

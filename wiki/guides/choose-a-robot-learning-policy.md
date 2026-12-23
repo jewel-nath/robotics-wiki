@@ -2,7 +2,8 @@
 type: guide
 name: Choose a robot learning policy
 summary: Which policy to train or fine-tune first so a robot learns a task - ACT, Diffusion Policy or DP3 from your own demonstrations, a pretrained VLA (SmolVLA, pi0.5, GR00T N1.7, OpenVLA, Octo, RDT) fine-tuned on them, or RL in simulation with Isaac Lab, ManiSkill or Stable-Baselines3 - decided by the robot, demonstrations, cameras, training GPU, robot computer, control rate and the licences of code, weights and data.
-tags: [robot-learning, imitation-learning, reinforcement-learning, vla, vision-language-action, act, diffusion-policy, dp3, smolvla, pi0, pi05, openpi, gr00t, openvla, octo, rdt, rt-1, rt-2, lerobot, isaac-lab, maniskill, stable-baselines3, libero, simplerenv, robocasa, so-101, humanoid, jetson, remote-inference]
+tags: [vla, action-policy, isaac-sim, lerobot, so-101, jetson]
+keywords: [robot-learning, imitation-learning, reinforcement-learning, vision-language-action, act, diffusion-policy, dp3, smolvla, pi0, pi05, openpi, gr00t, openvla, octo, rdt, rt-1, rt-2, isaac-lab, maniskill, stable-baselines3, libero, simplerenv, robocasa, humanoid, remote-inference]
 question: Which policy should I train or fine-tune first for my robot?
 options: [act, diffusion-policy, 3d-diffusion-policy, smolvla, pi0, gr00t, openvla, octo, rdt, isaac-lab, maniskill, stable-baselines3]
 recommendation: "ACT in LeRobot from about 50 demonstrations for one task on one arm; SmolVLA when one policy must follow language across tasks on a consumer GPU; pi0.5 or GR00T N1.7 only with a 40 GB-class training GPU and their weight terms read; Isaac Lab with RSL-RL PPO for locomotion, balance and in-hand skills nobody can teleoperate."

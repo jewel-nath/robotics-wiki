@@ -2,7 +2,8 @@
 type: tool
 name: rmw_zenoh
 summary: The ROS 2 middleware built on Eclipse Zenoh instead of DDS; Tier 1 since Kilted and in Lyrical, released but untiered for Jazzy; a per-host router replaces multicast discovery, which helps over Wi-Fi and across networks.
-tags: [ros2, middleware, rmw, zenoh, rmw-zenoh-cpp, rmw-zenohd, router, wifi, multi-machine, eclipse]
+tags: [middleware, ros2, iot]
+keywords: [rmw, zenoh, rmw-zenoh-cpp, rmw-zenohd, router, wifi, multi-machine, eclipse]
 kind: library
 area: ros2
 support:

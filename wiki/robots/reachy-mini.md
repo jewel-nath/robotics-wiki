@@ -2,7 +2,8 @@
 type: robot
 name: Reachy Mini
 summary: Desktop robot kit from Pollen Robotics and Hugging Face (2025) with a six-axis Stewart-platform head, a turning body, two antennas, camera and microphones; the SDK, URDF and MuJoCo model are Apache-2.0, but only STLs are published and the hardware licence is non-commercial (CC BY-NC-SA).
-tags: [desktop-robot, social, stewart-platform, dynamixel, raspberry-pi, hugging-face, pollen-robotics, mujoco, kit, python, javascript, llm]
+tags: [non-commercial, voice, low-cost, mujoco, raspberry-pi, python]
+keywords: [desktop-robot, social, stewart-platform, dynamixel, hugging-face, pollen-robotics, kit, javascript, llm, companion]
 types: [companion]
 tier: B
 openness: partial
@@ -15,7 +16,7 @@ stack: {actuators: [robotis-dynamixel-x, "9 ROBOTIS Dynamixel servos: 6 XL330-M2
 cost: {type: retail, usd: 499, as_of: 2026-11-18, source: "https://www.pollen-robotics.com/reachy-mini/"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-18, stars: 1673, active: true}
-use_cases: [hri, companion, education, hobby, research]
+use_cases: [hri, education, hobby, research]
 evidence: researched
 last_verified: 2026-11-18
 ---

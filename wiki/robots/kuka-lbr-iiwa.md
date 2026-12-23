@@ -2,7 +2,8 @@
 type: robot
 name: KUKA LBR iiwa and LBR Med
 summary: KUKA's seven-axis lightweight arm with a torque sensor in every joint, descended from DLR's LWR and sold since 2013 in 7 kg and 14 kg versions plus the medical LBR Med; closed controller, driven from ROS 2 by community FRI stacks and modelled in Drake.
-tags: [cobot, iiwa, lbr-med, torque-sensing, 7-dof, fri, sunrise, drake, ros2, commercial]
+tags: [ros2, ready-made, torque-control]
+keywords: [cobot, iiwa, lbr-med, torque-sensing, 7-dof, fri, sunrise, drake, commercial]
 types: [robot-arm]
 tier: B
 openness: closed-reference

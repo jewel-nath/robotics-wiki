@@ -2,7 +2,8 @@
 type: tool
 name: jetson-containers
 summary: Modular build system and launcher for CUDA containers on NVIDIA Jetson (ROS, PyTorch, LLM and VLM servers); MIT scripts started by NVIDIA's Dustin Franklin, tested on JetPack 6.2 and 7, ROS built from source up to Jazzy; work slowed after mid-2026.
-tags: [jetson, jetpack, l4t, nvidia, containers, docker, cuda, tensorrt, pytorch, ros2, autotag, orin, thor, edge-ai]
+tags: [ros2, edge-ai, nvidia-gpu, jetson, deployment, docker]
+keywords: [jetpack, l4t, nvidia, containers, cuda, tensorrt, pytorch, autotag, orin, thor]
 kind: tool
 area: ros2
 support: documented

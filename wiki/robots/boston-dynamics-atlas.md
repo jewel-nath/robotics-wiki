@@ -2,7 +2,8 @@
 type: robot
 name: Boston Dynamics Atlas
 summary: Boston Dynamics' humanoid line, covering the 28-DoF hydraulic DRC Atlas (2013) that DARPA Robotics Challenge teams shared, its 2016 redesign known for parkour (retired in 2024), and the electric Atlas factory product (2026); never sold to the public, with DRC-era Gazebo and URDF models open.
-tags: [humanoid, hydraulic, darpa-robotics-challenge, drc, boston-dynamics, gazebo, drake, electric-atlas, commercial]
+tags: [ready-made, gazebo]
+keywords: [humanoid, hydraulic, darpa-robotics-challenge, drc, boston-dynamics, drake, electric-atlas, commercial]
 types: [humanoid]
 tier: B
 drive: [legs]

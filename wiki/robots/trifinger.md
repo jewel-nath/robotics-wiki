@@ -2,7 +2,8 @@
 type: robot
 name: TriFinger
 summary: Open three-finger dexterity platform from the Open Dynamic Robot Initiative, 9 torque-controlled brushless joints at 1 kHz for about $5,000; the closed TriFingerPro version ran the Real Robot Challenge.
-tags: [dexterous-manipulation, three-finger, brushless, torque-control, odri, pybullet, real-robot-challenge, offline-rl]
+tags: [ros2, torque-control]
+keywords: [dexterous-manipulation, three-finger, brushless, odri, pybullet, real-robot-challenge, offline-rl]
 types: [hand-gripper]
 tier: B
 openness: full

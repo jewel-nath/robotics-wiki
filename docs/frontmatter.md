@@ -23,7 +23,8 @@ and the schema together. The fixed lists of words, with their shown names and th
 | `type` | `robot`, `part`, `tool`, `concept`, `guide`, `ai-design`, `application` | Which template the page follows |
 | `name` | text | Display name |
 | `summary` | one line | What it is and why it matters |
-| `tags` | list | Free search words |
+| `tags` | list of at most six words from `tags` in [tools/words.yaml](../tools/words.yaml), the most useful first | Topics by which a reader filters pages across sections. Leave out what another field already says. Empty when none fits |
+| `keywords` | list | Every other word somebody may search for: models, makers, chips, other names. Only the search reads them. A word is a tag or a keyword, never both |
 | `evidence` | `built`, `researched`, `vendor-claim` | `built`: we built or ran it. `researched`: read from its repo, docs or paper. `vendor-claim`: only the maker's word |
 | `last_verified` | date | When the facts were last checked against the sources |
 
@@ -53,7 +54,7 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `cost` | `{type: bom \| kit \| retail, usd, as_of, source}` |
 | `build` | `{difficulty: 1–5, hours, print_hours}` |
 | `maturity` | `{last_commit, stars, active: true \| false}` for `links.repo`; `active` means a push in the last 180 days and not archived. `check_sources.py --pages --record-pages` fills it |
-| `use_cases` | list, for example `teleop`, `imitation-learning`, `education`, `research` |
+| `use_cases` | list of words from `uses` in [tools/words.yaml](../tools/words.yaml), for example `teleop`, `education`, `research` |
 
 ## `type: part`
 

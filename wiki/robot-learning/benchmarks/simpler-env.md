@@ -2,7 +2,8 @@
 type: tool
 name: SimplerEnv (SIMPLER)
 summary: Simulated copies of two real evaluation setups, Google's RT-1 robot and the BridgeData V2 WidowX, built to rank VLA checkpoints without a real robot; MIT code on SAPIEN 2.2.2 and a ManiSkill2 fork (Apache-2.0), with GPU-parallel WidowX tasks in ManiSkill 3. Maintenance only since 2024, no releases.
-tags: [simplerenv, simpler, benchmark, real-to-sim, evaluation, vla, rt-1, octo, google-robot, widowx, bridgedata, sapien, maniskill, open-x-embodiment]
+tags: [vla, benchmark, sim-to-real]
+keywords: [simplerenv, simpler, real-to-sim, evaluation, rt-1, octo, google-robot, widowx, bridgedata, sapien, maniskill, open-x-embodiment]
 kind: framework
 area: learning
 support:

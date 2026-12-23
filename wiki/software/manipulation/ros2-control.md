@@ -2,7 +2,8 @@
 type: tool
 name: ros2_control
 summary: The ROS 2 framework between controllers and robot hardware - a controller manager, hardware plugins and named command and state interfaces - so the same controllers drive mock, simulated and real joints.
-tags: [ros2, control, controller-manager, hardware-interface, ros2-controllers, joint-trajectory-controller, diff-drive-controller, gz-ros2-control, mock-hardware, real-time]
+tags: [ros2-control, gazebo, ros2]
+keywords: [control, controller-manager, hardware-interface, ros2-controllers, joint-trajectory-controller, diff-drive-controller, gz-ros2-control, mock-hardware, real-time]
 kind: framework
 area: control
 support:

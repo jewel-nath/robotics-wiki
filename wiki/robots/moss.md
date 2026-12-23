@@ -2,7 +2,8 @@
 type: robot
 name: MOSS
 summary: Small printed tracked rover with an SO-101 arm, a bin, a 2D lidar and an on-board computer, built to pick up litter, about $600 to $1,390 in parts. It publishes its bench failures as well as its files, but the hardware licence forbids commercial use.
-tags: [tracked, rover, litter, outdoor, so-101, jgb37-520, esp32-s3, jetson-orin-nano, dimos, lidar-odometry, 3d-printed, skid-steer]
+tags: [so-101, 3d-printed, outdoor, slam, jetson, esp32]
+keywords: [tracked, rover, litter, jgb37-520, esp32-s3, jetson-orin-nano, dimos, lidar-odometry, skid-steer]
 types: [mobile-manipulator]
 tier: B
 drive: [tracks]

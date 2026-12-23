@@ -2,7 +2,8 @@
 type: robot
 name: ROBOTIS AI Worker (FFW SG2 and BG2)
 summary: Commercial semi-humanoid from ROBOTIS with two 7-DoF arms, a head and a 500 mm lift on a swerve base (SG2) or a fixed stand (BG2), listed at about $60,000; its ROS 2 packages, robot models, motion controller and training tools are Apache-2.0, its hardware is closed.
-tags: [humanoid, semi-humanoid, bimanual, mobile-manipulator, swerve, lift, dynamixel, dynamixel-y, robotis, ffw, ros2, jazzy, zenoh, isaac-gr00t, imitation-learning, mujoco, commercial]
+tags: [bimanual, lift, ros2, ready-made, mujoco, middleware]
+keywords: [humanoid, semi-humanoid, mobile-manipulator, swerve, dynamixel, dynamixel-y, robotis, ffw, jazzy, zenoh, isaac-gr00t, imitation-learning, commercial]
 types: [humanoid, mobile-manipulator]
 tier: B
 drive: [swerve]

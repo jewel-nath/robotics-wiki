@@ -2,7 +2,8 @@
 type: tool
 name: OctoMap
 summary: BSD-licensed probabilistic 3D occupancy map in an octree, the map MoveIt 2 uses for 3D obstacles; octomap_server turns PointCloud2 into maps on ROS 2, released for Humble to Lyrical from the ros2 branch.
-tags: [octomap, octree, occupancy-map, 3d-mapping, octomap-server, octomap-msgs, octomap-rviz-plugins, octovis, moveit, collision, pointcloud2]
+tags: [slam, moveit, ros2, point-cloud]
+keywords: [octomap, octree, occupancy-map, 3d-mapping, octomap-server, octomap-msgs, octomap-rviz-plugins, octovis, collision, pointcloud2]
 kind: library
 area: perception
 support:

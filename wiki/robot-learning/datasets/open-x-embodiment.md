@@ -2,7 +2,8 @@
 type: tool
 name: Open X-Embodiment
 summary: Google DeepMind's pooled robot-learning dataset, 60 lab datasets from 22 embodiments (72 listed today, 2.4M episodes, about 9 TB) in one RLDS format, released with the RT-X models; the pretraining mix behind Octo and OpenVLA. The collection is CC BY 4.0, but each dataset keeps its own lab's terms, and the repo only gets colab fixes.
-tags: [open-x-embodiment, oxe, rt-x, rt-1-x, rt-2-x, dataset, rlds, tfds, cross-embodiment, pretraining, co-training, imitation-learning, lerobot, octo, openvla]
+tags: [vla, lerobot]
+keywords: [open-x-embodiment, oxe, rt-x, rt-1-x, rt-2-x, dataset, rlds, tfds, cross-embodiment, pretraining, co-training, imitation-learning, octo, openvla]
 kind: dataset
 area: learning
 support:

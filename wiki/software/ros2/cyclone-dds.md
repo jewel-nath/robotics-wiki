@@ -2,7 +2,8 @@
 type: tool
 name: Cyclone DDS
 summary: Eclipse's open-source DDS implementation and, as rmw_cyclonedds_cpp, a Tier 1 alternative ROS 2 middleware in every current distro; one CYCLONEDDS_URI setting picks the network interface, and robot SDKs such as Unitree's speak it.
-tags: [ros2, middleware, rmw, dds, rtps, rmw-cyclonedds, eclipse, cyclonedds-uri, multi-machine, unitree]
+tags: [middleware, ros2]
+keywords: [rmw, dds, rtps, rmw-cyclonedds, eclipse, cyclonedds-uri, multi-machine, unitree]
 kind: library
 area: ros2
 support:

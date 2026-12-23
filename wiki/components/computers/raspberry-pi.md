@@ -2,7 +2,8 @@
 type: part
 name: Raspberry Pi 5
 summary: The small Linux computer inside most open robots, four 2.4 GHz cores with 1 to 16 GB of memory at $45 to $385 after the price rises of 2026; enough for ROS 2, Nav2 and as the link between a robot and a stronger PC, not for running large learned policies.
-tags: [raspberry-pi, raspberry-pi-5, raspberry-pi-4, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, ros2, nav2, lerobot, usb-power]
+tags: [ros2, raspberry-pi]
+keywords: [raspberry-pi-5, raspberry-pi-4, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, nav2, lerobot, usb-power]
 kind: single-board-computer
 maker: raspberry-pi
 model: Raspberry Pi 5

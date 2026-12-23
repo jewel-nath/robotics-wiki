@@ -2,7 +2,8 @@
 type: tool
 name: ROS 2
 summary: The Robot Operating System 2, the open framework of middleware, tools and libraries that runs a robot as communicating nodes; this wiki defaults to the Jazzy Jalisco LTS on Ubuntu 24.04.
-tags: [ros2, jazzy, lyrical, humble, middleware, rmw, dds, qos, rclcpp, rclpy, rosbag2, mcap, rviz, cli]
+tags: [middleware, ros2, visualization]
+keywords: [jazzy, lyrical, humble, rmw, dds, qos, rclcpp, rclpy, rosbag2, mcap, rviz, cli]
 kind: framework
 area: ros2
 support: first-class

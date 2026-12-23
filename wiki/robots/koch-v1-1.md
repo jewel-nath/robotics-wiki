@@ -2,7 +2,8 @@
 type: robot
 name: Koch v1.1
 summary: Printable leader-follower arm on Dynamixel XL430 and XL330 servos, Alexander Koch's Low-Cost Robot Arm reworked with Hugging Face; LeRobot's first real-robot arm, about $477 in parts for a pair at 2024 prices.
-tags: [leader-follower, dynamixel, xl430, xl330, lerobot, 3d-printed, low-cost, imitation-learning, low-cost-robot-arm]
+tags: [lerobot, low-cost, 3d-printed, leader-follower]
+keywords: [dynamixel, xl430, xl330, imitation-learning, low-cost-robot-arm]
 types: [robot-arm]
 tier: B
 openness: full

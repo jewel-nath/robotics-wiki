@@ -2,7 +2,8 @@
 type: tool
 name: π0 family (openpi - π0, π0-FAST, π0.5)
 summary: Physical Intelligence's vision-language-action models on a PaliGemma backbone, released in openpi with base and fine-tuned checkpoints plus JAX and PyTorch training; code Apache-2.0, weights under the Gemma Terms of Use; inference needs a GPU with more than 8 GB, LoRA fine-tuning more than 22.5 GB, full fine-tuning more than 70 GB; LeRobot carries a port.
-tags: [pi0, pi0-fast, pi05, openpi, physical-intelligence, vla, vision-language-action, flow-matching, fast-tokenizer, paligemma, gemma, lerobot, jax, pytorch, droid, aloha, libero, lora, remote-inference, jetson-thor]
+tags: [vla, lerobot, jetson]
+keywords: [pi0, pi0-fast, pi05, openpi, physical-intelligence, vision-language-action, flow-matching, fast-tokenizer, paligemma, gemma, jax, pytorch, droid, aloha, libero, lora, remote-inference, jetson-thor]
 kind: model
 area: learning
 support:

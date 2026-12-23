@@ -2,7 +2,8 @@
 type: tool
 name: DROID
 summary: Large in-the-wild Franka teleoperation dataset, 76k successful demonstrations (350 h) in 564 scenes and 52 buildings from 13 institutions, plus about 16k failures, three stereo cameras at 15 Hz; RLDS 1.0.1 (1.87 TB) and a LeRobot v3.0 copy; data CC BY 4.0. It trained openpi's DROID checkpoints and comes with a reproducible collection rig of about $46,000.
-tags: [droid, dataset, franka, panda, fr3, robotiq, teleoperation, in-the-wild, rlds, lerobot, zed, stereo, imitation-learning, co-training, openpi, polymetis]
+tags: [vla, depth-vision, lerobot]
+keywords: [droid, dataset, franka, panda, fr3, robotiq, teleoperation, in-the-wild, rlds, zed, stereo, imitation-learning, co-training, openpi, polymetis]
 kind: dataset
 area: learning
 support:

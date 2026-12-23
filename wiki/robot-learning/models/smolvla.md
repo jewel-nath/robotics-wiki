@@ -2,7 +2,8 @@
 type: tool
 name: SmolVLA
 summary: Hugging Face's 450M vision-language-action model in LeRobot (SmolVLM2 plus a flow-matching action expert), pretrained on community SO-100 datasets and fine-tuned on about 50 demonstrations; Apache-2.0 code and weights; one GPU trains it (about 4 hours for 20k steps on an A100) and LeRobot's remote inference server runs it off the robot.
-tags: [smolvla, lerobot, hugging-face, vla, vision-language-action, smolvlm2, flow-matching, so-100, so-101, lekiwi, low-cost-arm, remote-inference, rtc, apache-2.0]
+tags: [vla, lerobot, so-101]
+keywords: [smolvla, hugging-face, vision-language-action, smolvlm2, flow-matching, so-100, lekiwi, low-cost-arm, remote-inference, rtc, apache-2.0]
 kind: model
 area: learning
 support:

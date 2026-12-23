@@ -2,7 +2,8 @@
 type: robot
 name: iCub
 summary: Child-size open research humanoid from IIT with 53 DoF, dexterous hands, force/torque sensors and tactile skin on the YARP middleware; GPL and BSD software, CC-BY-SA models and a public subset of its CAD under CERN-OHL-W-2.0. iCub3 and ergoCub are larger successors.
-tags: [research-humanoid, yarp, tactile-skin, force-torque, cognitive-robotics, iit, robotcub, icub3, ergocub, gazebo]
+tags: [ros2, torque-control, gazebo]
+keywords: [research-humanoid, yarp, tactile-skin, force-torque, cognitive-robotics, iit, robotcub, icub3, ergocub]
 types: [humanoid]
 tier: B
 drive: [legs]

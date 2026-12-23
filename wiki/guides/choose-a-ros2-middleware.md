@@ -2,7 +2,8 @@
 type: guide
 name: Choose a ROS 2 middleware
 summary: Which RMW to run under ROS 2 (Fast DDS, Cyclone DDS or rmw_zenoh), decided by machines, Wi-Fi, large data, containers, networks and robot SDKs; with the defaults per distro and how to switch and check.
-tags: [ros2, middleware, rmw, dds, fast-dds, cyclone-dds, zenoh, wifi, multi-machine, docker, discovery]
+tags: [middleware, ros2, docker]
+keywords: [rmw, dds, fast-dds, cyclone-dds, zenoh, wifi, multi-machine, discovery]
 question: Which ROS 2 middleware (RMW) should my robot use?
 options: [fast-dds, cyclone-dds, rmw-zenoh]
 recommendation: "Keep the default Fast DDS on one machine or a wired LAN; move the whole system to rmw_zenoh when nodes talk over Wi-Fi or across networks (Tier 1 from Kilted, so on Lyrical); use Cyclone DDS when the robot's SDK speaks it."

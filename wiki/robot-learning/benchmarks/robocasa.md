@@ -2,7 +2,8 @@
 type: tool
 name: RoboCasa (RoboCasa365)
 summary: UT Austin's kitchen simulation on robosuite and MuJoCo - 365 tasks, 2,500+ kitchens, 3,200+ objects and over 2,000 hours of demonstrations for a Franka arm on a mobile base - to train and benchmark generalist policies; code MIT, assets and datasets CC BY 4.0, actively maintained, with a public leaderboard.
-tags: [robocasa, robocasa365, benchmark, simulation, kitchen, mobile-manipulation, robosuite, mujoco, mimicgen, lerobot, gr00t, pi0, leaderboard, generalist-policy]
+tags: [vla, mujoco, benchmark, lerobot]
+keywords: [robocasa, robocasa365, simulation, kitchen, mobile-manipulation, robosuite, mimicgen, gr00t, pi0, leaderboard, generalist-policy]
 kind: framework
 area: learning
 support:

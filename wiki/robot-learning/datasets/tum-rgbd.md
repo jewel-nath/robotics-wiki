@@ -2,7 +2,8 @@
 type: tool
 name: TUM RGB-D
 summary: The standard indoor RGB-D SLAM benchmark from TU Munich, Kinect colour and depth at 30 Hz with motion-capture ground truth, 47 sequences with public ground truth; data under CC BY 4.0, and its TUM trajectory format is what evo and most SLAM tools read.
-tags: [tum-rgbd, dataset, benchmark, rgbd, slam, visual-odometry, kinect, ground-truth, ate, rpe, evo, tum-format]
+tags: [slam, benchmark, depth-vision, sensor-fusion]
+keywords: [tum-rgbd, dataset, rgbd, visual-odometry, kinect, ground-truth, ate, rpe, evo, tum-format]
 kind: dataset
 area: perception
 support:

@@ -2,7 +2,8 @@
 type: tool
 name: BehaviorTree.CPP
 summary: MIT-licensed C++17 behavior-tree library that runs Nav2's navigation logic and robot mission layers; v4 (behaviortree_cpp 4.11.1) is released from Humble to Rolling, v3.8 only for Humble and Jazzy. Its Groot2 editor is closed-source freeware with a paid PRO tier.
-tags: [behavior-tree, task-logic, nav2, xml, blackboard, groot2, ros2, cpp, state-machine, mission-planning]
+tags: [nav2, ros2]
+keywords: [behavior-tree, task-logic, xml, blackboard, groot2, cpp, state-machine, mission-planning]
 kind: library
 area: nav
 support:

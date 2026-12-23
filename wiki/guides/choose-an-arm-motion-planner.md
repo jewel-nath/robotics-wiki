@@ -2,7 +2,8 @@
 type: guide
 name: Choose an arm motion planner
 summary: Which motion planner a 4- to 7-DoF arm should start with on ROS 2 Jazzy (MoveIt 2's OMPL, Pilz, STOMP or CHOMP pipelines, GPU planning with cuRobo or Isaac ROS cuMotion, Drake's trajectory optimisation, or a Python toolbox), decided by the motion, where obstacles come from, CPU or GPU, cycle time, licences and ROS 2; with IK and timing pairings that work.
-tags: [motion-planning, manipulation, arm, moveit, moveit2, ompl, rrt-connect, pilz, stomp, chomp, curobo, cumotion, isaac-ros, drake, gcs, trajectory-optimization, inverse-kinematics, kdl, trac-ik, pick-ik, totg, ruckig, robotics-toolbox, pinocchio, ros2]
+tags: [moveit, motion-planning, ros2, kinematics]
+keywords: [manipulation, arm, moveit2, ompl, rrt-connect, pilz, stomp, chomp, curobo, cumotion, isaac-ros, drake, gcs, trajectory-optimization, inverse-kinematics, kdl, trac-ik, pick-ik, totg, ruckig, robotics-toolbox, pinocchio]
 question: Which motion planner should my robot arm use?
 options: [ompl, pilz-industrial, stomp, chomp, curobo, isaac-ros-cumotion, drake, robotics-toolbox-python, pinocchio]
 recommendation: "MoveIt 2 with OMPL's RRTConnect (the Jazzy default), KDL and TOTG for most ROS 2 arms, adding Pilz LIN for straight approaches; joint or position-only goals on 4- and 5-DoF hobby arms; cuRobo or Isaac ROS cuMotion only with an NVIDIA GPU and a need for millisecond or batched planning; Drake for optimisation work outside ROS."

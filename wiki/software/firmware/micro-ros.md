@@ -2,7 +2,8 @@
 type: tool
 name: micro-ROS
 summary: ROS 2 on microcontrollers - rclc nodes on the MCU speak Micro XRCE-DDS over serial, USB or UDP to an agent on the robot computer, which puts them on the ROS 2 graph; Apache-2.0, static memory sized at build time, Jazzy on every build route, Lyrical only in micro_ros_setup and the agent.
-tags: [micro-ros, ros2, rclc, micro-xrce-dds, micro-ros-agent, mcu, freertos, zephyr, esp32, teensy, stm32, platformio, serial, udp]
+tags: [micro-ros, rtos, ros2, esp32, teensy, stm32]
+keywords: [rclc, micro-xrce-dds, micro-ros-agent, mcu, freertos, zephyr, platformio, serial, udp]
 kind: framework
 area: firmware
 support:

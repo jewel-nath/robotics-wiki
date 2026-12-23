@@ -2,7 +2,8 @@
 type: tool
 name: ORB-SLAM3
 summary: The reference feature-based visual and visual-inertial SLAM library (mono, stereo, RGB-D; pinhole and fisheye) from the University of Zaragoza; GPL-3.0-or-later, untouched since 2022, with no ROS 2 release and only community wrappers.
-tags: [orb-slam3, orb-slam2, visual-slam, visual-inertial, monocular, stereo, rgb-d, loop-closure, atlas, baseline, gpl]
+tags: [slam, depth-vision, sensor-fusion, discontinued]
+keywords: [orb-slam3, orb-slam2, visual-slam, visual-inertial, monocular, stereo, rgb-d, loop-closure, atlas, baseline, gpl]
 kind: library
 area: perception
 support:

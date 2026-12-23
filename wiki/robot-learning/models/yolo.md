@@ -2,7 +2,8 @@
 type: tool
 name: YOLO
 summary: The YOLO family of real-time object detectors; Ultralytics' package (YOLO26 and older lines) is the usual choice, but its code and weights are AGPL-3.0 with a paid Enterprise Licence, so closed products turn to Apache-2.0 detectors such as YOLOX, RT-DETR, D-FINE or RF-DETR; yolo_ros (MIT) runs the exported models on ROS 2, built from source.
-tags: [yolo, ultralytics, yolo26, yolo11, yolov8, object-detection, segmentation, onnx, tensorrt, jetson, yolo-ros, agpl, yolox, rt-detr, rf-detr, d-fine]
+tags: [ros2, computer-vision, edge-ai, jetson]
+keywords: [yolo, ultralytics, yolo26, yolo11, yolov8, object-detection, segmentation, onnx, tensorrt, yolo-ros, agpl, yolox, rt-detr, rf-detr, d-fine]
 kind: model
 area: perception
 support:

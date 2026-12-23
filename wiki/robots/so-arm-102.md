@@ -2,7 +2,8 @@
 type: robot
 name: SO-ARM 102
 summary: Robonine's stiffer, longer-reach SO-101 derivative with a parallel gripper, PET-CF links and stronger shoulder servos; LeRobot-compatible, about $390 in parts or as a kit.
-tags: [leader-follower, feetech, lerobot, 3d-printed, pet-cf, parallel-gripper, so-101-derivative]
+tags: [so-101, ros2, lerobot, low-cost, 3d-printed, leader-follower]
+keywords: [feetech, pet-cf, parallel-gripper, so-101-derivative]
 types: [robot-arm]
 tier: A
 openness: full

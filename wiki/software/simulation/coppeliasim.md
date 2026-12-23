@@ -2,7 +2,8 @@
 type: tool
 name: CoppeliaSim
 summary: Long-standing robot simulator from Coppelia Robotics (formerly V-REP) with five physics engines, Lua and Python scene scripts, a ZeroMQ remote API and a ROS 2 plugin; the free Edu build is for schools and universities only.
-tags: [simulator, coppeliasim, v-rep, zeromq, remote-api, simros2, lua, python, education, urdf, sdf]
+tags: [ros2, robot-models, python]
+keywords: [simulator, coppeliasim, v-rep, zeromq, remote-api, simros2, lua, education, urdf, sdf]
 kind: tool
 area: sim
 support: documented

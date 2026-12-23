@@ -2,7 +2,8 @@
 type: guide
 name: Choose a lidar and a depth camera
 summary: Which sensors a robot needs to map a building, avoid what stands in it and pick things up - 2D lidars, 3D lidars and depth cameras compared by range, blind zone, view, price and the computer they need - and where to mount them.
-tags: [lidar, 2d-lidar, 3d-lidar, depth-camera, rgb-d, stereo, wrist-camera, realsense, orbbec, zed, oak-d, rplidar, livox, nav2, slam, obstacle-avoidance, manipulation]
+tags: [slam, nav2, lidar, depth-vision]
+keywords: [2d-lidar, 3d-lidar, depth-camera, rgb-d, stereo, wrist-camera, realsense, orbbec, zed, oak-d, rplidar, livox, obstacle-avoidance, manipulation]
 question: Which lidar and which depth camera should my robot have?
 options: [slamtec-rplidar, ldrobot-ld19, livox-mid-360, realsense-d400, orbbec-gemini-330, stereolabs-zed, luxonis-oak-d]
 recommendation: "A 2D lidar to map and find the way (RPLIDAR C1 at $80, an S2 for large or sunny places) and one depth camera at the front for everything outside its plane (Orbbec Gemini 335 at $264 or RealSense D435i at $399); a RealSense D405 or a plain wide camera on the wrist; a Livox Mid-360 only when the robot must see table tops and shelves all round."

@@ -2,7 +2,8 @@
 type: tool
 name: PCL (Point Cloud Library)
 summary: The BSD-licensed C++ library for point-cloud filtering, segmentation, features and registration; ROS 2 reaches it through pcl_conversions and pcl_ros, released from Humble to Lyrical, though pcl_ros ports only its filter nodes.
-tags: [pcl, point-cloud-library, point-cloud, lidar, depth-camera, pointcloud2, voxel-grid, outlier-removal, ransac, segmentation, icp, ndt, perception-pcl, pcl-ros, pcl-conversions]
+tags: [ros2, lidar, depth-vision, point-cloud, computer-vision]
+keywords: [pcl, point-cloud-library, depth-camera, pointcloud2, voxel-grid, outlier-removal, ransac, segmentation, icp, ndt, perception-pcl, pcl-ros, pcl-conversions]
 kind: library
 area: perception
 support:

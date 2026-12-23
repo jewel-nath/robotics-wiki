@@ -2,7 +2,8 @@
 type: ai-design
 name: Make 2D drawings with AI
 summary: Every way to make a 2D drawing with AI in December 2026 - part drawings with sizes, cut files for a laser, and diagrams of blocks, wiring and steps - plus how to give an AI a drawing to read; what each way has really shown, which is better for whom, and the steps from a 3D model to a sheet a workshop can use.
-tags: [drawing, 2d, engineering-drawing, dimension, dxf, laser-cutting, sheet-metal, pdf, diagram, wiring-diagram, mermaid, drawio, d2, wireviz, ezdxf, techdraw, freecad, fusion, autocad, solidworks, text-to-cad, mcp, claude-code, codex]
+tags: [ai-agents, freecad]
+keywords: [drawing, 2d, engineering-drawing, dimension, dxf, laser-cutting, sheet-metal, pdf, diagram, wiring-diagram, mermaid, drawio, d2, wireviz, ezdxf, techdraw, fusion, autocad, solidworks, text-to-cad, mcp, claude-code, codex]
 job: 2d-drawing
 answer: Never let an AI draw sizes from its head. For a part, let an agent write a script that draws from the 3D model; for a laser, export the flat shape from the same model; for a diagram, let it write text such as Mermaid or a draw.io file. Then look at the result.
 ways: 8

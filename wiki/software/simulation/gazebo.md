@@ -2,7 +2,8 @@
 type: tool
 name: Gazebo
 summary: The open-source robot simulator paired with ROS 2 (formerly Ignition, not Gazebo Classic); SDF worlds, physics and sensors driven from the gz CLI and ros_gz, with Harmonic as this wiki's Jazzy pairing.
-tags: [gazebo, gz-sim, ignition, harmonic, jetty, fortress, ionic, sdf, ros-gz, gz-ros2-control, fuel, simulation, ros2]
+tags: [gazebo, ros2, robot-models]
+keywords: [gz-sim, ignition, harmonic, jetty, fortress, ionic, sdf, ros-gz, gz-ros2-control, fuel, simulation]
 kind: tool
 area: sim
 support: first-class

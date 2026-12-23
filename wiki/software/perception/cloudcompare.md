@@ -2,7 +2,8 @@
 type: tool
 name: CloudCompare
 summary: GPL desktop application for inspecting, aligning, comparing and cleaning point clouds and meshes, with a command-line mode for batch runs; builders use it to check a SLAM map against a reference scan and to clean maps.
-tags: [cloudcompare, point-cloud, mesh, c2c-distance, c2m-distance, icp, registration, map-cleaning, slam-evaluation, lidar, las, ply, pcd, gui]
+tags: [slam, lidar, point-cloud]
+keywords: [cloudcompare, mesh, c2c-distance, c2m-distance, icp, registration, map-cleaning, slam-evaluation, las, ply, pcd, gui]
 kind: tool
 area: perception
 support: documented

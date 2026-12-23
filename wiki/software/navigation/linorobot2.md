@@ -2,7 +2,8 @@
 type: tool
 name: linorobot2
 summary: Apache-2.0 recipe for a DIY ROS 2 mobile robot (2WD, 4WD skid-steer, mecanum); micro-ROS firmware for Pico and ESP32 boards plus launch files with Nav2, SLAM Toolbox and an EKF already configured, and a Gazebo twin. Source only for Jazzy and Lyrical, no rosdistro release.
-tags: [mobile-robot, diy, differential-drive, skid-steer, mecanum, micro-ros, esp32, raspberry-pi-pico, nav2, slam-toolbox, gazebo, ros2]
+tags: [slam, nav2, gazebo, micro-ros, ros2, esp32]
+keywords: [mobile-robot, diy, differential-drive, skid-steer, mecanum, raspberry-pi-pico, slam-toolbox]
 kind: framework
 area: nav
 support:

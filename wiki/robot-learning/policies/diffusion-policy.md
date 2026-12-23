@@ -2,7 +2,8 @@
 type: tool
 name: Diffusion Policy
 summary: Chi et al.'s visuomotor imitation policy that denoises a short chunk of future actions from camera frames and robot state; the reference repo (MIT) is unreleased and quiet since 2023, and the method is maintained in LeRobot (Apache-2.0, U-Net variant) and robomimic 0.5. Needs a CUDA GPU to train (about 8 to 14 GB in LeRobot's guide); inference latency claims range from 0.1 s to 0.37 s per chunk.
-tags: [diffusion-policy, imitation-learning, behavior-cloning, visuomotor, action-chunking, ddpm, ddim, unet, transformer, lerobot, robomimic, push-t, so-101, manipulation]
+tags: [action-policy, lerobot, so-101]
+keywords: [diffusion-policy, imitation-learning, behavior-cloning, visuomotor, action-chunking, ddpm, ddim, unet, transformer, robomimic, push-t, manipulation]
 kind: policy
 area: learning
 support:

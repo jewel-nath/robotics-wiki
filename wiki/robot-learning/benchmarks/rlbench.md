@@ -2,7 +2,8 @@
 type: tool
 name: RLBench
 summary: Imperial College's 100-task manipulation benchmark for a simulated Franka Panda in CoppeliaSim 4.1 through PyRep, with unlimited motion-planned demonstrations; the base of PerAct, RVT and most 3D keyframe policies. Its own licence allows non-commercial research only, CoppeliaSim Edu is limited to schools and universities, and the code has been quiet since mid-2024.
-tags: [rlbench, benchmark, simulation, manipulation, coppeliasim, pyrep, franka, imitation-learning, reinforcement-learning, few-shot, multi-task, peract, rvt, non-commercial]
+tags: [benchmark, non-commercial]
+keywords: [rlbench, simulation, manipulation, coppeliasim, pyrep, franka, imitation-learning, reinforcement-learning, few-shot, multi-task, peract, rvt]
 kind: framework
 area: learning
 support:

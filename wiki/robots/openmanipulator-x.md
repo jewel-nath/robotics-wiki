@@ -2,7 +2,8 @@
 type: robot
 name: OpenManipulator-X
 summary: ROBOTIS's small 4-joint arm with a gripper on five Dynamixel XM430 servos, with Onshape CAD and Apache-2.0 ROS 2 packages; the standard arm for TurtleBot3 mobile manipulation, now joined by the OMX and OMY lines.
-tags: [dynamixel, xm430, robotis, turtlebot3, ros2, moveit, onshape, education, omx, omy]
+tags: [ros2, moveit]
+keywords: [dynamixel, xm430, robotis, turtlebot3, onshape, education, omx, omy]
 types: [robot-arm]
 tier: B
 openness: partial

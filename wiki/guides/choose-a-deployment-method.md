@@ -2,7 +2,8 @@
 type: guide
 name: Choose a deployment method
 summary: How to package, install, start and update the software on a ROS 2 robot (PC, Raspberry Pi or Jetson), from one robot to a fleet - native apt and systemd, your own debs, Docker or Podman images, jetson-containers, snaps, Pixi, Nix, A/B OS update tools and balena - decided by hardware access, robot count, site network, rollback, team skills and paid terms.
-tags: [deployment, packaging, updates, ota, rollback, systemd, robot-upstart, apt, bloom, aptly, docker, compose, podman, quadlet, jetson, jetson-containers, isaac-ros, snap, snapcraft, pixi, robostack, nix, mender, rauc, swupdate, balena, ansible, fleet, open-rmf, sros2, ros2]
+tags: [ros2, jetson, deployment, docker]
+keywords: [packaging, updates, ota, rollback, systemd, robot-upstart, apt, bloom, aptly, compose, podman, quadlet, jetson-containers, isaac-ros, snap, snapcraft, pixi, robostack, nix, mender, rauc, swupdate, balena, ansible, fleet, open-rmf, sros2]
 question: How should I package, install and update the software on my ROS 2 robot?
 options: [apt-systemd, own-debs, docker-compose, podman-quadlet, jetson-containers, snap, pixi, nix, ota-image, balena]
 recommendation: "Native for the first robot: ROS 2 Jazzy from apt, a colcon workspace and a hand-written systemd unit; from the second robot or the first field deployment, versioned releases - Docker Engine and Compose images deployed by digest, or your own debs on small hosts - with a health-gated rollout and rollback; jetson-containers or Isaac ROS images for CUDA on Jetson; an A/B OS update tool only when a failed OS update must never strand a robot."

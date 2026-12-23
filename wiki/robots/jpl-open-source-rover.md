@@ -2,7 +2,8 @@
 type: robot
 name: JPL Open Source Rover
 summary: Six-wheel rocker-bogie rover from NASA JPL built from goBILDA aluminium parts, a KiCad control board and a Raspberry Pi; a fully open, well-documented build for rough ground.
-tags: [rocker-bogie, six-wheel, mars-rover, gobilda, raspberry-pi, roboclaw, ros2, kicad, onshape, outdoor]
+tags: [ros2, outdoor, kicad, raspberry-pi]
+keywords: [rocker-bogie, six-wheel, mars-rover, gobilda, roboclaw, onshape]
 types: [mobile-robot]
 tier: A
 drive: [ackermann]

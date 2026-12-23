@@ -2,7 +2,8 @@
 type: tool
 name: OMPL
 summary: The Open Motion Planning Library from Rice University's Kavraki Lab; BSD-licensed C++ sampling-based planners (RRT-Connect, PRM, RRT*, KPIECE and many more) with nanobind Python wheels since 2.0, and MoveIt 2's default planner. Jazzy ships 1.7.0, Lyrical 2.0.2.
-tags: [ompl, motion-planning, sampling-based-planning, rrt, rrt-connect, prm, rrt-star, kinodynamic, constrained-planning, vamp, python, pip, moveit, kavraki-lab]
+tags: [moveit, motion-planning, python]
+keywords: [ompl, sampling-based-planning, rrt, rrt-connect, prm, rrt-star, kinodynamic, constrained-planning, vamp, pip, kavraki-lab]
 kind: library
 area: manip
 support:

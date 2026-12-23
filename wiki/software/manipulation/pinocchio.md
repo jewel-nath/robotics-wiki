@@ -2,7 +2,8 @@
 type: tool
 name: Pinocchio
 summary: BSD-2-Clause C++ library with Python bindings from Inria and LAAS-CNRS for fast rigid-body kinematics and dynamics with analytical derivatives; loads URDF, SDF, MJCF and SRDF; 4.1.0 binaries for every ROS 2 distro, plus conda-forge and pip `pin`; the base of Crocoddyl, TSID and Aligator. It is not a planner or an IK solver.
-tags: [pinocchio, rigid-body-dynamics, kinematics, jacobian, rnea, aba, crba, analytical-derivatives, centroidal, urdf, mjcf, srdf, coal, crocoddyl, tsid, aligator, stack-of-tasks, inria]
+tags: [ros2, kinematics, robot-models]
+keywords: [pinocchio, rigid-body-dynamics, jacobian, rnea, aba, crba, analytical-derivatives, centroidal, urdf, mjcf, srdf, coal, crocoddyl, tsid, aligator, stack-of-tasks, inria]
 kind: library
 area: manip
 support:

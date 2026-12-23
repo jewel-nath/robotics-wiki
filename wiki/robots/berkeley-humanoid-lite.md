@@ -2,7 +2,8 @@
 type: robot
 name: Berkeley Humanoid Lite
 summary: Open 0.8 m, 16 kg humanoid from UC Berkeley whose 22 joints use 3D-printed cycloidal actuators on drone motors, with Onshape CAD, a BOM of about USD 4,350 and RL walking.
-tags: [humanoid, cycloidal-gearbox, 3d-printed-actuator, bldc, can-bus, isaac-lab, mujoco, onshape, reinforcement-learning, teleoperation]
+tags: [3d-printed, isaac-sim, mujoco, can-bus]
+keywords: [humanoid, cycloidal-gearbox, 3d-printed-actuator, bldc, isaac-lab, onshape, reinforcement-learning, teleoperation]
 types: [humanoid]
 tier: A
 drive: [legs]

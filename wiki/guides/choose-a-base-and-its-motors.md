@@ -2,7 +2,8 @@
 type: guide
 name: Choose a base and its motors
 summary: Which wheels, motors, drivers and casters a wheeled robot of 1 to 80 kg needs - gear motors, bus servos, direct-drive wheels, hub servo motors, hoverboard wheels or swerve modules - with a rule to size them and what a pair of each can pull.
-tags: [mobile-base, wheels, motors, hub-motor, gear-motor, swerve, omni, mecanum, casters, differential-drive, torque, sizing, ramp, carpet, amr]
+tags: []
+keywords: [mobile-base, wheels, motors, hub-motor, gear-motor, swerve, omni, mecanum, casters, differential-drive, torque, sizing, ramp, carpet, amr]
 question: Which wheels and motors should my robot's base have?
 options: [dc-gear-motor, feetech-sts3215, waveshare-ddsm115, hoverboard-hub-motor, zltech-zllg, rev-maxswerve]
 recommendation: "Two driven wheels and casters, unless the task needs sideways driving: 37 mm gear motors with encoders up to about 6 kg, two Waveshare DDSM115 wheels up to 12 kg, two ZLTECH hub motors with one ZLAC8015D driver from 12 to 50 kg; three or four swerve modules when a heavy two-armed robot must move in any direction."

@@ -2,7 +2,8 @@
 type: tool
 name: PlotJuggler
 summary: Desktop time-series plotter for ROS 2 topics, rosbag2 and MCAP files and PX4 logs; drag fields into synced plots to tune controllers and check sensors. Jazzy's apt repo ships the 3.x line; 4.x is a separate rewrite.
-tags: [plotting, time-series, rosbag2, mcap, ulog, px4, lua, debugging, live-topics]
+tags: [ros2, visualization]
+keywords: [plotting, time-series, rosbag2, mcap, ulog, px4, lua, debugging, live-topics]
 kind: tool
 area: ros2
 support: documented

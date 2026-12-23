@@ -6,7 +6,8 @@ argument-hint: <slugs, names, or a question>
 Compare **$ARGUMENTS** using the wiki.
 
 1. **Find the pages:** by slug, by name, or by filtering a section's frontmatter for what the
-   question asks (for example, robot arms with a cost under 300 USD).
+   question asks (for example, robot arms with a cost under 300 USD). `tags` hold topics from
+   `tools/words.yaml`, `keywords` every other word.
 2. **Read the frontmatter first.** Open the page bodies only for what the frontmatter does not
    hold.
 3. **Build one table:** a row per page; columns for what the question asks, plus cost with its

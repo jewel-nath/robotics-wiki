@@ -2,7 +2,8 @@
 type: robot
 name: AM-ARM200
 summary: Printable arm with six joints and a gripper on the SO-101's Feetech bus, with three 95 kg·cm servos at the base, shoulder and elbow; the arm of AlohaMini 2, about $388 in parts for a leader and a follower, run through a LeRobot fork.
-tags: [leader-follower, feetech, sts3095, sts3215, lerobot, 3d-printed, low-cost, wrist-yaw, alohamini, so-101-derivative]
+tags: [so-101, lerobot, low-cost, 3d-printed, leader-follower]
+keywords: [feetech, sts3095, sts3215, wrist-yaw, alohamini, so-101-derivative]
 types: [robot-arm]
 tier: B
 openness: full

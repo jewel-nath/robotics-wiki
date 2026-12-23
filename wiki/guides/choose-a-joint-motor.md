@@ -2,7 +2,8 @@
 type: guide
 name: Choose a joint motor
 summary: Which motor to put in the joints of an arm, hand, head or leg - hobby servos, Feetech and Dynamixel bus servos, or Damiao, RobStride and CubeMars CAN motors - by the torque it holds all day, its price, its mass and what happens when the power goes.
-tags: [joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, qdd, can, torque, sizing, arm, hand, leg, brake]
+tags: [can-bus, torque-control]
+keywords: [joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, qdd, can, torque, sizing, arm, hand, leg, brake]
 question: Which motor should turn my robot's joints?
 options: [pwm-servo, feetech-sts3215, robotis-dynamixel-x, damiao-dm-j, odrive]
 recommendation: "Feetech STS3215 bus servos for arms that lift up to about 300 g; Dynamixel XL330 or XC330 where fingers need force control; Damiao DM-J motors on CAN for one to three kilograms; RobStride 03 or 04 for shoulders, waists and legs that need 20 to 40 N·m all day; hobby servos only for things that carry nothing."

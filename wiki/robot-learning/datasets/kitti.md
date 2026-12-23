@@ -2,7 +2,8 @@
 type: tool
 name: KITTI and KITTI-360
 summary: The classic driving datasets from Karlsruhe (stereo cameras, a Velodyne HDL-64E, GPS/IMU) with benchmarks for odometry, 3D detection and more; licensed CC BY-NC-SA 3.0, so non-commercial; evo and MOLA's ROS 2 packages replay and score it.
-tags: [kitti, kitti-360, dataset, benchmark, odometry, slam, lidar, velodyne, stereo, 3d-detection, evo, mola, non-commercial]
+tags: [slam, benchmark, lidar, depth-vision, sensor-fusion, non-commercial]
+keywords: [kitti, kitti-360, dataset, odometry, velodyne, stereo, 3d-detection, evo, mola]
 kind: dataset
 area: perception
 support:

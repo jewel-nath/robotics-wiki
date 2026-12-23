@@ -2,7 +2,8 @@
 type: robot
 name: Robotiq 2F-85
 summary: Electric two-finger adaptive gripper with 85 mm stroke, the default end effector on many research arms and datasets, now with an official BSD-licensed ROS 2 driver, C++ SDK and sim assets.
-tags: [gripper, parallel-jaw, adaptive, underactuated, modbus-rtu, rs-485, 2f-140, droid, robotiq]
+tags: [ros2]
+keywords: [gripper, parallel-jaw, adaptive, underactuated, modbus-rtu, rs-485, 2f-140, droid, robotiq]
 types: [hand-gripper]
 tier: B
 openness: software-only

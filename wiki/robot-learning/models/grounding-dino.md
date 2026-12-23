@@ -2,7 +2,8 @@
 type: tool
 name: Grounding DINO
 summary: IDEA Research's open-vocabulary detector that returns boxes for whatever a text prompt names; the open release (Swin-T and Swin-B weights) is Apache-2.0 but idle since August 2024, Grounding DINO 1.5 and 1.6 are cloud-API only, and paired with SAM it turns a word into a mask (Grounded SAM).
-tags: [grounding-dino, open-vocabulary, zero-shot-detection, text-prompt, grounded-sam, grounded-sam-2, sam, idea-research, transformers, isaac-ros, labelling]
+tags: [ros2, computer-vision, discontinued]
+keywords: [grounding-dino, open-vocabulary, zero-shot-detection, text-prompt, grounded-sam, grounded-sam-2, sam, idea-research, transformers, isaac-ros, labelling]
 kind: model
 area: perception
 support:

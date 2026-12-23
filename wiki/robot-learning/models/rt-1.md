@@ -2,7 +2,8 @@
 type: tool
 name: RT-1 (Robotics Transformer 1)
 summary: Google's 2022 Robotics Transformer, a 35M-parameter TensorFlow policy trained on 130k demonstrations from the Everyday Robots fleet that set the large-scale imitation baseline; the Apache-2.0 repo is archived (last commit 2023-02-10), but RT-1 and RT-1-X checkpoints remain downloadable and serve as baselines in SimplerEnv. Use Octo, OpenVLA, pi0 or SmolVLA for new work.
-tags: [rt-1, rt-1-x, robotics-transformer, google, deepmind, everyday-robots, imitation-learning, transformer, tensorflow, efficientnet, film, tokenlearner, open-x-embodiment, simplerenv, baseline, archived]
+tags: [discontinued]
+keywords: [rt-1, rt-1-x, robotics-transformer, google, deepmind, everyday-robots, imitation-learning, transformer, tensorflow, efficientnet, film, tokenlearner, open-x-embodiment, simplerenv, baseline, archived]
 kind: model
 area: learning
 support:

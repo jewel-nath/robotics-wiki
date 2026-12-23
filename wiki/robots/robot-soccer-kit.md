@@ -2,7 +2,8 @@
 type: robot
 name: Robot Soccer Kit (RSK)
 summary: A small three-omniwheel robot with a solenoid kicker, located by an overhead camera, for teaching coordinates, control and soccer strategy in Python; non-commercial licence.
-tags: [omniwheel, holonomic, esp32, kicker, aruco, overhead-camera, robocup, python, education]
+tags: [non-commercial, esp32, python, computer-vision]
+keywords: [omniwheel, holonomic, kicker, aruco, overhead-camera, robocup, education]
 types: [mobile-robot]
 tier: A
 drive: [omni]

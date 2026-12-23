@@ -2,7 +2,8 @@
 type: tool
 name: RTAB-Map
 summary: Graph SLAM library and ROS 2 stack from IntRoLab for RGB-D, stereo and 2D or 3D lidar, with loop closure, multi-session SQLite map databases and occupancy grids for Nav2; BSD, with GPL and non-commercial build options.
-tags: [slam, visual-slam, rgbd, stereo, lidar, loop-closure, graph-slam, occupancy-grid, octomap, localization, rtabmap-ros, ros2]
+tags: [slam, nav2, ros2, lidar, depth-vision]
+keywords: [visual-slam, rgbd, stereo, loop-closure, graph-slam, occupancy-grid, octomap, localization, rtabmap-ros]
 kind: library
 area: perception
 support:

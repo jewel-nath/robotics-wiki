@@ -2,7 +2,8 @@
 type: robot
 name: Reachy and Reachy 2
 summary: Pollen Robotics' research humanoid torso with two 7-DoF arms built from Orbita parallel actuators, a 3-DoF neck, stereo and depth cameras and an optional omnidirectional base; Reachy 2 has an Apache-2.0 ROS 2 Humble stack, Gazebo and MuJoCo simulation and LeRobot support, and sells for $70,000, while its hardware design is not published.
-tags: [humanoid, torso, mobile-manipulator, orbita, parallel-actuator, ros2, lerobot, vr-teleoperation, pollen-robotics, hugging-face, gazebo, mujoco]
+tags: [bimanual, ros2, lerobot, mujoco, gazebo, depth-vision]
+keywords: [humanoid, torso, mobile-manipulator, orbita, parallel-actuator, vr-teleoperation, pollen-robotics, hugging-face]
 types: [humanoid, mobile-manipulator]
 tier: B
 drive: [omni]

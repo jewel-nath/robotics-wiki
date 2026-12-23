@@ -37,7 +37,8 @@ they say.
    numbered, dated list of sources at the end. Link other people's files; never copy them. Update an existing page instead
    of making a second one. Move each written page's row from "Waiting for a page" to "Pages made"
    in every triage note that names it. A component takes its `kind` from `tools/words.yaml` and its `maker` from
-   `sources/makers.yaml`: add a new company there first.
+   `sources/makers.yaml`: add a new company there first. `tags` and a robot's `use_cases` take only words from
+   `tools/words.yaml`; every other search word goes into `keywords`.
 5. **Finish.** Fill `counts` in the triage note's frontmatter, then run
    `uv run tools/build_index.py` and `uv run tools/lint.py` and fix every error.
 6. **Report:** pages made and updated, index-only rows, rejected entries, and anything you were

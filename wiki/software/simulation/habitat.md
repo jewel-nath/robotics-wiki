@@ -2,7 +2,8 @@
 type: tool
 name: Habitat
 summary: Meta's embodied-AI platform (habitat-sim plus habitat-lab) for fast, photorealistic indoor navigation and rearrangement research; MIT code, but Meta stopped active development after v0.3.4 and most scene datasets are non-commercial.
-tags: [simulator, embodied-ai, navigation, rearrangement, habitat-sim, habitat-lab, hm3d, humanoids, python, conda]
+tags: [non-commercial, discontinued, python]
+keywords: [simulator, embodied-ai, navigation, rearrangement, habitat-sim, habitat-lab, hm3d, humanoids, conda]
 kind: library
 area: sim
 support: documented

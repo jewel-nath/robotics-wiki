@@ -2,7 +2,8 @@
 type: tool
 name: Zephyr
 summary: Apache-2.0 RTOS with its own build system (west, CMake, Kconfig, devicetree) and vendor-neutral driver APIs for CAN, sensors and USB on boards such as the ESP32-S3, Raspberry Pi Pico, STM32 Nucleo and Teensy 4; micro-ROS ships a Zephyr module.
-tags: [zephyr, rtos, firmware, west, kconfig, devicetree, cmake, can, usb, sensors, esp32-s3, rp2040, stm32, teensy, micro-ros, lts]
+tags: [micro-ros, can-bus, rtos, esp32, stm32, teensy]
+keywords: [zephyr, firmware, west, kconfig, devicetree, cmake, can, usb, sensors, esp32-s3, rp2040, lts]
 kind: framework
 area: firmware
 support:

@@ -2,7 +2,8 @@
 type: concept
 name:
 summary:
-tags: []
+tags: []           # at most 6, the most useful first: the words under tags in tools/words.yaml
+keywords: []       # every other word somebody may search for: models, makers, chips, other names
 area:
 prerequisites: []
 related: []

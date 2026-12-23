@@ -2,7 +2,8 @@
 type: robot
 name: UMI gripper (Universal Manipulation Interface)
 summary: Hand-held, 3D-printed parallel-jaw gripper with a GoPro as its only sensor, for collecting robot-free demonstrations that train policies for real arms; about $371 in parts, MIT-licensed code, CAD published without a licence.
-tags: [data-collection, hand-held, gopro, diffusion-policy, orb-slam3, imitation-learning, 3d-printed, umi]
+tags: [low-cost, 3d-printed, action-policy]
+keywords: [data-collection, hand-held, gopro, diffusion-policy, orb-slam3, imitation-learning, umi]
 types: [hand-gripper]
 tier: B
 openness: partial

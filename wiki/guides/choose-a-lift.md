@@ -2,7 +2,8 @@
 type: guide
 name: Choose a lift for a robot with arms
 summary: How a wheeled robot raises its arms from the floor to a shelf - a standing-desk column, an industrial lifting column, a rail with a screw, a belt or a servo and rack - compared by travel, speed, price, stiffness and whether it holds with the power off, with what nine real robots use.
-tags: [lift, lifting-column, desk-column, flexispot, timotion, thomson, linear-rail, lead-screw, ball-screw, belt-drive, rack-and-pinion, bimanual, mobile-manipulator, self-locking, brake]
+tags: [bimanual, lift, safety]
+keywords: [lifting-column, desk-column, flexispot, timotion, thomson, linear-rail, lead-screw, ball-screw, belt-drive, rack-and-pinion, mobile-manipulator, self-locking, brake]
 question: How should my robot raise and lower its arms?
 options: [yor, mabel, nori-a3, aharobot, alohamini, hello-robot-stretch]
 recommendation: "One column of a standing desk for a two-armed robot of 20 kg and more: about 600 mm of travel, 30 to 37 mm/s, and it holds itself; a rail with a lead screw when the lift must be light or cost little; a belt with a brake when it must be fast. Ask for the bending load before you buy: desk makers do not publish one."

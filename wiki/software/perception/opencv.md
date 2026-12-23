@@ -2,7 +2,8 @@
 type: tool
 name: OpenCV
 summary: The computer-vision library under most robot perception code (calibration, features, pose from points, stereo, image I/O); Apache-2.0 since 4.5.0, newest release 5.1.0, while ROS 2 Jazzy builds against Ubuntu 24.04's OpenCV 4.6.0 and reaches it through cv_bridge.
-tags: [opencv, cv2, computer-vision, cv-bridge, vision-opencv, image-geometry, opencv-contrib, opencv-python, cuda, calibration, solvepnp, ros2]
+tags: [ros2, computer-vision, nvidia-gpu, calibration]
+keywords: [opencv, cv2, cv-bridge, vision-opencv, image-geometry, opencv-contrib, opencv-python, cuda, solvepnp]
 kind: library
 area: perception
 support:

@@ -2,7 +2,8 @@
 type: robot
 name: AgileX PiPER
 summary: Low-cost commercial 6-axis arm on a CAN bus with a 1.5 kg payload, an MIT-licensed Python SDK and ROS drivers, and an official MuJoCo model; a common follower arm for imitation-learning labs.
-tags: [can-bus, 6-axis, lightweight, leader-follower, mujoco, ros2, moveit, commercial]
+tags: [ros2, ready-made, leader-follower, moveit, mujoco, can-bus]
+keywords: [6-axis, lightweight, commercial]
 types: [robot-arm]
 tier: B
 openness: software-only

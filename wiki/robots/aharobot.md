@@ -2,7 +2,8 @@
 type: robot
 name: AhaRobot
 summary: Two-armed mobile robot from Tianjin University with each arm on its own belt-driven vertical rail and joints that never lift the arm's weight, about $1,000 in hardware by its authors' count; its files are GPL-3.0 with a ban on all commercial use.
-tags: [mobile-manipulator, bimanual, vertical-rail, belt-drive, scara, feetech, sts3215, backlash, hub-motor, odrive, differential-drive, apriltag, teleoperation, imitation-learning, ros2, non-commercial]
+tags: [non-commercial, bimanual, lift, ros2]
+keywords: [mobile-manipulator, vertical-rail, belt-drive, scara, feetech, sts3215, backlash, hub-motor, odrive, differential-drive, apriltag, teleoperation, imitation-learning]
 types: [mobile-manipulator]
 tier: B
 drive: [differential]

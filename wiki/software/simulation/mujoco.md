@@ -2,7 +2,8 @@
 type: tool
 name: MuJoCo
 summary: Google DeepMind's open-source physics engine for articulated robots in contact, driven from Python or C; the default simulator for robot learning and control research, with MuJoCo Menagerie as the first place to look for a robot's model.
-tags: [simulation, physics, contact, mjcf, urdf, python, mjspec, mjx, jax, mujoco-warp, gpu, menagerie, reinforcement-learning, ros2-control, headless]
+tags: [mujoco, robot-models, nvidia-gpu, python]
+keywords: [simulation, physics, contact, mjcf, urdf, mjspec, mjx, jax, mujoco-warp, gpu, menagerie, reinforcement-learning, ros2-control, headless]
 kind: library
 area: sim
 support: first-class

@@ -81,13 +81,13 @@ def check_enum(report: Report, where: str, field: str, value, allowed: list) -> 
             report.error(where, "E003", f"'{field}' is '{item}'; allowed: {', '.join(map(str, allowed))}")
 
 
-def check_list(report: Report, where: str, field: str, value, most: int) -> None:
+def check_list(report: Report, where: str, field: str, value, most: int | None) -> None:
     if is_empty(value):
         return
     if not isinstance(value, list) or any(is_empty(item) for item in value):
         report.error(where, "E003", f"'{field}' must be a list of words, such as [one] or [one, two]")
         return
-    if len(value) > most:
+    if most and len(value) > most:
         report.error(where, "E003", f"'{field}' has {len(value)} words; at most {most}")
     for item in value:
         if value.count(item) > 1:
@@ -203,11 +203,14 @@ def check_pages(report: Report, schema: dict, known_makers: set[str]) -> None:
             for field in schema["common"]["required"] + rules.get("required", []):
                 if is_empty(data.get(field)):
                     report.error(where, "E002", f"'{field}' is empty")
-            check_enum(report, where, "evidence", data.get("evidence"), schema["common"]["evidence"])
-            for field, allowed in (rules.get("enums") or {}).items():
+            for field, allowed in (schema["common"]["enums"] | (rules.get("enums") or {})).items():
                 check_enum(report, where, field, data.get(field), list(fixed_words(allowed)) if isinstance(allowed, str) else allowed)
-            for field, most in (rules.get("max_items") or {}).items():
+            for field, most in (schema["common"]["max_items"] | (rules.get("max_items") or {})).items():
                 check_list(report, where, field, data.get(field), most)
+            one, other = schema["common"]["apart"]
+            for word in as_list(data.get(one)):
+                if word in as_list(data.get(other)):
+                    report.error(where, "E003", f"'{word}' is in '{one}' and in '{other}'; keep it in '{one}'")
             for old, new in (rules.get("renamed") or {}).items():
                 if old in data:
                     report.error(where, "E002", f"'{old}' is now '{new}': see docs/frontmatter.md")

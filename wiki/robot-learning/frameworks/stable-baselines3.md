@@ -2,7 +2,8 @@
 type: tool
 name: Stable-Baselines3
 summary: Reliable PyTorch implementations of model-free RL algorithms (PPO, SAC, TD3, DQN, A2C, DDPG, HER) behind a Gymnasium interface, with SB3-Contrib (TQC, CrossQ, RecurrentPPO, TRPO) and the RL Zoo for tuned hyperparameters; MIT, maintained by DLR-RM. Best for single-machine CPU or few-environment training; GPU-parallel simulators use RSL-RL or rl_games instead.
-tags: [stable-baselines3, sb3, reinforcement-learning, ppo, sac, td3, tqc, crossq, sb3-contrib, rl-zoo, sbx, gymnasium, pytorch, dlr]
+tags: [python]
+keywords: [stable-baselines3, sb3, reinforcement-learning, ppo, sac, td3, tqc, crossq, sb3-contrib, rl-zoo, sbx, gymnasium, pytorch, dlr]
 kind: library
 area: learning
 support:

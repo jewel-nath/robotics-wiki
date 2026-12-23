@@ -2,7 +2,8 @@
 type: robot
 name: Universal Robots UR3, UR5, UR10 and e-Series
 summary: The most widely deployed collaborative arms, from the 2008 UR5 to the e-Series and UR Series; closed hardware with an official BSD-3 ROS 2 driver that covers every model, plus URSim and MuJoCo models.
-tags: [cobot, ur5e, e-series, cb3, industrial, ros2, moveit, ursim, commercial]
+tags: [ros2, ready-made, moveit, mujoco]
+keywords: [cobot, ur5e, e-series, cb3, industrial, ursim, commercial]
 types: [robot-arm]
 tier: B
 openness: software-only

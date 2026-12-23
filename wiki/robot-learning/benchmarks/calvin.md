@@ -2,7 +2,8 @@
 type: tool
 name: CALVIN
 summary: Freiburg's PyBullet benchmark for language-conditioned, long-horizon manipulation - a Franka Panda at a desk in four environment variants, 24 hours of play data and chains of five instructions scored by average length; MIT code, but no code changes since early 2024 and datasets of 166 to 656 GB on one HTTP server.
-tags: [calvin, benchmark, simulation, language-conditioned, long-horizon, imitation-learning, play-data, pybullet, franka, vla, hulc, multi-task]
+tags: [vla, benchmark]
+keywords: [calvin, simulation, language-conditioned, long-horizon, imitation-learning, play-data, pybullet, franka, hulc, multi-task]
 kind: framework
 area: learning
 support:

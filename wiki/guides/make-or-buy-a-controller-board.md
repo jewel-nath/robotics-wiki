@@ -2,7 +2,8 @@
 type: guide
 name: Make or buy a controller board
 summary: Whether a robot or gadget should run on a ready board, on a carrier board you solder yourself or on a factory-assembled board of your own, with prices for 5, 100 and 500 pieces, JLCPCB's assembly fees explained, which ESP32 modules rule out the cheap assembly, and what makes an order dear.
-tags: [pcb, pcba, assembly, jlcpcb, lcsc, cost, carrier-board, esp32, esp32-s3, module, bare-chip, economic-pcba, standard-pcba, prototype, small-batch, make-or-buy]
+tags: [esp32]
+keywords: [pcb, pcba, assembly, jlcpcb, lcsc, cost, carrier-board, esp32-s3, module, bare-chip, economic-pcba, standard-pcba, prototype, small-batch, make-or-buy]
 question: Should I buy a ready controller board or make my own, and what does my own cost?
 options: ["development board and modules on wires", "ready robot board", "ready gadget board with screen and battery", "carrier board you solder yourself", "own board, factory-assembled"]
 recommendation: "Buy for the first robot, and for any gadget with a screen, battery and case. A two-layer carrier board under 100 x 100 mm, with sockets for ready modules, for one to ten robots. A factory-assembled board of your own when you need a shape, connectors or protection nobody sells, or from some tens of robots: about $27-31 each at 5 pieces and $11 at 100 for a small two-motor controller, before shipping and import tax. JLCPCB's cheap Economic assembly takes the ESP32-C3-WROOM-02, but no ESP32-S3 module."

@@ -2,7 +2,8 @@
 type: tool
 name: Segment Anything (SAM, SAM 2, SAM 3)
 summary: Meta's promptable segmentation models; SAM and SAM 2 (Apache-2.0 code and weights) turn a point or box into a mask and SAM 2 tracks it through video, while SAM 3 (Meta's own SAM License, gated weights) also returns every instance of a text concept; robot builders use the masks for grasping, pose estimation and labelling.
-tags: [sam, sam2, sam3, segment-anything, segmentation, masks, video-tracking, open-vocabulary, meta, edgetam, mobilesam, isaac-ros, labelling]
+tags: [grasping, ros2, computer-vision]
+keywords: [sam, sam2, sam3, segment-anything, segmentation, masks, video-tracking, open-vocabulary, meta, edgetam, mobilesam, isaac-ros, labelling]
 kind: model
 area: perception
 support:

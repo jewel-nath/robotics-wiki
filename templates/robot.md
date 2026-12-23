@@ -2,7 +2,8 @@
 type: robot
 name:
 summary:
-tags: []
+tags: []           # at most 6, the most useful first: the words under tags in tools/words.yaml
+keywords: []       # every other word somebody may search for: models, makers, chips, other names
 types: []          # one or two, the main one first: the words under robot_types in tools/words.yaml
 tier:              # A | B
 drive: []          # how it moves: differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying; empty if it stands
@@ -16,7 +17,7 @@ stack: {actuators: , mcu: , compute: , sensors: [], sim_models: [], ros2: }
 cost: {type: , usd: , as_of: , source: }   # type: bom | kit | retail
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }
-use_cases: []
+use_cases: []      # the words under uses in tools/words.yaml
 evidence:          # built | researched | vendor-claim
 last_verified:
 ---

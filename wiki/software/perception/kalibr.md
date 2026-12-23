@@ -2,7 +2,8 @@
 type: tool
 name: Kalibr
 summary: ETH Zurich's calibration toolbox for multi-camera rigs, camera-IMU extrinsics and time offset, IMU-IMU and rolling-shutter cameras; ROS 1 only (newest Noetic, end of life May 2025), untagged, last commit March 2024, so ROS 2 users convert their bags and run it in its Docker image.
-tags: [kalibr, calibration, camera-imu, multi-camera, extrinsics, time-offset, aprilgrid, visual-inertial, rolling-shutter, docker, rosbags, ros1]
+tags: [sensor-fusion, discontinued, docker, calibration, ros1]
+keywords: [kalibr, camera-imu, multi-camera, extrinsics, time-offset, aprilgrid, visual-inertial, rolling-shutter, rosbags]
 kind: tool
 area: perception
 support:

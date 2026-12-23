@@ -2,7 +2,8 @@
 type: tool
 name: Pixi (with RoboStack)
 summary: prefix.dev's conda-based environment manager; with RoboStack's channels it installs ROS 2 Jazzy, Humble, Lyrical or Rolling on Linux, macOS and Windows from one lock file, without apt or root.
-tags: [pixi, robostack, conda, conda-forge, windows, macos, lock-file, reproducible, prefix-dev]
+tags: [ros2, deployment]
+keywords: [pixi, robostack, conda, conda-forge, windows, macos, lock-file, reproducible, prefix-dev]
 kind: tool
 area: ros2
 support: documented

@@ -2,7 +2,8 @@
 type: part
 name: Orbbec Gemini 330 depth cameras
 summary: Stereo depth cameras with the depth chip inside, a wide 90 × 65° view and an IMU in every model; the Gemini 335 costs $264 and sees from 10 cm, the 335L and 336L reach 6 m, so they rival a RealSense for less money.
-tags: [orbbec, gemini-335, gemini-335l, gemini-336, gemini-336l, gemini-2, astra, depth-camera, rgb-d, stereo, imu, orbbec-sdk]
+tags: [depth-vision]
+keywords: [orbbec, gemini-335, gemini-335l, gemini-336, gemini-336l, gemini-2, astra, depth-camera, rgb-d, stereo, imu, orbbec-sdk]
 kind: depth-camera
 maker: orbbec
 model: Gemini 330 series

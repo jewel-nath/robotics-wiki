@@ -2,7 +2,8 @@
 type: part
 name: ROBOTIS OpenCR 1.0
 summary: ROBOTIS's open robot controller, an STM32F746 Cortex-M7 board with three TTL and three RS-485 Dynamixel ports, an IMU and 12 V and 5 V power outputs; the low-level board of TurtleBot3, which reads it over the Dynamixel protocol rather than micro-ROS.
-tags: [mcu, stm32, stm32f7, cortex-m7, robotis, dynamixel, turtlebot3, robot-controller, imu, arduino, micro-ros]
+tags: [micro-ros, stm32, arduino]
+keywords: [mcu, stm32f7, cortex-m7, robotis, dynamixel, turtlebot3, robot-controller, imu]
 kind: robot-controller
 maker: robotis
 model: OpenCR 1.0

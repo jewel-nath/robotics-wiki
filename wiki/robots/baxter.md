@@ -2,7 +2,8 @@
 type: robot
 name: Baxter
 summary: Rethink Robotics' two-armed collaborative robot (2012, $22,000) with series elastic actuators and a face screen; a long-running ROS 1 research platform, discontinued since Rethink closed in 2018, with BSD-licensed SDK, URDF and Gazebo models.
-tags: [cobot, dual-arm, series-elastic-actuator, ros1, rethink-robotics, discontinued, gazebo]
+tags: [discontinued, bimanual, ros2, torque-control, ros1, gazebo]
+keywords: [cobot, dual-arm, series-elastic-actuator, rethink-robotics]
 types: [robot-arm]
 tier: B
 openness: software-only

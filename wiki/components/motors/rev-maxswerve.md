@@ -2,7 +2,8 @@
 type: part
 name: REV 3 in MAXSwerve module
 summary: A 1.7 kg metal wheel module that drives and steers, from US school robotics, at $275 without motors and $555 with them; three or four of them make a base that moves in any direction and carries a two-armed robot.
-tags: [rev-robotics, maxswerve, swerve, neo, neo-550, neo-vortex, spark-max, spark-flex, frc, holonomic, mobile-base]
+tags: []
+keywords: [rev-robotics, maxswerve, swerve, neo, neo-550, neo-vortex, spark-max, spark-flex, frc, holonomic, mobile-base]
 kind: swerve-module
 maker: rev-robotics
 model: REV-21-3005

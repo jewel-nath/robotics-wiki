@@ -2,7 +2,8 @@
 type: robot
 name: Thor (AngelLM)
 summary: 3D-printed six-axis arm with a servo gripper, designed in FreeCAD by Ángel LM, driven by stepper motors through printed gears and belts, controlled with G-code from GRBL or RepRapFirmware, with a ROS 2 Humble MoveIt package; all files CC BY-SA 4.0, components about €350.
-tags: [3d-printed, stepper, nema17, grbl, g-code, freecad, kicad, arduino-mega, moveit2, ros2, education]
+tags: [ros2, 3d-printed, moveit, kicad, freecad, arduino]
+keywords: [stepper, nema17, grbl, g-code, arduino-mega, moveit2, education]
 types: [robot-arm]
 tier: B
 openness: full

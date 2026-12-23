@@ -2,7 +2,8 @@
 type: tool
 name: FoundationPose
 summary: NVIDIA's model for 6D pose estimation and tracking of objects it never saw in training, from RGB-D plus a mesh or a few reference images; the research code and weights may be used only for non-commercial research or evaluation, while Isaac ROS FoundationPose (Apache-2.0 code, NGC weights under an NVIDIA model EULA) is the ROS 2 path on NVIDIA GPUs.
-tags: [foundationpose, 6d-pose, pose-estimation, object-tracking, novel-objects, rgbd, cad-model, grasping, nvidia, isaac-ros, tensorrt, non-commercial]
+tags: [grasping, ros2, depth-vision, computer-vision, non-commercial]
+keywords: [foundationpose, 6d-pose, pose-estimation, object-tracking, novel-objects, rgbd, cad-model, nvidia, isaac-ros, tensorrt]
 kind: model
 area: perception
 support:

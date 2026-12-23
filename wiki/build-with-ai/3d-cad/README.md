@@ -2,7 +2,8 @@
 type: ai-design
 name: Model parts in 3D with AI
 summary: Every way to make a 3D model of a part with AI in December 2026 - agents that write FreeCAD, build123d or OpenSCAD, the AI links of Fusion, Onshape and SolidWorks, text-to-CAD services and mesh generators - what each has really shown, which is better for whom, and the steps from a caliper to a part that fits.
-tags: [cad, 3d-model, freecad, build123d, cadquery, openscad, fusion, onshape, solidworks, mcp, claude-code, codex, text-to-cad, zoo, claude-3d-builds, meshy, 3d-printing, parametric, step, benchmark]
+tags: [ai-agents, freecad, benchmark, 3d-printed]
+keywords: [cad, 3d-model, build123d, cadquery, openscad, fusion, onshape, solidworks, mcp, claude-code, codex, text-to-cad, zoo, claude-3d-builds, meshy, 3d-printing, parametric, step]
 job: 3d-model
 answer: An AI agent that writes the part as a script from sizes you measured, in FreeCAD for a whole robot or in build123d or OpenSCAD for a single part, and a small test print before the real one. Mesh generators are for looks only.
 ways: 8

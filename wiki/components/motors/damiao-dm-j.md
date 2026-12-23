@@ -2,7 +2,8 @@
 type: part
 name: Damiao DM-J joint motors
 summary: Brushless joint motors with a planetary gearbox, driver and two encoders inside, on a CAN bus; the DM-J4310 gives 3 N·m all day at 300 g for about $120, the DM-J8009P 20 N·m, and together they make the kilogram-class open arms.
-tags: [damiao, dm-j4310, dm-j4340, dm-j4340p, dm-j8009p, dm-j10422p, quasi-direct-drive, qdd, can, can-fd, mit-mode, openarm]
+tags: [can-bus, torque-control]
+keywords: [damiao, dm-j4310, dm-j4340, dm-j4340p, dm-j8009p, dm-j10422p, quasi-direct-drive, qdd, can, can-fd, mit-mode, openarm]
 kind: joint-motor
 maker: damiao
 model: DM-J series

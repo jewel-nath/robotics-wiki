@@ -2,7 +2,8 @@
 type: tool
 name: MoveIt 2
 summary: The standard ROS 2 motion-planning framework for arms; move_group with OMPL, Pilz, CHOMP and STOMP pipelines, IK plugins, collision checking, Servo jogging, a Python API and the Task Constructor. BSD-3-Clause, led by PickNik; binaries for Humble to Lyrical and Rolling.
-tags: [moveit, moveit2, motion-planning, manipulation, arm, inverse-kinematics, collision-checking, ompl, pilz, chomp, stomp, servo, moveit-py, task-constructor, hybrid-planning, setup-assistant, ros2]
+tags: [moveit, motion-planning, ros2, kinematics]
+keywords: [moveit2, manipulation, arm, inverse-kinematics, collision-checking, ompl, pilz, chomp, stomp, servo, moveit-py, task-constructor, hybrid-planning, setup-assistant]
 kind: framework
 area: manip
 support:

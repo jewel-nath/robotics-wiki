@@ -2,7 +2,8 @@
 type: guide
 name: Choose a SLAM system
 summary: Which SLAM, odometry or state-estimation system a ROS 2 robot should run (SLAM Toolbox, Cartographer, RTAB-Map, KISS-ICP, LIO-SAM, ORB-SLAM3, VINS-Fusion, OpenVINS, robot_localization), decided by sensors, compute, Jazzy and Lyrical binaries, maintenance and licence; with how to measure the result.
-tags: [slam, localization, odometry, state-estimation, sensor-fusion, 2d-lidar, 3d-lidar, rgbd, stereo, visual-inertial, lidar-inertial, imu, gps, ros2, nav2, evo]
+tags: [slam, nav2, ros2, lidar, depth-vision, sensor-fusion]
+keywords: [localization, odometry, state-estimation, 2d-lidar, 3d-lidar, rgbd, stereo, visual-inertial, lidar-inertial, imu, gps, evo]
 question: Which SLAM, odometry or state-estimation system should my robot run?
 options: [slam-toolbox, cartographer, rtab-map, kiss-icp, lio-sam, orb-slam3, vins-fusion, openvins, robot-localization]
 recommendation: "Fuse wheel odometry and IMU with robot_localization first; then SLAM Toolbox for a 2D lidar, RTAB-Map for an RGB-D or stereo camera or a 3D lidar (KISS-ICP, or RKO-LIO when an IMU is fitted, as its odometry), and OpenVINS for a camera plus IMU if GPL-3.0 suits you."

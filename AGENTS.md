@@ -16,7 +16,8 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | an idea: problems, products and gaps in farming, health, industry, schools and more | [wiki/applications/README.md](wiki/applications/README.md) |
 
 1. **Open that list first.** Its table is made from the pages. Then open the one to three pages you need.
-2. **Not in a list? Search the text:** `grep -ril "hub motor" wiki skills`. Every page begins with a one-line `summary` and `tags`.
+2. **Not in a list? Search the text:** `grep -ril "hub motor" wiki skills`. Every page begins with a one-line `summary`, `tags`
+   (topics from a fixed list) and `keywords` (every other word, such as `sts3215`).
 3. **Say how sure it is.** `evidence` is `built` (somebody built or ran it), `researched` (read in its repository, documents or paper)
    or `vendor-claim` (only the maker says so). Prices and versions are as old as `last_verified`: check them again before anybody buys.
 4. **Name the page and its source.** `[3]` in the text is entry 3 of the list at the end of the page.
@@ -53,7 +54,8 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 
 **Rules for a page**
 
-- **Header:** the fields in [docs/frontmatter.md](docs/frontmatter.md). The file name is the slug.
+- **Header:** the fields in [docs/frontmatter.md](docs/frontmatter.md). The file name is the slug. `tags` and `use_cases` take only words
+  from [tools/words.yaml](tools/words.yaml); any other word goes into `keywords`.
 - **Every number has a source:** a `[n]` in the text and an entry in the one numbered list at the end. What is unknown stays empty.
 - **Costs** are in USD, with date, source and kind: `bom`, `kit` or `retail`.
 - **Plain English.** Short sentences and common words, for readers whose first language is not English.

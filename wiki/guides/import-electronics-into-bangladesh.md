@@ -2,7 +2,8 @@
 type: guide
 name: Import electronics and robot parts into Bangladesh
 summary: What a student, a maker or a small company pays and needs to bring boards, motors, lidars, batteries and finished robots into Bangladesh - the tax for each kind of part from the customs' own calculator, two customs rulings that matter for robots, express courier against cargo agent against your own import licence, radio permits, battery rules, and paying abroad.
-tags: [bangladesh, import, customs, import-duty, hs-code, tti, advance-ruling, courier, dhl, fedex, cargo-agent, irc, bin, vat, btrc, noc, lithium-battery, jlcpcb, aliexpress, de-minimis, pcb, robot-parts]
+tags: [bangladesh]
+keywords: [import, customs, import-duty, hs-code, tti, advance-ruling, courier, dhl, fedex, cargo-agent, irc, bin, vat, btrc, noc, lithium-battery, jlcpcb, aliexpress, de-minimis, pcb, robot-parts]
 question: How do I bring electronics and robot parts into Bangladesh, and what do the taxes, papers and freight cost?
 options: ["buy in Bangladesh", "express courier in your own name", "post", "door-to-door cargo agent", "air cargo with your own import licence", "sea freight"]
 recommendation: "Buy batteries, cables, screws and boxes in Bangladesh: they carry the highest tax. Bring a few boards and parts by express courier and count on 30 to 65 percent tax plus the courier's fee. Use a door-to-door agent for 10 to 100 kg when you need no import papers, and your own import licence with a clearing agent once you sell in quantity and want the VAT back. Ask customs for a ruling before the first large order."

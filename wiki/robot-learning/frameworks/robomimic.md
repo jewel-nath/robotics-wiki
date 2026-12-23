@@ -2,7 +2,8 @@
 type: tool
 name: robomimic
 summary: Stanford's MIT-licensed framework for learning manipulation from demonstrations - BC, BC-RNN, BC-Transformer, Diffusion Policy, HBC and offline RL (IRIS, BCQ, CQL, IQL, TD3-BC) - with the robomimic HDF5 format and MIT datasets on robosuite tasks; v0.5.0 is only on GitHub (PyPI stops at 0.3.0), and it needs robosuite v1.5.1 from source.
-tags: [robomimic, imitation-learning, behavior-cloning, bc-rnn, bc-transformer, diffusion-policy, offline-rl, iql, cql, hdf5, robosuite, datasets, arise]
+tags: [action-policy, python]
+keywords: [robomimic, imitation-learning, behavior-cloning, bc-rnn, bc-transformer, diffusion-policy, offline-rl, iql, cql, hdf5, robosuite, datasets, arise]
 kind: framework
 area: learning
 support:

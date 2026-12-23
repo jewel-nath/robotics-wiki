@@ -2,7 +2,8 @@
 type: tool
 name: Isaac Sim
 summary: NVIDIA's GPU robot simulator on Omniverse and OpenUSD, with PhysX, RTX-rendered cameras and lidars, Replicator synthetic data and a ROS 2 bridge; the base of Isaac Lab. Its code is Apache-2.0, but it runs only with NVIDIA-licensed components on an RTX GPU.
-tags: [simulation, nvidia, omniverse, openusd, usd, physx, newton, rtx, sensors, synthetic-data, replicator, ros2, urdf, mjcf, isaac-lab, sim-to-real]
+tags: [isaac-sim, ros2, robot-models, sim-to-real, nvidia-gpu]
+keywords: [simulation, nvidia, omniverse, openusd, usd, physx, newton, rtx, sensors, synthetic-data, replicator, urdf, mjcf, isaac-lab]
 kind: tool
 area: sim
 support: documented

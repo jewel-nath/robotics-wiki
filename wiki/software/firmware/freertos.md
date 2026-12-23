@@ -2,7 +2,8 @@
 type: tool
 name: FreeRTOS
 summary: The small MIT-licensed RTOS kernel that ESP-IDF builds on and STM32 and RP2040 projects add; tasks, queues, mutexes and timers on Cortex-M, ESP32 and RP2040, and the base micro-ROS runs on for STM32 and ESP32.
-tags: [freertos, rtos, kernel, firmware, mcu, cortex-m, stm32, esp32, esp-idf, rp2040, smp, micro-ros, aws, lts]
+tags: [micro-ros, rtos, esp32, stm32]
+keywords: [freertos, kernel, firmware, mcu, cortex-m, esp-idf, rp2040, smp, aws, lts]
 kind: library
 area: firmware
 support:

@@ -2,7 +2,8 @@
 type: application
 name:
 summary:
-tags: []
+tags: []           # at most 6, the most useful first: the words under tags in tools/words.yaml
+keywords: []       # every other word somebody may search for: models, makers, chips, other names
 scope:             # what the page covers, and what it leaves out
 segments: []       # sub-areas covered, for example weeding, spraying, livestock
 counts: {products: , projects: , ideas: }

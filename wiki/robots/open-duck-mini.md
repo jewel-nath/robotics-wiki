@@ -2,7 +2,8 @@
 type: robot
 name: Open Duck Mini v2
 summary: A 42 cm, 3D-printed biped in the style of Disney's BD-X droid, with Onshape CAD, a BOM of about EUR 400 and an open RL sim-to-real pipeline on cheap Feetech servos.
-tags: [biped, bd-x, feetech, sts3215, 3d-printed, reinforcement-learning, sim-to-real, mujoco, onshape, raspberry-pi]
+tags: [low-cost, 3d-printed, sim-to-real, mujoco, raspberry-pi]
+keywords: [biped, bd-x, feetech, sts3215, reinforcement-learning, onshape]
 types: [other-walker]
 tier: A
 drive: [legs]

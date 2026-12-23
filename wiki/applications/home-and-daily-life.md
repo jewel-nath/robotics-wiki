@@ -2,7 +2,8 @@
 type: application
 name: Home, shops and daily life
 summary: Robots, AI and IoT for homes, small shops and street vendors - gas-cylinder leaks, electrical fires, power cuts and dying backup batteries, water pumping, chores, spoiling fresh food and short-weighing scales; what exists, the gaps, and automation project ideas in three budget tiers.
-tags: [home, home-automation, smart-home, lpg, gas-leak, electrical-fire, load-shedding, ips, battery, water-tank, pump, chores, cooking, small-shop, retail, weighing-scale, cold-storage, home-assistant, esphome, bangladesh, showcase]
+tags: [bangladesh, iot, power-design]
+keywords: [home, home-automation, smart-home, lpg, gas-leak, electrical-fire, load-shedding, ips, battery, water-tank, pump, chores, cooking, small-shop, retail, weighing-scale, cold-storage, home-assistant, esphome, showcase]
 scope: Household safety, energy and water, chores, and small shops and vendors, with Bangladesh's numbers first; elderly care and disability aids are on the health page; gas and mains ideas are tested only with safe gases and low-voltage models.
 segments: [gas-safety, electrical-fire, power-backup, water-and-pumps, chores-and-cooking, home-security, small-shops, street-vendors, cold-storage]
 counts: {products: 22, projects: 16, ideas: 12}

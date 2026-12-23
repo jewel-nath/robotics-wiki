@@ -2,7 +2,8 @@
 type: part
 name: ST NUCLEO-F446RE
 summary: ST's Nucleo-64 board for the STM32F446RE, a 180 MHz Cortex-M4F with two CAN controllers, hardware encoder timers and an onboard ST-LINK debugger; the wiki's STM32 reference board, from the F4 family the Atlas's STM32 robots use.
-tags: [mcu, stm32, stm32f4, nucleo, cortex-m4, can, bxcan, st-link, stm32cube, zephyr, micro-ros, freertos]
+tags: [micro-ros, can-bus, rtos, stm32]
+keywords: [mcu, stm32f4, nucleo, cortex-m4, can, bxcan, st-link, stm32cube, zephyr, freertos]
 kind: board
 maker: stmicroelectronics
 model: NUCLEO-F446RE

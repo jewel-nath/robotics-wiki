@@ -2,7 +2,8 @@
 type: robot
 name: ToddlerBot
 summary: Stanford's 0.56 m, 30-DoF 3D-printed Dynamixel humanoid with a Jetson Orin NX, built for RL and imitation learning, with a full sim-to-real and teleop stack.
-tags: [humanoid, dynamixel, jetson, 3d-printed, reinforcement-learning, imitation-learning, mujoco, mjx, teleop, loco-manipulation]
+tags: [3d-printed, whole-body-control, sim-to-real, mujoco, jetson]
+keywords: [humanoid, dynamixel, reinforcement-learning, imitation-learning, mjx, teleop, loco-manipulation]
 types: [humanoid]
 tier: A
 drive: [legs]

@@ -2,7 +2,8 @@
 type: robot
 name: Franka Emika Panda and Franka Research 3
 summary: Seven-axis research arm with torque sensors in every joint and a 1 kHz control interface; the 2017 Panda is end of life and the Franka Research 3 replaces it, with Apache-2.0 libfranka, franka_ros2 and MuJoCo models.
-tags: [cobot, panda, fr3, torque-sensing, 7-dof, fci, libfranka, ros2, mujoco, commercial]
+tags: [ros2, ready-made, torque-control, mujoco]
+keywords: [cobot, panda, fr3, torque-sensing, 7-dof, fci, libfranka, commercial]
 types: [robot-arm]
 tier: B
 openness: software-only

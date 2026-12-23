@@ -2,7 +2,8 @@
 type: robot
 name: Allegro Hand
 summary: Commercial four-finger research hand with 16 motor-driven joints from Wonik Robotics; the closed hand most open-hand papers benchmark against, with official ROS 2 drivers and models; price on request.
-tags: [dexterous-hand, four-finger, direct-drive, can-bus, ros2-control, mujoco, isaac-gym, commercial]
+tags: [ros2, ready-made, isaac-sim, mujoco, can-bus, ros2-control]
+keywords: [dexterous-hand, four-finger, direct-drive, isaac-gym, commercial]
 types: [hand-gripper]
 tier: B
 openness: software-only

@@ -2,7 +2,8 @@
 type: tool
 name: ArduPilot
 summary: GPL-3.0 autopilot firmware with stable Copter, Plane, Rover (ground vehicles and boats) and Sub builds; it talks MAVLink to ground stations and MAVROS, reaches ROS 2 through its AP_DDS client, and runs Lua scripts on the flight controller.
-tags: [ardupilot, autopilot, flight-controller, arducopter, arduplane, rover, ardusub, boat, mavlink, ap-dds, micro-ros-agent, lua, sitl, mission-planner, mavproxy]
+tags: [micro-ros, ros2, flight-control, outdoor]
+keywords: [ardupilot, autopilot, flight-controller, arducopter, arduplane, rover, ardusub, boat, mavlink, ap-dds, micro-ros-agent, lua, sitl, mission-planner, mavproxy]
 kind: framework
 area: firmware
 support:

@@ -2,7 +2,8 @@
 type: tool
 name: GraspNet-1Billion
 summary: SJTU's benchmark for 6-DoF parallel-jaw grasping in clutter, 190 scenes and 97,280 RGB-D images from a RealSense D435 and an Azure Kinect with over 1.1 billion grasp labels, scored by the graspnetAPI toolkit; data, labels and baseline are for non-commercial use only.
-tags: [graspnet-1billion, graspnet, dataset, benchmark, grasping, 6-dof-grasp, rgbd, realsense, azure-kinect, graspnetapi, force-closure, non-commercial]
+tags: [grasping, benchmark, depth-vision, non-commercial]
+keywords: [graspnet-1billion, graspnet, dataset, 6-dof-grasp, rgbd, realsense, azure-kinect, graspnetapi, force-closure]
 kind: dataset
 area: manip
 support:

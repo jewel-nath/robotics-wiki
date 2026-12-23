@@ -7,7 +7,11 @@ areas: &areas [cad, pcb, sim, ros2, firmware, perception, nav, manip, control, l
 common:
   # Every wiki page also ends with one numbered list under "## Sources"; the lint checks it.
   required: [type, name, summary, evidence, last_verified]
-  evidence: [built, researched, vendor-claim]
+  max_items: {tags: 6, keywords: }  # lists of single words, no word twice; with a limit, or empty for none
+  apart: [tags, keywords]  # a word stands in one of the two
+  enums:
+    evidence: [built, researched, vendor-claim]
+    tags: tags
 
 # Which page types may live in which wiki section.
 sections:
@@ -23,10 +27,11 @@ sections:
 types:
   robot:
     required: [types, tier, openness]
-    max_items: {types: 2}  # lists with a limit, and without the same word twice
+    max_items: {types: 2, use_cases: }
     renamed: {category: types}  # an old field, and the one that took its place
     enums:
       types: robot_types
+      use_cases: uses
       tier: [A, B]
       drive: [differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying]
       openness: [full, partial, software-only, closed-reference]

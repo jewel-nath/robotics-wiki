@@ -2,7 +2,8 @@
 type: robot
 name: MABEL
 summary: Open 56-DoF mobile two-armed robot from NYU with a three-module swerve base, a desk-column lift, back-drivable arms and tendon hands, about $8,056 in parts for the cheapest build; its base firmware, print files and power design are not in the release.
-tags: [bimanual, swerve, lift, openarm, orca-hand, damiao, vision-pro, whole-body, teleoperation, mujoco, lerobot, tip-over]
+tags: [bimanual, lift, lerobot, whole-body-control, mujoco]
+keywords: [swerve, openarm, orca-hand, damiao, vision-pro, whole-body, teleoperation, tip-over, mobile-manipulation]
 types: [mobile-manipulator, humanoid]
 tier: A
 drive: [swerve]
@@ -16,7 +17,7 @@ stack: {actuators: [robotis-dynamixel-x, damiao-dm-j, rev-maxswerve, dc-motor-dr
 cost: {type: bom, usd: 8056.03, as_of: 2026-07-31, source: "https://github.com/robotmabel/open_mabel/tree/main/hardware/bom"}
 build: {difficulty: 5, hours: , print_hours: }
 maturity: {last_commit: 2026-12-18, stars: 86, active: true}
-use_cases: [teleop, imitation-learning, data-collection, mobile-manipulation, research]
+use_cases: [teleop, imitation-learning, data-collection, manipulation, research]
 evidence: researched
 last_verified: 2026-11-24
 ---

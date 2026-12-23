@@ -2,7 +2,8 @@
 type: tool
 name: ManiSkill
 summary: GPU-parallel robot simulator and benchmark for manipulation learning, built on SAPIEN (ManiSkill3); about 70 Gymnasium tasks, some 35 robots including SO100 and Koch v1.1, HDF5 demonstrations, PPO, SAC, BC, Diffusion Policy and ACT baselines, and sim-to-real tooling. Code Apache-2.0, assets CC BY-NC 4.0; GPU simulation only on Linux with an NVIDIA GPU. Last commit 2026-08-01.
-tags: [maniskill, maniskill3, maniskill2, sapien, physx, gpu-simulation, manipulation, reinforcement-learning, imitation-learning, benchmark, gymnasium, demonstrations, hdf5, lerobot, sim-to-real, real2sim, so100, koch, panda, widowx]
+tags: [benchmark, lerobot, so-101, non-commercial, sim-to-real, nvidia-gpu]
+keywords: [maniskill, maniskill3, maniskill2, sapien, physx, gpu-simulation, manipulation, reinforcement-learning, imitation-learning, gymnasium, demonstrations, hdf5, real2sim, so100, koch, panda, widowx]
 kind: framework
 area: learning
 support:

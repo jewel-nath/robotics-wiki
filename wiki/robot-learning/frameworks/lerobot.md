@@ -2,7 +2,8 @@
 type: tool
 name: LeRobot
 summary: Hugging Face's PyTorch library for learning on real robots - drivers and teleoperation from the SO-101 and Koch arms to the Unitree G1, the LeRobotDataset v3.0 format on the Hub, and about 30 policies from ACT and Diffusion Policy to pi0.5, SmolVLA and GR00T, trained and deployed with the lerobot-* commands; Apache-2.0 code, weights and datasets under their own licences.
-tags: [lerobot, hugging-face, imitation-learning, teleoperation, lerobotdataset, act, diffusion-policy, smolvla, pi0, pi05, groot, vla, so-101, koch, lekiwi, unitree-g1, remote-inference, rtc, hil-serl, libero, metaworld, pytorch]
+tags: [vla, action-policy, lerobot, so-101, python]
+keywords: [hugging-face, imitation-learning, teleoperation, lerobotdataset, act, diffusion-policy, smolvla, pi0, pi05, groot, koch, lekiwi, unitree-g1, remote-inference, rtc, hil-serl, libero, metaworld, pytorch]
 kind: framework
 area: learning
 support:

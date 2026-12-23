@@ -2,7 +2,8 @@
 type: part
 name: ODrive motor controllers (S1, Pro, Micro)
 summary: A credit-card-sized controller that turns one bare brushless motor into a servo, 12 to 48 V and 40 A with a heat spreader, with CAN, USB and a magnet encoder on the board, for $149; the way to use a hoverboard wheel or a motor nobody sells as a joint.
-tags: [odrive, odrive-s1, odrive-pro, odrive-micro, foc, bldc, motor-controller, can, usb, hoverboard, brake-resistor]
+tags: [can-bus, torque-control]
+keywords: [odrive, odrive-s1, odrive-pro, odrive-micro, foc, bldc, motor-controller, can, usb, hoverboard, brake-resistor]
 kind: bldc-driver
 maker: odrive
 model: S1

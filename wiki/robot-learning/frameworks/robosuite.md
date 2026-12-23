@@ -2,7 +2,8 @@
 type: tool
 name: robosuite
 summary: MIT-licensed MuJoCo framework for robot-learning research, with standard tabletop manipulation tasks, research arms, mobile manipulators and a humanoid, operational-space and whole-body controllers, teleoperation and HDF5 demo recording; the simulator under robomimic, LIBERO and RoboCasa. Release 1.5.2 (2025-12) breaks on current MuJoCo unless you pin it; slow maintenance since mid-2026.
-tags: [robosuite, mujoco, simulation, manipulation, imitation-learning, reinforcement-learning, benchmark, osc, operational-space-control, whole-body-ik, teleoperation, hdf5, robomimic, libero, robocasa, arise]
+tags: [mujoco, benchmark, kinematics, whole-body-control]
+keywords: [robosuite, simulation, manipulation, imitation-learning, reinforcement-learning, osc, operational-space-control, whole-body-ik, teleoperation, hdf5, robomimic, libero, robocasa, arise]
 kind: framework
 area: learning
 support:

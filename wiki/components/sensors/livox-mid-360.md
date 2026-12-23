@@ -2,7 +2,8 @@
 type: part
 name: Livox Mid-360
 summary: A 265 g 3D lidar that sees all round and up to 52° above the horizon, 200,000 points a second out to 40 m on dark things, with an IMU inside; $979 before tariffs, the eye of humanoids, dogs and robots that must see table tops.
-tags: [livox, mid-360, mid-360s, mid-360l, 3d-lidar, point-cloud, imu, lidar-inertial, fast-lio, unitree-g1, ethernet]
+tags: [lidar, point-cloud, sensor-fusion]
+keywords: [livox, mid-360, mid-360s, mid-360l, 3d-lidar, imu, lidar-inertial, fast-lio, unitree-g1, ethernet]
 kind: 3d-lidar
 maker: livox
 model: Mid-360

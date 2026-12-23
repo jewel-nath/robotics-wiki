@@ -2,7 +2,8 @@
 type: tool
 name: PX4
 summary: BSD-3-Clause autopilot firmware for multicopters, fixed-wing and VTOL (rovers experimental) on Pixhawk-standard flight controllers, hosted by the Dronecode Foundation, with a uXRCE-DDS bridge that puts its uORB topics on ROS 2.
-tags: [px4, autopilot, flight-controller, pixhawk, drone, uav, vtol, rover, uxrce-dds, px4-msgs, mavlink, qgroundcontrol, nuttx, sitl, dronecode]
+tags: [rtos, ros2, flight-control, outdoor]
+keywords: [px4, autopilot, flight-controller, pixhawk, drone, uav, vtol, rover, uxrce-dds, px4-msgs, mavlink, qgroundcontrol, nuttx, sitl, dronecode]
 kind: framework
 area: firmware
 support:

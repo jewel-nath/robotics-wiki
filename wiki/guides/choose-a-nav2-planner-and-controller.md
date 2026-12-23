@@ -2,7 +2,8 @@
 type: guide
 name: Choose a Nav2 planner and controller
 summary: Which Nav2 global planner (NavFn, Smac 2D, Smac Hybrid-A*, Smac State Lattice, Theta*) and controller (DWB, Regulated Pure Pursuit, MPPI, Graceful, with Rotation Shim as a wrapper) a ROS 2 robot should start with, decided by drive type, footprint shape, environment, speed and CPU; with pairings that work and when Nav2 is the wrong tool.
-tags: [nav2, navigation, path-planning, path-following, planner, controller, smac, hybrid-a-star, state-lattice, theta-star, navfn, mppi, dwb, regulated-pure-pursuit, graceful, rotation-shim, footprint, ackermann, omnidirectional, ros2]
+tags: [nav2, motion-planning, ros2]
+keywords: [navigation, path-planning, path-following, planner, controller, smac, hybrid-a-star, state-lattice, theta-star, navfn, mppi, dwb, regulated-pure-pursuit, graceful, rotation-shim, footprint, ackermann, omnidirectional]
 question: Which Nav2 global planner and controller should my robot start with?
 options: [navfn, smac-2d, smac-hybrid, smac-lattice, theta-star, dwb, regulated-pure-pursuit, mppi, graceful, rotation-shim]
 recommendation: "Smac 2D (or the shipped NavFn) with MPPI for a circular differential or omni base; Smac Hybrid-A* with MPPI or Regulated Pure Pursuit for a car-like or legged robot; Smac State Lattice with a footprint polygon for a non-circular base in tight spaces; Regulated Pure Pursuit when the CPU is small."

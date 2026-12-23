@@ -96,3 +96,94 @@ component_kinds:  # `kind` of a component: exactly one; `folder` is where its pa
   extrusion: {folder: mechanical, name: Extrusion, about: "aluminium profiles for frames"}
   screw: {folder: mechanical, name: Screw, about: "screws, nuts and threaded inserts"}
   sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}
+
+uses:  # `use_cases` of a robot: what it is used for, as its sources show
+  research: {name: Research, about: "papers and labs work with it"}
+  education: {name: Education, about: "made for or used in lessons and courses"}
+  hobby: {name: Hobby, about: "people build it for themselves"}
+  competition: {name: Competition, about: "RoboCup, races and other contests"}
+  home: {name: Home, about: "work in a household"}
+  industry: {name: Industry & Logistics, about: "work in factories, warehouses and shops"}
+  hri: {name: People & Robots, about: "talks with people, reacts to them or keeps them company (human-robot interaction)"}
+  manipulation: {name: Manipulation, about: "picks, moves and handles things, standing or driving"}
+  locomotion: {name: Locomotion, about: "studies of walking, running and balance"}
+  navigation: {name: Navigation, about: "maps a place and finds its way"}
+  teleop: {name: Teleoperation, about: "a person steers it from a distance or with a leader arm"}
+  data-collection: {name: Data Collection, about: "records demonstrations to learn from"}
+  imitation-learning: {name: Imitation Learning, about: "learns from demonstrations"}
+  reinforcement-learning: {name: Reinforcement Learning, about: "learns by trial, mostly in simulation"}
+
+tags:  # `tags` of any page: at most six topics that cut across the sections. Every other word goes into `keywords`
+  # robot software
+  ros2: {name: ROS 2, about: "works with ROS 2 or is about it"}
+  ros1: {name: ROS 1, about: "its software is for the old ROS 1"}
+  nav2: {name: Nav2, about: "navigation with Nav2"}
+  moveit: {name: MoveIt, about: "arm motion with MoveIt or MoveIt 2"}
+  ros2-control: {name: ros2_control, about: "drives its hardware through ros2_control"}
+  micro-ros: {name: micro-ROS, about: "ROS 2 on a microcontroller"}
+  middleware: {name: Middleware, about: "how programs and machines talk: DDS, Zenoh and the RMW layers"}
+  docker: {name: Docker, about: "runs or ships in containers"}
+  deployment: {name: Deployment & Fleets, about: "install, update and run the software of one robot or many"}
+  visualization: {name: Visualization & Logs, about: "show, record and plot what a robot does"}
+  python: {name: Python, about: "used or programmed from Python"}
+  # simulation
+  mujoco: {name: MuJoCo, about: "has a MuJoCo model or runs in MuJoCo"}
+  gazebo: {name: Gazebo, about: "runs in Gazebo, the old Gazebo Classic included"}
+  isaac-sim: {name: Isaac Sim & Lab, about: "NVIDIA's Isaac Sim, Isaac Lab and the older Isaac Gym"}
+  robot-models: {name: Robot Model Files, about: "software that reads or writes URDF, MJCF, SDF or USD"}
+  sim-to-real: {name: Sim-to-Real, about: "brings what was learned in simulation to the real robot"}
+  # robot learning
+  lerobot: {name: LeRobot, about: "works with Hugging Face's LeRobot"}
+  vla: {name: VLA Models, about: "vision-language-action models: from picture and words to motion"}
+  action-policy: {name: ACT & Diffusion Policy, about: "small policies trained from one's own demonstrations"}
+  benchmark: {name: Benchmarks, about: "measures and compares methods or tools"}
+  whole-body-control: {name: Whole-Body Control, about: "moves base, body, arms or legs as one"}
+  grasping: {name: Grasping, about: "finds how to take hold of a thing"}
+  # seeing, mapping and planning
+  slam: {name: SLAM & Localization, about: "builds a map or finds the robot in it"}
+  lidar: {name: Lidar, about: "2D and 3D lidars, and software that uses their scans"}
+  depth-vision: {name: Depth & Stereo Vision, about: "depth cameras, stereo pairs and RGB-D data"}
+  point-cloud: {name: Point Clouds, about: "works on 3D points"}
+  sensor-fusion: {name: Odometry & Sensor Fusion, about: "joins wheels, IMU, camera, lidar or GPS into one position"}
+  computer-vision: {name: Computer Vision, about: "finds objects, markers, faces or areas in a picture"}
+  calibration: {name: Calibration, about: "measures the errors and places of cameras and sensors"}
+  motion-planning: {name: Motion Planning, about: "finds a path for an arm or a base"}
+  kinematics: {name: Kinematics & Dynamics, about: "computes joint angles, poses and forces"}
+  # brains
+  esp32: {name: ESP32, about: "any chip of the ESP32 family"}
+  arduino: {name: Arduino, about: "Arduino boards or the Arduino framework"}
+  stm32: {name: STM32, about: "ST's microcontrollers"}
+  teensy: {name: Teensy, about: "PJRC's Teensy boards"}
+  raspberry-pi: {name: Raspberry Pi, about: "the Linux computer, not the Pico"}
+  jetson: {name: Jetson, about: "NVIDIA's small GPU computers"}
+  nvidia-gpu: {name: NVIDIA GPU, about: "software that needs or gains much from an NVIDIA graphics card"}
+  edge-ai: {name: AI on the Robot, about: "runs neural networks on the robot itself"}
+  rtos: {name: RTOS, about: "FreeRTOS, Zephyr, NuttX"}
+  # connecting
+  can-bus: {name: CAN Bus, about: "CAN, CAN FD and CANopen"}
+  iot: {name: Wi-Fi & IoT, about: "sensors and gadgets on Wi-Fi, LoRa or MQTT"}
+  web: {name: Browser & Web, about: "a browser, a web page or WebSocket is part of it"}
+  # how a robot is built
+  3d-printed: {name: 3D Printed, about: "printed parts, or how to make them"}
+  low-cost: {name: Low Cost, about: "a whole robot for about 500 USD or less, or cheap for its kind"}
+  beginner-friendly: {name: For Beginners, about: "a good first robot, board or program"}
+  ready-made: {name: Ready-Made, about: "a finished product of a company, not a build"}
+  so-101: {name: SO-101 Family, about: "the SO-100 and SO-101 arms and what is built on them"}
+  bimanual: {name: Two Arms, about: "two arms that work together"}
+  lift: {name: Lift, about: "raises its arms or body on a column or rail"}
+  leader-follower: {name: Leader & Follower Arms, about: "a small arm in the hand steers the working arm"}
+  torque-control: {name: Torque Control, about: "joints that feel or set torque, such as quasi-direct drive"}
+  faces-screens: {name: Faces & Screens, about: "a face or a picture on a small screen"}
+  voice: {name: Voice & Chat, about: "listens, speaks or answers with a language model"}
+  outdoor: {name: Outdoor, about: "rough ground, fields and GPS"}
+  flight-control: {name: Drones & Autopilots, about: "flying robots, PX4, ArduPilot and MAVLink"}
+  safety: {name: Safety, about: "emergency stops, brakes and safe work near people"}
+  power-design: {name: Power & Batteries, about: "choose the battery, the voltages and the fuses"}
+  # design tools
+  ai-agents: {name: AI Agents & MCP, about: "work done with an AI agent, its skills or an MCP server"}
+  kicad: {name: KiCad, about: "KiCad files, or work in KiCad"}
+  freecad: {name: FreeCAD, about: "FreeCAD files, or work in FreeCAD"}
+  # good to know before you choose
+  non-commercial: {name: Non-Commercial Licence, about: "part of it may not be used in a product"}
+  discontinued: {name: Discontinued, about: "no longer made, sold or maintained"}
+  bangladesh: {name: Bangladesh, about: "prices, rules and problems there"}

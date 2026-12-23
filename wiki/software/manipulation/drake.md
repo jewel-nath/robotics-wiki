@@ -2,7 +2,8 @@
 type: tool
 name: Drake
 summary: BSD-3-Clause C++ and Python toolbox led by Toyota Research Institute for multibody dynamics, contact simulation and optimisation-based planning (IK, trajectory optimisation, graphs of convex sets); pip, .deb and tarball builds for Ubuntu 24.04/26.04 and macOS, no ROS 2 binary, and solvers whose licences differ.
-tags: [drake, pydrake, multibody, contact-simulation, hydroelastic, inverse-kinematics, trajectory-optimization, gcs, iris, mathematical-program, snopt, mosek, gurobi, drake-ros, tri, manipulation]
+tags: [motion-planning, kinematics]
+keywords: [drake, pydrake, multibody, contact-simulation, hydroelastic, inverse-kinematics, trajectory-optimization, gcs, iris, mathematical-program, snopt, mosek, gurobi, drake-ros, tri, manipulation]
 kind: library
 area: manip
 support:

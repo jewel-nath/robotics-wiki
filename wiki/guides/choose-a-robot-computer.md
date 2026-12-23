@@ -2,7 +2,8 @@
 type: guide
 name: Choose a robot computer
 summary: What should think on the robot and what on a PC beside it - a microcontroller alone, a Raspberry Pi 5, a Jetson, a mini PC - decided by the software that must run on board, memory, power and the prices of late 2026.
-tags: [robot-computer, raspberry-pi, jetson, orin-nano, orin-nx, agx-thor, mini-pc, esp32, on-board, off-board, ros2, nav2, policy-inference, memory, power]
+tags: [nav2, ros2, edge-ai, jetson, esp32, raspberry-pi]
+keywords: [robot-computer, orin-nano, orin-nx, agx-thor, mini-pc, on-board, off-board, policy-inference, memory, power]
 question: Which computer should my robot carry?
 options: [raspberry-pi, nvidia-jetson-orin, espressif-esp32-s3]
 recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A Jetson only when a network must run on board: an Orin Nano Super for one, an Orin NX 16 GB for several at once."

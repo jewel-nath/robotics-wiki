@@ -2,7 +2,8 @@
 type: robot
 name: Pepper
 summary: SoftBank Robotics' 1.2 m wheeled humanoid with a chest tablet, a common human-robot interaction platform since 2014; production paused in 2021, Aldebaran's assets passed to Maxvision in 2025, Maxtronics does not support it, and ROS 2 support is community-maintained.
-tags: [humanoid, wheeled, hri, service-robot, naoqi, ros2, aldebaran, softbank-robotics, tablet, discontinued]
+tags: [discontinued, ros2]
+keywords: [humanoid, wheeled, hri, service-robot, naoqi, aldebaran, softbank-robotics, tablet]
 types: [companion, humanoid]
 tier: B
 openness: software-only

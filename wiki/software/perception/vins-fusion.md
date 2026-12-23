@@ -2,7 +2,8 @@
 type: tool
 name: VINS-Fusion
 summary: HKUST's optimisation-based visual-inertial estimator (mono plus IMU, stereo, stereo plus IMU, loose GPS fusion) and a common VIO baseline; GPL-3.0, ROS 1 only upstream and unmaintained since 2021, with an unofficial ROS 2 port.
-tags: [vins-fusion, vins-mono, visual-inertial-odometry, vio, stereo, imu, ceres, loop-closure, hkust, baseline, gpl]
+tags: [slam, depth-vision, sensor-fusion, discontinued, ros1]
+keywords: [vins-fusion, vins-mono, visual-inertial-odometry, vio, stereo, imu, ceres, loop-closure, hkust, baseline, gpl]
 kind: library
 area: perception
 support:

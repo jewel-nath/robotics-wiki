@@ -2,7 +2,8 @@
 type: guide
 name: Choose a desk pet board and parts
 summary: Which board, chip and parts should run a palm-sized desk pet with a screen face, voice chat, an IMU and a battery - Waveshare ESP32-S3 Touch boards, Espressif ESP-VoCat, M5Stack StickS3 and AtomS3R, DFRobot and other boards; ESP32-S3 against S31, P4 and the C series; screens, audio and echo cancellation, IMUs, power, and what commercial pets use inside.
-tags: [desktop-pet, companion-robot, esp32-s3, esp32-s31, esp32-p4, xiaozhi, esp-sr, echo-cancellation, waveshare, m5stack, espressif, dfrobot, amoled, ips, st7789, es8311, es7210, imu, lipo, fuel-gauge, voice-assistant]
+tags: [voice, esp32, faces-screens, power-design]
+keywords: [desktop-pet, companion-robot, esp32-s3, esp32-s31, esp32-p4, xiaozhi, esp-sr, echo-cancellation, waveshare, m5stack, espressif, dfrobot, amoled, ips, st7789, es8311, es7210, imu, lipo, fuel-gauge, voice-assistant]
 question: Which board, chip and parts should run a small, cute desk pet with a screen face, push-to-talk voice chat, an IMU and a battery?
 options: [espressif-esp32-s3, "Waveshare ESP32-S3-Touch-LCD-1.54", "Waveshare ESP32-S3-Touch-LCD-1.83", "Waveshare ESP32-S3-Touch-AMOLED-1.75", "Espressif ESP-VoCat", "M5Stack StickS3", "M5Stack AtomS3R AI Chatbot Kit", stack-chan, "DFRobot DFR1154", "ESP32-S31", "ESP32-P4", "custom ESP32-S3 board"]
 recommendation: "Waveshare ESP32-S3-Touch-LCD-1.54 (USD 15-19) for the first pet: touch face, two mics with an ES7210 echo reference, QMI8658 IMU, buttons, battery charging and 8 MB PSRAM, supported by xiaozhi; ESP-VoCat for the best voice, the AMOLED-1.75 for the best face, the AtomS3R kit for the smallest; ESP32-S3 with 8 MB PSRAM for a custom board, ESP32-S31 once its speech support matures."

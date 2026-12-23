@@ -2,7 +2,8 @@
 type: robot
 name: Coglet
 summary: Will Cogley's nine-servo animatronic desk companion with a camera in its eye, voice AI and a dual-MCU board; printable and sold as kits, under a non-commercial licence.
-tags: [animatronic, desk-robot, esp32-s3, rp2040, pca9685, face-tracking, voice-assistant, xiaozhi, 3d-printed, non-commercial]
+tags: [non-commercial, voice, low-cost, 3d-printed, esp32, computer-vision]
+keywords: [animatronic, desk-robot, esp32-s3, rp2040, pca9685, face-tracking, voice-assistant, xiaozhi, companion]
 types: [companion]
 tier: A
 openness: partial
@@ -15,7 +16,7 @@ stack: {actuators: "9 micro servos, 9 g metal-gear PWM (Kpower M0090 in the part
 cost: {type: kit, usd: 189.38, as_of: 2026-11-17, source: https://nmrobots.com/products/coglet-2}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-11-14, stars: 448, active: true}
-use_cases: [companion, hri, hobby]
+use_cases: [hri, hobby]
 evidence: researched
 last_verified: 2026-11-17
 ---

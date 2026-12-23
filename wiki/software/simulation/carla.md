@@ -2,7 +2,8 @@
 type: tool
 name: CARLA
 summary: Open-source self-driving simulator on Unreal Engine with a Python client API, ROS 2 output from the server, traffic and ScenarioRunner; 1.0 (UE 5.8, November 2026) replaces the 0.9.x (UE 4.26) line.
-tags: [simulator, carla, autonomous-driving, unreal-engine, python-api, ros2, scenario-runner, autoware, lidar, traffic]
+tags: [ros2, lidar, python]
+keywords: [simulator, carla, autonomous-driving, unreal-engine, python-api, scenario-runner, autoware, traffic]
 kind: tool
 area: sim
 support: documented

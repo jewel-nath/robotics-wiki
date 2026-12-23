@@ -2,7 +2,8 @@
 type: tool
 name: Isaac Lab
 summary: NVIDIA's open-source framework (formerly Orbit) for training robot policies in thousands of GPU-parallel environments - manager-based and direct RL tasks trained with RSL-RL, rl_games, skrl or Stable-Baselines3, Mimic demonstration generation, and policy export to the robot; BSD-3-Clause (Mimic Apache-2.0). Since 3.0 it runs on Newton without Isaac Sim; Isaac Sim 6.2 is an optional extra under NVIDIA's terms.
-tags: [isaac-lab, orbit, nvidia, reinforcement-learning, imitation-learning, gpu-simulation, newton, warp, physx, isaac-sim, rsl-rl, rl-games, skrl, stable-baselines3, mimic, skillgen, leapp, sim-to-real, locomotion, humanoid, quadruped]
+tags: [isaac-sim, sim-to-real, nvidia-gpu, python]
+keywords: [isaac-lab, orbit, nvidia, reinforcement-learning, imitation-learning, gpu-simulation, newton, warp, physx, rsl-rl, rl-games, skrl, stable-baselines3, mimic, skillgen, leapp, locomotion, humanoid, quadruped]
 kind: framework
 area: learning
 support:

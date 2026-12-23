@@ -2,7 +2,8 @@
 type: tool
 name: RT-2 (Robotics Transformer 2)
 summary: Google DeepMind's 2023 model that named the vision-language-action (VLA) idea - a web-scale vision-language model co-fine-tuned to emit robot actions as text tokens; code and weights were never released and it ran as a cloud TPU service at 1 to 5 Hz, so builders use open VLAs that follow the recipe, such as OpenVLA, pi0, SmolVLA or GR00T.
-tags: [rt-2, rt-2-x, robotics-transformer, vla, vision-language-action, google, deepmind, pali-x, palm-e, action-tokens, closed, historical, gemini-robotics]
+tags: [vla]
+keywords: [rt-2, rt-2-x, robotics-transformer, vision-language-action, google, deepmind, pali-x, palm-e, action-tokens, closed, historical, gemini-robotics]
 kind: model
 area: learning
 support:

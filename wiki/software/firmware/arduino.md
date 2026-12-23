@@ -2,7 +2,8 @@
 type: tool
 name: Arduino
 summary: The Arduino framework, a setup()/loop() C++ API and one core per chip family that implements it, driven by arduino-cli or the Arduino IDE; the quickest way to get an AVR, ESP32, RP2040, STM32 or Teensy board driving a robot's motors and sensors.
-tags: [arduino, arduino-cli, arduino-ide, sketch, avr, arduino-esp32, arduino-pico, stm32duino, teensyduino, micro-ros, firmware]
+tags: [micro-ros, arduino, beginner-friendly, teensy]
+keywords: [arduino-cli, arduino-ide, sketch, avr, arduino-esp32, arduino-pico, stm32duino, teensyduino, firmware]
 kind: framework
 area: firmware
 support:

@@ -2,7 +2,8 @@
 type: tool
 name: AprilTag
 summary: AprilTag 3 visual fiducials for pose, docking and calibration targets; the BSD-2-Clause C library from AprilRobotics (3.4.5) plus christianrauch's MIT-licensed apriltag_ros node, which is the package released for Humble to Rolling. AprilRobotics' own apriltag_ros is ROS 1 only.
-tags: [apriltag, fiducial, marker, tag36h11, tagstandard41h12, apriltag-ros, apriltag-msgs, apriltag-detector, pose-estimation, docking, ros2]
+tags: [ros2, computer-vision, calibration]
+keywords: [apriltag, fiducial, marker, tag36h11, tagstandard41h12, apriltag-ros, apriltag-msgs, apriltag-detector, pose-estimation, docking]
 kind: library
 area: perception
 support:

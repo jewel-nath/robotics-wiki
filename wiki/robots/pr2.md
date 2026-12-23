@@ -2,7 +2,8 @@
 type: robot
 name: Willow Garage PR2
 summary: Willow Garage's two-armed research mobile manipulator, sold from 2010 at $400,000 and written entirely in ROS; discontinued, with support passed to Clearpath in 2014, BSD ROS 1 packages and full design files that Clearpath published in 2023 without a licence.
-tags: [dual-arm, ros1, ethercat, willow-garage, clearpath, discontinued, gazebo, moveit]
+tags: [discontinued, bimanual, moveit, ros1, gazebo]
+keywords: [dual-arm, ethercat, willow-garage, clearpath]
 types: [mobile-manipulator, humanoid]
 tier: B
 drive: [swerve]

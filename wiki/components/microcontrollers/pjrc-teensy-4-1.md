@@ -2,7 +2,8 @@
 type: part
 name: PJRC Teensy 4.1
 summary: PJRC's 600 MHz Cortex-M7 board (NXP i.MX RT1062) with 1 MB RAM, three CAN controllers (one CAN FD), an on-board 10/100 Ethernet PHY and four hardware quadrature decoders; the fast Arduino-compatible choice for control loops, now made and sold by SparkFun.
-tags: [teensy, teensy-4-1, pjrc, imxrt1062, cortex-m7, can, can-fd, ethernet, quadrature-encoder, teensyduino, micro-ros, sparkfun]
+tags: [micro-ros, can-bus, teensy]
+keywords: [teensy-4-1, pjrc, imxrt1062, cortex-m7, can, can-fd, ethernet, quadrature-encoder, teensyduino, sparkfun]
 kind: board
 maker: pjrc
 model: Teensy 4.1

@@ -2,7 +2,8 @@
 type: guide
 name: Choose a licence for an open robot
 summary: What you may do with somebody else's robot, board or model, and which licence to give your own - permissive, share-alike, CERN's hardware licences, Creative Commons, non-commercial and no licence at all - with a count over the 103 robots of this wiki, the desk robots and ESP32 boards you may sell copies of, and how to lay out an open hardware repository.
-tags: [licence, license, open-hardware, open-source, cern-ohl, apache-2.0, mit, gpl, creative-commons, cc-by-nc, oshwa, trademark, commercial-use, repository, desktop-pet, esp32]
+tags: [non-commercial]
+keywords: [licence, license, open-hardware, open-source, cern-ohl, apache-2.0, mit, gpl, creative-commons, cc-by-nc, oshwa, trademark, commercial-use, repository, desktop-pet, esp32]
 question: May I build, change and sell a robot from somebody else's files, and which licence should my own robot have?
 options: [Apache-2.0, MIT, CERN-OHL-P-2.0, CERN-OHL-W-2.0, CERN-OHL-S-2.0, GPL-3.0, CC-BY-4.0, CC-BY-SA-4.0, "CC-BY-NC", "no licence"]
 recommendation: "To use a design in a product, take only parts under Apache-2.0, MIT, BSD, CERN-OHL-P or CC BY, or be ready to publish your changes under GPL, CERN-OHL-S or CC BY-SA; leave out anything marked NC or without a licence, or ask its owner. For your own robot: CERN-OHL-S for the hardware if copies must stay open, CERN-OHL-P or Apache-2.0 if everybody may do anything, Apache-2.0 or MIT for the software, CC BY for the pages, and your name and logo kept out."

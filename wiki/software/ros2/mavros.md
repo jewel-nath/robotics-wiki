@@ -2,7 +2,8 @@
 type: tool
 name: MAVROS
 summary: MAVLink-to-ROS 2 bridge that turns a PX4, ArduPilot or other MAVLink flight controller into ROS 2 topics, services and parameters, converting NED to ENU and proxying a ground station.
-tags: [mavros, mavlink, px4, ardupilot, drone, uav, offboard, geographiclib, companion-computer]
+tags: [ros2, flight-control]
+keywords: [mavros, mavlink, px4, ardupilot, drone, uav, offboard, geographiclib, companion-computer]
 kind: library
 area: ros2
 support:

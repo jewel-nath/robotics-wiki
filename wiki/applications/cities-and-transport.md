@@ -2,7 +2,8 @@
 type: application
 name: Cities and transport
 summary: Robots, AI and IoT for city and transport problems - road crashes, Dhaka's congestion, unguarded level crossings, overloaded launches, waste, air pollution, gas leaks, e-rickshaw charging and dark streets; what exists, why past projects failed, the gaps, and project ideas in three budget tiers.
-tags: [cities, transport, traffic, road-safety, railway, level-crossing, river-transport, launch, waste, recycling, air-quality, pm25, brick-kiln, gas-leak, e-rickshaw, battery, street-lighting, bangladesh, lora, esp32, showcase]
+tags: [esp32, bangladesh, iot, power-design]
+keywords: [cities, transport, traffic, road-safety, railway, level-crossing, river-transport, launch, waste, recycling, air-quality, pm25, brick-kiln, gas-leak, e-rickshaw, battery, street-lighting, lora, showcase]
 scope: Urban services and transport by road, rail and river, with Bangladesh's numbers first; no face recognition or tracking of the public, so ideas count and never identify; rescue after disasters is on the defense page.
 segments: [traffic-signals, road-safety, level-crossings, river-transport, solid-waste, air-quality, gas-safety, street-lighting, parking, public-transport, e-rickshaw-charging]
 counts: {products: 19, projects: 18, ideas: 13}

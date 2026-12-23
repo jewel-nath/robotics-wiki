@@ -2,7 +2,8 @@
 type: tool
 name: rosbridge_suite
 summary: JSON-over-WebSocket bridge that lets browsers, scripts and other non-ROS programs publish, subscribe, call services and send action goals on a ROS 2 graph; used with roslibjs or roslibpy.
-tags: [rosbridge, websocket, json, cbor, roslibjs, roslibpy, rosapi, robot-web-tools, web-ui, teleop]
+tags: [ros2, web]
+keywords: [rosbridge, websocket, json, cbor, roslibjs, roslibpy, rosapi, robot-web-tools, web-ui, teleop]
 kind: library
 area: ros2
 support:

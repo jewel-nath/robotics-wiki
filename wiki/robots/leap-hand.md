@@ -2,7 +2,8 @@
 type: robot
 name: LEAP Hand
 summary: Low-cost four-finger research hand from Carnegie Mellon, 16 Dynamixel servos and printed parts for about $1,770; printed parts are CC BY-SA, but the API's licence file is non-commercial (CC BY-NC).
-tags: [dexterous-hand, four-finger, dynamixel, 3d-printed, low-cost, isaac-gym, mujoco, non-commercial]
+tags: [non-commercial, ros2, low-cost, 3d-printed, isaac-sim, mujoco]
+keywords: [dexterous-hand, four-finger, dynamixel, isaac-gym]
 types: [hand-gripper]
 tier: B
 openness: full

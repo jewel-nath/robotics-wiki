@@ -2,7 +2,8 @@
 type: guide
 name: Choose a robot simulator
 summary: Which simulator to run a robot in (Gazebo, MuJoCo, Isaac Sim, Webots, CoppeliaSim, CARLA, Genesis, PyBullet or Habitat), decided by ROS 2 support, contact physics, sensors, GPU-parallel learning, hardware, licence and maintenance.
-tags: [simulation, simulator, gazebo, mujoco, isaac-sim, webots, coppeliasim, carla, genesis, pybullet, habitat, ros2, reinforcement-learning, synthetic-data, sim-to-real]
+tags: [mujoco, isaac-sim, gazebo, ros2, sim-to-real, nvidia-gpu]
+keywords: [simulation, simulator, webots, coppeliasim, carla, genesis, pybullet, habitat, reinforcement-learning, synthetic-data]
 question: Which simulator should I use for my robot?
 options: [gazebo, mujoco, isaac-sim, webots, coppeliasim, carla, genesis, pybullet, habitat]
 recommendation: "Gazebo (Harmonic on Jazzy, Jetty on Lyrical) for a ROS 2 robot; MuJoCo for contact-rich control and learning; Isaac Sim only for photoreal sensors on an RTX GPU; CARLA for cars, Webots for teaching, Habitat only for embodied-AI navigation benchmarks."

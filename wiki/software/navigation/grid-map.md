@@ -2,7 +2,8 @@
 type: tool
 name: grid_map
 summary: BSD-licensed C++ library from ETH Zurich and ANYbotics for multi-layer 2.5D grid maps (elevation, variance, traversability) with ROS 2 conversions, filters and an RViz plugin; binaries for Humble, Jazzy and Kilted, Lyrical pending, and maintenance now rests on community volunteers.
-tags: [grid-map, elevation-map, traversability, 2.5d, rough-terrain, costmap, eigen, filters, rviz, anybotics, ros2]
+tags: [nav2, ros2, outdoor, visualization]
+keywords: [grid-map, elevation-map, traversability, 2.5d, rough-terrain, costmap, eigen, filters, rviz, anybotics]
 kind: library
 area: nav
 support:

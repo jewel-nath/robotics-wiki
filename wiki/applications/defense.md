@@ -2,7 +2,8 @@
 type: application
 name: Defense and security
 summary: Non-lethal robots, AI and IoT for armies, border guards, deminers and rescue teams - what exists, from $360k bomb-squad quadrupeds to $18 Meshtastic radios; where the field is crowded or thin; the gaps; and project ideas from a ≤ $100 showcase build up.
-tags: [defense, military, army, soldier, security, border, perimeter, eod, demining, landmine, uxo, search-and-rescue, disaster-response, triage, wearables, mesh, lora, meshtastic, tak, showcase]
+tags: [iot]
+keywords: [defense, military, army, soldier, security, border, perimeter, eod, demining, landmine, uxo, search-and-rescue, disaster-response, triage, wearables, mesh, lora, meshtastic, tak, showcase]
 scope: Non-lethal military, border, demining and disaster-rescue systems that use robotics, AI or IoT, commercial and open; weapons, targeting and armed payloads are out, and platforms with armed variants appear only in unarmed roles.
 segments: [eod, demining, reconnaissance, perimeter-sensing, logistics-and-casevac, soldier-health, exoskeletons, cbrn, search-and-rescue, mesh-comms, situational-awareness]
 counts: {products: 32, projects: 31, ideas: 17}

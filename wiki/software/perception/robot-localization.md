@@ -2,7 +2,8 @@
 type: tool
 name: robot_localization
 summary: The standard ROS 2 state-estimation package; EKF and UKF nodes fuse wheel odometry, IMU, visual odometry and GPS (through navsat_transform_node) into odom- and map-frame estimates, with binaries from Humble to Rolling.
-tags: [ros2, robot-localization, ekf, ukf, sensor-fusion, odometry, imu, gps, navsat-transform, rep-105, state-estimation]
+tags: [slam, ros2, sensor-fusion, outdoor]
+keywords: [robot-localization, ekf, ukf, odometry, imu, gps, navsat-transform, rep-105, state-estimation]
 kind: library
 area: perception
 support:

@@ -2,7 +2,8 @@
 type: tool
 name: PlatformIO
 summary: A Python build system and package manager for microcontroller firmware; one platformio.ini per project pins the platform, framework (Arduino, ESP-IDF and others), board and libraries, and the pio CLI builds, uploads, monitors and runs unit tests.
-tags: [platformio, pio, platformio-ini, build-system, arduino, esp-idf, espressif32, pioarduino, teensy, unit-testing, micro-ros, firmware]
+tags: [micro-ros, arduino, teensy]
+keywords: [platformio, pio, platformio-ini, build-system, esp-idf, espressif32, pioarduino, unit-testing, firmware]
 kind: tool
 area: firmware
 support: documented

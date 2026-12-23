@@ -2,7 +2,8 @@
 type: robot
 name: ElectronBot
 summary: Peng Zhihui's palm-sized USB desk robot in the style of EVE, with a round screen face, six joints on modified micro servos with custom I2C driver boards, and a PC-side SDK; STEP, Altium PCBs, firmware and Unity app published under GPL-3.0, inactive since early 2025.
-tags: [desk-robot, usb, stm32, round-display, gc9a01, servo-hack, i2c, unity, altium, step, fusion-360, gpl]
+tags: [faces-screens, stm32]
+keywords: [desk-robot, usb, round-display, gc9a01, servo-hack, i2c, unity, altium, step, fusion-360, gpl, companion]
 types: [companion]
 tier: B
 openness: full
@@ -15,7 +16,7 @@ stack: {actuators: "6 modified micro servos (small 3 g servos among them), each 
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 4, hours: , print_hours: }
 maturity: {last_commit: 2025-02-08, stars: 9609, active: false}
-use_cases: [companion, hobby, education]
+use_cases: [hri, hobby, education]
 evidence: researched
 last_verified: 2026-11-18
 ---

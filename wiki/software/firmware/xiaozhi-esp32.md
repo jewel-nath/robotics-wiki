@@ -2,7 +2,8 @@
 type: tool
 name: xiaozhi-esp32
 summary: Open firmware that turns an ESP32 board with a microphone and a speaker into a voice assistant behind a large language model, with 171 ready builds, wake word, echo cancellation, a face on the screen and tools the model can call on the device; it talks to its maker's server until you change that.
-tags: [xiaozhi, esp32, esp32-s3, esp32-p4, voice-assistant, llm, wake-word, echo-cancellation, opus, websocket, mqtt, mcp, lvgl, esp-idf, ota, self-hosted]
+tags: [voice, esp32, faces-screens, iot, web, deployment]
+keywords: [xiaozhi, esp32-s3, esp32-p4, voice-assistant, llm, wake-word, echo-cancellation, opus, websocket, mqtt, mcp, lvgl, esp-idf, ota, self-hosted]
 kind: framework
 area: firmware
 support:

@@ -2,7 +2,8 @@
 type: guide
 name: Cost and price a desk pet in Bangladesh
 summary: What it costs to make, import, certify, sell and run an ESP32 desk pet sold in Bangladesh, and what price is fair - Waveshare boards against your own PCB, import tax by HS code, BTRC and data-law duties, courier and Daraz fees, the monthly cost of LLM voice per user, and the local and AliExpress prices to beat.
-tags: [desktop-pet, pricing, cost, bom, bangladesh, import-duty, hs-code, btrc, pdpo, daraz, courier, jlcpcb, injection-moulding, 3d-printing, voice-assistant, tts, stt, claude, xiaozhi, aliexpress]
+tags: [voice, esp32, bangladesh, faces-screens, 3d-printed]
+keywords: [desktop-pet, pricing, cost, bom, import-duty, hs-code, btrc, pdpo, daraz, courier, jlcpcb, injection-moulding, 3d-printing, voice-assistant, tts, stt, claude, xiaozhi, aliexpress]
 question: What does it cost to make, import, certify, sell and run a desk pet in Bangladesh, and what price is fair for its features?
 options: ["Waveshare ESP32-S3-Touch-LCD-1.54 bought per unit", "own PCB assembled at JLCPCB", "reflash a ready Chinese voice box", "voice included", "voice as a monthly plan", "voice with the buyer's own API key"]
 recommendation: "Sell a first batch on Waveshare boards at about Tk 4,490 as made-to-order pre-orders, get the HS code ruled before shipping, and move to your own JLCPCB board at 500-1,000 units to reach about Tk 2,990-3,690; keep pomodoro, time tracking, tasks and the dashboard working offline at no running cost, and sell voice as a capped quota or a small monthly plan on a cheap stack (about Tk 111 per user per month at 5 minutes a day)."

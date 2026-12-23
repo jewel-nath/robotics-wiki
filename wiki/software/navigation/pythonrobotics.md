@@ -2,7 +2,8 @@
 type: tool
 name: PythonRobotics
 summary: MIT-licensed collection of short, readable Python scripts with an online textbook covering localization, mapping, SLAM, path planning and path tracking; for learning an algorithm and prototyping it, not for running a robot. Not a pip package and has no ROS interface.
-tags: [python, path-planning, path-tracking, localization, slam, a-star, rrt, kalman-filter, mpc, education, textbook, prototyping]
+tags: [slam, motion-planning, python, beginner-friendly]
+keywords: [path-planning, path-tracking, localization, a-star, rrt, kalman-filter, mpc, education, textbook, prototyping]
 kind: library
 area: nav
 support:

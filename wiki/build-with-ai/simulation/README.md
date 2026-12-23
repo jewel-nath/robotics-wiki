@@ -2,7 +2,8 @@
 type: ai-design
 name: Simulate with AI
 summary: Every way to simulate a robot, a circuit, a part or firmware with AI in December 2026 - agents that write MuJoCo, Gazebo, SPICE and stress models, servers for running simulators, ready skills, text to scene and learning in simulation - what each has really shown, which is better for whom, and how to know when a simulation can be trusted.
-tags: [simulation, mujoco, gazebo, isaac-sim, spice, ngspice, fea, finite-element, calculix, wokwi, firmware, sim-to-real, urdf, mjcf, ros-mcp, claude-code, codex, robotics-antigravity-plugin, benchmark]
+tags: [ai-agents, mujoco, isaac-sim, gazebo, benchmark, robot-models]
+keywords: [simulation, spice, ngspice, fea, finite-element, calculix, wokwi, firmware, sim-to-real, urdf, mjcf, ros-mcp, claude-code, codex, robotics-antigravity-plugin]
 job: simulation
 answer: An agent that writes the simulation as a script from the numbers in your CAD or schematic, with the limits written down before the run, a sum by hand beside it, and a second agent that tests it. Then build it and measure.
 ways: 8

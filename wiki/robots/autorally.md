@@ -2,7 +2,8 @@
 type: robot
 name: AutoRally
 summary: Georgia Tech's 1:5-scale off-road autonomous rally car, an HPI Baja 5SC with RTK GPS, an IMU, two cameras and a GPU computer box, with open build instructions and ROS 1 code; the platform of the MPPI aggressive-driving papers.
-tags: [autonomous-driving, rc-car, ackermann, off-road, mppi, rtk-gps, gtsam, gazebo, ros1, georgia-tech]
+tags: [outdoor, ros1, gazebo]
+keywords: [autonomous-driving, rc-car, ackermann, off-road, mppi, rtk-gps, gtsam, georgia-tech]
 types: [mobile-robot]
 tier: B
 drive: [ackermann]

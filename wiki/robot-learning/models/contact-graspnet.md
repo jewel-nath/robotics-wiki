@@ -2,7 +2,8 @@
 type: tool
 name: Contact-GraspNet
 summary: NVIDIA's 2021 network that proposes 6-DoF grasps for a Franka Panda-style parallel-jaw gripper from one depth view of a cluttered scene; research-and-evaluation-only licence, TensorFlow 2.2 code unchanged since 2021, unofficial PyTorch ports, no ROS 2 package.
-tags: [contact-graspnet, grasping, 6-dof-grasp, grasp-generation, depth, point-cloud, parallel-jaw, franka-panda, tensorflow, pytorch, nvidia, moveit2, non-commercial]
+tags: [grasping, point-cloud, non-commercial]
+keywords: [contact-graspnet, 6-dof-grasp, grasp-generation, depth, parallel-jaw, franka-panda, tensorflow, pytorch, nvidia, moveit2]
 kind: model
 area: manip
 support:

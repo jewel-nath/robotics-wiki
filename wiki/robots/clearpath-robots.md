@@ -2,7 +2,8 @@
 type: robot
 name: Clearpath research bases (Husky, Jackal, Dingo, Ridgeback, Boxer)
 summary: Rugged research mobile bases from Clearpath Robotics, part of Rockwell Automation since 2023; the outdoor Husky (now the A300) and Jackal, the indoor Dingo and the mecanum Ridgeback, with an official BSD-3 ROS 2 stack and Gazebo models.
-tags: [ros2, ugv, skid-steer, mecanum, husky, jackal, dingo, ridgeback, boxer, warthog, gazebo, mobile-manipulation, commercial]
+tags: [ros2, ready-made, outdoor, gazebo]
+keywords: [ugv, skid-steer, mecanum, husky, jackal, dingo, ridgeback, boxer, warthog, mobile-manipulation, commercial]
 types: [mobile-robot]
 tier: B
 drive: [differential, skid-steer, mecanum]

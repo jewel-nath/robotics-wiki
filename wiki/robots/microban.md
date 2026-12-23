@@ -2,7 +2,8 @@
 type: robot
 name: Microban
 summary: A 30 cm, 19-DoF humanoid with fully 3D-printed parts and Dynamixel XL330 servos, run from a Raspberry Pi Zero 2 W with an RL walking policy, for about USD 567 in parts.
-tags: [humanoid, biped, dynamixel, xl330, raspberry-pi, 3d-printed, reinforcement-learning, mujoco, onnx]
+tags: [3d-printed, mujoco, raspberry-pi]
+keywords: [humanoid, biped, dynamixel, xl330, reinforcement-learning, onnx]
 types: [humanoid]
 tier: A
 drive: [legs]

@@ -2,7 +2,8 @@
 type: robot
 name: ROBOTIS OP3
 summary: 51 cm, 20-DoF kid-size humanoid from ROBOTIS on Dynamixel XM430-W350-R servos, an Intel NUC and an OpenCR board, with Apache-2.0 ROS packages (ROS 1 on master, ROS 2 Jazzy for the 2025 re-release) and a MuJoCo Menagerie model; part STEP files are published without a licence.
-tags: [kid-size, dynamixel, xm430, opencr, intel-nuc, robocup, ros, ros2, mujoco, commercial]
+tags: [ros2, ready-made, ros1, mujoco]
+keywords: [kid-size, dynamixel, xm430, opencr, intel-nuc, robocup, ros, commercial]
 types: [humanoid]
 tier: B
 drive: [legs]

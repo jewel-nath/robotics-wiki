@@ -2,7 +2,8 @@
 type: tool
 name: BridgeData V2
 summary: UC Berkeley's WidowX 250 dataset, 60,096 trajectories (50,365 teleoperated, 9,731 scripted) in 24 environments, mostly toy kitchens, 13 skills, language labels, 5 Hz; raw and RLDS copies under CC BY 4.0. Part of Open X-Embodiment and the source of SimplerEnv's WidowX scenes; the data has not changed since 2023.
-tags: [bridgedata-v2, bridge, dataset, widowx, interbotix, toy-kitchen, teleoperation, rlds, language-conditioned, goal-conditioned, open-x-embodiment, simpler-env, octo]
+tags: [vla]
+keywords: [bridgedata-v2, bridge, dataset, widowx, interbotix, toy-kitchen, teleoperation, rlds, language-conditioned, goal-conditioned, open-x-embodiment, simpler-env, octo]
 kind: dataset
 area: learning
 support:

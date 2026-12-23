@@ -2,7 +2,8 @@
 type: tool
 name: Cartographer
 summary: Google's 2D and 3D lidar SLAM library, long a ROS default; upstream has stopped development, and the ROS 2 binaries come from Open Robotics forks kept alive in a limited capacity.
-tags: [slam, 2d-lidar, 3d-lidar, imu, mapping, localization, pbstream, lua, google, ros2, unmaintained]
+tags: [slam, ros2, lidar, discontinued]
+keywords: [2d-lidar, 3d-lidar, imu, mapping, localization, pbstream, lua, google, unmaintained]
 kind: library
 area: perception
 support:

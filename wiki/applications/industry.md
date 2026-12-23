@@ -2,7 +2,8 @@
 type: application
 name: Industry and manufacturing
 summary: Robots, AI and IoT for factories and worksites - garment defects and rework, worker injuries, factory and boiler fires, ship-breaking, construction falls, tannery and battery pollution, and the jobs automation removes; what exists, the gaps, and automation and safety project ideas in three budget tiers.
-tags: [industry, manufacturing, automation, garments, rmg, textiles, fabric-inspection, quality-control, cobot, pick-and-place, predictive-maintenance, worker-safety, ergonomics, ship-breaking, construction, boiler, solar, battery-recycling, bangladesh, showcase]
+tags: [grasping, bangladesh, safety]
+keywords: [industry, manufacturing, automation, garments, rmg, textiles, fabric-inspection, quality-control, cobot, pick-and-place, predictive-maintenance, worker-safety, ergonomics, ship-breaking, construction, boiler, solar, battery-recycling, showcase]
 scope: Factories, workshops, warehouses, construction sites and energy maintenance, with Bangladesh's numbers first; ideas assist workers rather than replace them and never replace a mechanical safety device; pharmaceuticals, leather processing and warehouses were barely researched.
 segments: [garment-quality, sewing-lines, ergonomics, factory-fire, boilers, ship-breaking, construction, cobots, predictive-maintenance, rice-and-jute-mills, solar-maintenance, battery-recycling]
 counts: {products: 21, projects: 13, ideas: 14}

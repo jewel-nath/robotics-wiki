@@ -2,7 +2,8 @@
 type: tool
 name: Open-RMF
 summary: The ROS 2 framework that lets robot fleets share a building - one traffic schedule, task bidding, doors and lifts, a web dashboard; Apache-2.0, governed by the OSRA. Full binaries for Humble, Jazzy and Kilted; Lyrical has the core packages but no metapackage.
-tags: [open-rmf, rmf, fleet-management, multi-robot, multi-fleet, traffic-schedule, doors, lifts, fleet-adapter, easyfullcontrol, free-fleet, rmf-web, dashboard, osra, rmf-core]
+tags: [ros2, web, deployment]
+keywords: [open-rmf, rmf, fleet-management, multi-robot, multi-fleet, traffic-schedule, doors, lifts, fleet-adapter, easyfullcontrol, free-fleet, rmf-web, dashboard, osra, rmf-core]
 kind: framework
 area: nav
 support:

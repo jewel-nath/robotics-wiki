@@ -2,7 +2,8 @@
 type: tool
 name: OpenVLA (and OpenVLA-OFT)
 summary: A 7B open vision-language-action model (Prismatic - DINOv2 and SigLIP with Llama 2) trained on 970k Open X-Embodiment episodes, plus OFT, its faster fine-tuning recipe; MIT code, weights tagged MIT but bound by the Llama 2 Community License; about 15 to 17 GB to run in bf16 (7 GB at 4-bit), 27 GB or more to fine-tune with LoRA; both repos quiet since 2025.
-tags: [openvla, openvla-oft, vla, vision-language-action, prismatic, llama-2, dinov2, siglip, open-x-embodiment, rlds, lora, libero, bridgedata, widowx, aloha, baseline]
+tags: [vla]
+keywords: [openvla, openvla-oft, vision-language-action, prismatic, llama-2, dinov2, siglip, open-x-embodiment, rlds, lora, libero, bridgedata, widowx, aloha, baseline]
 kind: model
 area: learning
 support:

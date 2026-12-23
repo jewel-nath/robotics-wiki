@@ -2,7 +2,8 @@
 type: robot
 name: FastBot
 summary: The Construct's small two-wheeled ROS 2 teaching robot with a Raspberry Pi, an Arduino Nano and a Leishen N10 lidar, sold as a €489 kit; one builder's open workspaces give it Nav2, Cartographer, Gazebo, Docker and a web app.
-tags: [raspberry-pi, arduino-nano, ros-arduino-bridge, differential-drive, lidar, leishen-n10, ros2-humble, nav2, cartographer, gazebo-classic, docker, kit, education]
+tags: [ros2, nav2, beginner-friendly, slam, raspberry-pi, lidar]
+keywords: [arduino-nano, ros-arduino-bridge, differential-drive, leishen-n10, ros2-humble, cartographer, gazebo-classic, docker, kit, education]
 types: [mobile-robot]
 tier: B
 drive: [differential]

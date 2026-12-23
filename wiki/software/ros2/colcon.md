@@ -2,7 +2,8 @@
 type: tool
 name: colcon
 summary: The command-line build tool for ROS 2 workspaces; it finds the packages under src/, builds and tests them in dependency order, and writes the setup scripts you source to use them.
-tags: [ros2, colcon, build, workspace, overlay, ament, cmake, rosdep, mixins, testing]
+tags: [ros2]
+keywords: [colcon, build, workspace, overlay, ament, cmake, rosdep, mixins, testing]
 kind: tool
 area: ros2
 support: documented

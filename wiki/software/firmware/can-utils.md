@@ -2,7 +2,8 @@
 type: tool
 name: can-utils and SocketCAN
 summary: The Linux kernel's CAN networking layer (SocketCAN) and its standard command-line tools (candump, cansend, cangen, canbusload, slcand); the first thing to run when bringing up or debugging a robot's CAN bus.
-tags: [can, socketcan, can-utils, candump, cansend, can-fd, vcan, gs-usb, candlelight, slcan, usb-can, linux]
+tags: [can-bus]
+keywords: [can, socketcan, can-utils, candump, cansend, can-fd, vcan, gs-usb, candlelight, slcan, usb-can, linux]
 kind: tool
 area: firmware
 support: documented

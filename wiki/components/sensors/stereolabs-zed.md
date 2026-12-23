@@ -2,7 +2,8 @@
 type: part
 name: Stereolabs ZED cameras
 summary: Passive stereo cameras whose depth is worked out by a neural network on an NVIDIA computer; the $399 ZED Mini has eye spacing and sees from 10 cm, the $499 ZED 2i reaches 12 m and stands rain, and both track their own movement.
-tags: [stereolabs, zed-mini, zed-2i, zed-x, zed-x-mini, zed-x-nano, stereo-camera, depth-camera, visual-odometry, gmsl2, teleoperation, vr, nvidia, jetson]
+tags: [depth-vision, sensor-fusion, jetson]
+keywords: [stereolabs, zed-mini, zed-2i, zed-x, zed-x-mini, zed-x-nano, stereo-camera, depth-camera, visual-odometry, gmsl2, teleoperation, vr, nvidia]
 kind: depth-camera
 maker: stereolabs
 model: ZED Mini, ZED 2i, ZED X

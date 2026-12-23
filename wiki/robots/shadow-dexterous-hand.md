@@ -2,7 +2,8 @@
 type: robot
 name: Shadow Dexterous Hand
 summary: Commercial five-finger tendon-driven hand with 24 joints and 20 motors, the benchmark hand of OpenAI's Dactyl work; official ROS 1 software and maker-supplied MuJoCo models, price on request.
-tags: [dexterous-hand, five-finger, tendon-driven, ethercat, ros1, mujoco, dactyl, commercial]
+tags: [ready-made, ros1, mujoco]
+keywords: [dexterous-hand, five-finger, tendon-driven, ethercat, dactyl, commercial]
 types: [hand-gripper]
 tier: B
 openness: software-only

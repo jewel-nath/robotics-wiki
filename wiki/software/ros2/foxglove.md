@@ -2,7 +2,8 @@
 type: tool
 name: Foxglove
 summary: Closed-source robotics visualiser for live ROS 2 (through the open foxglove_bridge) and MCAP or bag files, with plots, 3D, images and shared layouts; free tier and paid plans. Lichtblick is the open fork.
-tags: [visualization, mcap, foxglove-bridge, websocket, rosbag2, 3d, layouts, lichtblick, closed-source]
+tags: [ros2, web, visualization]
+keywords: [mcap, foxglove-bridge, websocket, rosbag2, 3d, layouts, lichtblick, closed-source]
 kind: tool
 area: ros2
 support: documented

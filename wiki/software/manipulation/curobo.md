@@ -2,7 +2,8 @@
 type: tool
 name: cuRobo
 summary: NVIDIA Research's CUDA library for robot motion generation - batched IK, sphere-based collision checking, graph planning and trajectory optimisation in milliseconds on a GPU; Apache-2.0 since the cuRoboV2 rewrite (April 2026), non-commercial before. Python on Linux, no ROS release.
-tags: [curobo, nvidia, gpu, cuda, motion-generation, inverse-kinematics, collision-checking, trajectory-optimization, mpc, esdf, pytorch, warp, cumotion, isaac-ros, moveit]
+tags: [moveit, motion-planning, kinematics, nvidia-gpu]
+keywords: [curobo, nvidia, gpu, cuda, motion-generation, inverse-kinematics, collision-checking, trajectory-optimization, mpc, esdf, pytorch, warp, cumotion, isaac-ros]
 kind: library
 area: manip
 support:

@@ -2,7 +2,8 @@
 type: ai-design
 name: Make a circuit board with AI
 summary: Every way to make a schematic and a circuit board with AI in December 2026 - agents inside KiCad, EasyEDA and Altium, boards written as code, hosted designers, AI layout engines, reviewers and plain chat - what each has really shown, which is better for whom, and the steps and checks before you order.
-tags: [pcb, circuit, schematic, kicad, easyeda, altium, mcp, claude-code, codex, copperpour, kicad-mcp-server, kicad-mcp-pro, eda-agent, tscircuit, skidl, atopile, pcbl, flux, quilter, deeppcb, freerouting, kicad-happy, kipi, openpe, drc, erc, benchmark]
+tags: [ai-agents, kicad, benchmark]
+keywords: [pcb, circuit, schematic, easyeda, altium, mcp, claude-code, codex, copperpour, kicad-mcp-server, kicad-mcp-pro, eda-agent, tscircuit, skidl, atopile, pcbl, flux, quilter, deeppcb, freerouting, kicad-happy, kipi, openpe, drc, erc]
 job: circuit-board
 answer: An AI agent working in KiCad, from a brief with numbers in it, with a person approving the placement and someone else checking the result. EasyEDA Pro is the shorter road to an assembled board.
 ways: 8

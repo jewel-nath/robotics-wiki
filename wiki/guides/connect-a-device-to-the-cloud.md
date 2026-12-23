@@ -2,7 +2,8 @@
 type: guide
 name: Connect a robot or gadget to a server
 summary: How a robot, sensor or gadget should reach a server and where that server should run - your own computer, a private network, an MQTT broker, Cloudflare, AWS or a rented server - with what one device costs a month, the rules for a link that survives lost Wi-Fi, pairing with a code, safe updates, and the traps of Cloudflare's Durable Objects.
-tags: [iot, cloud, server, websocket, mqtt, mosquitto, emqx, aws-iot-core, cloudflare, durable-objects, workers, vps, tailscale, home-assistant, offline-first, pairing, ota, secure-boot, telemetry, esp32]
+tags: [esp32, iot, web, deployment]
+keywords: [cloud, server, websocket, mqtt, mosquitto, emqx, aws-iot-core, cloudflare, durable-objects, workers, vps, tailscale, home-assistant, offline-first, pairing, ota, secure-boot, telemetry]
 question: How should my robot or gadget reach a server, and where should that server run?
 options: ["no cloud, a computer in the same network", "private network such as Tailscale", "MQTT broker", "Cloudflare Workers with Durable Objects", "AWS IoT Core", "rented server"]
 recommendation: "No cloud for a robot of your own: a computer in the same network, reached from outside through a private network. For many small devices with an owner each, let the device open a WebSocket to one Cloudflare Durable Object per owner, with connections that may sleep. For streams of sensor data to several listeners, an MQTT broker. In every case the device calls out, works without the link, and sends each event again until it is confirmed."

@@ -2,7 +2,8 @@
 type: robot
 name: Kayra
 summary: Small 3D-printed community humanoid by Ramin Assadollahi, designed in FreeCAD, with 16 hobby servos on a Pimoroni Servo 2040 running MicroPython, a BNO055 IMU and a MuJoCo model of its legs; BSD-3-Clause, with a parts list but no priced BOM.
-tags: [3d-printed, freecad, mujoco, hobby-servo, micropython, rp2040, servo-2040, biped, community]
+tags: [3d-printed, freecad, mujoco]
+keywords: [hobby-servo, micropython, rp2040, servo-2040, biped, community]
 types: [humanoid]
 tier: B
 drive: [legs]

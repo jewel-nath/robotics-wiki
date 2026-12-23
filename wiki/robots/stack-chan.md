@@ -2,7 +2,8 @@
 type: robot
 name: Stack-chan
 summary: Palm-sized M5Stack companion robot that nods and turns its screen face on two servos; Apache-2.0 case, servo board and JavaScript firmware, also sold assembled by M5Stack.
-tags: [m5stack, esp32, pan-tilt, desk-robot, moddable, javascript, kawaii, 3d-printed]
+tags: [faces-screens, ros2, low-cost, 3d-printed, esp32]
+keywords: [m5stack, pan-tilt, desk-robot, moddable, javascript, kawaii, companion]
 types: [companion]
 tier: A
 openness: full
@@ -15,7 +16,7 @@ stack: {actuators: [robotis-dynamixel-x, pwm-servo, "Two servos for pan and tilt
 cost: {type: retail, usd: 99, as_of: 2026-11-17, source: https://shop.m5stack.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-11-14, stars: 1884, active: true}
-use_cases: [companion, hri, education, hobby]
+use_cases: [hri, education, hobby]
 evidence: researched
 last_verified: 2026-11-17
 ---

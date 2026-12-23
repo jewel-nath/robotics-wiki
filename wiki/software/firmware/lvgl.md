@@ -2,7 +2,8 @@
 type: tool
 name: LVGL
 summary: The free C library that draws faces, buttons and menus on the small screens of ESP32, STM32 and other boards, with ready drivers for common screens and touch panels, a simulator on the PC, and XML screens that an AI agent can write and check; it cannot yet join the letters of Bangla, Hindi or Thai.
-tags: [lvgl, gui, screen, display, robot-face, touch-screen, esp32, esp32-s3, stm32, esp-idf, arduino, platformio, st7789, fonts, text-shaping, bangla, hindi, arabic, harfbuzz, lvml]
+tags: [esp32, faces-screens, stm32, arduino]
+keywords: [lvgl, gui, screen, display, robot-face, touch-screen, esp32-s3, esp-idf, platformio, st7789, fonts, text-shaping, bangla, hindi, arabic, harfbuzz, lvml]
 kind: library
 area: firmware
 support:

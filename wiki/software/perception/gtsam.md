@@ -2,7 +2,8 @@
 type: tool
 name: GTSAM
 summary: Georgia Tech's BSD-licensed C++ and Python library for factor graphs and smoothing (iSAM2, IMU preintegration), the optimiser inside LIO-SAM and many SLAM and VIO systems; 4.3.0 is current, while Jazzy still ships 4.2.0.
-tags: [gtsam, factor-graph, isam2, smoothing, slam, pose-graph, imu-preintegration, nonlinear-least-squares, python, cpp, borglab]
+tags: [slam, sensor-fusion, python]
+keywords: [gtsam, factor-graph, isam2, smoothing, pose-graph, imu-preintegration, nonlinear-least-squares, cpp, borglab]
 kind: library
 area: perception
 support:

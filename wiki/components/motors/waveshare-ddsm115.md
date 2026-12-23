@@ -2,7 +2,8 @@
 type: part
 name: Waveshare DDSM115 direct-drive wheel
 summary: A 101 mm rubber wheel with motor, driver and encoder inside, 0.96 N·m rated at 115 rpm on 18 V over RS485 for $65; two of them drive a robot of up to about 10 kg without gears, noise or a motor board.
-tags: [waveshare, ddsm115, ddsm210, ddsm315, ddsm350, dfrobot, m0601, direct-drive, hub-motor, wheel, rs485, mobile-base]
+tags: []
+keywords: [waveshare, ddsm115, ddsm210, ddsm315, ddsm350, dfrobot, m0601, direct-drive, hub-motor, wheel, rs485, mobile-base]
 kind: hub-motor
 maker: waveshare
 model: DDSM115

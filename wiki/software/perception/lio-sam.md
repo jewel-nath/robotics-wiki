@@ -2,7 +2,8 @@
 type: tool
 name: LIO-SAM
 summary: Tightly coupled lidar-inertial odometry and mapping on GTSAM (IROS 2020), still a common baseline; BSD-3-Clause, no ROS 2 binaries, a source-only ros2 branch tested to Humble, and a strict 9-axis IMU requirement.
-tags: [lidar-inertial-odometry, lio, 3d-lidar, imu, gtsam, factor-graph, loop-closure, gps, mapping, ros2, baseline]
+tags: [slam, ros2, lidar, sensor-fusion, outdoor]
+keywords: [lidar-inertial-odometry, lio, 3d-lidar, imu, gtsam, factor-graph, loop-closure, gps, mapping, baseline]
 kind: library
 area: perception
 support:

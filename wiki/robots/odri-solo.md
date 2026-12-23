@@ -2,7 +2,8 @@
 type: robot
 name: ODRI Solo-8, Solo-12 and Bolt
 summary: Open torque-controlled research quadrupeds from the Open Dynamic Robot Initiative, built from one 3D-printed brushless actuator module, with full CAD, electronics and BOM under BSD licences; PAL Robotics sold the Solo-12 but has stopped, and the hardware repo has been idle since 2022.
-tags: [quadruped, biped, torque-control, brushless, belt-drive, 3d-printed, odri, solo-12, bolt, open-hardware, research]
+tags: [discontinued, ros2, 3d-printed, torque-control]
+keywords: [quadruped, biped, brushless, belt-drive, odri, solo-12, bolt, open-hardware, research]
 types: [robot-dog, other-walker]
 tier: B
 drive: [legs]

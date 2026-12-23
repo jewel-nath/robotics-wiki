@@ -2,7 +2,8 @@
 type: tool
 name: LIBERO
 summary: UT Austin's 130-task simulated manipulation benchmark for a Franka Panda in robosuite and MuJoCo, with language instructions and human demonstrations; the usual place to fine-tune and compare VLAs. Code MIT, data CC BY 4.0 (the Hugging Face card says Apache-2.0); the original repo is quiet since March 2025 and Hugging Face's hf-libero fork is the maintained install.
-tags: [libero, benchmark, simulation, manipulation, vla, imitation-learning, lifelong-learning, robosuite, mujoco, franka, language-conditioned, lerobot, libero-plus]
+tags: [vla, mujoco, benchmark, lerobot]
+keywords: [libero, simulation, manipulation, imitation-learning, lifelong-learning, robosuite, franka, language-conditioned, libero-plus]
 kind: framework
 area: learning
 support:

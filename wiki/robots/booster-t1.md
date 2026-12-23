@@ -2,7 +2,8 @@
 type: robot
 name: Booster T1
 summary: 1.18 m, 30 kg research humanoid from Booster Robotics with 23 DoF, Jetson AGX Orin compute and Apache-2.0 RL training code (booster_gym); Tsinghua won RoboCup 2025 AdultSize with it, and a reseller says the T2 has replaced it.
-tags: [humanoid, booster, t1, robocup, booster-gym, isaac-gym, isaac-lab, mujoco, webots, reinforcement-learning, ros2, commercial]
+tags: [ros2, ready-made, isaac-sim, mujoco]
+keywords: [humanoid, booster, t1, robocup, booster-gym, isaac-gym, isaac-lab, webots, reinforcement-learning, commercial]
 types: [humanoid]
 tier: B
 drive: [legs]

@@ -2,7 +2,8 @@
 type: tool
 name: Open3D
 summary: MIT-licensed C++ and Python library for 3D data (point clouds, meshes, RGB-D), with ICP and global registration, TSDF reconstruction, GPU tensor paths and a modern viewer; pip wheels cover Python 3.10-3.14, but no ROS 2 glue is released for Jazzy.
-tags: [open3d, point-cloud, mesh, rgbd, icp, registration, fpfh, ransac, tsdf, reconstruction, visualization, python, cuda, pointcloud2]
+tags: [depth-vision, point-cloud, nvidia-gpu, visualization, python]
+keywords: [open3d, mesh, rgbd, icp, registration, fpfh, ransac, tsdf, reconstruction, cuda, pointcloud2]
 kind: library
 area: perception
 support:

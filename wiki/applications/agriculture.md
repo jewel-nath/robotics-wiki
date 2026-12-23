@@ -2,7 +2,8 @@
 type: application
 name: Agriculture
 summary: Robots, AI and IoT on farms - what exists, from $1.4M laser weeders to $20 LoRa soil nodes; where the field is crowded or thin; the gaps smallholders still face; and project ideas from a ≤ $100 showcase build up.
-tags: [agriculture, farming, agritech, smallholder, weeding, spraying, drones, livestock, poultry, aquaculture, pest-monitoring, irrigation, rice, lora, esp32, edge-ai, tinyml, showcase]
+tags: [edge-ai, esp32, iot, flight-control, outdoor]
+keywords: [agriculture, farming, agritech, smallholder, weeding, spraying, drones, livestock, poultry, aquaculture, pest-monitoring, irrigation, rice, lora, tinyml, showcase]
 scope: Crop, livestock, aquaculture and post-harvest systems that use robotics, AI or IoT, commercial and open; forestry, food processing and farm finance are out.
 segments: [weeding, spraying, scouting-and-disease, harvesting, pollination, pest-monitoring, irrigation-and-soil, livestock, poultry, aquaculture, post-harvest, guidance]
 counts: {products: 36, projects: 28, ideas: 14}

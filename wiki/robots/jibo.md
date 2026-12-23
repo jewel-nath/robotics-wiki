@@ -2,7 +2,8 @@
 type: robot
 name: Jibo
 summary: Cynthia Breazeal's countertop social robot (Jibo Inc., 2017), a three-section body turned by three motors with a screen face; a landmark for expressive motion, it lost its cloud in 2019, its assets passed to NTT Disruption in 2020, and a community MIT-licensed server project tries to revive it.
-tags: [social-robot, companion, expressive-motion, screen-face, cloud-dependent, discontinued, commercial, mit-media-lab]
+tags: [discontinued, faces-screens, ready-made]
+keywords: [social-robot, companion, expressive-motion, screen-face, cloud-dependent, commercial, mit-media-lab]
 types: [companion]
 tier: B
 openness: closed-reference
@@ -15,7 +16,7 @@ stack: {actuators: "3 DC motors with belt drives turning the base, torso and hea
 cost: {type: retail, usd: 899, as_of: 2017-10-25, source: "https://prnewswire.com/news-releases/meet-jibo-your-new-best-friend-introducing-the-first-social-robot-for-the-home-300542856.html"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }
-use_cases: [companion, hri, research]
+use_cases: [hri, research]
 evidence: researched
 last_verified: 2026-11-18
 ---

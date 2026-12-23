@@ -441,13 +441,14 @@ def readme_body(page: Page) -> str:
 
 
 def search_entry(page: Page) -> dict:
-    tags = " ".join(str(tag) for key in ("tags", "drive") for tag in page.data.get(key) or [])
+    names = [fixed_words("tags")[tag]["name"] for tag in page.data.get("tags") or [] if tag in fixed_words("tags")]
+    tags = " ".join(str(word) for key in ("tags", "keywords", "drive") for word in page.data.get(key) or [])
     return {
         "url": page.address,
         "title": page.title,
         "part": page.section[1] or "Start",
         "about": textwrap.shorten(page.summary, 200, placeholder=" …"),
-        "words": " ".join([tags, *(text for level, _, text in page.headings if 1 < level < 4 and text != "Sources")]),
+        "words": " ".join([tags, *names, *(text for level, _, text in page.headings if 1 < level < 4 and text != "Sources")]),
     }
 
 

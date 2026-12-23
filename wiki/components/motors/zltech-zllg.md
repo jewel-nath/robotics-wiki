@@ -2,7 +2,8 @@
 type: part
 name: ZLTECH ZLLG hub servo motors
 summary: 5 to 8 inch rubber wheels with a brushless motor and a 4,096-line encoder inside, 5.5 N·m rated and 16 N·m for a moment in the 6.5 inch ZLLG65, at about $110 each; the drive of many delivery robots, for bases of 25 to 100 kg.
-tags: [zltech, zhongling, zllg65, zllg80, zllg55, zllg50, hub-motor, in-wheel, brushless, agv, amr, mobile-base]
+tags: []
+keywords: [zltech, zhongling, zllg65, zllg80, zllg55, zllg50, hub-motor, in-wheel, brushless, agv, amr, mobile-base]
 kind: hub-motor
 maker: zltech
 model: ZLLG65ASM250-L

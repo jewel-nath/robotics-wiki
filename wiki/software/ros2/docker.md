@@ -2,7 +2,8 @@
 type: tool
 name: Docker
 summary: Container runtime for shipping a tested ROS 2 image to a robot; Docker Engine (Apache-2.0, from Moby) on Linux runs the official ros images for Humble to Lyrical on amd64 and arm64. Docker Desktop is a separate VM-based product with paid terms for larger companies.
-tags: [docker, docker-engine, moby, docker-desktop, compose, containers, ros-images, nvidia-container-toolkit, dds, real-time, deployment]
+tags: [ros2, deployment, docker]
+keywords: [docker-engine, moby, docker-desktop, compose, containers, ros-images, nvidia-container-toolkit, dds, real-time]
 kind: tool
 area: ros2
 support: documented

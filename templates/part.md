@@ -2,7 +2,8 @@
 type: part
 name:
 summary:
-tags: []
+tags: []           # at most 6, the most useful first: the words under tags in tools/words.yaml
+keywords: []       # every other word somebody may search for: models, makers, chips, other names
 kind:              # one id from component_kinds in tools/words.yaml; it also says the folder
 maker:             # an id from sources/makers.yaml, or a list of them; empty when nobody in particular makes it
 model:

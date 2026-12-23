@@ -2,7 +2,8 @@
 type: tool
 name: ESP-IDF
 summary: Espressif's official C framework for ESP32 chips, with a dual-core FreeRTOS, the idf.py build and flash CLI, Kconfig settings and a component manager; Arduino-ESP32 and micro-ROS's ESP32 component build on it.
-tags: [esp-idf, esp32, esp32-s3, espressif, idf-py, eim, freertos, sdkconfig, menuconfig, component-manager, micro-ros, firmware]
+tags: [micro-ros, rtos, esp32]
+keywords: [esp-idf, esp32-s3, espressif, idf-py, eim, freertos, sdkconfig, menuconfig, component-manager, firmware]
 kind: framework
 area: firmware
 support:

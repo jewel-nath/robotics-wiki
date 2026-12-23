@@ -2,7 +2,8 @@
 type: tool
 name: URDF and xacro
 summary: The XML robot description format of ROS - links, joints, inertia, visual and collision geometry - with xacro macros on top; the one file that robot_state_publisher, RViz, ros2_control, MoveIt 2 and Gazebo all read.
-tags: [ros2, urdf, xacro, robot-description, robot-state-publisher, joint-state-publisher, sdf, mjcf, inertia, meshes, check-urdf]
+tags: [ros2, robot-models]
+keywords: [urdf, xacro, robot-description, robot-state-publisher, joint-state-publisher, sdf, mjcf, inertia, meshes, check-urdf]
 kind: library
 area: ros2
 support:

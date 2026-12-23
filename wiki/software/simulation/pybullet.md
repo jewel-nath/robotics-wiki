@@ -2,7 +2,8 @@
 type: tool
 name: PyBullet
 summary: Python bindings for the Bullet physics SDK; a CPU rigid-body simulator that loads URDF, SDF and MJCF and still runs many older learning repos and tutorials, but gets few updates and no new wheels.
-tags: [simulator, physics, bullet, python, urdf, sdf, mjcf, reinforcement-learning, cpu, headless, egl]
+tags: [robot-models, python]
+keywords: [simulator, physics, bullet, urdf, sdf, mjcf, reinforcement-learning, cpu, headless, egl]
 kind: library
 area: sim
 support: documented

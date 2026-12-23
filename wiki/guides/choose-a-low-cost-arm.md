@@ -2,7 +2,8 @@
 type: guide
 name: Choose a low-cost arm
 summary: Which SO-101-class leader-follower arm or kit to build or buy - the SO-101 from parts, the Seeed and Hiwonder kits, the seven-servo and STS3250 variants, the SO-ARM 102, the AM-ARM200 or the Koch v1.1 - decided by LeRobot support, shared data, strength at full reach, power, price and ROS 2, with two add-ons.
-tags: [arm, low-cost-arm, leader-follower, so-101, so-arm101, so-arm-102, am-arm200, koch, seeed, hiwonder, juxi, sts3215, sts3250, sts3095, feetech, dynamixel, lerobot, teleoperation, imitation-learning, kit, payload]
+tags: [lerobot, so-101, leader-follower, low-cost]
+keywords: [arm, low-cost-arm, so-arm101, so-arm-102, am-arm200, koch, seeed, hiwonder, juxi, sts3215, sts3250, sts3095, feetech, dynamixel, teleoperation, imitation-learning, kit, payload]
 question: Which SO-101-class arm or kit should I build or buy?
 options: [so-101, so-arm-102, am-arm200, koch-v1-1]
 recommendation: "For a first pair with LeRobot, an SO-101 with 12 V servos on the follower, bought assembled for about $300, or built from parts if building is part of the goal; the SO-ARM 102 at about $390 for loads near 300 g, a stiffer frame or ROS 2; the AM-ARM200 for a sixth joint or half a kilogram at full reach, if you accept a LeRobot fork and record all your own data."

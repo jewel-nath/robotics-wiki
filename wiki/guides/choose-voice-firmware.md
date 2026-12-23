@@ -2,7 +2,8 @@
 type: guide
 name: Choose the firmware for a talking device
 summary: How to give a small ESP32 robot or gadget a voice - xiaozhi as it is, with your own server or as a fork, ElatoAI, ESPHome with Home Assistant, Espressif's agent ESP-Claw, or firmware of your own on ESP-IDF - with what each needs, what a fork really costs, where the thinking runs, and why Bangla and Hindi text needs a trick.
-tags: [voice-assistant, voice, firmware, esp32-s3, xiaozhi, elatoai, esphome, home-assistant, esp-claw, esp-idf, esp-sr, wake-word, push-to-talk, echo-cancellation, llm, lvgl, bangla, hindi, text-shaping, fork]
+tags: [voice, esp32, iot]
+keywords: [voice-assistant, firmware, esp32-s3, xiaozhi, elatoai, esphome, home-assistant, esp-claw, esp-idf, esp-sr, wake-word, push-to-talk, echo-cancellation, llm, lvgl, bangla, hindi, text-shaping, fork]
 question: Which firmware should give my small robot or gadget a voice, and should I fork one or write my own?
 options: [xiaozhi-esp32, "xiaozhi-esp32 with your own server", "a fork of xiaozhi-esp32", ElatoAI, "ESPHome with Home Assistant", ESP-Claw, "your own firmware on ESP-IDF"]
 recommendation: "xiaozhi-esp32 on a board it supports for a demo or a private robot; ESPHome with Home Assistant when the voice must stay in the house; your own firmware on ESP-IDF with Espressif's speech and sound components when the product is not mainly a conversation and push-to-talk is enough; a fork only when hands-free talking must work in the first version. Bangla and Hindi text goes to the screen as pictures: LVGL cannot join their letters yet."

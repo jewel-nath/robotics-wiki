@@ -2,7 +2,8 @@
 type: tool
 name: Octo
 summary: An open generalist robot policy (transformer with a diffusion action head; Octo-Small 27M and Octo-Base 93M, version 1.5) pretrained on 800k Open X-Embodiment trajectories and fine-tuned in JAX in about 5 hours on one 24 GB GPU; MIT code and weights; unmaintained since July 2024 and its README install now breaks, so it is a historical baseline - use SmolVLA, π0.5 or OpenVLA-OFT for new work.
-tags: [octo, generalist-robot-policy, diffusion-policy, transformer, open-x-embodiment, rlds, jax, flax, goal-image, language-conditioned, widowx, baseline, unmaintained]
+tags: [vla, action-policy, discontinued]
+keywords: [octo, generalist-robot-policy, diffusion-policy, transformer, open-x-embodiment, rlds, jax, flax, goal-image, language-conditioned, widowx, baseline, unmaintained]
 kind: model
 area: learning
 support:

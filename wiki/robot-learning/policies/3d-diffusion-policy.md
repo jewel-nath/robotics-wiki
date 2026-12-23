@@ -2,7 +2,8 @@
 type: tool
 name: 3D Diffusion Policy (DP3)
 summary: Ze et al.'s RSS 2024 imitation-learning policy that runs a diffusion action head on a small cropped point cloud from one depth camera; the authors report most of 72 simulated tasks learned from 10 demonstrations and 85% on four real tasks from 40. MIT research code with no releases and no code change since May 2025; no maintained port in LeRobot or ManiSkill.
-tags: [dp3, 3d-diffusion-policy, point-cloud, diffusion-policy, imitation-learning, depth-camera, dexterous-manipulation, idp3, metaworld, adroit, dexart, zarr, research-code]
+tags: [action-policy, depth-vision, point-cloud]
+keywords: [dp3, 3d-diffusion-policy, diffusion-policy, imitation-learning, depth-camera, dexterous-manipulation, idp3, metaworld, adroit, dexart, zarr, research-code]
 kind: policy
 area: learning
 support:

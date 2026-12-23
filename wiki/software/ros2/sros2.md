@@ -2,7 +2,8 @@
 type: tool
 name: SROS2
 summary: ROS 2's security tooling - the `ros2 security` CLI builds a keystore of certificates, governance and permissions so DDS-Security authenticates, encrypts and access-controls nodes; Apache-2.0, part of ros_core in every distro. rmw_zenoh reuses the same keystore through its own mTLS and access-control configs.
-tags: [sros2, security, dds-security, keystore, enclave, governance, permissions, encryption, authentication, access-control, ros-security-keystore, rmw-zenoh, mtls]
+tags: [middleware, ros2]
+keywords: [sros2, security, dds-security, keystore, enclave, governance, permissions, encryption, authentication, access-control, ros-security-keystore, rmw-zenoh, mtls]
 kind: tool
 area: ros2
 support:

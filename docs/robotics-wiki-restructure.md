@@ -230,7 +230,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | # | Step | Done when | State |
 |---|---|---|---|
 | 0 | Commit the five files that wait from earlier work, and see that no other session is changing the wiki | `git status` is clean | 2026-12-24, `7d09266` |
-| 1 | **Move and rename:** 140 pages and the 867 links to them, by script; then the scripts, templates, `AGENTS.md`, the lookup skill and the AI test. Each old web address leads to the new one | the lint has 0 errors, the website 0 broken links, and the AI test is as good as before | open |
+| 1 | **Move and rename:** 140 pages and the 867 links to them, by script; then the scripts, templates, `AGENTS.md`, the lookup skill and the AI test. Each old web address leads to the new one | the lint has 0 errors, the website 0 broken links, and the AI test is as good as before | 2026-12-24, `987569d` and `aa428bc` |
 | 2 | **Headers:** `types` for the robots; fixed lists for types, kinds, makers, uses and tags | the lint refuses a word that is on no list, and no robot is `other` | open |
 | 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | open |
 | 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | open |

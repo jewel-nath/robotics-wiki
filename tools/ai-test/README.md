@@ -48,6 +48,8 @@ Two runs each, with four sessions side by side.
 | 2026-12-24 | the same | GPT-6 Luna, medium effort | 17, 18 | 18, 19 | 33, 26 |
 | 2026-12-24 | after the fixes that these runs asked for | Claude Haiku 5.5 | 20, 19 | 20, 19 | 20, 24 |
 | 2026-12-24 | the same | GPT-6 Luna, medium effort | 20, 18 | 20, 18 | 34, 29 |
+| 2026-12-24 | `aa428bc`, every page in its new folder | Claude Haiku 5.5 | 20, 20 | 20, 20 | 26, 33 |
+| 2026-12-24 | the same | GPT-6 Luna, medium effort | 20, 19 | 20, 20 | 28, 33 |
 
 **What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's gets 18 to 20
 of 20. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an

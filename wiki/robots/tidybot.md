@@ -10,7 +10,7 @@ maker: Jimmy Wu and colleagues, Princeton University and Stanford University
 year: 2023
 license: {hardware: , software: MIT, docs: CC-BY-4.0}
 links: {repo: "https://github.com/jimmyyhwu/tidybot2", docs: "https://tidybot2.github.io/docs/", cad: "https://github.com/jimmyyhwu/tidybot2-resources", paper: "https://arxiv.org/abs/2412.10447", site: "https://tidybot2.github.io/"}
-specs: {dof: 16, payload_kg: , reach_mm: , mass_kg: 34, size_mm: "540 x 500 x 375", speed_mps: , runtime_h: 8}
+specs: {dof: 16, payload_kg: , reach_mm: , mass_kg: 34, size_mm: "540 x 500 x 375", speed_mps: 1, runtime_h: 8}
 stack: {actuators: "8 CTRE Kraken X60 motors in 4 SDS MK4 swerve modules used as powered casters (steer and drive per caster); Kinova Gen3 arm in the reference design", mcu: , compute: "onboard mini PC for real-time control (Intel NUC 7 or Beelink Mini S12 Pro used); CTRE CANivore USB-to-CAN adapter; GPU laptop for policy training and inference", sensors: ["CTRE CANcoder steering encoder per caster", "Logitech USB base camera", "Kinova Gen3 wrist camera"], sim_models: ["MJCF, base with Kinova Gen3 and Robotiq 2F-85 (tidybot2 models/)", "MJCF (MuJoCo Menagerie, stanford_tidybot)"], ros2: none}
 cost: {type: bom, usd: 5379.63, as_of: 2024-10-01, source: "https://tidybot2.github.io/docs/bom/"}
 build: {difficulty: 3, hours: 10, print_hours: }
@@ -43,16 +43,24 @@ as an open design for imitation learning, carrying the arm of your choice [3][9]
 |---|---|---|
 | Variant in frontmatter | TidyBot++, Kinova reference design, with a Kinova Gen3 arm and Robotiq 2F-85 gripper; size, mass and runtime in the variant table | [4][7] |
 | Degrees of freedom | 16 counted: 8 caster motors (steer and drive on 4 casters) giving 3 planar DoF, 7 arm joints, gripper as one | [5][7] |
-| Payload, odometry | Built for one arm of about 10 kg; tested with 120 kg of plates. Drift under 1 cm per metre, under 1° per turn | [3][4] |
-| Control rates | Base 250 Hz; policy 10 Hz; default base limits 0.5 m/s and 1.57 rad/s (top speed not published) | [7] |
+| Payload, odometry | Built for one arm of about 10 kg; tested with 120 kg of plates, with 60 kg as the paper's cautious long-term figure. Drift under 1 cm per metre, under 1° per turn | [3][4][9] |
+| Control rates, speed | Base 250 Hz; policy 10 Hz; default base limits 0.5 m/s and 1.57 rad/s; top speed 1 m/s (authors' figure) | [7][9] |
 | TidyBot results | 91.2% accuracy on unseen objects in the benchmark; 85.0% of objects put away in real tests | [1] |
 
 ## How it works
 
 Each TidyBot++ caster is an FRC swerve module with steer and drive motors and an absolute encoder,
-all on one CAN bus behind a USB adapter [5][6]. Driving all four together moves the base in x, y
-and yaw at once, avoiding the slow manoeuvres of non-holonomic bases [9]. The frame is extrusion with
-laser-cut acrylic plates, printed mounts and four machined shafts, on one battery [4][5].
+all on one CAN bus behind a USB adapter [5][6]. Two printed wheel mounts and a machined shaft move the
+wheel 14 mm off the steering axis; that offset makes it a caster, and the base holonomic [9]. Driving
+all four together moves the base in x, y and yaw at once, avoiding the slow manoeuvres of non-holonomic
+bases [9]. The frame is extrusion with laser-cut acrylic plates, printed mounts and four machined
+shafts [4][5]. A 6 kg lead-acid battery runs the motors and an 8.6 kg power station the arm and the
+computer; both double as counterweights [9].
+
+**Drive layout and learning.** The authors trained a second policy on 50 demonstrations with the same
+base held to differential-drive motion. At wiping a countertop it succeeded in 4 of 10 trials, against
+9 of 10 for the holonomic base, over 4.03 m of path against 2.03 m and in 65.2 s against 27.4 s [9].
+One task with ten trials each is a hint, not a general result.
 
 The Python code runs base and arm controllers as real-time processes on the mini PC behind RPC
 servers; a GPU laptop runs Diffusion Policy; a phone interface does teleoperation [7]. Only a Kinova
@@ -68,7 +76,8 @@ on holonomic bases driven by Stanford lab code, located by ceiling cameras and f
 
 ## What it is used for
 
-- Imitation learning for household mobile manipulation from phone-teleoperated demos [9].
+- Imitation learning for household mobile manipulation from phone-teleoperated demos. With 50 demos a
+  task (100 for one; 50 take 1 to 2 hours to record), six tasks succeeded in 6 to 10 of 10 trials [9].
 - LLM-based personalised tidying, the 2023 work (IROS 2023, Autonomous Robots) [1].
 
 ## Cost and BOM
@@ -81,7 +90,7 @@ links "current as of October 2024"), so `as_of` uses 2024-10-01 [5].
 
 **Difficulty 3:** order four machined shafts, laser-cut plates, print PLA mounts, wire CAN with WAGO
 connectors, set up firmware and IDs in Phoenix Tuner X on Windows ($100 Phoenix Pro licence in the BOM);
-no soldering [5][6]. Assembly takes about 10 hours [4].
+no soldering [5][6]. Assembly takes about 10 hours by the guide [4], 1 to 2 days by the paper [9].
 
 ## What is open
 
@@ -97,7 +106,8 @@ no soldering [5][6]. Assembly takes about 10 hours [4].
 - **Strengths:** a true holonomic base from off-the-shelf FRC parts for about $5,400 that takes the arm
   a lab already owns, with BOM, CAD, sim and a tested teleoperation-to-policy pipeline [3][5][7].
 - **Limits:** the arm, the costly part, is extra; no hardware licence; Kinova-only arm code; no ROS;
-  Windows for motor setup; code idle since March 2025 [5][6][7][8].
+  Windows for motor setup; code idle since March 2025 [5][6][7][8]. The base does not backdrive well,
+  because of a steering gear ratio of 12.8 and the small caster offset [9].
 
 ## Related robots
 

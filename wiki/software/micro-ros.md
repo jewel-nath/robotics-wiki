@@ -158,6 +158,8 @@ DDS the agent joins that domain [5]; nodes on [rmw_zenoh](rmw-zenoh.md) never se
 - A custom serial or CAN link: [ros2_control](ros2-control.md), [python-can](python-can.md),
   [can-utils](../tools/can-utils.md). [PX4](px4.md) has its own XRCE-DDS client; ArduPilot's
   uses `micro_ros_agent` ([MAVROS](mavros.md)).
+- Robots that send a lidar scan to a PC with it over WiFi: [Yahboom's cars](../robots/yahboom-microros-cars.md)
+  and [Makerspet](../robots/makerspet.md) solve the message size in different ways; also [ROSMO](../robots/rosmo.md).
 - Under it: [FreeRTOS](freertos.md), [Zephyr](zephyr.md), [ESP-IDF](esp-idf.md),
   [Arduino](arduino.md), [PlatformIO](../tools/platformio.md); guide:
   [Choose an MCU and firmware stack](../guides/choose-an-mcu-and-firmware-stack.md).

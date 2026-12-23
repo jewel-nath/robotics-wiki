@@ -11,7 +11,7 @@ year: 2026
 license: {hardware: CERN-OHL-P-2.0, software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/roboninecom/SO-ARM102", docs: "https://github.com/roboninecom/SO-ARM102/tree/main/docs", cad: "https://github.com/roboninecom/SO-ARM102/tree/main/models/step", paper: , site: "https://robonine.com"}
 specs: {dof: 6, payload_kg: 0.3, reach_mm: 483, mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "Feetech serial-bus servos: follower 2 x STS3250, 2 x STS3235, 2 x STS3215 (12 V); leader 6 x STS3215", mcu: "none on the arm; one Waveshare Bus Servo Adapter (USB to serial bus) per arm", compute: "host PC over USB", sensors: ["servo encoders", "OV2735 USB wrist camera"], sim_models: ["URDF/Xacro (SO-ARM102 repo, simulation/urdf)"], ros2: none}
+stack: {actuators: "Feetech serial-bus servos: follower 2 x STS3250, 2 x STS3235, 2 x STS3215 (12 V); leader 6 x STS3215", mcu: "none on the arm; one Waveshare Bus Servo Adapter (USB to serial bus) per arm", compute: "host PC over USB", sensors: ["servo encoders", "OV2735 USB wrist camera"], sim_models: ["URDF/Xacro (SO-ARM102 repo, simulation/urdf)", "MJCF (SO-ARM102 repo)"], ros2: official}
 cost: {type: bom, usd: 388.4, as_of: 2026-11-17, source: "https://github.com/roboninecom/SO-ARM102/blob/main/docs/bom.md"}
 build: {difficulty: 2, hours: , print_hours: 52.5}
 maturity: {last_commit: 2026-11-12, stars: 237, active: true}
@@ -29,9 +29,10 @@ sources:
   - {url: "https://github.com/roboninecom/SO-ARM102/blob/main/NOTICE", title: SO-ARM 102 NOTICE (design lineage), accessed: 2026-11-17}
   - {url: "https://robonine.com/shop/so-arm102-robotic-arm-kit/", title: Robonine SO-ARM102 kit page, accessed: 2026-11-17}
   - {url: "https://github.com/roboninecom/SO-ARM-102-Lerobot", title: SO-ARM 102 LeRobot plugin README, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-Parallel-Gripper", title: Robonine SO-ARM100/101 Parallel Gripper README, accessed: 2026-11-17}
-  - {url: "https://github.com/roboninecom/SO-ARM100-101-Parallel-Gripper/blob/main/RELICENSING.md", title: Parallel gripper relicensing record, accessed: 2026-11-17}
+  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", title: Robonine SO-ARM100/101 Parallel Gripper README, accessed: 2026-11-17}
+  - {url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/RELICENSING.md", title: Parallel gripper relicensing record, accessed: 2026-11-17}
   - {url: "https://github.com/TheRobotStudio/SO-ARM100", title: SO-ARM100 repository README (SO-101), accessed: 2026-11-17}
+  - {url: "https://github.com/roboninecom/SO-ARM102/tree/c5acaa5", title: "SO-ARM 102 repository at c5acaa5: ROS 2 packages, MuJoCo model, booklet", accessed: 2026-12-18}
 ---
 
 # SO-ARM 102
@@ -94,7 +95,10 @@ LeRobot's standard SO-101 leader type [6][10]. The plugin is an alpha release pi
 ### Simulation
 
 The repository has a URDF and Xacro export with STL visuals, box collisions on all eight links and
-recorded mass assumptions [1]. No MJCF and no ROS 2 package were found.
+recorded mass assumptions [1]. On 2026-12-18 it also held a MuJoCo model made from that URDF, with the
+SO-101's joint names and zero positions, whose servo gains are scaled from the SO-101 and not measured on
+this arm. ROS 2 packages arrived in November and December 2026: the robot description, pick and place in
+Gazebo Harmonic, a MoveIt 2 configuration and a `ros2_control` driver for the real follower [14].
 
 ## What it is used for
 
@@ -127,9 +131,9 @@ no soldering; the effort is in printing carbon-fibre filament and careful assemb
   bed; the supplied plates need 256 x 256 mm [4]. Gripper gears and racks print at 100% infill [4].
 - **Tools:** 1.5 mm and 2 mm hex keys and a PH1 screwdriver; a removable threadlocker suited to
   plastic is advised [3][5].
-- **Assembly:** a 32-page A5 booklet (v0.8) and a step list; build the arm body twice, then the
+- **Assembly:** an A5 booklet (v0.9 on 2026-12-18 [14]) and a step list; build the arm body twice, then the
   gripper, follower and leader ends [1][5]. The kit page puts assembly at one or two evenings [9].
-- **Known issues:** use booklet v0.8, as older ones show other parts; several M2 screws are hard to
+- **Known issues:** use the newest booklet, as older ones show other parts; several M2 screws are hard to
   reach; gripper clamps are tight on rods whose diameter varies by supplier; check servo cable
   lengths before closing joints; read two steps ahead in two awkward places [1].
 - **Do not swap the supplies:** the follower runs on 12 V, the leader on 5 V [1].
@@ -157,8 +161,8 @@ The NOTICE says no SO-101 geometry was copied; all parts are new designs [8].
   data published with the design [2]; permissive hardware licence with a file-by-file map [7].
 - **Limits:** components cost about $110 more than the SO-101 parts list, before filament
   [3][13]; carbon-fibre filament and a
-  large print job; the LeRobot plugin is alpha [10]; no MJCF or ROS 2 package; the figures are all
-  the maker's own. One doc inconsistency: the current test mentions six STS3250 servos, while the
+  large print job; the LeRobot plugin is alpha [10]; the ROS 2 packages are weeks old [14]; the figures
+  are all the maker's own. One doc inconsistency: the current test mentions six STS3250 servos, while the
   BOM has two [2][3].
 
 ## What to reuse
@@ -192,6 +196,7 @@ The NOTICE says no SO-101 geometry was copied; all parts are new designs [8].
 8. [SO-ARM 102 NOTICE (design lineage)](https://github.com/roboninecom/SO-ARM102/blob/main/NOTICE), accessed 2026-11-17
 9. [Robonine SO-ARM102 kit page](https://robonine.com/shop/so-arm102-robotic-arm-kit/), accessed 2026-11-17
 10. [SO-ARM 102 LeRobot plugin README](https://github.com/roboninecom/SO-ARM-102-Lerobot), accessed 2026-11-17
-11. [Robonine SO-ARM100/101 Parallel Gripper README](https://github.com/roboninecom/SO-ARM100-101-Parallel-Gripper), accessed 2026-11-17
-12. [Parallel gripper relicensing record](https://github.com/roboninecom/SO-ARM100-101-Parallel-Gripper/blob/main/RELICENSING.md), accessed 2026-11-17
+11. [Robonine SO-ARM100/101 Parallel Gripper README](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper), accessed 2026-11-17
+12. [Parallel gripper relicensing record](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/RELICENSING.md), accessed 2026-11-17
 13. [SO-ARM100 repository README (SO-101)](https://github.com/TheRobotStudio/SO-ARM100), accessed 2026-11-17
+14. [SO-ARM 102 repository at c5acaa5: ROS 2 packages, MuJoCo model, booklet](https://github.com/roboninecom/SO-ARM102/tree/c5acaa5), accessed 2026-12-18

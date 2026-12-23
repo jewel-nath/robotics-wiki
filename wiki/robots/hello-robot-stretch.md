@@ -29,6 +29,8 @@ sources:
   - {url: "https://github.com/hello-robot/stretch_firmware", title: "hello-robot/stretch_firmware", accessed: 2026-11-18}
   - {url: "https://github.com/hello-robot/stretch_tool_share", title: "hello-robot/stretch_tool_share", accessed: 2026-11-18}
   - {url: "https://github.com/google-deepmind/mujoco_menagerie", title: "MuJoCo Menagerie: hello_robot_stretch and hello_robot_stretch_3", accessed: 2026-11-18}
+  - {url: "https://github.com/hello-robot", title: "Hello Robot on GitHub: the Stretch 4 repositories", accessed: 2026-11-05}
+  - {url: "https://hello-robot.com/stretch-4/", title: "Hello Robot: Stretch 4 page", accessed: 2026-11-05}
 ---
 
 # Hello Robot Stretch
@@ -62,12 +64,17 @@ holds ROS 2 Humble drivers, calibration, Nav2, RTAB-Map, FUNMAP, perception demo
 simulation bridge, last changed on 2026-10-06 [6]. Arduino firmware runs the stepper, wrist and base
 boards [8]. Menagerie holds Hello Robot's MJCF models of Stretch 2 and Stretch 3 [10].
 
+**Lift and safety on Stretch 4**, by its data sheet [4]: a lift brake with a manual override, a runstop
+in the head, joints that can be pushed back, force limits from motor current, 100 Hz watchdogs, tilt
+avoidance from the IMU, and a 100 Hz self-collision check on the robot with MuJoCo. Ballast of 13 kg
+(46 − 33 kg, computed from [4]) comes off for transport. Lift motor and stability margin are not given.
+
 | Variant | Main differences | Source |
 |---|---|---|
 | Stretch RE1 | first product, after prototypes until May 2020; 23 kg, 34 cm wide; extensions: 1-DoF stow wrist, 2-DoF dexterous wrist; $20,000 in the paper's comparison table | [5] |
 | Stretch 2 | MJCF and STEP models published | [9][10] |
 | Stretch 3 | three-axis dexterous wrist and a D405 at the gripper; $24,950 in 2024 | [1][2] |
-| Stretch 4 | three-wheel omni base; 9 DoF by the maker's count; 2.5 kg arm extended, 4 kg retracted; 46 kg; 160 cm; 8 h on a swappable 512 Wh LiFePO4 pack; Intel NUC 15 and Jetson Orin NX; two 3D lidars; $29,950 | [3][4] |
+| Stretch 4 | three-wheel omni base, 43 cm across (45 cm on its web page), 60 cm/s; lift 120 cm at 50 cm/s; arm 55 cm at 70 cm/s, plus 6 cm of wrist; quick-release tool plate with a 24 V Feetech RS485 bus; 9 DoF by the maker's count; 2.5 kg arm extended, 4 kg retracted; 46 kg; 160 cm; 8 h on a swappable 512 Wh LiFePO4 pack; Intel NUC 15 and Jetson Orin NX; two 3D lidars; $29,950 | [3][4][12] |
 
 ## What it is used for
 
@@ -88,6 +95,7 @@ Stretch 3: retail $24,950 at launch on 2024-02-15 [1]. Stretch 4: $29,950 on the
 | Python API and tools | Python packages | [stretch_body](https://github.com/hello-robot/stretch_body) [7] | LGPL-3.0 (body), Apache-2.0 (tools) |
 | Firmware, RE1 stepper board | Arduino; schematic, BOM, Gerbers | [stretch_firmware](https://github.com/hello-robot/stretch_firmware) [8] | GPL-3.0 |
 | Robot-part and accessory CAD | STEP, STL, SolidWorks, xacro | [stretch_tool_share](https://github.com/hello-robot/stretch_tool_share) [9] | robot parts CC BY-NC-SA 4.0, non-commercial, patents not licensed; accessories Apache-2.0 |
+| Stretch 4 software and URDF | Python, ROS 2, LeRobot, MuJoCo; URDF, STL | `stretch4_body`, `stretch4_ros2`, `stretch4_lerobot`, `stretch4_mujoco` and [stretch4_urdf](https://github.com/hello-robot/stretch4_urdf) on [GitHub](https://github.com/hello-robot) [11] | mostly Apache-2.0; `stretch4_mujoco` BSD-3-Clause-Clear; none named for the URDF |
 | MuJoCo models | MJCF | [Menagerie](https://github.com/google-deepmind/mujoco_menagerie) [10] | Stretch 2 Clear BSD; Stretch 3 Apache-2.0 |
 
 ## Strengths and limits
@@ -96,10 +104,12 @@ Stretch 3: retail $24,950 at launch on 2024-02-15 [1]. Stretch 4: $29,950 on the
   of lift and arm [5]; open software and firmware, with official ROS 2 [6][7][8].
 - **Limits:** 2 kg payload [2]; a two-wheeled base that cannot move sideways [2]; robot-part CAD is
   non-commercial and patented [9]; Stretch 3 may no longer be sold [3]; software licences are mixed [6][7].
+  Stretch 4 is for research and lab use only, IP20 and, at launch, not yet FCC Class A certified [4].
 
 ## What to reuse
 
 - A lift plus a telescoping arm on a narrow base: Cartesian reach from floor to counter, low mass [5].
+- From Stretch 4: a lift brake with a manual override, removable ballast, a tool plate with a servo bus [4].
 
 ## Related robots
 
@@ -118,3 +128,5 @@ Stretch 3: retail $24,950 at launch on 2024-02-15 [1]. Stretch 4: $29,950 on the
 8. [hello-robot/stretch_firmware](https://github.com/hello-robot/stretch_firmware), accessed 2026-11-18
 9. [hello-robot/stretch_tool_share](https://github.com/hello-robot/stretch_tool_share), accessed 2026-11-18
 10. [MuJoCo Menagerie: hello_robot_stretch and hello_robot_stretch_3](https://github.com/google-deepmind/mujoco_menagerie), accessed 2026-11-18
+11. [Hello Robot on GitHub: the Stretch 4 repositories](https://github.com/hello-robot), accessed 2026-11-05
+12. [Hello Robot: Stretch 4 page](https://hello-robot.com/stretch-4/), accessed 2026-11-05

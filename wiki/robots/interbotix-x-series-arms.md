@@ -124,6 +124,8 @@ kit with the arm [3].
 
 ## Related robots
 
+- [ALOHA and ALOHA 2](aloha.md) and [Mobile ALOHA](mobile-aloha.md): the two-armed rigs built from these arms.
+- [LoCoBot](locobot.md): one of these arms on a small mobile base.
 - [Koch v1.1](koch-v1-1.md) and [SO-101](so-101.md): printed leader-follower arms that bring the
   ALOHA idea down to a few hundred dollars.
 - [AgileX PiPER](agilex-piper.md): a newer, closed six-axis arm used as a follower in recent papers.

@@ -38,6 +38,11 @@ sources:
   - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/hardware_setup/, title: "ROBOTIS e-Manual: TurtleBot3 hardware assembly", accessed: 2026-11-17}
   - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/faq/, title: "ROBOTIS e-Manual: TurtleBot3 FAQ", accessed: 2026-11-17}
   - {url: https://spectrum.ieee.org/review-robotis-turtlebot-3, title: "IEEE Spectrum: TurtleBot 3 launch prices (2017)", accessed: 2026-11-17}
+  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/manipulation/, title: "ROBOTIS e-Manual: TurtleBot3 manipulation", accessed: 2026-12-18}
+  - {url: https://github.com/ROBOTIS-GIT/turtlebot3_manipulation, title: "turtlebot3_manipulation repository, humble branch", accessed: 2026-12-18}
+  - {url: https://emanual.robotis.com/docs/en/platform/turtlebot3/home_service_challenge/, title: "ROBOTIS e-Manual: TurtleBot3 Home Service Challenge", accessed: 2026-12-18}
+  - {url: https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/, title: "ROBOTIS e-Manual: OpenMANIPULATOR-X specification", accessed: 2026-12-18}
+  - {url: https://robotis.us/products/openmanipulator-x-rm-x52-tnm, title: "ROBOTIS US store: OpenMANIPULATOR-X (RM-X52-TNM)", accessed: 2026-12-18}
 ---
 
 # TurtleBot3
@@ -112,6 +117,25 @@ the AutoRace lane-following course and a home-service challenge [1].
 - `turtlebot3_simulations` has SDF models and worlds (the TurtleBot3 world, a house and a DQN
   training arena) for Gazebo Sim through `ros_gz`, plus a "fake node" that runs the robot interface
   without physics [16].
+
+### With the OpenMANIPULATOR-X arm
+
+ROBOTIS documents a Waffle Pi that carries its [OpenMANIPULATOR-X](openmanipulator-x.md), a 4-joint arm
+with a gripper; the lidar moves to the front and the arm bolts on behind it [20]. OpenCR drives all
+seven servos, and one `ros2_control` system on the Raspberry Pi holds the wheels, arm, gripper and IMU
+[20][21]. A PC runs MoveIt 2 for the arm and Nav2 for the base [20]. The Home Service Challenge joins
+the two: park at a marker, pick, drive, park, place [22]. Its limits and price:
+
+- **It can tip.** With the arm level and straight ahead, about 110 to 410 g at the gripper tips the robot,
+  less than the arm's rated 500 g [23]. This is computed from [2][21], not tested, for a base whose
+  centre of mass is assumed to be 40 to 90 mm behind the axle.
+- **Park first.** ROBOTIS advises using the arm only when the base is not driving [20]. Nav2 still plans
+  with the bare robot's 0.22 m radius [21].
+- **Open-loop odometry:** it adds up the commands, not the wheel motion; a fix for the closed-loop mode
+  was still an open pull request on 2026-12-18 [21].
+- **Docs** cover ROS 2 Humble and ROS 1 Noetic, not Jazzy, and give no runtime with the arm [20].
+- **Price:** $3,562.70 together (computed): $1,933.61 for the 4 GB Waffle Pi [10] and $1,629.09 for the
+  arm, which was sold out (ROBOTIS US store, 2026-12-18) [24].
 
 ## What it is used for
 
@@ -236,3 +260,8 @@ Pitfalls the docs and history show:
 17. [ROBOTIS e-Manual: TurtleBot3 hardware assembly](https://emanual.robotis.com/docs/en/platform/turtlebot3/hardware_setup/), accessed 2026-11-17
 18. [ROBOTIS e-Manual: TurtleBot3 FAQ](https://emanual.robotis.com/docs/en/platform/turtlebot3/faq/), accessed 2026-11-17
 19. [IEEE Spectrum: TurtleBot 3 launch prices (2017)](https://spectrum.ieee.org/review-robotis-turtlebot-3), accessed 2026-11-17
+20. [ROBOTIS e-Manual: TurtleBot3 manipulation](https://emanual.robotis.com/docs/en/platform/turtlebot3/manipulation/), accessed 2026-12-18
+21. [turtlebot3_manipulation repository, humble branch](https://github.com/ROBOTIS-GIT/turtlebot3_manipulation), accessed 2026-12-18
+22. [ROBOTIS e-Manual: TurtleBot3 Home Service Challenge](https://emanual.robotis.com/docs/en/platform/turtlebot3/home_service_challenge/), accessed 2026-12-18
+23. [ROBOTIS e-Manual: OpenMANIPULATOR-X specification](https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/), accessed 2026-12-18
+24. [ROBOTIS US store: OpenMANIPULATOR-X (RM-X52-TNM)](https://robotis.us/products/openmanipulator-x-rm-x52-tnm), accessed 2026-12-18

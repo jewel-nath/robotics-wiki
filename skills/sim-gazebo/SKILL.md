@@ -195,9 +195,9 @@ Before reporting the simulation working:
 
 - References: [world.md](references/world.md), [launch.md](references/launch.md),
   [sensors.md](references/sensors.md), [classic-migration.md](references/classic-migration.md).
-- Wiki: [Gazebo](../../wiki/tools/gazebo.md), [ROS 2](../../wiki/tools/ros2.md),
-  [ros2_control](../../wiki/software/ros2-control.md), [URDF](../../wiki/software/urdf.md),
-  [tf2](../../wiki/software/tf2.md), [PlotJuggler](../../wiki/tools/plotjuggler.md),
+- Wiki: [Gazebo](../../wiki/software/simulation/gazebo.md), [ROS 2](../../wiki/software/ros2/ros2.md),
+  [ros2_control](../../wiki/software/manipulation/ros2-control.md), [URDF](../../wiki/software/ros2/urdf.md),
+  [tf2](../../wiki/software/ros2/tf2.md), [PlotJuggler](../../wiki/software/ros2/plotjuggler.md),
   [Choose a simulator](../../wiki/guides/choose-a-simulator.md).
 - Skills: [ros2-robot-description](../ros2-robot-description/SKILL.md),
   [ros2-control](../ros2-control/SKILL.md), [ros2-core](../ros2-core/SKILL.md),

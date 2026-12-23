@@ -13,18 +13,18 @@ last_verified: 2026-11-19
 # Choose a robot simulator
 
 Which simulator should your robot run in, before and beside the hardware? For builders of a
-[ROS 2](../tools/ros2.md) robot (Jazzy by default, Lyrical noted), of control and learning, synthetic
-data, teaching, cars and indoor navigation. First-class here: [Gazebo](../tools/gazebo.md) and
-[MuJoCo](../tools/mujoco.md); documented: [Isaac Sim](../tools/isaac-sim.md), [Webots](../tools/webots.md),
-[CoppeliaSim](../tools/coppeliasim.md), [CARLA](../tools/carla.md), [Genesis](../tools/genesis.md),
-[PyBullet](../tools/pybullet.md), [Habitat](../tools/habitat.md).
+[ROS 2](../software/ros2/ros2.md) robot (Jazzy by default, Lyrical noted), of control and learning, synthetic
+data, teaching, cars and indoor navigation. First-class here: [Gazebo](../software/simulation/gazebo.md) and
+[MuJoCo](../software/simulation/mujoco.md); documented: [Isaac Sim](../software/simulation/isaac-sim.md), [Webots](../software/simulation/webots.md),
+[CoppeliaSim](../software/simulation/coppeliasim.md), [CARLA](../software/simulation/carla.md), [Genesis](../software/simulation/genesis.md),
+[PyBullet](../software/simulation/pybullet.md), [Habitat](../software/simulation/habitat.md).
 
 ## Short answer
 
 - **A ROS 2 robot:** Gazebo, Harmonic on Jazzy (its only pairing) and Jetty on Lyrical [1];
   `sudo apt install ros-jazzy-ros-gz` installs it [1]. Steps: [sim-gazebo](../../skills/sim-gazebo/SKILL.md).
 - **Control and robot learning:** MuJoCo, on the CPU, with MJX or MuJoCo Warp for GPU batches [3];
-  its [ros2_control](../software/ros2-control.md) plugin runs your ROS 2 controllers on it [4].
+  its [ros2_control](../software/manipulation/ros2-control.md) plugin runs your ROS 2 controllers on it [4].
 - **Photoreal cameras, lidar and synthetic data:** Isaac Sim, if you have an RTX 4080-class GPU on
   Ubuntu or Windows 11 [5]. Without one, stay with Gazebo or MuJoCo.
 - **Teaching:** Webots: Apache-2.0, ready robot models, Linux, Windows and macOS on a modest GPU

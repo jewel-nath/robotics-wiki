@@ -47,7 +47,7 @@ card later.
 - Not in the Atlas but possibly worth a card: Seeed reBot DevArm (its hardware repo is
   CERN-OHL-W, last commit 2026-11-25), I2RT YAM (sold; MIT SDK, last commit 2026-11-26) and
   Fourier N1 (Fourier calls it open source; its page did not render, so unconfirmed).
-- `wiki/tools/mujoco.md` already has a Menagerie section, and two Phase 4 notes
+- `wiki/software/simulation/mujoco.md` already has a Menagerie section, and two Phase 4 notes
   (awesome-robotics-libraries, awesome-robot-learning) point their Menagerie rows at it. This note
   uses the Phase 5 shared slug `software/mujoco-menagerie`; the new page takes the per-model
   detail, the pip package (added 2026-09-01; latest tag `v2026.11.3`, 2026-11-10), the
@@ -150,7 +150,7 @@ card later.
 | Robotiq 2F-85 v4 | `robotiq_2f85_v4`, a newer model of the same gripper, 6 DoF; on [Robotiq 2F-85](../wiki/robots/robotiq-2f-85.md), whose `sim_models` names it | 2026-07-04 | BSD-2-Clause |
 | Tetheria Aero Hand Open | `tetheria_aero_hand_open`, 16 DoF; on [Aero Hand Open](../wiki/robots/aero-hand-open.md), whose `sim_models` names it | 2026-11-02 | Apache-2.0 |
 | Robot soccer kit omnidirectional | `robot_soccer_kit`, 64 DoF in the gallery; on [Robot Soccer Kit (RSK)](../wiki/robots/robot-soccer-kit.md), whose `sim_models` names Menagerie but not the folder | 2026-07-04 | MIT |
-| Realsense D435i | `realsense_d435i`, camera model with no joints; belongs on the planned RealSense D400 part page (`parts/sensors/intel-realsense-d400`) | 2026-11-02 | Apache-2.0 |
+| Realsense D435i | `realsense_d435i`, camera model with no joints; belongs on the planned RealSense D400 part page (`components/sensors/intel-realsense-d400`) | 2026-11-02 | Apache-2.0 |
 
 ## Deferred
 

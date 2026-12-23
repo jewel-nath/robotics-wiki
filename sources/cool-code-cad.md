@@ -143,7 +143,7 @@ inactive projects.
 | OpenCascade.js | WASM build of OpenCASCADE behind Replicad, CascadeStudio and Chili3D | — | — |
 | Trimesh | Python triangle-mesh library, common in robot-model tooling | 2026-11-21 | MIT |
 | numpy-stl | Fast STL reading and writing in Python | 2026-11-17 | BSD-3-Clause |
-| Open3D | Has a page: [Open3D](../wiki/software/open3d.md) | 2026-11-13 | MIT |
+| Open3D | Has a page: [Open3D](../wiki/software/perception/open3d.md) | 2026-11-13 | MIT |
 | libigl | Header-only C++ geometry processing | 2026-11-25 | MPL-2.0 |
 | MeshLab (PyMeshLab) | Mesh cleanup and decimation, often used to lighten robot meshes for simulation | 2026-07-24 | GPL-3.0 |
 | VTK | Kitware's visualisation toolkit; PCL's viewer is built on it | 2026-11-25 | BSD-3-Clause |

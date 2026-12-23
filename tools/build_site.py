@@ -44,12 +44,11 @@ FIRST_BUDGET = 1000  # in US dollars, where the board on the front page starts; 
 # The parts of the site: their folder, their name, and whether they stand in the bar at the top.
 SECTIONS = [
     ("wiki/robots", "Robots", True),
-    ("wiki/design-with-ai", "Design with AI", True),
+    ("wiki/build-with-ai", "Design with AI", True),
     ("wiki/guides", "Guides", True),
-    ("wiki/parts", "Parts", True),
-    ("wiki/tools", "Tools", True),
-    ("wiki/software", "Software", False),
-    ("wiki/learning", "Learning", False),
+    ("wiki/components", "Parts", True),
+    ("wiki/software", "Software", True),
+    ("wiki/robot-learning", "Learning", False),
     ("wiki/concepts", "Concepts", False),
     ("wiki/applications", "Applications", True),
     ("skills", "Skills", True),
@@ -93,7 +92,8 @@ class Page:
 
     @property
     def is_list(self) -> bool:
-        return posixpath.basename(self.path) == "README.md"
+        """A README without a header is a list; with one it is a page, such as wiki/build-with-ai/pcb-design/README.md."""
+        return posixpath.basename(self.path) == "README.md" and not self.data
 
     @property
     def address(self) -> str:

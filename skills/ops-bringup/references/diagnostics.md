@@ -142,7 +142,7 @@ ros2 topic echo /diagnostics_agg --field status --once | grep -E "name|level|mes
 ros2 run rqt_robot_monitor rqt_robot_monitor              # tree view, on a computer with a display
 ```
 
-Foxglove's diagnostics panels read the same topics ([Foxglove](../../../wiki/tools/foxglove.md)).
+Foxglove's diagnostics panels read the same topics ([Foxglove](../../../wiki/software/ros2/foxglove.md)).
 
 ## Traps
 

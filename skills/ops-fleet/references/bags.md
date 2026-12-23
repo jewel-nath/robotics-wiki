@@ -103,12 +103,12 @@ recordings into Foxglove's cloud, by hand or by pattern. Terms to know before us
 
 - Each robot is a Foxglove device with its own token, and devices count against the plan: the
   Free plan allows 5 devices; Pro charges per device beyond 5
-  ([Foxglove](../../../wiki/tools/foxglove.md) has the plan table). The app is closed source.
+  ([Foxglove](../../../wiki/software/ros2/foxglove.md) has the plan table). The app is closed source.
 - Recordings go to Foxglove's hosted storage unless you have a self-hosted (Enterprise) site.
 - It needs outbound HTTPS to `api.foxglove.dev`.
 
 To stay on open tools, upload with rclone and open MCAP files in Lichtblick (MPL-2.0) or
-PlotJuggler; [Rerun](../../../wiki/tools/rerun.md) is another open viewer.
+PlotJuggler; [Rerun](../../../wiki/software/ros2/rerun.md) is another open viewer.
 
 ## Checks
 

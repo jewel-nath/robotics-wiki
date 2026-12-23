@@ -67,7 +67,7 @@ Each robot's page names its licences.
 
 | Design | Licence | In a product? |
 |---|---|---|
-| [xiaozhi-esp32](../software/xiaozhi-esp32.md) firmware | MIT | yes; not its fonts, which have no licence |
+| [xiaozhi-esp32](../software/firmware/xiaozhi-esp32.md) firmware | MIT | yes; not its fonts, which have no licence |
 | [Stack-chan](../robots/stack-chan.md), the community's version | Apache-2.0 | yes; its character has a guideline of its own |
 | [ESP32-S3-BOX-3](https://github.com/espressif/esp-box) by Espressif | Apache-2.0: schematics, board and case | yes |
 | [ElectronBot](../robots/electronbot.md) | GPL-3.0 | yes, with everything open |

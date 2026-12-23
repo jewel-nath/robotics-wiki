@@ -12,7 +12,7 @@ year:
 license: {hardware: CERN-OHL-P-2.0, software: MIT, docs: CC-BY-4.0}
 links: {repo: "https://github.com/openAMRobot/openamr-upperbody-sw", docs: "https://docs.openamrobot.ai", cad: "https://github.com/openAMRobot/openamr-platform-hw", paper: , site: "https://botshare.ai/openamrobot"}
 specs: {arms: 2, dof: 17, payload_kg: , reach_mm: , mass_kg: , size_mm: "781 x 582 x 1700", speed_mps: , runtime_h: }
-stack: {actuators: [zltech-zllg65, zltech-zlac8015d, "planned: 2 ZLTECH ZLLG80ASM250-L-B hub motors with holding brakes on one ZLAC8015D V4.2 driver, a DOLD Hexalift V4 lifting column and two OpenArm 2.0 arms; older base: 2 ZD 60 W gearmotors"], mcu: "STM32H723 on a Nucleo-144 (planned); Teensy 4.0 on the older base", compute: [raspberry-pi-5, nvidia-jetson-orin, "Jetson Orin NX (planned); Raspberry Pi 5, 8 GB, on the older base"], sensors: [slamtec-rplidar, orbbec-gemini-330, stereolabs-zed, "Slamtec RPLIDAR S3", "Orbbec Gemini 336L front depth camera", "ZED Mini head camera", "4 x MaxBotix MB7060 ultrasonic", "2 x Benewake TF-Luna", "TDK ICM-42688-P IMU"], sim_models: ["URDF of base, lift and both arms, run in Gazebo (openamr-upperbody-sw)", "URDF of the 2.0 base (openamr-platform-sw)"], ros2: official}
+stack: {actuators: [zltech-zllg, zltech-zlac8015d, "planned: 2 ZLTECH ZLLG80ASM250-L-B hub motors with holding brakes on one ZLAC8015D V4.2 driver, a DOLD Hexalift V4 lifting column and two OpenArm 2.0 arms; older base: 2 ZD 60 W gearmotors"], mcu: "STM32H723 on a Nucleo-144 (planned); Teensy 4.0 on the older base", compute: [raspberry-pi, nvidia-jetson-orin, "Jetson Orin NX (planned); Raspberry Pi 5, 8 GB, on the older base"], sensors: [slamtec-rplidar, orbbec-gemini-330, stereolabs-zed, "Slamtec RPLIDAR S3", "Orbbec Gemini 336L front depth camera", "ZED Mini head camera", "4 x MaxBotix MB7060 ultrasonic", "2 x Benewake TF-Luna", "TDK ICM-42688-P IMU"], sim_models: ["URDF of base, lift and both arms, run in Gazebo (openamr-upperbody-sw)", "URDF of the 2.0 base (openamr-platform-sw)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-12-20, stars: 10, active: true}
@@ -129,7 +129,7 @@ hours of support adds €1,560 to €1,915 (computed from [7]). The published BO
 
 - [AhaRobot](aharobot.md), [YOR](yor.md), [Nori A3](nori-a3.md): two arms on a lift. See also
   [commercial robots with a lift](reference-lift-column-robots.md).
-- Software it builds on: [Nav2](../software/nav2.md) and [micro-ROS](../software/micro-ros.md).
+- Software it builds on: [Nav2](../software/navigation/nav2.md) and [micro-ROS](../software/firmware/micro-ros.md).
 
 ## Sources
 

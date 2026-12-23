@@ -48,8 +48,8 @@ ros2 bag record -s mcap -o stand_01 \
 ros2 run my_robot_policy policy_runner --ros-args -p deploy_spec:=deploy_spec.yaml
 ```
 
-5. Compare the bag with the same scenario in simulation in [Foxglove](../../wiki/tools/foxglove.md)
-   or [PlotJuggler](../../wiki/tools/plotjuggler.md) before the robot leaves the stand.
+5. Compare the bag with the same scenario in simulation in [Foxglove](../../wiki/software/ros2/foxglove.md)
+   or [PlotJuggler](../../wiki/software/ros2/plotjuggler.md) before the robot leaves the stand.
 
 ## Workflow
 
@@ -205,10 +205,10 @@ Before reporting a transfer step done:
   [ranges.md](references/ranges.md), [mujoco.md](references/mujoco.md),
   [isaac-lab.md](references/isaac-lab.md), [gazebo.md](references/gazebo.md),
   [deployment.md](references/deployment.md).
-- Wiki: [MuJoCo](../../wiki/tools/mujoco.md), [Isaac Sim](../../wiki/tools/isaac-sim.md),
-  [Gazebo](../../wiki/tools/gazebo.md), [choose a simulator](../../wiki/guides/choose-a-simulator.md),
-  [ros2_control](../../wiki/software/ros2-control.md), [URDF](../../wiki/software/urdf.md),
-  [Foxglove](../../wiki/tools/foxglove.md), [PlotJuggler](../../wiki/tools/plotjuggler.md).
+- Wiki: [MuJoCo](../../wiki/software/simulation/mujoco.md), [Isaac Sim](../../wiki/software/simulation/isaac-sim.md),
+  [Gazebo](../../wiki/software/simulation/gazebo.md), [choose a simulator](../../wiki/guides/choose-a-simulator.md),
+  [ros2_control](../../wiki/software/manipulation/ros2-control.md), [URDF](../../wiki/software/ros2/urdf.md),
+  [Foxglove](../../wiki/software/ros2/foxglove.md), [PlotJuggler](../../wiki/software/ros2/plotjuggler.md).
 - Skills: [ros2-robot-description](../ros2-robot-description/SKILL.md),
   [ros2-control](../ros2-control/SKILL.md), [ros2-core](../ros2-core/SKILL.md),
   [sim-gazebo](../sim-gazebo/SKILL.md), [ops-docker-ci](../ops-docker-ci/SKILL.md),

@@ -12,7 +12,7 @@ year: 2026
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/ohho-robotics/ohho-omnibot", docs: "https://github.com/ohho-robotics/ohho-omnibot/blob/main/docs/architecture.md", cad: , paper: , site: "https://ohho-robotics.com"}
 specs: {arms: 1, dof: 10, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 0.12, runtime_h: }
-stack: {actuators: [feetech-sts3215, "4 mecanum wheels on geared DC motors with encoders (model not named); Feetech STS3215 servos in the SO-101 arm"], mcu: "Yahboom ROS expansion board (STM32) with an MPU9250 IMU", compute: [raspberry-pi-5, "Raspberry Pi 5 on the robot; optional GPU PC for learned policies"], sensors: ["Orbbec Astra Pro RGB-D camera, facing backward", "4 OV9732 USB cameras around the base", "OV9732 wrist camera", "MPU9250 IMU", "wheel encoders"], sim_models: ["URDF/xacro (omnibot_description)", "Gazebo Harmonic worlds and Docker image (same repo)"], ros2: official}
+stack: {actuators: [feetech-sts3215, "4 mecanum wheels on geared DC motors with encoders (model not named); Feetech STS3215 servos in the SO-101 arm"], mcu: "Yahboom ROS expansion board (STM32) with an MPU9250 IMU", compute: [raspberry-pi, "Raspberry Pi 5 on the robot; optional GPU PC for learned policies"], sensors: ["Orbbec Astra Pro RGB-D camera, facing backward", "4 OV9732 USB cameras around the base", "OV9732 wrist camera", "MPU9250 IMU", "wheel encoders"], sim_models: ["URDF/xacro (omnibot_description)", "Gazebo Harmonic worlds and Docker image (same repo)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-12-01, stars: 9, active: true}
@@ -63,7 +63,7 @@ topic that stops the base and drops the arm's torque [4]; no fuse or hardware st
 
 | Function | In simulation | On the real robot |
 |---|---|---|
-| [Nav2](../software/nav2.md) on a [slam_toolbox](../software/slam-toolbox.md) map | 15 of 15 runs reached their waypoint, in 8 to 22 s [1] | Not run [1][2] |
+| [Nav2](../software/navigation/nav2.md) on a [slam_toolbox](../software/perception/slam-toolbox.md) map | 15 of 15 runs reached their waypoint, in 8 to 22 s [1] | Not run [1][2] |
 | SmolVLA and OpenVLA, public weights without fine-tuning | 0 of 10 cube picks each [8] | Not run; a planned 20-trial test has not happened [3] |
 | Teleoperation, cameras, arm | Gazebo profile [1] | Drivers, launch files, photos and short clips, but no log, map or measured run [1] |
 

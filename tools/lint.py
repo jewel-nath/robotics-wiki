@@ -36,6 +36,7 @@ from common import (
     iter_markdown,
     load_frontmatter,
     load_yaml,
+    page_slug,
     read_text,
     rel,
     utf8_output,
@@ -116,12 +117,13 @@ def check_source_list(report: Report, where: str, text: str) -> None:
 
 def check_pages(report: Report, schema: dict) -> None:
     stale_days = schema["stale_days"]
-    part_folders = schema["part_folders"]
+    component_folders = schema["component_folders"]
+    software_folders = schema["software_folders"]
     for section in WIKI_SECTIONS:
         allowed_types = schema["sections"][section]
         for path in wiki_pages(section):
             where = rel(path)
-            if not KEBAB.fullmatch(path.stem):
+            if not KEBAB.fullmatch(page_slug(path)):
                 report.error(where, "E006", "the file name must be the kebab-case slug")
             data, problem = load_frontmatter(path)
             if problem:
@@ -158,11 +160,17 @@ def check_pages(report: Report, schema: dict) -> None:
 
             if kind == "part":
                 folder = path.parent.name
-                expected = part_folders.get(folder)
+                expected = component_folders.get(folder)
                 if expected is None:
-                    report.error(where, "E005", f"parts go in one of: {', '.join(part_folders)}")
+                    report.error(where, "E005", f"components go in one of: {', '.join(component_folders)}")
                 elif data.get("category") and data["category"] != expected:
                     report.error(where, "E005", f"category '{data['category']}' does not match folder '{folder}/'")
+            if section == "software":
+                folder = path.parent.name
+                if folder not in software_folders:
+                    report.error(where, "E005", f"software goes in one of: {', '.join(software_folders)}")
+                elif data.get("area") and data["area"] not in software_folders[folder]:
+                    report.error(where, "E005", f"area '{data['area']}' does not match folder '{folder}/'")
 
 
 def check_registry(report: Report, schema: dict) -> dict[str, dict]:

@@ -53,8 +53,8 @@ text commands at 57600 baud, a wheel-speed PID at 30 Hz, and a stop 2 s after th
 Python node on the Pi turns `cmd_vel` into encoder counts and reads the encoders at 10 Hz [1].
 
 **ROS 2 Humble in Docker.** One container on the Pi runs the drivers. A second starts
-[Cartographer](../software/cartographer.md) only when `/fastbot/scan` exists [2]. AMCL and
-[Nav2](../software/nav2.md) (DWB at 10 Hz, NavFn) can run on another computer, joined by ordinary DDS
+[Cartographer](../software/perception/cartographer.md) only when `/fastbot/scan` exists [2]. AMCL and
+[Nav2](../software/navigation/nav2.md) (DWB at 10 Hz, NavFn) can run on another computer, joined by ordinary DDS
 over WiFi or a VPN, so the scan needs no micro-ROS [2]. At start a script asks AMCL to search the whole
 map, then turns the robot for 10 s at 0.4 rad/s to help it find its place [2]. A Vue 2 web page shows
 the map, path and camera and sends goals [2].
@@ -109,7 +109,7 @@ parts list [1][2].
   monitor or stop switch was found [1][2][4].
 - **README traps.** One clone command names a repository that does not exist, the SLAM README misspells
   a launch file, and the udev note makes `/dev/arduino` where the launch file wants `/dev/arduino_nano` [2].
-- **Ageing:** Gazebo Classic has [reached end of life](../tools/gazebo.md), and the last commits are from
+- **Ageing:** Gazebo Classic has [reached end of life](../software/simulation/gazebo.md), and the last commits are from
   2025-12-23 and 2026-01-20 [1][2].
 
 ## What to reuse
@@ -123,7 +123,7 @@ parts list [1][2].
 - [TurtleBot3](turtlebot3.md): a bought robot with the same split of Pi and motor board.
 - [Makerspet](makerspet.md), [ROSMO](rosmo.md) and [Yahboom's micro-ROS cars](yahboom-microros-cars.md):
   the same job without a computer on the robot.
-- [linorobot2](../software/linorobot2.md): a maintained ROS 2 stack for a base of your own.
+- [linorobot2](../software/navigation/linorobot2.md): a maintained ROS 2 stack for a base of your own.
 
 ## Sources
 

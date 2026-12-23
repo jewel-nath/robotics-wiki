@@ -97,10 +97,10 @@ the `tcp` driven to a seen tag corner lands on it. [references/hand-eye.md](refe
 
 - Box-like objects on a table: top-down heuristic from the segmented points (centroid, narrow
   axis, top height).
-- Known objects with a mesh: pose from [FoundationPose](../../wiki/learning/models/foundationpose.md)
+- Known objects with a mesh: pose from [FoundationPose](../../wiki/robot-learning/models/foundationpose.md)
   (non-commercial research code; Isaac ROS for NVIDIA GPUs) or a tag on a jig, plus a grasp library
   in the object frame.
-- Clutter or unknown objects: [Contact-GraspNet](../../wiki/learning/models/contact-graspnet.md),
+- Clutter or unknown objects: [Contact-GraspNet](../../wiki/robot-learning/models/contact-graspnet.md),
   **research-and-evaluation-only licence**, Python 3.7 and TensorFlow 2.2, so it runs in its own
   environment; shift its Panda-hand frame 0.1034 m along z to the contact centre.
 - Filter by width, approach direction, and IK plus collisions (`/compute_ik`) for grasp and
@@ -202,13 +202,13 @@ force) and record that it stopped the arm.
 
 ## Related
 
-- Wiki: [ros2_control](../../wiki/software/ros2-control.md), [tf2](../../wiki/software/tf2.md),
-  [AprilTag](../../wiki/software/apriltag.md), [Open3D](../../wiki/software/open3d.md),
-  [MoveIt 2](../../wiki/software/moveit2.md), [Contact-GraspNet](../../wiki/learning/models/contact-graspnet.md),
-  [GraspNet-1Billion](../../wiki/learning/datasets/graspnet-1billion.md),
-  [FoundationPose](../../wiki/learning/models/foundationpose.md),
-  [Segment Anything](../../wiki/learning/models/segment-anything.md),
-  [PlotJuggler](../../wiki/tools/plotjuggler.md), [Robotiq 2F-85](../../wiki/robots/robotiq-2f-85.md).
+- Wiki: [ros2_control](../../wiki/software/manipulation/ros2-control.md), [tf2](../../wiki/software/ros2/tf2.md),
+  [AprilTag](../../wiki/software/perception/apriltag.md), [Open3D](../../wiki/software/perception/open3d.md),
+  [MoveIt 2](../../wiki/software/manipulation/moveit2.md), [Contact-GraspNet](../../wiki/robot-learning/models/contact-graspnet.md),
+  [GraspNet-1Billion](../../wiki/robot-learning/datasets/graspnet-1billion.md),
+  [FoundationPose](../../wiki/robot-learning/models/foundationpose.md),
+  [Segment Anything](../../wiki/robot-learning/models/segment-anything.md),
+  [PlotJuggler](../../wiki/software/ros2/plotjuggler.md), [Robotiq 2F-85](../../wiki/robots/robotiq-2f-85.md).
 - Skills: [manip-moveit2](../manip-moveit2/SKILL.md), [ros2-control](../ros2-control/SKILL.md),
   [ros2-robot-description](../ros2-robot-description/SKILL.md),
   [perception-camera](../perception-camera/SKILL.md), [perception-lidar](../perception-lidar/SKILL.md),

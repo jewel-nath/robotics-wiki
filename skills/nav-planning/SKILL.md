@@ -190,9 +190,9 @@ Before reporting planning and control done:
   [plugin-planner.md](references/plugin-planner.md), [plugin-controller.md](references/plugin-controller.md),
   [coverage.md](references/coverage.md), [prototyping.md](references/prototyping.md).
 - Wiki: [choose a Nav2 planner and controller](../../wiki/guides/choose-a-nav2-planner-and-controller.md),
-  [Nav2](../../wiki/software/nav2.md), [PythonRobotics](../../wiki/software/pythonrobotics.md),
-  [ROS 2](../../wiki/tools/ros2.md), [Gazebo](../../wiki/tools/gazebo.md),
-  [PlotJuggler](../../wiki/tools/plotjuggler.md), [Foxglove](../../wiki/tools/foxglove.md).
+  [Nav2](../../wiki/software/navigation/nav2.md), [PythonRobotics](../../wiki/software/navigation/pythonrobotics.md),
+  [ROS 2](../../wiki/software/ros2/ros2.md), [Gazebo](../../wiki/software/simulation/gazebo.md),
+  [PlotJuggler](../../wiki/software/ros2/plotjuggler.md), [Foxglove](../../wiki/software/ros2/foxglove.md).
 - Skills: [nav-nav2](../nav-nav2/SKILL.md), [ros2-control](../ros2-control/SKILL.md),
   [ros2-robot-description](../ros2-robot-description/SKILL.md), [perception-slam](../perception-slam/SKILL.md),
   [sim-gazebo](../sim-gazebo/SKILL.md), [ros2-core](../ros2-core/SKILL.md),

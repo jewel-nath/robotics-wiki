@@ -173,12 +173,12 @@ Before reporting a model deployed:
   [perception-camera](../perception-camera/SKILL.md), [ops-docker-ci](../ops-docker-ci/SKILL.md),
   [ops-bringup](../ops-bringup/SKILL.md), [ops-fleet](../ops-fleet/SKILL.md), [arch-safety](../arch-safety/SKILL.md),
   [ros2-control](../ros2-control/SKILL.md), [ros2-core](../ros2-core/SKILL.md).
-- Wiki: [TensorRT](../../wiki/software/tensorrt.md), [jetson-containers](../../wiki/tools/jetson-containers.md),
-  [Docker](../../wiki/tools/docker.md), [YOLO](../../wiki/learning/models/yolo.md),
-  [GR00T](../../wiki/learning/models/gr00t.md), [pi0](../../wiki/learning/models/pi0.md),
-  [SmolVLA](../../wiki/learning/models/smolvla.md), [ACT](../../wiki/learning/policies/act.md),
-  [Diffusion Policy](../../wiki/learning/policies/diffusion-policy.md), [LeRobot](../../wiki/learning/frameworks/lerobot.md),
-  [Stable-Baselines3](../../wiki/learning/frameworks/stable-baselines3.md),
+- Wiki: [TensorRT](../../wiki/robot-learning/frameworks/tensorrt.md), [jetson-containers](../../wiki/software/ros2/jetson-containers.md),
+  [Docker](../../wiki/software/ros2/docker.md), [YOLO](../../wiki/robot-learning/models/yolo.md),
+  [GR00T](../../wiki/robot-learning/models/gr00t.md), [pi0](../../wiki/robot-learning/models/pi0.md),
+  [SmolVLA](../../wiki/robot-learning/models/smolvla.md), [ACT](../../wiki/robot-learning/policies/act.md),
+  [Diffusion Policy](../../wiki/robot-learning/policies/diffusion-policy.md), [LeRobot](../../wiki/robot-learning/frameworks/lerobot.md),
+  [Stable-Baselines3](../../wiki/robot-learning/frameworks/stable-baselines3.md),
   [choose a robot learning policy](../../wiki/guides/choose-a-robot-learning-policy.md),
   [choose a deployment method](../../wiki/guides/choose-a-deployment-method.md).
 - Upstream: NVIDIA JetPack and Jetson Linux pages (r36.4.3, r38.4), TensorRT 10.x and 11.x docs (release notes,

@@ -10,6 +10,7 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | [check_sources.py](check_sources.py) | Compares each registry entry with its GitHub upstream: new commits and releases, archived, moved, licence changes, no recent push. With `--pages`, checks each Robot Atlas page against its repo: moved, archived, licence, and a stale `maturity` |
 | [build_site.py](build_site.py) | Builds the website into `site/`, which git ignores, and checks every link in it: each page as HTML and as plain Markdown, a search, filters over the robots and a map for search engines. `--serve` shows it on this computer. The look is in [site/](site/) |
 | [common.py](common.py) | Shared helpers for the scripts above |
+| [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website |
 | `calc/` | Calculators: torque sizing, battery runtime, power budget, wire gauge (Phase 5) |
 
 ## Running

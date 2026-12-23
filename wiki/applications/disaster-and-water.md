@@ -98,7 +98,7 @@ never real fires, gas releases or tank entry. Searching collapsed buildings is o
 | Arsenic biosensor | University of Edinburgh (UK) | Arsenic | — | — | Read with a phone | Under 30p a test ([Edinburgh](https://biology.ed.ac.uk/news-events/news-2019/smartphone-based-biosensor-to-tackle-arsenic-poiso)) | unknown |
 | AquAffirm | AquAffirm (UK) | Arsenic | — | — | Electrochemical reader | "Cheap", no figure ([Chemistry World](https://chemistryworld.com/news/aquaffirms-enzymatic-arsenic-sensors/3010944.article)) | unknown |
 
-Open projects that earn their own page: FloodNet and Blitzortung (`wiki/tools/`).
+Open projects that earn their own page: FloodNet and Blitzortung (`wiki/software/`).
 
 ## Competitions
 

@@ -14,7 +14,7 @@ last_verified: 2026-12-23
 
 AI companies now publish tools that let an agent design a part, test it in simulation and help start a
 real arm. Which are worth a robot builder's time, and what do they leave to you? For the circuit board,
-see [Make a circuit board with AI](../design-with-ai/circuit-boards.md).
+see [Make a circuit board with AI](../build-with-ai/pcb-design/README.md).
 
 This page rests on the makers' own files and articles. Nothing was installed or run for it, and every
 success story below is the maker's own.
@@ -103,7 +103,7 @@ The wiki's own procedures: [arch-safety](../../skills/arch-safety/SKILL.md) for 
 
 ## Checks for the simulation
 
-- **Hollow parts close up.** [MuJoCo](../tools/mujoco.md) wraps each collision mesh in one convex shell, so a
+- **Hollow parts close up.** [MuJoCo](../software/simulation/mujoco.md) wraps each collision mesh in one convex shell, so a
   tray, a slot or a gripper becomes solid. Split the mesh, then test that a probe still fits in every
   opening [1].
 - **Plant a fault the simulation must catch,** such as two motors swapped [2]. A test that cannot fail proves

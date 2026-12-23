@@ -24,7 +24,7 @@ and sources; the recipes were not run. Lyrical and Humble differences are at the
 - A topic is silent, a service call hangs, a node will not start, or a parameter is ignored.
 - Turning a driver into a lifecycle node, or choosing an executor and callback groups.
 
-Elsewhere: build flags and overlays on the [colcon](../../wiki/tools/colcon.md) page; picking an RMW
+Elsewhere: build flags and overlays on the [colcon](../../wiki/software/ros2/colcon.md) page; picking an RMW
 in the [middleware guide](../../wiki/guides/choose-a-ros2-middleware.md); URDF and TF in
 [ros2-robot-description](../ros2-robot-description/SKILL.md); controllers and hardware interfaces in
 [ros2-control](../ros2-control/SKILL.md).
@@ -167,11 +167,11 @@ Before reporting the work done:
 
 - References: [python-nodes.md](references/python-nodes.md), [cpp-nodes.md](references/cpp-nodes.md),
   [packages.md](references/packages.md), [launch.md](references/launch.md).
-- Wiki: [ROS 2](../../wiki/tools/ros2.md) (CLI), [colcon](../../wiki/tools/colcon.md),
-  [tf2](../../wiki/software/tf2.md), [Fast DDS](../../wiki/software/fast-dds.md),
-  [Cyclone DDS](../../wiki/software/cyclone-dds.md), [rmw_zenoh](../../wiki/software/rmw-zenoh.md),
+- Wiki: [ROS 2](../../wiki/software/ros2/ros2.md) (CLI), [colcon](../../wiki/software/ros2/colcon.md),
+  [tf2](../../wiki/software/ros2/tf2.md), [Fast DDS](../../wiki/software/ros2/fast-dds.md),
+  [Cyclone DDS](../../wiki/software/ros2/cyclone-dds.md), [rmw_zenoh](../../wiki/software/ros2/rmw-zenoh.md),
   [choose a middleware](../../wiki/guides/choose-a-ros2-middleware.md),
-  [PlotJuggler](../../wiki/tools/plotjuggler.md), [Foxglove](../../wiki/tools/foxglove.md).
+  [PlotJuggler](../../wiki/software/ros2/plotjuggler.md), [Foxglove](../../wiki/software/ros2/foxglove.md).
 - Skills: [ros2-robot-description](../ros2-robot-description/SKILL.md),
   [ros2-control](../ros2-control/SKILL.md), [ros2-web-bridge](../ros2-web-bridge/SKILL.md),
   [ops-docker-ci](../ops-docker-ci/SKILL.md), [ops-bringup](../ops-bringup/SKILL.md),

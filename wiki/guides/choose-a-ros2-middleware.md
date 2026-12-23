@@ -12,10 +12,10 @@ last_verified: 2026-11-18
 
 # Choose a ROS 2 middleware
 
-Which RMW, the layer that carries [ROS 2](../tools/ros2.md) messages between nodes, should your
+Which RMW, the layer that carries [ROS 2](../software/ros2/ros2.md) messages between nodes, should your
 robot run? For builders on Jazzy or Lyrical whose nodes must find each other on one or more
-machines. The options: [Fast DDS](../software/fast-dds.md), [Cyclone DDS](../software/cyclone-dds.md)
-and [rmw_zenoh](../software/rmw-zenoh.md).
+machines. The options: [Fast DDS](../software/ros2/fast-dds.md), [Cyclone DDS](../software/ros2/cyclone-dds.md)
+and [rmw_zenoh](../software/ros2/rmw-zenoh.md).
 
 ## Short answer
 
@@ -97,7 +97,7 @@ error [4]. The report's RMW MIDDLEWARE section confirms the switch [5].
 ## When the answer changes
 
 - **Jazzy to Lyrical:** rmw_zenoh becomes Tier 1 [2], and Fast DDS moves from 2.14 to 3.6 [1][2],
-  which renames some settings (see [Fast DDS](../software/fast-dds.md)).
+  which renames some settings (see [Fast DDS](../software/ros2/fast-dds.md)).
 - **A DDS robot joins a Zenoh system:** the robot's SDK wins, or you bridge at one node you write.
 - **Many nodes but you must stay on DDS:** Fast DDS Discovery Server cuts discovery traffic.
 

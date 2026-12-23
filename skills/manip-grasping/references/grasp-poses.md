@@ -53,13 +53,13 @@ def top_down_grasp(points, max_opening, finger_depth, min_z, margin=0.01, tool_y
 
 Good for blocks, boxes, bottles standing up and anything you can pinch from above. It ignores the
 object's shape below the top and its mass distribution: grasp near the centre of mass and lift
-slowly. A point-cloud library can do the same with an oriented bounding box ([Open3D](../../../wiki/software/open3d.md),
-[PCL](../../../wiki/software/pcl.md)).
+slowly. A point-cloud library can do the same with an oriented bounding box ([Open3D](../../../wiki/software/perception/open3d.md),
+[PCL](../../../wiki/software/perception/pcl.md)).
 
 ## 2. From an object pose and a grasp library (known objects with a mesh)
 
 A pose estimator gives the object frame; you define a few good grasps once in that frame.
-[FoundationPose](../../../wiki/learning/models/foundationpose.md) through Isaac ROS publishes
+[FoundationPose](../../../wiki/robot-learning/models/foundationpose.md) through Isaac ROS publishes
 `vision_msgs/Detection3DArray` on `pose_estimation/output` and a TF frame `fp_object`. The research
 code and weights are research-and-evaluation only (NVIDIA Source Code License); Isaac ROS
 FoundationPose is Apache-2.0 code with weights under an NVIDIA model licence, on an NVIDIA GPU.
@@ -98,7 +98,7 @@ estimator's fit. Show `fp_object` and each candidate in RViz on the real object 
 
 ## 3. Learned 6-DoF grasps: Contact-GraspNet (cluttered or unknown objects)
 
-[Contact-GraspNet](../../../wiki/learning/models/contact-graspnet.md) proposes grasps for a Franka
+[Contact-GraspNet](../../../wiki/robot-learning/models/contact-graspnet.md) proposes grasps for a Franka
 Panda-style parallel gripper from one depth image. **Licence: NVIDIA Source Code License,
 non-commercial (research or evaluation only)**, for the code, its derivatives and in practice the
 weights; do not ship it in a product. Its README tested Python 3.7, TensorFlow 2.2 and CUDA 11.1,

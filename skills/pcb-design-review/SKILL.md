@@ -72,4 +72,4 @@ datasheet must confirm. `datasheet_backed` stays 0 unless you gave it datasheets
 
 - [pcb-freeze-gate](../pcb-freeze-gate/SKILL.md), [pcb-kicad-checks](../pcb-kicad-checks/SKILL.md)
 - Other checkers, for voltage drop and heat:
-  [Make a circuit board with AI](../../wiki/design-with-ai/circuit-boards.md#6-reviewers-and-solvers)
+  [Make a circuit board with AI](../../wiki/build-with-ai/pcb-design/README.md#6-reviewers-and-solvers)

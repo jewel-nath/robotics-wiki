@@ -7,11 +7,11 @@ are guidance; delete them as you fill each section.
 | Template | For | Goes to |
 |---|---|---|
 | [robot.md](robot.md) | A Robot Atlas profile | `wiki/robots/` |
-| [part.md](part.md) | A part profile | `wiki/parts/<folder>/` |
-| [tool.md](tool.md) | A tool, library, framework, policy, model or dataset | `wiki/tools/`, `wiki/software/`, `wiki/learning/` |
+| [part.md](part.md) | A part profile | `wiki/components/<folder>/` |
+| [tool.md](tool.md) | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/`, `wiki/robot-learning/<folder>/` |
 | [concept.md](concept.md) | How something works | `wiki/concepts/` |
 | [guide.md](guide.md) | A decision guide | `wiki/guides/` |
-| [ai-design.md](ai-design.md) | One job done with AI: every way, compared, with steps and faults | `wiki/design-with-ai/` |
+| [ai-design.md](ai-design.md) | One job done with AI: every way, compared, with steps and faults | `wiki/build-with-ai/<job>/README.md` |
 | [application.md](application.md) | An application area: existing products, gaps, project ideas | `wiki/applications/` |
 | [source.md](source.md) | The triage note for one research source | `sources/` |
 | [skill/SKILL.md](skill/SKILL.md) | An agent skill | `skills/<prefix>-<name>/` |

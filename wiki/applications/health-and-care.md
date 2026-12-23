@@ -99,7 +99,7 @@ page.
 | COVID ward robots | Sonargaon University; a Barishal student (BD) | Ward assistance, medicine delivery | Teleoperated robots | — | — | Up to Tk 30,000 each ([TBS](https://www.tbsnews.net/coronavirus-chronicle/covid-19-bangladesh/young-engineers-claim-have-developed-robot-handle-covid)) | unknown; no use beyond demos found |
 | UVC-PURGE | MIST students (BD) | Ward disinfection | Semi-autonomous UV robot | — | — | unknown | unknown ([Daily Star](https://www.thedailystar.net/star-youth/news/robot-built-mist-students-brings-glory-bangladesh-2061577)) |
 
-Open projects that earn their own page: Octopi and OpenFlexure (`wiki/tools/`).
+Open projects that earn their own page: Octopi and OpenFlexure (`wiki/software/`).
 
 ## Competitions
 

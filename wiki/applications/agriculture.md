@@ -112,7 +112,7 @@ performance figures are the makers' own. For military, border and rescue work se
 | OpenAg Food Computer | MIT Media Lab (US) | Indoor "climate recipes" | — (grow chamber) | Planned | Sensors + cloud | — | Shut down 2020: demo plants were not grown in the units [24] |
 
 Open projects that earn their own page: FarmBot and Acorn (`wiki/robots/`), OpenWeedLocator,
-AgOpenGPS and Insect Detect (`wiki/tools/` or `wiki/software/`).
+AgOpenGPS and Insect Detect (`wiki/software/`).
 
 ## Competitions
 

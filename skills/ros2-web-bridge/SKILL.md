@@ -182,9 +182,9 @@ Check: from another machine the raw ports refuse connections and the proxy asks 
 
 ## Related
 
-- Wiki: [rosbridge_suite](../../wiki/software/rosbridge-suite.md),
-  [Foxglove](../../wiki/tools/foxglove.md), [ROS 2](../../wiki/tools/ros2.md),
-  [rmw_zenoh](../../wiki/software/rmw-zenoh.md) when the remote side can run ROS 2.
+- Wiki: [rosbridge_suite](../../wiki/software/ros2/rosbridge-suite.md),
+  [Foxglove](../../wiki/software/ros2/foxglove.md), [ROS 2](../../wiki/software/ros2/ros2.md),
+  [rmw_zenoh](../../wiki/software/ros2/rmw-zenoh.md) when the remote side can run ROS 2.
 - Skills: [ros2-core](../ros2-core/SKILL.md), [ros2-control](../ros2-control/SKILL.md),
   [ops-docker-ci](../ops-docker-ci/SKILL.md). Later: perception (cameras), bringup and safety.
 - Upstream: rosbridge_suite `ROSBRIDGE_PROTOCOL.md`, roslibjs `packages/roslib`, foxglove-sdk

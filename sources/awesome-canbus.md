@@ -71,9 +71,9 @@ unlicensed or dead. The list holds no CANopen stack and no ROS 2 bridge.
 
 | Entry | Page | Tier |
 |---|---|---|
-| Linux CAN Utils | [can-utils and SocketCAN](../wiki/tools/can-utils.md) | B |
-| SocketCAN | [can-utils and SocketCAN](../wiki/tools/can-utils.md) | B |
-| python-can | [python-can](../wiki/software/python-can.md) | B |
+| Linux CAN Utils | [can-utils and SocketCAN](../wiki/software/firmware/can-utils.md) | B |
+| SocketCAN | [can-utils and SocketCAN](../wiki/software/firmware/can-utils.md) | B |
+| python-can | [python-can](../wiki/software/firmware/python-can.md) | B |
 
 ## Waiting for a page
 
@@ -93,7 +93,7 @@ unlicensed or dead. The list holds no CANopen stack and no ROS 2 bridge.
 | CANgaroo | Qt CAN analyser for SocketCAN and candleLight; unmaintained since 2017 | 2017-05-17 | GPL-2.0 |
 | CAN-X | Windows C# CAN analyser | 2025-11-14 | AGPL-3.0 |
 | CAN++ | Windows CAN monitor that decodes signals from DBC or KCD files | 2026-09-18 | MIT |
-| PlotJuggler | Time-series plotter; on the [PlotJuggler](../wiki/tools/plotjuggler.md) page; repo moved to the PlotJuggler org | 2026-11-25 | MPL-2.0 |
+| PlotJuggler | Time-series plotter; on the [PlotJuggler](../wiki/software/ros2/plotjuggler.md) page; repo moved to the PlotJuggler org | 2026-11-25 | MPL-2.0 |
 | PlotJuggler::CAN-dbs | PlotJuggler plugins that decode candump logs and live CAN with a DBC; belongs on the PlotJuggler page | 2026-03-25 | MIT |
 | CANviz | Browser CAN analyser with CANopen (CiA 301/402) and J1939 decoding | 2026-07-08 | MIT |
 | BUSMASTER-NG | Maintained Windows fork of BUSMASTER: CAN and LIN monitor, logging, DBC | 2026-11-21 | LGPL-3.0 |

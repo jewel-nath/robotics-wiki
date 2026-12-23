@@ -64,11 +64,11 @@ The same loop for arduino-cli, `idf.py`, STM32 CMake, the Pico SDK and `west`:
 
    | Board | Toolchain | Flash | Debug |
    |---|---|---|---|
-   | [ESP32-S3](../../wiki/parts/mcu/espressif-esp32-s3.md) | [ESP-IDF](../../wiki/software/esp-idf.md) 6.1, or Arduino-ESP32 | `idf.py flash` (esptool) over USB | Built-in USB-JTAG: `idf.py openocd` + `idf.py gdb` |
-   | [STM32 Nucleo](../../wiki/parts/mcu/st-nucleo-f446re.md) | STM32CubeMX → CMake + GCC, or Zephyr | ST-LINK: `STM32_Programmer_CLI`, OpenOCD, probe-rs | On-board ST-LINK (SWD) |
-   | [RP2040 / RP2350](../../wiki/parts/mcu/raspberry-pi-rp2040.md) | Pico SDK (CMake) | `picotool load -x`, or UF2 copy | Debug Probe (CMSIS-DAP) + OpenOCD or probe-rs |
-   | [Arduino Mega 2560](../../wiki/parts/mcu/arduino-mega-2560.md) | arduino-cli or PlatformIO | `arduino-cli upload` (avrdude) | Serial prints (no on-board probe) |
-   | [Teensy 4.1](../../wiki/parts/mcu/pjrc-teensy-4-1.md) | Teensyduino via arduino-cli or PlatformIO | `teensy_loader_cli` | Serial prints (no debug port exposed) |
+   | [ESP32-S3](../../wiki/components/microcontrollers/espressif-esp32-s3.md) | [ESP-IDF](../../wiki/software/firmware/esp-idf.md) 6.1, or Arduino-ESP32 | `idf.py flash` (esptool) over USB | Built-in USB-JTAG: `idf.py openocd` + `idf.py gdb` |
+   | [STM32 Nucleo](../../wiki/components/microcontrollers/st-nucleo-f446re.md) | STM32CubeMX → CMake + GCC, or Zephyr | ST-LINK: `STM32_Programmer_CLI`, OpenOCD, probe-rs | On-board ST-LINK (SWD) |
+   | [RP2040 / RP2350](../../wiki/components/microcontrollers/raspberry-pi-rp2040.md) | Pico SDK (CMake) | `picotool load -x`, or UF2 copy | Debug Probe (CMSIS-DAP) + OpenOCD or probe-rs |
+   | [Arduino Mega 2560](../../wiki/components/microcontrollers/arduino-mega-2560.md) | arduino-cli or PlatformIO | `arduino-cli upload` (avrdude) | Serial prints (no on-board probe) |
+   | [Teensy 4.1](../../wiki/components/microcontrollers/pjrc-teensy-4-1.md) | Teensyduino via arduino-cli or PlatformIO | `teensy_loader_cli` | Serial prints (no debug port exposed) |
 
    Nordic nRF52/nRF53/nRF54: use the nRF Connect SDK (Zephyr, the `west` loop below); the nRF5 SDK
    is in maintenance mode. Licences: the STM32 HAL and Pico SDK are BSD-3-Clause, ESP-IDF and
@@ -192,14 +192,14 @@ minimum; 22.04 ships older ones), so install newer ones or build in a 24.04 cont
   [arch-safety](../arch-safety/SKILL.md), [ops-docker-ci](../ops-docker-ci/SKILL.md),
   [ros2-core](../ros2-core/SKILL.md).
 - Wiki: [choose an MCU and firmware stack](../../wiki/guides/choose-an-mcu-and-firmware-stack.md),
-  [ESP-IDF](../../wiki/software/esp-idf.md), [Arduino](../../wiki/software/arduino.md),
-  [Zephyr](../../wiki/software/zephyr.md), [FreeRTOS](../../wiki/software/freertos.md),
-  [micro-ROS](../../wiki/software/micro-ros.md), [PlatformIO](../../wiki/tools/platformio.md);
-  parts: [ESP32-S3](../../wiki/parts/mcu/espressif-esp32-s3.md),
-  [Nucleo-F446RE](../../wiki/parts/mcu/st-nucleo-f446re.md),
-  [RP2040](../../wiki/parts/mcu/raspberry-pi-rp2040.md),
-  [Arduino Mega 2560](../../wiki/parts/mcu/arduino-mega-2560.md),
-  [Teensy 4.1](../../wiki/parts/mcu/pjrc-teensy-4-1.md), [OpenCR](../../wiki/parts/mcu/robotis-opencr.md).
+  [ESP-IDF](../../wiki/software/firmware/esp-idf.md), [Arduino](../../wiki/software/firmware/arduino.md),
+  [Zephyr](../../wiki/software/firmware/zephyr.md), [FreeRTOS](../../wiki/software/firmware/freertos.md),
+  [micro-ROS](../../wiki/software/firmware/micro-ros.md), [PlatformIO](../../wiki/software/firmware/platformio.md);
+  parts: [ESP32-S3](../../wiki/components/microcontrollers/espressif-esp32-s3.md),
+  [Nucleo-F446RE](../../wiki/components/microcontrollers/st-nucleo-f446re.md),
+  [RP2040](../../wiki/components/microcontrollers/raspberry-pi-rp2040.md),
+  [Arduino Mega 2560](../../wiki/components/microcontrollers/arduino-mega-2560.md),
+  [Teensy 4.1](../../wiki/components/microcontrollers/pjrc-teensy-4-1.md), [OpenCR](../../wiki/components/microcontrollers/robotis-opencr.md).
 - Upstream: ESP-IDF docs and migration guides (5.x, 6.x); Arduino-ESP32 migration guides
   (2.x→3.0, 3.x→4.0); PlatformIO docs; arduino-cli docs; Raspberry Pi `pico-sdk` and `picotool`;
   Zephyr getting started and `scripts/west_commands/runners`; esptool docs; probe-rs; OpenOCD;

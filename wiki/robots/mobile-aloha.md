@@ -65,7 +65,7 @@ angular speed. The base answers later than the arms, so the robot pairs the firs
 each chunk with the last base actions [1]. Everything runs on the laptop on board [1]. The
 repository is a fork of ALOHA's teleoperation and recording scripts and drives the base through
 AgileX's Python SDK over CAN [3]; training code is in `act-plus-plus`, covered on the
-[ACT](../learning/policies/act.md) page.
+[ACT](../robot-learning/policies/act.md) page.
 
 ## What it is used for
 

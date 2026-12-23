@@ -65,7 +65,7 @@ rig; its list of outside plugins has one for Trossen's WidowX and ALOHA-style ar
 
 ## What it is used for
 
-- The [ACT policy](../learning/policies/act.md) came with this rig; its results are on that page.
+- The [ACT policy](../robot-learning/policies/act.md) came with this rig; its results are on that page.
 - [Mobile ALOHA](mobile-aloha.md) puts the same four arms on a driving base.
 - Google DeepMind ran a fleet of ALOHA 2 cells and reports hundreds of demonstrations per robot per
   day (authors' claim) [5].

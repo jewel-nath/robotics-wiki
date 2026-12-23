@@ -69,29 +69,29 @@ tools. 23 of 533 entries earn a page.
 
 | Entry | Page | Tier |
 |---|---|---|
-| Robot Operating System (ROS) | [ROS 2](../wiki/tools/ros2.md) | A |
-| RobotWebTools | [rosbridge_suite](../wiki/software/rosbridge-suite.md) | B |
-| Gazebo | [Gazebo](../wiki/tools/gazebo.md) | A |
-| V-REP | [CoppeliaSim](../wiki/tools/coppeliasim.md) | B |
-| Webots | [Webots](../wiki/tools/webots.md) | B |
-| NVidia Isaac Sim | [Isaac Sim](../wiki/tools/isaac-sim.md) | A |
-| KITTI Vision Benchmark Suite | [KITTI and KITTI-360](../wiki/learning/datasets/kitti.md) | B |
-| TUM Dataset | [TUM RGB-D](../wiki/learning/datasets/tum-rgbd.md) | B |
-| ORB-SLAM2 | [ORB-SLAM3](../wiki/software/orb-slam3.md) | B |
-| GTSAM | [GTSAM](../wiki/software/gtsam.md) | A |
-| SLAM Toolbox | [SLAM Toolbox](../wiki/software/slam-toolbox.md) | A |
-| OctoMap | [OctoMap](../wiki/software/octomap.md) | B |
-| LIO-SAM | [LIO-SAM](../wiki/software/lio-sam.md) | B |
-| OpenVINS | [OpenVINS](../wiki/software/openvins.md) | B |
-| Segment Anything | [Segment Anything (SAM, SAM 2, SAM 3)](../wiki/learning/models/segment-anything.md) | B |
-| ROS 2 Navigation | [Nav2](../wiki/software/nav2.md) | A |
-| PythonRobotics | [PythonRobotics](../wiki/software/pythonrobotics.md) | B |
-| Groot 2 | [BehaviorTree.CPP](../wiki/software/behaviortree-cpp.md) | A |
-| Drake | [Drake](../wiki/software/drake.md) | A |
-| MoveIt | [MoveIt 2](../wiki/software/moveit2.md) | A |
-| Robotics Toolbox for Python | [Robotics Toolbox for Python](../wiki/software/robotics-toolbox-python.md) | B |
-| Docker | [Docker](../wiki/tools/docker.md) | B |
-| robosuite | [robosuite](../wiki/learning/frameworks/robosuite.md) | A |
+| Robot Operating System (ROS) | [ROS 2](../wiki/software/ros2/ros2.md) | A |
+| RobotWebTools | [rosbridge_suite](../wiki/software/ros2/rosbridge-suite.md) | B |
+| Gazebo | [Gazebo](../wiki/software/simulation/gazebo.md) | A |
+| V-REP | [CoppeliaSim](../wiki/software/simulation/coppeliasim.md) | B |
+| Webots | [Webots](../wiki/software/simulation/webots.md) | B |
+| NVidia Isaac Sim | [Isaac Sim](../wiki/software/simulation/isaac-sim.md) | A |
+| KITTI Vision Benchmark Suite | [KITTI and KITTI-360](../wiki/robot-learning/datasets/kitti.md) | B |
+| TUM Dataset | [TUM RGB-D](../wiki/robot-learning/datasets/tum-rgbd.md) | B |
+| ORB-SLAM2 | [ORB-SLAM3](../wiki/software/perception/orb-slam3.md) | B |
+| GTSAM | [GTSAM](../wiki/software/perception/gtsam.md) | A |
+| SLAM Toolbox | [SLAM Toolbox](../wiki/software/perception/slam-toolbox.md) | A |
+| OctoMap | [OctoMap](../wiki/software/perception/octomap.md) | B |
+| LIO-SAM | [LIO-SAM](../wiki/software/perception/lio-sam.md) | B |
+| OpenVINS | [OpenVINS](../wiki/software/perception/openvins.md) | B |
+| Segment Anything | [Segment Anything (SAM, SAM 2, SAM 3)](../wiki/robot-learning/models/segment-anything.md) | B |
+| ROS 2 Navigation | [Nav2](../wiki/software/navigation/nav2.md) | A |
+| PythonRobotics | [PythonRobotics](../wiki/software/navigation/pythonrobotics.md) | B |
+| Groot 2 | [BehaviorTree.CPP](../wiki/software/navigation/behaviortree-cpp.md) | A |
+| Drake | [Drake](../wiki/software/manipulation/drake.md) | A |
+| MoveIt | [MoveIt 2](../wiki/software/manipulation/moveit2.md) | A |
+| Robotics Toolbox for Python | [Robotics Toolbox for Python](../wiki/software/manipulation/robotics-toolbox-python.md) | B |
+| Docker | [Docker](../wiki/software/ros2/docker.md) | B |
+| robosuite | [robosuite](../wiki/robot-learning/frameworks/robosuite.md) | A |
 
 ## Waiting for a page
 

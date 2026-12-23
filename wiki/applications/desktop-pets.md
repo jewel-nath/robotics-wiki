@@ -116,7 +116,7 @@ Loona maker's claims about other products. Ideas are focus aids, never mental-he
 | ESPTeamsPresence | toblum | Busy light that mirrors Teams presence | — | — | ESP32 and NeoPixels | unknown | MPL-2.0; 162 stars ([GitHub](https://github.com/toblum/ESPTeamsPresence)) |
 
 **Pages:** [Stack-chan](../robots/stack-chan.md), [Coglet](../robots/coglet.md) and
-[Sesame](../robots/sesame.md), [ElectronBot](../robots/electronbot.md) and [xiaozhi-esp32](../software/xiaozhi-esp32.md) are written;
+[Sesame](../robots/sesame.md), [ElectronBot](../robots/electronbot.md) and [xiaozhi-esp32](../software/firmware/xiaozhi-esp32.md) are written;
 ESP-SR and RoboEyes are not. **Not found:** an open
 "body doubling" device, or a Bangladeshi open ESP32 LLM pet.
 

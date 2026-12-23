@@ -64,23 +64,23 @@ software sections belong to Phase 4.
 | Thor (AngelLM) | [Thor (AngelLM)](../wiki/robots/angellm-thor.md) | B |
 | Reachy 2 (Pollen Robotics) | [Reachy and Reachy 2](../wiki/robots/reachy.md) | B |
 | TurtleBot | [TurtleBot (1, 2 and 4)](../wiki/robots/turtlebot.md) | B |
-| Pixi: Modern package management for Robotics | [Pixi (with RoboStack)](../wiki/tools/pixi.md) | B |
-| rerun.io | [Rerun](../wiki/tools/rerun.md) | B |
-| Gazebo | [Gazebo](../wiki/tools/gazebo.md) | A |
-| MuJoCo | [MuJoCo](../wiki/tools/mujoco.md) | A |
-| NVIDIA Isaac Sim | [Isaac Sim](../wiki/tools/isaac-sim.md) | A |
-| Webots | [Webots](../wiki/tools/webots.md) | B |
-| AI Habitat | [Habitat](../wiki/tools/habitat.md) | B |
-| CARLA | [CARLA](../wiki/tools/carla.md) | B |
-| borglab/gtsam | [GTSAM](../wiki/software/gtsam.md) | A |
-| Linorobot | [linorobot2](../wiki/software/linorobot2.md) | B |
-| PythonRobotics | [PythonRobotics](../wiki/software/pythonrobotics.md) | B |
-| autowarefoundation/autoware.universe | [Autoware](../wiki/software/autoware.md) | B |
-| Robotics Middleware Framework | [Open-RMF](../wiki/software/open-rmf.md) | B |
-| LeRobot | [LeRobot](../wiki/learning/frameworks/lerobot.md) | A |
-| LIBERO | [LIBERO](../wiki/learning/benchmarks/libero.md) | B |
-| OmniGibson | [BEHAVIOR-1K (with OmniGibson)](../wiki/learning/benchmarks/behavior-1k.md) | B |
-| SimplerEnv | [SimplerEnv (SIMPLER)](../wiki/learning/benchmarks/simpler-env.md) | B |
+| Pixi: Modern package management for Robotics | [Pixi (with RoboStack)](../wiki/software/ros2/pixi.md) | B |
+| rerun.io | [Rerun](../wiki/software/ros2/rerun.md) | B |
+| Gazebo | [Gazebo](../wiki/software/simulation/gazebo.md) | A |
+| MuJoCo | [MuJoCo](../wiki/software/simulation/mujoco.md) | A |
+| NVIDIA Isaac Sim | [Isaac Sim](../wiki/software/simulation/isaac-sim.md) | A |
+| Webots | [Webots](../wiki/software/simulation/webots.md) | B |
+| AI Habitat | [Habitat](../wiki/software/simulation/habitat.md) | B |
+| CARLA | [CARLA](../wiki/software/simulation/carla.md) | B |
+| borglab/gtsam | [GTSAM](../wiki/software/perception/gtsam.md) | A |
+| Linorobot | [linorobot2](../wiki/software/navigation/linorobot2.md) | B |
+| PythonRobotics | [PythonRobotics](../wiki/software/navigation/pythonrobotics.md) | B |
+| autowarefoundation/autoware.universe | [Autoware](../wiki/software/navigation/autoware.md) | B |
+| Robotics Middleware Framework | [Open-RMF](../wiki/software/navigation/open-rmf.md) | B |
+| LeRobot | [LeRobot](../wiki/robot-learning/frameworks/lerobot.md) | A |
+| LIBERO | [LIBERO](../wiki/robot-learning/benchmarks/libero.md) | B |
+| OmniGibson | [BEHAVIOR-1K (with OmniGibson)](../wiki/robot-learning/benchmarks/behavior-1k.md) | B |
+| SimplerEnv | [SimplerEnv (SIMPLER)](../wiki/robot-learning/benchmarks/simpler-env.md) | B |
 
 ## Waiting for a page
 

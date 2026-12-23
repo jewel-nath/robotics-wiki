@@ -196,12 +196,12 @@ Before reporting the lidar working:
 - References: [drivers.md](references/drivers.md), [filters.md](references/filters.md),
   [python-node.md](references/python-node.md), [cpp-node.md](references/cpp-node.md),
   [calibration.md](references/calibration.md), [mapping-viz.md](references/mapping-viz.md).
-- Wiki: [PCL](../../wiki/software/pcl.md), [Open3D](../../wiki/software/open3d.md),
-  [OctoMap](../../wiki/software/octomap.md), [tf2](../../wiki/software/tf2.md),
-  [URDF](../../wiki/software/urdf.md), [CloudCompare](../../wiki/tools/cloudcompare.md),
-  [Foxglove](../../wiki/tools/foxglove.md), [ROS 2](../../wiki/tools/ros2.md),
+- Wiki: [PCL](../../wiki/software/perception/pcl.md), [Open3D](../../wiki/software/perception/open3d.md),
+  [OctoMap](../../wiki/software/perception/octomap.md), [tf2](../../wiki/software/ros2/tf2.md),
+  [URDF](../../wiki/software/ros2/urdf.md), [CloudCompare](../../wiki/software/perception/cloudcompare.md),
+  [Foxglove](../../wiki/software/ros2/foxglove.md), [ROS 2](../../wiki/software/ros2/ros2.md),
   [Choose a SLAM system](../../wiki/guides/choose-a-slam-system.md),
-  [KITTI](../../wiki/learning/datasets/kitti.md).
+  [KITTI](../../wiki/robot-learning/datasets/kitti.md).
 - Skills: [perception-camera](../perception-camera/SKILL.md),
   [perception-slam](../perception-slam/SKILL.md) (lidar odometry in its
   [lidar-odometry.md](../perception-slam/references/lidar-odometry.md)),

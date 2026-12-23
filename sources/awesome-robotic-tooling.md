@@ -42,7 +42,7 @@ rejected.
   2026-11-25, LGPL-3.0; python-can 2026-11-23, LGPL-3.0; can-utils 2026-10-14, GPL-2.0-only or
   BSD-3-Clause per file; CANopenNode 2026-07-10, Apache-2.0; micro_ros_arduino 2025-09-30
   (release 2.0.8, Kilted), Apache-2.0. ros_canopen is ROS 1 (its default branch targets Melodic),
-  so its row carries the `software/ros2-canopen` page, checked at ros-industrial/ros2_canopen
+  so its row carries the `software/firmware/ros2-canopen` page, checked at ros-industrial/ros2_canopen
   (2026-11-06; Apache-2.0 and LGPL-3.0 packages, with a CiA 402 driver and a ros2_control
   interface). **Parts:** OpenCR's repo last changed on 2023-08-01 (Apache-2.0), but ROBOTIS's
   shop still lists the OpenCR1.0 board and three Atlas robots use it. ODrive's open firmware
@@ -52,7 +52,7 @@ rejected.
   page can cover; SOES, an EtherCAT slave stack, where builders mostly need a master. **Vendor
   drivers:** RealSense earns a part page, so the archived ROS 2 wrapper names it; the BNO055 is
   in three Atlas stacks (iCub, Kayra, Open Duck Mini), so bosch_imu_driver names
-  `parts/sensors/bosch-bno055`. No other sensor line in these rows is in two Atlas robots (the
+  `components/sensors/bosch-bno055`. No other sensor line in these rows is in two Atlas robots (the
   two SICK robots use TiM571 scanners, not safety scanners). ROS 1-only drivers and tools with no
   commit since 2022 or earlier are rejected, except rosserial (the standard ROS 1 link to MCUs,
   used by the BCN3D Moveo) and bosch_imu_driver (kept for the BNO055 page). **Outcome:** 17
@@ -151,55 +151,55 @@ rejected.
 
 | Entry | Page | Tier |
 |---|---|---|
-| ROS | [ROS 2](../wiki/tools/ros2.md) | A |
-| colcon-core | [colcon](../wiki/tools/colcon.md) | A |
-| URDF | [URDF and xacro](../wiki/software/urdf.md) | A |
-| tf2 | [tf2](../wiki/software/tf2.md) | A |
-| PlotJuggler | [PlotJuggler](../wiki/tools/plotjuggler.md) | A |
-| marvros | [MAVROS](../wiki/software/mavros.md) | B |
-| Foxglove Studio | [Foxglove](../wiki/tools/foxglove.md) | B |
-| Fast-RTPS | [Fast DDS](../wiki/software/fast-dds.md) | B |
-| cyclonedds | [Cyclone DDS](../wiki/software/cyclone-dds.md) | B |
-| rosbridge_suite | [rosbridge_suite](../wiki/software/rosbridge-suite.md) | B |
-| Webots | [Webots](../wiki/tools/webots.md) | B |
-| carla | [CARLA](../wiki/tools/carla.md) | B |
-| Ignition Robotics | [Gazebo](../wiki/tools/gazebo.md) | A |
-| kalibr | [Kalibr](../wiki/software/kalibr.md) | B |
-| image_pipeline | [image_pipeline](../wiki/software/image-pipeline.md) | A |
-| apriltag_ros | [AprilTag](../wiki/software/apriltag.md) | B |
-| open3d | [Open3D](../wiki/software/open3d.md) | A |
-| octomap | [OctoMap](../wiki/software/octomap.md) | B |
-| KISS-ICP | [KISS-ICP](../wiki/software/kiss-icp.md) | B |
-| robot_localization | [robot_localization](../wiki/software/robot-localization.md) | A |
-| LIO_SAM | [LIO-SAM](../wiki/software/lio-sam.md) | B |
-| cartographer_ros | [Cartographer](../wiki/software/cartographer.md) | B |
-| slam_toolbox | [SLAM Toolbox](../wiki/software/slam-toolbox.md) | A |
-| VINS-Fusion | [VINS-Fusion](../wiki/software/vins-fusion.md) | B |
-| open_vins | [OpenVINS](../wiki/software/openvins.md) | B |
-| ORB_SLAM3 | [ORB-SLAM3](../wiki/software/orb-slam3.md) | B |
-| CloudCompare | [CloudCompare](../wiki/tools/cloudcompare.md) | B |
-| Autoware.Auto | [Autoware](../wiki/software/autoware.md) | B |
-| grid_map | [grid_map](../wiki/software/grid-map.md) | B |
-| BehaviorTree.CPP | [BehaviorTree.CPP](../wiki/software/behaviortree-cpp.md) | A |
-| PythonRobotics | [PythonRobotics](../wiki/software/pythonrobotics.md) | B |
-| Drake | [Drake](../wiki/software/drake.md) | A |
-| moveit | [MoveIt 2](../wiki/software/moveit2.md) | A |
-| ompl | [OMPL](../wiki/software/ompl.md) | A |
-| pinocchio | [Pinocchio](../wiki/software/pinocchio.md) | A |
-| rmf_core | [Open-RMF](../wiki/software/open-rmf.md) | B |
-| jetson-containers | [jetson-containers](../wiki/tools/jetson-containers.md) | B |
-| ros2_dds_security | [SROS2](../wiki/software/sros2.md) | B |
-| gym | [Gymnasium](../wiki/learning/frameworks/gymnasium.md) | B |
-| TensorRT | [TensorRT](../wiki/software/tensorrt.md) | B |
-| PX4 | [PX4](../wiki/software/px4.md) | B |
-| ArduPilot | [ArduPilot](../wiki/software/ardupilot.md) | B |
-| OpenCR | [ROBOTIS OpenCR 1.0](../wiki/parts/mcu/robotis-opencr.md) | B |
-| micro-ROS for Arduino | [micro-ROS](../wiki/software/micro-ros.md) | A |
-| python-can | [python-can](../wiki/software/python-can.md) | B |
-| CANopenNode | [CANopenNode](../wiki/software/canopennode.md) | B |
-| can-utils | [can-utils and SocketCAN](../wiki/tools/can-utils.md) | B |
-| ros_canopen | [ros2_canopen](../wiki/software/ros2-canopen.md) | B |
-| micro-ros | [micro-ROS](../wiki/software/micro-ros.md) | A |
+| ROS | [ROS 2](../wiki/software/ros2/ros2.md) | A |
+| colcon-core | [colcon](../wiki/software/ros2/colcon.md) | A |
+| URDF | [URDF and xacro](../wiki/software/ros2/urdf.md) | A |
+| tf2 | [tf2](../wiki/software/ros2/tf2.md) | A |
+| PlotJuggler | [PlotJuggler](../wiki/software/ros2/plotjuggler.md) | A |
+| marvros | [MAVROS](../wiki/software/ros2/mavros.md) | B |
+| Foxglove Studio | [Foxglove](../wiki/software/ros2/foxglove.md) | B |
+| Fast-RTPS | [Fast DDS](../wiki/software/ros2/fast-dds.md) | B |
+| cyclonedds | [Cyclone DDS](../wiki/software/ros2/cyclone-dds.md) | B |
+| rosbridge_suite | [rosbridge_suite](../wiki/software/ros2/rosbridge-suite.md) | B |
+| Webots | [Webots](../wiki/software/simulation/webots.md) | B |
+| carla | [CARLA](../wiki/software/simulation/carla.md) | B |
+| Ignition Robotics | [Gazebo](../wiki/software/simulation/gazebo.md) | A |
+| kalibr | [Kalibr](../wiki/software/perception/kalibr.md) | B |
+| image_pipeline | [image_pipeline](../wiki/software/perception/image-pipeline.md) | A |
+| apriltag_ros | [AprilTag](../wiki/software/perception/apriltag.md) | B |
+| open3d | [Open3D](../wiki/software/perception/open3d.md) | A |
+| octomap | [OctoMap](../wiki/software/perception/octomap.md) | B |
+| KISS-ICP | [KISS-ICP](../wiki/software/perception/kiss-icp.md) | B |
+| robot_localization | [robot_localization](../wiki/software/perception/robot-localization.md) | A |
+| LIO_SAM | [LIO-SAM](../wiki/software/perception/lio-sam.md) | B |
+| cartographer_ros | [Cartographer](../wiki/software/perception/cartographer.md) | B |
+| slam_toolbox | [SLAM Toolbox](../wiki/software/perception/slam-toolbox.md) | A |
+| VINS-Fusion | [VINS-Fusion](../wiki/software/perception/vins-fusion.md) | B |
+| open_vins | [OpenVINS](../wiki/software/perception/openvins.md) | B |
+| ORB_SLAM3 | [ORB-SLAM3](../wiki/software/perception/orb-slam3.md) | B |
+| CloudCompare | [CloudCompare](../wiki/software/perception/cloudcompare.md) | B |
+| Autoware.Auto | [Autoware](../wiki/software/navigation/autoware.md) | B |
+| grid_map | [grid_map](../wiki/software/navigation/grid-map.md) | B |
+| BehaviorTree.CPP | [BehaviorTree.CPP](../wiki/software/navigation/behaviortree-cpp.md) | A |
+| PythonRobotics | [PythonRobotics](../wiki/software/navigation/pythonrobotics.md) | B |
+| Drake | [Drake](../wiki/software/manipulation/drake.md) | A |
+| moveit | [MoveIt 2](../wiki/software/manipulation/moveit2.md) | A |
+| ompl | [OMPL](../wiki/software/manipulation/ompl.md) | A |
+| pinocchio | [Pinocchio](../wiki/software/manipulation/pinocchio.md) | A |
+| rmf_core | [Open-RMF](../wiki/software/navigation/open-rmf.md) | B |
+| jetson-containers | [jetson-containers](../wiki/software/ros2/jetson-containers.md) | B |
+| ros2_dds_security | [SROS2](../wiki/software/ros2/sros2.md) | B |
+| gym | [Gymnasium](../wiki/robot-learning/frameworks/gymnasium.md) | B |
+| TensorRT | [TensorRT](../wiki/robot-learning/frameworks/tensorrt.md) | B |
+| PX4 | [PX4](../wiki/software/firmware/px4.md) | B |
+| ArduPilot | [ArduPilot](../wiki/software/firmware/ardupilot.md) | B |
+| OpenCR | [ROBOTIS OpenCR 1.0](../wiki/components/microcontrollers/robotis-opencr.md) | B |
+| micro-ROS for Arduino | [micro-ROS](../wiki/software/firmware/micro-ros.md) | A |
+| python-can | [python-can](../wiki/software/firmware/python-can.md) | B |
+| CANopenNode | [CANopenNode](../wiki/software/firmware/canopennode.md) | B |
+| can-utils | [can-utils and SocketCAN](../wiki/software/firmware/can-utils.md) | B |
+| ros_canopen | [ros2_canopen](../wiki/software/firmware/ros2-canopen.md) | B |
+| micro-ros | [micro-ROS](../wiki/software/firmware/micro-ros.md) | A |
 
 ## Waiting for a page
 
@@ -211,7 +211,7 @@ rejected.
 | kicad | `tools/kicad` | A | pcb | Open schematic and PCB suite, first-class here; seven Atlas robot pages name KiCad files |
 | openscad | `tools/openscad` | B | cad | The classic script-based solid CAD tool, documented here; common for parametric printed parts |
 | WireViz | `tools/wireviz` | B | pcb | Draws cable and harness diagrams with a cable BOM from YAML, so a robot's wiring lives in git |
-| ODrive | `parts/drivers/odrive-robotics-odrive` | B | actuators | Open BLDC motor controller behind Stanford Doggo; the actuator guide compares it with other BLDC drives |
+| ODrive | `components/motor-drivers/odrive-robotics-odrive` | B | actuators | Open BLDC motor controller behind Stanford Doggo; the actuator guide compares it with other BLDC drives |
 | casADi | `software/casadi` | A | control | Symbolic modelling and automatic differentiation for MPC and trajectory optimisation, with Ipopt and other solvers |
 
 ## Index only
@@ -811,7 +811,7 @@ rejected.
 | autogenu-jupyter | C/GMRES nonlinear MPC solvers with a code generator; moved to ohtsukalab | 2026-09-09 | MIT |
 | vxworks7-ros2-build | Builds ROS 2 for Wind River's commercial VxWorks 7 RTOS | 2026-11-21 | Apache-2.0 |
 | qemu-xilinx | AMD/Xilinx fork of QEMU that models its SoC and FPGA platforms | 2026-10-20 | GPL-2.0 |
-| rosserial | ROS 1 serial link for MCUs such as Arduino; micro-ROS (`software/micro-ros`) replaces it | 2021-06-16 | BSD |
+| rosserial | ROS 1 serial link for MCUs such as Arduino; micro-ROS (`software/firmware/micro-ros`) replaces it | 2021-06-16 | BSD |
 | fusesoc | Package manager and build tool for FPGA and ASIC cores | 2026-11-25 | BSD-2-Clause |
 | SOES | EtherCAT slave stack in C, for building EtherCAT devices; SOEM is its master-side sibling | 2026-11-19 | GPL-2.0 with linking exception |
 | ros_ethercat | Shadow Robot's ROS 1 EtherCAT main loop; ROS 2 users have ICube's ethercat_driver_ros2 | 2024-05-02 | BSD-2-Clause |
@@ -826,7 +826,7 @@ rejected.
 | flirpy | Python library for FLIR thermal cameras such as the Boson and Tau 2 | 2026-11-24 | MIT |
 | nerian_stereo | ROS 1 driver for Nerian SceneScan and Scarlet stereo sensors; its ros2 branch dates from 2018 | 2024-01-23 | MIT |
 | pymmw | Python scripts for the TI IWR1443 mmWave radar board; inactive since 2021 | 2021-11-11 | MIT |
-| ros2_intel_realsense | Archived ROS 2 RealSense wrapper; realsense-ros replaces it, for `parts/sensors/intel-realsense-d400` | 2023-01-06 | Apache-2.0 |
+| ros2_intel_realsense | Archived ROS 2 RealSense wrapper; realsense-ros replaces it, for `components/sensors/intel-realsense-d400` | 2023-01-06 | Apache-2.0 |
 | ouster_example | Ouster lidar SDK in C++ and Python, renamed ouster-sdk | 2026-11-20 | BSD-3-Clause |
 | ros2_ouster_drivers | Community ROS 2 driver for Ouster lidars; its README sends new users to ouster-ros | 2024-06-18 | Apache-2.0 |
 | livox_ros_driver | ROS 1 driver for older Livox lidars; livox_ros_driver2 serves the Mid-360 and HAP | 2023-02-28 | MIT |
@@ -836,7 +836,7 @@ rejected.
 | pylon-ros-camera | Basler's official ROS 2 driver for its GigE and USB3 cameras | 2026-10-22 | BSD-3-Clause |
 | ethz_piksi_ros | ETH ROS 1 drivers and tools for the Swift Navigation Piksi RTK GNSS | 2023-04-18 | BSD-3-Clause |
 | sick_safetyscanners | SICK's ROS 1 driver for microScan3 and nanoScan3 safety scanners; sick_safetyscanners2 serves ROS 2 | 2024-06-19 | Apache-2.0 |
-| bosch_imu_driver | ROS 1 UART driver for the Bosch BNO055 IMU; for `parts/sensors/bosch-bno055` (to be written) | 2021-02-06 | BSD-3-Clause |
+| bosch_imu_driver | ROS 1 UART driver for the Bosch BNO055 IMU; for `components/sensors/bosch-bno055` (to be written) | 2021-02-06 | BSD-3-Clause |
 | ifm3d | ifm library and tools for its O3R, O3D and O3X 3D time-of-flight cameras | 2026-11-23 | Apache-2.0 |
 | cepton_sdk_redist | Cepton lidar SDK with ROS 1 support; inactive since 2023 | 2023-07-20 | BSD-3-Clause |
 | ros_astra_camera | Orbbec's ROS 1 driver for its Astra 3D cameras; OrbbecSDK_ROS2 serves ROS 2 | 2025-06-05 | Apache-2.0 |

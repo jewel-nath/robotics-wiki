@@ -13,7 +13,7 @@ last_verified: 2026-11-24
 # Choose a Nav2 planner and controller
 
 Which global planner should draw your robot's path, and which controller should drive along it?
-For builders of a [Nav2](../software/nav2.md) robot on ROS 2 Jazzy, with later distros noted.
+For builders of a [Nav2](../software/navigation/nav2.md) robot on ROS 2 Jazzy, with later distros noted.
 Bring-up is in [nav-nav2](../../skills/nav-nav2/SKILL.md); tuning in
 [nav-planning](../../skills/nav-planning/SKILL.md).
 
@@ -21,7 +21,7 @@ Bring-up is in [nav-nav2](../../skills/nav-nav2/SKILL.md); tuning in
 
 - **Circular differential drive** (most DIY bases, [TurtleBot3](../robots/turtlebot3.md)): Smac 2D,
   or keep the shipped NavFn, with MPPI and `motion_model: DiffDrive` [1][10]. On a small CPU, use
-  RPP, which turns to the path heading by itself [7]; [linorobot2](../software/linorobot2.md)
+  RPP, which turns to the path heading by itself [7]; [linorobot2](../software/navigation/linorobot2.md)
   ships NavFn with RPP inside Rotation Shim.
 - **Circular omni or mecanum:** Smac 2D, NavFn or Theta\* [1]; MPPI with `motion_model: Omni`, or
   DWB, whose trajectory generators cover omni bases [5][10]. RPP ignores sideways motion [7].
@@ -51,7 +51,7 @@ Bring-up is in [nav-nav2](../../skills/nav-nav2/SKILL.md); tuning in
   curves, Theta\* straight lines at any angle, Smac 2D a cost-aware A\* path [1]. For long plans
   across large or outdoor maps, Smac 2D and Hybrid-A\* can downsample the costmap, and Hybrid-A\*
   and State Lattice can cache their obstacle heuristic on a static map [1][4]. Rough ground needs
-  elevation data that Nav2's 2D costmaps do not hold; see [grid_map](../software/grid-map.md).
+  elevation data that Nav2's 2D costmaps do not hold; see [grid_map](../software/navigation/grid-map.md).
 - **Speed.** Hybrid-A\* and State Lattice also suit fast robots that must not skid or tip [4]. MPPI
   predicts `time_steps × model_dt` seconds ahead; at top speed that distance must fit in half the
   local costmap, or the costmap caps your speed [5]. The Jazzy params (56 × 0.05 s at 0.5 m/s,
@@ -118,12 +118,12 @@ Bring-up is in [nav-nav2](../../skills/nav-nav2/SKILL.md); tuning in
 - **Third-party controllers:** Nav2 lists TEB (with Ackermann support, its own repo) and Vector
   Pursuit (high-speed tracking, binaries for Humble and Jazzy only) [2][14].
 - **A car on roads:** Nav2 plans on costmaps; lanes, traffic and car sensors are
-  [Autoware](../software/autoware.md)'s job.
-- **A new algorithm:** prototype it in [PythonRobotics](../software/pythonrobotics.md) (hybrid A\*,
+  [Autoware](../software/navigation/autoware.md)'s job.
+- **A new algorithm:** prototype it in [PythonRobotics](../software/navigation/pythonrobotics.md) (hybrid A\*,
   pure pursuit and MPC samples), then write it as a Nav2 plugin with
   [nav-planning](../../skills/nav-planning/SKILL.md).
 - **Mission logic, not motion:** recoveries and replanning live in the behaviour tree; see
-  [BehaviorTree.CPP](../software/behaviortree-cpp.md).
+  [BehaviorTree.CPP](../software/navigation/behaviortree-cpp.md).
 
 ## Sources
 

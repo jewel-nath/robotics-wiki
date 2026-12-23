@@ -24,7 +24,7 @@ last_verified: 2026-12-14
 # Yahboom MicroROS V2 and ESP32 MicroROS car
 
 Yahboom sells two cars that teach ROS 2 with no computer on the robot: an ESP32-S3 sends lidar, IMU and
-odometry data by [micro-ROS](../software/micro-ros.md) over WiFi to a PC [1][3]. The ESP32 car came
+odometry data by [micro-ROS](../software/firmware/micro-ros.md) over WiFi to a PC [1][3]. The ESP32 car came
 first, then MicroROS V2. A lidar scan is too big for micro-ROS's default message, and the two cars get
 round that in opposite ways. They are commercial products: read [What is open](#what-is-open) first.
 
@@ -72,7 +72,7 @@ The lost-piece row is read from upstream's code [5][6]; no measured loss or dela
   switches WiFi power saving off [1][2]. The lessons stop the motors 1.5 or 2 s after the last command [2].
 
 **On the PC.** V2's code fuses wheel speed, turn rate and IMU heading in a 20 Hz EKF, maps with
-gmapping, slam_toolbox or Cartographer, and drives with [Nav2](../software/nav2.md) [1].
+gmapping, slam_toolbox or Cartographer, and drives with [Nav2](../software/navigation/nav2.md) [1].
 
 ## What it is used for
 
@@ -127,7 +127,7 @@ A plain reading, not legal advice:
 - [Makerspet](makerspet.md): raw lidar bytes in numbered messages of about 480 bytes, decoded on the PC.
 - [ROSMO](rosmo.md): raw lidar bytes in plain UDP, outside micro-ROS.
 - [FastBot](fastbot.md): the lidar on a Raspberry Pi, so the scan is ordinary ROS 2 traffic.
-- [linorobot2](../software/linorobot2.md): open firmware and PC software for a base like these.
+- [linorobot2](../software/navigation/linorobot2.md): open firmware and PC software for a base like these.
 
 ## Sources
 

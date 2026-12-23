@@ -49,7 +49,7 @@ finished: the current repositories hold no robot model, Nav2 or SLAM settings fo
 **Board.** It carries the four motor drivers, six-pin ZH sockets for the motors and encoders, a Qwiic
 socket, a mikroBUS footprint and pin headers [2]. The battery sits between two circuit boards [3].
 
-**Firmware.** ROSMO's own part is a `config.h` for [linorobot2](../software/linorobot2.md)'s micro-ROS
+**Firmware.** ROSMO's own part is a `config.h` for [linorobot2](../software/navigation/linorobot2.md)'s micro-ROS
 firmware, taken through hippo5329's fork and built with PlatformIO [1]. ROS messages go over WiFi to an
 agent on the PC at UDP port 8888. Updates over the air and a log over UDP are switched on [1][3].
 
@@ -58,7 +58,7 @@ into plain UDP datagrams to port 8889 on the PC [1]. There the lidar's ROS 2 dri
 in its `udp_server` mode, decodes them and publishes `/scan` [4].
 
 - **For it:** at most 23 kB/s can come out of the lidar (230400 baud at 10 bits a byte, computed from
-  [1]), so the robot sends every byte and bins nothing, and [micro-ROS](../software/micro-ros.md)'s
+  [1]), so the robot sends every byte and bins nothing, and [micro-ROS](../software/firmware/micro-ros.md)'s
   message size limit does not matter.
 - **Against it:** nothing repairs lost or reordered datagrams; a note in the code leaves TCP for later
   [1]. The scan is stamped when it reaches the PC, so WiFi jitter gets into its timing (read from the
@@ -100,7 +100,7 @@ The site planned sales for early 2025 and still points to a waiting list on Tind
   clear licence for each kind of work [1][2][3]; docs still edited in November 2026 [3].
 - **Pins used twice.** In `config.h`, pin 8 is I2C data and a motor 3 input, pin 9 is the I2C clock and a
   motor 1 encoder, and pin 1 is battery sensing and a motor 4 input. The lidar is put on serial port 4,
-  but the [ESP32-S3](../parts/mcu/espressif-esp32-s3.md) has ports 0 to 2 (read, not tested) [1].
+  but the [ESP32-S3](../components/microcontrollers/espressif-esp32-s3.md) has ports 0 to 2 (read, not tested) [1].
 - **Nothing of its own in ROS 2.** None of the current repositories has a URDF, or Nav2 or SLAM
   settings, and the `rosmo` branches that the lessons tell students to clone do not exist (checked
   2026-12-14) [3].
@@ -124,7 +124,7 @@ The site planned sales for early 2025 and still points to a waiting list on Tind
   and time-stamped on the robot.
 - [Yahboom's micro-ROS cars](yahboom-microros-cars.md): build a `LaserScan` on the ESP32-S3 and send that.
 - [FastBot](fastbot.md): a small teaching robot with a Raspberry Pi on board.
-- [linorobot2](../software/linorobot2.md): the firmware and PC software underneath.
+- [linorobot2](../software/navigation/linorobot2.md): the firmware and PC software underneath.
 
 ## Sources
 

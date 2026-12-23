@@ -79,7 +79,7 @@ ft_broadcaster:
   4.11.1, used above, has `tool.mass`, `tool.CoG` and `tool.gravity_field`.
 - The gravity filter looks up TF from `world_frame` to `sensor_frame` on every update; with no TF
   it passes nothing through and logs "GravityCompensation update failed".
-- Plot raw against filtered in [PlotJuggler](../../../wiki/tools/plotjuggler.md) and lower
+- Plot raw against filtered in [PlotJuggler](../../../wiki/software/ros2/plotjuggler.md) and lower
   `damping_frequency` only until the noise you care about is gone: every filter adds delay to a
   contact you want to stop on.
 

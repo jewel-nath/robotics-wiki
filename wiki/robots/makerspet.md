@@ -43,7 +43,7 @@ part to learn from: a cheap microcontroller carries a lidar scan to ROS 2 with n
 ## How it works
 
 **On the robot.** An Arduino sketch runs a wheel-speed PID every 30 ms, integrates the odometry and
-talks [micro-ROS](../software/micro-ros.md) over WiFi to an agent on the PC at UDP port 8888 [1].
+talks [micro-ROS](../software/firmware/micro-ros.md) over WiFi to an agent on the PC at UDP port 8888 [1].
 The robot serves a web page for its WiFi settings and keeps its pins in one `config.yaml` [1].
 
 **How the scan crosses WiFi.** The ESP32 neither decodes the lidar nor builds a `LaserScan` [1]:
@@ -62,7 +62,7 @@ second, and one turn at 6 Hz is about 2.6 kB in six or seven messages (computed 
 lost message loses the whole scan, and no measured loss or delay is published. The build post shows
 "LiDAR RPM 4.75"; the firmware prints the scan frequency there, so it means 4.75 Hz [1][7].
 
-**On the PC.** The Mini runs on ROS 2 Jazzy with Cartographer, AMCL and [Nav2](../software/nav2.md)'s
+**On the PC.** The Mini runs on ROS 2 Jazzy with Cartographer, AMCL and [Nav2](../software/navigation/nav2.md)'s
 DWB controller at 5 Hz [3]. Loki, Fido and Snoopy are one older design in three sizes; Snoopy takes a
 phone or a 7-inch tablet as its camera and display [9][10].
 
@@ -124,7 +124,7 @@ price, motor or battery is published for the three larger robots [8][9][10].
 - [ROSMO](rosmo.md): sends the lidar's raw bytes too, but as plain UDP outside micro-ROS.
 - [Yahboom's micro-ROS cars](yahboom-microros-cars.md): build the `LaserScan` on the ESP32-S3 instead.
 - [FastBot](fastbot.md): the same job with a Raspberry Pi on the robot.
-- [linorobot2](../software/linorobot2.md): firmware and launch files for a base of your own.
+- [linorobot2](../software/navigation/linorobot2.md): firmware and launch files for a base of your own.
 
 ## Sources
 

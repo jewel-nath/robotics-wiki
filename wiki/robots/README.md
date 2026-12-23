@@ -149,5 +149,5 @@ Robots read in private builds' research rather than from a source list, so that 
 
 - Template: [templates/robot.md](../../templates/robot.md). Name a file after the robot's common name: `so-101.md`, `mobile-aloha.md`.
 - Robots known only from vendor datasheets share one page per group, `reference-<group>.md`, with `evidence: vendor-claim`.
-- In `stack`, name a part by its slug when it has a page in [parts/](../parts/), so the part page can list the robots that use it.
+- In `stack`, name a part by its slug when it has a page in [components/](../components/), so the part page can list the robots that use it.
 - Your own robot gets a page once its project is public, with `evidence: built`.

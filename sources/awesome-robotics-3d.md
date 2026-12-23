@@ -47,11 +47,11 @@ many entries carry copy-paste errors in their titles and links.
 
 | Entry | Page | Tier |
 |---|---|---|
-| Habitat 2.0 | [Habitat](../wiki/tools/habitat.md) | B |
-| 3D Diffusion Policy | [3D Diffusion Policy (DP3)](../wiki/learning/policies/3d-diffusion-policy.md) | B |
-| DROID | [DROID](../wiki/learning/datasets/droid.md) | A |
-| RoboCasa | [RoboCasa (RoboCasa365)](../wiki/learning/benchmarks/robocasa.md) | B |
-| ManiSkill2 | [ManiSkill](../wiki/learning/frameworks/maniskill.md) | A |
+| Habitat 2.0 | [Habitat](../wiki/software/simulation/habitat.md) | B |
+| 3D Diffusion Policy | [3D Diffusion Policy (DP3)](../wiki/robot-learning/policies/3d-diffusion-policy.md) | B |
+| DROID | [DROID](../wiki/robot-learning/datasets/droid.md) | A |
+| RoboCasa | [RoboCasa (RoboCasa365)](../wiki/robot-learning/benchmarks/robocasa.md) | B |
+| ManiSkill2 | [ManiSkill](../wiki/robot-learning/frameworks/maniskill.md) | A |
 
 ## Waiting for a page
 

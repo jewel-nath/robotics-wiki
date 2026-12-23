@@ -67,8 +67,8 @@ The NUC runs everything: servo driver, camera, lidar, MoveIt and navigation [1].
 ROS 2 nodes and joins through a USB-to-Ethernet adapter [1]. The `main` branch holds the ROS 1 Noetic
 packages [2]; ROS 2 lives on `humble`, last changed on 2025-02-04, and there is no Jazzy branch [3].
 
-On `humble`, [Nav2](../software/nav2.md) drives on maps from RTAB-Map or
-[slam_toolbox](../software/slam-toolbox.md), and MoveIt 2 plans the arm [3]. The two are separate: Nav2
+On `humble`, [Nav2](../software/navigation/nav2.md) drives on maps from RTAB-Map or
+[slam_toolbox](../software/perception/slam-toolbox.md), and MoveIt 2 plans the arm [3]. The two are separate: Nav2
 sees a circle of 0.25 m radius, while the WidowX 250 can reach about 0.75 m ahead of the axle (computed
 from [3]). So the arm has to be folded into its cradle before driving.
 

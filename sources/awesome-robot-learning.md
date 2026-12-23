@@ -46,18 +46,18 @@ and four 2026 additions that promote their authors' own projects.
 
 | Entry | Page | Tier |
 |---|---|---|
-| mujoco_menagerie | [MuJoCo](../wiki/tools/mujoco.md) | A |
-| Genesis | [Genesis](../wiki/tools/genesis.md) | B |
-| Omniverse Isaac Orbit | [Isaac Lab](../wiki/learning/frameworks/isaac-lab.md) | A |
-| OmniGibson | [BEHAVIOR-1K (with OmniGibson)](../wiki/learning/benchmarks/behavior-1k.md) | B |
-| robosuite | [robosuite](../wiki/learning/frameworks/robosuite.md) | A |
-| RoboCasa | [RoboCasa (RoboCasa365)](../wiki/learning/benchmarks/robocasa.md) | B |
-| ManiSkill3 | [ManiSkill](../wiki/learning/frameworks/maniskill.md) | A |
-| Calvin | [CALVIN](../wiki/learning/benchmarks/calvin.md) | B |
-| RLBench | [RLBench](../wiki/learning/benchmarks/rlbench.md) | B |
-| LeRobot | [LeRobot](../wiki/learning/frameworks/lerobot.md) | A |
-| Open X-Embodiment | [Open X-Embodiment](../wiki/learning/datasets/open-x-embodiment.md) | A |
-| SimplerEnv | [SimplerEnv (SIMPLER)](../wiki/learning/benchmarks/simpler-env.md) | B |
+| mujoco_menagerie | [MuJoCo](../wiki/software/simulation/mujoco.md) | A |
+| Genesis | [Genesis](../wiki/software/simulation/genesis.md) | B |
+| Omniverse Isaac Orbit | [Isaac Lab](../wiki/robot-learning/frameworks/isaac-lab.md) | A |
+| OmniGibson | [BEHAVIOR-1K (with OmniGibson)](../wiki/robot-learning/benchmarks/behavior-1k.md) | B |
+| robosuite | [robosuite](../wiki/robot-learning/frameworks/robosuite.md) | A |
+| RoboCasa | [RoboCasa (RoboCasa365)](../wiki/robot-learning/benchmarks/robocasa.md) | B |
+| ManiSkill3 | [ManiSkill](../wiki/robot-learning/frameworks/maniskill.md) | A |
+| Calvin | [CALVIN](../wiki/robot-learning/benchmarks/calvin.md) | B |
+| RLBench | [RLBench](../wiki/robot-learning/benchmarks/rlbench.md) | B |
+| LeRobot | [LeRobot](../wiki/robot-learning/frameworks/lerobot.md) | A |
+| Open X-Embodiment | [Open X-Embodiment](../wiki/robot-learning/datasets/open-x-embodiment.md) | A |
+| SimplerEnv | [SimplerEnv (SIMPLER)](../wiki/robot-learning/benchmarks/simpler-env.md) | B |
 
 ## Waiting for a page
 

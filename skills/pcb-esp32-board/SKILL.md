@@ -138,7 +138,7 @@ assembly service does this for you.
 - [pcb-freeze-gate](../pcb-freeze-gate/SKILL.md), [pcb-kicad-checks](../pcb-kicad-checks/SKILL.md),
   [pcb-datasheets](../pcb-datasheets/SKILL.md), [pcb-kicad-mcp](../pcb-kicad-mcp/SKILL.md); firmware:
   [fw-mcu](../fw-mcu/SKILL.md)
-- [ESP32-S3](../../wiki/parts/mcu/espressif-esp32-s3.md) and
-  [a ready board to compare with](../../wiki/parts/mcu/waveshare-esp32-s3-touch-lcd-1-54.md)
+- [ESP32-S3](../../wiki/components/microcontrollers/espressif-esp32-s3.md) and
+  [a ready board to compare with](../../wiki/components/microcontrollers/waveshare-esp32-s3-touch-lcd-1-54.md)
 - Other chips of the family have their own guidelines, and the numbers differ: pick the chip at the top of Espressif's
   page.

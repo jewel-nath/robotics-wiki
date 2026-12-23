@@ -1,7 +1,7 @@
 # Isaac Lab: randomisation, noise, delay, actuators and export
 
 Part of [sim-to-real](../SKILL.md). Isaac Lab has no wiki page yet; it runs on
-[Isaac Sim](../../../wiki/tools/isaac-sim.md). Checked against the
+[Isaac Sim](../../../wiki/software/simulation/isaac-sim.md). Checked against the
 `isaac-sim/IsaacLab` source at tag v3.0.0 (2026-10-19) and `main` (892354c, 2026-11-18), manager-
 based workflow. Isaac Lab 2.x differences are at the end.
 

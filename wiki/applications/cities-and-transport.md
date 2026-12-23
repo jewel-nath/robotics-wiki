@@ -100,8 +100,8 @@ them. Rescue after disasters is on the [defense](defense.md) page; floods and dr
 | Digital Matatus | Univ. of Nairobi with US universities (KE) | Maps of informal minibus routes | — | — | Phones; GTFS open data | unknown | Open data ([site](http://www.digitalmatatus.com/about.html)) |
 | Helmet detection | AI City Challenge entrants (US) | Helmet violations | — | YOLOv8 | — | — | arXiv ([paper](https://arxiv.org/pdf/2304.08256)) |
 
-Open projects that earn their own page: the Dhaka AI dataset (`wiki/learning/`), SUMO with
-SUMO-RL, and AirGradient (`wiki/tools/`).
+Open projects that earn their own page: the Dhaka AI dataset (`wiki/robot-learning/`), SUMO with
+SUMO-RL, and AirGradient (`wiki/software/`).
 
 ## Competitions
 

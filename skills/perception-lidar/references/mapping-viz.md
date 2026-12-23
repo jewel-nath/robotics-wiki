@@ -109,14 +109,14 @@ ros2 run pcl_ros pcd_to_pointcloud --ros-args -p file_name:=/tmp/scan.pcd -p tf_
 
 ## Foxglove
 
-Run `foxglove_bridge` on the robot (see [Foxglove](../../../wiki/tools/foxglove.md)) and use a 3D
+Run `foxglove_bridge` on the robot (see [Foxglove](../../../wiki/software/ros2/foxglove.md)) and use a 3D
 panel: clouds, scans, TF and markers in one view, from a remote machine through one WebSocket, or
 from an MCAP bag without ROS installed. Over Wi-Fi a 3D lidar can outrun the link; view a cropped,
 voxelised topic or compress it ([filters.md](filters.md)).
 
 ## CloudCompare
 
-[CloudCompare](../../../wiki/tools/cloudcompare.md) (GPL, a desktop app; Ubuntu 24.04 ships
+[CloudCompare](../../../wiki/software/perception/cloudcompare.md) (GPL, a desktop app; Ubuntu 24.04 ships
 `cloudcompare` 2.11.3 through apt) opens PCD and PLY files from the tools above. Use it to:
 
 - measure distances between picked points, to check a lidar's range against a tape measure;

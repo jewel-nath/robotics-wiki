@@ -195,11 +195,11 @@ Before reporting a robot's safety and security layers done:
 - References: [standards.md](references/standards.md), [stop-chain.md](references/stop-chain.md),
   [software-layers.md](references/software-layers.md), [watchdog-node.md](references/watchdog-node.md),
   [sros2.md](references/sros2.md).
-- Wiki: [SROS2](../../wiki/software/sros2.md), [ROS 2](../../wiki/tools/ros2.md),
-  [ros2_control](../../wiki/software/ros2-control.md), [Nav2](../../wiki/software/nav2.md),
-  [MoveIt 2](../../wiki/software/moveit2.md), [Fast DDS](../../wiki/software/fast-dds.md),
-  [Cyclone DDS](../../wiki/software/cyclone-dds.md), [rmw_zenoh](../../wiki/software/rmw-zenoh.md),
-  [rosbridge suite](../../wiki/software/rosbridge-suite.md), [Foxglove](../../wiki/tools/foxglove.md),
+- Wiki: [SROS2](../../wiki/software/ros2/sros2.md), [ROS 2](../../wiki/software/ros2/ros2.md),
+  [ros2_control](../../wiki/software/manipulation/ros2-control.md), [Nav2](../../wiki/software/navigation/nav2.md),
+  [MoveIt 2](../../wiki/software/manipulation/moveit2.md), [Fast DDS](../../wiki/software/ros2/fast-dds.md),
+  [Cyclone DDS](../../wiki/software/ros2/cyclone-dds.md), [rmw_zenoh](../../wiki/software/ros2/rmw-zenoh.md),
+  [rosbridge suite](../../wiki/software/ros2/rosbridge-suite.md), [Foxglove](../../wiki/software/ros2/foxglove.md),
   [choose a ROS 2 middleware](../../wiki/guides/choose-a-ros2-middleware.md).
 - Skills: [ros2-control](../ros2-control/SKILL.md), [nav-nav2](../nav-nav2/SKILL.md),
   [manip-moveit2](../manip-moveit2/SKILL.md), [manip-grasping](../manip-grasping/SKILL.md),

@@ -200,14 +200,14 @@ Stop the `ros2 topic pub` with Ctrl-C: the wheels must stop within the command t
   [ops-bringup](../ops-bringup/SKILL.md) (udev, systemd, clock sync),
   [ops-docker-ci](../ops-docker-ci/SKILL.md), [arch-safety](../arch-safety/SKILL.md). Later:
   `fw-peripherals`, `fw-drivers`, `fw-motor-control`, `control-systems`.
-- Wiki: [micro-ROS](../../wiki/software/micro-ros.md), [FreeRTOS](../../wiki/software/freertos.md),
-  [Zephyr](../../wiki/software/zephyr.md), [ESP-IDF](../../wiki/software/esp-idf.md),
-  [Arduino](../../wiki/software/arduino.md), [PlatformIO](../../wiki/tools/platformio.md),
-  [Fast DDS](../../wiki/software/fast-dds.md), [ROS 2](../../wiki/tools/ros2.md),
-  [Docker](../../wiki/tools/docker.md); boards: [ESP32-S3](../../wiki/parts/mcu/espressif-esp32-s3.md),
-  [RP2040](../../wiki/parts/mcu/raspberry-pi-rp2040.md), [Teensy 4.1](../../wiki/parts/mcu/pjrc-teensy-4-1.md),
-  [Nucleo-F446RE](../../wiki/parts/mcu/st-nucleo-f446re.md), [OpenCR](../../wiki/parts/mcu/robotis-opencr.md),
-  [Arduino Mega 2560](../../wiki/parts/mcu/arduino-mega-2560.md) (no micro-ROS);
+- Wiki: [micro-ROS](../../wiki/software/firmware/micro-ros.md), [FreeRTOS](../../wiki/software/firmware/freertos.md),
+  [Zephyr](../../wiki/software/firmware/zephyr.md), [ESP-IDF](../../wiki/software/firmware/esp-idf.md),
+  [Arduino](../../wiki/software/firmware/arduino.md), [PlatformIO](../../wiki/software/firmware/platformio.md),
+  [Fast DDS](../../wiki/software/ros2/fast-dds.md), [ROS 2](../../wiki/software/ros2/ros2.md),
+  [Docker](../../wiki/software/ros2/docker.md); boards: [ESP32-S3](../../wiki/components/microcontrollers/espressif-esp32-s3.md),
+  [RP2040](../../wiki/components/microcontrollers/raspberry-pi-rp2040.md), [Teensy 4.1](../../wiki/components/microcontrollers/pjrc-teensy-4-1.md),
+  [Nucleo-F446RE](../../wiki/components/microcontrollers/st-nucleo-f446re.md), [OpenCR](../../wiki/components/microcontrollers/robotis-opencr.md),
+  [Arduino Mega 2560](../../wiki/components/microcontrollers/arduino-mega-2560.md) (no micro-ROS);
   [choose a ROS 2 middleware](../../wiki/guides/choose-a-ros2-middleware.md).
 - Upstream: micro.vulcanexus.org (micro-ROS docs: rcl/rclc tutorials, middleware configuration,
   QoS, utilities); the `micro-ROS/*` repos on `jazzy` and `ros2/rclc` `jazzy`; FreeRTOS-Kernel

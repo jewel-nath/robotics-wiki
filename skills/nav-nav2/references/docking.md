@@ -84,7 +84,7 @@ ros2 run image_proc track_marker_node --ros-args \
 ```
 
 `apriltag_ros` publishes detections and TF instead, so it needs a small node that turns the tag frame into a
-`PoseStamped` ([AprilTag](../../../wiki/software/apriltag.md); camera setup in
+`PoseStamped` ([AprilTag](../../../wiki/software/perception/apriltag.md); camera setup in
 [perception-camera](../../perception-camera/SKILL.md)). The simple plugins publish `dock_pose` and
 `filtered_dock_pose` for checking in RViz.
 

@@ -46,7 +46,7 @@ when its work comes up. Without the plugin, open the skill's `SKILL.md` yourself
 | `sim-mujoco` | `pip install mujoco numpy Pillow` | [check-tilt-table.py](sim-mujoco/SKILL.md#quick-start) and `check-run-time.py` end with `0 wrong` |
 | `video-blender` | [Blender](https://www.blender.org/download/) 5.3 | [lighten-glb.py](video-blender/SKILL.md#checks) with `--self-test` |
 | `diagram-figures` | diagram-design, another maker's skill: [two lines](diagram-figures/SKILL.md#set-up-diagram-design) | its `self_check.py` on its own examples |
-| `ros2-`, `nav-`, `perception-`, `manip-`, `ops-`, `sim-gazebo` | [ROS 2](../wiki/tools/ros2.md) Jazzy on Ubuntu 24.04 | the skill's own checks |
+| `ros2-`, `nav-`, `perception-`, `manip-`, `ops-`, `sim-gazebo` | [ROS 2](../wiki/software/ros2/ros2.md) Jazzy on Ubuntu 24.04 | the skill's own checks |
 | `fw-`, `learn-` | the tools its Quick start names | the skill's own checks |
 
 The others (`arch-`, `pcb-datasheets`, `pcb-esp32-board`, `cad-design-for-printing`, `sim-to-real`, `wiki-lookup`) need no program, at most a

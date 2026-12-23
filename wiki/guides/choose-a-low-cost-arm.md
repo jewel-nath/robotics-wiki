@@ -13,7 +13,7 @@ last_verified: 2026-12-18
 # Choose a low-cost arm
 
 Which printed leader-follower arm should you build or buy to teach a robot by demonstration? For a
-first or second arm on a desk, driven by [LeRobot](../learning/frameworks/lerobot.md) from a PC, at
+first or second arm on a desk, driven by [LeRobot](../robot-learning/frameworks/lerobot.md) from a PC, at
 $230 to $480 for a pair. All but the Koch and Hiwonder's kit use Feetech servos on one serial bus.
 
 ## Short answer

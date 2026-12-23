@@ -72,7 +72,7 @@ ros2 launch my_robot_bringup robot.launch.py hardware:=mock map:=$HOME/maps/my_m
    Link them with a ros2_control hardware interface speaking a small serial, CAN or EtherCAT protocol to the MCU
    when standard controllers should drive the joints ([ros2-control](../ros2-control/SKILL.md)); or with
    micro-ROS (rclc on the MCU; the agent has no Jazzy apt package, build its `jazzy` branch) when the MCU should
-   publish sensors or take `cmd_vel` itself, as [linorobot2](../../wiki/software/linorobot2.md) does. Firmware:
+   publish sensors or take `cmd_vel` itself, as [linorobot2](../../wiki/software/navigation/linorobot2.md) does. Firmware:
    [fw-mcu](../fw-mcu/SKILL.md), [fw-serial-can](../fw-serial-can/SKILL.md),
    [fw-rtos-micro-ros](../fw-rtos-micro-ros/SKILL.md); motor control comes later (`fw-motor-control`).
    *Check:* with the wheels off the ground, cutting the computer's link stops the motors on the MCU's timeout.
@@ -207,11 +207,11 @@ Before reporting an architecture done:
 - References: [packages-launch.md](references/packages-launch.md), [interfaces.md](references/interfaces.md),
   [lifecycle-composition.md](references/lifecycle-composition.md), [behavior-layer.md](references/behavior-layer.md),
   [multi-robot.md](references/multi-robot.md).
-- Wiki: [ROS 2](../../wiki/tools/ros2.md), [ros2_control](../../wiki/software/ros2-control.md),
-  [Nav2](../../wiki/software/nav2.md), [BehaviorTree.CPP](../../wiki/software/behaviortree-cpp.md),
-  [robot_localization](../../wiki/software/robot-localization.md), [tf2](../../wiki/software/tf2.md),
-  [rosbridge_suite](../../wiki/software/rosbridge-suite.md), [Foxglove](../../wiki/tools/foxglove.md),
-  [Open-RMF](../../wiki/software/open-rmf.md), [choose a middleware](../../wiki/guides/choose-a-ros2-middleware.md).
+- Wiki: [ROS 2](../../wiki/software/ros2/ros2.md), [ros2_control](../../wiki/software/manipulation/ros2-control.md),
+  [Nav2](../../wiki/software/navigation/nav2.md), [BehaviorTree.CPP](../../wiki/software/navigation/behaviortree-cpp.md),
+  [robot_localization](../../wiki/software/perception/robot-localization.md), [tf2](../../wiki/software/ros2/tf2.md),
+  [rosbridge_suite](../../wiki/software/ros2/rosbridge-suite.md), [Foxglove](../../wiki/software/ros2/foxglove.md),
+  [Open-RMF](../../wiki/software/navigation/open-rmf.md), [choose a middleware](../../wiki/guides/choose-a-ros2-middleware.md).
 - Skills: those named above, plus [manip-moveit2](../manip-moveit2/SKILL.md), [sim-gazebo](../sim-gazebo/SKILL.md),
   [ops-docker-ci](../ops-docker-ci/SKILL.md), [fw-mcu](../fw-mcu/SKILL.md), [fw-serial-can](../fw-serial-can/SKILL.md),
   [fw-rtos-micro-ros](../fw-rtos-micro-ros/SKILL.md). Stage 2 of the [playbooks](../../playbooks/README.md).

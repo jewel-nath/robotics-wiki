@@ -12,7 +12,7 @@ year: 2025
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/Vector-Wangel/XLeRobot", docs: "https://xlerobot.readthedocs.io", cad: "https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware", paper: , site: }
 specs: {arms: 2, dof: 17, payload_kg: 0.6, reach_mm: 400, mass_kg: 12, size_mm: , speed_mps: 0.27, runtime_h: 8}
-stack: {actuators: [feetech-sts3215, hoverboard-hub-motor, odrive-s1, "Feetech STS3215, 12 V: 17 on version 0.3 (12 in the arms, 2 in the head, 3 on omni wheels), 16 on 0.4 (2 driven wheels); two hub motors on an ODrive in the unfinished brushless 0.4"], mcu: "none; two Waveshare bus servo boards (USB to serial bus)", compute: [raspberry-pi-5, "a laptop or PC; an optional Raspberry Pi 5 only relays over WiFi"], sensors: [realsense-d400, "head camera: RGB, stereo or RealSense", "2 USB wrist cameras", "servo encoders"], sim_models: ["MJCF (repo, simulation/mujoco, omni base)", "URDF for ManiSkill (repo, simulation/Maniskill)", "URDF of version 0.4 (repo, simulation/xlerobot)", "Isaac Sim archive (repo, simulation/Isaac_sim)"], ros2: community}
+stack: {actuators: [feetech-sts3215, hoverboard-hub-motor, odrive, "Feetech STS3215, 12 V: 17 on version 0.3 (12 in the arms, 2 in the head, 3 on omni wheels), 16 on 0.4 (2 driven wheels); two hub motors on an ODrive in the unfinished brushless 0.4"], mcu: "none; two Waveshare bus servo boards (USB to serial bus)", compute: [raspberry-pi, "a laptop or PC; an optional Raspberry Pi 5 only relays over WiFi"], sensors: [realsense-d400, "head camera: RGB, stereo or RealSense", "2 USB wrist cameras", "servo encoders"], sim_models: ["MJCF (repo, simulation/mujoco, omni base)", "URDF for ManiSkill (repo, simulation/Maniskill)", "URDF of version 0.4 (repo, simulation/xlerobot)", "Isaac Sim archive (repo, simulation/Isaac_sim)"], ros2: community}
 cost: {type: bom, usd: 660, as_of: 2026-12-18, source: "https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/material.html"}
 build: {difficulty: 2, hours: 4, print_hours: }
 maturity: {last_commit: 2026-12-08, stars: 5979, active: true}
@@ -25,7 +25,7 @@ last_verified: 2026-12-18
 
 Two [SO-101](so-101.md) arms and a two-servo head on an IKEA RÅSKOG cart, with driven wheels under the
 bottom shelf and a portable power station on board, run through
-[LeRobot](../learning/frameworks/lerobot.md) [1][3]. Gaotian (Vector) Wang and contributors publish it
+[LeRobot](../robot-learning/frameworks/lerobot.md) [1][3]. Gaotian (Vector) Wang and contributors publish it
 as a non-profit project [1]. **The base changed between versions:** 0.3 drives on three omni wheels, 0.4
 on two driven wheels and casters. The parts list, the assembly page and the published weight still
 belong to 0.3, so check the version behind every figure.
@@ -114,7 +114,7 @@ September 2026, a URDF of 0.4 [10]; a browser demo runs MuJoCo [1]. **Do not tak
 
 - Household tasks by teleoperation, and learned arm skills. The
   [software docs](https://xlerobot.readthedocs.io/en/latest/software/index.html) have tutorials for
-  [ACT](../learning/policies/act.md), SmolVLA, Pi-0.5 and a language-model agent [1].
+  [ACT](../robot-learning/policies/act.md), SmolVLA, Pi-0.5 and a language-model agent [1].
 - Research and spin-offs: by September 2026 the project listed nine papers and 34 projects [16], among
   them a 30-person comparison of teleoperation methods and the first prototype of [Nori A3](nori-a3.md).
 

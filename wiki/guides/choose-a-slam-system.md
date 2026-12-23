@@ -13,26 +13,26 @@ last_verified: 2026-11-23
 # Choose a SLAM system
 
 Which system should tell your robot where it is and build its map? For builders of a
-[ROS 2](../tools/ros2.md) robot on Jazzy (Lyrical noted) with lidar, cameras, an IMU, wheels or
+[ROS 2](../software/ros2/ros2.md) robot on Jazzy (Lyrical noted) with lidar, cameras, an IMU, wheels or
 GPS. The setup steps are in the [perception-slam](../../skills/perception-slam/SKILL.md) skill.
 
 ## Short answer
 
-- **Every wheeled robot, first:** [robot_localization](../software/robot-localization.md) fuses
+- **Every wheeled robot, first:** [robot_localization](../software/perception/robot-localization.md) fuses
   wheel odometry and the IMU into a smooth `odom → base_link` [1][12]; SLAM sits on top.
-- **2D lidar, indoors, with Nav2:** [SLAM Toolbox](../software/slam-toolbox.md)
+- **2D lidar, indoors, with Nav2:** [SLAM Toolbox](../software/perception/slam-toolbox.md)
   (`ros-jazzy-slam-toolbox`) [1]; its README calls it the supported ROS 2 SLAM library [2].
-- **RGB-D or stereo camera:** [RTAB-Map](../software/rtab-map.md) (`ros-jazzy-rtabmap-ros`) [1]:
+- **RGB-D or stereo camera:** [RTAB-Map](../software/perception/rtab-map.md) (`ros-jazzy-rtabmap-ros`) [1]:
   loop closure, a Nav2 grid and a saved database. BSD, but check its build licences [4].
 - **3D lidar, no IMU:** RTAB-Map's `lidar3d.launch.py` (its own ICP odometry and loop closure, from
-  apt), or [KISS-ICP](../software/kiss-icp.md), built from source, as its odometry [5].
+  apt), or [KISS-ICP](../software/perception/kiss-icp.md), built from source, as its odometry [5].
 - **3D lidar plus IMU:** RKO-LIO (MIT, apt) for odometry [1][8], RTAB-Map for loops;
-  [LIO-SAM](../software/lio-sam.md) for a spinning lidar, a 9-axis IMU and GPS, from a branch
+  [LIO-SAM](../software/perception/lio-sam.md) for a spinning lidar, a 9-axis IMU and GPS, from a branch
   tested to Humble [6].
-- **Camera plus IMU, no wheels:** [OpenVINS](../software/openvins.md) from source,
-  GPL-3.0-or-later [11], after a [Kalibr](../software/kalibr.md) calibration.
-- **Not for new work:** [Cartographer](../software/cartographer.md) [3],
-  [ORB-SLAM3](../software/orb-slam3.md) [9] and [VINS-Fusion](../software/vins-fusion.md) [10];
+- **Camera plus IMU, no wheels:** [OpenVINS](../software/perception/openvins.md) from source,
+  GPL-3.0-or-later [11], after a [Kalibr](../software/perception/kalibr.md) calibration.
+- **Not for new work:** [Cartographer](../software/perception/cartographer.md) [3],
+  [ORB-SLAM3](../software/perception/orb-slam3.md) [9] and [VINS-Fusion](../software/perception/vins-fusion.md) [10];
   keep them for an old setup or a paper baseline.
 
 ## What decides it
@@ -62,21 +62,21 @@ GPS. The setup steps are in the [perception-slam](../../skills/perception-slam/S
 
 | Option | Sensors | ROS 2 Jazzy binary? | Licence | Maintenance | Best when |
 |---|---|---|---|---|---|
-| [SLAM Toolbox](../software/slam-toolbox.md) | 2D lidar + odometry | Yes, 2.8.5; Lyrical 2.10.0 [1] | LGPL-2.1; bundled Karto LGPL-3.0+ [2] | Active; commits 2026-11-02 [2] | Indoor wheeled robot running Nav2 |
-| [Cartographer](../software/cartographer.md) | 2D or 3D lidar; IMU (needed in 3D, on by default in 2D); odometry, GPS optional | Yes, 2.0.9004 [1] | Apache-2.0 [3] | Upstream stopped (last commit 2024-01-05); forks limited [3] | Keeping a robot with tuned Lua configs |
-| [RTAB-Map](../software/rtab-map.md) | RGB-D, stereo, 2D or 3D lidar + odometry; IMU orientation only | Yes, 0.23.14 (library 0.24.2) [1][4] | BSD-3-Clause; GPL and non-commercial parts in the default build [4] | Active; commits 2026-11-21 and later [4] | Cameras, 3D lidar, loop closure, multi-session maps |
-| [KISS-ICP](../software/kiss-icp.md) | 3D lidar only | No, source build [1][5] | MIT [5] | 1.3.0; last commit 2026-05-04 [5] | Lidar odometry without an IMU; dataset baseline |
-| [LIO-SAM](../software/lio-sam.md) | Spinning 3D lidar, 9-axis IMU ≥200 Hz, GPS optional | No; `ros2` branch tested to Humble [1][6] | BSD-3-Clause [6] | `master` idle since 2023; `ros2` fix 2026-11-19 [6] | Lidar-inertial mapping with GPS outdoors |
-| [ORB-SLAM3](../software/orb-slam3.md) | Mono, stereo or RGB-D, each ± IMU | No; community wrappers only [1] | GPL-3.0-or-later [9] | None since 2022-02-10 [9] | Visual SLAM baseline in research |
-| [VINS-Fusion](../software/vins-fusion.md) | Mono + IMU, stereo, stereo + IMU; loose GPS | No; unofficial port [1] | GPL-3.0 [10] | None since 2021-07-26; ROS 1 upstream [10] | Reproducing a VIO paper result |
-| [OpenVINS](../software/openvins.md) | One or more cameras + IMU | No; source, CI to Humble [1][11] | GPL-3.0-or-later [11] | Slow; last commit 2025-11-30 [11] | Camera-IMU odometry with evaluation tools |
-| [robot_localization](../software/robot-localization.md) | Wheel odometry, IMU, any odometry or pose, GPS | Yes, 3.8.4; Lyrical 3.11.0 [1] | BSD-3-Clause (package.xml says Apache-2.0) [12] | Active; releases 2026-11-02 [12] | Always: the `odom` layer, and GPS in `map` |
+| [SLAM Toolbox](../software/perception/slam-toolbox.md) | 2D lidar + odometry | Yes, 2.8.5; Lyrical 2.10.0 [1] | LGPL-2.1; bundled Karto LGPL-3.0+ [2] | Active; commits 2026-11-02 [2] | Indoor wheeled robot running Nav2 |
+| [Cartographer](../software/perception/cartographer.md) | 2D or 3D lidar; IMU (needed in 3D, on by default in 2D); odometry, GPS optional | Yes, 2.0.9004 [1] | Apache-2.0 [3] | Upstream stopped (last commit 2024-01-05); forks limited [3] | Keeping a robot with tuned Lua configs |
+| [RTAB-Map](../software/perception/rtab-map.md) | RGB-D, stereo, 2D or 3D lidar + odometry; IMU orientation only | Yes, 0.23.14 (library 0.24.2) [1][4] | BSD-3-Clause; GPL and non-commercial parts in the default build [4] | Active; commits 2026-11-21 and later [4] | Cameras, 3D lidar, loop closure, multi-session maps |
+| [KISS-ICP](../software/perception/kiss-icp.md) | 3D lidar only | No, source build [1][5] | MIT [5] | 1.3.0; last commit 2026-05-04 [5] | Lidar odometry without an IMU; dataset baseline |
+| [LIO-SAM](../software/perception/lio-sam.md) | Spinning 3D lidar, 9-axis IMU ≥200 Hz, GPS optional | No; `ros2` branch tested to Humble [1][6] | BSD-3-Clause [6] | `master` idle since 2023; `ros2` fix 2026-11-19 [6] | Lidar-inertial mapping with GPS outdoors |
+| [ORB-SLAM3](../software/perception/orb-slam3.md) | Mono, stereo or RGB-D, each ± IMU | No; community wrappers only [1] | GPL-3.0-or-later [9] | None since 2022-02-10 [9] | Visual SLAM baseline in research |
+| [VINS-Fusion](../software/perception/vins-fusion.md) | Mono + IMU, stereo, stereo + IMU; loose GPS | No; unofficial port [1] | GPL-3.0 [10] | None since 2021-07-26; ROS 1 upstream [10] | Reproducing a VIO paper result |
+| [OpenVINS](../software/perception/openvins.md) | One or more cameras + IMU | No; source, CI to Humble [1][11] | GPL-3.0-or-later [11] | Slow; last commit 2025-11-30 [11] | Camera-IMU odometry with evaluation tools |
+| [robot_localization](../software/perception/robot-localization.md) | Wheel odometry, IMU, any odometry or pose, GPS | Yes, 3.8.4; Lyrical 3.11.0 [1] | BSD-3-Clause (package.xml says Apache-2.0) [12] | Active; releases 2026-11-02 [12] | Always: the `odom` layer, and GPS in `map` |
 
 Without a page here: RKO-LIO (lidar-inertial odometry, MIT, apt, commits this month) [1][8];
 FAST-LIO2 (spinning and solid-state lidars, no ROS binary, GPL-2.0 by its LICENSE, BSD by its
 package.xml) [1][7]; MOLA (lidar odometry, Jazzy binaries) [1]; cuVSLAM, the library inside Isaac
 ROS Visual SLAM (mono, RGB-D, stereo or stereo plus IMU; NVIDIA GPUs only) [13]. Related:
-[GTSAM](../software/gtsam.md) for your own smoother, [OctoMap](../software/octomap.md) for 3D maps.
+[GTSAM](../software/perception/gtsam.md) for your own smoother, [OctoMap](../software/perception/octomap.md) for 3D maps.
 
 ## Fuse odometry first
 
@@ -99,8 +99,8 @@ Check with `ros2 run tf2_ros tf2_echo odom base_link` (smooth, no jumps) and
 Measure; "looks fine in RViz" is not a result. evo (GPL-3.0, Python 3.11+) reads TUM, KITTI and
 EuRoC files and ROS 1 and ROS 2 bags [14]. ATE (`evo_ape` with `--align`) is global accuracy; RPE
 (`evo_rpe` with `--delta` and `--delta_unit`) is drift per metre or frame; add `--correct_scale`
-for monocular runs [14]. [TUM RGB-D](../learning/datasets/tum-rgbd.md) covers indoor RGB-D and
-visual SLAM (motion-capture ground truth, CC BY 4.0); [KITTI](../learning/datasets/kitti.md)
+for monocular runs [14]. [TUM RGB-D](../robot-learning/datasets/tum-rgbd.md) covers indoor RGB-D and
+visual SLAM (motion-capture ground truth, CC BY 4.0); [KITTI](../robot-learning/datasets/kitti.md)
 covers outdoor stereo and 3D lidar (non-commercial; its official score is not evo's APE). On your
 own robot, record raw sensors and TF once and replay that bag for every candidate; replaying it
 twice must give the same numbers.

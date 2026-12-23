@@ -12,7 +12,7 @@ year: 2026
 license: {hardware: CC-BY-NC-SA-4.0, software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/metrox-eth/moss", docs: "https://www.showrobotics.ai/moss/build/", cad: "https://github.com/metrox-eth/moss/releases/tag/v0.6-r92", paper: , site: "https://www.showrobotics.ai/moss/"}
 specs: {arms: 1, dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 0.32, runtime_h: }
-stack: {actuators: [feetech-sts3215, dc-gear-motor, "2 x JGB37-520 12 V 90:1 gearmotors with Hall encoders on the tracks; 5 x ST3215 12 V bus servos in the arm; CF35-12 force-controlled gripper servo"], mcu: [dc-motor-driver, espressif-esp32-s3, "Adafruit QT Py ESP32-S3 with a Cytron MDD10A motor driver"], compute: [raspberry-pi-5, nvidia-jetson-orin, "Jetson Orin Nano Super, or Raspberry Pi 5 with a Hailo AI HAT, or Orange Pi Zero 3W (experimental)"], sensors: [slamtec-rplidar, realsense-d400, "SLAMTEC RPLIDAR C1 2D lidar", "Intel RealSense D455 or Orbbec Gemini 2 depth camera", "USB wrist camera", "Hall encoders on the motors", "INA219 battery voltage sensor"], sim_models: ["MJCF (MOSS repo, simulation/mujoco; not calibrated)"], ros2: none}
+stack: {actuators: [feetech-sts3215, dc-gear-motor, "2 x JGB37-520 12 V 90:1 gearmotors with Hall encoders on the tracks; 5 x ST3215 12 V bus servos in the arm; CF35-12 force-controlled gripper servo"], mcu: [dc-motor-driver, espressif-esp32-s3, "Adafruit QT Py ESP32-S3 with a Cytron MDD10A motor driver"], compute: [raspberry-pi, nvidia-jetson-orin, "Jetson Orin Nano Super, or Raspberry Pi 5 with a Hailo AI HAT, or Orange Pi Zero 3W (experimental)"], sensors: [slamtec-rplidar, realsense-d400, "SLAMTEC RPLIDAR C1 2D lidar", "Intel RealSense D455 or Orbbec Gemini 2 depth camera", "USB wrist camera", "Hall encoders on the motors", "INA219 battery voltage sensor"], sim_models: ["MJCF (MOSS repo, simulation/mujoco; not calibrated)"], ros2: none}
 cost: {type: bom, usd: 1390, as_of: 2026-12-18, source: "https://github.com/metrox-eth/moss#build-options"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-12-22, stars: 187, active: true}
@@ -48,7 +48,7 @@ it publishes its measurements and failures: worth reading before you put an arm 
 [2][3]. Loaded tracks are hard to start: the first motors, 56:1 on a 3 A driver, did not move them at 25%
 power [8], and the present 90:1 motors on a 10 A driver need 40% [4]. Pivots therefore run at full power
 [4]; on gravel they dug in, so the rover now drives arcs [11]. Position comes from lidar odometry with
-[KISS-ICP](../software/kiss-icp.md), because the encoders are not calibrated as shipped [3][4].
+[KISS-ICP](../software/perception/kiss-icp.md), because the encoders are not calibrated as shipped [3][4].
 
 **Arm.** The rover drives the object to one fixed pick pose; the arm does not reach for it [6]. That pose
 is a stretch, 0.18 m past the front of the tracks. In the maker's simulation the shoulder servo holds

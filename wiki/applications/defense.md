@@ -116,7 +116,7 @@ wildlife alerts share hardware with the perimeter ideas here: see [agriculture](
 | reCamera person alert | Seeed Studio (CN) | Long-range alert when a person is seen | — | YOLO11n int8 | XIAO ESP32S3 + SX1262 over Meshtastic | unknown | Not stated ([Seeed](https://wiki.seeedstudio.com/ai_human_detection_meshtastic_broadcast/)) |
 
 Open projects that earn their own page: Meshtastic, OpenTAKServer and hector_slam
-(`wiki/software/`), MineInsight and rPPG-Toolbox (`wiki/learning/`), Athena (`wiki/robots/`).
+(`wiki/software/`), MineInsight and rPPG-Toolbox (`wiki/robot-learning/`), Athena (`wiki/robots/`).
 
 ## Competitions
 

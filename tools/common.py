@@ -12,7 +12,7 @@ from typing import Iterator
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-WIKI_SECTIONS = ("robots", "parts", "tools", "software", "learning", "concepts", "guides", "design-with-ai", "applications")
+WIKI_SECTIONS = ("robots", "components", "software", "robot-learning", "concepts", "guides", "build-with-ai", "applications")
 SKIP_DIRS = {".git", "vendor", "node_modules", ".venv", "__pycache__", "site"}
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 INDEX_START = "<!-- index:start -->"
@@ -81,10 +81,15 @@ def iter_markdown() -> Iterator[Path]:
 
 
 def wiki_pages(section: str) -> Iterator[Path]:
-    """The pages of one wiki section, without its README."""
+    """The pages of one wiki section. A README.md is a page only when it has a header; the others are generated lists."""
     for path in sorted((ROOT / "wiki" / section).rglob("*.md")):
-        if path.name != "README.md":
+        if path.name != "README.md" or read_text(path).startswith("---\n"):
             yield path
+
+
+def page_slug(path: Path) -> str:
+    """A page's slug: its file name, or its folder's name when the page is a README.md."""
+    return path.parent.name if path.name == "README.md" else path.stem
 
 
 def as_date(value) -> dt.date | None:

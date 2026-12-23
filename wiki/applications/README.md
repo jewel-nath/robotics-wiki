@@ -52,4 +52,4 @@ IoT together where the problem allows. The numbers and their sources are on each
 
 - Template: [templates/application.md](../../templates/application.md). Name a file after the area: `agriculture.md`.
 - One row per product or project, with its price, status and source linked inline.
-- An open project that earns its own page goes to `wiki/robots/` or `wiki/tools/`, and the application page links it.
+- An open project that earns its own page goes to `wiki/robots/` or `wiki/software/`, and the application page links it.

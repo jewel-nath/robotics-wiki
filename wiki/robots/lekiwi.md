@@ -12,7 +12,7 @@ year: 2025
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/SIGRobotics-UIUC/LeKiwi", docs: "https://huggingface.co/docs/lerobot/en/lekiwi", cad: "https://a360.co/4k1P8yO", paper: , site: }
 specs: {arms: 1, dof: 9, payload_kg: , reach_mm: , mass_kg: , size_mm: "300 x 300 x 230", speed_mps: 0.27, runtime_h: }
-stack: {actuators: [feetech-sts3215, "9 x Feetech STS3215 serial-bus servos on one bus: 6 in the arm, 3 on the omni wheels"], mcu: "none; one Waveshare bus servo adapter (USB to serial bus) for arm and wheels", compute: [raspberry-pi-5, "Raspberry Pi 5 (4 GB) on the robot; a PC for the leader arm and policies"], sensors: ["2 USB colour cameras (front, wrist)", "servo encoders"], sim_models: ["URDF (LeKiwi repo; steel masses, fixed omni rollers)", "MJCF (LeKiwi-sim, no licence, same faults)"], ros2: community}
+stack: {actuators: [feetech-sts3215, "9 x Feetech STS3215 serial-bus servos on one bus: 6 in the arm, 3 on the omni wheels"], mcu: "none; one Waveshare bus servo adapter (USB to serial bus) for arm and wheels", compute: [raspberry-pi, "Raspberry Pi 5 (4 GB) on the robot; a PC for the leader arm and policies"], sensors: ["2 USB colour cameras (front, wrist)", "servo encoders"], sim_models: ["URDF (LeKiwi repo; steel masses, fixed omni rollers)", "MJCF (LeKiwi-sim, no licence, same faults)"], ros2: community}
 cost: {type: bom, usd: 482, as_of: 2026-12-18, source: "https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/BOM.md"}
 build: {difficulty: 2, hours: 2, print_hours: 34}
 maturity: {last_commit: 2026-08-05, stars: 1571, active: true}
@@ -89,9 +89,9 @@ over WiFi with ZeroMQ at up to 30 Hz and keep only the newest command [6]. If no
 - Remote rollout does not support LeKiwi: a waiting robot must repeat its last command, and a repeated
   wheel speed keeps the base moving [17].
 
-**ROS 2** comes from the community. Aditya Kamath runs [Nav2](../software/nav2.md) on a LeKiwi base with
+**ROS 2** comes from the community. Aditya Kamath runs [Nav2](../software/navigation/nav2.md) on a LeKiwi base with
 the Pi 5 on board [13][15]. That build adds an LDROBOT LD19 lidar, fuses a BNO055 IMU with wheel odometry
-at 50 Hz, maps with [slam_toolbox](../software/slam-toolbox.md) and drives with Nav2's MPPI controller
+at 50 Hz, maps with [slam_toolbox](../software/perception/slam-toolbox.md) and drives with Nav2's MPPI controller
 [12][13]. This is the builder's own account. The arm was set aside for it, and the repository supports the
 base without an arm and has no hardwired emergency stop [12][15].
 
@@ -106,7 +106,7 @@ LeKiwi-sim, the makers' MuJoCo model, has the same masses and wheels, and no lic
 
 ## What it is used for
 
-- Recording mobile-manipulation demonstrations with [LeRobot](../learning/frameworks/lerobot.md): the
+- Recording mobile-manipulation demonstrations with [LeRobot](../robot-learning/frameworks/lerobot.md): the
   leader arm moves the arm, a keyboard or gamepad drives the wheels [7].
 - As a base for other robots: [XLeRobot](xlerobot.md) uses its wheel design [16], and Kamath's stack turns
   it into a holonomic base for learning navigation [15]. The makers have published no paper [8].

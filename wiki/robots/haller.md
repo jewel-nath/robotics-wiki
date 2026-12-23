@@ -51,9 +51,9 @@ licence text of its own and GitHub reports none [1]. Ask the author before copyi
 **Teleoperation.** A web page in the headset shows the real arms through passthrough. Squeezing a grip
 ties the hand to that arm, releasing it freezes the arm, and a collision check on both arms runs inside
 the 60 Hz loop [12]. No app is installed, but the page must be served over HTTPS [12]. The web backend
-drives the arms through [LeRobot](../learning/frameworks/lerobot.md), without ROS. Both arms are
+drives the arms through [LeRobot](../robot-learning/frameworks/lerobot.md), without ROS. Both arms are
 followers, so LeRobot's own recorder cannot capture a two-arm demonstration and the project has its own
-[11]. The ROS 2 packages, with [Nav2](../software/nav2.md) settings, are for the base and not in use [1].
+[11]. The ROS 2 packages, with [Nav2](../software/navigation/nav2.md) settings, are for the base and not in use [1].
 
 **Servo power.** 12 V would destroy all twelve 7.4 V servos [3]. The design therefore puts a fast fuse and
 then a suppressor diode on their supply: if the voltage rises, the diode conducts and blows the fuse [7].
@@ -77,7 +77,7 @@ Of the 104 mm, braking at the motors' peak uses 72.6 mm and a 5° slope 28.4 mm,
 ## What it is used for
 
 - Two-arm teleoperation and dataset recording on a bench, with MuJoCo scenes for rehearsal [1][11].
-- A test of the [ACT](../learning/policies/act.md) policy with one arm and one top camera. Trained on 77
+- A test of the [ACT](../robot-learning/policies/act.md) policy with one arm and one top camera. Trained on 77
   of 91 kept demonstrations, it put a cube in a box in 9 of 20 trials (45%, 95% interval 26 to 66%) [10].
   Most failures were missed grasps, as the gripper hides the cube from above; wrist cameras came later
   [5][10].

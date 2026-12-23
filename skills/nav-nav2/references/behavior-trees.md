@@ -3,7 +3,7 @@
 Part of [nav-nav2](../SKILL.md). Checked against `nav2_bt_navigator` and `nav2_behavior_tree` 1.3.14 (`jazzy`
 branch, `nav2_tree_nodes.xml`) and the docs.nav2.org behavior tree and Groot pages. Jazzy uses BehaviorTree.CPP 4.x
 (`ros-jazzy-behaviortree-cpp`, MIT). Writing new BT node plugins is outside this skill; see the Nav2 tutorial
-"Writing a New Behavior Tree Plugin" and [BehaviorTree.CPP](../../../wiki/software/behaviortree-cpp.md).
+"Writing a New Behavior Tree Plugin" and [BehaviorTree.CPP](../../../wiki/software/navigation/behaviortree-cpp.md).
 
 ## How `bt_navigator` picks a tree
 

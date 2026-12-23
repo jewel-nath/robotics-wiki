@@ -2,7 +2,7 @@
 
 Part of [learn-edge-deployment](../SKILL.md). From the Jetson Linux developer guides (Orin: r36.4.3 "Platform
 Power and Performance"; Thor: r38.4, and its Tegrastats Utility page), `rbonghi/jetson_stats` (7.3.0,
-commit ccc4094), the Isaac ROS 4.6 docs and the [jetson-containers](../../../wiki/tools/jetson-containers.md)
+commit ccc4094), the Isaac ROS 4.6 docs and the [jetson-containers](../../../wiki/software/ros2/jetson-containers.md)
 page; read 2026-11-25, not run. Check the guide for your own L4T release: modes change between releases.
 
 ## Power modes (`nvpmodel`)
@@ -93,7 +93,7 @@ It is optional: `tegrastats` ships with JetPack and logs to a file.
 
 - **jetson-containers**: images per L4T release with CUDA, TensorRT, PyTorch and ROS (built from source; Jazzy
   on JetPack 6 needs `LSB_RELEASE=24.04`). Pin full image tags, since `autotag` can pick an image for another
-  L4T. Details and traps on the [wiki page](../../../wiki/tools/jetson-containers.md).
+  L4T. Details and traps on the [wiki page](../../../wiki/software/ros2/jetson-containers.md).
 - **Isaac ROS 4.6**: `isaac-ros init docker` gives NVIDIA's Jazzy environment on JetPack 7.2
   ([ros2-node.md](ros2-node.md#isaac-ros-46-tensorrt-node-jazzy)).
 - **Plain `ros:jazzy` arm64 images** run on a Jetson but carry no CUDA or TensorRT

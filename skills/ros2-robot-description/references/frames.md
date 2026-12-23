@@ -1,6 +1,6 @@
 # Frames: REP 103, REP 105 and checking the TF tree
 
-Part of [ros2-robot-description](../SKILL.md). The [tf2](../../../wiki/software/tf2.md) page covers
+Part of [ros2-robot-description](../SKILL.md). The [tf2](../../../wiki/software/ros2/tf2.md) page covers
 the library itself.
 
 ## Conventions

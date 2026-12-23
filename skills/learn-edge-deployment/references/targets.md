@@ -42,7 +42,7 @@ Write the output into the versions file that travels with the model and the engi
 | Target | Jazzy | Notes |
 |---|---|---|
 | Jetson on JetPack 7.x (Ubuntu 24.04, arm64) | `ros-jazzy-*` from packages.ros.org | As on any arm64 Ubuntu 24.04; Python 3.12 |
-| Jetson on JetPack 6.2.x (Ubuntu 22.04) | No binaries (Jazzy's Tier 1 is 24.04) | A container built with `LSB_RELEASE=24.04` by [jetson-containers](../../../wiki/tools/jetson-containers.md) (ROS from source), a source build, or Humble on the host |
+| Jetson on JetPack 6.2.x (Ubuntu 22.04) | No binaries (Jazzy's Tier 1 is 24.04) | A container built with `LSB_RELEASE=24.04` by [jetson-containers](../../../wiki/software/ros2/jetson-containers.md) (ROS from source), a source build, or Humble on the host |
 | PC with an NVIDIA GPU | apt on Ubuntu 24.04 | GPU in containers: [ops-docker-ci](../../ops-docker-ci/references/gpu-display.md) |
 | Raspberry Pi 5 or x86 mini PC | apt on Ubuntu 24.04 (arm64 or amd64) | Raspberry Pi OS has no Jazzy binaries; use Ubuntu or a container |
 
@@ -129,4 +129,4 @@ Rules for off-board inference:
 - Secure and authenticate the link (LeRobot ships TLS and ACL configs for Zenoh); never expose a policy port
   to an untrusted network.
 - Weights carry their own terms: GR00T N1.7 under the NVIDIA Open Model License, openpi's base models under the
-  Gemma terms ([GR00T](../../../wiki/learning/models/gr00t.md), [pi0](../../../wiki/learning/models/pi0.md)).
+  Gemma terms ([GR00T](../../../wiki/robot-learning/models/gr00t.md), [pi0](../../../wiki/robot-learning/models/pi0.md)).

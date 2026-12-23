@@ -32,8 +32,8 @@ robots.
   Doggo), moteus (Upkie) and Mechaduino-derived boards (Hello Robot Stretch) appear once each;
   nothing else appears. The five page rows earn their pages through the plan instead: its
   actuators batch names ODrive, moteus, VESC and SimpleFOC for the actuator guide, and its
-  firmware batch names CANopenNode. `software/simplefoc`, `parts/drivers/vesc-project-vesc`,
-  `parts/drivers/mjbots-moteus` and `software/canopennode` are proposed slugs, not shared ones.
+  firmware batch names CANopenNode. `software/simplefoc`, `components/motor-drivers/vesc-project-vesc`,
+  `components/motor-drivers/mjbots-moteus` and `software/firmware/canopennode` are proposed slugs, not shared ones.
 - Page candidates: VESC's list link is the 2016 hardware repo (CC-BY-SA-4.0); the firmware
   (`vedderb/bldc`, GPL-3.0) had a commit on 2026-11-25. ODrive's link moved from
   `madcowswe/ODrive` to `odriverobotics/ODrive` (MIT, 2026-01-20); the list notes that later
@@ -42,7 +42,7 @@ robots.
   AliExpress listing, not followed beyond the HTTP check. moteus: `mjbots/moteus` (Apache-2.0,
   2026-11-25). CANopenNode: Apache-2.0, 2026-07-10.
 - `ros_canopen` is ROS 1 only (default branch `melodic-devel`), so it is an index row; its ROS 2
-  line is the planned `software/ros2-canopen` page, which builds on Lely's `lely-core` (GitLab,
+  line is the planned `software/firmware/ros2-canopen` page, which builds on Lely's `lely-core` (GitLab,
   Apache-2.0, 2025-08-25).
 - Moved or superseded: the foxBMS link is foxBMS 1, which its README says is no longer supported;
   foxBMS 2 lives at `foxBMS/foxbms-2` (2026-10-06). LibreSolar's linked boards are from 2018 and
@@ -60,16 +60,16 @@ robots.
 
 | Entry | Page | Tier |
 |---|---|---|
-| CANopenNode | [CANopenNode](../wiki/software/canopennode.md) | B |
+| CANopenNode | [CANopenNode](../wiki/software/firmware/canopennode.md) | B |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| VESC | `parts/drivers/vesc-project-vesc` | B | actuators | Open BLDC controller line with maintained GPL-3.0 firmware; drives F1TENTH and many wheeled builds, and the actuator guide compares it |
-| ODrive | `parts/drivers/odrive-robotics-odrive` | B | actuators | The common BLDC controller of open legged robots (Stanford Doggo); the actuator guide compares it |
+| VESC | `components/motor-drivers/vesc-project-vesc` | B | actuators | Open BLDC controller line with maintained GPL-3.0 firmware; drives F1TENTH and many wheeled builds, and the actuator guide compares it |
+| ODrive | `components/motor-drivers/odrive-robotics-odrive` | B | actuators | The common BLDC controller of open legged robots (Stanford Doggo); the actuator guide compares it |
 | Simple FOC | `software/simplefoc` | B | actuators | Maintained MIT Arduino library for field-oriented control on cheap boards; the low-cost end of the guide's BLDC comparison |
-| Moteus | `parts/drivers/mjbots-moteus` | B | actuators | Maintained Apache-2.0 joint controller for quasi-direct-drive legs, used by Upkie; the actuator guide compares it |
+| Moteus | `components/motor-drivers/mjbots-moteus` | B | actuators | Maintained Apache-2.0 joint controller for quasi-direct-drive legs, used by Upkie; the actuator guide compares it |
 
 ## Index only
 
@@ -96,15 +96,15 @@ robots.
 | flink | FPGA interface with VHDL IP cores, a Linux driver and a library | 2026-03-13 | Apache-2.0 |
 | SAB | Sensor Actuator Bus module of modm, a maintained C++ library generator for microcontrollers | 2026-11-24 | MPL-2.0 |
 | OpenCyphal | CAN protocol, formerly UAVCAN, for robotics and aerospace; libcanard is its C library | 2026-10-21 | MIT (libcanard) |
-| Lely CANopen | CANopen stack under ros2_canopen; belongs on the planned `software/ros2-canopen` page | 2025-08-25 | Apache-2.0 |
-| CANopen driver framework for ROS | `ros_canopen`, ROS 1 only; its ROS 2 line is the planned `software/ros2-canopen` page | 2026-11-18 | LGPL-3.0 |
+| Lely CANopen | CANopen stack under ros2_canopen; belongs on the planned `software/firmware/ros2-canopen` page | 2025-08-25 | Apache-2.0 |
+| CANopen driver framework for ROS | `ros_canopen`, ROS 1 only; its ROS 2 line is the planned `software/firmware/ros2-canopen` page | 2026-11-18 | LGPL-3.0 |
 | OpenSimpleLidar | Open-hardware scanning laser rangefinder: 4 m range, 5 scans a second | 2025-07-22 | MIT |
 | Xaxxon OpenLIDAR | Rotating lidar on a Garmin LIDAR-Lite v3 with open software; still sold on 2026-11-26 | — | — |
 | Reachy | Robot; on the [Reachy and Reachy 2](../wiki/robots/reachy.md) page | — | — |
 | MORPH | Robot; not in the Atlas. Modular ROS platform on VESC drives | 2019-03-29 | GPL-3.0 |
 | Evezor | Robot; not in the Atlas. Open SCARA manufacturing platform on Hackaday | — | — |
 | Octanis Rover | Robot; not in the Atlas. Electronics of the Octanis 1 rover | 2016-06-23 | none stated |
-| Linorobot | Robot; not in the Atlas. The ROS 1 stack; [linorobot2](../wiki/software/linorobot2.md) replaced it | 2022-07-11 | BSD-2-Clause |
+| Linorobot | Robot; not in the Atlas. The ROS 1 stack; [linorobot2](../wiki/software/navigation/linorobot2.md) replaced it | 2022-07-11 | BSD-2-Clause |
 | Bobble-Bot | Robot; not in the Atlas. Demo robot for real-time control (Raspberry Pi, RT Linux, ROS), on Hackaday | — | — |
 | StanfordDoggoProject | Robot; on the [Stanford Doggo](../wiki/robots/stanford-doggo.md) page | 2024-07-08 | MIT |
 | Open Dynamic Robot Initiative | Robots; on the [ODRI Solo-8, Solo-12 and Bolt](../wiki/robots/odri-solo.md) and [TriFinger](../wiki/robots/trifinger.md) pages | 2026-11-05 | — |

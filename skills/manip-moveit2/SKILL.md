@@ -31,7 +31,7 @@ Elsewhere: grippers, grasp poses, hand-eye calibration, force-torque sensing and
 [ros2-robot-description](../ros2-robot-description/SKILL.md); hardware interfaces and controller basics in
 [ros2-control](../ros2-control/SKILL.md); the simulated arm in [sim-gazebo](../sim-gazebo/SKILL.md); cameras in
 [perception-camera](../perception-camera/SKILL.md); GPU or optimization planners outside MoveIt on the
-[cuRobo](../../wiki/software/curobo.md) and [Drake](../../wiki/software/drake.md) pages.
+[cuRobo](../../wiki/software/manipulation/curobo.md) and [Drake](../../wiki/software/manipulation/drake.md) pages.
 
 ## What MoveIt needs first
 
@@ -178,11 +178,11 @@ Before reporting MoveIt working on an arm:
   [move-group-interface.md](references/move-group-interface.md), [moveit-py.md](references/moveit-py.md),
   [servo.md](references/servo.md), [task-constructor.md](references/task-constructor.md),
   [perception.md](references/perception.md), [debugging.md](references/debugging.md).
-- Wiki: [MoveIt 2](../../wiki/software/moveit2.md), [OMPL](../../wiki/software/ompl.md),
-  [cuRobo](../../wiki/software/curobo.md), [Drake](../../wiki/software/drake.md),
-  [Pinocchio](../../wiki/software/pinocchio.md), [Robotics Toolbox for Python](../../wiki/software/robotics-toolbox-python.md),
-  [ros2_control](../../wiki/software/ros2-control.md), [URDF](../../wiki/software/urdf.md),
-  [tf2](../../wiki/software/tf2.md), [OctoMap](../../wiki/software/octomap.md), [Gazebo](../../wiki/tools/gazebo.md),
+- Wiki: [MoveIt 2](../../wiki/software/manipulation/moveit2.md), [OMPL](../../wiki/software/manipulation/ompl.md),
+  [cuRobo](../../wiki/software/manipulation/curobo.md), [Drake](../../wiki/software/manipulation/drake.md),
+  [Pinocchio](../../wiki/software/manipulation/pinocchio.md), [Robotics Toolbox for Python](../../wiki/software/manipulation/robotics-toolbox-python.md),
+  [ros2_control](../../wiki/software/manipulation/ros2-control.md), [URDF](../../wiki/software/ros2/urdf.md),
+  [tf2](../../wiki/software/ros2/tf2.md), [OctoMap](../../wiki/software/perception/octomap.md), [Gazebo](../../wiki/software/simulation/gazebo.md),
   [choose an arm motion planner](../../wiki/guides/choose-an-arm-motion-planner.md).
 - Arms that ship their own MoveIt config (check before running the Setup Assistant):
   [Universal Robots](../../wiki/robots/universal-robots.md), [Franka](../../wiki/robots/franka-panda.md),

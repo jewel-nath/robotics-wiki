@@ -7,13 +7,12 @@ The knowledge half of Robotics Wiki: **one entity per page**, each with frontmat
 | Section | Holds | Template |
 |---|---|---|
 | [robots/](robots/) | The Robot Atlas: one research profile per robot | [robot.md](../templates/robot.md) |
-| [parts/](parts/) | Actuators, MCUs, drivers, sensors, compute, power, materials | [part.md](../templates/part.md) |
-| [tools/](tools/) | The programs and platforms you work in: CAD, EDA, simulators, ROS 2, video | [tool.md](../templates/tool.md) |
-| [software/](software/) | Libraries and packages you build on: Nav2, MoveIt 2, slam_toolbox, OpenCV | [tool.md](../templates/tool.md) |
-| [learning/](learning/) | Policies, foundation models, datasets | [tool.md](../templates/tool.md) |
+| [components/](components/) | Actuators, MCUs, drivers, sensors, compute, power, materials | [part.md](../templates/part.md) |
+| [software/](software/) | The programs and platforms you work in, and the libraries and packages you build on: simulators, ROS 2, Nav2, MoveIt 2, slam_toolbox, OpenCV | [tool.md](../templates/tool.md) |
+| [robot-learning/](robot-learning/) | Policies, foundation models, datasets | [tool.md](../templates/tool.md) |
 | [concepts/](concepts/) | How things work: kinematics, PID, power budgets, design for printing | [concept.md](../templates/concept.md) |
 | [guides/](guides/) | Decision guides that compare options and recommend one | [guide.md](../templates/guide.md) |
-| [design-with-ai/](design-with-ai/) | How to do each job with an AI agent: every way, compared, with steps and faults to look for | [ai-design.md](../templates/ai-design.md) |
+| [build-with-ai/](build-with-ai/) | How to do each job with an AI agent: every way, compared, with steps and faults to look for | [ai-design.md](../templates/ai-design.md) |
 | [applications/](applications/) | Application areas such as agriculture and defense: existing products, gaps and project ideas | [application.md](../templates/application.md) |
 
 ## Rules

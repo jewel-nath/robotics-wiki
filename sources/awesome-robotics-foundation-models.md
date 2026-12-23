@@ -48,14 +48,14 @@ benchmarks.
 
 | Entry | Page | Tier |
 |---|---|---|
-| Habitat | [Habitat](../wiki/tools/habitat.md) | B |
-| Grounding DINO | [Grounding DINO](../wiki/learning/models/grounding-dino.md) | B |
-| Segment Anything | [Segment Anything (SAM, SAM 2, SAM 3)](../wiki/learning/models/segment-anything.md) | B |
-| FoundationPose | [FoundationPose](../wiki/learning/models/foundationpose.md) | B |
-| RT-1 | [RT-1 (Robotics Transformer 1)](../wiki/learning/models/rt-1.md) | B |
-| Rt-2 | [RT-2 (Robotics Transformer 2)](../wiki/learning/models/rt-2.md) | B |
-| BEHAVIOR-1k | [BEHAVIOR-1K (with OmniGibson)](../wiki/learning/benchmarks/behavior-1k.md) | B |
-| LIBERO | [LIBERO](../wiki/learning/benchmarks/libero.md) | B |
+| Habitat | [Habitat](../wiki/software/simulation/habitat.md) | B |
+| Grounding DINO | [Grounding DINO](../wiki/robot-learning/models/grounding-dino.md) | B |
+| Segment Anything | [Segment Anything (SAM, SAM 2, SAM 3)](../wiki/robot-learning/models/segment-anything.md) | B |
+| FoundationPose | [FoundationPose](../wiki/robot-learning/models/foundationpose.md) | B |
+| RT-1 | [RT-1 (Robotics Transformer 1)](../wiki/robot-learning/models/rt-1.md) | B |
+| Rt-2 | [RT-2 (Robotics Transformer 2)](../wiki/robot-learning/models/rt-2.md) | B |
+| BEHAVIOR-1k | [BEHAVIOR-1K (with OmniGibson)](../wiki/robot-learning/benchmarks/behavior-1k.md) | B |
+| LIBERO | [LIBERO](../wiki/robot-learning/benchmarks/libero.md) | B |
 
 ## Waiting for a page
 

@@ -22,7 +22,7 @@ folders at commit `71add18` [9]; the three larger Waveshare boards were added an
 
 ## Short answer
 
-- **First pet: [Waveshare ESP32-S3-Touch-LCD-1.54](../parts/mcu/waveshare-esp32-s3-touch-lcd-1-54.md), USD 14.99–18.99** [1]. It was the only board
+- **First pet: [Waveshare ESP32-S3-Touch-LCD-1.54](../components/microcontrollers/waveshare-esp32-s3-touch-lcd-1-54.md), USD 14.99–18.99** [1]. It was the only board
   found with every must-have in a square case: a 1.54" 240×240 touch IPS face, two mics with an
   ES7210 echo reference and an ES8311 codec, a QMI8658 IMU, three buttons, battery charging (a
   1000 mAh cell fits in its case), 16 MB flash and 8 MB PSRAM [1][2]. xiaozhi supports it with
@@ -63,7 +63,7 @@ folders at commit `71add18` [9]; the three larger Waveshare boards were added an
   - Talking over the pet (barge-in) needs echo cancellation with a reference of the speaker
     signal [21][12]. An ES7210 records that reference next to the mics, and xiaozhi enables device
     echo cancellation only for a list of boards that have one [10].
-- **Firmware support saves months.** A board with a [xiaozhi](../software/xiaozhi-esp32.md) folder has voice, display and LLM
+- **Firmware support saves months.** A board with a [xiaozhi](../software/firmware/xiaozhi-esp32.md) folder has voice, display and LLM
   plumbing working on day one [9]. When to leave it: [the voice guide](choose-voice-firmware.md).
 - **Standby is set by the board, not the chip.** ESP32-S3 deep sleep is about 7 µA (datasheet, search summary), but one common
   regulator was measured at about 40 µA

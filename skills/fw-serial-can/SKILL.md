@@ -194,9 +194,9 @@ Before reporting the link done:
   [ros2-control](../ros2-control/SKILL.md), [ros2-core](../ros2-core/SKILL.md),
   [ops-bringup](../ops-bringup/SKILL.md), [ops-docker-ci](../ops-docker-ci/SKILL.md),
   [arch-safety](../arch-safety/SKILL.md).
-- Wiki: [CANopenNode](../../wiki/software/canopennode.md), [ros2_canopen](../../wiki/software/ros2-canopen.md),
-  [python-can](../../wiki/software/python-can.md), [can-utils](../../wiki/tools/can-utils.md),
-  [ros2_control](../../wiki/software/ros2-control.md), [ROS 2](../../wiki/tools/ros2.md),
+- Wiki: [CANopenNode](../../wiki/software/firmware/canopennode.md), [ros2_canopen](../../wiki/software/firmware/ros2-canopen.md),
+  [python-can](../../wiki/software/firmware/python-can.md), [can-utils](../../wiki/software/firmware/can-utils.md),
+  [ros2_control](../../wiki/software/manipulation/ros2-control.md), [ROS 2](../../wiki/software/ros2/ros2.md),
   [choose an MCU and firmware stack](../../wiki/guides/choose-an-mcu-and-firmware-stack.md).
 - Upstream: kernel.org `networking/can` and `serial-rs485`; `linux-can/can-utils`; python-can docs;
   `CANopenNode/CANopenNode`; ros2_canopen manual and `canopen_tests`; TI SLLA270 and SLLA272D.

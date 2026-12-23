@@ -4,7 +4,7 @@ name: Size the power and the emergency stop
 summary: How to choose the battery, its voltage, the fuses, the wires and the emergency stop of a robot from 1 to 80 kg, step by step with a table for each and a worked example, and what falls or rolls when the power goes.
 tags: [battery, lifepo4, li-ion, bms, fuse, wire-gauge, awg, contactor, emergency-stop, e-stop, stop-category, iso-13850, iec-60204, power-budget, runtime, regeneration, safety, voltage]
 question: How big must my robot's battery, fuses and wires be, and how does it stop in an emergency?
-options: [damiao-dm-j, zltech-zlac8015d, rev-maxswerve, raspberry-pi-5, nvidia-jetson-orin]
+options: [damiao-dm-j, zltech-zlac8015d, rev-maxswerve, raspberry-pi, nvidia-jetson-orin]
 recommendation: "Small servo robots: a 3-cell lithium pack at 12 V with its own converter for the computer. Robots from about 20 kg: an 8-cell LiFePO4 pack (22 to 29 V), charged only to 28 V, with a main fuse at the battery, one fuse a branch, and an emergency-stop button that cuts the motors through a contactor while the computer stays on."
 evidence: researched
 last_verified: 2026-12-23
@@ -22,9 +22,9 @@ for robots up to about 30 V. Above 60 V DC other rules begin, and an electrician
 | Part | Plan with |
 |---|---|
 | ESP32 or Teensy board | 1 W |
-| [Raspberry Pi 5](../parts/compute/raspberry-pi-5.md) with cameras | 10 W, but its converter must give 25 W |
-| [Jetson](../parts/compute/nvidia-jetson-orin.md) | its power mode: 25 W for an Orin Nano, 40 W for an Orin NX |
-| 2D lidar, depth camera | 1 to 3 W each; a [Mid-360](../parts/sensors/livox-mid-360.md) 6.5 W |
+| [Raspberry Pi 5](../components/computers/raspberry-pi.md) with cameras | 10 W, but its converter must give 25 W |
+| [Jetson](../components/computers/nvidia-jetson-orin.md) | its power mode: 25 W for an Orin Nano, 40 W for an Orin NX |
+| 2D lidar, depth camera | 1 to 3 W each; a [Mid-360](../components/sensors/livox-mid-360.md) 6.5 W |
 | Driving at 0.5 m/s | 0.3 W for each kilogram on a hard floor, 1.8 W on thick carpet, 1.1 W up a wheelchair ramp (computed, half lost in the drive) |
 | An arm on bus servos, at work | 10 to 20 W, not standing still for free: they heat while they hold |
 | An arm on CAN motors, held out | 20 to 60 W; measure it |
@@ -62,12 +62,12 @@ Now compare it with what each part can stand:
 
 | Part | Limit |
 |---|---|
-| [REV SPARK MAX](../parts/actuators/rev-maxswerve.md) | rated to 24 V, breaks above 30 V |
-| [Livox Mid-360](../parts/sensors/livox-mid-360.md) | 27 V |
-| [Damiao motors](../parts/actuators/damiao-dm-j.md), 24 V version | 15 to 32 V |
-| [ZLAC8015D](../parts/drivers/zltech-zlac8015d.md) | 24 to 48 V |
-| [Feetech STS3215](../parts/actuators/feetech-sts3215.md), 12 V version | 14 V |
-| [Dynamixel](../parts/actuators/robotis-dynamixel-x.md) XM430, XM540 | 10 to 14.8 V |
+| [REV SPARK MAX](../components/motors/rev-maxswerve.md) | rated to 24 V, breaks above 30 V |
+| [Livox Mid-360](../components/sensors/livox-mid-360.md) | 27 V |
+| [Damiao motors](../components/motors/damiao-dm-j.md), 24 V version | 15 to 32 V |
+| [ZLAC8015D](../components/motor-drivers/zltech-zlac8015d.md) | 24 to 48 V |
+| [Feetech STS3215](../components/motors/feetech-sts3215.md), 12 V version | 14 V |
+| [Dynamixel](../components/motors/robotis-dynamixel-x.md) XM430, XM540 | 10 to 14.8 V |
 | Dynamixel XL430 | 12.0 V by its sheet, which still recommends a 3-cell pack |
 | Raspberry Pi 5 | 5.1 V, exactly |
 

@@ -31,7 +31,7 @@ recipes not run. Lyrical and Humble differences are at the end.
 
 Elsewhere: images, compose and CI in [ops-docker-ci](../ops-docker-ci/SKILL.md); starting the stack
 at boot (systemd units, udev) in [ops-bringup](../ops-bringup/SKILL.md); SROS 2 keystores, safety
-stops and watchdogs in [arch-safety](../arch-safety/SKILL.md) and [SROS 2](../../wiki/software/sros2.md);
+stops and watchdogs in [arch-safety](../arch-safety/SKILL.md) and [SROS 2](../../wiki/software/ros2/sros2.md);
 browser dashboards and bridges in [ros2-web-bridge](../ros2-web-bridge/SKILL.md); multi-robot
 navigation in [nav-nav2](../nav-nav2/SKILL.md).
 
@@ -136,7 +136,7 @@ cd /opt/my_robot && cp .env.previous .env && docker compose up -d --wait   # man
     fleet adapter (the `EasyFullControl` API in `rmf_fleet_adapter`; for Nav2 robots, `free_fleet`,
     built from source, which links non-namespaced Nav2 stacks through `zenoh-bridge-ros2dds`). It
     does not deploy, update or monitor robots; the steps above still apply.
-    [Open-RMF](../../wiki/software/open-rmf.md).
+    [Open-RMF](../../wiki/software/navigation/open-rmf.md).
     *Check:* you have more than one fleet, or shared doors, lifts or corridors, before adding it.
 
 ## Traps
@@ -202,10 +202,10 @@ Before reporting a fleet setup done:
   [nav-nav2](../nav-nav2/SKILL.md), [sim-to-real](../sim-to-real/SKILL.md),
   [learn-edge-deployment](../learn-edge-deployment/SKILL.md) (models on Jetson), [fw-mcu](../fw-mcu/SKILL.md)
   (building and flashing firmware).
-- Wiki: [Open-RMF](../../wiki/software/open-rmf.md), [SROS 2](../../wiki/software/sros2.md),
-  [rmw_zenoh](../../wiki/software/rmw-zenoh.md), [Fast DDS](../../wiki/software/fast-dds.md),
-  [Cyclone DDS](../../wiki/software/cyclone-dds.md), [Foxglove](../../wiki/tools/foxglove.md),
-  [Rerun](../../wiki/tools/rerun.md), [PlotJuggler](../../wiki/tools/plotjuggler.md),
+- Wiki: [Open-RMF](../../wiki/software/navigation/open-rmf.md), [SROS 2](../../wiki/software/ros2/sros2.md),
+  [rmw_zenoh](../../wiki/software/ros2/rmw-zenoh.md), [Fast DDS](../../wiki/software/ros2/fast-dds.md),
+  [Cyclone DDS](../../wiki/software/ros2/cyclone-dds.md), [Foxglove](../../wiki/software/ros2/foxglove.md),
+  [Rerun](../../wiki/software/ros2/rerun.md), [PlotJuggler](../../wiki/software/ros2/plotjuggler.md),
   [choose a ROS 2 middleware](../../wiki/guides/choose-a-ros2-middleware.md),
   [choose a deployment method](../../wiki/guides/choose-a-deployment-method.md).
 - Lifecycle: [playbooks](../../playbooks/README.md) (stage 11, Deployment).

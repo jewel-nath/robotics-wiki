@@ -193,11 +193,11 @@ Before reporting the bringup done:
   [ros2-web-bridge](../ros2-web-bridge/SKILL.md) (remote monitoring), [ops-fleet](../ops-fleet/SKILL.md),
   [arch-safety](../arch-safety/SKILL.md), [arch-robot-architecture](../arch-robot-architecture/SKILL.md).
   The MCU side: [fw-mcu](../fw-mcu/SKILL.md), [fw-rtos-micro-ros](../fw-rtos-micro-ros/SKILL.md).
-- Wiki: [ROS 2](../../wiki/tools/ros2.md), [colcon](../../wiki/tools/colcon.md),
-  [ros2_control](../../wiki/software/ros2-control.md), [Nav2](../../wiki/software/nav2.md),
-  [robot_localization](../../wiki/software/robot-localization.md), [tf2](../../wiki/software/tf2.md),
-  [Fast DDS](../../wiki/software/fast-dds.md), [Cyclone DDS](../../wiki/software/cyclone-dds.md),
-  [rmw_zenoh](../../wiki/software/rmw-zenoh.md), [Foxglove](../../wiki/tools/foxglove.md),
+- Wiki: [ROS 2](../../wiki/software/ros2/ros2.md), [colcon](../../wiki/software/ros2/colcon.md),
+  [ros2_control](../../wiki/software/manipulation/ros2-control.md), [Nav2](../../wiki/software/navigation/nav2.md),
+  [robot_localization](../../wiki/software/perception/robot-localization.md), [tf2](../../wiki/software/ros2/tf2.md),
+  [Fast DDS](../../wiki/software/ros2/fast-dds.md), [Cyclone DDS](../../wiki/software/ros2/cyclone-dds.md),
+  [rmw_zenoh](../../wiki/software/ros2/rmw-zenoh.md), [Foxglove](../../wiki/software/ros2/foxglove.md),
   [choose a deployment method](../../wiki/guides/choose-a-deployment-method.md).
 - Upstream: systemd man pages (systemd.service, systemd.exec, systemd.kill, systemd.unit,
   tmpfiles.d, journald.conf, udev, udevadm); the `launch` and `launch_ros` `jazzy` branches;

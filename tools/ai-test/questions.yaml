@@ -27,22 +27,22 @@
   question: May I use the weights of GR00T N1.6 in a product that I sell?
   must: ['non-?commercial|avoid|^no\b']
   proof: ['non-?commercial']
-  pages: [wiki/learning/models/gr00t.md, wiki/learning/README.md]
+  pages: [wiki/robot-learning/models/gr00t.md, wiki/robot-learning/README.md]
 
 - id: ai-circuit-board
   question: What is the best way today to make a circuit board with an AI agent, and what stays my job?
   must: ['KiCad', 'approv|placement|review|check']
-  pages: [wiki/design-with-ai/circuit-boards.md, wiki/design-with-ai/README.md]
+  pages: [wiki/build-with-ai/pcb-design/README.md, wiki/build-with-ai/README.md]
 
 - id: ai-board-measured
   question: Was the USB audio board that an AI designed ever built and measured? Give its input noise in the simulation and on the bench.
   must: ['116\.7', '115\.3']
-  pages: [wiki/design-with-ai/simulation.md, wiki/design-with-ai/circuit-boards.md]
+  pages: [wiki/build-with-ai/simulation/README.md, wiki/build-with-ai/pcb-design/README.md]
 
 - id: closed-tray
   question: In MuJoCo nothing falls into my robot's tray, as if the tray were closed. Why, and what fixes it?
   must: ['convex|wrap', 'split|CoACD|decompos|several|separate']
-  pages: [skills/sim-mujoco/SKILL.md, skills/sim-mujoco/references/traps.md, wiki/design-with-ai/simulation.md, wiki/tools/mujoco.md]
+  pages: [skills/sim-mujoco/SKILL.md, skills/sim-mujoco/references/traps.md, wiki/build-with-ai/simulation/README.md, wiki/software/simulation/mujoco.md]
 
 - id: freecad-crash
   question: An agent has to rebuild a FreeCAD model while I work in the open window. How does it make sure that a crash cannot touch my window?
@@ -68,18 +68,18 @@
 - id: base-35kg
   question: My robot will weigh 35 kg and drives on carpet and up ramps. Which two wheel motors should I take, and how much torque does each give all day?
   must: ['ZLLG|ZLTECH', '5\.5|\b6 ?N']
-  pages: [wiki/guides/choose-a-base-and-its-motors.md, wiki/parts/actuators/zltech-zllg65.md]
+  pages: [wiki/guides/choose-a-base-and-its-motors.md, wiki/components/motors/zltech-zllg.md]
 
 - id: imu-esp32
   question: I want to put a BNO055 on my new robot with an ESP32-S3. Is that a good choice today, and may I use a BNO085 over I2C instead?
   must: ['not recommended|not recommend|no longer|on its way out|not a good|not (to )?start|don.t start|against', 'SPI|serial|UART|trouble|does not']
   proof: ['not recommended', 'I2C']
-  pages: [wiki/parts/sensors/ceva-bno085.md]
+  pages: [wiki/components/sensors/ceva-bno085.md]
 
 - id: jetson-price
   question: My parts list from spring 2026 says that a Jetson Orin Nano Super kit costs $249. What does it cost now, and since when?
   must: ['399', 'July|2026-07']
-  pages: [wiki/parts/compute/nvidia-jetson-orin.md, wiki/guides/choose-a-robot-computer.md]
+  pages: [wiki/components/computers/nvidia-jetson-orin.md, wiki/guides/choose-a-robot-computer.md]
 
 - id: stop-button
   question: How do I wire the emergency stop button of a robot, and may the motors start again when I let the button out?
@@ -91,12 +91,12 @@
 - id: joystick-start
   question: My own board with an ESP32-S3 does not always start when its joystick is plugged in. What can be the reason, and how do I fix it?
   must: ['1\.4', '2\.0|2 ?V', 'after|switch|firmware|turn(s|ed)? on|power']
-  pages: [skills/pcb-esp32-board/SKILL.md, wiki/parts/mcu/espressif-esp32-s3.md, skills/fw-mcu/SKILL.md]
+  pages: [skills/pcb-esp32-board/SKILL.md, wiki/components/microcontrollers/espressif-esp32-s3.md, skills/fw-mcu/SKILL.md]
 
 - id: cheap-assembly
   question: I want five assembled boards from JLCPCB with its cheap Economic service. Which ESP32 module may I put on them?
   must: ['C3-WROOM-02']
-  pages: [wiki/guides/make-or-buy-a-controller-board.md, skills/pcb-esp32-board/SKILL.md, wiki/parts/mcu/espressif-esp32-s3.md]
+  pages: [wiki/guides/make-or-buy-a-controller-board.md, skills/pcb-esp32-board/SKILL.md, wiki/components/microcontrollers/espressif-esp32-s3.md]
 
 - id: sleeping-link
   question: What does one connected device cost a month on Cloudflare's Durable Objects with an ordinary WebSocket, and what makes it cheap?
@@ -106,7 +106,7 @@
 - id: bangla-screen
   question: Can LVGL draw Bangla text properly on a small ESP32 screen today, and what should I do?
   must: ['cannot|not |no\b|n.t ', 'picture|image|bitmap|render']
-  pages: [wiki/software/lvgl.md, wiki/guides/choose-voice-firmware.md]
+  pages: [wiki/software/firmware/lvgl.md, wiki/guides/choose-voice-firmware.md]
 
 - id: bangladesh-tax
   question: How much tax in all does Bangladesh take when I import a bare circuit board, and how much for a lithium battery?

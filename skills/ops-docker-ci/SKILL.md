@@ -212,9 +212,9 @@ credential; workflows set `permissions:` explicitly.
   [ros2-control](../ros2-control/SKILL.md) (driver containers), [sim-gazebo](../sim-gazebo/SKILL.md),
   [ops-bringup](../ops-bringup/SKILL.md) (systemd on the robot), [ops-fleet](../ops-fleet/SKILL.md)
   (rollouts to many robots), [fw-rtos-micro-ros](../fw-rtos-micro-ros/SKILL.md) (agent container).
-- Wiki: [Docker](../../wiki/tools/docker.md), [ROS 2](../../wiki/tools/ros2.md), [colcon](../../wiki/tools/colcon.md),
-  [Pixi](../../wiki/tools/pixi.md) (environments without Docker),
-  [Fast DDS](../../wiki/software/fast-dds.md), [Cyclone DDS](../../wiki/software/cyclone-dds.md),
-  [rmw_zenoh](../../wiki/software/rmw-zenoh.md).
+- Wiki: [Docker](../../wiki/software/ros2/docker.md), [ROS 2](../../wiki/software/ros2/ros2.md), [colcon](../../wiki/software/ros2/colcon.md),
+  [Pixi](../../wiki/software/ros2/pixi.md) (environments without Docker),
+  [Fast DDS](../../wiki/software/ros2/fast-dds.md), [Cyclone DDS](../../wiki/software/ros2/cyclone-dds.md),
+  [rmw_zenoh](../../wiki/software/ros2/rmw-zenoh.md).
 - References: [dockerfile.md](references/dockerfile.md), [compose.md](references/compose.md),
   [gpu-display.md](references/gpu-display.md), [github-actions.md](references/github-actions.md).

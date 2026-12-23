@@ -117,7 +117,7 @@ Known cases. Run them after installing or updating `cad`; each must report this 
 
 ## Related
 
-- [Make 2D drawings with AI](../../wiki/design-with-ai/2d-drawings.md) and [Simulate with AI](../../wiki/design-with-ai/simulation.md):
+- [Make 2D drawings with AI](../../wiki/build-with-ai/2d-drawing/README.md) and [Simulate with AI](../../wiki/build-with-ai/simulation/README.md):
   the other ways, compared.
 - [cad-design-checks](../cad-design-checks/SKILL.md): do parts fit, touch and go together?
 - [cad-design-for-printing](../cad-design-for-printing/SKILL.md): walls, fits and inserts.

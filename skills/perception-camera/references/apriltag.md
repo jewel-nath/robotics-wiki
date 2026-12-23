@@ -2,7 +2,7 @@
 
 Part of [perception-camera](../SKILL.md). Checked against `apriltag_ros` 3.4.0 (tag `3.4.0`,
 MIT), `apriltag_msgs` 2.0.2 and the AprilTag library 3.4.5 (BSD-2-Clause), all Jazzy binaries.
-The library page is [apriltag](../../../wiki/software/apriltag.md).
+The library page is [apriltag](../../../wiki/software/perception/apriltag.md).
 
 ## What it does
 

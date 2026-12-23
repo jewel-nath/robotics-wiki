@@ -18,10 +18,10 @@ search and a slider that shows which robots you can build for your money.
 | Part | Holds | What you find |
 |---|---|---|
 | [Robots](wiki/robots/README.md) | 103 robots | what each one is, how it works and moves, what it costs, what to copy from it |
-| [Design with AI](wiki/design-with-ai/README.md) | 4 jobs | every way to make a circuit board, a 3D model, a drawing or a simulation with an AI agent, compared, with the steps and the faults to look for |
+| [Design with AI](wiki/build-with-ai/README.md) | 4 jobs | every way to make a circuit board, a 3D model, a drawing or a simulation with an AI agent, compared, with the steps and the faults to look for |
 | [Guides](wiki/guides/README.md) | 23 guides | which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences |
-| [Tools](wiki/tools/README.md), [software](wiki/software/README.md), [learning](wiki/learning/README.md) | 107 pages | simulators, ROS 2 packages, firmware, libraries, policies, models and datasets |
-| [Parts](wiki/parts/README.md) | 29 pages | motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each |
+| [Software](wiki/software/README.md), [learning](wiki/robot-learning/README.md) | 107 pages | simulators, ROS 2 packages, firmware, libraries, policies, models and datasets |
+| [Parts](wiki/components/README.md) | 29 pages | motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each |
 | [Applications](wiki/applications/README.md) | 9 areas | problems, products, gaps and project ideas, from farming to schools |
 | [Skills](skills/README.md) | 39 skills | steps an agent follows, many of them with tested scripts |
 | [Connections](mcp/README.md) | FreeCAD, KiCad | how to let an agent work in the real program |

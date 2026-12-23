@@ -38,7 +38,7 @@ Newer College, Hilti).
   2503.21293, revised March 2026). TUM RGB-D: the `freiburg1_xyz` sequence answers from
   webshare.cvg.cit.tum.de; data under CC-BY-4.0 and tools under BSD-2-Clause; the group page
   has news from June 2026; RTAB-Map's 2024 paper (arXiv 2403.06341) evaluates on it.
-- **Batch:** both dataset pages go in `learning/` but are SLAM benchmarks, so the perception batch
+- **Batch:** both dataset pages go in `robot-learning/` but are SLAM benchmarks, so the perception batch
   writes them.
 - No section holds only papers. Nothing suspicious, and no prompt-like text, in the README.
 
@@ -46,8 +46,8 @@ Newer College, Hilti).
 
 | Entry | Page | Tier |
 |---|---|---|
-| KITTI Vision Benchmark Suite and KITTI-360 | [KITTI and KITTI-360](../wiki/learning/datasets/kitti.md) | B |
-| TUM CVG Datasets | [TUM RGB-D](../wiki/learning/datasets/tum-rgbd.md) | B |
+| KITTI Vision Benchmark Suite and KITTI-360 | [KITTI and KITTI-360](../wiki/robot-learning/datasets/kitti.md) | B |
+| TUM CVG Datasets | [TUM RGB-D](../wiki/robot-learning/datasets/tum-rgbd.md) | B |
 
 ## Waiting for a page
 

@@ -59,13 +59,13 @@ resources (Linorobot and PythonRobotics), and a reading list worth keeping as in
 
 | Entry | Page | Tier |
 |---|---|---|
-| ROS2 | [ROS 2](../wiki/tools/ros2.md) | A |
-| Gazebo | [Gazebo](../wiki/tools/gazebo.md) | A |
-| V-REP | [CoppeliaSim](../wiki/tools/coppeliasim.md) | B |
-| Webots | [Webots](../wiki/tools/webots.md) | B |
-| Linorobot | [linorobot2](../wiki/software/linorobot2.md) | B |
-| PythonRobotics | [PythonRobotics](../wiki/software/pythonrobotics.md) | B |
-| Drake | [Drake](../wiki/software/drake.md) | A |
+| ROS2 | [ROS 2](../wiki/software/ros2/ros2.md) | A |
+| Gazebo | [Gazebo](../wiki/software/simulation/gazebo.md) | A |
+| V-REP | [CoppeliaSim](../wiki/software/simulation/coppeliasim.md) | B |
+| Webots | [Webots](../wiki/software/simulation/webots.md) | B |
+| Linorobot | [linorobot2](../wiki/software/navigation/linorobot2.md) | B |
+| PythonRobotics | [PythonRobotics](../wiki/software/navigation/pythonrobotics.md) | B |
+| Drake | [Drake](../wiki/software/manipulation/drake.md) | A |
 
 ## Waiting for a page
 

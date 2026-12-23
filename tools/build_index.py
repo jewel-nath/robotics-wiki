@@ -30,6 +30,7 @@ from common import (
     dig,
     load_frontmatter,
     load_yaml,
+    page_slug,
     read_text,
     rel,
     replace_index,
@@ -98,7 +99,7 @@ def by(*keys: str) -> Callable:
 
 
 def name_link(path: Path, data: dict, base: Path) -> str:
-    return f"[{cell(data.get('name') or path.stem)}]({href(path, base)})"
+    return f"[{cell(data.get('name') or page_slug(path))}]({href(path, base)})"
 
 
 def cost_text(cost) -> str:
@@ -176,15 +177,15 @@ def plain_words(slug: str | None) -> str:
 ABBREVIATIONS = {"can", "pwm", "dc", "bldc", "mcu", "gpu", "imu", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio"}
 
 
-def parts_index() -> str:
-    base = ROOT / "wiki" / "parts"
+def components_index() -> str:
+    base = ROOT / "wiki" / "components"
     users: dict[str, list[tuple[str, Path]]] = {}
     for path, d in pages("robots"):
         for slug in strings_in(d.get("stack")):
             users.setdefault(slug, []).append((re.sub(r"\s*\([^)]*\)$", "", str(d.get("name") or path.stem)), path))
     rows: dict[str, list[list[str]]] = {}
-    for path, d in sorted(pages("parts"), key=by("name")):
-        used = ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(users.get(path.stem, [])))
+    for path, d in sorted(pages("components"), key=by("name")):
+        used = ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(users.get(page_slug(path), [])))
         rows.setdefault(str(d.get("category")), []).append(
             [
                 name_link(path, d, base),
@@ -245,7 +246,7 @@ def guides_index() -> str:
 
 
 def ai_design_index() -> str:
-    base = ROOT / "wiki" / "design-with-ai"
+    base = ROOT / "wiki" / "build-with-ai"
     rows = [
         [
             name_link(path, d, base),
@@ -255,7 +256,7 @@ def ai_design_index() -> str:
             cell(d.get("evidence")),
             cell(d.get("last_verified")),
         ]
-        for path, d in sorted(pages("design-with-ai"), key=by("name"))
+        for path, d in sorted(pages("build-with-ai"), key=by("name"))
     ]
     return table(["Job", "Best answer today", "Ways", "Tools", "Evidence", "Verified"], rows)
 
@@ -309,13 +310,13 @@ def front_page() -> str:
     """The wiki's own table of contents, with today's numbers."""
     count = {section: len(pages(section)) for section in WIKI_SECTIONS}
     skills = len(list((ROOT / "skills").glob("*/SKILL.md")))
-    tools = count["tools"] + count["software"] + count["learning"]
+    programs = count["software"] + count["robot-learning"]
     rows = [
         ["[Robots](wiki/robots/README.md)", f"{count['robots']} robots", "what each one is, how it works and moves, what it costs, what to copy from it"],
-        ["[Design with AI](wiki/design-with-ai/README.md)", f"{count['design-with-ai']} jobs", "every way to make a circuit board, a 3D model, a drawing or a simulation with an AI agent, compared, with the steps and the faults to look for"],
+        ["[Design with AI](wiki/build-with-ai/README.md)", f"{count['build-with-ai']} jobs", "every way to make a circuit board, a 3D model, a drawing or a simulation with an AI agent, compared, with the steps and the faults to look for"],
         ["[Guides](wiki/guides/README.md)", f"{count['guides']} guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"],
-        ["[Tools](wiki/tools/README.md), [software](wiki/software/README.md), [learning](wiki/learning/README.md)", f"{tools} pages", "simulators, ROS 2 packages, firmware, libraries, policies, models and datasets"],
-        ["[Parts](wiki/parts/README.md)", f"{count['parts']} pages", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"],
+        ["[Software](wiki/software/README.md), [learning](wiki/robot-learning/README.md)", f"{programs} pages", "simulators, ROS 2 packages, firmware, libraries, policies, models and datasets"],
+        ["[Parts](wiki/components/README.md)", f"{count['components']} pages", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"],
         ["[Applications](wiki/applications/README.md)", f"{count['applications']} areas", "problems, products, gaps and project ideas, from farming to schools"],
         ["[Skills](skills/README.md)", f"{skills} skills", "steps an agent follows, many of them with tested scripts"],
         ["[Connections](mcp/README.md)", "FreeCAD, KiCad", "how to let an agent work in the real program"],
@@ -416,13 +417,12 @@ def notice() -> str:
 SECTIONS: dict[str, Callable[[], str]] = {
     "README.md": front_page,
     "wiki/robots/README.md": robots_index,
-    "wiki/parts/README.md": parts_index,
-    "wiki/tools/README.md": tools_index("tools"),
+    "wiki/components/README.md": components_index,
     "wiki/software/README.md": tools_index("software"),
-    "wiki/learning/README.md": tools_index("learning"),
+    "wiki/robot-learning/README.md": tools_index("robot-learning"),
     "wiki/concepts/README.md": concepts_index,
     "wiki/guides/README.md": guides_index,
-    "wiki/design-with-ai/README.md": ai_design_index,
+    "wiki/build-with-ai/README.md": ai_design_index,
     "wiki/applications/README.md": applications_index,
     "skills/README.md": skills_index,
     "sources/README.md": sources_summary,

@@ -113,11 +113,11 @@ centimetres of an approach, OMPL for the transfer move, both inside an MTC task 
 
 ## Alternatives outside MoveIt's pipelines
 
-- [cuRobo](../../../wiki/software/curobo.md): GPU motion generation from NVIDIA. NVIDIA's **Isaac ROS cuMotion**
+- [cuRobo](../../../wiki/software/manipulation/curobo.md): GPU motion generation from NVIDIA. NVIDIA's **Isaac ROS cuMotion**
   is a separate MoveIt planner plugin (`isaac_ros_cumotion_moveit/CumotionPlanner`): releases 4.0 to 4.3 wrapped
   cuRobo, 4.4 to 4.6 (the Jazzy line) use NVIDIA's own cuMotion library, and 5.0 moved to Lyrical. It needs an
   NVIDIA GPU. The plugin's `package.xml` says Apache-2.0, but it depends on `isaac_ros_cumotion`, which is under
   the NVIDIA Isaac ROS Software License: read it before you ship.
-- [Drake](../../../wiki/software/drake.md): optimization-based planning (trajectory optimization, graphs of convex
+- [Drake](../../../wiki/software/manipulation/drake.md): optimization-based planning (trajectory optimization, graphs of convex
   sets) outside ROS; plan there and send the trajectory to the same `joint_trajectory_controller`.
-- [OMPL](../../../wiki/software/ompl.md) directly, without MoveIt, for research on planners themselves.
+- [OMPL](../../../wiki/software/manipulation/ompl.md) directly, without MoveIt, for research on planners themselves.

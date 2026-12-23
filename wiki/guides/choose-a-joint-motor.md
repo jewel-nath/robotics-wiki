@@ -4,7 +4,7 @@ name: Choose a joint motor
 summary: Which motor to put in the joints of an arm, hand, head or leg - hobby servos, Feetech and Dynamixel bus servos, or Damiao, RobStride and CubeMars CAN motors - by the torque it holds all day, its price, its mass and what happens when the power goes.
 tags: [joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, qdd, can, torque, sizing, arm, hand, leg, brake]
 question: Which motor should turn my robot's joints?
-options: [pwm-servo, feetech-sts3215, robotis-dynamixel-x, damiao-dm-j, odrive-s1]
+options: [pwm-servo, feetech-sts3215, robotis-dynamixel-x, damiao-dm-j, odrive]
 recommendation: "Feetech STS3215 bus servos for arms that lift up to about 300 g; Dynamixel XL330 or XC330 where fingers need force control; Damiao DM-J motors on CAN for one to three kilograms; RobStride 03 or 04 for shoulders, waists and legs that need 20 to 40 N·m all day; hobby servos only for things that carry nothing."
 evidence: researched
 last_verified: 2026-12-23
@@ -18,11 +18,11 @@ For the joints of arms, hands, heads, waists and legs. For wheels see [Choose a 
 
 | The joint must hold all day | Take | About |
 |---|---|---|
-| nothing: ears, eyes, a flag | [hobby PWM servo](../parts/actuators/pwm-servo.md) | $6 to $20 |
-| up to 0.2 N·m, with feeling: a finger, a small head | [Dynamixel XL330 or XC330](../parts/actuators/robotis-dynamixel-x.md) | $27, $103 |
-| up to 1 N·m: a desk arm | [Feetech STS3215](../parts/actuators/feetech-sts3215.md) | $17 to $22 |
+| nothing: ears, eyes, a flag | [hobby PWM servo](../components/motors/pwm-servo.md) | $6 to $20 |
+| up to 0.2 N·m, with feeling: a finger, a small head | [Dynamixel XL330 or XC330](../components/motors/robotis-dynamixel-x.md) | $27, $103 |
+| up to 1 N·m: a desk arm | [Feetech STS3215](../components/motors/feetech-sts3215.md) | $17 to $22 |
 | up to 1.6 N·m, in the same space | Feetech STS3250 | $45 to $63 |
-| 3 to 9 N·m: wrist and elbow of a kilogram-class arm | [Damiao DM-J4310, DM-J4340P](../parts/actuators/damiao-dm-j.md) | $120, $175 |
+| 3 to 9 N·m: wrist and elbow of a kilogram-class arm | [Damiao DM-J4310, DM-J4340P](../components/motors/damiao-dm-j.md) | $120, $175 |
 | 20 N·m: its shoulder | Damiao DM-J8009P or RobStride 03 | $395, $306 |
 | 40 N·m: a waist, a leg | RobStride 04 | $330 |
 
@@ -66,7 +66,7 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
 - **Easy to push back.** Low gearing, 6:1 to 10:1, lets a person move the arm and forgives a knock. High gearing, such as Feetech's 345:1 or
   the 4340's 40:1, holds better and breaks sooner.
 - **Learning from demonstrations** needs the measured angle of every joint, so no hobby servos. The software matters as much:
-  [LeRobot](../learning/frameworks/lerobot.md) knows Feetech and Dynamixel out of the box.
+  [LeRobot](../robot-learning/frameworks/lerobot.md) knows Feetech and Dynamixel out of the box.
 - **Supply.** Six small servos fit a 12 V, 10 A supply. A pair of CAN arms needs a 24 V battery or a strong supply, fuses and thick wire:
   [Size the power and the emergency stop](size-the-power-and-the-emergency-stop.md).
 - **Wiring.** Serial servos and CAN motors are chained, so one cable carries the current of all motors behind it. Feed long chains from
@@ -87,7 +87,7 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
   [Choose a low-cost arm](choose-a-low-cost-arm.md) compares them.
 - **A shoulder is a little too weak:** two servos on one axle, as in [AhaRobot](../robots/aharobot.md), or a spring, before a new kind of motor.
 - **Legs that jump:** peak torque and speed count, not rated torque. Look at the motors of [legged robots](../robots/README.md).
-- **You have a good bare motor:** an [ODrive S1](../parts/drivers/odrive-s1.md) or a moteus turns it into a joint, with work.
+- **You have a good bare motor:** an [ODrive S1](../components/motor-drivers/odrive.md) or a moteus turns it into a joint, with work.
 
 ## Sources
 

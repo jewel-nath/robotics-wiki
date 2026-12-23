@@ -76,9 +76,9 @@ topic.
 
 | Entry | Page | Tier |
 |---|---|---|
-| micro-ROS | [micro-ROS](../wiki/software/micro-ros.md) | A |
-| FreeRTOS | [FreeRTOS](../wiki/software/freertos.md) | A |
-| Zephyr | [Zephyr](../wiki/software/zephyr.md) | A |
+| micro-ROS | [micro-ROS](../wiki/software/firmware/micro-ros.md) | A |
+| FreeRTOS | [FreeRTOS](../wiki/software/firmware/freertos.md) | A |
+| Zephyr | [Zephyr](../wiki/software/firmware/zephyr.md) | A |
 
 ## Waiting for a page
 
@@ -113,7 +113,7 @@ topic.
 | UnQLite | Embeddable NoSQL key-value and document store for applications | 2026-11-02 | BSD-2-Clause |
 | microkvs | Tiny key-value store for configuration on MCU flash | 2025-11-15 | BSD-3-Clause |
 | EasyFlash | Flash storage library for settings and logs, from the FlashDB author | 2025-03-14 | MIT |
-| FCB | Zephyr's flash circular buffer, part of Zephyr (software/zephyr) | — | Apache-2.0 |
+| FCB | Zephyr's flash circular buffer, part of Zephyr (software/firmware/zephyr) | — | Apache-2.0 |
 | nanoPB | Protocol Buffers in C for MCUs, for typed host-to-MCU messages | 2026-11-19 | Zlib |
 | nanoMODBUS | Modbus RTU and TCP for MCUs, e.g. to drive RS-485 grippers | 2026-02-01 | MIT |
 | Adafruit's RadioHead | Packet-radio library (LoRa, nRF24 and more) for Arduino; GPL-2.0 or a paid licence | 2023-05-12 | GPL-2.0 |
@@ -292,7 +292,7 @@ topic.
 | Cranium | Inactive since 2017 | 2026-11-26 |
 | Fido | Inactive since 2017 | 2026-11-26 |
 | caffepresso | Research code for old embedded accelerator boards | 2026-11-26 |
-| Embedded SOD | Inactive since 2023; robot vision runs OpenCV on the robot computer (software/opencv) | 2026-11-26 |
+| Embedded SOD | Inactive since 2023; robot vision runs OpenCV on the robot computer (software/perception/opencv) | 2026-11-26 |
 | QR-Image-embedded | Inactive since 2020 | 2026-11-26 |
 | krypton | Links a copy of a removed project (cesanta/krypton gives 404); inactive since 2015 | 2026-11-26 |
 | poly1305-donna | Inactive since 2016; no licence file | 2026-11-26 |

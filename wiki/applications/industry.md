@@ -96,12 +96,12 @@ in shared buildings are also on [disaster and water](disaster-and-water.md).
 | IoT solar panel cleaner | AIUB (BD) | Soiling | Brush mechanism | Light-sensor trigger | Yes | No figure | unknown |
 | Waterless two-step cleaner | AUST with Murdoch Univ. (BD/AU) | Soiling, up to 50% output loss cited | Fan and wiper | — | — | unknown | unknown |
 | Team Nirban | East West University (BD) | Firefighting contest | Mobile robot | — | — | unknown | unknown; National Robo Carnival 2026 champion ([EWU](https://www.ewubd.edu/achievement-details/team-nirban-east-west-university-robotics-club-crowns-champion-national-robo-carnival-2026)) |
-| [SO-101](../robots/so-101.md) | TheRobotStudio, Hugging Face (open) | Low-cost pick-and-place, imitation learning | 5-DOF arm | [LeRobot](../learning/frameworks/lerobot.md) policies | — | $229.88 a leader-follower pair, 2026 [22] | Apache-2.0 |
-| [LeRobot](../learning/frameworks/lerobot.md) | Hugging Face (open) | Robot learning stack | — | ACT, SmolVLA and others | — | Free | Apache-2.0 |
+| [SO-101](../robots/so-101.md) | TheRobotStudio, Hugging Face (open) | Low-cost pick-and-place, imitation learning | 5-DOF arm | [LeRobot](../robot-learning/frameworks/lerobot.md) policies | — | $229.88 a leader-follower pair, 2026 [22] | Apache-2.0 |
+| [LeRobot](../robot-learning/frameworks/lerobot.md) | Hugging Face (open) | Robot learning stack | — | ACT, SmolVLA and others | — | Free | Apache-2.0 |
 | BCN3D Moveo | BCN3D (ES) | Printable 5-axis arm | Arm | — | — | unknown | MIT hardware, GPL-3.0 software ([GitHub](https://github.com/BCN3D/BCN3D-Moveo)) |
 | SOP study | KUET (BD) | Measured defects and efficiency before and after | — | — | — | — | IEOM paper [1] |
 
-Open projects that earn their own page: BDFD9 (`wiki/learning/`) and BCN3D Moveo (`wiki/robots/`).
+Open projects that earn their own page: BDFD9 (`wiki/robot-learning/`) and BCN3D Moveo (`wiki/robots/`).
 
 ## Competitions
 
@@ -178,7 +178,7 @@ protect workers; the rest automate a task.
 | Falling-load exclusion zone (safety) | Falling iron 35% of yard accidents [6] | — | Camera spots a person under a suspended load | BLE or UWB tags with vibration alerts | ≤ $500 | Gap 2 | Dust, glare, occlusion |
 | Cut-panel inspector lite | 9.96% defects against a 2–3% target [1] | Belt or gantry with a servo reject flap | YOLO trained on BDFD9 [20] | ESP32 counts to a dashboard | ≤ $500 | Cloth Scanner, scaled down [13] | Low-contrast defects such as slub |
 | Fabric-roll 4-point scorer | Manual roll grading | Camera bar and encoder on an existing frame | Fills in the 4-point score automatically | Roll reports to cutting planners | ≤ $500 | Smartex, scaled down | False alarms [21] |
-| Helper-assist picker | Helpers lost the most jobs [11] | [SO-101](../robots/so-101.md) pair, $229.88 [22] | [LeRobot](../learning/frameworks/lerobot.md) imitation learning | Task counter | ≤ $500 | MG400 and Lite 6, scaled down | Hobby-servo repeatability |
+| Helper-assist picker | Helpers lost the most jobs [11] | [SO-101](../robots/so-101.md) pair, $229.88 [22] | [LeRobot](../robot-learning/frameworks/lerobot.md) imitation learning | Task counter | ≤ $500 | MG400 and Lite 6, scaled down | Hobby-servo repeatability |
 | Mini colour sorter | Half of small husking mills closed [23] | Vibratory feeder with an air-jet solenoid | Camera classifier | Yield log | ≤ $500 | Industrial colour sorters | Throughput; jet timing |
 | Line-balancing assistant | Efficiency 67.9% before SOPs [1] | — | Cycle times per operation from activity recognition | Line display | ≤ $500 | Nidle, JaNets | Reads as surveillance: report per operation, never per worker |
 

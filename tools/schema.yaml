@@ -12,13 +12,12 @@ common:
 # Which page types may live in which wiki section.
 sections:
   robots: [robot]
-  parts: [part]
-  tools: [tool]
+  components: [part]
   software: [tool]
-  learning: [tool]
+  robot-learning: [tool]
   concepts: [concept]
   guides: [guide]
-  design-with-ai: [ai-design]
+  build-with-ai: [ai-design]
   applications: [application]
 
 types:
@@ -55,24 +54,33 @@ types:
     required: [scope]
     enums: {}
 
-# A part's folder under wiki/parts/ must match its category.
-part_folders:
-  actuators: actuator
-  mcu: mcu
-  drivers: driver
+# A component's folder under wiki/components/ must match its category.
+component_folders:
+  microcontrollers: mcu
+  computers: compute
+  motors: actuator
+  motor-drivers: driver
   sensors: sensor
-  compute: compute
   power: power
-  materials: material
+  mechanical: material
+
+# A page's group folder under wiki/software/ must match its area.
+software_folders:
+  ros2: [ros2]
+  simulation: [sim]
+  perception: [perception]
+  navigation: [nav]
+  manipulation: [manip, control]
+  firmware: [firmware]
+  design: [cad, pcb]
 
 # Pages not verified for this many days are reported as stale (a warning).
 stale_days:
   default: 365
-  tools: 180
   software: 180
-  learning: 120
+  robot-learning: 120
   applications: 180
-  design-with-ai: 90
+  build-with-ai: 90
 
 source_note:
   required: [type, name, registry, url, commit, read_on]

@@ -56,7 +56,7 @@ sources:
       099fb17, were adapted from its .claude/rules files, renamed, reorganised and rewritten in places.
     history:
       - {date: 2026-11-12, event: registered, note: from NOTICE during the Phase 0 legacy audit}
-      - {date: 2026-11-18, event: re-filed, note: "legacy/commands/ros2.md retired; wiki/tools/ros2.md gives its own CLI reference (Phase 4)"}
+      - {date: 2026-11-18, event: re-filed, note: "legacy/commands/ros2.md retired; wiki/software/ros2/ros2.md gives its own CLI reference (Phase 4)"}
       - {date: 2026-12-23, event: retired, note: "the six old rule files were deleted; skills/ros2-core and the other ROS 2 skills cover them"}
 
   # ---- cad and pcb: MCP servers ----
@@ -110,7 +110,7 @@ sources:
     license: MIT
     pinned: {version: 0.11.16, commit: "1dba9d3"}
     baseline: {as_of: 2026-12-23, commit: "505e299", commit_date: 2026-12-21, release: v0.11.30, stars: 29274, archived: false}
-    used_in: [skills/cad-drawings-and-checks, wiki/design-with-ai/2d-drawings.md, wiki/design-with-ai/3d-models.md, wiki/design-with-ai/simulation.md]
+    used_in: [skills/cad-drawings-and-checks, wiki/build-with-ai/2d-drawing/README.md, wiki/build-with-ai/3d-cad/README.md, wiki/build-with-ai/simulation/README.md]
     benchmark:
     install: uv tool install cad==0.11.16, then turn its telemetry and automatic updates off
     last_checked: 2026-12-23
@@ -207,7 +207,7 @@ sources:
     license: AGPL-3.0
     pinned: {version: 0.21.1, commit: }
     baseline: {as_of: 2026-12-23, commit: "a4ce0d3", commit_date: 2026-12-23, release: v0.21.1, stars: 80, archived: false}
-    used_in: [skills/pcb-kicad-mcp, mcp/copperpour.md, .mcp.example.json, wiki/design-with-ai/circuit-boards.md]
+    used_in: [skills/pcb-kicad-mcp, mcp/copperpour.md, .mcp.example.json, wiki/build-with-ai/pcb-design/README.md]
     benchmark:
     install: one program from its release archive; see mcp/copperpour.md
     last_checked: 2026-12-24
@@ -244,7 +244,7 @@ sources:
     license: MIT
     pinned: {version: 3.0.2, commit: "6b9767e"}
     baseline: {as_of: 2026-12-23, commit: "84dd153", commit_date: 2026-12-20, release: v3.0.3, stars: 2137, archived: false}
-    used_in: [skills/pcb-design-review, wiki/design-with-ai/circuit-boards.md]
+    used_in: [skills/pcb-design-review, wiki/build-with-ai/pcb-design/README.md]
     benchmark:
     install: git clone; nothing to install
     last_checked: 2026-12-23
@@ -279,7 +279,7 @@ sources:
     license: Apache-2.0
     pinned: {version: 4.0.1, commit: }
     baseline: {as_of: 2026-12-23, commit: "f81249d", commit_date: 2026-12-23, release: 4.2.0, stars: 19201, archived: false}
-    used_in: [skills/sim-mujoco, wiki/tools/mujoco.md]
+    used_in: [skills/sim-mujoco, wiki/software/simulation/mujoco.md]
     benchmark:
     install: pip install mujoco
     last_checked: 2026-12-23
@@ -685,7 +685,7 @@ sources:
     license: MIT
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "7d457cc", commit_date: 2026-11-28, release: , stars: 127, archived: false}
-    used_in: [wiki/design-with-ai/circuit-boards.md]
+    used_in: [wiki/build-with-ai/pcb-design/README.md]
     benchmark:
     last_checked: 2026-12-23
     notes: Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controller. Read in full, not run. Its scripts edit KiCad files directly, and its current check reads only the outer copper layers. A candidate source for `pcb-kicad`.
@@ -702,7 +702,7 @@ sources:
     license: Apache-2.0
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "5425a3d", commit_date: 2026-12-22, release: , stars: 1, archived: false}
-    used_in: [wiki/design-with-ai/circuit-boards.md]
+    used_in: [wiki/build-with-ai/pcb-design/README.md]
     benchmark:
     last_checked: 2026-12-23
     notes: A small language for circuit boards, made for AI agents, with a checker proved in Rattle. Two days old when read, x86-64 Linux only, no board manufactured. Read, not run. Look again when it has partial pours and copper keep-outs.
@@ -719,7 +719,7 @@ sources:
     license: Apache-2.0
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "90c4539", commit_date: 2026-12-22, release: , stars: 282, archived: false}
-    used_in: [wiki/design-with-ai/circuit-boards.md]
+    used_in: [wiki/build-with-ai/pcb-design/README.md]
     benchmark:
     last_checked: 2026-12-23
     notes: Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. A pre-release (0.3.0) with an unsigned Windows installer. Documents read, not run. Look again at a stable release.

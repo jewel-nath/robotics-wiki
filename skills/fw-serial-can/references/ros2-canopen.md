@@ -6,7 +6,7 @@ ros2_control with `canopen_ros2_control/RobotSystem`, tried first against simula
 (configuration, CiA 402 driver, ros2_control interface), `canopen_ros2_control`, `canopen_402_driver`,
 `lely_core_libraries` (cogen, CMake macros) and `canopen_tests`. Most packages and lely-core are
 Apache-2.0, but `canopen_402_driver` is LGPL-3.0 by its LICENSE file while its sources carry
-GPL-3.0-or-later headers: read [ros2_canopen](../../../wiki/software/ros2-canopen.md) before shipping.
+GPL-3.0-or-later headers: read [ros2_canopen](../../../wiki/software/firmware/ros2-canopen.md) before shipping.
 
 ## Install
 

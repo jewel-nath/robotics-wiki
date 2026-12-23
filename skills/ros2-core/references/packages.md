@@ -1,7 +1,7 @@
 # Packages and interfaces (Jazzy)
 
 Build files for [ros2-core](../SKILL.md). Build-tool flags and workspace overlays are on the
-[colcon](../../../wiki/tools/colcon.md) page.
+[colcon](../../../wiki/software/ros2/colcon.md) page.
 
 ## Which package type
 

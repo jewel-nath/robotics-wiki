@@ -2,7 +2,7 @@
 
 Part of [arch-robot-architecture](../SKILL.md): which kind and library for mission logic, with one example of
 each. BehaviorTree.CPP itself (ports, node types, v3 to v4, Groot2) is on its
-[wiki page](../../../wiki/software/behaviortree-cpp.md); Nav2's trees are in [nav-nav2](../../nav-nav2/references/behavior-trees.md).
+[wiki page](../../../wiki/software/navigation/behaviortree-cpp.md); Nav2's trees are in [nav-nav2](../../nav-nav2/references/behavior-trees.md).
 
 ## Tree or state machine
 

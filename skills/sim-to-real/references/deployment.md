@@ -194,8 +194,8 @@ ros2 bag record -s mcap -o stand_$(date +%Y%m%d_%H%M%S) \
 
 ## Review
 
-Open the bag in [Foxglove](../../../wiki/tools/foxglove.md) or
-[PlotJuggler](../../../wiki/tools/plotjuggler.md), next to the same plots from simulation:
+Open the bag in [Foxglove](../../../wiki/software/ros2/foxglove.md) or
+[PlotJuggler](../../../wiki/software/ros2/plotjuggler.md), next to the same plots from simulation:
 
 - Commanded target against measured position, per joint: the lag and overshoot should look like
   the sim's. More lag means more latency or a weaker drive PD than modelled.

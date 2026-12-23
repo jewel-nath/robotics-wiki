@@ -78,34 +78,34 @@ projects; its real weight is the software sections, which Phase 4 reads.
 | "Personal Robot 2 (PR2)" | [Willow Garage PR2](../wiki/robots/pr2.md) | B |
 | "kuka youbot" | [KUKA youBot](../wiki/robots/kuka-youbot.md) | B |
 | "fetch robotics" | [Fetch Robotics Fetch and Freight](../wiki/robots/fetch.md) | B |
-| ROS2 (release list) | [ROS 2](../wiki/tools/ros2.md) | A |
-| "Bridge for Non-ROS Programs(JSON API)" (rosbridge_suite) | [rosbridge_suite](../wiki/software/rosbridge-suite.md) | B |
-| "ros_control" | [ros2_control](../wiki/software/ros2-control.md) | A |
-| Gazebo (release list) | [Gazebo](../wiki/tools/gazebo.md) | A |
-| "AprilTag" | [AprilTag](../wiki/software/apriltag.md) | B |
-| "YOLOv3" | [YOLO](../wiki/learning/models/yolo.md) | B |
-| Feature Matching (OpenCV feature2d tutorials) | [OpenCV](../wiki/software/opencv.md) | A |
-| "VINS-Fusion" | [VINS-Fusion](../wiki/software/vins-fusion.md) | B |
-| "robot_localization" | [robot_localization](../wiki/software/robot-localization.md) | A |
-| GTSAM | [GTSAM](../wiki/software/gtsam.md) | A |
-| "Cartographer" | [Cartographer](../wiki/software/cartographer.md) | B |
-| "ORB-SLAM3" | [ORB-SLAM3](../wiki/software/orb-slam3.md) | B |
-| "RTAB-Map" | [RTAB-Map](../wiki/software/rtab-map.md) | A |
-| "LIO-SAM" | [LIO-SAM](../wiki/software/lio-sam.md) | B |
-| "Octomap" | [OctoMap](../wiki/software/octomap.md) | B |
-| "KITTI" | [KITTI and KITTI-360](../wiki/learning/datasets/kitti.md) | B |
-| "TUM RGB-D SLAM Benchmark & Dataset" | [TUM RGB-D](../wiki/learning/datasets/tum-rgbd.md) | B |
-| ROS Navigation Stack (move_base architecture) | [Nav2](../wiki/software/nav2.md) | A |
-| ROS Moveit (move_group architecture) | [MoveIt 2](../wiki/software/moveit2.md) | A |
-| "Open Motion Planning Library (OMPL)" | [OMPL](../wiki/software/ompl.md) | A |
+| ROS2 (release list) | [ROS 2](../wiki/software/ros2/ros2.md) | A |
+| "Bridge for Non-ROS Programs(JSON API)" (rosbridge_suite) | [rosbridge_suite](../wiki/software/ros2/rosbridge-suite.md) | B |
+| "ros_control" | [ros2_control](../wiki/software/manipulation/ros2-control.md) | A |
+| Gazebo (release list) | [Gazebo](../wiki/software/simulation/gazebo.md) | A |
+| "AprilTag" | [AprilTag](../wiki/software/perception/apriltag.md) | B |
+| "YOLOv3" | [YOLO](../wiki/robot-learning/models/yolo.md) | B |
+| Feature Matching (OpenCV feature2d tutorials) | [OpenCV](../wiki/software/perception/opencv.md) | A |
+| "VINS-Fusion" | [VINS-Fusion](../wiki/software/perception/vins-fusion.md) | B |
+| "robot_localization" | [robot_localization](../wiki/software/perception/robot-localization.md) | A |
+| GTSAM | [GTSAM](../wiki/software/perception/gtsam.md) | A |
+| "Cartographer" | [Cartographer](../wiki/software/perception/cartographer.md) | B |
+| "ORB-SLAM3" | [ORB-SLAM3](../wiki/software/perception/orb-slam3.md) | B |
+| "RTAB-Map" | [RTAB-Map](../wiki/software/perception/rtab-map.md) | A |
+| "LIO-SAM" | [LIO-SAM](../wiki/software/perception/lio-sam.md) | B |
+| "Octomap" | [OctoMap](../wiki/software/perception/octomap.md) | B |
+| "KITTI" | [KITTI and KITTI-360](../wiki/robot-learning/datasets/kitti.md) | B |
+| "TUM RGB-D SLAM Benchmark & Dataset" | [TUM RGB-D](../wiki/robot-learning/datasets/tum-rgbd.md) | B |
+| ROS Navigation Stack (move_base architecture) | [Nav2](../wiki/software/navigation/nav2.md) | A |
+| ROS Moveit (move_group architecture) | [MoveIt 2](../wiki/software/manipulation/moveit2.md) | A |
+| "Open Motion Planning Library (OMPL)" | [OMPL](../wiki/software/manipulation/ompl.md) | A |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| Processing Unit (SBC/IPC): Raspberry Pi | parts/compute/raspberry-pi | A | sensors | The most common robot computer in the Atlas: 13 robots, from TurtleBot3 to Pupper v3 |
-| Processing Unit (SBC/IPC): NVIDIA Jetson TX1, TX2, Nano, Xavier | parts/compute/nvidia-jetson-orin | A | sensors | The onboard GPU computer of 9 Atlas robots, six on Orin modules; the list names older generations |
-| RGB-D Camera: Intel RealSense D455, D435, D435i, D415 | parts/sensors/intel-realsense-d400 | A | sensors | The depth camera of 9 Atlas robots; realsense-ros, its ROS 2 driver, goes on this page |
+| Processing Unit (SBC/IPC): Raspberry Pi | components/computers/raspberry-pi | A | sensors | The most common robot computer in the Atlas: 13 robots, from TurtleBot3 to Pupper v3 |
+| Processing Unit (SBC/IPC): NVIDIA Jetson TX1, TX2, Nano, Xavier | components/computers/nvidia-jetson-orin | A | sensors | The onboard GPU computer of 9 Atlas robots, six on Orin modules; the list names older generations |
+| RGB-D Camera: Intel RealSense D455, D435, D435i, D415 | components/sensors/intel-realsense-d400 | A | sensors | The depth camera of 9 Atlas robots; realsense-ros, its ROS 2 driver, goes on this page |
 | Ceres Solver Library | software/ceres-solver | B | control | Nonlinear least squares for calibration and system identification; the solver inside VINS-Fusion, Cartographer and SLAM Toolbox |
 
 ## Index only

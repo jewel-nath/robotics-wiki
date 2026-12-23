@@ -106,7 +106,7 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 
 ## `type: ai-design`
 
-One page per job in [wiki/design-with-ai/](../wiki/design-with-ai/): every way to do that job with an AI agent, what
+One page per job in [wiki/build-with-ai/](../wiki/build-with-ai/): every way to do that job with an AI agent, what
 each has shown, which is better for whom, the steps and the faults to look for.
 
 | Field | Values |

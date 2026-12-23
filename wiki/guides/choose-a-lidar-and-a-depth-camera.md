@@ -18,13 +18,13 @@ For wheeled robots, arms and small humanoids indoors. A robot that never leaves 
 
 | Job | Take | Price |
 |---|---|---|
-| Map a flat and drive in it | [RPLIDAR C1](../parts/sensors/slamtec-rplidar.md) | $80 |
-| The same on a robot of a kilogram | [LDROBOT LD19](../parts/sensors/ldrobot-ld19.md) | $96 |
+| Map a flat and drive in it | [RPLIDAR C1](../components/sensors/slamtec-rplidar.md) | $80 |
+| The same on a robot of a kilogram | [LDROBOT LD19](../components/sensors/ldrobot-ld19.md) | $96 |
 | Halls, long corridors, sunny rooms | RPLIDAR S2, 30 m and good to 80,000 lux [1] | $399 |
-| Not to hit tables, bags and cables | a depth camera at the front: [Gemini 335](../parts/sensors/orbbec-gemini-330.md) or [RealSense D435i](../parts/sensors/realsense-d400.md) | $264, $399 |
-| Pick things up, camera on the wrist | [RealSense D405](../parts/sensors/realsense-d400.md), or a cheap wide USB camera if a learned policy does the work | $325 |
-| Remote control in a headset | [ZED Mini](../parts/sensors/stereolabs-zed.md), with an NVIDIA computer | $399 |
-| See the whole room in 3D | [Livox Mid-360](../parts/sensors/livox-mid-360.md), 200,000 points a second [4] | $979 |
+| Not to hit tables, bags and cables | a depth camera at the front: [Gemini 335](../components/sensors/orbbec-gemini-330.md) or [RealSense D435i](../components/sensors/realsense-d400.md) | $264, $399 |
+| Pick things up, camera on the wrist | [RealSense D405](../components/sensors/realsense-d400.md), or a cheap wide USB camera if a learned policy does the work | $325 |
+| Remote control in a headset | [ZED Mini](../components/sensors/stereolabs-zed.md), with an NVIDIA computer | $399 |
+| See the whole room in 3D | [Livox Mid-360](../components/sensors/livox-mid-360.md), 200,000 points a second [4] | $979 |
 
 **The usual pair costs about $350 to $480:** a C1 for the map, a depth camera for what the C1 misses.
 
@@ -75,7 +75,7 @@ Figures and their sources are on the cameras' pages; the makers state them, and 
 
 ## Traps
 
-- **Many robots mount a depth camera and never give it to the obstacle map.** Add it to [Nav2's](../software/nav2.md) cost map, and test with
+- **Many robots mount a depth camera and never give it to the obstacle map.** Add it to [Nav2's](../software/navigation/nav2.md) cost map, and test with
   a chair, a table and a bag.
 - **Glass doors, mirrors and black furniture** fool all of them. Draw glass walls into the map by hand.
 - **USB runs out.** Two depth cameras and two wrist cameras need two separate USB controllers. Look at the board's plan, not at the
@@ -84,7 +84,7 @@ Figures and their sources are on the cameras' pages; the makers state them, and 
 
 ## When the answer changes
 
-- **No lidar at all:** a depth or stereo camera with [RTAB-Map](../software/rtab-map.md) maps a flat, with more care and a stronger
+- **No lidar at all:** a depth or stereo camera with [RTAB-Map](../software/perception/rtab-map.md) maps a flat, with more care and a stronger
   computer.
 - **Legs, stairs, outdoors:** a 3D lidar with its IMU: [Choose a SLAM system](choose-a-slam-system.md).
 - **People around it:** none of these is a safety sensor. A machine that can hurt somebody needs a certified safety lidar, which costs more

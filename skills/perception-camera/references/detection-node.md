@@ -8,12 +8,12 @@ adapter shown uses Ultralytics, whose licence is the first thing to check.
 
 | Model | Code and weights licence | Wiki |
 |---|---|---|
-| Ultralytics `ultralytics` package and its YOLO models | AGPL-3.0, or a paid Ultralytics Enterprise licence | [YOLO](../../../wiki/learning/models/yolo.md) |
-| YOLOX (Megvii) | Apache-2.0 | [YOLO](../../../wiki/learning/models/yolo.md) |
-| Segment Anything (SAM) and SAM 2 | Apache-2.0 | [Segment Anything](../../../wiki/learning/models/segment-anything.md) |
-| SAM 3 | Meta's own SAM License | [Segment Anything](../../../wiki/learning/models/segment-anything.md) |
-| Grounding DINO (open-vocabulary boxes from text) | Apache-2.0 | [Grounding DINO](../../../wiki/learning/models/grounding-dino.md) |
-| FoundationPose (6D object pose) | NVIDIA Source Code License: research or evaluation only | [FoundationPose](../../../wiki/learning/models/foundationpose.md) |
+| Ultralytics `ultralytics` package and its YOLO models | AGPL-3.0, or a paid Ultralytics Enterprise licence | [YOLO](../../../wiki/robot-learning/models/yolo.md) |
+| YOLOX (Megvii) | Apache-2.0 | [YOLO](../../../wiki/robot-learning/models/yolo.md) |
+| Segment Anything (SAM) and SAM 2 | Apache-2.0 | [Segment Anything](../../../wiki/robot-learning/models/segment-anything.md) |
+| SAM 3 | Meta's own SAM License | [Segment Anything](../../../wiki/robot-learning/models/segment-anything.md) |
+| Grounding DINO (open-vocabulary boxes from text) | Apache-2.0 | [Grounding DINO](../../../wiki/robot-learning/models/grounding-dino.md) |
+| FoundationPose (6D object pose) | NVIDIA Source Code License: research or evaluation only | [FoundationPose](../../../wiki/robot-learning/models/foundationpose.md) |
 
 - AGPL-3.0 reaches the code you combine with it: shipping the robot software, or offering it to
   users over a network, means offering its source under the same licence, unless you hold the

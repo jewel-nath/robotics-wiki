@@ -4,7 +4,7 @@ name: Choose a robot computer
 summary: What should think on the robot and what on a PC beside it - a microcontroller alone, a Raspberry Pi 5, a Jetson, a mini PC - decided by the software that must run on board, memory, power and the prices of late 2026.
 tags: [robot-computer, raspberry-pi, jetson, orin-nano, orin-nx, agx-thor, mini-pc, esp32, on-board, off-board, ros2, nav2, policy-inference, memory, power]
 question: Which computer should my robot carry?
-options: [raspberry-pi-5, nvidia-jetson-orin, espressif-esp32-s3]
+options: [raspberry-pi, nvidia-jetson-orin, espressif-esp32-s3]
 recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A Jetson only when a network must run on board: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
 evidence: researched
 last_verified: 2026-12-23
@@ -19,11 +19,11 @@ care.
 
 | What runs on the robot | Take | Price | Draws |
 |---|---|---|---|
-| Motors, sensors, a link to a PC | [ESP32-S3](../parts/mcu/espressif-esp32-s3.md) with [micro-ROS](../software/micro-ros.md), no computer | $20 | under 1 W |
-| Servo arms and cameras for LeRobot; the policy runs on a PC | [Raspberry Pi 5](../parts/compute/raspberry-pi-5.md), 4 GB | $110 | 4 W alone, up to 25 W with its USB devices [3] |
+| Motors, sensors, a link to a PC | [ESP32-S3](../components/microcontrollers/espressif-esp32-s3.md) with [micro-ROS](../software/firmware/micro-ros.md), no computer | $20 | under 1 W |
+| Servo arms and cameras for LeRobot; the policy runs on a PC | [Raspberry Pi 5](../components/computers/raspberry-pi.md), 4 GB | $110 | 4 W alone, up to 25 W with its USB devices [3] |
 | ROS 2 with a 2D lidar, SLAM and Nav2 | Raspberry Pi 5, 8 GB | $175 | the same |
 | The same with a depth camera, MoveIt and logging | a mini PC with an Intel or AMD chip | not compared here | 15 to 60 W |
-| One network on board: a ZED camera, a detector, ACT | [Jetson Orin Nano Super](../parts/compute/nvidia-jetson-orin.md) | $399 [1] | 7 to 25 W |
+| One network on board: a ZED camera, a detector, ACT | [Jetson Orin Nano Super](../components/computers/nvidia-jetson-orin.md) | $399 [1] | 7 to 25 W |
 | Several at once: visual SLAM, Nav2, a depth network, a small policy | Jetson Orin NX 16 GB, in a ready box | $1,449 to $1,599 [2] | 10 to 40 W |
 | A vision-language policy on board | Jetson AGX Orin 64 GB or Thor | $3,499, $5,499 [1] | 15 to 130 W |
 

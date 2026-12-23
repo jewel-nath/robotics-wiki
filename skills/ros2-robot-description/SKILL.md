@@ -168,9 +168,9 @@ Before reporting the description done:
   [sensors-control-display.md](references/sensors-control-display.md),
   [inertials.md](references/inertials.md), [frames.md](references/frames.md),
   [simulators.md](references/simulators.md).
-- Wiki: [URDF](../../wiki/software/urdf.md), [tf2](../../wiki/software/tf2.md),
-  [ros2_control](../../wiki/software/ros2-control.md), [ROS 2](../../wiki/tools/ros2.md),
-  [Foxglove](../../wiki/tools/foxglove.md).
+- Wiki: [URDF](../../wiki/software/ros2/urdf.md), [tf2](../../wiki/software/ros2/tf2.md),
+  [ros2_control](../../wiki/software/manipulation/ros2-control.md), [ROS 2](../../wiki/software/ros2/ros2.md),
+  [Foxglove](../../wiki/software/ros2/foxglove.md).
 - Skills: [ros2-control](../ros2-control/SKILL.md), [ros2-core](../ros2-core/SKILL.md),
   [ros2-web-bridge](../ros2-web-bridge/SKILL.md), [sim-gazebo](../sim-gazebo/SKILL.md),
   [manip-moveit2](../manip-moveit2/SKILL.md), [sim-mujoco](../sim-mujoco/SKILL.md),

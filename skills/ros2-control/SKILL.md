@@ -188,9 +188,9 @@ commands as step 4. The Gazebo side as a whole comes in a later simulation skill
 
 ## Related
 
-- Wiki: [ros2_control](../../wiki/software/ros2-control.md), [URDF](../../wiki/software/urdf.md),
-  [tf2](../../wiki/software/tf2.md), [ROS 2](../../wiki/tools/ros2.md),
-  [PlotJuggler](../../wiki/tools/plotjuggler.md) for plotting joint states.
+- Wiki: [ros2_control](../../wiki/software/manipulation/ros2-control.md), [URDF](../../wiki/software/ros2/urdf.md),
+  [tf2](../../wiki/software/ros2/tf2.md), [ROS 2](../../wiki/software/ros2/ros2.md),
+  [PlotJuggler](../../wiki/software/ros2/plotjuggler.md) for plotting joint states.
 - Skills: [ros2-core](../ros2-core/SKILL.md),
   [ros2-robot-description](../ros2-robot-description/SKILL.md),
   [ros2-web-bridge](../ros2-web-bridge/SKILL.md), [ops-docker-ci](../ops-docker-ci/SKILL.md).

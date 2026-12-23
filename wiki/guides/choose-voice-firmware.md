@@ -18,11 +18,11 @@ For builders of a small robot, toy or gadget with a microphone, a speaker and an
 
 ## Short answer
 
-- **A demo, or a robot for yourself:** [xiaozhi-esp32](../software/xiaozhi-esp32.md) on a board it supports. It talks
+- **A demo, or a robot for yourself:** [xiaozhi-esp32](../software/firmware/xiaozhi-esp32.md) on a board it supports. It talks
   the same day [1].
 - **The voice must not leave the house:** ESPHome on the device and Home Assistant on a computer beside it [2][3].
 - **A product that is more than a conversation,** such as a timer, a remote or a robot with its own face: your own
-  firmware on [ESP-IDF](../software/esp-idf.md), with Espressif's ready parts for sound, codec, link and updates. Let
+  firmware on [ESP-IDF](../software/firmware/esp-idf.md), with Espressif's ready parts for sound, codec, link and updates. Let
   the user hold a button to talk.
 - **Fork xiaozhi only if people must talk over the device, hands-free, in version one.** That is what it has solved and
   you have not.
@@ -32,7 +32,7 @@ For builders of a small robot, toy or gadget with a microphone, a speaker and an
 
 - **Hold a button, or just speak?** With a button the speaker is silent while the user talks, so no echo cancellation
   and no wake word are needed. Hands-free needs both, an ESP32-S3, -P4 or -S31, and a second look at the echo: even good
-  boards [interrupt themselves](../software/xiaozhi-esp32.md#traps).
+  boards [interrupt themselves](../software/firmware/xiaozhi-esp32.md#traps).
 - **Where the thinking runs.** On the chip only small things fit: a wake word, and up to 300 fixed commands in Chinese
   or English [4]. Everything else runs on a computer in the house or in a cloud.
 - **How much of the screen is yours.** Voice firmwares are built around a conversation. Cards, timers and games of your
@@ -44,7 +44,7 @@ For builders of a small robot, toy or gadget with a microphone, a speaker and an
 
 | Option | Cost | Strengths | Limits | Best when |
 |---|---|---|---|---|
-| [xiaozhi-esp32](../software/xiaozhi-esp32.md) as it is | free for personal users [1] | 171 ready builds, wake word, echo cancellation, a face, tools for the model | your users' voices go to its maker's server; commercial use is another matter | demo, workshop, private robot |
+| [xiaozhi-esp32](../software/firmware/xiaozhi-esp32.md) as it is | free for personal users [1] | 171 ready builds, wake word, echo cancellation, a face, tools for the model | your users' voices go to its maker's server; commercial use is another matter | demo, workshop, private robot |
 | The same with your own server | your computer and your speech and model bills | you choose the voices and the model, even local ones | the best-known server says itself that it is not ready for production [5] | learning, a closed group |
 | A fork of it | see below | hands-free from the start | you carry 171 builds you do not need, and follow a release a month | hands-free in version one |
 | [ElatoAI](https://github.com/akdeb/ElatoAI) | free, MIT; speech services billed [6] | Arduino or PlatformIO; OpenAI, Gemini, Grok, ElevenLabs and more; runs without PSRAM; server on Deno, FastAPI or Cloudflare | 2 to 3 s to start; the device does not notice when you interrupt [6] | Arduino people, a toy with one voice service |
@@ -90,10 +90,10 @@ changes for years.
 
 ## Bangla, Hindi and Arabic on the screen
 
-**[LVGL](../software/lvgl.md), the usual screen library for these chips, cannot yet draw Bangla or Hindi properly,**
+**[LVGL](../software/firmware/lvgl.md), the usual screen library for these chips, cannot yet draw Bangla or Hindi properly,**
 even though its README lists Hindi. It takes letter by letter, while these scripts join letters into new shapes. A
 change that added this was closed in November 2026 without being merged; the makers plan an interface of their own for
-version 10 [8]. Arabic and Persian work once two [settings](../software/lvgl.md#traps) are on. Until then:
+version 10 [8]. Arabic and Persian work once two [settings](../software/firmware/lvgl.md#traps) are on. Until then:
 
 - **Fixed phrases:** draw them on a computer when you build, and store them as pictures.
 - **Text that changes,** such as a name or a task: let the server draw it as a small picture and send that. A browser or

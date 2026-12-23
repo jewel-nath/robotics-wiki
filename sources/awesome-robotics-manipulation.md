@@ -58,34 +58,34 @@ X-Embodiment, DROID) and the simulators and benchmarks (robosuite, ManiSkill, Is
 
 | Entry | Page | Tier |
 |---|---|---|
-| GENESIS | [Genesis](../wiki/tools/genesis.md) | B |
-| Contact-GraspNet | [Contact-GraspNet](../wiki/learning/models/contact-graspnet.md) | B |
-| GraspNet-1Billion | [GraspNet-1Billion](../wiki/learning/datasets/graspnet-1billion.md) | B |
-| GR00T N1 | [Isaac GR00T](../wiki/learning/models/gr00t.md) | A |
-| Octo | [Octo](../wiki/learning/models/octo.md) | B |
-| RT-1 | [RT-1 (Robotics Transformer 1)](../wiki/learning/models/rt-1.md) | B |
-| π0 | [π0 family (openpi - π0, π0-FAST, π0.5)](../wiki/learning/models/pi0.md) | A |
-| OpenVLA | [OpenVLA (and OpenVLA-OFT)](../wiki/learning/models/openvla.md) | B |
-| RT-2 | [RT-2 (Robotics Transformer 2)](../wiki/learning/models/rt-2.md) | B |
-| SmolVLA | [SmolVLA](../wiki/learning/models/smolvla.md) | B |
-| ACT | [ACT (Action Chunking with Transformers)](../wiki/learning/policies/act.md) | A |
-| RDT-1B | [RDT (RDT-1B and RDT2)](../wiki/learning/models/rdt.md) | B |
-| Diffusion Policy | [Diffusion Policy](../wiki/learning/policies/diffusion-policy.md) | A |
-| ManiSkill | [ManiSkill](../wiki/learning/frameworks/maniskill.md) | A |
-| SIMPLER | [SimplerEnv (SIMPLER)](../wiki/learning/benchmarks/simpler-env.md) | B |
-| LIBERO | [LIBERO](../wiki/learning/benchmarks/libero.md) | B |
-| Robomimic | [robomimic](../wiki/learning/frameworks/robomimic.md) | B |
-| RLBench | [RLBench](../wiki/learning/benchmarks/rlbench.md) | B |
-| Isaac Lab | [Isaac Lab](../wiki/learning/frameworks/isaac-lab.md) | A |
-| RoboCasa | [RoboCasa (RoboCasa365)](../wiki/learning/benchmarks/robocasa.md) | B |
-| robosuite | [robosuite](../wiki/learning/frameworks/robosuite.md) | A |
-| DROID | [DROID](../wiki/learning/datasets/droid.md) | A |
-| Open X-Embodiment | [Open X-Embodiment](../wiki/learning/datasets/open-x-embodiment.md) | A |
-| BridgeData V2 | [BridgeData V2](../wiki/learning/datasets/bridgedata-v2.md) | B |
-| Robot Learning: A Tutorial (code: LeRobot) | [LeRobot](../wiki/learning/frameworks/lerobot.md) | A |
-| ManiSkill2 | [ManiSkill](../wiki/learning/frameworks/maniskill.md) | A |
-| CALVIN | [CALVIN](../wiki/learning/benchmarks/calvin.md) | B |
-| BEHAVIOR-1K | [BEHAVIOR-1K (with OmniGibson)](../wiki/learning/benchmarks/behavior-1k.md) | B |
+| GENESIS | [Genesis](../wiki/software/simulation/genesis.md) | B |
+| Contact-GraspNet | [Contact-GraspNet](../wiki/robot-learning/models/contact-graspnet.md) | B |
+| GraspNet-1Billion | [GraspNet-1Billion](../wiki/robot-learning/datasets/graspnet-1billion.md) | B |
+| GR00T N1 | [Isaac GR00T](../wiki/robot-learning/models/gr00t.md) | A |
+| Octo | [Octo](../wiki/robot-learning/models/octo.md) | B |
+| RT-1 | [RT-1 (Robotics Transformer 1)](../wiki/robot-learning/models/rt-1.md) | B |
+| π0 | [π0 family (openpi - π0, π0-FAST, π0.5)](../wiki/robot-learning/models/pi0.md) | A |
+| OpenVLA | [OpenVLA (and OpenVLA-OFT)](../wiki/robot-learning/models/openvla.md) | B |
+| RT-2 | [RT-2 (Robotics Transformer 2)](../wiki/robot-learning/models/rt-2.md) | B |
+| SmolVLA | [SmolVLA](../wiki/robot-learning/models/smolvla.md) | B |
+| ACT | [ACT (Action Chunking with Transformers)](../wiki/robot-learning/policies/act.md) | A |
+| RDT-1B | [RDT (RDT-1B and RDT2)](../wiki/robot-learning/models/rdt.md) | B |
+| Diffusion Policy | [Diffusion Policy](../wiki/robot-learning/policies/diffusion-policy.md) | A |
+| ManiSkill | [ManiSkill](../wiki/robot-learning/frameworks/maniskill.md) | A |
+| SIMPLER | [SimplerEnv (SIMPLER)](../wiki/robot-learning/benchmarks/simpler-env.md) | B |
+| LIBERO | [LIBERO](../wiki/robot-learning/benchmarks/libero.md) | B |
+| Robomimic | [robomimic](../wiki/robot-learning/frameworks/robomimic.md) | B |
+| RLBench | [RLBench](../wiki/robot-learning/benchmarks/rlbench.md) | B |
+| Isaac Lab | [Isaac Lab](../wiki/robot-learning/frameworks/isaac-lab.md) | A |
+| RoboCasa | [RoboCasa (RoboCasa365)](../wiki/robot-learning/benchmarks/robocasa.md) | B |
+| robosuite | [robosuite](../wiki/robot-learning/frameworks/robosuite.md) | A |
+| DROID | [DROID](../wiki/robot-learning/datasets/droid.md) | A |
+| Open X-Embodiment | [Open X-Embodiment](../wiki/robot-learning/datasets/open-x-embodiment.md) | A |
+| BridgeData V2 | [BridgeData V2](../wiki/robot-learning/datasets/bridgedata-v2.md) | B |
+| Robot Learning: A Tutorial (code: LeRobot) | [LeRobot](../wiki/robot-learning/frameworks/lerobot.md) | A |
+| ManiSkill2 | [ManiSkill](../wiki/robot-learning/frameworks/maniskill.md) | A |
+| CALVIN | [CALVIN](../wiki/robot-learning/benchmarks/calvin.md) | B |
+| BEHAVIOR-1K | [BEHAVIOR-1K (with OmniGibson)](../wiki/robot-learning/benchmarks/behavior-1k.md) | B |
 
 ## Waiting for a page
 

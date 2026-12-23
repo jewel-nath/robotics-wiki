@@ -12,7 +12,7 @@ year: 2025
 license: {hardware: "GPL-3.0 with added terms that forbid commercial use", software: "GPL-3.0 with added terms that forbid commercial use", docs: }
 links: {repo: "https://github.com/hilookas/astra_ws", docs: "https://aharobot.readthedocs.io/en/latest/get_parts.html", cad: "https://github.com/hilookas/Astra_Hardwares", paper: "https://arxiv.org/abs/2503.10070", site: "https://aha-robot.github.io"}
 specs: {arms: 2, dof: 16, payload_kg: 1.5, reach_mm: 750, mass_kg: 51, size_mm: "550 x 500 x 1550", speed_mps: , runtime_h: 4}
-stack: {actuators: [feetech-sts3215, hoverboard-hub-motor, odrive-s1, "Feetech STS3215 servos, two on each arm joint; two steppers on the belt slides; two hub motors on an ODrive 3.6"], mcu: "five ESP32 boards; an ESP32-S3 in the lift firmware", compute: "Mini-ITX PC with an RTX 4060 as tested", sensors: ["camera on a pan-tilt head", "2 wrist cameras", "photoelectric switch at the bottom of each rail"], sim_models: ["URDF (Astra_Hardwares)"], ros2: official}
+stack: {actuators: [feetech-sts3215, hoverboard-hub-motor, odrive, "Feetech STS3215 servos, two on each arm joint; two steppers on the belt slides; two hub motors on an ODrive 3.6"], mcu: "five ESP32 boards; an ESP32-S3 in the lift firmware", compute: "Mini-ITX PC with an RTX 4060 as tested", sensors: ["camera on a pan-tilt head", "2 wrist cameras", "photoelectric switch at the bottom of each rail"], sim_models: ["URDF (Astra_Hardwares)"], ros2: official}
 cost: {type: bom, usd: 1000, as_of: 2026-05-05, source: "https://arxiv.org/abs/2503.10070"}
 build: {difficulty: 4, hours: , print_hours: }
 maturity: {last_commit: 2026-10-12, stars: 26, active: true}
@@ -63,7 +63,7 @@ counterweight. Five ESP32 boards run arms, head and lifts under ROS 2 Humble, wi
 and an emergency stop switch [1]. The MoveIt setup in the workspace is marked as deprecated [4].
 
 **Teleoperation.** A $50 kit replaces leader arms: a webcam reads two hand-held blocks, each with 26
-[AprilTag](../software/apriltag.md) faces, and four foot pedals run base, lift and grippers [1]. Against a
+[AprilTag](../software/perception/apriltag.md) faces, and four foot pedals run base, lift and grippers [1]. Against a
 6-faced block, the tracking error fell from 5.4° to 1.1° and from 9.9 mm to 2.1 mm. The authors report
 work 30% faster than with a SpaceMouse or a leader arm, and policies that succeed about as often as those
 trained with a Meta Quest Pro (73% against 70%, three tasks) [1].

@@ -20,37 +20,37 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
 
 ## Short answer
 
-- **One task, your own demonstrations:** [ACT](../learning/policies/act.md) in
-  [LeRobot](../learning/frameworks/lerobot.md), about 50 episodes, 2 to 6 GB of VRAM; for demos
-  that solve it in several ways, [Diffusion Policy](../learning/policies/diffusion-policy.md),
+- **One task, your own demonstrations:** [ACT](../robot-learning/policies/act.md) in
+  [LeRobot](../robot-learning/frameworks/lerobot.md), about 50 episodes, 2 to 6 GB of VRAM; for demos
+  that solve it in several ways, [Diffusion Policy](../robot-learning/policies/diffusion-policy.md),
   8 to 14 GB [1].
-- **Several tasks named in language, one consumer GPU:** [SmolVLA](../learning/models/smolvla.md)
+- **Several tasks named in language, one consumer GPU:** [SmolVLA](../robot-learning/models/smolvla.md)
   (450M, code and weights Apache-2.0), fine-tuned on about 50 episodes in 10 to 16 GB [1][4].
 - **Harder tasks, a 40 GB-class training GPU, a cobot, bimanual arm or humanoid:** pi0.5
-  ([π0 family](../learning/models/pi0.md)) in LeRobot or openpi, or
-  [GR00T N1.7](../learning/models/gr00t.md); read their weight terms first [3][4][6].
+  ([π0 family](../robot-learning/models/pi0.md)) in LeRobot or openpi, or
+  [GR00T N1.7](../robot-learning/models/gr00t.md); read their weight terms first [3][4][6].
 - **Locomotion, balance, in-hand reorientation:** RL in
-  [Isaac Lab](../learning/frameworks/isaac-lab.md) with RSL-RL PPO, then
+  [Isaac Lab](../robot-learning/frameworks/isaac-lab.md) with RSL-RL PPO, then
   [sim-to-real](../../skills/sim-to-real/SKILL.md) [8].
-- **History, not options:** [RT-1](../learning/models/rt-1.md) is archived,
-  [RT-2](../learning/models/rt-2.md) never released, [Octo](../learning/models/octo.md)
-  unmaintained; [OpenVLA](../learning/models/openvla.md) and [RDT](../learning/models/rdt.md) are
+- **History, not options:** [RT-1](../robot-learning/models/rt-1.md) is archived,
+  [RT-2](../robot-learning/models/rt-2.md) never released, [Octo](../robot-learning/models/octo.md)
+  unmaintained; [OpenVLA](../robot-learning/models/openvla.md) and [RDT](../robot-learning/models/rdt.md) are
   quiet research code, for reproducing papers.
 
 ## What decides it
 
 - **One task or many, imitation or RL.** ACT, Diffusion Policy and
-  [DP3](../learning/policies/3d-diffusion-policy.md) learn one task and take no text; a VLA
+  [DP3](../robot-learning/policies/3d-diffusion-policy.md) learn one task and take no text; a VLA
   follows instructions across tasks, for a bigger GPU. Imitate what a person can teleoperate. Use
   RL, given a good simulator model, for what nobody can demonstrate: Isaac Lab ships velocity
   tasks for G1, H1, Go2, ANYmal-D and Cassie, and cube reorientation with Allegro and Shadow
   hands [8]. For contact-rich arm tasks, imitate first, then add human corrections
   (`--strategy.type=dagger`) or HIL-SERL ([skill](../../skills/learn-robot-learning/SKILL.md)).
 - **The robot.** LeRobot drives the SO-101, Koch, LeKiwi, OMX, Reachy 2 and Unitree G1 itself
-  ([LeRobot](../learning/frameworks/lerobot.md)). openpi's base models know PI's mix (ALOHA,
+  ([LeRobot](../robot-learning/frameworks/lerobot.md)). openpi's base models know PI's mix (ALOHA,
   Franka, UR5e, ARX); its DROID and ALOHA checkpoints run only on those rigs
-  ([π0](../learning/models/pi0.md)). GR00T N1.7 runs zero-shot only on its pretraining robots,
-  such as the DROID Franka and G1 ([GR00T](../learning/models/gr00t.md)). RDT targets dual arms.
+  ([π0](../robot-learning/models/pi0.md)). GR00T N1.7 runs zero-shot only on its pretraining robots,
+  such as the DROID Franka and G1 ([GR00T](../robot-learning/models/gr00t.md)). RDT targets dual arms.
 - **Demonstrations.** ACT and SmolVLA: about 50, about 10 per object position or variation [1].
   GR00T: 100 or more (about 30 for narrow tasks), 500+ for multi-step and 2,000+ for humanoid
   tasks, by NVIDIA's guidance [5]. DP3's authors learned most of 72 simulated tasks from 10.
@@ -61,14 +61,14 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
   SmolVLA 10 to 16, the pi0 family and GR00T 24 to 40 GB; no CPU training [1]. openpi asks for
   more than 22.5 GB for LoRA and 70 GB for full fine-tuning [3], Isaac-GR00T 40 GB+ [5].
 - **The robot's computer.** On an RTX 4090 LeRobot measured ACT at about 5 ms per pass and
-  Diffusion Policy at about 370 ms ([page](../learning/policies/diffusion-policy.md)). VLAs often
+  Diffusion Policy at about 370 ms ([page](../robot-learning/policies/diffusion-policy.md)). VLAs often
   run off-board: `lerobot-policy-server` on a GPU host, `lerobot-rollout --inference.type=remote`
   on the robot; ACT and SmolVLA have run so on hardware, pi0 and pi0.5 not yet, Diffusion Policy
   cannot [2]. GR00T N1.7 has a TensorRT path for Jetson: 12.4 replans per second on AGX Thor and
   6.6 on Orin, NVIDIA's figures [5]. No upstream Jetson figures exist for ACT, Diffusion Policy or
   SmolVLA; measure ([learn-edge-deployment](../../skills/learn-edge-deployment/SKILL.md)).
 - **Control rate.** Chunks count dataset steps: ACT's default 100-step chunk lasts 3.3 s at
-  30 fps, where its authors aim for about 1 s ([ACT](../learning/policies/act.md)). GR00T replans
+  30 fps, where its authors aim for about 1 s ([ACT](../robot-learning/policies/act.md)). GR00T replans
   near 10 Hz to feed a 30 Hz robot [5]; `--inference.type=rtc` overlaps inference and motion for
   pi0, pi0.5 and SmolVLA [1].
 - **Licences of code, weights and data.** pi0 and pi0.5: LeRobot's docs say Apache-2.0, but the
@@ -100,11 +100,11 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
 
 - **Offline checks find setup mistakes.** Loss and open-loop replay do not predict closed-loop
   success ([evaluation](../../skills/learn-robot-learning/references/evaluation.md)).
-- **Simulated benchmarks compare methods.** [LIBERO](../learning/benchmarks/libero.md) is
+- **Simulated benchmarks compare methods.** [LIBERO](../robot-learning/benchmarks/libero.md) is
   saturated: pi0.5 scores 96.85% (PI) and 97.5% (LeRobot's re-run), and at 10 episodes a 9/10
   task spans about 60 to 98% at 95% confidence [1].
-  [SimplerEnv](../learning/benchmarks/simpler-env.md) fits Google Robot and WidowX policies only;
-  on the [RoboCasa](../learning/benchmarks/robocasa.md) leaderboard pi0 scores 14.8, pi0.5 16.9
+  [SimplerEnv](../robot-learning/benchmarks/simpler-env.md) fits Google Robot and WidowX policies only;
+  on the [RoboCasa](../robot-learning/benchmarks/robocasa.md) leaderboard pi0 scores 14.8, pi0.5 16.9
   and GR00T N1.5 23.9. None of these predicts your robot.
 - **The real robot decides.** Rehearse in simulation ([choose a simulator](choose-a-simulator.md)),
   then fixed start conditions, 20 trials or more, k/N with a Wilson interval,
@@ -128,8 +128,8 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
 - **No NVIDIA GPU.** ACT trains slowly on Apple Silicon (6 to 14 h for 5 epochs on an M-series
   Max) [1]; SB3 runs RL on the CPU, and ManiSkill simulates on the CPU on Windows and macOS.
 - **A commercial product.** Avoid ManiSkill assets, GR00T N1.5 and N1.6,
-  [BEHAVIOR-1K](../learning/benchmarks/behavior-1k.md) scenes and
-  [RLBench](../learning/benchmarks/rlbench.md); credit CC BY data; ship the Gemma or NVIDIA notices.
+  [BEHAVIOR-1K](../robot-learning/benchmarks/behavior-1k.md) scenes and
+  [RLBench](../robot-learning/benchmarks/rlbench.md); credit CC BY data; ship the Gemma or NVIDIA notices.
 
 ## Sources
 

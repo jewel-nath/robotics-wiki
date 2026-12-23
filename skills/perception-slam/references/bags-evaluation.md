@@ -2,8 +2,8 @@
 
 Part of [perception-slam](../SKILL.md). Checked against rosbag2 0.26 (`jazzy` branch: README and the
 `ros2 bag record` / `play` verbs), the Jazzy QoS-override guide, and evo `master` (CLI parsers and file
-readers). Datasets with ground truth: [KITTI](../../../wiki/learning/datasets/kitti.md) and
-[TUM RGB-D](../../../wiki/learning/datasets/tum-rgbd.md).
+readers). Datasets with ground truth: [KITTI](../../../wiki/robot-learning/datasets/kitti.md) and
+[TUM RGB-D](../../../wiki/robot-learning/datasets/tum-rgbd.md).
 
 ## Record
 

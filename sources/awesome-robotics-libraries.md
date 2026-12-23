@@ -53,7 +53,7 @@ code folded at the end of each section.
   (2026-07-14); onshape-to-robot released v1.8.4 on 2026-11-18 and six Atlas robots name it.
   Micro-ROS for Arduino is Kaia.ai's fork for its own robots on ROS 2 Iron, quiet since
   2024-10-28; the official port, `micro-ROS/micro_ros_arduino` (2025-09-30), belongs on
-  `software/micro-ros`. Licences the list left blank, read from the licence files: hpipm
+  `software/firmware/micro-ros`. Licences the list left blank, read from the licence files: hpipm
   BSD-2-Clause, NLopt LGPL-2.1-or-later (MIT when built without its Luksan code), libcmaes
   Apache-2.0 or LGPL-3.0-or-later, limbo CeCILL-C, sferes2 CeCILL-2.1, OpEn MIT or Apache-2.0,
   Ceres BSD-3-Clause. Outcome: 7 waiting, 19 index only, 7 rejected. The Kaia.ai README asks
@@ -76,37 +76,37 @@ code folded at the end of each section.
 
 | Entry | Page | Tier |
 |---|---|---|
-| ROS 2 | [ROS 2](../wiki/tools/ros2.md) | A |
-| urdf | [URDF and xacro](../wiki/software/urdf.md) | A |
-| Foxglove Studio | [Foxglove](../wiki/tools/foxglove.md) | B |
-| Genesis | [Genesis](../wiki/tools/genesis.md) | B |
-| MuJoCo | [MuJoCo](../wiki/tools/mujoco.md) | A |
-| Bullet | [PyBullet](../wiki/tools/pybullet.md) | B |
-| Webots | [Webots](../wiki/tools/webots.md) | B |
-| Isaac Sim | [Isaac Sim](../wiki/tools/isaac-sim.md) | A |
-| Gazebo Sim | [Gazebo](../wiki/tools/gazebo.md) | A |
-| CoppeliaSim | [CoppeliaSim](../wiki/tools/coppeliasim.md) | B |
-| MuJoCo Menagerie | [MuJoCo](../wiki/tools/mujoco.md) | A |
-| CARLA | [CARLA](../wiki/tools/carla.md) | B |
-| Cartographer | [Cartographer](../wiki/software/cartographer.md) | B |
-| RTAB-Map | [RTAB-Map](../wiki/software/rtab-map.md) | A |
-| GTSAM | [GTSAM](../wiki/software/gtsam.md) | A |
-| OctoMap | [OctoMap](../wiki/software/octomap.md) | B |
-| PCL | [PCL (Point Cloud Library)](../wiki/software/pcl.md) | A |
-| ORB-SLAM2 | [ORB-SLAM3](../wiki/software/orb-slam3.md) | B |
-| PythonRobotics | [PythonRobotics](../wiki/software/pythonrobotics.md) | B |
-| pinocchio | [Pinocchio](../wiki/software/pinocchio.md) | A |
-| Drake | [Drake](../wiki/software/drake.md) | A |
-| OMPL | [OMPL](../wiki/software/ompl.md) | A |
-| MoveIt! | [MoveIt 2](../wiki/software/moveit2.md) | A |
-| cuRobo | [cuRobo](../wiki/software/curobo.md) | B |
-| Contact-GraspNet | [Contact-GraspNet](../wiki/learning/models/contact-graspnet.md) | B |
-| LeRobot | [LeRobot](../wiki/learning/frameworks/lerobot.md) | A |
-| Stable-Baselines3 | [Stable-Baselines3](../wiki/learning/frameworks/stable-baselines3.md) | B |
-| Isaac Lab | [Isaac Lab](../wiki/learning/frameworks/isaac-lab.md) | A |
-| ManiSkill | [ManiSkill](../wiki/learning/frameworks/maniskill.md) | A |
-| robosuite | [robosuite](../wiki/learning/frameworks/robosuite.md) | A |
-| Gymnasium | [Gymnasium](../wiki/learning/frameworks/gymnasium.md) | B |
+| ROS 2 | [ROS 2](../wiki/software/ros2/ros2.md) | A |
+| urdf | [URDF and xacro](../wiki/software/ros2/urdf.md) | A |
+| Foxglove Studio | [Foxglove](../wiki/software/ros2/foxglove.md) | B |
+| Genesis | [Genesis](../wiki/software/simulation/genesis.md) | B |
+| MuJoCo | [MuJoCo](../wiki/software/simulation/mujoco.md) | A |
+| Bullet | [PyBullet](../wiki/software/simulation/pybullet.md) | B |
+| Webots | [Webots](../wiki/software/simulation/webots.md) | B |
+| Isaac Sim | [Isaac Sim](../wiki/software/simulation/isaac-sim.md) | A |
+| Gazebo Sim | [Gazebo](../wiki/software/simulation/gazebo.md) | A |
+| CoppeliaSim | [CoppeliaSim](../wiki/software/simulation/coppeliasim.md) | B |
+| MuJoCo Menagerie | [MuJoCo](../wiki/software/simulation/mujoco.md) | A |
+| CARLA | [CARLA](../wiki/software/simulation/carla.md) | B |
+| Cartographer | [Cartographer](../wiki/software/perception/cartographer.md) | B |
+| RTAB-Map | [RTAB-Map](../wiki/software/perception/rtab-map.md) | A |
+| GTSAM | [GTSAM](../wiki/software/perception/gtsam.md) | A |
+| OctoMap | [OctoMap](../wiki/software/perception/octomap.md) | B |
+| PCL | [PCL (Point Cloud Library)](../wiki/software/perception/pcl.md) | A |
+| ORB-SLAM2 | [ORB-SLAM3](../wiki/software/perception/orb-slam3.md) | B |
+| PythonRobotics | [PythonRobotics](../wiki/software/navigation/pythonrobotics.md) | B |
+| pinocchio | [Pinocchio](../wiki/software/manipulation/pinocchio.md) | A |
+| Drake | [Drake](../wiki/software/manipulation/drake.md) | A |
+| OMPL | [OMPL](../wiki/software/manipulation/ompl.md) | A |
+| MoveIt! | [MoveIt 2](../wiki/software/manipulation/moveit2.md) | A |
+| cuRobo | [cuRobo](../wiki/software/manipulation/curobo.md) | B |
+| Contact-GraspNet | [Contact-GraspNet](../wiki/robot-learning/models/contact-graspnet.md) | B |
+| LeRobot | [LeRobot](../wiki/robot-learning/frameworks/lerobot.md) | A |
+| Stable-Baselines3 | [Stable-Baselines3](../wiki/robot-learning/frameworks/stable-baselines3.md) | B |
+| Isaac Lab | [Isaac Lab](../wiki/robot-learning/frameworks/isaac-lab.md) | A |
+| ManiSkill | [ManiSkill](../wiki/robot-learning/frameworks/maniskill.md) | A |
+| robosuite | [robosuite](../wiki/robot-learning/frameworks/robosuite.md) | A |
+| Gymnasium | [Gymnasium](../wiki/robot-learning/frameworks/gymnasium.md) | B |
 
 ## Waiting for a page
 
@@ -318,7 +318,7 @@ code folded at the end of each section.
 | Awesome Gazebo | Archived; covers Gazebo Classic, inactive since 2021 | 2026-11-18 |
 | Awesome Human Robot Interaction | Inactive since 2019 | 2026-11-18 |
 | Awesome Grasping | Inactive since 2019 | 2026-11-18 |
-| Micro-ROS for Arduino | A fork of micro_ros_arduino for Kaia.ai's own robots, on ROS 2 Iron (end of life), quiet since 2024-10-28; the official port goes on `software/micro-ros` | 2026-11-26 |
+| Micro-ROS for Arduino | A fork of micro_ros_arduino for Kaia.ai's own robots, on ROS 2 Iron (end of life), quiet since 2024-10-28; the official port goes on `software/firmware/micro-ros` | 2026-11-26 |
 | Ungar | Small (about 110 stars) and inactive since July 2024 | 2026-11-26 |
 | EXOTica | Inactive since May 2024 and built for ROS 1 (Melodic, Noetic) | 2026-11-26 |
 | OptimLib | General numeric library, inactive since April 2024; not robot-specific | 2026-11-26 |

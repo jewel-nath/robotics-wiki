@@ -199,11 +199,11 @@ Before reporting Nav2 working on a robot:
 - References: [launch.md](references/launch.md), [params.md](references/params.md),
   [goals-waypoints.md](references/goals-waypoints.md), [costmap-filters.md](references/costmap-filters.md),
   [docking.md](references/docking.md), [behavior-trees.md](references/behavior-trees.md).
-- Wiki: [Nav2](../../wiki/software/nav2.md), [BehaviorTree.CPP](../../wiki/software/behaviortree-cpp.md),
-  [slam_toolbox](../../wiki/software/slam-toolbox.md), [robot_localization](../../wiki/software/robot-localization.md),
-  [tf2](../../wiki/software/tf2.md), [ros2_control](../../wiki/software/ros2-control.md),
-  [AprilTag](../../wiki/software/apriltag.md), [linorobot2](../../wiki/software/linorobot2.md),
-  [Gazebo](../../wiki/tools/gazebo.md), [Foxglove](../../wiki/tools/foxglove.md),
+- Wiki: [Nav2](../../wiki/software/navigation/nav2.md), [BehaviorTree.CPP](../../wiki/software/navigation/behaviortree-cpp.md),
+  [slam_toolbox](../../wiki/software/perception/slam-toolbox.md), [robot_localization](../../wiki/software/perception/robot-localization.md),
+  [tf2](../../wiki/software/ros2/tf2.md), [ros2_control](../../wiki/software/manipulation/ros2-control.md),
+  [AprilTag](../../wiki/software/perception/apriltag.md), [linorobot2](../../wiki/software/navigation/linorobot2.md),
+  [Gazebo](../../wiki/software/simulation/gazebo.md), [Foxglove](../../wiki/software/ros2/foxglove.md),
   [choose a Nav2 planner and controller](../../wiki/guides/choose-a-nav2-planner-and-controller.md),
   [choose a SLAM system](../../wiki/guides/choose-a-slam-system.md).
 - Skills: [nav-planning](../nav-planning/SKILL.md), [perception-slam](../perception-slam/SKILL.md),

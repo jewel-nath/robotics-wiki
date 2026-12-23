@@ -1,11 +1,10 @@
 name: site
 
-# Builds the website from the pages and publishes it on GitHub Pages. It runs only when a maintainer starts it. To let every push
-# update the site, switch Pages on (Settings, Pages, Source: GitHub Actions) and add the two lines marked below.
+# Builds the website from the pages and publishes it on GitHub Pages, after every push to main or when a maintainer starts it.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-  # push:
-  #   branches: [main]
 
 permissions:
   contents: read
@@ -24,7 +23,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Build the site and check its links
         run: uv run tools/build_site.py
       - uses: actions/configure-pages@v6

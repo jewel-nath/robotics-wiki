@@ -119,7 +119,7 @@ limit and lists the pages it skipped.
 | [awesome-robotics-manipulation](https://github.com/BaiShuanghao/Awesome-Robotics-Manipulation) | research-source | manip | referenced | MIT | — | 2026-11-18 | Robot manipulation papers with code and project links, grouped by method. |
 | [awesome-mobile-robotics](https://github.com/mathiasmantelli/awesome-mobile-robotics) | research-source | nav | referenced | none | — | 2026-11-18 | Mobile robotics courses, books, software, papers and datasets. |
 | [awesome-kicad](https://github.com/joanbono/awesome-kicad) | research-source | pcb | referenced | GPL-3.0 | — | 2026-11-26 | KiCad add-ons, libraries, tools and tutorials; also published as a third-party KiCad PCM repository. |
-| [copperpour](https://github.com/Copperpour/Copperpour) | mcp | pcb | installed | AGPL-3.0 | 0.18.0 | 2026-12-23 | Open fork of Konnect, beta. |
+| [copperpour](https://github.com/Copperpour/Copperpour) | mcp | pcb | installed | AGPL-3.0 | 0.21.1 | 2026-12-24 | Open fork of Konnect, beta. |
 | [jlcsearch](https://github.com/tscircuit/jlcsearch) | tool | pcb | referenced | MIT | — | 2026-12-23 | A free, unofficial web service over JLCPCB's catalogue. |
 | [kicad](https://gitlab.com/kicad/code/kicad) | tool | pcb | installed | GPL-3.0-or-later | 10.0.8 | 2026-12-23 | Baseline read from its GitHub mirror, KiCad/kicad-source-mirror. |
 | [kicad-happy](https://github.com/aklofas/kicad-happy) | skill | pcb | installed | MIT | 3.0.2 | 2026-12-23 | Read-only analyzers for KiCad files. |

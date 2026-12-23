@@ -5,8 +5,8 @@ whose repository was archived in November 2026 when it went closed source. How t
 [pcb-kicad-mcp](../skills/pcb-kicad-mcp/SKILL.md). How it compares with others:
 [Make a circuit board with AI](../wiki/design-with-ai/circuit-boards.md).
 
-**Version:** 0.18.0 was used on a real four-layer board on Windows with KiCad 10.0.8 (registry `copperpour`, AGPL-3.0,
-beta). The newest on 2026-12-23 is 0.21.1; read its
+**Version:** 0.21.1, the newest on 2026-12-24. It finished the layout of a private four-layer board of 294 parts on Windows with
+KiCad 10.0.8 (registry `copperpour`, AGPL-3.0, beta). Before it, 0.16.1 to 0.18.0 were used on the same board. Read its
 [known trap](../wiki/design-with-ai/circuit-boards.md#1-for-an-agent-in-an-editor) first.
 
 ## Install
@@ -24,13 +24,15 @@ In the `.mcp.json` of the folder you open in your agent:
 
 ```json
 "copperpour": {
-  "command": "<folder>/copperpour/0.18.0/copperpour.exe",
+  "command": "<folder>/copperpour/0.21.1/copperpour.exe",
   "env": { "KICAD_API_SOCKET": "<KiCad's socket, for example ipc://C:/Users/<you>/AppData/Local/Temp/kicad/api.sock>" }
 }
 ```
 
-Coming from Konnect with its hooks installed? Keep the name `konnect` for the entry: the hooks match on it. Point the entry
-back at the older folder to roll back.
+Coming from Konnect with its hooks installed? They match on the name `konnect`, so keep it for the entry while you use them.
+Copperpour's own hooks match on `copperpour` (0.21.1), and from 0.20.0 Copperpour no longer reads Konnect's settings, journals
+or hooks ([release notes](https://github.com/Copperpour/Copperpour/releases/tag/v0.20.0)). Point the entry back at the older
+folder to roll back.
 
 ## KiCad's side: three things at once
 
@@ -59,10 +61,13 @@ four, KiCad came up without its socket, and a restart cured it. It reads Windows
 3. Then try one live edit on a copy that is open in KiCad.
 4. Only then change the entry. Restart the session.
 
+0.18.0 and 0.21.1 were compared this way on 2026-12-23: the same edits gave the same schematic.
+
 ## Privacy
 
-From 0.18.0 a failed call stores a report on your disk. `report_issue` sends one to the makers: read the text first.
-`discard_pending_reports` removes them.
+From 0.18.0 a call that fails unexpectedly stores a report on your disk; 0.21.1 still does. `report_issue` sends one to the
+makers: read the text first. With `always_send` it sends every later one without asking. `discard_pending_reports` removes them,
+and with `never_ask` no more are stored.
 
 ## Others looked at
 

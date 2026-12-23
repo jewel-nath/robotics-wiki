@@ -205,16 +205,17 @@ sources:
     relation: installed
     status: in-use
     license: AGPL-3.0
-    pinned: {version: 0.18.0, commit: }
+    pinned: {version: 0.21.1, commit: }
     baseline: {as_of: 2026-12-23, commit: "a4ce0d3", commit_date: 2026-12-23, release: v0.21.1, stars: 80, archived: false}
     used_in: [skills/pcb-kicad-mcp, mcp/copperpour.md, .mcp.example.json, wiki/design-with-ai/circuit-boards.md]
     benchmark:
     install: one program from its release archive; see mcp/copperpour.md
-    last_checked: 2026-12-23
-    notes: Open fork of Konnect, beta. 0.16.1 to 0.18.0 were used on a private four-layer board. 0.21.1 is the newest; a fix for footprints whose keep-out stays behind was merged after it.
+    last_checked: 2026-12-24
+    notes: Open fork of Konnect, beta. 0.21.1 finished the layout of a private four-layer board, after 0.16.1 to 0.18.0 on the same board. A fix for footprints whose keep-out stays behind (issue 1754) was merged after it. When a release carries that fix, test it and take the trap out of the skill.
     history:
       - {date: 2026-11-20, event: adopted, note: "in a private build, in place of Konnect"}
       - {date: 2026-12-23, event: registered, note: "came with skills/pcb-kicad-mcp"}
+      - {date: 2026-12-24, event: updated, note: "0.21.1, after the same edits through it and 0.18.0 gave the same schematic"}
 
   - id: kicad
     url: https://gitlab.com/kicad/code/kicad

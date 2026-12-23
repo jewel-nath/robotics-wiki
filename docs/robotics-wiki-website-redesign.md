@@ -350,7 +350,7 @@ of W7 whose content comes from a later step of the restructure waits for that st
 | # | What | Done when | State |
 |---|---|---|---|
 | W0 | This file into `docs/`, a row for it in the roadmap of `docs/plan.md` | the lint has 0 errors | 2026-12-24, with the commit that added this file |
-| W1 | **The frame of every page:** font, colours, bar and panel, phone menu, foot; pages of text with tables, code, source chips, contents, facts | no page is dark green, and each can be read and left without a script | open |
+| W1 | **The frame of every page:** font, colours, bar and panel, phone menu, foot; pages of text with tables, code, source chips, contents, facts | no page is dark green, and each can be read and left without a script | 2026-12-24, `5a020e3`, `a837250` and `2f78fab` |
 | W2 | **Pictures, the base:** folder, credits, their lint, small copies and link pictures; the pictures of [Appendix C](#appendix-c-the-pictures-of-the-mockup); outlines for the rest. **Then product pictures:** the script, and the 37 motors as the first folder | the lint refuses a picture without a credit, and each motor has a picture, a `same_as` or a `none` | open |
 | W3 | **List of robots:** cards, filters, address, table, compare | all robots are in the page without a script, and old addresses still filter | open |
 | W4 | **A robot's page:** head, buttons, facts, sources, similar robots; the field `links.shop` in schema, template and `docs/frontmatter.md` | ten pages of different kinds looked at, long names and empty fields among them | open |
@@ -370,6 +370,8 @@ PC.
 |---|---|
 | 2026-12-24 | The font comes from the tag 2.0.27 as the Google version of the variable file, because the release's own file draws some letters differently from the mockup. Its licence keeps the name "Mona" for the unchanged font, so the cut-down one is called "Wiki Sans". It has no Ω: a system font draws that sign |
 | 2026-12-24 | The border of a field is `--muted`: the mockup's lighter grey has too little contrast for a control |
+| 2026-12-24 | The panel's content is one small file, `panel.html`, which a page fetches when somebody first points at the bar. So no page carries a copy |
+| 2026-12-24 | A row of the panel has the names of the wiki's own groups. The lists of Software, Robot Learning and Skills got a heading for each group, so that the panel can lead there |
 
 ## 10. Checks
 

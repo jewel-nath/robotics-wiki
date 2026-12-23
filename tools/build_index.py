@@ -130,10 +130,17 @@ def robots_index() -> str:
             cell(d.get("evidence")),
             cell(d.get("last_verified")),
         ]
-        for path, d in sorted(pages("robots"), key=by("category", "name"))
+        for path, d in sorted(pages("robots"), key=cheapest_first)
     ]
     headers = ["Robot", "Category", "Arms", "DOF", "Payload (kg)", "Cost", "Openness", "Tier", "Evidence", "Verified"]
     return f"## All robots\n\n{table(headers, rows)}\n\n## By how they move\n\n{drives_table(base)}"
+
+
+def cheapest_first(item: tuple[Path, dict]) -> tuple:
+    """Robots of one kind together, by what they cost; those without a known cost at the end, by name."""
+    data = item[1]
+    usd = dig(data, "cost", "usd")
+    return str(data.get("category")), usd is None, float(usd or 0), str(data.get("name")).lower()
 
 
 def drives_table(base: Path) -> str:

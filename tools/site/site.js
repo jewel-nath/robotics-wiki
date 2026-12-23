@@ -309,7 +309,7 @@ function board() {
     document.querySelector("#budget").textContent = dollars(budget);
     slider.setAttribute("aria-valuetext", dollars(budget));
     const count = within.length === 1 ? "1 robot" : `${within.length} robots`;
-    document.querySelector(".count").textContent = within.length ? `${count} in the wiki can be built for this. ${within.length > 6 ? "The dearest six:" : ""}` : "No robot in the wiki can be built for so little yet.";
+    document.querySelector(".count").textContent = within.length ? `${count} in the wiki can be built for this. ${within.length > 6 ? "The six closest to your budget:" : ""}` : "No robot in the wiki can be built for so little yet.";
     document.querySelector(".picks").replaceChildren(
       ...within.slice(-6).reverse().map(({ robot }) =>
         make("li", {}, make("a", { href: root + robot.url, textContent: robot.name }), make("span", { textContent: [robot.cost, robot.about].filter(Boolean).join(", ") })),

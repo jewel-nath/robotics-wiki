@@ -36,15 +36,21 @@ Two runs each, with four sessions side by side.
 | 2026-12-23 | the same | GPT-6 Luna, medium effort | 18, 18 | 17, 18 | 29, 28 |
 | 2026-12-23 | after it | Claude Haiku 5.5 | 20, 20 | 20, 20 | 54, 33 |
 | 2026-12-23 | the same | GPT-6 Luna, medium effort | 20, 18 | 19, 17 | 31, 33 |
+| 2026-12-23 | each list page begins with its table | Claude Haiku 5.5 | 20, 20 | 20, 20 | 30, 26 |
+| 2026-12-23 | the same | GPT-6 Luna, medium effort | 16, 18 | 18, 20 | 43, 26 |
+| 2026-12-23 | robots sorted by cost | Claude Haiku 5.5 | 20, 20 | 20, 20 | 25, 26 |
+| 2026-12-23 | the same | GPT-6 Luna, medium effort | 19, 18 | 20, 18 | 29, 26 |
 
-**What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the change too. Two runs are too few
-to call the small differences an improvement. What the test is good for is finding faults:
+**What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's missed one
+answer in eight runs. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an
+improvement. What the test is good for is finding faults:
 
 **What the test changed on its first day:**
 
 - The list of models showed the licence of the code alone. An AI could read that GR00T is free for a product, while the weights of its
   older versions are not. The list now shows both.
-- The robot list did not say how many arms a robot has, and one model offered a one-armed robot as the cheapest with two. It has a column now.
+- The robot list did not say how many arms a robot has, and one model offered a one-armed robot as the cheapest with two. It has a column now,
+  and each kind of robot starts with the cheapest.
 - The circuit board page gave a measured noise without the simulated one beside it, and the drawing skill did not say that a DXF holds no
   thickness.
 

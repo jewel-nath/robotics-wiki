@@ -3,11 +3,12 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Check the wiki: page frontmatter, file names, links, the source registry, the makers, skills and
-the generated sections. Errors exit 1; warnings, such as stale pages, do not.
+"""Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models,
+skills and the generated sections. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
+  uv run tools/lint.py --old-prices           also name every model whose price is older than 90 days
 
 Allowed fields and values come from tools/schema.yaml, and the fixed lists of words from tools/words.yaml.
 """
@@ -27,6 +28,8 @@ import yaml
 import build_index
 from common import (
     KEBAB,
+    MODELS_END,
+    MODELS_START,
     ROOT,
     WIKI_SECTIONS,
     as_date,
@@ -39,9 +42,12 @@ from common import (
     load_frontmatter,
     load_yaml,
     makers,
+    model_files,
+    model_rows,
     page_slug,
     read_text,
     rel,
+    replace_index,
     utf8_output,
     wiki_pages,
 )
@@ -172,20 +178,137 @@ def check_makers(report: Report, schema: dict) -> set[str]:
     return set(entries)
 
 
-def check_component(report: Report, where: str, folder: str, data: dict, known_makers: set[str]) -> None:
-    """A component is in the folder of its kind, and its makers are in sources/makers.yaml."""
-    folders, kind = fixed_words("component_folders"), data.get("kind")
+NUMBER = r"\d+(?:\.\d+)?"
+RANGE = re.compile(rf"({NUMBER})-({NUMBER})")
+UP_TO = re.compile(rf"up to {NUMBER}")
+SIZE = re.compile(rf"Ø?{NUMBER}(?: x {NUMBER}){{1,2}}")
+AMOUNT = re.compile(r"\$\s?\d[\d.,]*|\bUSD\s?\d[\d.,]*|\b\d[\d.,]*\s?USD\b")
+
+
+def check_specs(report: Report, where: str, specs) -> None:
+    """Every key is in tools/words.yaml, and every value a number, a range or, for a size, two or three numbers."""
+    if is_empty(specs):
+        return
+    if not isinstance(specs, dict):
+        report.error(where, "E020", "'specs' must be a mapping, such as {mass_g: 765}")
+        return
+    for key, value in specs.items():
+        if key not in fixed_words("spec_keys"):
+            report.error(where, "E020", f"'specs' has the unknown key '{key}': see spec_keys in tools/words.yaml")
+        elif type(value) in (int, float):
+            continue
+        elif key == "size_mm":
+            if not SIZE.fullmatch(str(value)):
+                report.error(where, "E020", f"'size_mm' is '{value}'; write \"45.2 x 24.7 x 35\" or \"Ø57 x 46\"")
+        else:
+            ends = RANGE.fullmatch(str(value))
+            if not (ends and float(ends[1]) < float(ends[2])) and not UP_TO.fullmatch(str(value)):
+                report.error(where, "E020", f"'{key}' is '{value}'; write a number, a range such as \"12-24\", or \"up to 46\"; the rest goes in 'note'")
+
+
+def check_price(report: Report, where: str, price, rules: dict, old_prices: bool) -> None:
+    if is_empty(price):
+        return
+    if not isinstance(price, dict):
+        report.error(where, "E013", "'price' must be a mapping or empty")
+        return
+    for field in rules["price"]:
+        if is_empty(price.get(field)):
+            report.error(where, "E013", f"a price needs '{field}'")
+    for field in price:
+        if field not in rules["price"]:
+            report.error(where, "E013", f"'price' has the unknown field '{field}'; allowed: {', '.join(rules['price'])}")
+    if not is_empty(price.get("usd")) and (type(price["usd"]) not in (int, float) or price["usd"] <= 0):
+        report.error(where, "E013", f"'price.usd' must be a number, not '{price['usd']}'")
+    if not is_empty(price.get("url")) and not re.match(r"https?://", str(price["url"])):
+        report.error(where, "E013", "'price.url' must be a link")
+    check_enum(report, where, "price.at", price.get("at"), list(fixed_words("price_at")))
+    read = check_date(report, where, "price.as_of", price.get("as_of"))
+    if old_prices and read and (TODAY - read).days > rules["old_price_days"]:
+        report.warn(where, "W004", f"the price is from {read}, more than {rules['old_price_days']} days ago")
+
+
+def check_models(report: Report, schema: dict, known_makers: set[str], old_prices: bool) -> None:
+    """Every row of every models.yaml: its fields, words, dates and links, and that its id is the only one."""
+    rules, kinds = schema["model"], fixed_words("component_kinds")
+    slugs = {page_slug(path) for path in wiki_pages("components")}
+    seen: dict[str, str] = {}
+    for path in model_files():
+        try:
+            rows = load_yaml(path)
+        except (yaml.YAMLError, ValueError) as exc:
+            report.error(rel(path), "E020", "invalid YAML: " + str(exc).splitlines()[0])
+            continue
+        if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+            report.error(rel(path), "E020", "the file must be a list of models")
+            continue
+        for number, row in enumerate(rows, 1):
+            ident = row.get("id")
+            where = f"{rel(path)} [{ident or number}]"
+            for field in rules["fields"]:
+                if field not in row:
+                    report.error(where, "E020", f"'{field}' is missing; leave it empty when it is unknown")
+                elif field in rules["required"] and is_empty(row[field]):
+                    report.error(where, "E020", f"'{field}' is empty")
+            for field in row:
+                if field not in rules["fields"] + rules["optional"]:
+                    report.error(where, "E020", f"unknown field '{field}'; allowed: {', '.join(rules['fields'] + rules['optional'])}")
+            if ident in seen:
+                report.error(where, "E020", f"the id is also in {seen[ident]}")
+            seen[ident] = rel(path)
+            maker, kind = row.get("maker"), row.get("kind")
+            if not is_empty(maker) and maker not in known_makers:
+                report.error(where, "E019", f"maker '{maker}' is not in {MAKERS}")
+            if not KEBAB.fullmatch(str(ident)) or (not is_empty(maker) and not str(ident).startswith(f"{maker}-")):
+                report.error(where, "E020", "the id must be <maker>-<model> in kebab-case")
+            check_enum(report, where, "kind", kind, list(kinds))
+            if dig(kinds, kind, "folder") not in (None, path.parent.name):
+                report.error(where, "E005", f"kind '{kind}' belongs in folder '{kinds[kind]['folder']}/'")
+            check_enum(report, where, "figures_from", row.get("figures_from"), list(fixed_words("figures_from")))
+            check_specs(report, where, row.get("specs"))
+            check_list(report, where, "interfaces", row.get("interfaces"), None)
+            check_price(report, where, row.get("price"), rules, old_prices)
+            check_date(report, where, "checked", row.get("checked"))
+            if not is_empty(row.get("docs")) and not re.match(r"https?://", str(row["docs"])):
+                report.error(where, "E020", "'docs' must be a link")
+            if not is_empty(row.get("page")) and row["page"] not in slugs:
+                report.error(where, "E020", f"page '{row['page']}' does not exist")
+
+
+def readable_rows() -> list[tuple[Path, dict]]:
+    """The rows, or none when a file does not read: check_models has reported that."""
+    try:
+        return [(folder, row) for folder, row in model_rows() if isinstance(row, dict)]
+    except (yaml.YAMLError, ValueError, TypeError):
+        return []
+
+
+def check_component(report: Report, where: str, path: Path, data: dict, schema: dict, known_makers: set[str]) -> None:
+    """A component's page is in the folder of its kinds. Its figures and prices stand in models.yaml, and nowhere on the page by hand."""
+    folder, folders, kinds = path.parent.name, fixed_words("component_folders"), fixed_words("component_kinds")
     if folder not in folders:
         report.error(where, "E005", f"components go in one of: {', '.join(folders)}")
-    elif isinstance(kind, list):
-        report.error(where, "E003", "'kind' must be one word, not a list")
-    elif kind in fixed_words("component_kinds"):
-        expected = fixed_words("component_kinds")[kind]["folder"]
-        if folder != expected:
-            report.error(where, "E005", f"kind '{kind}' belongs in folder '{expected}/', not in '{folder}/'")
-    for maker in as_list(data.get("maker")):
-        if not isinstance(maker, str) or maker not in known_makers:
-            report.error(where, "E019", f"maker '{maker}' is not in {MAKERS}")
+        return
+    for kind in as_list(data.get("kind")):
+        if kind in kinds and folder != kinds[kind]["folder"]:
+            report.error(where, "E005", f"kind '{kind}' belongs in folder '{kinds[kind]['folder']}/', not in '{folder}/'")
+    if not (path.parent / "models.yaml").exists():  # BRIDGE: goes away with the last folder without a models.yaml
+        for maker in as_list(data.get("maker")):
+            if not isinstance(maker, str) or maker not in known_makers:
+                report.error(where, "E019", f"maker '{maker}' is not in {MAKERS}")
+        return
+    for field in schema["types"]["part"]["in_rows"]:
+        if field in data:
+            report.error(where, "E002", f"'{field}' stands in models.yaml now, not on the page: see docs/frontmatter.md")
+    rows = [row for _, row in readable_rows() if row.get("page") == page_slug(path)]
+    here = {row.get("kind") for row in rows if dig(kinds, row.get("kind"), "folder") == folder}
+    if not here:
+        report.error(where, "E020", f"no model in {rel(path.parent)}/models.yaml names this page")
+    elif here != set(as_list(data.get("kind"))):
+        report.error(where, "E003", f"'kind' must name the kinds of the page's models in this folder: {', '.join(sorted(map(str, here)))}")
+    by_hand = replace_index(read_text(path), "", MODELS_START, MODELS_END) or read_text(path)
+    for amount in AMOUNT.findall(strip_code(by_hand)):
+        report.error(where, "E021", f"'{amount.strip()}': a price stands only in models.yaml; say it in words")
 
 
 def check_pages(report: Report, schema: dict, known_makers: set[str]) -> None:
@@ -241,7 +364,7 @@ def check_pages(report: Report, schema: dict, known_makers: set[str]) -> None:
             if kind == "robot":
                 check_difficulty(report, where, data.get("build"))
             if kind == "part":
-                check_component(report, where, path.parent.name, data, known_makers)
+                check_component(report, where, path, data, schema, known_makers)
             if section == "software":
                 folder = path.parent.name
                 if folder not in software_folders:
@@ -475,13 +598,16 @@ def check_generated(report: Report) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--warnings-as-errors", action="store_true", help="exit 1 on warnings too")
+    parser.add_argument("--old-prices", action="store_true", help="warn about prices that are older than schema.yaml allows")
     args = parser.parse_args()
     utf8_output()
 
     schema = load_yaml(ROOT / "tools" / "schema.yaml")
     report = Report()
     registry = check_registry(report, schema)
-    check_pages(report, schema, check_makers(report, schema))
+    known_makers = check_makers(report, schema)
+    check_models(report, schema, known_makers, args.old_prices)
+    check_pages(report, schema, known_makers)
     check_source_notes(report, schema, registry)
     check_skills(report, schema, registry)
     check_links(report)

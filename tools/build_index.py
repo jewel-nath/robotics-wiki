@@ -5,9 +5,9 @@
 # ///
 """Write the wiki's generated sections.
 
-Generated: the tables in README.md, in each wiki section's README and in skills/README.md, the
-summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries). The text between the index markers and
-the whole of NOTICE are overwritten, so edit the pages and the registry, never the output.
+Generated: the tables in README.md, in each wiki section's README and in skills/README.md, the table of models on each component's
+page (from the models.yaml files), the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
+The text between the markers and the whole of NOTICE are overwritten, so edit the pages, the rows and the registry, never the output.
 
   uv run tools/build_index.py           write whatever changed
   uv run tools/build_index.py --check   report only; exit 1 when anything is out of date
@@ -24,15 +24,19 @@ from pathlib import Path
 from typing import Callable
 
 from common import (
+    MODELS_END,
+    MODELS_START,
     ROOT,
     WIKI_SECTIONS,
     as_list,
     cost_words,
     dig,
+    dollars,
     fixed_words,
     load_frontmatter,
     load_yaml,
     makers,
+    model_rows,
     page_slug,
     read_text,
     rel,
@@ -211,30 +215,142 @@ def job_name(path: Path) -> str:
     return " ".join(word[0].upper() + word[1:] for word in plain_words(page_slug(path)).split())
 
 
-def components_index() -> str:
-    base = ROOT / "wiki" / "components"
+FIGURES = "The figures are the maker's own, read on the day in the column \"Read\", unless that column names somebody else."
+PRICES = "Prices are in USD, without shipping and tax, each with its day."
+SHOWN_SPECS = 5  # how many figures of a model the list of all models shows
+
+
+def spec_value(value) -> str:
+    """A figure as people write it: 4,096 and 57 × 46."""
+    return f"{value:,}" if isinstance(value, (int, float)) else str(value).replace(" x ", " × ")
+
+
+def specs_line(specs: dict) -> str:
+    """A model's first figures in one line: "rated torque 0.96 N·m, supply 12-24 V"."""
+    known = [(about, specs[key]) for key, about in fixed_words("spec_keys").items() if key in specs]
+    return ", ".join(f"{about['name'].lower()} {spec_value(value)} {about['unit']}".strip() for about, value in known[:SHOWN_SPECS])
+
+
+def price_text(price) -> str:
+    if not isinstance(price, dict):
+        return "—"
+    marketplace = ", marketplace" if price["at"] == "marketplace" else ""
+    return f"[{dollars(price['usd'])}]({price['url']}), {price['as_of']}{marketplace}"
+
+
+def read_cell(row: dict) -> str:
+    """When the figures were read, as a link to where, and who gives them when it is not the maker."""
+    giver = dig(fixed_words("figures_from"), row.get("figures_from"), "name")
+    return f"[{row['checked']}]({row['docs']})" + (f", {giver} figures" if giver else "")
+
+
+def maker_name(row: dict) -> str:
+    return cell(dig(makers(), row.get("maker"), "name"))
+
+
+def buses(names) -> str:
+    return cell(", ".join(map(plain_words, names or [])))
+
+
+def models_table(rows: list[dict]) -> str:
+    """The models of one page, with every figure that one of them has. A table for each kind."""
+    kinds = fixed_words("component_kinds")
+    groups: dict[str, list[dict]] = {}
+    for row in rows:
+        groups.setdefault(row["kind"], []).append(row)
+    several_makers = len({row.get("maker") for row in rows}) > 1
+    blocks = []
+    for kind, group in groups.items():
+        keys = [key for key in fixed_words("spec_keys") if any(key in (row.get("specs") or {}) for row in group)]
+        columns = [("Model", lambda row: cell(row["model"]))]
+        if several_makers:
+            columns.append(("Maker", maker_name))
+        for key in keys:
+            about = fixed_words("spec_keys")[key]
+            title = f"{about['name']} ({about['unit']})" if about["unit"] else about["name"]
+            columns.append((title, lambda row, key=key: cell(spec_value((row.get("specs") or {}).get(key, "")))))
+        columns += [("Bus or plug", lambda row: buses(row.get("interfaces"))), ("Price", lambda row: price_text(row.get("price"))), ("Read", read_cell)]
+        if any(row.get("note") for row in group):
+            columns.append(("Note", lambda row: cell(row.get("note"))))
+        made = table([title for title, _ in columns], [[show(row) for _, show in columns] for row in group])
+        blocks.append(f"**{kinds[kind]['name']}**\n\n{made}" if len(groups) > 1 else made)
+    return "\n\n".join([f"{FIGURES} {PRICES}", *blocks])
+
+
+def component_users() -> dict[str, list[tuple[str, Path]]]:
+    """What a robot's `stack` names, a page's slug or a model's id -> the robots."""
     users: dict[str, list[tuple[str, Path]]] = {}
     for path, d in pages("robots"):
         for slug in strings_in(d.get("stack")):
             users.setdefault(slug, []).append((short_name(path, d), path))
-    kinds, companies = fixed_words("component_kinds"), makers()
-    rows: dict[str, list[list[str]]] = {}
-    for path, d in sorted(pages("components"), key=by("name")):
-        used = ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(users.get(page_slug(path), [])))
-        rows.setdefault(path.parent.name, []).append(
-            [
-                name_link(path, d, base),
-                cell(dig(kinds, d.get("kind"), "name")),
-                cell([dig(companies, maker, "name") or maker for maker in as_list(d.get("maker"))]),
-                cell(", ".join(map(plain_words, d.get("interfaces") or []))),
-                cost_text(d.get("cost")),
-                used or "—",
-                cell(d.get("last_verified")),
-            ]
-        )
+    return users
+
+
+def robots_line(robots: list[tuple[str, Path]], base: Path) -> str:
+    return ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(set(robots))) or "—"
+
+
+def components_index() -> str:
+    """Every model by folder and kind. A page's robots stand at the first model of its main kind, because a robot's page names the
+    family and not the model."""
+    base = ROOT / "wiki" / "components"
+    users = component_users()
+    by_slug = {page_slug(path): (path, d) for path, d in pages("components")}
+    kinds = fixed_words("component_kinds")
+    groups: dict[str, list[dict]] = {}
+    for _, row in model_rows():
+        groups.setdefault(row["kind"], []).append(row)
+    folders_with_rows = {folder.name for folder, _ in model_rows()}
+    named: dict[str, str] = {}  # a page whose robots are in the list already -> the model they stand at
+
+    def used_in(row: dict) -> str:
+        slug = row.get("page")
+        robots = list(users.get(row["id"], [])) if row["id"] != slug else []
+        if slug in by_slug and as_list(by_slug[slug][1].get("kind"))[0] == row["kind"] and users.get(slug):
+            if slug in named and not robots:
+                return cell(f"as for {named[slug]}")
+            robots += [] if slug in named else users[slug]
+            named.setdefault(slug, row["model"])
+        return robots_line(robots, base)
+
+    def line(row: dict) -> list[str]:
+        page = by_slug.get(row.get("page"))
+        name = f"[{cell(row['model'])}]({href(page[0], base)})" if page else cell(row["model"])
+        specs, bus, price = cell(specs_line(row.get("specs") or {})), buses(row.get("interfaces")), price_text(row.get("price"))
+        return [name, maker_name(row), cell(row["does"]), specs, bus, price, read_cell(row), used_in(row)]
+
+    headers = ["Model", "Maker", "What it does", "Main figures", "Bus or plug", "Price", "Read", "Used in"]
+    blocks = [
+        f"{FIGURES} {PRICES} \"Used in\" counts a page's whole family and stands at its first model. A model without a link has no page of its own."
+    ]
+    for folder, about in fixed_words("component_folders").items():
+        if folder in folders_with_rows:
+            blocks.append(f"## {about['name']}")
+            for kind, words in kinds.items():
+                if words["folder"] == folder and kind in groups:
+                    blocks.append(f"### {words['name']}\n\n{table(headers, [line(row) for row in groups[kind]])}")
+        else:
+            blocks += header_list(folder, about["name"], users, base)
+    return "\n\n".join(blocks)
+
+
+def header_list(folder: str, name: str, users: dict[str, list[tuple[str, Path]]], base: Path) -> list[str]:
+    """BRIDGE: the list of a folder that has no models.yaml yet, from its pages' headers. Goes away with the last such folder."""
+    rows = [
+        [
+            name_link(path, d, base),
+            cell(dig(fixed_words("component_kinds"), d.get("kind"), "name")),
+            cell([dig(makers(), maker, "name") or maker for maker in as_list(d.get("maker"))]),
+            buses(d.get("interfaces")),
+            cost_text(d.get("cost")),
+            robots_line(users.get(page_slug(path), []), base),
+            cell(d.get("last_verified")),
+        ]
+        for path, d in sorted(pages("components"), key=by("name"))
+        if path.parent.name == folder
+    ]
     headers = ["Component", "Kind", "Maker", "Bus or plug", "Cost from", "Used in", "Verified"]
-    folders = fixed_words("component_folders")
-    return "\n\n".join(f"## {about['name']}\n\n{table(headers, rows[folder])}" for folder, about in folders.items() if folder in rows)
+    return [f"## {name}\n\n{table(headers, rows)}"] if rows else []
 
 
 def licence_text(data: dict) -> str:
@@ -352,7 +468,7 @@ def front_page() -> str:
         ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
         ("[Build with AI](wiki/build-with-ai/README.md)", count["build-with-ai"], "jobs", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for"),
         ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"),
-        ("[Components](wiki/components/README.md)", count["components"], "pages", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"),
+        ("[Components](wiki/components/README.md)", count["components"], f"pages, {len(model_rows())} models", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
         ("[Robot Learning](wiki/robot-learning/README.md)", count["robot-learning"], "pages", "policies, models, datasets, frameworks and benchmarks"),
         ("[Concepts](wiki/concepts/README.md)", count["concepts"], "pages", "how things work, explained for builders"),
@@ -480,6 +596,13 @@ def render_all() -> dict[Path, str]:
             raise SystemExit(f"{relpath}: the index markers are missing")
         rendered[path] = text
     rendered[ROOT / "NOTICE"] = notice()
+    for path, _ in pages("components"):
+        named = [(folder, row) for folder, row in model_rows() if row.get("page") == page_slug(path)]
+        if rows := [row for _, row in sorted(named, key=lambda item: item[0] != path.parent)]:  # its own folder first
+            text = replace_index(read_text(path), models_table(rows), MODELS_START, MODELS_END)
+            if text is None:
+                raise SystemExit(f"{rel(path)}: the markers {MODELS_START} and {MODELS_END} are missing")
+            rendered[path] = text
     return rendered
 
 

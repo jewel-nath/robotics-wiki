@@ -5,13 +5,6 @@ summary: One box that drives two hub motors from 24 to 48 V over CANopen or RS48
 tags: [can-bus, safety]
 keywords: [zltech, zhongling, zlac8015d, zlac8030l, hub-motor, servo-driver, dual-channel, canopen, cia402, modbus, rs485, agv, amr]
 kind: bldc-driver
-maker: zltech
-model: ZLAC8015D
-specs: {supply_v: "24-48", current_a: "15 typical, 30 peak", channels: 2, bus: "CANopen (CiA 301, 402) or RS485 Modbus RTU", inputs: 2, brake_outputs: 2}
-interfaces: [can, rs485]
-cost: {usd: , qty: 1, as_of: 2026-12-23, source: }
-where_to_buy: []
-datasheet: "https://github.com/openAMRobot/openamr-platform-hw/tree/main/datasheets/ZLTech/drivers/ZLAC8015D_Manuals"
 alternatives: [odrive]
 evidence: researched
 last_verified: 2026-12-23
@@ -22,13 +15,20 @@ last_verified: 2026-12-23
 The driver that belongs to [ZLTECH's hub motors](../motors/zltech-zllg.md): two wheels, one box, one cable to the computer.
 [OpenAMRobot](../../robots/openamrobot.md) plans it for its new base. It saves you the tuning that an ODrive asks for.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Supply (V) | Channels | Rated current (A) | Peak current (A) | Bus or plug | Price | Read |
+|---|---|---|---|---|---|---|---|
+| ZLAC8015D | 24-48 | 2 | 15 | 30 | CAN, RS485 | — | [2026-12-23](https://github.com/openAMRobot/openamr-platform-hw/tree/main/datasheets/ZLTech/drivers/ZLAC8015D_Manuals) |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Supply | 24 to 48 V; stops above 75 V and below 16 V | [1] |
-| Current | 15 A typical, 30 A peak | [1] |
-| Bus | CANopen, or RS485 with Modbus RTU at 115,200 baud from the factory | [1][2] |
+| Supply | stops above 75 V and below 16 V | [1] |
+| Bus | CANopen (CiA 301 and 402), or RS485 with Modbus RTU at 115,200 baud from the factory | [1][2] |
 | Modes | position, speed and torque; profile modes after CiA 402 | [2] |
 | Inputs | two isolated ones: enable, start and stop, **emergency stop** or limit; pulses longer than 10 ms, a resistor for 12 or 24 V | [1] |
 | Protection | over- and undervoltage, overcurrent, overload, Hall fault, position error, motor temperature, shown by a blinking lamp | [1] |

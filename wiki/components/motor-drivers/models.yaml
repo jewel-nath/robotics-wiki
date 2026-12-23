@@ -1,0 +1,147 @@
+# The motor drivers and servo adapters, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds
+# and the keys of `specs`. After a change run tools/build_index.py: it writes these rows into the pages and into wiki/components/README.md.
+
+# ---- for motors with brushes ----
+
+- id: pololu-drv8833
+  maker: pololu
+  model: DRV8833 dual carrier (2130)
+  kind: dc-driver
+  does: Drives two TT or N20 motors from 1 or 2 lithium cells
+  specs: {voltage_v: "2.7-10.8", channels: 2, rated_current_a: 1.2, peak_current_a: 2}
+  interfaces: [pwm]
+  price: {usd: 10.95, as_of: 2026-12-23, url: "https://www.pololu.com/product/2130", at: maker}
+  docs: "https://www.pololu.com/product/2130"
+  checked: 2026-12-23
+  page: dc-motor-driver
+
+- id: pololu-tb6612fng
+  maker: pololu
+  model: TB6612FNG dual carrier (713)
+  kind: dc-driver
+  does: Drives two N20 or small 37 mm motors on 12 V
+  specs: {voltage_v: "4.5-13.5", channels: 2, rated_current_a: 1, peak_current_a: 3}
+  interfaces: [pwm]
+  price: {usd: 4.95, as_of: 2026-12-23, url: "https://www.pololu.com/product/713", at: maker}
+  docs: "https://www.pololu.com/product/713"
+  checked: 2026-12-23
+  page: dc-motor-driver
+
+- id: stmicroelectronics-l298n
+  maker: stmicroelectronics
+  model: L298N
+  kind: dc-driver
+  does: The old chip on many cheap boards; it wastes much of the voltage as heat, so take a newer one
+  specs: {voltage_v: "up to 46", channels: 2, rated_current_a: 2, peak_current_a: 3}
+  interfaces: [pwm]
+  price:
+  docs: "https://www.st.com/resource/en/datasheet/l298.pdf"
+  checked: 2026-12-23
+  page: dc-motor-driver
+  note: Loses 1.8 to 3.2 V at 1 A
+
+# ---- for brushless motors ----
+
+- id: odrive-s1
+  maker: odrive
+  model: ODrive S1
+  kind: bldc-driver
+  does: Turns one bare brushless motor into a servo, with a magnet encoder on the board
+  specs: {voltage_v: "12-48", channels: 1, rated_current_a: 20, peak_current_a: "40-80"}
+  interfaces: [can, usb, uart, step-dir, rs485-encoder, spi-encoder, hall]
+  price: {usd: 149, as_of: 2026-12-23, url: "https://shop.odriverobotics.com/products/odrive-s1", at: maker}
+  docs: "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html"
+  checked: 2026-12-23
+  page: odrive
+  note: Supply 50.5 V at the very most. 20 A in free air, 40 A on a heat spreader; the peak depends on the voltage
+
+- id: odrive-pro
+  maker: odrive
+  model: ODrive Pro
+  kind: bldc-driver
+  does: The stronger one, for larger motors with a fan on the driver
+  specs: {voltage_v: "15-58", channels: 1, rated_current_a: 20, peak_current_a: 100}
+  interfaces: []
+  price: {usd: 229, as_of: 2026-12-23, url: "https://shop.odriverobotics.com/products/odrive-pro", at: maker}
+  docs: "https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html"
+  checked: 2026-12-23
+  page: odrive
+  note: 20 A in free air, 80 A with a fan; the peak is for 3 s
+
+- id: odrive-micro
+  maker: odrive
+  model: ODrive Micro
+  kind: bldc-driver
+  does: The small one, for one small brushless motor
+  specs: {voltage_v: "12-24", channels: 1, rated_current_a: 3.5, peak_current_a: 7}
+  interfaces: []
+  price: {usd: 89, as_of: 2026-12-23, url: "https://shop.odriverobotics.com/products/odrive-micro", at: maker}
+  docs: "https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html"
+  checked: 2026-12-23
+  page: odrive
+  note: Supply 31 V at the very most
+
+- id: rev-robotics-spark-max
+  maker: rev-robotics
+  model: SPARK MAX (REV-11-2158)
+  kind: bldc-driver
+  does: Drives one motor of a MAXSwerve module
+  specs: {voltage_v: "5.5-24", channels: 1, rated_current_a: 60}
+  interfaces: [can, pwm, usb]
+  price: {usd: 100, as_of: 2026-12-23, url: "https://www.revrobotics.com/rev-11-2158/", at: maker}
+  docs: "https://www.revrobotics.com/rev-11-2158/"
+  checked: 2026-12-23
+  page: rev-maxswerve
+  note: Supply 30 V at the very most
+
+- id: zltech-zlac8015d
+  maker: zltech
+  model: ZLAC8015D
+  kind: bldc-driver
+  does: One box for two of ZLTECH's hub motors, with an emergency-stop input
+  specs: {voltage_v: "24-48", channels: 2, rated_current_a: 15, peak_current_a: 30}
+  interfaces: [can, rs485]
+  price:
+  docs: "https://github.com/openAMRobot/openamr-platform-hw/tree/main/datasheets/ZLTech/drivers/ZLAC8015D_Manuals"
+  checked: 2026-12-23
+  page: zltech-zlac8015d
+
+# ---- servo adapters ----
+
+- id: adafruit-pca9685-815
+  maker: adafruit
+  model: PCA9685 16-channel servo driver (815)
+  kind: servo-adapter
+  does: Makes the pulses for 16 hobby servos from two I2C wires
+  specs: {channels: 16}
+  interfaces: [i2c, pwm]
+  price: {usd: 14.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/815", at: maker}
+  docs: "https://www.adafruit.com/product/815"
+  checked: 2026-12-23
+  page: pwm-servo
+
+- id: robotis-u2d2
+  maker: robotis
+  model: U2D2
+  kind: servo-adapter
+  does: Links a PC to a bus of Dynamixel servos; it does not feed them
+  specs: {}
+  interfaces: [usb, ttl-bus, rs485]
+  price: {usd: 36.92, as_of: 2026-12-23, url: "https://robotis.us/products/u2d2", at: maker}
+  docs: "https://docs.robotis.com/docs/parts/interface/u2d2/"
+  checked: 2026-12-23
+  page: robotis-dynamixel-x
+
+- id: waveshare-bus-servo-driver-board
+  maker: waveshare
+  model: Serial bus servo driver board
+  kind: servo-adapter
+  does: Links a PC or a microcontroller to a bus of Feetech servos
+  specs: {}
+  interfaces: [ttl-bus]
+  price: {usd: 10.6, as_of: 2026-12-24, url: "https://github.com/TheRobotStudio/SO-ARM100", at: marketplace}
+  docs: "https://github.com/TheRobotStudio/SO-ARM100"
+  figures_from: user
+  checked: 2026-12-24
+  page: feetech-sts3215
+  note: The price is the one in the SO-101's parts list

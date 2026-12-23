@@ -19,7 +19,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 2. **Not in a list? Search the text:** `grep -ril "hub motor" wiki skills`. Every page begins with a one-line `summary`, `tags`
    (topics from a fixed list) and `keywords` (every other word, such as `sts3215`).
 3. **Say how sure it is.** `evidence` is `built` (somebody built or ran it), `researched` (read in its repository, documents or paper)
-   or `vendor-claim` (only the maker says so). Prices and versions are as old as `last_verified`: check them again before anybody buys.
+   or `vendor-claim` (only the maker says so). Prices and versions are as old as the date beside them, or as `last_verified`: check them again before anybody buys.
 4. **Name the page and its source.** `[3]` in the text is entry 3 of the list at the end of the page.
 5. **Not in the wiki? Say so.** Never fill a gap with a guess.
 
@@ -36,8 +36,9 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | You have | Put it in | Template |
 |---|---|---|
 | Facts about a robot | `wiki/robots/<slug>.md` | `templates/robot.md` |
-| Facts about a component | `wiki/components/<folder>/<maker>-<model>.md` | `templates/part.md` |
-| A company that makes components | an entry in `sources/makers.yaml`, before a page names it | |
+| A model of a component: figures, price | a row in `wiki/components/<folder>/models.yaml` | [Models](docs/frontmatter.md#models) |
+| More to say about it: traps, wiring, how it compares | a page `wiki/components/<folder>/<maker>-<family>.md`, which its rows name | `templates/part.md` |
+| A company that makes components | an entry in `sources/makers.yaml`, before a row names it | |
 | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/` or `wiki/robot-learning/<folder>/` | `templates/tool.md` |
 | How something works | `wiki/concepts/<slug>.md` | `templates/concept.md` |
 | Options compared, with a recommendation | `wiki/guides/<slug>.md` | `templates/guide.md` |
@@ -57,7 +58,8 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 - **Header:** the fields in [docs/frontmatter.md](docs/frontmatter.md). The file name is the slug. `tags` and `use_cases` take only words
   from [tools/words.yaml](tools/words.yaml); any other word goes into `keywords`.
 - **Every number has a source:** a `[n]` in the text and an entry in the one numbered list at the end. What is unknown stays empty.
-- **Costs** are in USD, with date, source and kind: `bom`, `kit` or `retail`.
+- **Costs** are in USD, with date and source. A robot's says its kind too: `bom`, `kit` or `retail`. A component's price stands only in
+  its row in `models.yaml`; its page says it in words.
 - **Plain English.** Short sentences and common words, for readers whose first language is not English.
 - **Our own words.** Link to other people's files. Copying one needs a licence that allows it, a `copied` entry in the registry and
   an `upstream.md` beside it.
@@ -75,7 +77,8 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | `/new-project <name>` | starts a robot's repository from the template | [new-project.md](.claude/commands/new-project.md) |
 
 **After any change** to a page, a skill or the registry, run both and fix every error. The first writes the tables between
-`<!-- index:start -->` and `<!-- index:end -->` and the file `NOTICE`, so never edit those by hand. The second also runs on GitHub.
+`<!-- index:start -->` and `<!-- index:end -->`, those between `<!-- models:start -->` and `<!-- models:end -->`, and the file `NOTICE`,
+so never edit those by hand. The second also runs on GitHub.
 
 ```bash
 uv run tools/build_index.py

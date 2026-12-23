@@ -36,8 +36,9 @@ types:
       drive: [differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying]
       openness: [full, partial, software-only, closed-reference]
   part:
-    required: [kind]  # its `folder` in tools/words.yaml must be the page's; `maker` must be in sources/makers.yaml
+    required: [kind]  # its `folder` in tools/words.yaml must be the page's; a list when the page's models have several
     renamed: {category: kind, subcategory: kind}
+    in_rows: [maker, model, specs, interfaces, cost, where_to_buy, datasheet]  # these stand in models.yaml, not on the page
     enums:
       kind: component_kinds
   tool:
@@ -82,6 +83,14 @@ stale_days:
 
 source_note:
   required: [type, name, registry, url, commit, read_on]
+
+# One model in a models.yaml. Its `kind`, `specs`, `figures_from` and `price.at` take their words from tools/words.yaml.
+model:
+  fields: [id, maker, model, kind, does, specs, interfaces, price, docs, checked, page]  # every row has them all; unknown is empty
+  required: [id, model, kind, does, docs, checked]  # these are never empty
+  optional: [figures_from, note]
+  price: [usd, as_of, url, at]
+  old_price_days: 90  # tools/lint.py --old-prices names the older ones
 
 # One company in sources/makers.yaml.
 maker:

@@ -1,18 +1,10 @@
 ---
 type: part
 name: Waveshare DDSM115 direct-drive wheel
-summary: A 101 mm rubber wheel with motor, driver and encoder inside, 0.96 N·m rated at 115 rpm on 18 V over RS485 for $65; two of them drive a robot of up to about 10 kg without gears, noise or a motor board.
+summary: A 101 mm rubber wheel with motor, driver and encoder inside, 0.96 N·m rated at 115 rpm on 18 V over RS485; two of them drive a robot of up to about 10 kg without gears, noise or a motor board.
 tags: []
 keywords: [waveshare, ddsm115, ddsm210, ddsm315, ddsm350, dfrobot, m0601, direct-drive, hub-motor, wheel, rs485, mobile-base]
 kind: hub-motor
-maker: waveshare
-model: DDSM115
-specs: {rated_torque_nm: 0.96, stall_torque_nm: 2.0, speed_rpm: 115, voltage_v: "18 rated, 12-24", stall_current_a: 2.7, mass_g: 765, wheel_diameter_mm: 101, encoder_counts: 4096, bus: "RS485, 115200 baud"}
-interfaces: [rs485]
-cost: {usd: 64.99, qty: 1, as_of: 2026-12-23, source: "https://www.waveshare.com/ddsm115.htm"}
-where_to_buy:
-  - {seller: Waveshare, url: "https://www.waveshare.com/ddsm115.htm", as_of: 2026-12-23}
-datasheet: "https://www.waveshare.com/wiki/DDSM115"
 alternatives: [zltech-zllg, hoverboard-hub-motor, dc-gear-motor]
 evidence: researched
 last_verified: 2026-12-23
@@ -24,14 +16,22 @@ A small wheel that is its own motor: no gearbox, with the driver, a Hall sensor 
 between toy gear motors and the 3 kg hub motors of delivery robots. DFRobot sells what looks like the same
 motor as the M0601: its torque and speed are the same [4].
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Maker | Rated torque (N·m) | Stall torque (N·m) | Rated speed (rpm) | No-load speed (rpm) | Supply (V) | Rated current (A) | Stall current (A) | Counts a turn | Wheel (mm) | Mass (g) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DDSM115 | Waveshare | 0.96 | 2.0 | 115 | 200 | 12-24 | 1.25 | 2.7 | 4,096 | 101 | 765 | RS485 | [$64.99](https://www.waveshare.com/ddsm115.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/ddsm115.htm) | Rated at 18 V |
+| DDSM350-CT | Waveshare | — | — | — | — | 24 | — | — | — | — | — | CAN | — | [2026-12-23](https://docs.waveshare.com/DDSM350-CT) | — |
+| M0601 | DFRobot | 0.96 | 2.0 | 115 | — | — | — | — | — | — | — | — | — | [2026-12-23](https://www.dfrobot.com/product-3077.html) | — |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Torque | 0.96 N·m rated at 1.25 A, 2.0 N·m locked at 2.7 A | [1] |
-| Speed | 115 rpm rated, 200 rpm with no load | [1] |
 | Supply | 18 V rated (5 lithium cells) [1]; 12 to 24 V allowed [2] | |
-| Size | 765 g; the "115" is the speed, not the size: the tyre measures 101 mm in Waveshare's own CAD | [1] |
+| Size | the "115" is the speed, not the size: the tyre measures 101 mm in Waveshare's own CAD | [1] |
 | Bus | RS485 at 115,200 baud, 10-byte frames with a checksum; an ID for each wheel | [2] |
 | Modes | current, speed (the default) and position | [2] |
 | Reports | speed, position, current, winding temperature, error codes | [2] |
@@ -59,7 +59,7 @@ input on its plug [3].
 
 ## Alternatives
 
-- [DC gear motor](dc-gear-motor.md): $10 to $60, weaker or slower, with gear play; right for robots under 3 kg.
+- [DC gear motor](dc-gear-motor.md): cheaper in the small sizes, weaker or slower, with gear play; right for robots under 3 kg.
 - [ZLTECH ZLLG65](zltech-zllg.md): six times the torque and four times the mass, for 25 to 50 kg robots.
 - [Feetech STS3215](feetech-sts3215.md) as a wheel motor: as strong, but it turns at half the speed or less.
 

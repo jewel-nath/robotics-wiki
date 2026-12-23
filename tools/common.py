@@ -18,6 +18,9 @@ SKIP_DIRS = {".git", "vendor", "node_modules", ".venv", "__pycache__", "site"}
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 INDEX_START = "<!-- index:start -->"
 INDEX_END = "<!-- index:end -->"
+MODELS_START = "<!-- models:start -->"
+MODELS_END = "<!-- models:end -->"
+MODEL_SECTIONS = ("components",)  # the wiki sections whose folders hold a models.yaml
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
@@ -56,6 +59,16 @@ def fixed_words(name: str) -> dict[str, dict]:
 def makers() -> dict[str, dict]:
     """The companies of sources/makers.yaml: id -> its `name`, website, shop and country."""
     return load_yaml(ROOT / "sources" / "makers.yaml")
+
+
+def model_files() -> list[Path]:
+    return [path for section in MODEL_SECTIONS for path in sorted((ROOT / "wiki" / section).glob("*/models.yaml"))]
+
+
+@functools.cache
+def model_rows() -> list[tuple[Path, dict]]:
+    """Every model of every models.yaml, with the folder it stands in, in the order of the files."""
+    return [(path.parent, row) for path in model_files() for row in load_yaml(path) or []]
 
 
 def as_list(value) -> list:
@@ -145,18 +158,21 @@ def cost_words(cost) -> str:
     """A page's cost for a reader: "$1,000 in parts", or nothing when it is not known."""
     if not isinstance(cost, dict) or is_empty(cost.get("usd")):
         return ""
+    return f"{dollars(cost['usd'])} {COST_KIND.get(cost.get('type'), '')}".strip()
+
+
+def dollars(usd) -> str:
     try:
-        amount = float(cost["usd"])
-        shown = f"{amount:,.0f}" if amount == int(amount) else f"{amount:,.2f}"
+        amount = float(usd)
     except ValueError:  # a range such as 15-19
-        shown = cost["usd"]
-    return f"${shown} {COST_KIND.get(cost.get('type'), '')}".strip()
+        return f"${usd}"
+    return f"${amount:,.0f}" if amount == int(amount) else f"${amount:,.2f}"
 
 
-def replace_index(text: str, body: str) -> str | None:
-    """Put body between the index markers; None when the markers are missing."""
-    start = text.find(INDEX_START)
-    end = text.find(INDEX_END)
+def replace_index(text: str, body: str, start_mark: str = INDEX_START, end_mark: str = INDEX_END) -> str | None:
+    """Put body between the markers; None when they are missing."""
+    start = text.find(start_mark)
+    end = text.find(end_mark)
     if start < 0 or end < start:
         return None
-    return f"{text[: start + len(INDEX_START)]}\n{body.strip()}\n{text[end:]}"
+    return f"{text[: start + len(start_mark)]}\n{body.strip()}\n{text[end:]}"

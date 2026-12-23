@@ -9,6 +9,13 @@
 #
 # What is unknown stays empty. Entries are in the order of the alphabet.
 
+adafruit:
+  name: Adafruit
+  website: "https://www.adafruit.com/"
+  shop: "https://www.adafruit.com/"
+  country:
+  last_checked: 2026-12-24
+
 arduino:
   name: Arduino
   website: "https://www.arduino.cc/"
@@ -28,6 +35,13 @@ damiao:
   website: "https://www.mdmbot.com/"
   shop:
   country: China
+  last_checked: 2026-12-24
+
+dfrobot:
+  name: DFRobot
+  website: "https://www.dfrobot.com/"
+  shop: "https://www.dfrobot.com/"
+  country:
   last_checked: 2026-12-24
 
 espressif:
@@ -99,6 +113,13 @@ pjrc:
   shop: "https://www.pjrc.com/store/"
   country: United States
   last_checked: 2026-12-24
+
+pololu:
+  name: Pololu
+  website: "https://www.pololu.com/"
+  shop: "https://www.pololu.com/"
+  country:
+  last_checked: 2026-12-23
 
 raspberry-pi:
   name: Raspberry Pi

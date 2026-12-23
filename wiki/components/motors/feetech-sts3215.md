@@ -5,14 +5,6 @@ summary: Feetech's 55 g serial-bus servo with a 360° magnetic encoder, 2.9 N·m
 tags: [lerobot, so-101]
 keywords: [feetech, sts3215, sts3250, sts3095, st-3215-c018, serial-bus-servo, smart-servo, ttl, half-duplex]
 kind: bus-servo
-maker: feetech
-model: STS3215
-specs: {stall_torque_nm: 2.94, rated_torque_nm: 0.98, speed_rpm: 45, voltage_v: "4-14 (12 V version)", stall_current_a: 2.7, mass_g: 55, size_mm: "45.2 x 24.7 x 35", encoder_counts: 4096, baud: "38400 to 1000000", ids: "0-253"}
-interfaces: [ttl-bus]
-cost: {usd: 16.99, qty: 1, as_of: 2026-12-23, source: "https://www.waveshare.com/st3215-servo.htm"}
-where_to_buy:
-  - {seller: Waveshare, url: "https://www.waveshare.com/st3215-servo.htm", as_of: 2026-12-23}
-datasheet: "https://www.feetechrc.com/525603.html"
 alternatives: [robotis-dynamixel-x, damiao-dm-j, pwm-servo]
 evidence: researched
 last_verified: 2026-12-23
@@ -24,25 +16,41 @@ A smart servo: motor, steel gears, driver and a 12-bit absolute encoder in one 5
 three-wire bus, and each reports its position, speed, load, voltage and current. It suits arms that lift up to about half a
 kilogram, and the wheels of light robots.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Bus servo**
+
+| Model | Maker | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| STS3215, 12 V (ST-3215-C018) | Feetech | 0.98 | 2.94 | 45 | 4-14 | 2.7 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$16.99](https://www.waveshare.com/st3215-servo.htm), 2026-12-23 | [2026-12-23](https://www.feetechrc.com/525603.html) | The shop's lowest price for the STS3215; it depends on the version |
+| STS3215, 7.4 V | Feetech | — | 1.91 | 52 | 4-7.4 | 2.5 | 4,096 | — | — | TTL bus | [$13.89](https://github.com/TheRobotStudio/SO-ARM100), 2026-12-23, marketplace | [2026-12-23](https://www.waveshare.com/st3215-servo.htm), a seller's figures | The price is the one in the SO-101's parts list |
+| STS3250 (ST-3250-C001) | Feetech | 1.57 | 4.9 | 75 | 6-12 | 4.2 | 4,096 | 74.5 | — | TTL bus | — | [2026-12-23](https://www.feetechrc.com/562636.html) | 0.133 s for 60° |
+
+**Servo adapter**
+
+| Model | Maker | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|
+| Serial bus servo driver board | Waveshare | TTL bus | [$10.60](https://github.com/TheRobotStudio/SO-ARM100), 2026-12-24, marketplace | [2026-12-24](https://github.com/TheRobotStudio/SO-ARM100), a user's figures | The price is the one in the SO-101's parts list |
+<!-- models:end -->
+
 ## Specs
 
 Feetech sells one case in several strengths. Order by the full code, because "STS3215" alone does not say which one you get.
 
 | Figure | STS3215, 12 V (ST-3215-C018) | STS3215, 7.4 V | STS3250 (ST-3250-C001) |
 |---|---|---|---|
-| Stall torque | 2.94 N·m, 30 kg·cm [1] | 1.91 N·m, 19.5 kg·cm at 7.4 V [2]; 1.62 N·m at 6 V [3] | 4.90 N·m, 50 kg·cm [4] |
-| Rated torque | 0.98 N·m, 10 kg·cm [1] | not given | 1.57 N·m, 16 kg·cm [4] |
-| Speed, no load | 45 rpm [2] | 52 rpm [2] | 75 rpm (0.133 s for 60°) [4] |
-| Stall current | 2.7 A [1] | 2.5 A [2] | 4.2 A [4] |
-| Supply | 4 to 14 V [1]; Waveshare says 6 to 12.6 V [2] | 4 to 7.4 V [2] | 6 to 12 V [4] |
-| Mass, case, motor | 55 g, plastic, iron core [1] | not given | 74.5 g, aluminium, coreless [4] |
+| Stall torque in the shops' unit | 30 kg·cm [1] | 19.5 kg·cm at 7.4 V [2]; 1.62 N·m at 6 V [3] | 50 kg·cm [4] |
+| Rated torque in the shops' unit | 10 kg·cm [1] | not given | 16 kg·cm [4] |
+| Supply | 4 to 14 V says Feetech [1], 6 to 12.6 V says Waveshare [2] | one figure only | one figure only |
+| Case, motor | plastic, iron core [1] | not given | aluminium, coreless [4] |
 
-All have 4,096 counts a turn, no end stop, and a bus speed of 38,400 baud to 1 Mbaud [1][4]. Waveshare sells the STS3215 from
-$16.99 to $21.99 [2]; the SO-101's parts list has the 7.4 V one at $13.89 each [3].
+All have 4,096 counts a turn, no end stop, and a bus speed of 38,400 baud to 1 Mbaud [1][4] and IDs from 0 to 253 [2].
+The no-load speed of the 12 V one is Waveshare's figure [2]. What the STS3215 costs there depends on the version [2].
 
 ## Using it
 
-- **Wiring:** one half-duplex serial wire, power and ground, from servo to servo. A PC needs a bus adapter, about $11 [3].
+- **Wiring:** one half-duplex serial wire, power and ground, from servo to servo. A PC needs a small bus adapter [3].
 - **Give each servo its own number first.** They all leave the factory as ID 1, so connect one at a time while you set it [5].
 - **Modes:** a position within one turn (0 to 4095, middle 2047), steps over many turns, and continuous speed for a wheel [1][5].
 - **Gears for a leader arm:** the 7.4 V version comes with 1/345, 1/191 and 1/147 gears. The SO-101's leader mixes them, so that a
@@ -66,8 +74,8 @@ counts. [Choose a low-cost arm](../../guides/choose-a-low-cost-arm.md) has a tab
 
 ## Alternatives
 
-- [Dynamixel X](robotis-dynamixel-x.md): torque control on most models and better documents, from $27 for a small plastic one to $310 for one
-  that is stronger than this.
+- [Dynamixel X](robotis-dynamixel-x.md): torque control on most models and better documents, a small plastic one costs somewhat
+  more than this servo, one that is stronger than this about eighteen times as much.
 - [Damiao DM-J](damiao-dm-j.md): the next step up, for joints that need more than about 2 N·m all day.
 - [Hobby PWM servo](pwm-servo.md): cheaper, but it reports nothing.
 - Compared in [Choose a joint motor](../../guides/choose-a-joint-motor.md).

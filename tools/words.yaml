@@ -27,7 +27,7 @@ component_folders:  # the folders of wiki/components/, in the order of its list
   displays-audio: {name: Displays and audio, about: "what people see, hear and press"}
   mechanical: {name: Mechanical, about: "wheels, bearings, frames and fasteners"}
 
-component_kinds:  # `kind` of a component: exactly one; `folder` is where its page must be
+component_kinds:  # `kind` of a model: exactly one, and of a page: those of its models; `folder` is where they must be
   # microcontrollers
   chip: {folder: microcontrollers, name: Microcontroller chip, about: "the chip or its module, to solder on a board of your own"}
   board: {folder: microcontrollers, name: Microcontroller board, about: "a chip with USB and pins, ready to program"}
@@ -96,6 +96,34 @@ component_kinds:  # `kind` of a component: exactly one; `folder` is where its pa
   extrusion: {folder: mechanical, name: Extrusion, about: "aluminium profiles for frames"}
   screw: {folder: mechanical, name: Screw, about: "screws, nuts and threaded inserts"}
   sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}
+
+spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in every folder. The most telling first: the lists show the first five
+  rated_torque_nm: {name: Rated torque, unit: N·m, about: "what it can hold all day"}
+  stall_torque_nm: {name: Stall torque, unit: N·m, about: "with the shaft blocked; for seconds"}
+  peak_torque_nm: {name: Peak torque, unit: N·m, about: "the most it may give for a moment while it turns"}
+  rated_speed_rpm: {name: Rated speed, unit: rpm, about: "at the rated torque"}
+  no_load_speed_rpm: {name: No-load speed, unit: rpm, about: "with nothing to move; a servo's seconds for 60° are turned into rpm"}
+  voltage_v: {name: Supply, unit: V, about: "the voltage it runs on; for a driver that of the motor supply"}
+  channels: {name: Channels, unit: "", about: "how many motors or servos it drives"}
+  rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, or what a driver gives on each channel"}
+  peak_current_a: {name: Peak current, unit: A, about: "for a moment"}
+  stall_current_a: {name: Stall current, unit: A, about: "what a motor takes with the shaft blocked"}
+  speed_constant_rpm_per_v: {name: Speed constant, unit: rpm/V, about: "how much faster a brushless motor turns with each volt"}
+  gear_ratio: {name: Gear ratio, unit: "", about: "turns of the motor for one turn of the shaft"}
+  encoder_counts: {name: Counts a turn, unit: "", about: "steps that its sensor counts in one turn of the shaft"}
+  wheel_diameter_mm: {name: Wheel, unit: mm, about: "diameter with its tyre"}
+  load_pair_kg: {name: Load on two, unit: kg, about: "the robot that two such wheels may carry"}
+  mass_g: {name: Mass, unit: g, about: "of one piece"}
+  size_mm: {name: Size, unit: mm, about: "length x width x height, or Ø and length"}
+
+figures_from:  # `figures_from` of a model: who gives the figures, when it is not the maker
+  seller: {name: "a seller's", about: "a shop that sells it"}
+  user: {name: "a user's", about: "somebody who works with it"}
+
+price_at:  # `price.at` of a model: where the price was read
+  maker: {name: The maker, about: "the maker's own shop"}
+  distributor: {name: Distributor, about: "a shop that sells many makers and ships worldwide"}
+  marketplace: {name: Marketplace, about: "many sellers under one roof, such as AliExpress or Amazon; the lists mark it"}
 
 build_difficulty:  # `build.difficulty` of a robot: the hardest thing the build asks for sets the number
   1: {name: Very easy, about: "a kit with the robot's parts in it: hand tools, screws and plugs; no printing, no soldering"}

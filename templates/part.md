@@ -4,14 +4,7 @@ name:
 summary:
 tags: []           # at most 6, the most useful first: the words under tags in tools/words.yaml
 keywords: []       # every other word somebody may search for: models, makers, chips, other names
-kind:              # one id from component_kinds in tools/words.yaml; it also says the folder
-maker:             # an id from sources/makers.yaml, or a list of them; empty when nobody in particular makes it
-model:
-specs: {}          # units in key names: stall_torque_kgcm, voltage_v, speed_rpm
-interfaces: []
-cost: {usd: , qty: 1, as_of: , source: }
-where_to_buy: []   # - {seller: , url: , as_of: }
-datasheet:
+kind:              # one id from component_kinds in tools/words.yaml, or a list when its models have several; it also says the folder
 alternatives: []
 evidence:          # built | researched | vendor-claim
 last_verified:
@@ -21,7 +14,15 @@ last_verified:
 
 <!-- Two lines: what it is and what kind of robot it suits. -->
 
+<!-- The models go into models.yaml in this folder first, one row each, with `page:` set to this file's name: docs/frontmatter.md,
+     "Models". tools/build_index.py then writes them, with their figures and prices, between these two markers. -->
+<!-- models:start -->
+<!-- models:end -->
+
 ## Specs
+
+<!-- Only what a row cannot say: conditions, measured values, sources that disagree. Nothing to say: leave the section out. No price
+     in dollars anywhere on the page: say it in words. -->
 
 | Spec | Value | Source |
 |---|---|---|

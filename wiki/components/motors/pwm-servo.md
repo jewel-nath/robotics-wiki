@@ -5,14 +5,6 @@ summary: The cheapest way to turn something to an angle, from the 9 g SG90 (0.18
 tags: [beginner-friendly]
 keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, education, desk-robot]
 kind: pwm-servo
-maker: towerpro
-model: SG90, MG90S, MG996R
-specs: {stall_torque_nm: "0.18 (SG90) to 1.08 (MG996R at 6 V)", voltage_v: "4.8-6", mass_g: "9 to 55", signal: "one pulse of 1 to 2 ms, 50 times a second"}
-interfaces: [pwm]
-cost: {usd: 5.95, qty: 1, as_of: 2026-12-23, source: "https://www.adafruit.com/product/169"}
-where_to_buy:
-  - {seller: Adafruit, url: "https://www.adafruit.com/product/169", as_of: 2026-12-23}
-datasheet: "https://towerpro.com.tw/product/mg996r/"
 alternatives: [feetech-sts3215, robotis-dynamixel-x]
 evidence: researched
 last_verified: 2026-12-23
@@ -23,20 +15,42 @@ last_verified: 2026-12-23
 Motor, gears and a small controller in a plastic box: the length of a pulse sets the angle. They move the faces, ears and legs of desk
 robots such as [Sesame](../../robots/sesame.md) and [Petoi's cats and dogs](../../robots/petoi-nybble-bittle.md).
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**PWM servo**
+
+| Model | Maker | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Mass (g) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SG90 | TowerPro | 0.18 | 100 | 4.8-6 | — | 9 | PWM | — | [2026-12-23](https://towerpro.com.tw/product/sg90-7/) | Torque at 4.8 V; 0.10 s for 60° |
+| MG90S | TowerPro | 0.18 | 100 | — | — | 13.4 | PWM | — | [2026-12-23](https://towerpro.com.tw/product/mg90s-3/) | Torque at 4.8 V; 0.10 s for 60° |
+| MG996R | TowerPro | 1.08 | 53 | 4.8-6 | 1.4 | 55 | PWM | — | [2026-12-23](https://towerpro.com.tw/product/mg996r/) | Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V |
+| SG92R | TowerPro | — | — | — | — | 9 | PWM | [$5.95](https://www.adafruit.com/product/169), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/169), a seller's figures | — |
+| MG90D | TowerPro | — | — | — | — | 13 | PWM | [$9.95](https://www.adafruit.com/product/1143), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/1143), a seller's figures | — |
+| Standard servo, metal gears (1142) | Adafruit | 1 | — | — | — | — | PWM | [$19.95](https://www.adafruit.com/product/1142), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/1142) | — |
+
+**Servo adapter**
+
+| Model | Maker | Channels | Bus or plug | Price | Read |
+|---|---|---|---|---|---|
+| PCA9685 16-channel servo driver (815) | Adafruit | 16 | I2C, PWM | [$14.95](https://www.adafruit.com/product/815), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/815) |
+<!-- models:end -->
+
 ## Specs
 
 | Figure | SG90 | MG90S | MG996R |
 |---|---|---|---|
-| Stall torque | 0.18 N·m at 4.8 V [1] | 0.18 N·m at 4.8 V [2] | 0.92 N·m at 4.8 V, 1.08 at 6 V [3] |
-| Speed | 0.10 s for 60° [1] | 0.10 s for 60° [2] | 0.19 s for 60° at 4.8 V [3] |
-| Mass, gears | 9 g, plastic [1] | 13.4 g, metal [2] | 55 g, metal [3] |
-| Stall current | 0.5 to 2 A while moving [1] | not given | 1.4 A [3] |
+| Gears | plastic [1] | metal [2] | metal [3] |
+| Current | 0.5 to 2 A while moving [1] | not given | stall current in the table above |
 
-Adafruit sells the next size of each kind: a 9 g one at $5.95 [4], a metal 13 g one at $9.95 [5] and a standard 1 N·m one at $19.95 [6].
+Adafruit sells one of each size: a 9 g one [4], a 13 g one with metal gears [5] and a standard one of 1 N·m [6].
+
+**The signal:** one pulse of about 1 to 2 ms, 50 times a second. Servos differ: Adafruit's standard one turns 120° on pulses of
+1.5 to 2.5 ms, and further on longer ones [6].
 
 ## Using it
 
-- **Many servos from two wires:** a PCA9685 board gives 16 pulse outputs over I2C for $14.95 [7]. An ESP32-S3 makes 8 without one.
+- **Many servos from two wires:** a PCA9685 board gives 16 pulse outputs over I2C [7]. An ESP32-S3 makes 8 without one.
 - **Power them apart from the brain.** A few servos that start together pull several amps and reset the microcontroller. Give them their
   own 5 to 6 V supply, join the grounds, and put a large capacitor at the servos.
 - **Turn the pulses off** when nothing has to be held. It stops the buzzing and saves the battery.
@@ -51,8 +65,8 @@ Adafruit sells the next size of each kind: a 9 g one at $5.95 [4], a metal 13 g 
 
 ## Alternatives
 
-- [Feetech STS3215](feetech-sts3215.md): from $17, knows its angle, load and temperature, and needs one bus for all.
-- [Dynamixel XL330](robotis-dynamixel-x.md): the 18 g smart servo, $27.
+- [Feetech STS3215](feetech-sts3215.md): dearer, but it knows its angle, load and temperature, and needs one bus for all.
+- [Dynamixel XL330](robotis-dynamixel-x.md): an 18 g smart servo, dearer again.
 - Compared in [Choose a joint motor](../../guides/choose-a-joint-motor.md).
 
 ## Sources

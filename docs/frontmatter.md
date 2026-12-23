@@ -72,24 +72,67 @@ The lint checks the numbers, the links, the dates and that every citation has it
 
 | Field | Values |
 |---|---|
-| `kind` | one word from `component_kinds` in [tools/words.yaml](../tools/words.yaml), for example `bus-servo`, `2d-lidar`. A page that fits two takes the main one |
-| `maker` | an id from [sources/makers.yaml](../sources/makers.yaml), or a list of ids when the page covers several named makers. Empty when nobody in particular makes it. For a module or chip built on another firm's part it is the company that sells it |
-| `model` | text |
-| `specs` | keys that fit the kind, with units |
-| `interfaces` | list, for example `uart`, `ttl-bus`, `i2c`, `spi`, `can`, `usb`, `ethernet` |
-| `cost` | `{usd, qty, as_of, source}` |
-| `where_to_buy` | list of `{seller, url, as_of}` |
-| `datasheet` | URL |
+| `kind` | one word from `component_kinds` in [tools/words.yaml](../tools/words.yaml), for example `bus-servo`, `2d-lidar`; a list when the page's models in its own folder have several, the main one first |
 | `alternatives` | list of part slugs |
+
+**The maker, the figures, the buses and the price are not in the header.** They stand in the rows of `models.yaml`, described below.
+Pages in a folder that has no `models.yaml` yet still carry the old fields `maker`, `model`, `specs`, `interfaces`, `cost`,
+`where_to_buy` and `datasheet`, until their rows are written.
 
 The list of components names the robots that use each part, read from the robot pages' `stack`, so a
 part page does not list them itself. A page lives in the folder of `wiki/components/` that its `kind` names in
 `tools/words.yaml`; the folders, their shown names and their order are there too.
 
+### Models
+
+**One model, one row.** The rows are in `wiki/components/<folder>/models.yaml`, a list. A model gets a page only where there is more to
+say, and one page can serve a whole family.
+
+```yaml
+- id: waveshare-ddsm115
+  maker: waveshare
+  model: DDSM115
+  kind: hub-motor
+  does: A wheel with motor, driver and encoder inside, and no gearbox
+  specs: {rated_torque_nm: 0.96, rated_speed_rpm: 115, voltage_v: "12-24", mass_g: 765}
+  interfaces: [rs485]
+  price: {usd: 64.99, as_of: 2026-12-23, url: "https://www.waveshare.com/ddsm115.htm", at: maker}
+  docs: "https://www.waveshare.com/ddsm115.htm"
+  checked: 2026-12-23
+  page: waveshare-ddsm115
+  note: Rated at 18 V
+```
+
+Every row has all fields but the last two of this table. What is unknown stays empty.
+
+| Field | Values |
+|---|---|
+| `id` | `<maker>-<model>` in kebab-case, the only one in the wiki |
+| `maker` | an id from [sources/makers.yaml](../sources/makers.yaml). Empty only when nobody in particular makes it. For a module built on another firm's chip it is the company that sells the module |
+| `model` | the name or number to order it by |
+| `kind` | one word from `component_kinds`; its folder is the folder of the file |
+| `does` | one line in our own words: what it is for |
+| `specs` | keys from `spec_keys` in [tools/words.yaml](../tools/words.yaml), and no others. The unit is in the key's name. A value is a number, a range such as `"12-24"`, or `"up to 46"`; a size is `"45.2 x 24.7 x 35"` or `"Ø57 x 46"`. One meaning has one key in every folder, so look for it before you add one |
+| `interfaces` | list, for example `uart`, `ttl-bus`, `i2c`, `spi`, `can`, `usb`, `ethernet` |
+| `price` | `{usd, as_of, url, at}`, without shipping and tax. `at` is `maker` (its own shop), `distributor` or `marketplace`; a marketplace is marked in every list. No price known: the whole field is empty |
+| `docs` | the page or datasheet where the figures are read |
+| `checked` | the day they were read there |
+| `page` | slug of the page that tells more, or empty. It may be a page of another folder: an adapter can stand on the page of its servos |
+| `figures_from` | only when the figures are not the maker's own: `seller` or `user` |
+| `note` | conditions of a figure in a few words, such as "at 12 V", or what the price is for |
+
+- **Do not edit the tables by hand.** `tools/build_index.py` writes the rows into
+  [the list of components](../wiki/components/README.md) and, between `<!-- models:start -->` and `<!-- models:end -->`, into the page
+  that a row names. The markers stand under the page's introduction.
+- **A price stands only in its row.** On the page say it in words: "cheaper", "about a third of the price". The lint refuses an amount
+  in dollars there. Guides and robot pages keep the dated prices of their own sums.
+- **A page's own table** holds only what a row cannot say: conditions, measured values, sources that disagree.
+- **Old prices:** `uv run tools/lint.py --old-prices` names every price older than 90 days.
+
 ### Makers
 
 [sources/makers.yaml](../sources/makers.yaml) holds each company once, under its id. A new company gets its entry there before a
-page names it. A robot's `maker` stays plain text.
+model names it. A robot's `maker` stays plain text.
 
 | Field | Values |
 |---|---|

@@ -1,18 +1,10 @@
 ---
 type: part
 name: Damiao DM-J joint motors
-summary: Brushless joint motors with a planetary gearbox, driver and two encoders inside, on a CAN bus; the DM-J4310 gives 3 N·m all day at 300 g for about $120, the DM-J8009P 20 N·m, and together they make the kilogram-class open arms.
+summary: Brushless joint motors with a planetary gearbox, driver and two encoders inside, on a CAN bus; the DM-J4310 gives 3 N·m all day at 300 g, the DM-J8009P 20 N·m, and together they make the kilogram-class open arms.
 tags: [can-bus, torque-control]
 keywords: [damiao, dm-j4310, dm-j4340, dm-j4340p, dm-j8009p, dm-j10422p, quasi-direct-drive, qdd, can, can-fd, mit-mode, openarm]
 kind: joint-motor
-maker: damiao
-model: DM-J series
-specs: {rated_torque_nm: "3 (J4310) to 20 (J8009P)", peak_torque_nm: "7 to 40", speed_rpm: "120, 36 or 100 rated", voltage_v: "24 or 48 by version", mass_g: "300 to 896", gear_ratio: "10, 40 or 9", bus: "CAN 1 Mbit/s, CAN FD 5 Mbit/s"}
-interfaces: [can]
-cost: {usd: 120, qty: 1, as_of: 2026-12-23, source: "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html"}
-where_to_buy:
-  - {seller: Seeed Studio, url: "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html", as_of: 2026-12-23}
-datasheet: "https://wiki.seeedstudio.com/damiao_series/"
 alternatives: [robotis-dynamixel-x, feetech-sts3215, odrive]
 evidence: researched
 last_verified: 2026-12-23
@@ -24,23 +16,27 @@ Flat brushless motors with gears, driver and encoders in one housing, made for a
 together over CAN. They are the usual next step when bus servos are too weak: [MABEL](../../robots/mabel.md) and
 [Pixel](../../robots/cmu-pixel.md) use them.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Rated torque (N·m) | Peak torque (N·m) | Rated speed (rpm) | Supply (V) | Rated current (A) | Peak current (A) | Gear ratio | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DM-J4310-2EC V1.1 | 3 | 7 | 120 | 15-32 | 2.5 | 7.5 | 10 | 300 | Ø57 × 46 | CAN | [$120](https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html), 2026-12-23 | [2026-12-23](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
+| DM-J4340-2EC | 9 | 27 | 36 | 15-32 | 2.5 | 8 | 40 | 362 | Ø57 × 53 | CAN | — | [2026-12-23](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
+| DM-J4340P-2EC | 9 | 27 | 36 | 15-32 | 3 | 8 | 40 | 375 | Ø57 × 56.5 | CAN | [$175](https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html), 2026-12-23 | [2026-12-23](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
+| DM-J8009P-2EC | 20 | 40 | 100 | 15-32 | 20 | 50 | 9 | 896 | Ø98 × 62 | CAN | — | [2026-12-23](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version, speed at 24 V |
+<!-- models:end -->
+
 ## Specs
 
-| Model | Rated / peak torque | Rated speed | Gears | Mass | Size | Rated / peak current | Price |
-|---|---|---|---|---|---|---|---|
-| DM-J4310-2EC V1.1 | 3 / 7 N·m | 120 rpm | 10:1 | 300 g | Ø57 × 46 mm | 2.5 / 7.5 A | $120 [3] |
-| DM-J4340-2EC | 9 / 27 N·m | 36 rpm | 40:1 | 362 g | Ø57 × 53 mm | 2.5 / 8 A | |
-| DM-J4340P-2EC, with a cross-roller bearing | 9 / 27 N·m | 36 rpm | 40:1 | 375 g | Ø57 × 56.5 mm | 3 / 8 A | $175 [4] |
-| DM-J8009P-2EC | 20 / 40 N·m | 100 rpm at 24 V | 9:1 | 896 g | Ø98 × 62 mm | 20 / 50 A | |
-
-Figures from OpenArm's motor page [1] and Seeed's table [2]; prices on 2026-12-23. All have two single-turn 14-bit magnetic encoders,
-one before and one after the gears, so the joint knows its angle at power-on [1].
+The figures of the four models above stand on OpenArm's motor page [1] and in Seeed's table [2]. All have two single-turn 14-bit
+magnetic encoders, one before and one after the gears, so the joint knows its angle at power-on [1].
 
 ## Using it
 
 - **Supply:** the 24 V versions take 15 to 32 V, the 48 V versions 15 to 52 V [2]. An 8-cell LiFePO4 pack, 29.2 V when full, fits the
   24 V ones.
-- **Bus:** CAN or CAN FD [2]. OpenArm runs its motors at 5 Mbit/s [5]. A PC needs a USB-CAN adapter with FD.
+- **Bus:** CAN at 1 Mbit/s, or CAN FD [2]. OpenArm runs its motors at 5 Mbit/s [3]. A PC needs a USB-CAN adapter with FD.
 - **MIT mode** takes a target angle and speed, two gains and a torque in one message. With the gains at zero it is plain torque
   control [2]. There are also position and speed modes.
 - **Set up each motor alone:** its CAN ID, its zero, and the **timeout**, after which it lets go when no message comes [2].
@@ -65,6 +61,4 @@ one before and one after the gears, so the joint knows its angle at power-on [1]
 
 1. [OpenArm 1.0 docs: motor specifications](https://docs.openarm.dev/1.0/hardware/specifications/motor), accessed 2026-12-23
 2. [Seeed wiki: Damiao series, table and control modes](https://wiki.seeedstudio.com/damiao_series/), accessed 2026-12-23
-3. [Seeed: Damiao 4310 actuator](https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html), accessed 2026-12-23
-4. [Seeed: Damiao 4340P actuator](https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html), accessed 2026-12-23
-5. [OpenArm 1.0 docs: motor configuration](https://docs.openarm.dev/1.0/software/setup/motor-config), accessed 2026-12-23
+3. [OpenArm 1.0 docs: motor configuration](https://docs.openarm.dev/1.0/software/setup/motor-config), accessed 2026-12-23

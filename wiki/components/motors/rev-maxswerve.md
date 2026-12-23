@@ -1,18 +1,10 @@
 ---
 type: part
 name: REV 3 in MAXSwerve module
-summary: A 1.7 kg metal wheel module that drives and steers, from US school robotics, at $275 without motors and $555 with them; three or four of them make a base that moves in any direction and carries a two-armed robot.
+summary: A 1.7 kg metal wheel module that drives and steers, from US school robotics, sold without its motors, which with their controllers double the price; three or four of them make a base that moves in any direction and carries a two-armed robot.
 tags: []
 keywords: [rev-robotics, maxswerve, swerve, neo, neo-550, neo-vortex, spark-max, spark-flex, frc, holonomic, mobile-base]
-kind: swerve-module
-maker: rev-robotics
-model: REV-21-3005
-specs: {wheel_diameter_mm: 76, mass_g: 1720, footprint_mm: "133 x 133", height_mm: 171.5, steering_ratio: 46.42, voltage_v: "12 nominal, 24 at most"}
-interfaces: [can, pwm, usb]
-cost: {usd: 275, qty: 1, as_of: 2026-12-23, source: "https://www.revrobotics.com/rev-21-3005/"}
-where_to_buy:
-  - {seller: REV Robotics, url: "https://www.revrobotics.com/rev-21-3005/", as_of: 2026-12-23}
-datasheet: "https://docs.revrobotics.com/ion-build/motion/maxswerve"
+kind: [swerve-module, bldc-motor]
 alternatives: [zltech-zllg, hoverboard-hub-motor]
 evidence: researched
 last_verified: 2026-12-23
@@ -24,18 +16,41 @@ One motor turns the wheel, a second one steers it. A base on such modules drives
 [MABEL](../../robots/mabel.md) uses three, [YOR](../../robots/yor.md) four. They are made for robots of the FIRST competition in the US, so they
 are strong, cheap for what they are, and documented for teenagers.
 
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Swerve module**
+
+| Model | Wheel (mm) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|
+| 3 in MAXSwerve module (REV-21-3005) | 76 | 1,720 | 133 × 133 × 171.5 | — | [$275](https://www.revrobotics.com/rev-21-3005/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-21-3005/) | Mass with a NEO motor |
+
+**BLDC motor**
+
+| Model | Stall torque (N·m) | Supply (V) | Stall current (A) | Speed constant (rpm/V) | Mass (g) | Bus or plug | Price | Read |
+|---|---|---|---|---|---|---|---|---|
+| NEO V1.1 (REV-21-1650) | 2.6 | 12 | 105 | 473 | 425 | — | [$50](https://www.revrobotics.com/rev-21-1650/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-21-1650/) |
+| NEO 550 (REV-21-1651) | — | — | — | — | — | — | [$30](https://www.revrobotics.com/rev-21-1651/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-21-1651/) |
+
+**BLDC motor driver**
+
+| Model | Supply (V) | Channels | Rated current (A) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|
+| SPARK MAX (REV-11-2158) | 5.5-24 | 1 | 60 | CAN, PWM, USB | [$100](https://www.revrobotics.com/rev-11-2158/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-11-2158/) | Supply 30 V at the very most |
+<!-- models:end -->
+
 ## Specs
 
 | Spec | Value | Source |
 |---|---|---|
-| Module | 3 inch wheel, all-steel drive gears, 133 × 133 mm with its tabs, 171.5 mm high, 1.72 kg with a NEO motor | [1] |
+| Module | all-steel drive gears; its width and length count the tabs | [1] |
 | Comes with | two wheels, an absolute encoder on the steering, gears for three drive speeds; **no motors, controllers or frame** | [1] |
-| Drive motor | NEO: 2.6 N·m stall at 105 A, 473 rpm per volt, 425 g; or NEO Vortex with another shaft | [1][2] |
+| Drive motor | NEO, made for 12 V, or NEO Vortex with another shaft | [1][2] |
 | Steering motor | NEO 550, through a 46.42:1 gear | [1] |
-| Controller | SPARK MAX: 5.5 to 24 V, 30 V at the very most, 60 A continuous; one for each motor | [3] |
+| Controller | SPARK MAX, one for each motor | [3] |
 
-**What one module costs** on 2026-12-23: the module $275 [1], a NEO $50 [2], a NEO 550 $30 [4] and two SPARK MAX at $100 each [3]:
-**$555**, so $1,665 for three and $2,220 for four, before a frame.
+**Count the whole wheel.** One module needs a NEO, a NEO 550 and two SPARK MAX. Together they cost about as much again as the module, and
+the frame comes on top.
 
 ## Using it
 
@@ -66,4 +81,3 @@ are strong, cheap for what they are, and documented for teenagers.
 1. [REV: 3 in MAXSwerve module, REV-21-3005](https://www.revrobotics.com/rev-21-3005/), accessed 2026-12-23
 2. [REV: NEO brushless motor V1.1](https://www.revrobotics.com/rev-21-1650/), accessed 2026-12-23
 3. [REV: SPARK MAX motor controller](https://www.revrobotics.com/rev-11-2158/), accessed 2026-12-23
-4. [REV: NEO 550 brushless motor](https://www.revrobotics.com/rev-21-1651/), accessed 2026-12-23

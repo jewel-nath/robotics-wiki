@@ -33,7 +33,7 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from common import ROOT, cost_words, dig, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, read_text, rel, strip_frontmatter, utf8_output, write_text
+from common import ROOT, cost_words, dig, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -440,7 +440,28 @@ def readme_body(page: Page) -> str:
 # ---- the search, the map of the site and the check ----
 
 
+def row_words(row: dict) -> str:
+    """What somebody may type to find a model: its maker, its name and its kind."""
+    return f"{dig(makers(), row.get('maker'), 'name') or ''} {row['model']} {fixed_words('component_kinds')[row['kind']]['name']}".strip()
+
+
+def model_entries(pages: dict[str, Page]) -> list[dict]:
+    """The models without a page of their own: the search leads to their place in the list."""
+    return [
+        {
+            "url": f"wiki/{folder.parent.name}/index.html#{heading_slug(fixed_words('component_kinds')[row['kind']]['name'])}",
+            "title": f"{dig(makers(), row.get('maker'), 'name') or ''} {row['model']}".strip(),
+            "part": pages[f"wiki/{folder.parent.name}/README.md"].section[1],
+            "about": row["does"],
+            "words": row_words(row),
+        }
+        for folder, row in model_rows()
+        if not row.get("page")
+    ]
+
+
 def search_entry(page: Page) -> dict:
+    models = [row_words(row) for _, row in model_rows() if page.data.get("type") == "part" and f"{row.get('page')}.md" == posixpath.basename(page.path)]
     names = [fixed_words("tags")[tag]["name"] for tag in page.data.get("tags") or [] if tag in fixed_words("tags")]
     tags = " ".join(str(word) for key in ("tags", "keywords", "drive") for word in page.data.get(key) or [])
     return {
@@ -448,7 +469,7 @@ def search_entry(page: Page) -> dict:
         "title": page.title,
         "part": page.section[1] or "Start",
         "about": textwrap.shorten(page.summary, 200, placeholder=" …"),
-        "words": " ".join([tags, *names, *(text for level, _, text in page.headings if 1 < level < 4 and text != "Sources")]),
+        "words": " ".join([tags, *names, *models, *(text for level, _, text in page.headings if 1 < level < 4 and text != "Sources")]),
     }
 
 
@@ -536,7 +557,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
     write_text(SITE / "404.html", re.sub(r'(href|src)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
     for name in versions:
         shutil.copyfile(LOOK / name, SITE / name)
-    entries = [search_entry(page) for page in pages.values()]
+    entries = [search_entry(page) for page in pages.values()] + model_entries(pages)
     write_text(SITE / "search.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
     write_text(SITE / "sitemap.xml", sitemap(pages))
     write_text(SITE / ".nojekyll", "")  # GitHub Pages then serves the files as they are, the Markdown too

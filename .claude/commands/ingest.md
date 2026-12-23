@@ -36,8 +36,10 @@ they say.
 4. **Write the pages** from the templates, in your own words, with `evidence`, `last_verified` and one
    numbered, dated list of sources at the end. Link other people's files; never copy them. Update an existing page instead
    of making a second one. Move each written page's row from "Waiting for a page" to "Pages made"
-   in every triage note that names it. A component takes its `kind` from `tools/words.yaml` and its `maker` from
-   `sources/makers.yaml`: add a new company there first. `tags` and a robot's `use_cases` take only words from
+   in every triage note that names it. A component is a row in its
+   folder's `models.yaml`, and gets a page only where there is more to say (`docs/frontmatter.md`, "Models"). It takes its
+   `kind` and the keys of its `specs` from `tools/words.yaml` and its `maker` from `sources/makers.yaml`: add a new company
+   there first. `tags` and a robot's `use_cases` take only words from
    `tools/words.yaml`; every other search word goes into `keywords`.
 5. **Finish.** Fill `counts` in the triage note's frontmatter, then run
    `uv run tools/build_index.py` and `uv run tools/lint.py` and fix every error.

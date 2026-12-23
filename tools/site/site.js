@@ -29,8 +29,7 @@ function sections() {
   const fill = async () => {
     const answer = await fetch(`${root}panel.html?${document.body.dataset.panel}`);
     if (!answer.ok) throw new Error(answer.status);
-    panel.innerHTML = await answer.text();
-    for (const link of panel.querySelectorAll("a")) link.setAttribute("href", root + link.getAttribute("href"));
+    panel.innerHTML = (await answer.text()).replace(/ (href|src)="/g, `$&${root}`); // before the browser asks for a picture at the wrong address
     panel.append(hint);
   };
   const load = () => (filled ??= fill().catch(() => (filled = undefined))); // the next try may work

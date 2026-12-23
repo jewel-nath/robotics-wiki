@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models,
+"""Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the pictures,
 skills and the generated sections. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
@@ -30,6 +30,7 @@ from common import (
     KEBAB,
     MODELS_END,
     MODELS_START,
+    PICTURES,
     ROOT,
     WIKI_SECTIONS,
     as_date,
@@ -45,10 +46,12 @@ from common import (
     model_files,
     model_rows,
     page_slug,
+    picture_credits,
     read_text,
     rel,
     replace_index,
     utf8_output,
+    webp_header,
     wiki_pages,
 )
 
@@ -368,6 +371,139 @@ def check_pages(report: Report, schema: dict) -> None:
                     report.error(where, "E005", f"area '{data['area']}' does not match folder '{folder}/'")
 
 
+CREDITS = "pictures/credits.yaml"
+TILES = "tools/site/tiles.yaml"
+
+
+def picture_names(registry: dict[str, dict]) -> dict[str, set[str] | None]:
+    """The names a picture may have in each folder of pictures/. None: any name in kebab-case."""
+    robots = {page_slug(path) for path in wiki_pages("robots")}
+    rows = {section: {str(row.get("id")) for folder, row in readable_rows() if folder.parent.name == section} for section in ("components", "lab-tools")}
+    programs = {page_slug(path) for section in ("software", "robot-learning") for path in wiki_pages(section)} | set(registry)
+    return {"robots": robots, "line-up": robots, **rows, "programs": programs, "sections": None}
+
+
+def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> str:
+    """Every picture has its entry in credits.yaml and every entry its picture, with the right name, size and weight.
+    Returns how many robots and models still have neither a picture nor a `none`."""
+    rules, names = schema["picture"], picture_names(registry)
+    try:
+        entries = picture_credits()
+        measures = json.loads(read_text(PICTURES / "line-up" / "measures.json"))
+    except (OSError, yaml.YAMLError, ValueError) as exc:
+        report.error("pictures", "E022", "credits.yaml or line-up/measures.json does not read: " + str(exc).splitlines()[0])
+        return ""
+    if not isinstance(entries, dict):
+        report.error(CREDITS, "E022", "the file must be a list of pictures, each under its path without .webp")
+        return ""
+
+    files, weight = set(), 0
+    for path in sorted(PICTURES.rglob("*")):
+        if not path.is_file() or path.relative_to(PICTURES).as_posix() in ("credits.yaml", "line-up/measures.json"):
+            continue
+        weight += path.stat().st_size
+        folder = path.relative_to(PICTURES).parent.as_posix()
+        if folder == "3d":
+            continue
+        if folder not in names or path.suffix != ".webp":
+            report.error(rel(path), "E022", f"only .webp pictures in one of: {', '.join(names)}")
+            continue
+        key = f"{folder}/{path.stem}"
+        files.add(key)
+        if key not in entries:
+            report.error(rel(path), "E022", f"the picture has no entry in {CREDITS}")
+        check_picture_file(report, path, rules["folders"][folder], measures.get(path.stem) if folder == "line-up" else None)
+    if weight > rules["max_total_mb"] * 1024 * 1024:
+        report.error("pictures", "E022", f"all pictures together weigh {weight / 1024 / 1024:.1f} MB; at most {rules['max_total_mb']} MB")
+    for name in measures:
+        if f"line-up/{name}" not in files:
+            report.error("pictures/line-up/measures.json", "E022", f"'{name}' has no picture")
+
+    for key, entry in entries.items():
+        where = f"{CREDITS} [{key}]"
+        folder, _, name = str(key).partition("/")
+        if folder not in names or not KEBAB.fullmatch(name):
+            report.error(where, "E022", f"the name must be <folder>/<name>, with one of the folders {', '.join(names)}")
+        elif names[folder] is not None and name not in names[folder]:
+            report.error(where, "E022", f"'{name}' is no page, row or program of the wiki")
+        check_credit(report, where, key, entry, entries, files, rules)
+    check_tiles(report, entries)
+    return missing_pictures(entries, names)
+
+
+def check_picture_file(report: Report, path: Path, limits: dict, measure: dict | None) -> None:
+    where, content = rel(path), path.read_bytes()
+    found = webp_header(content)
+    sizes = limits.get("sizes") or ([[measure["w"], measure["h"]]] if measure else [])
+    if not found:
+        report.error(where, "E022", "the file is no still WebP picture")
+    elif not sizes:
+        report.error(where, "E022", "the picture has no line in measures.json")
+    elif list(found[:2]) not in sizes:
+        report.error(where, "E022", f"the size is {found[0]} x {found[1]}; it must be {' or '.join(f'{w} x {h}' for w, h in sizes)}")
+    if len(content) > limits["max_kb"] * 1024:
+        report.error(where, "E022", f"the file has {len(content) / 1024:.0f} KB; at most {limits['max_kb']} KB")
+
+
+def check_credit(report: Report, where: str, key: str, entry, entries: dict, files: set[str], rules: dict) -> None:
+    if not isinstance(entry, dict):
+        report.error(where, "E022", "every entry must be a mapping")
+        return
+    if "same_as" in entry:
+        if len(entry) > 1:
+            report.error(where, "E022", "'same_as' stands alone: the other entry says the rest")
+        if entry["same_as"] not in files or entry["same_as"] not in entries:
+            report.error(where, "E022", f"'same_as' leads to '{entry['same_as']}', which has no picture of its own")
+        if key in files:
+            report.error(where, "E022", "the entry says 'same_as', but it has a picture of its own")
+        return
+    how = entry.get("how")
+    if how not in rules["how"]:
+        report.error(where, "E022", f"'how' is '{how}'; allowed: {', '.join(rules['how'])}")
+        return
+    for field in rules["how"][how]:
+        if is_empty(entry.get(field)):
+            report.error(where, "E022", f"'{field}' is empty; '{how}' needs it")
+    for field in entry:
+        if field not in rules["fields"]:
+            report.error(where, "E022", f"unknown field '{field}'; allowed: {', '.join(rules['fields'])}, or same_as alone")
+    for field in ("from", "file"):
+        if not is_empty(entry.get(field)) and not re.match(r"https?://", str(entry[field])):
+            report.error(where, "E022", f"'{field}' must be a link")
+    if not is_empty(entry.get("commit")) and not isinstance(entry["commit"], str):
+        report.error(where, "E022", "'commit' must be quoted, or YAML reads it as a number")
+    check_date(report, where, "made", entry.get("made"))
+    if how == "none" and key in files:
+        report.error(where, "E022", "'how' is 'none', but there is a picture")
+    elif how != "none" and key not in files:
+        report.error(where, "E022", f"pictures/{key}.webp does not exist")
+
+
+def check_tiles(report: Report, entries: dict) -> None:
+    """The robots and models that stand for a type or a folder are pages and rows of that type or folder."""
+    robots = {f"robots/{page_slug(path)}": (load_frontmatter(path)[0] or {}).get("types") for path in wiki_pages("robots")}
+    rows = {f"components/{row.get('id')}": [folder.name] for folder, row in readable_rows()}
+    tiles = load_yaml(ROOT / TILES)
+    for words, known in (("robot_types", robots), ("component_folders", rows)):
+        for word, key in tiles[words].items():
+            if word not in fixed_words(words):
+                report.error(TILES, "E022", f"'{word}' is not in {words} of tools/words.yaml")
+            elif word not in as_list(known.get(key)):
+                report.error(TILES, "E022", f"'{key}' does not belong to '{word}'")
+    for key in tiles["link_picture"]:
+        if f"line-up/{key}" not in entries:
+            report.error(TILES, "E022", f"'{key}' has no picture in pictures/line-up/")
+
+
+def missing_pictures(entries: dict, names: dict[str, set[str] | None]) -> str:
+    counts = []
+    for folder, thing in (("robots", "robots"), ("components", "components"), ("lab-tools", "lab tools")):
+        without = sum(f"{folder}/{name}" not in entries for name in names[folder])
+        if without:
+            counts.append(f"{without} of {len(names[folder])} {thing}")
+    return f"Nobody has looked for a picture yet: {', '.join(counts)}" if counts else ""
+
+
 def check_registry(report: Report, schema: dict) -> dict[str, dict]:
     try:
         data = load_yaml(ROOT / REGISTRY) or {}
@@ -604,6 +740,7 @@ def main() -> int:
     check_pages(report, schema)
     check_source_notes(report, schema, registry)
     check_skills(report, schema, registry)
+    open_pictures = check_pictures(report, schema, registry)
     check_links(report)
     check_tables(report)
     check_ai_test(report)
@@ -612,6 +749,8 @@ def main() -> int:
 
     for level, where, code, message in sorted(report.items, key=lambda item: (item[0] != "error", item[1], item[2])):
         print(f"{level.upper():7} {code} {where}: {message}")
+    if open_pictures:
+        print(open_pictures)
     errors, warnings = report.count("error"), report.count("warning")
     print(f"{errors} error(s), {warnings} warning(s)")
     return 1 if errors or (args.warnings_as_errors and warnings) else 0

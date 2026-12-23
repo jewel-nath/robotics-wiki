@@ -38,6 +38,7 @@ from common import (
     makers,
     model_rows,
     page_slug,
+    picture_credits,
     read_text,
     rel,
     replace_index,
@@ -530,6 +531,26 @@ def wrap(text: str, first: str, rest: str) -> list[str]:
     )
 
 
+def picture_notice() -> list[str]:
+    """Which pictures are not under this repository's licence."""
+    text = (
+        "The pictures whose entry in pictures/credits.yaml says `how: maker` or `how: logo` belong to "
+        "their makers and are not under this repository's licence."
+    )
+    lines = [*wrap(text, "", ""), ""]
+    terms: dict[str, list[str]] = {}
+    for key, entry in picture_credits().items():
+        if entry.get("licence") and entry["licence"] != "Apache-2.0":
+            terms.setdefault(entry["licence"], []).append(key)
+    if terms:
+        text = "These pictures are made from open 3D models with terms of their own. Their entries there name the maker and the source."
+        lines += [*wrap(text, "", ""), ""]
+        for licence, keys in sorted(terms.items()):
+            lines += wrap(f"{licence}: {', '.join(keys)}", "- ", "  ")
+        lines.append("")
+    return lines
+
+
 def notice() -> str:
     reg = registry()
     lines = [str(reg.get("notice_header") or "").strip(), ""]
@@ -546,9 +567,11 @@ def notice() -> str:
             lines += wrap(f"{e['id']} ({e.get('url')}), {e.get('license')}.", "- ", "  ")
             lines += wrap(str(e["notice"]), "  ", "  ")
             lines.append("")
+    lines += picture_notice()
     footer = (
-        "Every outside source is recorded in sources/registry.yaml. This file is generated "
-        "from it by tools/build_index.py: edit the registry, not this file."
+        "Every outside source is recorded in sources/registry.yaml, and every picture in "
+        "pictures/credits.yaml. This file is generated from both by tools/build_index.py: "
+        "edit them, not this file."
     )
     lines += wrap(footer, "", "")
     return "\n".join(lines) + "\n"

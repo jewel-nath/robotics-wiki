@@ -37,5 +37,16 @@ This product includes material adapted from the projects below.
   font, renamed "Wiki Sans" inside the file, because the licence reserves
   the name "Mona". The licence is in tools/site/fonts/OFL.txt.
 
-Every outside source is recorded in sources/registry.yaml. This file is
-generated from it by tools/build_index.py: edit the registry, not this file.
+The pictures whose entry in pictures/credits.yaml says `how: maker` or `how:
+logo` belong to their makers and are not under this repository's licence.
+
+These pictures are made from open 3D models with terms of their own. Their
+entries there name the maker and the source.
+
+- CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102
+- CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
+- MIT: robots/fastbot, line-up/fastbot
+
+Every outside source is recorded in sources/registry.yaml, and every picture
+in pictures/credits.yaml. This file is generated from both by
+tools/build_index.py: edit them, not this file.

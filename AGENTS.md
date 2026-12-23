@@ -38,6 +38,7 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | Facts about a robot | `wiki/robots/<slug>.md` | `templates/robot.md` |
 | A model of a component: figures, price | a row in `wiki/components/<folder>/models.yaml` | [Models](docs/frontmatter.md#models) |
 | More to say about it: traps, wiring, how it compares | a page `wiki/components/<folder>/<maker>-<family>.md`, which its rows name | `templates/part.md` |
+| A picture of a robot, component or program | `pictures/<folder>/<its page or row>.webp` and its entry in `pictures/credits.yaml` | [Pictures](docs/frontmatter.md#pictures) |
 | A company that makes components | an entry in `sources/makers.yaml`, before a row names it | |
 | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/` or `wiki/robot-learning/<folder>/` | `templates/tool.md` |
 | How something works | `wiki/concepts/<slug>.md` | `templates/concept.md` |

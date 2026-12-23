@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- One plain shape for each type of robot and each folder of components, for where no picture is there yet. Each stands on the floor at
+     y = 88 of a square of 100. site_pictures.py writes a shape into the page; style.css gives it its colour. Lines: class "l". -->
+
+<!-- types of robots -->
+<symbol id="robot-arm" viewBox="0 0 100 100"><path d="M18 88v-8q0-4 4-4h24q4 0 4 4v8z"/><path class="l" stroke-width="11" d="M34 74 28 44 58 26 74 46"/><path class="l" stroke-width="5" d="M74 46 70 60M74 46 86 56"/></symbol>
+<symbol id="hand-gripper" viewBox="0 0 100 100"><path d="M36 12h28v14H36zM24 28h52q4 0 4 4v14H20V32q0-4 4-4z"/><path class="l" stroke-width="10" d="M27 46v22l12 16M73 46v22L61 84"/></symbol>
+<symbol id="mobile-robot" viewBox="0 0 100 100"><path d="M18 50q0-6 6-6h52q6 0 6 6v20H18zM36 28h28q4 0 4 4v9H32v-9q0-4 4-4z"/><circle cx="30" cy="76" r="12"/><circle cx="70" cy="76" r="12"/></symbol>
+<symbol id="mobile-manipulator" viewBox="0 0 100 100"><path d="M16 62q0-5 5-5h50q5 0 5 5v14H16z"/><circle cx="28" cy="79" r="9"/><circle cx="64" cy="79" r="9"/><path class="l" stroke-width="9" d="M34 56 30 32 56 18 72 34"/><path class="l" stroke-width="4" d="M72 34 68 46M72 34 83 42"/></symbol>
+<symbol id="humanoid" viewBox="0 0 100 100"><rect x="42" y="8" width="16" height="17" rx="6"/><path d="M36 28h28q4 0 4 4l-5 24H37l-5-24q0-4 4-4z"/><path class="l" stroke-width="7" d="M32 33 24 49l4 14M68 33l8 16-4 14"/><path class="l" stroke-width="9" d="M43 58 40 72l1 12h-4M57 58l3 14-1 12h4"/></symbol>
+<symbol id="robot-dog" viewBox="0 0 100 100"><rect x="18" y="38" width="54" height="18" rx="6"/><rect x="72" y="32" width="17" height="15" rx="5"/><path class="l" stroke-width="7" d="M27 54 19 68l7 16M40 54l-6 14 7 16M61 54l-8 14 7 16M72 52l-5 16 7 16"/></symbol>
+<symbol id="other-walker" viewBox="0 0 100 100"><rect x="30" y="18" width="40" height="28" rx="8"/><path class="l" stroke-width="8" d="M41 46 32 62l9 20M59 46l-9 16 9 20"/><path class="l" stroke-width="7" d="M34 84h14M53 84h14"/></symbol>
+<symbol id="drone" viewBox="0 0 100 100"><path d="M40 44h20q6 0 6 7t-6 7H40q-6 0-6-7t6-7z"/><path class="l" stroke-width="5" d="M38 50H18V38M62 50h20V38M40 57l-6 13M60 57l6 13"/><path class="l" stroke-width="4" d="M6 36h24M70 36h24"/></symbol>
+<symbol id="companion" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M30 16h40q8 0 8 8v26q0 8-8 8H30q-8 0-8-8V24q0-8 8-8zm9 16a5 5 0 1 0 .1 0zm22 0a5 5 0 1 0 .1 0z"/><path d="M36 61h28l8 21q2 6-4 6H32q-6 0-4-6z"/></symbol>
+<symbol id="water-robot" viewBox="0 0 100 100"><path d="M26 34h40q18 0 18 16T66 66H26q-8 0-8-16t8-16z"/><path d="M36 22h20v10H36zM4 36l12 10v8L4 64z"/><path class="l" stroke-width="4" d="M10 82q8-7 16 0t16 0 16 0 16 0 16 0"/></symbol>
+<symbol id="exoskeleton" viewBox="0 0 100 100"><path class="l" stroke-width="7" d="M34 14v26h32V14"/><path d="M29 36h42v14H29z"/><path class="l" stroke-width="7" d="M34 50v34h-9M66 50v34h9"/><path class="l" stroke-width="5" d="M35 60h11M65 60H54M35 74h11M65 74H54"/></symbol>
+
+<!-- folders of components -->
+<symbol id="microcontrollers" viewBox="0 0 100 100"><rect x="28" y="28" width="44" height="44" rx="5"/><path class="l" stroke-width="5" d="M36 16v8M50 16v8M64 16v8M36 76v8M50 76v8M64 76v8M16 36h8M16 50h8M16 64h8M76 36h8M76 50h8M76 64h8"/></symbol>
+<symbol id="computers" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M16 26h68q4 0 4 4v42q0 4-4 4H16q-4 0-4-4V30q0-4 4-4zm18 14v22h22V40zM66 36v10h14V36zM66 54v10h14V54z"/></symbol>
+<symbol id="motors" viewBox="0 0 100 100"><path d="M14 34q0-6 6-6h40v44H20q-6 0-6-6zM63 34h9v32h-9zM75 45h16v10H75z"/></symbol>
+<symbol id="motor-drivers" viewBox="0 0 100 100"><path d="M18 40h64v34q0 4-4 4H22q-4 0-4-4zM22 20h9v17h-9zM35 20h9v17h-9zM48 20h9v17h-9zM61 20h9v17h-9z"/></symbol>
+<symbol id="sensors" viewBox="0 0 100 100"><path d="M28 60h44q6 0 6 6v16q0 6-6 6H28q-6 0-6-6V66q0-6 6-6zM36 44h28v13H36z"/><path class="l" stroke-width="5" d="M34 34q16-14 32 0M24 24q26-22 52 0"/></symbol>
+<symbol id="power" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M36 14h28v8h8q4 0 4 4v58q0 4-4 4H28q-4 0-4-4V26q0-4 4-4h8zm18 20L38 58h10l-3 18 17-25H51z"/></symbol>
+<symbol id="communication" viewBox="0 0 100 100"><path d="M22 62h56q4 0 4 4v18q0 4-4 4H22q-4 0-4-4V66q0-4 4-4zM47 34h6v26h-6z"/><circle cx="50" cy="32" r="6"/><path class="l" stroke-width="5" d="M36 44q-9-12 0-24M64 44q9-12 0-24M25 50q-15-18 0-36M75 50q15-18 0-36"/></symbol>
+<symbol id="displays-audio" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M14 18h72q4 0 4 4v46q0 4-4 4H14q-4 0-4-4V22q0-4 4-4zm4 8v38h64V26z"/><path d="M30 80h40v8H30zM32 38h9l11-8v30l-11-8h-9z"/><path class="l" stroke-width="4" d="M60 37q7 8 0 16"/></symbol>
+<symbol id="mechanical" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 24a26 26 0 1 1-.1 0zm0 15a11 11 0 1 0 .1 0z"/><path class="l" stroke-width="10" d="M50 25v-8M50 75v8M25 50h-8M75 50h8M32 32l-6-6M68 32l6-6M32 68l-6 6M68 68l6 6"/></symbol>
+</svg>

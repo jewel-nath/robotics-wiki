@@ -13,6 +13,7 @@ from typing import Iterator
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+PICTURES = ROOT / "pictures"
 WIKI_SECTIONS = ("robots", "components", "software", "robot-learning", "concepts", "guides", "build-with-ai", "applications")
 SKIP_DIRS = {".git", "vendor", "node_modules", ".venv", "__pycache__", "site"}
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -69,6 +70,27 @@ def model_files() -> list[Path]:
 def model_rows() -> list[tuple[Path, dict]]:
     """Every model of every models.yaml, with the folder it stands in, in the order of the files."""
     return [(path.parent, row) for path in model_files() for row in load_yaml(path) or []]
+
+
+@functools.cache
+def picture_credits() -> dict[str, dict]:
+    """The entries of pictures/credits.yaml: "robots/so-101" -> whose picture it is and where it is from."""
+    return load_yaml(PICTURES / "credits.yaml") or {}
+
+
+def webp_header(content: bytes) -> tuple[int, int, bool] | None:
+    """Width, height and "has see-through parts" of a WebP picture, from its first 30 bytes. None when it is no still WebP."""
+    kind = content[12:16]
+    if content[:4] != b"RIFF" or content[8:12] != b"WEBP" or len(content) < 30:
+        return None
+    if kind == b"VP8X" and not content[20] & 0x02:  # this bit marks a film
+        return int.from_bytes(content[24:27], "little") + 1, int.from_bytes(content[27:30], "little") + 1, bool(content[20] & 0x10)
+    if kind == b"VP8 ":
+        return int.from_bytes(content[26:28], "little") & 0x3FFF, int.from_bytes(content[28:30], "little") & 0x3FFF, False
+    if kind == b"VP8L":
+        bits = int.from_bytes(content[21:25], "little")
+        return (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1, bool(bits >> 28 & 1)
+    return None
 
 
 def as_list(value) -> list:

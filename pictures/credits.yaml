@@ -1,0 +1,74 @@
+# Whose each picture is and where it is from: one entry for each file in this folder, under its path without ".webp".
+# tools/lint.py refuses a picture without an entry and an entry without its picture. The line under a picture on the site is made from here.
+#
+# how      model       our own render of an open 3D model
+#          maker       a picture of the maker or of a shop: theirs, and not under this repository's licence
+#          screenshot  our own screenshot
+#          logo        the program's logo: its owner's, like a maker's picture
+#          drawn       our own drawing from plain shapes, simplified
+#          none        somebody looked and found none: `note` says where. The site shows the outline of its kind
+# by       the maker, the shop or the owner, as readers see it
+# from     the page or the repository that a reader is led to
+# file     the address of the picture itself, to fetch it again
+# commit   the version of the model
+# licence  the terms of the model. NOTICE names every one that is not Apache-2.0
+# made     the day the picture was made, or the day somebody looked for one
+# note     what else is worth knowing
+# same_as  the picture of a model that looks the same. It stands alone in its entry
+
+# ---- robots, and the same robots at one scale for the line-up ----
+
+robots/crazyflie: {how: drawn, made: 2026-12-24}
+robots/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/legalaspro/fastbot", commit: a9e9f64, licence: MIT, made: 2026-12-24}
+robots/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
+robots/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
+robots/openbot: {how: drawn, made: 2026-12-24}
+robots/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
+robots/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24}
+robots/stack-chan: {how: drawn, made: 2026-12-24}
+robots/turtlebot3: {how: drawn, made: 2026-12-24}
+robots/upkie: {how: drawn, made: 2026-12-24}
+robots/xlerobot: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
+
+line-up/crazyflie: {how: drawn, made: 2026-12-24}
+line-up/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/legalaspro/fastbot", commit: a9e9f64, licence: MIT, made: 2026-12-24}
+line-up/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
+line-up/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
+line-up/openbot: {how: drawn, made: 2026-12-24}
+line-up/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
+line-up/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24}
+line-up/stack-chan: {how: drawn, made: 2026-12-24}
+line-up/turtlebot3: {how: drawn, made: 2026-12-24}
+line-up/upkie: {how: drawn, made: 2026-12-24}
+line-up/xlerobot: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
+
+# ---- components: the id of the row in models.yaml ----
+
+components/adafruit-bno085-4754: {how: maker, by: Adafruit, from: "https://www.adafruit.com/product/4754", file: "https://www.adafruit.com/images/970x728/4754-00.jpg", made: 2026-12-24}
+components/adafruit-pca9685-815: {how: maker, by: Adafruit, from: "https://www.adafruit.com/product/815", file: "https://www.adafruit.com/images/970x728/815-05.jpg", made: 2026-12-24}
+components/damiao-dm-j4310: {how: maker, by: Seeed Studio, from: "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html", file: "https://media-cdn.seeedstudio.com/media/catalog/product/1/-/1-dm-j4310-2ec-v1.1_1.jpg", made: 2026-12-24}
+components/dfrobot-fit0186: {how: maker, by: DFRobot, from: "https://www.dfrobot.com/product-634.html", file: "https://dfimg.dfrobot.com/enshop/FIT0186/FIT0186_Main_01.jpg", made: 2026-12-24}
+components/espressif-esp32-s3-devkitc-1-n32r16v: {how: maker, by: Espressif, from: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html", file: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/_images/esp32-s3-devkitc-1-v1.1-isometric.png", made: 2026-12-24}
+components/feetech-sts3215-12v: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
+components/livox-mid-360: {how: maker, by: Livox, from: "https://www.livoxtech.com/mid-360", file: "https://www.livoxtech.com/dps/8422db38d7e9d38ce47e65391c420a7e.jpg", made: 2026-12-24}
+components/odrive-s1: {how: maker, by: ODrive Robotics, from: "https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html", file: "https://docs.odriverobotics.com/v/latest/_images/s1_pic.jpg", made: 2026-12-24}
+components/orbbec-gemini-335: {how: maker, by: Orbbec, from: "https://www.orbbec.com/products/stereo-vision-camera/gemini-335/", file: "https://new-orbbec3d-s3.s3.amazonaws.com/wp-content/uploads/2024/02/11101747/9.7.png", made: 2026-12-24}
+components/pjrc-teensy-4-1: {how: maker, by: SparkFun, from: "https://www.sparkfun.com/teensy-4-1.html", file: "https://www.sparkfun.com/media/catalog/product/1/6/16771-teensy-4-1-feature.jpg", made: 2026-12-24}
+components/pololu-37d-30-1-encoder: {how: maker, by: Pololu, from: "https://www.pololu.com/product/4752", file: "https://a.pololu-files.com/picture/0J10463.1200x627.jpg", made: 2026-12-24}
+components/pololu-drv8833: {how: maker, by: Pololu, from: "https://www.pololu.com/product/2130", file: "https://a.pololu-files.com/picture/0J3864.1200x627.jpg", made: 2026-12-24}
+components/raspberry-pi-5-8gb: {how: maker, by: PiShop.us, from: "https://www.pishop.us/product/raspberry-pi-5-8gb/", file: "https://cdn11.bigcommerce.com/s-2fbyfnm8ev/products/2203/images/10339/RPi5-8GB__16699.1756650290.386.513.jpg?c=2", made: 2026-12-24}
+components/realsense-d405: {how: maker, by: RealSense, from: "https://www.realsenseai.com/products/d405-series/", file: "https://www.realsenseai.com/wp-content/uploads/2022/04/D405v2-scaled.png", made: 2026-12-24}
+components/rev-robotics-spark-max: {how: maker, by: REV Robotics, from: "https://www.revrobotics.com/rev-11-2158/", file: "https://cdn11.bigcommerce.com/s-t3eo8vwp22/products/360/images/2795/MAX_HERO-noflag__60247.1692730069.500.500.png?c=2", made: 2026-12-24}
+components/seeed-studio-recomputer-robotics-j4012: {how: maker, by: Seeed Studio, from: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html", file: "https://media-cdn.seeedstudio.com/media/catalog/product/2/-/2-114110310-recomputer-robotics_2.jpg", made: 2026-12-24}
+components/slamtec-rplidar-a1m8: {how: maker, by: DFRobot, from: "https://www.dfrobot.com/product-1125.html", file: "https://dfimg.dfrobot.com/enshop/DFR0315/DFR0315_Main_01.jpg", made: 2026-12-24}
+components/stereolabs-zed-mini: {how: maker, by: Stereolabs, from: "https://www.stereolabs.com/store/products/zed-mini", file: "https://cdn.shopify.com/s/files/1/0699/6927/files/zed-mini-dawn-usb_1.jpg", made: 2026-12-24}
+components/towerpro-sg90: {how: maker, by: TowerPro, from: "https://towerpro.com.tw/product/sg90-7/", file: "https://towerpro.com.tw/wp-content/uploads/2014/08/SG90-D2.jpg", made: 2026-12-24}
+components/towerpro-sg92r: {how: maker, by: Adafruit, from: "https://www.adafruit.com/product/169", file: "https://www.adafruit.com/images/970x728/169-06.jpg", made: 2026-12-24}
+components/waveshare-ddsm115: {how: maker, by: Waveshare, from: "https://www.waveshare.com/ddsm115.htm", file: "https://www.waveshare.com/media/catalog/product/d/d/ddsm115-1.jpg", made: 2026-12-24}
+
+# ---- sections, folders and jobs ----
+
+sections/board: {how: drawn, made: 2026-12-24}
+sections/lidar: {how: drawn, made: 2026-12-24}
+sections/meter: {how: drawn, made: 2026-12-24}
+sections/printer: {how: drawn, made: 2026-12-24}

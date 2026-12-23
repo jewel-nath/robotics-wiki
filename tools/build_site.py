@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pyyaml>=6", "markdown-it-py[linkify]>=3"]
+# dependencies = ["pyyaml>=6", "markdown-it-py[linkify]>=3", "pillow>=11"]
 # ///
 """Build the website from the wiki's own files, into site/, which git ignores.
 
@@ -10,7 +10,8 @@
 
 Every page keeps its place: wiki/robots/so-101.md becomes wiki/robots/so-101.html, with the plain Markdown beside it for AI
 agents. The pages are the README, wiki/, playbooks/, skills/ and mcp/; a link to any other file goes to GitHub. A section without a
-page stays out. Each old address in tools/moved.yaml leads to the page's new one. The look is in tools/site/.
+page stays out. Each old address in tools/moved.yaml leads to the page's new one. The look is in tools/site/, and site_pictures.py
+brings the pictures of pictures/.
 """
 
 from __future__ import annotations
@@ -33,8 +34,9 @@ from pathlib import Path
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
+import site_pictures
 from build_index import job_name
-from common import ROOT, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, read_text, rel, strip_frontmatter, utf8_output, write_text
+from common import ROOT, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, page_slug, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -561,24 +563,32 @@ def counted(size: int, thing: str) -> str:
     return f"{size} {thing}{'' if size == 1 else 's'}"
 
 
-def inside(section: str, pages: dict[str, Page]) -> list[tuple[str, str, str]]:
-    """What the panel under the bar shows of a section: (address, name, number)."""
+def inside(section: str, pages: dict[str, Page]) -> list[tuple[str, str, str, str]]:
+    """What the panel under the bar shows of a section: (address, name, number, picture)."""
     address = f"{section}/index.html"
     own = [page for path, page in pages.items() if path.startswith(f"{section}/") and path != f"{section}/README.md"]
     if section == "wiki/robots":
         sizes = {word: sum(word in (page.data.get("types") or []) for page in own) for word in fixed_words("robot_types")}
-        return [(f"{address}?type={word}", about["name"], str(sizes[word])) for word, about in fixed_words("robot_types").items() if sizes[word]]
+        return [(f"{address}?type={word}", about["name"], str(sizes[word]), tile("robot_types", word)) for word, about in fixed_words("robot_types").items() if sizes[word]]
     if section == "wiki/components":
         sizes = {word: sum(folder.name == word for folder, _ in model_rows()) for word in fixed_words("component_folders")}
-        return [(f"{address}#{heading_slug(about['name'])}", about["name"], counted(sizes[word], "model")) for word, about in fixed_words("component_folders").items() if sizes[word]]
+        return [
+            (f"{address}#{heading_slug(about['name'])}", about["name"], counted(sizes[word], "model"), tile("component_folders", word))
+            for word, about in fixed_words("component_folders").items()
+            if sizes[word]
+        ]
     if section == "wiki/build-with-ai":
-        return [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way")) for page in own]
+        return [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way"), "") for page in own]
     if section == "wiki/applications":
-        return [(page.address, page.title, counted(dig(page.data, "counts", "ideas"), "idea")) for page in own]
+        return [(page.address, page.title, counted(dig(page.data, "counts", "ideas"), "idea"), "") for page in own]
     found = groups(section, pages)
     if found:
-        return [(f"{address}#{group.anchor}", group.name, counted(group.size, "skill" if section == "skills" else "page")) for group in found]
-    return [(page.address, page.title, "") for page in own]
+        return [(f"{address}#{group.anchor}", group.name, counted(group.size, "skill" if section == "skills" else "page"), "") for group in found]
+    return [(page.address, page.title, "", "") for page in own]
+
+
+def tile(words: str, word: str) -> str:
+    return site_pictures.show(site_pictures.stands_for(words, word), word, root="", small=True)
 
 
 def panel(pages: dict[str, Page]) -> str:
@@ -589,11 +599,10 @@ def panel(pages: dict[str, Page]) -> str:
         if not in_bar or f"{folder}/README.md" not in pages:
             continue
         holds, find = about[folder]
-        tiles = folder == "wiki/robots"
-        shot = '<span class="shot"></span>' if tiles else ""  # the place of a small picture
+        tiles = folder in ("wiki/robots", "wiki/components")
         links = "".join(
-            f'<li><a href="{esc(address)}">{shot}<b>{esc(title)}</b>{f" <span>{esc(number)}</span>" if number else ""}</a></li>\n'
-            for address, title, number in inside(folder, pages)
+            f'<li><a href="{esc(address)}">{picture}<b>{esc(title)}</b>{f" <span>{esc(number)}</span>" if number else ""}</a></li>\n'
+            for address, title, number, picture in inside(folder, pages)
         )
         parts.append(
             f'<details name="inside" data-section="{folder}/index.html"><summary>{name} <span>{esc(holds)}</span></summary>\n'
@@ -601,6 +610,23 @@ def panel(pages: dict[str, Page]) -> str:
             f'<a class="go" href="{folder}/index.html">Go to {name}</a>\n<ul>{links}</ul></div></details>\n'
         )
     return "".join(parts)
+
+
+def picture_of(page: Page) -> str:
+    """The name of the page's picture in pictures/credits.yaml, or "" when it has none. A component's page takes that of its first model."""
+    slug, kind = page_slug(ROOT / page.path), page.data.get("type")
+    names = {"robot": [f"robots/{slug}"], "tool": [f"programs/{slug}"], "ai-design": [f"sections/{slug}"]}.get(kind, [])
+    if kind == "part":
+        rows = sorted(model_rows(), key=lambda item: rel(item[0]) != page.folder)  # its own folder first
+        names = [f"{folder.parent.name}/{row['id']}" for folder, row in rows if row.get("page") == slug]
+    return next((name for name in names if site_pictures.find(name)), "")
+
+
+def link_image(page: Page, versions: dict[str, str]) -> dict[str, str]:
+    """What a chat shows beside a link to the page."""
+    picture = site_pictures.find(picture_of(page))
+    name, version = (picture.key, picture.version) if picture else (site_pictures.GENERAL, versions[site_pictures.GENERAL])
+    return {"image": f"{SITE_URL}pictures/links/{name}.jpg?{version}", "shows": esc(page.title if picture else "Open robots of the wiki side by side, at one scale")}
 
 
 def structured_data(page: Page) -> str:
@@ -620,6 +646,7 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
         description=esc(textwrap.shorten(page.summary, 300, placeholder=" …")),
         address=SITE_URL + page.address.removesuffix("index.html"),
         alternate=f'<link rel="alternate" type="text/markdown" href="{copy}" title="This page as Markdown">' if in_wiki else "",
+        **link_image(page, versions),
         root=root,
         font=versions[FONT],
         style=versions["style.css"],
@@ -809,7 +836,9 @@ def broken_links() -> list[str]:
     ids = {name: set(re.findall(r'\sid="([^"]+)"', text)) for name, text in built.items()}
     broken = []
     for name, text in built.items():
-        for target in map(html.unescape, re.findall(r'(?:href|src)="([^"]*)"', text)):
+        links = re.findall(r'(?:href|src)="([^"]*)"', text)
+        links += [relative(name, address) for address in re.findall(rf'content="{SITE_URL}(pictures/[^"]*)"', text)]
+        for target in map(html.unescape, links):
             if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
                 continue
             file, _, anchor = target.partition("#")
@@ -832,7 +861,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
     if SITE.exists():
         shutil.rmtree(SITE)
     pages = load_pages()
-    versions = {FONT: version((LOOK / FONT).read_bytes())}
+    versions = {FONT: version((LOOK / FONT).read_bytes()), site_pictures.GENERAL: site_pictures.write_pictures(SITE)}
     looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js")}
     looks["panel.html"] = panel(pages)
     versions |= {name: version(text.encode()) for name, text in looks.items()}

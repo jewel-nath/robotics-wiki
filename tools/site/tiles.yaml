@@ -1,0 +1,20 @@
+# Which robot or model stands for a kind of thing on the site: its best known one that has a picture, under its name in pictures/credits.yaml.
+# A type or a folder that is not here, or whose picture is missing, shows its outline from outlines.svg.
+
+robot_types:
+  robot-arm: robots/so-101
+  mobile-robot: robots/turtlebot3
+  mobile-manipulator: robots/xlerobot
+  other-walker: robots/upkie
+  drone: robots/crazyflie
+  companion: robots/stack-chan
+
+component_folders:
+  microcontrollers: components/espressif-esp32-s3-devkitc-1-n32r16v
+  computers: components/raspberry-pi-5-8gb
+  motors: components/feetech-sts3215-12v
+  motor-drivers: components/odrive-s1
+  sensors: components/slamtec-rplidar-a1m8
+
+# The robots on the picture that a chat shows for a link to a page without a picture of its own, from left to right.
+link_picture: [turtlebot3, so-101, lekiwi, xlerobot, upkie, mabel]

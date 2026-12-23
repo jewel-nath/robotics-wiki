@@ -116,3 +116,22 @@ skill:
 project:
   stage: [idea, requirements, design, build, bringup, learning, deployed, paused]
   visibility: [private, public]
+
+# The pictures of pictures/ and their entries in pictures/credits.yaml.
+picture:
+  fields: [how, by, from, file, commit, licence, made, note]
+  how:  # what an entry of each kind needs
+    model: [by, from, licence, made]
+    maker: [by, from, made]
+    screenshot: [made]
+    logo: [by, from, made]
+    drawn: [made]
+    none: [note, made]
+  folders:  # width and height in pixels, and the weight at most
+    robots: {sizes: [[720, 720]], max_kb: 60}
+    line-up: {max_kb: 70}  # the size of each stands in measures.json
+    components: {sizes: [[600, 600]], max_kb: 50}
+    lab-tools: {sizes: [[600, 600]], max_kb: 50}
+    programs: {sizes: [[960, 600]], max_kb: 80}
+    sections: {sizes: [[720, 720], [960, 600]], max_kb: 80}
+  max_total_mb: 30  # the plugin brings the whole folder along

@@ -19,7 +19,7 @@ and the schema together.
 
 | Field | Values | Meaning |
 |---|---|---|
-| `type` | `robot`, `part`, `tool`, `concept`, `guide`, `application` | Which template the page follows |
+| `type` | `robot`, `part`, `tool`, `concept`, `guide`, `ai-design`, `application` | Which template the page follows |
 | `name` | text | Display name |
 | `summary` | one line | What it is and why it matters |
 | `tags` | list | Free search words |
@@ -92,6 +92,18 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 | `question` | the decision, as a question |
 | `options` | list of slugs compared |
 | `recommendation` | one line, with its condition |
+
+## `type: ai-design`
+
+One page per job in [wiki/design-with-ai/](../wiki/design-with-ai/): every way to do that job with an AI agent, what
+each has shown, which is better for whom, the steps and the faults to look for.
+
+| Field | Values |
+|---|---|
+| `job` | `circuit-board`, `3d-model`, `2d-drawing`, `simulation`, `firmware` |
+| `answer` | the best way today, in one line, with its condition |
+| `ways` | how many ways the page compares |
+| `tools` | how many tools its tables name |
 
 ## `type: application`
 

@@ -96,4 +96,4 @@ What each step caught, with the figures: [references/what-it-caught.md](referenc
 
 - [pcb-kicad-checks](../pcb-kicad-checks/SKILL.md), [pcb-design-review](../pcb-design-review/SKILL.md),
   [pcb-datasheets](../pcb-datasheets/SKILL.md), [arch-safety](../arch-safety/SKILL.md)
-- [Choose an AI PCB design workflow](../../wiki/guides/choose-an-ai-pcb-design-workflow.md)
+- [Make a circuit board with AI](../../wiki/design-with-ai/circuit-boards.md)

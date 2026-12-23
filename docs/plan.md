@@ -89,6 +89,7 @@ robotics-wiki/
 │   ├── learning/            ← policies, foundation models, datasets
 │   ├── concepts/            ← kinematics, PID, power budget, design-for-print
 │   ├── guides/              ← choose-an-actuator, choose-an-MCU, robot cost ranges
+│   ├── design-with-ai/      ← circuit boards, 3D models, 2D drawings, simulation: every way with AI, compared
 │   └── applications/        ← agriculture, defense: existing products, gaps, project ideas
 ├── sources/                 ← source registry, triage notes, benchmarks, check reports
 ├── skills/                  ← flat, prefixed: cad-freecad, pcb-kicad, fw-esp32, sim-mujoco, video-…
@@ -599,7 +600,7 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
 | Triage | 2026-11-26 | The 121 deferred rows decided and the eight new lists read (1,270 rows); 43 pages wait across seven batches (firmware 10, control 5, actuators 4, sensors 3, CAD 7, PCB 9, CAD-to-sim 5), plus the pages below |
 | Firmware and MCU | 2026-11-27 | 12 tool pages (micro-ROS, FreeRTOS, Zephyr, ESP-IDF, Arduino, PlatformIO, PX4, ArduPilot, can-utils, python-can, CANopenNode, ros2_canopen), the first 6 part pages (ESP32-S3, RP2040, Teensy 4.1, Nucleo-F446RE, Arduino Mega 2560, OpenCR) linked from 11 Atlas robots, the [MCU and firmware guide](../wiki/guides/choose-an-mcu-and-firmware-stack.md), 3 skills re-filed |
 | CAD, PCB and MuJoCo skills | 2026-12-23 | 12 skills with tested scripts and two MCP guides, promoted from private robot builds: five `cad-`, five `pcb-`, `sim-mujoco` and `diagram-figures`. Tool pages, part pages and guides for these areas are still to write |
-| PCB and electronics, first page | 2026-12-23 | The [AI PCB design workflow guide](../wiki/guides/choose-an-ai-pcb-design-workflow.md), written ahead of the batch; two sources registered. The batch still owes its nine pages, the KiCad MCP comparison and `pcb-kicad` |
+| PCB and electronics, first page | 2026-12-23 | A guide to designing a PCB with an AI agent, written ahead of the batch; two sources registered. The same day it became [Make a circuit board with AI](../wiki/design-with-ai/circuit-boards.md), which also compares the KiCad MCP servers. The batch still owes its nine tool pages |
 
 **Pages with no list row.** Written from official docs and the Atlas survey, as ROS 2 was in
 Phase 4. Robot counts are Atlas pages whose `stack` names the part, on 2026-11-26.
@@ -698,6 +699,20 @@ All dated 2026-11-12.
   `/promote` writes them into the wiki on a `promote/<slug>` branch with the project's names
   removed, and the person opens a pull request, from a fork without write access. Maintainers may
   push straight to `main` once the index and lint pass.
+- **2026-12-23: the Atlas also takes robots from private builds' studies,** not only from source lists: 24 pages that day.
+  Such a page cites the robot's public sources, never the study, and each robot was checked again upstream before it was
+  published, because five of them had changed within weeks. Robots that were read and get no page are listed with the
+  reason in the Atlas's own [README](../wiki/robots/README.md#looked-at-no-page).
+- **2026-12-23: how to do a job with AI has its own section,** `wiki/design-with-ai/`, one page per job. Builders ask
+  "what are all the ways, and which is better?", and neither a tool page nor a decision guide answers both. Each
+  page compares every way, from an agent in the real tool down to plain chat, says how far each was proved
+  (measured, made, checked or claimed), and gives the steps and the faults to look for. The AI PCB guide became the
+  first page, and 3D models the second. Next, in this order:
+  - **2D drawings:** part drawings with dimensions, files for laser cutting, diagrams;
+  - **simulation:** robots in MuJoCo and Gazebo, circuits in SPICE, strength with finite elements;
+  - then firmware.
+
+  A page is at most 320 lines with 24 sources in its frontmatter, and the lint asks for a new check after 90 days.
 
 ## 14. Open questions
 

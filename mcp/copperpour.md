@@ -3,11 +3,11 @@
 Lets an agent edit KiCad 10 schematics and boards, and run ERC, DRC and exports. Copperpour is the open fork of Konnect,
 whose repository was archived in November 2026 when it went closed source. How to work with it:
 [pcb-kicad-mcp](../skills/pcb-kicad-mcp/SKILL.md). How it compares with others:
-[Choose an AI PCB design workflow](../wiki/guides/choose-an-ai-pcb-design-workflow.md).
+[Make a circuit board with AI](../wiki/design-with-ai/circuit-boards.md).
 
 **Version:** 0.18.0 was used on a real four-layer board on Windows with KiCad 10.0.8 (registry `copperpour`, AGPL-3.0,
 beta). The newest on 2026-12-23 is 0.21.1; read its
-[known trap](../wiki/guides/choose-an-ai-pcb-design-workflow.md#the-gates) first.
+[known trap](../wiki/design-with-ai/circuit-boards.md#1-for-an-agent-in-an-editor) first.
 
 ## Install
 
@@ -66,7 +66,7 @@ From 0.18.0 a failed call stores a report on your disk. `report_issue` sends one
 
 ## Others looked at
 
-The [guide](../wiki/guides/choose-an-ai-pcb-design-workflow.md#options-compared) compares the main ones. Also read:
+The [circuit board page](../wiki/design-with-ai/circuit-boards.md#the-tools) compares the main ones. Also read:
 
 | Server | Why not | Read |
 |---|---|---|

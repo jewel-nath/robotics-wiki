@@ -17,7 +17,9 @@ learning (28 pages, a policy guide, two re-filed skills). Phase 5 (firmware, par
 CAD, PCB and CAD-to-sim) is under way, as [docs/plan.md](docs/plan.md#phase-5-plan) sets out:
 its lists are triaged, the firmware batch is written (12 tool pages, the first 6 part pages,
 an MCU and firmware guide, three re-filed skills), and the CAD, PCB and MuJoCo skills came from
-private robot builds with their tested scripts (12 skills, two MCP guides). Application research has started:
+private robot builds with their tested scripts (12 skills, two MCP guides). `wiki/design-with-ai/` says how to
+do each design job with an AI agent; circuit boards and 3D models are written, and 2D drawings and simulation
+come next. The Atlas also has 24 robots from the studies of private builds. Application research has started:
 `wiki/applications/` covers eight areas: agriculture, defense (non-lethal only), health and
 care, disaster and water, cities and transport, industry, home and daily life, and desktop pets
 and focus companions, each with problems, existing products, gaps and project ideas; education
@@ -28,7 +30,7 @@ robots come next. Content arrives phase by phase (see the roadmap in the plan). 
 
 | Path | Holds |
 |---|---|
-| `wiki/` | Knowledge, one entity per page: `robots/` (the Robot Atlas), `parts/`, `tools/`, `software/`, `learning/`, `concepts/`, `guides/`, `applications/` |
+| `wiki/` | Knowledge, one entity per page: `robots/` (the Robot Atlas), `parts/`, `tools/`, `software/`, `learning/`, `concepts/`, `guides/`, `design-with-ai/`, `applications/` |
 | `sources/` | The source registry, one triage note per research source, benchmarks, check reports |
 | `skills/` | Agent skills, flat folders with a category prefix |
 | `mcp/` | One setup guide per MCP server |
@@ -49,6 +51,7 @@ robots come next. Content arrives phase by phase (see the roadmap in the plan). 
 | A tool, library, framework, policy, model or dataset | `wiki/tools/`, `wiki/software/` or `wiki/learning/` | `templates/tool.md` |
 | How something works | `wiki/concepts/<slug>.md` | `templates/concept.md` |
 | Options compared, with a recommendation | `wiki/guides/<slug>.md` | `templates/guide.md` |
+| How to do a design job with AI: every way, compared | `wiki/design-with-ai/<job>.md` | `templates/ai-design.md` |
 | Existing products, gaps and project ideas for an application area | `wiki/applications/<area>.md` | `templates/application.md` |
 | The result of reading a research source | `sources/<id>.md` + a registry entry | `templates/source.md` |
 | Any outside skill, tool, MCP server or file we take | a registry entry **first**, then its place | — |

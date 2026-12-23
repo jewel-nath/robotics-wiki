@@ -186,6 +186,22 @@ def guides_index() -> str:
     return table(["Guide", "Question", "Recommendation"], rows)
 
 
+def ai_design_index() -> str:
+    base = ROOT / "wiki" / "design-with-ai"
+    rows = [
+        [
+            name_link(path, d, base),
+            cell(d.get("answer")),
+            cell(d.get("ways")),
+            cell(d.get("tools")),
+            cell(d.get("evidence")),
+            cell(d.get("last_verified")),
+        ]
+        for path, d in sorted(pages("design-with-ai"), key=by("name"))
+    ]
+    return table(["Job", "Best answer today", "Ways", "Tools", "Evidence", "Verified"], rows)
+
+
 def applications_index() -> str:
     base = ROOT / "wiki" / "applications"
     rows = [
@@ -306,6 +322,7 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "wiki/learning/README.md": tools_index("learning"),
     "wiki/concepts/README.md": concepts_index,
     "wiki/guides/README.md": guides_index,
+    "wiki/design-with-ai/README.md": ai_design_index,
     "wiki/applications/README.md": applications_index,
     "sources/README.md": sources_summary,
 }

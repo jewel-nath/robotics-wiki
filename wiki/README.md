@@ -13,6 +13,7 @@ The knowledge half of Robotics Wiki: **one entity per page**, each with frontmat
 | [learning/](learning/) | Policies, foundation models, datasets | [tool.md](../templates/tool.md) |
 | [concepts/](concepts/) | How things work: kinematics, PID, power budgets, design for printing | [concept.md](../templates/concept.md) |
 | [guides/](guides/) | Decision guides that compare options and recommend one | [guide.md](../templates/guide.md) |
+| [design-with-ai/](design-with-ai/) | How to do each job with an AI agent: every way, compared, with steps and faults to look for | [ai-design.md](../templates/ai-design.md) |
 | [applications/](applications/) | Application areas such as agriculture and defense: existing products, gaps and project ideas | [application.md](../templates/application.md) |
 
 ## Rules

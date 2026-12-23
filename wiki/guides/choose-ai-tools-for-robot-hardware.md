@@ -20,7 +20,7 @@ sources:
 
 AI companies now publish tools that let an agent design a part, test it in simulation and help start a
 real arm. Which are worth a robot builder's time, and what do they leave to you? For the circuit board,
-see [Choose an AI PCB design workflow](choose-an-ai-pcb-design-workflow.md).
+see [Make a circuit board with AI](../design-with-ai/circuit-boards.md).
 
 This page rests on the makers' own files and articles. Nothing was installed or run for it, and every
 success story below is the maker's own.

@@ -87,4 +87,4 @@ Every script but the last has a `--self-test`; run them after changing one or af
 
 - [pcb-freeze-gate](../pcb-freeze-gate/SKILL.md), [pcb-design-review](../pcb-design-review/SKILL.md),
   [pcb-kicad-mcp](../pcb-kicad-mcp/SKILL.md), [pcb-datasheets](../pcb-datasheets/SKILL.md)
-- [Choose an AI PCB design workflow](../../wiki/guides/choose-an-ai-pcb-design-workflow.md)
+- [Make a circuit board with AI](../../wiki/design-with-ai/circuit-boards.md)

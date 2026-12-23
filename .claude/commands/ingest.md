@@ -41,6 +41,8 @@ they say.
    `kind` and the keys of its `specs` from `tools/words.yaml` and its `maker` from `sources/makers.yaml`: add a new company
    there first. `tags` and a robot's `use_cases` take only words from
    `tools/words.yaml`; every other search word goes into `keywords`.
+   **The picture comes with the row:** take it from the product's page in the same visit, with its entry in
+   `pictures/credits.yaml`, or write there why there is none (`docs/frontmatter.md`, "Models").
 5. **Finish.** Fill `counts` in the triage note's frontmatter, then run
    `uv run tools/build_index.py` and `uv run tools/lint.py` and fix every error.
 6. **Report:** pages made and updated, index-only rows, rejected entries, and anything you were

@@ -124,6 +124,9 @@ Every row has all fields but the last two of this table. What is unknown stays e
   that a row names. The markers stand under the page's introduction.
 - **A price stands only in its row.** On the page say it in words: "cheaper", "about a third of the price". The lint refuses an amount
   in dollars there. Guides and robot pages keep the dated prices of their own sums.
+- **The picture comes with the row.** Whoever writes or checks a row has the product's page open and takes its picture in the same visit:
+  `pictures/components/<id>.webp`, with an entry in `pictures/credits.yaml` that says whose it is and where it is from. Where none can be
+  had, the entry says `how: none` and why. [How a picture is chosen and made](robotics-wiki-website-redesign.md#components-lab-tools-and-programs).
 - **A page's own table** holds only what a row cannot say: conditions, measured values, sources that disagree.
 - **Old prices:** `uv run tools/lint.py --old-prices` names every price older than 90 days.
 

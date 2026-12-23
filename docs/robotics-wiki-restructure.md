@@ -124,6 +124,10 @@ build. `build.difficulty` is filled for 45 of 103 robots, so step 2 fills it for
 - **`sources/makers.yaml`** holds each company once: its name, website, shop and country.
 - **The robots that use a component** still come from the robots' own pages.
 
+**The picture comes with the row** (owner, 2026-12-24). Whoever writes or checks a row has the product's page open, and takes its picture in
+the same visit: `pictures/components/<id>.webp` with an entry in `pictures/credits.yaml`, or `how: none` with the reason. The way to do it is
+in [the website plan](robotics-wiki-website-redesign.md#components-lab-tools-and-programs).
+
 **Which price.** In USD, without shipping and tax, with its date. First the maker's own shop, then a distributor that ships worldwide, such
 as DigiKey, Mouser, Adafruit, Pololu or RobotShop. A marketplace such as AliExpress comes last and is marked as one.
 
@@ -147,6 +151,7 @@ The others are components (24), robots (4), workstations for a guide on which PC
 
 - **The same row as a component,** with `level`: `budget`, `good` or `pro`. Each tool gets up to three picks.
 - **Prices follow the same rule** as components: international shops, USD, dated. No local price or shop is copied from the private list.
+- **The picture comes with the row,** as for components, in `pictures/lab-tools/`.
 - **Sets answer "what do I need for this job?"** The first five: a first soldering bench, build an SO-101 arm, put SMD parts on a board, build
   a battery pack, test a motor. A set names rows, and its total is added up from them.
 
@@ -168,6 +173,9 @@ checked by the same script. An entry gets one new block, and the registry's `kin
 ```yaml
     toolbox: {job: [ros2], does: Lets an agent read and drive a ROS robot through rosbridge, works_with: [ros2], price: free, proof: claimed}
 ```
+
+**The picture comes with the entry,** in `pictures/programs/`: the program at work, otherwise its logo
+([the website plan](robotics-wiki-website-redesign.md#components-lab-tools-and-programs)).
 
 `proof` uses the four words of the AI pages: measured, made, checked, claimed. The page lists the tools by job: CAD and drawings, PCB design,
 firmware and debugging, ROS 2, simulation, driving real robots, robot learning, 3D printing, test instruments, parts and datasheets, pictures

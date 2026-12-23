@@ -1,20 +1,7 @@
 # Learning
 
-Robot learning: policies, foundation models and datasets. Template:
-[templates/tool.md](../../templates/tool.md) with `kind: policy`, `kind: model` or `kind: dataset`.
-
-| Folder | Holds |
-|---|---|
-| `policies/` | Imitation and reinforcement learning methods: ACT, Diffusion Policy |
-| `models/` | Foundation and vision-language-action models |
-| `datasets/` | Robot datasets: what robots, tasks, size, format, licence |
-| `frameworks/` | Libraries and simulators you install to train or run policies: LeRobot, Isaac Lab |
-| `benchmarks/` | Simulated task suites that score policies: LIBERO, SimplerEnv |
-
-- This area changes monthly. Set `last_verified` honestly and re-check before relying on a page.
-- Say what hardware a model or policy needs to train and to run.
-
-## Index
+Robot learning: policies, foundation models, datasets, frameworks and benchmarks. A model shows two licences, because the terms of its
+weights decide whether a product may use it. This field changes every month, so mind the date.
 
 <!-- index:start -->
 | Name | Kind | Area | Support | Licence | Tested | Agent access | Verified |
@@ -55,3 +42,17 @@ Robot learning: policies, foundation models and datasets. Template:
 | [TUM RGB-D](datasets/tum-rgbd.md) | dataset | perception | — | CC-BY-4.0 | — | cli | 2026-11-23 |
 | [YOLO](models/yolo.md) | model | perception | — | code AGPL-3.0-or-later; weights: AGPL-3.0, or a paid licence for closed products | — | cli | 2026-11-23 |
 <!-- index:end -->
+
+## How this list is kept
+
+| Folder | Holds |
+|---|---|
+| `policies/` | Imitation and reinforcement learning methods: ACT, Diffusion Policy |
+| `models/` | Foundation and vision-language-action models |
+| `datasets/` | Robot datasets: which robots and tasks, size, format, licence |
+| `frameworks/` | Libraries and simulators to train or run policies: LeRobot, Isaac Lab |
+| `benchmarks/` | Simulated task suites that score policies: LIBERO, SimplerEnv |
+
+- Template: [templates/tool.md](../../templates/tool.md) with `kind: policy`, `kind: model` or `kind: dataset`.
+- Say what hardware a model or policy needs to train and to run.
+- Check again before relying on a page: the lint asks for it after 120 days.

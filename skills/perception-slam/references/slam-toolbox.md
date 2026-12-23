@@ -5,7 +5,7 @@ binary): its README, `config/`, `launch/`, `srv/` and node sources. Licence LGPL
 
 ## What it needs and gives
 
-| | |
+| Item | Value |
 |---|---|
 | Input | `sensor_msgs/LaserScan` on `scan_topic` (default `/scan`) |
 | Input | TF `odom_frame` → `base_frame`, and `base_frame` → the scan's `frame_id`, at each scan's stamp |

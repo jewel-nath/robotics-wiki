@@ -49,7 +49,7 @@ round that in opposite ways. They are commercial products: read [What is open](#
 from [2][4]). Micro-ROS's UDP transport carries 512 bytes by default [6]. A reliable stream can split a
 larger message; a best-effort stream refuses it [5][6].
 
-| | MicroROS V2 | ESP32 car |
+| Item | MicroROS V2 | ESP32 car |
 |---|---|---|
 | Stream | Best effort, like every topic it sends | Reliable |
 | UDP transport MTU | Raised to 4096 bytes in the lesson's `colcon.meta` table | Left at 512: the set-up page changes only publisher and history counts |

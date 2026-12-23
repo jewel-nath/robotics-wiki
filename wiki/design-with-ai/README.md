@@ -3,8 +3,6 @@
 How to do each job of building a robot with an AI agent. One page a job: every way to do it, what each way has
 really shown, which is better for whom, the steps to follow, and the faults to look for.
 
-## Pages
-
 <!-- index:start -->
 | Job | Best answer today | Ways | Tools | Evidence | Verified |
 |---|---|---|---|---|---|
@@ -48,6 +46,6 @@ The tests behind these are on each page, under "What tests show". The strongest 
 ## Rules for these pages
 
 - Template: [templates/ai-design.md](../../templates/ai-design.md). A page is at most 320 lines, with 24 sources in its
-  header; links in the tables source their rows.
+  list; links in the tables source their rows.
 - These tools change every month, so the lint asks for a new check after 90 days.
 - A maker's result is marked as the maker's. A test by a company that sells the tool, or the boards, says so.

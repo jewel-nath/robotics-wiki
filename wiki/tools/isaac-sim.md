@@ -31,7 +31,7 @@ as a service for them [8]. pip, container and source installs need a EULA "yes" 
 
 **Newest release:** 6.2.0, 2026-10-14, on Kit SDK 110.4.0; 7.0.0 Alpha 1 is a pre-release [1][13].
 
-| 6.2.0 needs [2] | |
+| Item | 6.2.0 needs [2] |
 |---|---|
 | OS | Ubuntu 24.04 or 22.04 (deprecated), x86_64; Windows 11; aarch64 only on DGX Spark (DGX OS 7) |
 | GPU | RTX with RT cores: GeForce RTX 4080 minimum, RTX 5080 good; A40 minimum in a data centre [1] |

@@ -7,7 +7,7 @@ the aptly docs, the Docker Compose CLI reference (all read 2026-11-25).
 
 ## Pick one shape per fleet
 
-| | Container image | Debian packages in your own apt repository |
+| Item | Container image | Debian packages in your own apt repository |
 |---|---|---|
 | Built from | the multi-stage Dockerfile in [ops-docker-ci](../../ops-docker-ci/SKILL.md) | `bloom-generate rosdebian` per package |
 | Version | git tag → image tag; robots run a **digest** | `<version>` in every `package.xml` |

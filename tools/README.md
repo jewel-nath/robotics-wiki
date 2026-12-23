@@ -8,6 +8,7 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | [lint.py](lint.py) | Checks frontmatter against [schema.yaml](schema.yaml), each page's list of sources and its citations, file names, links and anchors, the source registry, skills and their two-way links with the registry, the answers of the AI test, and that generated sections are current |
 | [ai-test/](ai-test/README.md) | Asks an AI agent twenty builder's questions and marks its answers: can it find things in this wiki? |
 | [check_sources.py](check_sources.py) | Compares each registry entry with its GitHub upstream: new commits and releases, archived, moved, licence changes, no recent push. With `--pages`, checks each Robot Atlas page against its repo: moved, archived, licence, and a stale `maturity` |
+| [build_site.py](build_site.py) | Builds the website into `site/`, which git ignores, and checks every link in it: each page as HTML and as plain Markdown, a search, filters over the robots and a map for search engines. `--serve` shows it on this computer. The look is in [site/](site/) |
 | [common.py](common.py) | Shared helpers for the scripts above |
 | `calc/` | Calculators: torque sizing, battery runtime, power budget, wire gauge (Phase 5) |
 
@@ -22,6 +23,10 @@ uv run tools/build_index.py
 
 ```bash
 uv run tools/lint.py
+```
+
+```bash
+uv run tools/build_site.py --serve
 ```
 
 ```bash

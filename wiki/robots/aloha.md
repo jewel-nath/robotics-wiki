@@ -51,7 +51,7 @@ leader grippers. Each step logs position, velocity, effort and action (14 number
 images. It also sleeps a full 20 ms on top of its own work, so the loop never reaches 50 Hz: to stay
 above 42 Hz, the rest must fit in about 3.8 ms (1/42 s less 20 ms, computed from [1]).
 
-| | ALOHA (2023) | ALOHA 2 (2024) | Source |
+| Item | ALOHA (2023) | ALOHA 2 (2024) | Source |
 |---|---|---|---|
 | Leader gripper | Printed handle and scissor linkage, 14.68 N to open | Low-friction rail and a lower-geared motor, 0.84 N (authors' test) | [5] |
 | Follower gripper | Printed PLA and acrylic, 12.8 N closing force | Low-friction rail, carbon-fibre nylon, 27.9 N (authors' test) | [5] |

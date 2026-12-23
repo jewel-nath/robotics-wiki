@@ -13,6 +13,9 @@ projects/*
 # Originals fetched from other repos; we link to them, never commit them
 vendor/
 
+# The website, built from the pages by tools/build_site.py
+/site/
+
 # Rendered media: video sources are committed, renders are not
 *.mp4
 *.mov

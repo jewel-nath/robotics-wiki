@@ -5,7 +5,7 @@ Part of [perception-slam](../SKILL.md). Checked against KISS-ICP `main` (ROS wra
 drivers, point-cloud filtering and the per-point time field belong to
 [perception-lidar](../../perception-lidar/SKILL.md).
 
-| | KISS-ICP | LIO-SAM | RKO-LIO |
+| Item | KISS-ICP | LIO-SAM | RKO-LIO |
 |---|---|---|---|
 | Sensors | 3D lidar (any) | 3D lidar + 9-axis IMU | 3D lidar + IMU |
 | Output | odometry only, no loop closure | odometry, map, loop closure, optional GPS | odometry only |

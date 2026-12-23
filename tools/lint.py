@@ -31,6 +31,7 @@ from common import (
     WIKI_SECTIONS,
     as_date,
     dig,
+    heading_slug,
     is_empty,
     iter_markdown,
     load_frontmatter,
@@ -307,19 +308,12 @@ def strip_code(text: str) -> str:
     return INLINE_CODE.sub("", text)
 
 
-def heading_slug(heading: str) -> str:
-    """The anchor GitHub gives a heading."""
-    heading = re.sub(r"<[^>]+>", "", heading).strip().lower()
-    heading = re.sub(r"[^\w\- ]", "", heading)
-    return heading.replace(" ", "-")
-
-
 def anchors(path: Path, cache: dict[Path, set]) -> set:
     if path not in cache:
         seen: dict[str, int] = {}
         found = set()
-        for heading in HEADING.findall(strip_code(read_text(path))):
-            slug = heading_slug(heading)
+        for heading in HEADING.findall(HTML_COMMENT.sub("", FENCED_CODE.sub("", read_text(path)))):
+            slug = heading_slug(re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading))
             count = seen.get(slug, 0)
             found.add(slug if count == 0 else f"{slug}-{count}")
             seen[slug] = count + 1

@@ -56,7 +56,7 @@ Then ask as you would ask a colleague:
 - "Which AI tool should I use to design my circuit board?"
 - "My KiCad board passes DRC. What else has to be true before I order it?"
 
-| Good to know | |
+| Good to know | How it is |
 |---|---|
 | Permission | The first time, Claude asks to read the plugin's folder. Allow it for the session |
 | Cost | The names of the skills take about 4,000 tokens of every session, so install it for the robot's project and not for everything |

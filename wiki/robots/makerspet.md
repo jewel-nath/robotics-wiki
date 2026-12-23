@@ -66,7 +66,7 @@ lost message loses the whole scan, and no measured loss or delay is published. T
 DWB controller at 5 Hz [3]. Loki, Fido and Snoopy are one older design in three sizes; Snoopy takes a
 phone or a 7-inch tablet as its camera and display [9][10].
 
-| | Mini [3] | Loki [8] | Fido [9] | Snoopy [10] |
+| Item | Mini [3] | Loki [8] | Fido [9] | Snoopy [10] |
 |---|---|---|---|---|
 | Base, track | 124 mm, 105 mm | 204 mm, 159 mm | 254 mm, 214 mm | 300 mm, 263 mm |
 | Wheels, caster | 43 mm, rear | 67 mm, front | 67 mm, front | 67 mm, front |

@@ -1,13 +1,6 @@
 # Guides
 
-Decision guides: one question, the options compared, and a recommendation with its conditions.
-Template: [templates/guide.md](../../templates/guide.md).
-
-- Name a file after the decision: `choose-an-actuator.md`, `choose-a-slam-package.md`.
-- Compare options that have their own pages, and link to them.
-- Say when the recommendation changes: budget, payload, skill level, ROS 2 or not.
-
-## Index
+One question a page, the options compared, and a recommendation with its conditions.
 
 <!-- index:start -->
 | Guide | Question | Recommendation |
@@ -25,3 +18,9 @@ Template: [templates/guide.md](../../templates/guide.md).
 | [Choose an MCU and firmware stack](choose-an-mcu-and-firmware-stack.md) | Which microcontroller and firmware stack should run my robot's low-level loop, and how should it talk to ROS 2? | No MCU when smart serial-bus servos or CAN drives reach the computer through a USB adapter (ros2_control on the computer); otherwise an ESP32-S3 on ESP-IDF with micro-ROS on Jazzy, over USB or Wi-Fi, for a small base or servo robot; a Teensy 4.1 or STM32 Nucleo with a framed serial or CAN link into ros2_control for fast loops, many encoders or CAN joints; PX4 or ArduPilot on a flight controller for drones and outdoor rovers. |
 | [Cost and price a desk pet in Bangladesh](cost-and-price-a-desk-pet-in-bangladesh.md) | What does it cost to make, import, certify, sell and run a desk pet in Bangladesh, and what price is fair for its features? | Sell a first batch on Waveshare boards at about Tk 4,490 as made-to-order pre-orders, get the HS code ruled before shipping, and move to your own JLCPCB board at 500-1,000 units to reach about Tk 2,990-3,690; keep pomodoro, time tracking, tasks and the dashboard working offline at no running cost, and sell voice as a capped quota or a small monthly plan on a cheap stack (about Tk 111 per user per month at 5 minutes a day). |
 <!-- index:end -->
+
+## How this list is kept
+
+- Template: [templates/guide.md](../../templates/guide.md). Name a file after the decision: `choose-a-slam-system.md`.
+- Compare options that have their own pages, and link to them.
+- Say when the recommendation changes: budget, payload, skill level, ROS 2 or not.

@@ -69,7 +69,7 @@ to find parts and to order. **So: KiCad for a board that will change, EasyEDA Pr
 
 ### Tool calls or scripts?
 
-| | Tool calls (an MCP server or a skill) | Scripts (KiCad's Python and `kicad-cli`) |
+| Item | Tool calls (an MCP server or a skill) | Scripts (KiCad's Python and `kicad-cli`) |
 |---|---|---|
 | How | the agent moves one part and reads the board back | the agent writes a program that builds the whole board |
 | Better | you can watch, undo and go on by hand | every step can be repeated, and a program can check it; the measured board was made so [6] |

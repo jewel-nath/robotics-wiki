@@ -9,7 +9,7 @@ shipping them in an image.
 
 ## The version decides the recipe
 
-| | TensorRT 10.x (JetPack 6.2.x, 7.0-7.2.1) | TensorRT 11.x (JetPack 7.2.2 = 11.4.1; desktops) |
+| Item | TensorRT 10.x (JetPack 6.2.x, 7.0-7.2.1) | TensorRT 11.x (JetPack 7.2.2 = 11.4.1; desktops) |
 |---|---|---|
 | Typing | Weak by default; strong with `--stronglyTyped` or `STRONGLY_TYPED` | Always strong; `--stronglyTyped` is a no-op |
 | FP16 | `--fp16` / `BuilderFlag.FP16` | No flag: convert the ONNX with ModelOpt AutoCast |

@@ -16,3 +16,5 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Check frontmatter, links, registry and generated sections
         run: uv run tools/lint.py
+      - name: Build the website and check its links
+        run: uv run tools/build_site.py

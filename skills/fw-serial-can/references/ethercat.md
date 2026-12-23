@@ -14,7 +14,7 @@ CAN or CANopen ([ros2-canopen.md](ros2-canopen.md)) is simpler.
 
 ## Masters
 
-| | IgH EtherCAT Master | SOEM |
+| Item | IgH EtherCAT Master | SOEM |
 |---|---|---|
 | Form | Kernel modules plus the `libethercat` user library and the `ethercat` tool | A user-space C library on a raw socket |
 | Licence | GPL-2.0 (master, modules); LGPL-2.1 (`lib/`) | GPL-3.0, or a commercial licence from RT-Labs |

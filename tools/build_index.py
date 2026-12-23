@@ -26,6 +26,7 @@ from typing import Callable
 from common import (
     ROOT,
     WIKI_SECTIONS,
+    cost_words,
     dig,
     load_frontmatter,
     load_yaml,
@@ -101,14 +102,8 @@ def name_link(path: Path, data: dict, base: Path) -> str:
 
 
 def cost_text(cost) -> str:
-    if not isinstance(cost, dict) or cost.get("usd") in (None, ""):
-        return "—"
-    parts = [str(cost["usd"])]
-    if cost.get("type"):
-        parts.append(str(cost["type"]))
-    if cost.get("as_of"):
-        parts.append(f"({cost['as_of']})")
-    return cell(" ".join(parts))
+    words = cost_words(cost)
+    return cell(f"{words} ({cost['as_of']})" if words and cost.get("as_of") else words)
 
 
 def strings_in(value) -> set[str]:
@@ -137,8 +132,8 @@ def robots_index() -> str:
         ]
         for path, d in sorted(pages("robots"), key=by("category", "name"))
     ]
-    headers = ["Robot", "Category", "Arms", "DOF", "Payload (kg)", "Cost (USD)", "Openness", "Tier", "Evidence", "Verified"]
-    return f"### All robots\n\n{table(headers, rows)}\n\n### By how they move\n\n{drives_table(base)}"
+    headers = ["Robot", "Category", "Arms", "DOF", "Payload (kg)", "Cost", "Openness", "Tier", "Evidence", "Verified"]
+    return f"## All robots\n\n{table(headers, rows)}\n\n## By how they move\n\n{drives_table(base)}"
 
 
 def drives_table(base: Path) -> str:
@@ -175,7 +170,7 @@ def parts_index() -> str:
                 cell(d.get("last_verified")),
             ]
         )
-    return table(["Part", "Category", "Subcategory", "Interfaces", "Cost (USD)", "Used in", "Verified"], rows)
+    return table(["Part", "Category", "Subcategory", "Interfaces", "Cost", "Used in", "Verified"], rows)
 
 
 def licence_text(data: dict) -> str:

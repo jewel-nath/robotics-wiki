@@ -59,6 +59,16 @@ def load_frontmatter(path: Path) -> tuple[dict | None, str | None]:
     return data, None
 
 
+def strip_frontmatter(text: str) -> str:
+    return _FRONTMATTER.sub("", text, count=1)
+
+
+def heading_slug(heading: str) -> str:
+    """The anchor GitHub gives a heading."""
+    heading = re.sub(r"[^\w\- ]", "", heading.strip().lower())
+    return heading.replace(" ", "-")
+
+
 def iter_markdown() -> Iterator[Path]:
     """Every Markdown file of the wiki, skipping project repos and fetched code."""
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -101,6 +111,21 @@ def dig(data, *keys):
             return None
         data = data.get(key)
     return data
+
+
+COST_KIND = {"bom": "in parts", "kit": "as a kit", "retail": "to buy"}
+
+
+def cost_words(cost) -> str:
+    """A page's cost for a reader: "$1,000 in parts", or nothing when it is not known."""
+    if not isinstance(cost, dict) or is_empty(cost.get("usd")):
+        return ""
+    try:
+        amount = float(cost["usd"])
+        shown = f"{amount:,.0f}" if amount == int(amount) else f"{amount:,.2f}"
+    except ValueError:  # a range such as 15-19
+        shown = cost["usd"]
+    return f"${shown} {COST_KIND.get(cost.get('type'), '')}".strip()
 
 
 def replace_index(text: str, body: str) -> str | None:

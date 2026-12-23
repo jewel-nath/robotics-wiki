@@ -36,7 +36,7 @@ point-cloud steps before (or instead of) writing them with [PCL](pcl.md) in C++.
   binaries; Open3D's ROS glue does not (see Traps). Use [OctoMap](octomap.md) for occupancy maps
   and [CloudCompare](../tools/cloudcompare.md) when a person wants to click through a cloud.
 
-| | Open3D | PCL |
+| Item | Open3D | PCL |
 |---|---|---|
 | Licence | MIT [1] | BSD-3-Clause |
 | Language | Python and C++ | C++; no maintained Python binding |

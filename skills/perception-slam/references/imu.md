@@ -57,7 +57,7 @@ ros2 run tf2_ros tf2_echo base_link imu_link
 If the driver publishes only `imu/data_raw`, a filter adds the orientation. Both read `imu/data_raw` (and
 `imu/mag` when `use_mag` is on) and publish `imu/data`.
 
-| | `imu_complementary_filter` | `imu_filter_madgwick` |
+| Item | `imu_complementary_filter` | `imu_filter_madgwick` |
 |---|---|---|
 | Executable | `complementary_filter_node` | `imu_filter_madgwick_node` |
 | Licence | BSD-3-Clause | **GPL-3.0-or-later** |

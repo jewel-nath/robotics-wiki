@@ -1,23 +1,7 @@
 # Tools
 
-The programs and platforms you design, simulate and build in. Template:
-[templates/tool.md](../../templates/tool.md).
-
-Every tool page says its **support tier** (plan §7):
-
-| Tier | Meaning | Tools |
-|---|---|---|
-| `first-class` | Skills, a tested setup, an MCP server where one exists | FreeCAD (Python), KiCad (with Konnect), MuJoCo, Gazebo, ROS 2 |
-| `documented` | This wiki page only | Fusion 360, EasyEDA, build123d, CadQuery, OpenSCAD, Isaac Sim |
-
-Video tools go in `video/` once the video track starts.
-
-- Name a file after the tool: `freecad.md`, `kicad.md`, `mujoco.md`.
-- Record the version you tested and the date; tools move fast.
-- A tool we install or take from has an entry in the [source registry](../../sources/registry.yaml);
-  its page names that entry in `registry`.
-
-## Index
+The programs and platforms you design, simulate, program and build in. `first-class` tools also have skills and a tested set-up here;
+`documented` ones have their page only.
 
 <!-- index:start -->
 | Name | Kind | Area | Support | Licence | Tested | Agent access | Verified |
@@ -43,3 +27,12 @@ Video tools go in `video/` once the video track starts.
 | [PyBullet](pybullet.md) | library | sim | documented | Zlib | — | script | 2026-11-19 |
 | [Webots](webots.md) | tool | sim | documented | Apache-2.0 | — | script | 2026-11-19 |
 <!-- index:end -->
+
+## How this list is kept
+
+- Template: [templates/tool.md](../../templates/tool.md). Name a file after the tool: `gazebo.md`, `mujoco.md`.
+- First-class are FreeCAD (Python), KiCad (with Copperpour), MuJoCo, Gazebo and ROS 2 ([why](../../docs/plan.md#7-tool-support-tiers)).
+- Record the version you tested and the date; tools move fast.
+- A tool we install or take from has an entry in the [source registry](../../sources/registry.yaml), and its page names that entry in
+  `registry`.
+- Video tools go in `video/` once the video track starts.

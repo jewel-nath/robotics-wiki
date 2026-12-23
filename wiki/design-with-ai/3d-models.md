@@ -60,7 +60,7 @@ maker says so. No part was found that AI designed and somebody measured against 
 
 ### FreeCAD, build123d or OpenSCAD?
 
-| | FreeCAD | build123d | OpenSCAD |
+| Item | FreeCAD | build123d | OpenSCAD |
 |---|---|---|---|
 | You write | Python, or work in its window | Python | its own small language |
 | Gives STEP for a workshop | yes | yes | no, meshes only |

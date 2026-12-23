@@ -1,0 +1,490 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml>=6", "markdown-it-py[linkify]>=3"]
+# ///
+"""Build the website from the wiki's own files, into site/, which git ignores.
+
+  uv run tools/build_site.py            build it, and check every link inside it
+  uv run tools/build_site.py --serve    build it, and show it at http://localhost:8765
+
+Every page keeps its place: wiki/robots/so-101.md becomes wiki/robots/so-101.html, with the plain Markdown beside it for AI
+agents. The pages are the README, wiki/, skills/ and mcp/; a link to any other file goes to GitHub. The look is in tools/site/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import hashlib
+import html
+import http.server
+import json
+import posixpath
+import re
+import shutil
+import string
+import sys
+import textwrap
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from markdown_it import MarkdownIt
+from markdown_it.token import Token
+
+from common import ROOT, cost_words, dig, heading_slug, is_empty, load_frontmatter, read_text, rel, strip_frontmatter, utf8_output, write_text
+
+SITE = ROOT / "site"
+LOOK = ROOT / "tools" / "site"
+SITE_URL = "https://jewel-nath.github.io/robotics-wiki/"
+REPO_URL = "https://github.com/jewel-nath/robotics-wiki"
+PORT = 8765
+FIRST_BUDGET = 1000  # in US dollars, where the board on the front page starts; home.html says it too
+
+# The parts of the site: their folder, their name, and whether they stand in the bar at the top.
+SECTIONS = [
+    ("wiki/robots", "Robots", True),
+    ("wiki/design-with-ai", "Design with AI", True),
+    ("wiki/guides", "Guides", True),
+    ("wiki/tools", "Tools", True),
+    ("wiki/software", "Software", False),
+    ("wiki/learning", "Learning", False),
+    ("wiki/parts", "Parts", False),
+    ("wiki/concepts", "Concepts", False),
+    ("wiki/applications", "Applications", True),
+    ("skills", "Skills", True),
+    ("mcp", "Connections", False),
+    ("wiki", "All parts", False),
+]
+EVIDENCE = {
+    "built": ("Built", "somebody built or ran it"),
+    "researched": ("Researched", "read in its repository, documents or paper"),
+    "vendor-claim": ("Maker's word", "only the maker says so"),
+}
+MOVES = {
+    "differential": "two driven wheels",
+    "skid-steer": "four driven wheels, no steering",
+    "omni": "omni wheels",
+    "mecanum": "mecanum wheels",
+    "swerve": "swerve modules",
+    "ackermann": "steered wheels, like a car",
+    "tracks": "tracks",
+    "legs": "legs",
+    "flying": "rotors",
+}
+NUMBER = {1: "one", 2: "two"}
+
+FENCED_OR_INLINE_CODE = re.compile(r"(^[ ]*(?P<f>```|~~~)[^\n]*\n.*?^[ ]*(?P=f)[^\n]*$|`[^`\n]*`)", re.S | re.M)
+MARKDOWN_LINK = re.compile(r"(\]\(\s*)<?([^)\s>]+)>?")
+CITATION = re.compile(r"\[(\d{1,2}(?:[,–-] ?\d{1,2})*)\]")
+SOURCE_ENTRY = re.compile(r"^(\d+)\. (.*)$", re.M)
+
+
+@dataclass
+class Page:
+    path: str  # in the repository, for example wiki/robots/so-101.md
+    data: dict
+    body: str
+    headings: list[tuple[int, str, str]] = field(default_factory=list)  # level, id, text
+
+    @property
+    def folder(self) -> str:
+        return posixpath.dirname(self.path)
+
+    @property
+    def is_list(self) -> bool:
+        return posixpath.basename(self.path) == "README.md"
+
+    @property
+    def address(self) -> str:
+        """Where the HTML goes: a README or a SKILL.md is the front page of its folder."""
+        name = posixpath.basename(self.path)
+        return posixpath.join(self.folder, "index.html" if name in ("README.md", "SKILL.md") else name[:-3] + ".html")
+
+    @property
+    def section(self) -> tuple[str, str]:
+        return next(((folder, name) for folder, name, _ in SECTIONS if (self.path + "/").startswith(folder + "/")), ("", ""))
+
+    @property
+    def title(self) -> str:
+        heading = re.search(r"^# (.+)$", self.body, re.M)
+        return str(self.data.get("name") or (plain(heading.group(1)) if heading else posixpath.basename(self.path)[:-3]))
+
+    @property
+    def summary(self) -> str:
+        text = self.data.get("summary") or self.data.get("description")
+        if not text:
+            text = next((p for p in re.split(r"\n\s*\n", self.body) if p.strip() and p.lstrip()[0] not in "#|>`<-*["), "")
+        return " ".join(plain(str(text)).split())
+
+    @property
+    def checked(self) -> str:
+        return str(self.data.get("last_verified") or dig(self.data, "metadata", "last_verified") or "")
+
+
+def plain(text: str) -> str:
+    """Markdown without its marks."""
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    return re.sub(r"[`*]", "", text).strip()
+
+
+def esc(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def load_pages() -> dict[str, Page]:
+    files = [ROOT / "README.md", *sorted((ROOT / "wiki").rglob("*.md")), *sorted((ROOT / "skills").rglob("*.md")), *sorted((ROOT / "mcp").glob("*.md"))]
+    pages = {}
+    for file in files:
+        data, _ = load_frontmatter(file)
+        body = re.sub(r"<!--.*?-->\n?", "", strip_frontmatter(read_text(file)), flags=re.S)
+        pages[rel(file)] = Page(rel(file), data or {}, body)
+    return pages
+
+
+# ---- links ----
+
+
+def resolve(page: Page, target: str, pages: dict[str, Page]) -> tuple[str, str, str] | None:
+    """(kind, file, anchor) of a relative link: a page of this site, or a file that only GitHub has. None for a full address."""
+    if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith("#"):
+        return None
+    file, _, anchor = target.partition("#")
+    file = posixpath.normpath(posixpath.join(page.folder, file))
+    if (ROOT / file).is_dir() and f"{file}/README.md" in pages:
+        file = f"{file}/README.md"
+    return ("page" if file in pages else "github", file, f"#{anchor}" if anchor else "")
+
+
+def on_github(file: str, anchor: str = "") -> str:
+    return f"{REPO_URL}/{'tree' if (ROOT / file).is_dir() else 'blob'}/main/{file}{anchor}"
+
+
+def html_link(page: Page, target: str, pages: dict[str, Page]) -> str:
+    found = resolve(page, target, pages)
+    if not found:
+        return target
+    kind, file, anchor = found
+    return relative(page.address, pages[file].address) + anchor if kind == "page" else on_github(file, anchor)
+
+
+def relative(source: str, target: str) -> str:
+    return posixpath.relpath(target, posixpath.dirname(source) or ".")
+
+
+def markdown_copy(page: Page, pages: dict[str, Page]) -> str:
+    """The page as it is in git, except that links to files outside the site lead to GitHub."""
+
+    def fix(match: re.Match) -> str:
+        found = resolve(page, match.group(2), pages)
+        return match.group(1) + (on_github(found[1], found[2]) if found and found[0] == "github" else match.group(2))
+
+    parts = FENCED_OR_INLINE_CODE.split(read_text(ROOT / page.path))
+    # split() returns text, code, the fence's own mark, text, ...
+    return "".join(part if index % 3 == 1 else MARKDOWN_LINK.sub(fix, part) for index, part in enumerate(parts) if index % 3 != 2)
+
+
+# ---- Markdown to HTML ----
+
+
+def markdown() -> MarkdownIt:
+    md = MarkdownIt("commonmark", {"html": False, "linkify": True}).enable(["table", "strikethrough", "linkify"])
+    md.linkify.set({"fuzzy_link": False, "fuzzy_email": False})
+    md.add_render_rule("table_open", lambda self, tokens, i, options, env: '<div class="table"><table>\n')
+    md.add_render_rule("table_close", lambda self, tokens, i, options, env: "</table></div>\n")
+    return md
+
+
+def render(md: MarkdownIt, page: Page, pages: dict[str, Page]) -> str:
+    tokens = md.parse(page.body)
+    sources = dict(SOURCE_ENTRY.findall(page.body.partition("\n## Sources\n")[2]))
+    seen: dict[str, int] = {}
+    in_sources, number = False, 0
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open":
+            text = "".join(child.content for child in tokens[index + 1].children if child.type in ("text", "code_inline"))
+            slug = heading_slug(text)
+            seen[slug] = seen.get(slug, -1) + 1
+            slug = f"{slug}-{seen[slug]}" if seen[slug] else slug
+            token.attrSet("id", slug)
+            page.headings.append((int(token.tag[1]), slug, text))
+            in_sources = text == "Sources"
+        elif token.type == "list_item_open" and in_sources and token.level == 1:
+            number += 1
+            token.attrSet("id", f"source-{number}")
+        elif token.type == "inline" and token.content in EVIDENCE:  # a cell of a list
+            token.children = [raw_token(f'<span class="sure {token.content}"></span>'), text_token(token.content)]
+        elif token.type == "inline" and re.fullmatch(r"\d{4}-\d\d-\d\d", token.content):
+            token.children = [raw_token(f'<span class="date">{token.content}</span>')]
+        elif token.type == "inline":
+            token.children = [new for child in inline_links(token.children, page, pages) for new in cite(child, sources, in_sources)]
+    return md.renderer.render(tokens, md.options, {})
+
+
+def inline_links(children: list[Token], page: Page, pages: dict[str, Page]) -> list[Token]:
+    """Point the links at the site's own addresses, and mark the text inside a link so that nothing in it is cited."""
+    depth = 0
+    for child in children:
+        if child.type == "link_open":
+            child.attrSet("href", html_link(page, str(child.attrGet("href")), pages))
+            depth += 1
+        elif child.type == "link_close":
+            depth -= 1
+        child.meta["in_link"] = depth > 0
+    return children
+
+
+def cite(child: Token, sources: dict[str, str], in_sources: bool) -> list[Token]:
+    """Make the [3] in the text a link to source 3, with its title on hover."""
+    if child.type != "text" or in_sources or child.meta.get("in_link") or not CITATION.search(child.content):
+        return [child]
+
+    def link(match: re.Match) -> str:
+        if match.group() not in sources:
+            return match.group()
+        title = esc(plain(sources[match.group()]))
+        return f'<a href="#source-{match.group()}" title="{title}">{match.group()}</a>'
+
+    made, position = [], 0
+    for match in CITATION.finditer(child.content):
+        made.append(text_token(child.content[position : match.start()]))
+        made.append(raw_token(f'<span class="cite">[{re.sub(r"[0-9]+", link, match.group(1))}]</span>'))
+        position = match.end()
+    return made + [text_token(child.content[position:])]
+
+
+def text_token(text: str) -> Token:
+    return Token("text", "", 0, content=text)
+
+
+def raw_token(text: str) -> Token:
+    return Token("html_inline", "", 0, content=text)
+
+
+# ---- the facts beside a page ----
+
+
+def moves_words(data: dict) -> str:
+    return ", ".join(MOVES[drive] for drive in data.get("drive") or [])
+
+
+def arms_words(arms) -> str:
+    return "" if is_empty(arms) else f"{NUMBER.get(arms, arms)} arm{'s' if arms != 1 else ''}"
+
+
+def licence_words(licence) -> str:
+    if isinstance(licence, dict):
+        return ", ".join(f"{what} {value}" for what, value in licence.items() if not is_empty(value))
+    return "" if is_empty(licence) else str(licence)
+
+
+def facts(page: Page) -> str:
+    """The header of a page as a short list that a person can read."""
+    data, rows = page.data, []
+    links = data.get("links") if isinstance(data.get("links"), dict) else {}
+    evidence = data.get("evidence") or dig(data, "metadata", "evidence")
+    cost = cost_words(data.get("cost"))
+    as_of = dig(data, "cost", "as_of")
+    rows.append(("Cost", esc(cost + (f", read {as_of}" if as_of else "")) if cost else ""))
+    rows.append(("Arms", esc(NUMBER.get(dig(data, "specs", "arms"), dig(data, "specs", "arms") or ""))))
+    rows.append(("Moves by", esc(moves_words(data))))
+    rows.append(("Openness", esc(str(data.get("openness") or "").replace("-", " "))))
+    rows.append(("Licence", esc(licence_words(data.get("license")))))
+    rows.append(("Weights", esc(data.get("weights_license") or "")))
+    names = {"repo": "code", "docs": "documents", "cad": "CAD", "paper": "paper", "site": "site"}
+    found = [f'<a href="{esc(links[key])}">{name}</a>' for key, name in names.items() if str(links.get(key) or "").startswith("http")]
+    rows.append(("Links", ", ".join(found)))
+    if evidence in EVIDENCE:
+        name, meaning = EVIDENCE[evidence]
+        rows.append(("How sure", f'<span class="sure {evidence}"></span>{esc(name)}: {esc(meaning)}'))
+    rows.append(("Checked", esc(page.checked)))
+    listed = "".join(f"<dt>{label}</dt><dd>{value}</dd>" for label, value in rows if value)
+    return f'<dl class="facts">{listed}</dl>' if listed else ""
+
+
+def contents(page: Page) -> str:
+    entries = [(slug, text) for level, slug, text in page.headings if level == 2]
+    if len(entries) < 3:
+        return ""
+    items = "".join(f'<li><a href="#{esc(slug)}">{esc(text)}</a></li>' for slug, text in entries)
+    return f'<nav class="contents" aria-label="On this page"><h2>On this page</h2><ul>{items}</ul></nav>'
+
+
+# ---- the pages ----
+
+
+def template(name: str) -> string.Template:
+    return string.Template(read_text(LOOK / name))
+
+
+def navigation(page: Page) -> str:
+    links = []
+    for folder, name, in_bar in SECTIONS:
+        if in_bar:
+            here = ' aria-current="true"' if page.section[0] == folder else ""
+            links.append(f'<a href="{relative(page.address, folder + "/index.html")}"{here}>{name}</a>')
+    return "".join(links)
+
+
+def structured_data(page: Page) -> str:
+    data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": page.title, "description": page.summary, "url": SITE_URL + page.address}
+    if page.checked:
+        data["dateModified"] = page.checked
+    data |= {"license": "https://www.apache.org/licenses/LICENSE-2.0", "isPartOf": {"@type": "WebSite", "name": "Robotics Wiki", "url": SITE_URL}}
+    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+
+def whole_page(page: Page, main: str, versions: dict[str, str], title: str) -> str:
+    root = relative(page.address, "index.html").removesuffix("index.html")
+    return template("page.html").substitute(
+        title=esc(title),
+        description=esc(textwrap.shorten(page.summary, 300, placeholder=" …")),
+        address=SITE_URL + page.address.removesuffix("index.html"),
+        markdown=esc(posixpath.basename(page.path)),
+        root=root,
+        style=versions["style.css"],
+        script=versions["site.js"],
+        data=structured_data(page),
+        navigation=navigation(page),
+        main=main,
+        edit=f"{REPO_URL}/edit/main/{page.path}",
+        repo=REPO_URL,
+    )
+
+
+def article(page: Page, body: str) -> str:
+    folder, name = page.section
+    front = f"{folder}/index.html"
+    crumb = "" if page.address == front else f'<p class="crumb"><a href="{relative(page.address, front)}">{esc(name)}</a></p>'
+    beside = "" if page.is_list else facts(page) + contents(page)
+    if not beside:
+        return f'<div class="article wide"><article>{crumb}{body}</article></div>'
+    title, end, rest = body.partition("</h1>")  # the facts come right after the title, which is where a phone shows them
+    aside = f'<aside aria-label="Facts and contents">{beside}</aside>'
+    return f'<div class="article"><article>{crumb}{title}{end}{aside}{rest}</article></div>'
+
+
+def home(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """The front page: the board with every robot somebody can build, then the README."""
+    robots = [p for p in pages.values() if p.data.get("type") == "robot"]
+    board = []
+    for robot in robots:
+        cost = robot.data.get("cost") or {}
+        if cost.get("type") in ("bom", "kit") and not is_empty(cost.get("usd")):
+            about = ", ".join(filter(None, (arms_words(dig(robot.data, "specs", "arms")), moves_words(robot.data))))
+            name = re.sub(r"\s*\([^)]*\)$", "", robot.title)
+            board.append({"name": name, "url": robot.address, "usd": float(cost["usd"]), "cost": cost_words(cost), "about": about})
+    board.sort(key=lambda robot: robot["usd"])
+    data = json.dumps(board, ensure_ascii=False).replace("</", "<\\/")
+    # what the board shows before anybody moves it, so that the page is whole without the script and does not jump
+    within = [robot for robot in board if robot["usd"] <= FIRST_BUDGET]
+    picks = "".join(
+        f'<li><a href="{esc(robot["url"])}">{esc(robot["name"])}</a><span>{esc(", ".join(filter(None, (robot["cost"], robot["about"]))))}</span></li>'
+        for robot in reversed(within[-6:])
+    )
+    return template("home.html").substitute(robots=len(robots), within=len(within), picks=picks, board=data, readme=body)
+
+
+def readme_body(page: Page) -> str:
+    """The README without its name, its motto and its badges, which the top of the front page replaces."""
+    return page.body.partition("\n## ")[1] + page.body.partition("\n## ")[2]
+
+
+# ---- the search, the map of the site and the check ----
+
+
+def search_entry(page: Page) -> dict:
+    tags = " ".join(str(tag) for key in ("tags", "drive") for tag in page.data.get(key) or [])
+    entry = {
+        "url": page.address,
+        "title": page.title,
+        "part": page.section[1] or "Start",
+        "about": textwrap.shorten(page.summary, 200, placeholder=" …"),
+        "words": " ".join([tags, *(text for level, _, text in page.headings if 1 < level < 4 and text != "Sources")]),
+    }
+    if page.data.get("type") == "robot":
+        cost = page.data.get("cost") or {}
+        usd = None if is_empty(cost.get("usd")) else float(cost["usd"])
+        entry["robot"] = {
+            "category": page.data.get("category"),
+            "arms": str(dig(page.data, "specs", "arms") or 0),
+            "drive": page.data.get("drive") or [],
+            "openness": page.data.get("openness"),
+            "usd": usd,
+            "build": cost.get("type") in ("bom", "kit"),
+        }
+    return entry
+
+
+def sitemap(pages: dict[str, Page]) -> str:
+    rows = []
+    for page in pages.values():
+        checked = f"<lastmod>{page.checked}</lastmod>" if page.checked else ""
+        rows.append(f"<url><loc>{SITE_URL}{page.address.removesuffix('index.html')}</loc>{checked}</url>")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n"
+
+
+def broken_links() -> list[str]:
+    """Every link of the built site that leads to no file or to no heading."""
+    built = {path.relative_to(SITE).as_posix(): read_text(path) for path in SITE.rglob("*.html")}
+    ids = {name: set(re.findall(r'\sid="([^"]+)"', text)) for name, text in built.items()}
+    broken = []
+    for name, text in built.items():
+        for target in map(html.unescape, re.findall(r'(?:href|src)="([^"]*)"', text)):
+            if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):
+                continue
+            file, _, anchor = target.partition("#")
+            file = posixpath.normpath(posixpath.join(posixpath.dirname(name), file.partition("?")[0])) if file else name
+            file = posixpath.join(file, "index.html") if (SITE / file).is_dir() else file
+            if not (SITE / file).is_file():
+                broken.append(f"{name}: no file for {target}")
+            elif anchor and file in ids and anchor not in ids[file]:
+                broken.append(f"{name}: no heading for {target}")
+    return broken
+
+
+def build() -> dict[str, Page]:
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    pages = load_pages()
+    versions = {name: hashlib.sha256((LOOK / name).read_bytes()).hexdigest()[:8] for name in ("style.css", "site.js")}
+    md = markdown()
+    for page in pages.values():
+        if page.path == "README.md":
+            page.body = readme_body(page)
+            text = whole_page(page, home(page, render(md, page, pages), pages), versions, "Robotics Wiki: the open wiki for building robots with AI")
+        else:
+            text = whole_page(page, article(page, render(md, page, pages)), versions, f"{page.title} | Robotics Wiki")
+        write_text(SITE / page.address, text)
+        write_text(SITE / page.path, markdown_copy(page, pages))
+    missing = Page("404.md", {"name": "This page is not here"}, "")
+    text = whole_page(missing, read_text(LOOK / "404.html"), versions, "Not found | Robotics Wiki")
+    write_text(SITE / "404.html", re.sub(r'(href|src)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
+    for name in versions:
+        shutil.copyfile(LOOK / name, SITE / name)
+    entries = [search_entry(page) for page in pages.values()]
+    write_text(SITE / "search.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
+    write_text(SITE / "sitemap.xml", sitemap(pages))
+    write_text(SITE / ".nojekyll", "")  # GitHub Pages then serves the files as they are, the Markdown too
+    return pages
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--serve", action="store_true", help=f"show it at http://localhost:{PORT} until you stop it")
+    args = parser.parse_args()
+    utf8_output()
+
+    pages = build()
+    broken = broken_links()
+    print("\n".join(broken[:40]))
+    print(f"{len(pages)} pages in {rel(SITE)}/, {len(broken)} broken link(s)")
+    if args.serve:
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(SITE))
+        print(f"http://localhost:{PORT}", flush=True)
+        http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler).serve_forever()
+    return 1 if broken else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

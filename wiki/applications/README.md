@@ -1,14 +1,20 @@
 # Applications
 
-One page per application area, such as agriculture or defense. Each page covers the products and
-projects that already exist, where the area is crowded or thin, the gaps, and project ideas by
-budget tier. Read the page for your area at the idea stage of a project, before choosing what to
-build. Template: [templates/application.md](../../templates/application.md).
+One page per area, such as agriculture or health: the problems with sourced numbers, the products and projects that already exist, where
+the area is crowded or thin, the gaps, and project ideas by budget. Read your area's page before choosing what to build.
 
-- Name a file after the area: `agriculture.md`, `health-and-care.md`.
-- One row per product or project, with its price, status and source linked inline.
-- Open projects that earn their own page go to `wiki/robots/` or `wiki/tools/`, and the
-  application page links them.
+<!-- index:start -->
+| Application | Scope | Products | Projects | Ideas | Verified |
+|---|---|---|---|---|---|
+| [Agriculture](agriculture.md) | Crop, livestock, aquaculture and post-harvest systems that use robotics, AI or IoT, commercial and open; forestry, food processing and farm finance are out. | 36 | 28 | 14 | 2026-11-29 |
+| [Cities and transport](cities-and-transport.md) | Urban services and transport by road, rail and river, with Bangladesh's numbers first; no face recognition or tracking of the public, so ideas count and never identify; rescue after disasters is on the defense page. | 19 | 18 | 13 | 2026-11-29 |
+| [Defense and security](defense.md) | Non-lethal military, border, demining and disaster-rescue systems that use robotics, AI or IoT, commercial and open; weapons, targeting and armed payloads are out, and platforms with armed variants appear only in unarmed roles. | 32 | 31 | 17 | 2026-11-29 |
+| [Desktop pets and focus companions](desktop-pets.md) | Desktop and pocket companion devices - screen-face pets, desk robots, ESP32 LLM voice assistants and focus gadgets - with Bangladesh's numbers first; education robots get their own page; children's AI toys appear only for their safety lessons; ideas are focus aids, never mental-health or medical devices. | 29 | 22 | 10 | 2026-11-29 |
+| [Disaster, climate and water](disaster-and-water.md) | Natural and urban hazards and drinking water, with Bangladesh's numbers first; searching collapsed buildings is on the defense page, and hazard ideas are tested only with safe sources and models. | 21 | 12 | 13 | 2026-11-29 |
+| [Health and care](health-and-care.md) | Clinics, hospitals, public health, disability and elderly care, with Bangladesh's numbers first; ideas are screening and alerting aids, never treatment, and need a clinical partner and approval before use on patients; disaster rescue is on the defense page. | 20 | 14 | 14 | 2026-11-29 |
+| [Home, shops and daily life](home-and-daily-life.md) | Household safety, energy and water, chores, and small shops and vendors, with Bangladesh's numbers first; elderly care and disability aids are on the health page; gas and mains ideas are tested only with safe gases and low-voltage models. | 22 | 16 | 12 | 2026-11-29 |
+| [Industry and manufacturing](industry.md) | Factories, workshops, warehouses, construction sites and energy maintenance, with Bangladesh's numbers first; ideas assist workers rather than replace them and never replace a mechanical safety device; pharmaceuticals, leather processing and warehouses were barely researched. | 21 | 13 | 14 | 2026-11-29 |
+<!-- index:end -->
 
 ## How to pick a project
 
@@ -41,17 +47,8 @@ IoT together where the problem allows. The numbers and their sources are on each
 | Transfer-station sorting cell | [Cities and transport](cities-and-transport.md#project-ideas) | ≤ $1,500 | Dhaka makes about 6,500 t of waste a day; commercial sorting robots cost hundreds of thousands |
 | Chemical-warehouse scout | [Disaster and water](disaster-and-water.md#project-ideas) | ≤ $1,500 | The Sitakunda depot fire killed at least 47, firefighters among them |
 
-## Index
+## How this list is kept
 
-<!-- index:start -->
-| Application | Scope | Products | Projects | Ideas | Verified |
-|---|---|---|---|---|---|
-| [Agriculture](agriculture.md) | Crop, livestock, aquaculture and post-harvest systems that use robotics, AI or IoT, commercial and open; forestry, food processing and farm finance are out. | 36 | 28 | 14 | 2026-11-29 |
-| [Cities and transport](cities-and-transport.md) | Urban services and transport by road, rail and river, with Bangladesh's numbers first; no face recognition or tracking of the public, so ideas count and never identify; rescue after disasters is on the defense page. | 19 | 18 | 13 | 2026-11-29 |
-| [Defense and security](defense.md) | Non-lethal military, border, demining and disaster-rescue systems that use robotics, AI or IoT, commercial and open; weapons, targeting and armed payloads are out, and platforms with armed variants appear only in unarmed roles. | 32 | 31 | 17 | 2026-11-29 |
-| [Desktop pets and focus companions](desktop-pets.md) | Desktop and pocket companion devices - screen-face pets, desk robots, ESP32 LLM voice assistants and focus gadgets - with Bangladesh's numbers first; education robots get their own page; children's AI toys appear only for their safety lessons; ideas are focus aids, never mental-health or medical devices. | 29 | 22 | 10 | 2026-11-29 |
-| [Disaster, climate and water](disaster-and-water.md) | Natural and urban hazards and drinking water, with Bangladesh's numbers first; searching collapsed buildings is on the defense page, and hazard ideas are tested only with safe sources and models. | 21 | 12 | 13 | 2026-11-29 |
-| [Health and care](health-and-care.md) | Clinics, hospitals, public health, disability and elderly care, with Bangladesh's numbers first; ideas are screening and alerting aids, never treatment, and need a clinical partner and approval before use on patients; disaster rescue is on the defense page. | 20 | 14 | 14 | 2026-11-29 |
-| [Home, shops and daily life](home-and-daily-life.md) | Household safety, energy and water, chores, and small shops and vendors, with Bangladesh's numbers first; elderly care and disability aids are on the health page; gas and mains ideas are tested only with safe gases and low-voltage models. | 22 | 16 | 12 | 2026-11-29 |
-| [Industry and manufacturing](industry.md) | Factories, workshops, warehouses, construction sites and energy maintenance, with Bangladesh's numbers first; ideas assist workers rather than replace them and never replace a mechanical safety device; pharmaceuticals, leather processing and warehouses were barely researched. | 21 | 13 | 14 | 2026-11-29 |
-<!-- index:end -->
+- Template: [templates/application.md](../../templates/application.md). Name a file after the area: `agriculture.md`.
+- One row per product or project, with its price, status and source linked inline.
+- An open project that earns its own page goes to `wiki/robots/` or `wiki/tools/`, and the application page links it.

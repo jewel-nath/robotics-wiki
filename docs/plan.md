@@ -598,6 +598,7 @@ MuJoCo, FreeCAD or STM32 and RP2040 boards; those come from their official docs.
 |---|---|---|
 | Triage | 2026-11-26 | The 121 deferred rows decided and the eight new lists read (1,270 rows); 43 pages wait across seven batches (firmware 10, control 5, actuators 4, sensors 3, CAD 7, PCB 9, CAD-to-sim 5), plus the pages below |
 | Firmware and MCU | 2026-11-27 | 12 tool pages (micro-ROS, FreeRTOS, Zephyr, ESP-IDF, Arduino, PlatformIO, PX4, ArduPilot, can-utils, python-can, CANopenNode, ros2_canopen), the first 6 part pages (ESP32-S3, RP2040, Teensy 4.1, Nucleo-F446RE, Arduino Mega 2560, OpenCR) linked from 11 Atlas robots, the [MCU and firmware guide](../wiki/guides/choose-an-mcu-and-firmware-stack.md), 3 skills re-filed |
+| PCB and electronics, first page | 2026-12-23 | The [AI PCB design workflow guide](../wiki/guides/choose-an-ai-pcb-design-workflow.md), written ahead of the batch; two sources registered. The batch still owes its nine pages, the KiCad MCP comparison and `pcb-kicad` |
 
 **Pages with no list row.** Written from official docs and the Atlas survey, as ROS 2 was in
 Phase 4. Robot counts are Atlas pages whose `stack` names the part, on 2026-11-26.

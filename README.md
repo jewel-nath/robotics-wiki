@@ -28,7 +28,8 @@ perception, navigation, manipulation, operations and learning: 93 [tool](wiki/to
 control, CAD, PCB and CAD-to-sim; its firmware batch added 12 software and tool pages, the
 first six [part pages](wiki/parts/README.md), a guide to
 [choosing an MCU and firmware stack](wiki/guides/choose-an-mcu-and-firmware-stack.md) and
-three firmware skills. [Application pages](wiki/applications/README.md) survey the problems,
+three firmware skills, and its PCB part has begun with a guide to
+[designing a PCB with an AI agent](wiki/guides/choose-an-ai-pcb-design-workflow.md). [Application pages](wiki/applications/README.md) survey the problems,
 products, gaps and project ideas in eight areas, from
 [agriculture](wiki/applications/agriculture.md) and [defense](wiki/applications/defense.md) to
 health, disaster and water, cities, industry, the home and

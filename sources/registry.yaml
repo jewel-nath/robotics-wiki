@@ -451,6 +451,40 @@ sources:
     history:
       - {date: 2026-11-26, event: ingested, note: Phase 5 gaps}
 
+  - id: kicad-pcb-workflow
+    url: https://github.com/hminhphi/kicad-pcb-workflow
+    kind: skill
+    area: pcb
+    relation: referenced
+    status: watching
+    license: MIT
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "7d457cc", commit_date: 2026-11-28, release: , stars: 127, archived: false}
+    used_in: [wiki/guides/choose-an-ai-pcb-design-workflow.md]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controller. Read in full, not run. Its scripts edit KiCad files directly, and its current check reads only the outer copper layers. A candidate source for `pcb-kicad`.
+    history:
+      - {date: 2026-12-23, event: registered, note: read for the AI PCB design guide}
+      - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
+
+  - id: pcbl
+    url: https://github.com/dberget/pcbl
+    kind: tool
+    area: pcb
+    relation: referenced
+    status: watching
+    license: Apache-2.0
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-23, commit: "5425a3d", commit_date: 2026-12-22, release: , stars: 1, archived: false}
+    used_in: [wiki/guides/choose-an-ai-pcb-design-workflow.md]
+    benchmark:
+    last_checked: 2026-12-23
+    notes: A small language for circuit boards, made for AI agents, with a checker proved in Rattle. Two days old when read, x86-64 Linux only, no board manufactured. Read, not run. Look again when it has partial pours and copper keep-outs.
+    history:
+      - {date: 2026-12-23, event: registered, note: read for the AI PCB design guide}
+      - {date: 2026-12-23, event: rebaselined, note: upstream state recorded as the new baseline}
+
   # ---- video: reviewed 2026-11-12 (plan section 10) ----
 
   - id: explainroo

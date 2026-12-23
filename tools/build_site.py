@@ -34,7 +34,7 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 from build_index import job_name
-from common import ROOT, cost_words, dig, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, read_text, rel, strip_frontmatter, utf8_output, write_text
+from common import ROOT, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -64,6 +64,9 @@ EVIDENCE = {
     "researched": ("Researched", "read in its repository, documents or paper"),
     "vendor-claim": ("Maker's word", "only the maker says so"),
 }
+OPENNESS = {"full": "Fully open", "partial": "Partly open", "software-only": "Only the software", "closed-reference": "Closed"}
+SYSTEMS = {"linux": "Linux", "windows": "Windows", "macos": "macOS"}
+SHORT_FACT = 44  # letters that fit on two lines of the strip
 MOVES = {
     "differential": "two driven wheels",
     "skid-steer": "four driven wheels, no steering",
@@ -79,7 +82,15 @@ NUMBER = {1: "one", 2: "two"}
 
 FENCED_OR_INLINE_CODE = re.compile(r"(^[ ]*(?P<f>```|~~~)[^\n]*\n.*?^[ ]*(?P=f)[^\n]*$|`[^`\n]*`)", re.S | re.M)
 MARKDOWN_LINK = re.compile(r"(\]\(\s*)<?([^)\s>]+)>?")
-CITATION = re.compile(r"\[(\d{1,2}(?:[,–-] ?\d{1,2})*)\]")
+CITATION = re.compile(r"( ?)\[(\d{1,2}(?:[,–-] ?\d{1,2})*)\]")  # with the space before it
+TRAPS = re.compile(r"\btraps\b", re.I)  # "Traps", "Known traps", "If you take Cloudflare: traps"
+DATE = r"\d{4}-\d\d-\d\d"
+AMOUNT = r"(?:US\$|USD |[$€£~≈±≤≥<>])?\d[\d,]*(?:\.\d+)?"
+UNIT = r"(?:N·m|kg·cm|kg|g|mm|cm|m|m/s|rad/s|rpm|RPM|V|A|mA|Ah|mAh|Wh|W|kW|Hz|kHz|MHz|GHz|MB|GB|TB|TOPS|ms|s|min|h|°|°C|%|dB|Mbit/s|kbit/s|DOF|USD)"
+# a date, an amount with its unit, or a range: a cell of a table does not break inside it
+UNBROKEN = re.compile(rf"\b{DATE}\b|{AMOUNT}(?:(?: ?[–x×/-] ?| to ){AMOUNT})+(?: {UNIT}(?![\w/]))?|{AMOUNT} {UNIT}(?![\w/])")
+MONEY_HEAD = re.compile(r"\b(?:price|cost|usd)\b", re.I)
+DOLLARS = re.compile(rf"(?:about |~|≈)?(?P<sign>US\$|USD |\$)?(?P<amount>\d[\d,]*(?:\.\d+)?)(?: USD)?(?:,? {DATE})?")
 SOURCE_ENTRY = re.compile(r"^(\d+)\. (.*)$", re.M)
 SECTION_ROW = re.compile(r"^\| \[[^\]]+\]\((\S+)/README\.md\) \| (.+?) \| (.+?) \|$", re.M)  # in the README's table of sections
 GROUP_ROW = re.compile(r"^\| `([a-z0-9-]+)([/-])` \| (.+?) \|", re.M)  # a folder or a prefix of names, in the README of a section
@@ -209,33 +220,41 @@ def markdown() -> MarkdownIt:
 
 
 def render(md: MarkdownIt, page: Page, pages: dict[str, Page]) -> str:
-    tokens = md.parse(page.body)
+    tokens = mark_traps(md.parse(page.body))
+    shares = {} if page.is_list else price_shares(tokens)
+    widen_columns(tokens)
+    in_cell = False
     sources = dict(SOURCE_ENTRY.findall(page.body.partition("\n## Sources\n")[2]))
     seen: dict[str, int] = {}
     in_sources, number = False, 0
     for index, token in enumerate(tokens):
-        if token.type == "heading_open":
+        if token.type in ("td_open", "td_close"):
+            in_cell = token.type == "td_open"
+        elif token.type == "heading_open":
             text = "".join(child.content for child in tokens[index + 1].children if child.type in ("text", "code_inline"))
             slug = heading_slug(text)
             seen[slug] = seen.get(slug, -1) + 1
             slug = f"{slug}-{seen[slug]}" if seen[slug] else slug
             token.attrSet("id", slug)
-            page.headings.append((int(token.tag[1]), slug, text))
+            page.headings.append((int(token.tag[1]), slug, CITATION.sub("", text)))
             in_sources = text == "Sources"
         elif token.type == "list_item_open" and in_sources and token.level == 1:
             number += 1
             token.attrSet("id", f"source-{number}")
         elif token.type == "inline" and token.content in EVIDENCE:  # a cell of a list
             token.children = [raw_token(f'<span class="whole"><span class="sure {token.content}"></span>{token.content}</span>')]
-        elif token.type == "inline" and re.fullmatch(r"\d{4}-\d\d-\d\d", token.content):
-            token.children = [raw_token(f'<span class="whole">{token.content}</span>')]
         elif token.type == "inline":
-            token.children = [new for child in inline_links(token.children, page, pages) for new in cite(child, sources, in_sources)]
+            children = [new for child in inline_links(token.children, page, pages) for new in cite(child, sources, in_sources)]
+            if in_cell:
+                children = [new for child in children for new in unbroken(child)]
+            if index in shares:
+                children = [raw_token(f'<span class="usd" style="--share:{shares[index]:.3g}%">'), *children, raw_token("</span>")]
+            token.children = children
     return md.renderer.render(tokens, md.options, {})
 
 
 def inline_links(children: list[Token], page: Page, pages: dict[str, Page]) -> list[Token]:
-    """Point the links at the site's own addresses, and mark the text inside a link so that nothing in it is cited."""
+    """Point the links at the site's own addresses, mark the text inside a link so that nothing in it is cited, and join a citation to its word."""
     depth = 0
     for child in children:
         if child.type == "link_open":
@@ -244,26 +263,114 @@ def inline_links(children: list[Token], page: Page, pages: dict[str, Page]) -> l
         elif child.type == "link_close":
             depth -= 1
         child.meta["in_link"] = depth > 0
+    for child, after in zip(children, children[1:]):
+        if child.type == "softbreak" and after.type == "text" and CITATION.match(after.content):  # a chip must not start a line
+            child.type, child.tag, child.content = "text", "", ""
+            after.content = " " + after.content
     return children
 
 
 def cite(child: Token, sources: dict[str, str], in_sources: bool) -> list[Token]:
-    """Make the [3] in the text a link to source 3, with its title on hover."""
-    if child.type != "text" or in_sources or child.meta.get("in_link") or not CITATION.search(child.content):
+    """Make each number of a [3], [2, 5] or [3-6] in the text a chip that leads to its source. The brackets stay in the text, unseen, for
+    whoever copies or prints it. Brackets with a number that is no source, such as the interval [0, 1], are no citation."""
+    if child.type != "text" or in_sources or child.meta.get("in_link"):
         return [child]
-
-    def link(match: re.Match) -> str:
-        if match.group() not in sources:
-            return match.group()
-        title = esc(plain(sources[match.group()]))
-        return f'<a href="#source-{match.group()}" title="{title}">{match.group()}</a>'
-
     made, position = [], 0
     for match in CITATION.finditer(child.content):
-        made.append(text_token(child.content[position : match.start()]))
-        made.append(raw_token(f'<span class="cite">[{re.sub(r"[0-9]+", link, match.group(1))}]</span>'))
+        numbers = cited(match.group(2))
+        if not all(str(number) in sources for number in numbers):
+            continue
+        made.append(text_token(child.content[position : match.start()] + ("\u00a0" if match.group(1) else "")))
+        made += [raw_token(f'<a class="cite" href="#source-{number}" aria-label="Source {number}"><i>[</i>{number}<i>]</i></a>') for number in numbers]
         position = match.end()
-    return made + [text_token(child.content[position:])]
+    return [*made, text_token(child.content[position:])] if made else [child]
+
+
+def cited(text: str) -> list[int]:
+    """The sources that "2, 5" or "3-6" names."""
+    numbers = []
+    for part in re.split(r", ?", text):
+        first, *last = map(int, re.split(r"[–-] ?", part))
+        numbers += range(first, last[-1] + 1) if last else [first]
+    return numbers
+
+
+def mark_traps(tokens: list[Token]) -> list[Token]:
+    """Put a frame round each section of traps, from its heading to the next one of its level."""
+    made, level = [], 0
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open" and token.level == 0:
+            here = int(token.tag[1])
+            if level and here <= level:
+                made.append(block_token("</section>\n"))
+                level = 0
+            if not level and here > 1 and TRAPS.search(tokens[index + 1].content):
+                made.append(block_token('<section class="traps">\n'))
+                level = here
+        made.append(token)
+    return [*made, block_token("</section>\n")] if level else made
+
+
+# ---- tables ----
+
+
+def table_columns(tokens: list[Token]) -> list[list[tuple[Token, int]]]:
+    """Every column of every table: its cells from the head down, each as the token that opens it and the place of its content."""
+    found, columns, cell = [], [], 0
+    for index, token in enumerate(tokens):
+        if token.type == "table_open":
+            columns = []
+        elif token.type == "tr_open":
+            cell = 0
+        elif token.type in ("th_open", "td_open"):
+            if cell == len(columns):
+                columns.append([])
+            columns[cell].append((token, index + 1))
+            cell += 1
+        elif token.type == "table_close":
+            found += columns
+    return found
+
+
+def cell_words(token: Token) -> str:
+    return plain(CITATION.sub("", token.content))
+
+
+def widen_columns(tokens: list[Token]) -> None:
+    """Give a column of long texts room for a few words a line, so that a wide table scrolls and does not become a row of thin towers."""
+    for (head, _), *cells in table_columns(tokens):
+        longest = max((len(cell_words(tokens[place])) for _, place in cells), default=0)
+        if longest > 20:
+            head.attrSet("style", f"--room:{min(longest / 4, 13):.3g}em")
+
+
+def price_shares(tokens: list[Token]) -> dict[int, float]:
+    """For the columns of prices in US dollars: the place of each price, and how much of the column's largest it is, in per cent.
+    A column that mostly holds words or ranges has none."""
+    shares = {}
+    for (_, head), *cells in table_columns(tokens):
+        name = tokens[head].content
+        if not MONEY_HEAD.search(name):
+            continue
+        prices = {}
+        for _, place in cells:
+            match = DOLLARS.fullmatch(cell_words(tokens[place]))
+            if match and (match["sign"] or "USD" in name):
+                prices[place] = float(match["amount"].replace(",", ""))
+        filled = sum(cell_words(tokens[place]) not in ("", "—") for _, place in cells)
+        if len(prices) > 1 and len(prices) * 2 >= filled and max(prices.values()) > 0:
+            shares |= {place: 100 * price / max(prices.values()) for place, price in prices.items()}
+    return shares
+
+
+def unbroken(child: Token) -> list[Token]:
+    if child.type != "text":
+        return [child]
+    made, position = [], 0
+    for match in UNBROKEN.finditer(child.content):
+        made += [text_token(child.content[position : match.start()]), raw_token(f'<span class="whole">{esc(match.group())}</span>')]
+        position = match.end()
+    return [*made, text_token(child.content[position:])]
 
 
 def text_token(text: str) -> Token:
@@ -272,6 +379,10 @@ def text_token(text: str) -> Token:
 
 def raw_token(text: str) -> Token:
     return Token("html_inline", "", 0, content=text)
+
+
+def block_token(text: str) -> Token:
+    return Token("html_block", "", 0, content=text)
 
 
 # ---- the facts beside a page ----
@@ -285,42 +396,111 @@ def arms_words(arms) -> str:
     return "" if is_empty(arms) else f"{NUMBER.get(arms, arms)} arm{'s' if arms != 1 else ''}"
 
 
-def licence_words(licence) -> str:
-    if isinstance(licence, dict):
-        return ", ".join(f"{what} {value}" for what, value in licence.items() if not is_empty(value))
-    return "" if is_empty(licence) else str(licence)
+def licence_fact(licence) -> str:
+    """The licence in a few letters. A long one opens to its full text."""
+    parts = {what: str(value) for what, value in licence.items() if not is_empty(value)} if isinstance(licence, dict) else {"": str(licence or "")}
+    values = list(dict.fromkeys(parts.values()))
+    full = values[0] if len(values) == 1 else ", ".join(f"{what} {value}" for what, value in parts.items())
+    if len(full) <= SHORT_FACT:
+        return esc(full)
+    names = list(dict.fromkeys(re.match(r"\(*([\w.-]+)", part)[1] for value in values for part in re.split(r" AND | OR ", value)))
+    more = f" and {len(names) - 1} more" if len(names) > 1 else ", with conditions"
+    return opening(names[0] + more, full)
+
+
+def opening(short: str, full: str) -> str:
+    return f"<details><summary>{esc(short)}</summary>{esc(full)}</details>"
+
+
+def measure(value, unit: str) -> str:
+    return "" if is_empty(value) else f"{value} {unit}"
+
+
+def small(text) -> str:
+    return f"<small>{esc(text)}</small>" if text else ""
+
+
+def robot_facts(data: dict) -> list[tuple[str, str]]:
+    specs = data.get("specs") or {}
+    cost, kind = re.fullmatch(r"(\S*) ?(.*)", cost_words(data.get("cost"))).groups()
+    as_of = dig(data, "cost", "as_of")
+    return [
+        ("Cost", f"<b>{esc(cost)}</b> {esc(kind)}{small(as_of and f'read {as_of}')}" if cost else ""),
+        ("Joints", esc(specs.get("dof") or "")),
+        ("Reach", esc(measure(specs.get("reach_mm"), "mm"))),
+        ("Lifts", esc(measure(specs.get("payload_kg"), "kg"))),
+        ("Weighs", esc(measure(specs.get("mass_kg"), "kg"))),
+        ("Moves by", esc(moves_words(data))),
+        ("To build", esc(dig(fixed_words("build_difficulty"), dig(data, "build", "difficulty"), "name") or "")),
+        ("Open", OPENNESS.get(data.get("openness"), "")),
+    ]
+
+
+def part_facts(page: Page) -> list[tuple[str, str]]:
+    """What the rows of its models say together."""
+    rows = [row for folder, row in model_rows() if rel(folder) == page.folder and f"{row.get('page')}.md" == posixpath.basename(page.path)]
+    prices = [row["price"] for row in rows if isinstance(dig(row, "price", "usd"), (int, float))]
+    cost = ""
+    if prices:
+        lowest, highest = min(price["usd"] for price in prices), max(price["usd"] for price in prices)
+        cost = f"<b>{dollars(lowest)}</b>" + (f" to {dollars(highest)}" if highest > lowest else "") + small(f"read {min(str(price['as_of']) for price in prices)}")
+    kinds = [fixed_words("component_kinds")[kind]["name"] for kind in as_list(page.data.get("kind"))]
+    return [
+        ("Price", cost),
+        ("Kind", esc(", ".join(kinds))),
+        ("Models", str(len(rows) or "")),
+        ("Maker", esc(", ".join(dict.fromkeys(dig(makers(), row.get("maker"), "name") or "" for row in rows)))),
+    ]
+
+
+def tool_facts(data: dict) -> list[tuple[str, str]]:
+    version, as_of = dig(data, "version", "latest"), dig(data, "version", "as_of")
+    return [
+        ("Kind", esc(str(data.get("kind") or "").capitalize())),
+        ("Newest version", esc(version) + small(as_of and f"on {as_of}") if version else ""),
+        ("Runs on", esc(", ".join(SYSTEMS[system] for system in SYSTEMS if system in (data.get("platforms") or [])))),
+    ]
 
 
 def facts(page: Page) -> str:
-    """The header of a page as a short list that a person can read."""
+    """The header of a page as one strip that a person can read. What is empty stays out."""
     data, rows = page.data, []
+    kind = data.get("type")
+    if kind == "robot":
+        rows += robot_facts(data)
+    elif kind == "part":
+        rows += part_facts(page)
+    elif kind == "tool":
+        rows += tool_facts(data)
+    elif kind == "guide":
+        rows.append(("Compares", counted(len(data["options"]), "option") if data.get("options") else ""))
+    elif kind == "ai-design":
+        rows.append(("Compares", counted(data["ways"], "way")))
+    elif kind == "application":
+        rows += [(name, str(dig(data, "counts", key) or "")) for name, key in (("Products", "products"), ("Open projects", "projects"), ("Ideas", "ideas"))]
+    rows.append(("Licence", licence_fact(data.get("license"))))
+    weights = str(data.get("weights_license") or "")
+    rows.append(("Weights", opening(textwrap.shorten(weights, SHORT_FACT, placeholder=" …"), weights) if len(weights) > SHORT_FACT else esc(weights)))
     links = data.get("links") if isinstance(data.get("links"), dict) else {}
-    evidence = data.get("evidence") or dig(data, "metadata", "evidence")
-    cost = cost_words(data.get("cost"))
-    as_of = dig(data, "cost", "as_of")
-    rows.append(("Cost", esc(cost + (f", read {as_of}" if as_of else "")) if cost else ""))
-    rows.append(("Arms", esc(NUMBER.get(dig(data, "specs", "arms"), dig(data, "specs", "arms") or ""))))
-    rows.append(("Moves by", esc(moves_words(data))))
-    rows.append(("Openness", esc(str(data.get("openness") or "").replace("-", " "))))
-    rows.append(("Licence", esc(licence_words(data.get("license")))))
-    rows.append(("Weights", esc(data.get("weights_license") or "")))
     names = {"repo": "code", "docs": "documents", "cad": "CAD", "paper": "paper", "site": "site"}
     found = [f'<a href="{esc(links[key])}">{name}</a>' for key, name in names.items() if str(links.get(key) or "").startswith("http")]
     rows.append(("Links", ", ".join(found)))
+    evidence = data.get("evidence") or dig(data, "metadata", "evidence")
     if evidence in EVIDENCE:
         name, meaning = EVIDENCE[evidence]
-        rows.append(("How sure", f'<span class="sure {evidence}"></span>{esc(name)}: {esc(meaning)}'))
+        rows.append(("How sure", f'<span class="sure {evidence}"></span>{esc(name)}{small(meaning)}'))
     rows.append(("Checked", esc(page.checked)))
     listed = "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows if value)
     return f'<dl class="facts">{listed}</dl>' if listed else ""
 
 
 def contents(page: Page) -> str:
+    """The headings of a page. style.css shows the list beside the text where there is room, and closed above it where not."""
     entries = [(slug, text) for level, slug, text in page.headings if level == 2]
     if len(entries) < 3:
         return ""
     items = "".join(f'<li><a href="#{esc(slug)}">{esc(text)}</a></li>' for slug, text in entries)
-    return f'<nav class="contents" aria-label="On this page"><h2>On this page</h2><ul>{items}</ul></nav>'
+    return f'<nav class="contents" aria-label="On this page"><details><summary>On this page</summary><ul>{items}</ul></details></nav>'
 
 
 # ---- the pages ----

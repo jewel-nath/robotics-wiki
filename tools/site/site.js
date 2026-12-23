@@ -1,5 +1,5 @@
-// Every page works without this script. It adds the panel under the bar, the search, the copy buttons, the filters over the list of robots and the board
-// on the front page.
+// Every page works without this script. It adds the panel under the bar, the search, the sources on hover, the mark in the contents, the copy buttons,
+// the filters over the list of robots and the board on the front page.
 const root = document.body.dataset.root;
 
 function make(tag, properties = {}, ...children) {
@@ -229,6 +229,128 @@ function search() {
   });
 }
 
+// ---- sources: a chip shows its entry of the list at the end of the page ----
+
+function sources() {
+  const chips = document.querySelectorAll(".cite");
+  if (!chips.length || !HTMLElement.prototype.showPopover) return;
+  let chip = null; // whose source is shown
+  let tip;
+  let wait;
+  let finger = false;
+
+  const close = () => {
+    clearTimeout(wait);
+    if (!chip) return;
+    if (tip.contains(document.activeElement)) chip.focus({ preventScroll: true });
+    chip.setAttribute("aria-expanded", false);
+    tip.remove();
+    chip = null;
+  };
+  const place = () => {
+    const edge = 12;
+    const at = chip.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const left = Math.max(edge, Math.min(at.left - 16, width - edge - tip.offsetWidth));
+    const above = at.top - tip.offsetHeight - 8;
+    const free = document.querySelector(".bar").getBoundingClientRect().bottom + 4;
+    tip.style.left = `${left + scrollX}px`;
+    tip.style.top = `${(above > free ? above : at.bottom + 8) + scrollY}px`;
+  };
+  const show = (next) => {
+    clearTimeout(wait);
+    if (next === chip) return;
+    const entry = document.querySelector(next.hash);
+    if (!entry) return;
+    close();
+    chip = next;
+    tip = make("span", { className: "source", popover: "manual" });
+    tip.append(...[...entry.childNodes].map((node) => node.cloneNode(true)));
+    chip.after(tip); // so that Tab goes from the chip into its source
+    tip.showPopover();
+    place();
+    chip.setAttribute("aria-expanded", true);
+  };
+  const later = (action, time) => {
+    clearTimeout(wait);
+    wait = setTimeout(action, time);
+  };
+
+  for (const one of chips) {
+    one.setAttribute("aria-describedby", one.hash.slice(1)); // read aloud with the chip
+    one.setAttribute("aria-expanded", false);
+  }
+  const text = document.querySelector("main");
+  text.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "touch") return;
+    const over = event.target.closest(".cite");
+    if (over) later(() => show(over), 90);
+    else if (event.target.closest(".source")) clearTimeout(wait);
+    else if (chip && !tip.contains(document.activeElement) && document.activeElement !== chip) later(close, 260);
+    else if (!chip) clearTimeout(wait);
+  });
+  document.documentElement.addEventListener("pointerleave", () => clearTimeout(wait));
+  text.addEventListener("focusin", (event) => {
+    if (event.target.matches(".cite:focus-visible")) show(event.target);
+  });
+  text.addEventListener("focusout", (event) => {
+    if (chip && event.relatedTarget && event.relatedTarget !== chip && !tip.contains(event.relatedTarget)) close();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    finger = event.pointerType === "touch";
+    if (chip && !event.target.closest(".cite, .source")) close();
+  });
+  text.addEventListener("click", (event) => {
+    const pressed = event.target.closest(".cite");
+    if (!pressed) return;
+    if (!finger || event.detail === 0) return close(); // a mouse or the Enter key goes to the list, as without a script
+    event.preventDefault();
+    pressed === chip ? close() : show(pressed);
+  });
+  document.addEventListener("keydown", (event) => event.key === "Escape" && close());
+  document.addEventListener("scroll", (event) => event.target !== document && event.target !== tip && close(), true); // a table under the chip
+  addEventListener("resize", close);
+}
+
+// ---- contents: open beside the text, closed above it, with the heading in view marked ----
+
+function contents() {
+  const box = document.querySelector(".contents");
+  if (!box) return;
+  const list = box.querySelector("details");
+  const summary = box.querySelector("summary");
+  const links = [...box.querySelectorAll("a")];
+  const heads = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+  const beside = matchMedia("(min-width: 1180px)"); // as in style.css
+  let now;
+  let asked;
+
+  const mark = () => {
+    asked = false;
+    if (!beside.matches) return;
+    const line = innerHeight * 0.3;
+    const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const at = end ? heads.length - 1 : Math.max(0, heads.findLastIndex((head) => head.getBoundingClientRect().top <= line));
+    if (links[at] === now) return;
+    now?.removeAttribute("aria-current");
+    now = links[at];
+    now.setAttribute("aria-current", "true");
+    const [frame, row] = [box.getBoundingClientRect(), now.getBoundingClientRect()];
+    if (row.top < frame.top || row.bottom > frame.bottom) box.scrollTop += row.top - frame.top - frame.height / 2;
+  };
+  const fit = () => {
+    list.open = beside.matches;
+    summary.tabIndex = beside.matches ? -1 : 0;
+    mark();
+  };
+  beside.addEventListener("change", fit);
+  addEventListener("scroll", () => (asked ||= Boolean(requestAnimationFrame(mark))), { passive: true });
+  box.addEventListener("click", (event) => {
+    if (event.target.closest("a") && !beside.matches) list.open = false; // before the jump, which then lands right
+  });
+  fit();
+}
+
 // ---- code and tables ----
 
 function copyButtons() {
@@ -245,8 +367,35 @@ function copyButtons() {
   }
 }
 
-function scrollableTables() {
-  for (const frame of document.querySelectorAll(".table")) if (frame.scrollWidth > frame.clientWidth) frame.tabIndex = 0;
+/** Lets the keyboard into every table and block of code that is wider than its frame. */
+function sideways() {
+  const watch = new ResizeObserver((changes) => {
+    for (const { target: frame } of changes) {
+      const wide = frame.scrollWidth > frame.clientWidth + 1;
+      frame.toggleAttribute("tabindex", wide);
+      if (wide) frame.tabIndex = 0;
+      frame.role = wide ? "group" : null;
+      frame.ariaLabel = wide ? (frame.matches("pre") ? "Code, scrolls sideways" : "Table, scrolls sideways") : null;
+    }
+  });
+  for (const frame of document.querySelectorAll(".table, pre")) watch.observe(frame);
+}
+
+/** The bars behind prices grow once, when their table comes into view. */
+function growBars() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const watch = new IntersectionObserver((changes) => {
+    for (const { target, isIntersecting } of changes) {
+      if (!isIntersecting) continue;
+      watch.unobserve(target);
+      target.classList.remove("wait");
+    }
+  });
+  for (const bar of document.querySelectorAll(".usd")) {
+    if (bar.getBoundingClientRect().top < innerHeight) continue; // already seen
+    bar.classList.add("wait");
+    watch.observe(bar);
+  }
 }
 
 const number = (text) => parseFloat(text.replaceAll(",", "").replace(/[^\d.-]/g, " ").trim());
@@ -438,8 +587,11 @@ function board() {
 
 sections();
 search();
+sources();
+contents();
 copyButtons();
-scrollableTables();
+sideways();
+growBars();
 if (!document.querySelector(".board")) {
   for (const table of document.querySelectorAll(".wide table")) if (table.rows.length > 6) sortable(table); // the lists
 }

@@ -1,5 +1,5 @@
 /* A bright photo studio: the robots bring the colour, the page around them is quiet, and orange marks what can be pressed or moved.
-   The parts: font and colours, start, type, bar, panel, search, head, facts, reading, tables, code, filters, front page, foot, motion, print. */
+   The parts: font and colours, start, type, bar, panel, search, head, facts, reading, sources, tables, code, filters, front page, foot, motion, print. */
 
 /* ---- font and colours ---- */
 
@@ -22,6 +22,8 @@
   --line: #d5dee8;
   --tint: #edf2f8; /* what the pointer is on */
   --focus: #1463ff;
+  --warm: #fff1e8; /* behind traps */
+  --price: #ffdcc7; /* the bar behind a price */
 
   --side: clamp(18px, 4.4vw, 64px);
   --bar: 66px;
@@ -148,9 +150,17 @@ p, li { text-wrap: pretty; }
 /* ---- facts: one strip under the head ---- */
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding-left: calc(var(--side) - 18px); border-bottom: 1px solid var(--line); overflow: hidden; } /* cuts off the lines at the right and below */
-.facts > div { min-width: 0; margin: 0 -1px -1px 0; padding: 16px 18px 18px; border: solid var(--line); border-width: 0 1px 1px 0; }
-.facts dt { color: var(--muted); font-size: .94rem; }
+.facts > div { min-width: 0; margin: 0 -1px -1px 0; padding: 16px 10px 18px 18px; border: solid var(--line); border-width: 0 1px 1px 0; }
+.facts dt, .facts small { color: var(--muted); font-size: .94rem; }
 .facts dd { font-weight: 540; line-height: 1.35; }
+.facts dd b { font-weight: 640; font-size: 1.32rem; line-height: 1.15; color: var(--press); }
+.facts small { display: block; margin-top: 2px; font-size: .9rem; font-weight: 400; }
+.facts summary { cursor: pointer; text-decoration: underline dotted; text-underline-offset: .22em; list-style: none; }
+.facts summary::-webkit-details-marker { display: none; }
+.facts summary:hover { color: var(--press); }
+.facts [open] summary { margin-bottom: 6px; }
+.facts details { font-size: .97rem; font-weight: 400; }
+.facts summary { font-size: 1.0625rem; font-weight: 540; }
 
 /* How sure a page is: a full, a half or an empty dot, so it reads without colour */
 .sure { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 3px solid var(--ink); border-radius: 50%; vertical-align: -.1em; }
@@ -159,59 +169,95 @@ p, li { text-wrap: pretty; }
 
 /* ---- reading: the contents and the text ---- */
 
-.read { display: grid; grid-template-columns: 210px minmax(0, 720px); gap: 64px; padding: 48px var(--side) 90px; }
+.read { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 64px; padding: 48px var(--side) 90px; }
 .read.wide { grid-template-columns: minmax(0, 1fr); }
-.contents { position: sticky; top: calc(var(--bar) + 26px); align-self: start; max-height: calc(100vh - var(--bar) - 52px); overflow: auto; }
-.contents h2 { margin-bottom: 8px; font-size: 1.05rem; }
+.contents summary { font-size: 1.05rem; font-weight: 680; font-stretch: 112%; letter-spacing: -.008em; }
 .contents ul { list-style: none; padding: 0; }
 .contents a { display: block; padding: 7px 0 7px 14px; border-left: 3px solid var(--line); color: var(--muted); font-size: .97rem; line-height: 1.4; text-decoration: none; }
-.contents a:hover { border-color: var(--accent); color: var(--ink); }
+.contents a:hover { color: var(--ink); }
+.contents a[aria-current] { border-color: var(--accent); color: var(--ink); font-weight: 560; }
 .contents a:focus-visible { outline-offset: -3px; }
 
-.text > * + * { margin-top: 16px; }
-.text > * + h2 { margin-top: 52px; }
-.text > * + h3 { margin-top: 32px; }
-.text > * + h4 { margin-top: 24px; }
-.text > h2 + *, .text > h3 + *, .text > h4 + * { margin-top: 12px; }
-.text > p, .text > ul, .text > ol, .text > blockquote, .text > .code, .text > pre { max-width: 720px; }
+.text > *, .traps > * { max-width: 720px; }
+.text > .table { max-width: 1240px; }
+.wide > .text > .table, .text > .filters { max-width: none; }
+.text > * + *, .traps > * + * { margin-top: 16px; }
+.text > * + h2, .text > * + .traps { margin-top: 52px; }
+.text > * + h3, .traps > * + h3 { margin-top: 32px; }
+.text > * + h4, .traps > * + h4 { margin-top: 24px; }
+.text > :is(h2, h3, h4) + *, .traps > :is(h2, h3, h4) + * { margin-top: 12px; }
 .text ul, .text ol { padding-left: 1.35em; }
 .text li::marker { color: var(--muted); }
 .text li + li, .text li > * + * { margin-top: 6px; }
 blockquote { padding-left: 18px; border-left: 3px solid var(--accent); }
 blockquote > * + * { margin-top: 10px; }
-hr { margin-block: 32px; border: 0; border-top: 1px solid var(--line); }
-.cite { color: var(--muted); font-size: .86em; }
-.cite a { text-decoration: none; }
-.cite a:hover { text-decoration: underline; }
 li:target { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); }
 
-@media (max-width: 960px) { .read { grid-template-columns: 180px minmax(0, 1fr); gap: 40px; } }
+.traps { --under: var(--warm); padding: 24px 26px 26px; border-radius: var(--round); background: var(--warm); }
+.traps h2 { font-size: 1.4rem; }
+.text .traps ul { padding-left: 20px; list-style: none; }
+.traps ul > li { position: relative; }
+.traps ul > li::before { content: ""; position: absolute; left: -20px; top: .56em; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.traps code { background: var(--page); }
+
+@media (min-width: 1180px) {
+  .contents { position: sticky; top: calc(var(--bar) + 26px); align-self: start; max-height: calc(100vh - var(--bar) - 52px); overflow: auto; }
+  .contents summary { margin-bottom: 8px; list-style: none; pointer-events: none; }
+  .contents summary::-webkit-details-marker { display: none; }
+  .contents details::details-content { content-visibility: visible; block-size: auto; } /* always open here, without a script too */
+}
+@media (max-width: 1179.98px) {
+  .read { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 34px 70px; }
+  .contents { max-width: 720px; border-block: 1px solid var(--line); }
+  .contents summary { padding: 12px 2px; cursor: pointer; }
+  .contents ul { padding-bottom: 14px; }
+}
 @media (max-width: 760px) {
   body { font-size: 1.03rem; }
-  .read { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 30px 60px; }
-  .contents { position: static; max-height: none; }
+  .traps { margin-inline: calc(18px - var(--side)); padding: 20px 18px 22px; }
 }
+
+/* ---- sources: the chip in the text, and what it shows ---- */
+
+.cite { margin-inline: 1.5px; padding: .14em .42em; border-radius: 5px; background: var(--tint); color: var(--muted); font-size: .8rem; font-weight: 560; text-decoration: none; white-space: nowrap; vertical-align: .1em; }
+.cite i { font-size: 0; } /* the brackets: only for whoever copies or prints */
+.cite:hover, .cite[aria-expanded="true"] { background: var(--ink); color: var(--page); }
+.traps .cite:not(:hover, [aria-expanded="true"]) { background: var(--page); }
+.source { position: absolute; inset: auto; width: max-content; max-width: min(340px, calc(100vw - 24px)); max-height: 50vh; margin: 0; padding: 13px 16px 14px; overflow: auto; border: 0; border-radius: 10px; background: var(--page); color: var(--muted); box-shadow: 0 0 0 1px var(--line), 0 16px 36px -10px rgb(20 32 49 / .34); font: 400 .95rem/1.42 var(--text); letter-spacing: 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.text .source { margin: 0; }
+.source a { color: var(--press); font-weight: 560; }
 
 /* ---- tables ---- */
 
-.table { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
-.wide table { font-size: .97rem; }
-th, td { min-width: 76px; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-th { color: var(--muted); font-weight: 480; white-space: nowrap; }
+/* A table wider than the page scrolls in its frame. The shadow at the right says that there is more; at the end a white patch, which moves
+   with the table, covers it. The first column stays in place. */
+.table { --page-under: var(--under, var(--page)); position: relative; overflow-x: auto; background: linear-gradient(to left, var(--page-under) 40%, transparent) right -1px top -1px / 60px calc(100% + 2px) no-repeat local, linear-gradient(to left, rgb(20 32 49 / .26), transparent) right 1px top 1px / 20px calc(100% - 2px) no-repeat scroll; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+table { min-width: min(100%, 720px); border-collapse: separate; border-spacing: 0; font-size: 1rem; line-height: 1.5; }
+.wide table { width: 100%; font-size: .97rem; }
+th, td { min-width: max(76px, var(--room, 0px)); max-width: 34em; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 480; vertical-align: bottom; }
 td a { color: var(--press); }
-.group th { padding-top: 34px; border-bottom-color: var(--muted); color: var(--ink); font-size: 1.13rem; font-weight: 640; }
-.whole { white-space: nowrap; } /* a date, or a dot with its word */
-th button::after { content: ""; display: inline-block; margin-left: .35em; border: .28em solid transparent; }
+td:first-child { font-weight: 560; }
+tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--page-under); }
+.group th { position: static; padding-top: 34px; border-bottom-color: var(--muted); color: var(--ink); font-size: 1.13rem; font-weight: 640; }
+.whole { white-space: nowrap; } /* a date, an amount with its unit, a dot with its word */
+.usd { display: block; min-width: 116px; border-radius: 3px; background: linear-gradient(var(--price), var(--price)) 0 0 / max(3px, var(--share)) 1.5em no-repeat; transition: background-size .9s cubic-bezier(.2, .8, .2, 1); }
+.usd.wait { background-size: 0 1.5em; }
+th button { position: relative; padding-right: .9em; font-weight: inherit; }
+th button::after { content: ""; position: absolute; right: 0; bottom: .45em; border: .28em solid transparent; }
 th[aria-sort] button { color: var(--ink); font-weight: 600; }
 th[aria-sort="ascending"] button::after { border-bottom-color: var(--accent); transform: translateY(-.16em); }
 th[aria-sort="descending"] button::after { border-top-color: var(--accent); transform: translateY(.16em); }
 th button:focus-visible { outline-offset: -2px; }
+@media (max-width: 760px) {
+  th, td { min-width: max(52px, var(--room, 0px) * .78); }
+  tr > :first-child { min-width: 0; max-width: 38vw; }
+}
 
 /* ---- code ---- */
 
 code { padding: .1em .32em; border-radius: 4px; background: var(--tint); font: .88em/1.5 var(--code); }
-pre { overflow-x: auto; padding: 14px 18px; border-radius: var(--round); background: var(--tint); }
+pre { overflow-x: auto; padding: 14px 18px; border-radius: var(--round); background: var(--tint); scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
 pre code { padding: 0; background: none; }
 .code { position: relative; }
 .code button { position: absolute; top: 9px; right: 9px; padding: 4px 11px; border-radius: 7px; background: var(--ink); color: var(--page); font-size: .88rem; font-weight: 560; opacity: 0; }
@@ -278,6 +324,23 @@ footer svg { flex: none; }
 /* ---- print ---- */
 
 @media print {
-  .bar, footer, .contents, .code button, .filters { display: none; }
-  .read { display: block; }
+  @page { margin: 16mm; }
+  body, .lead, .top *, .text *, .facts * { color: #000 !important; }
+  body { font-size: 10.5pt; }
+  .skip, .bar, footer, .contents, .code button, .filters, .source { display: none !important; }
+  .top, .read, .facts { padding-inline: 0; }
+  .top { padding-top: 0; background: none; }
+  .read { display: block; padding-block: 20px 0; }
+  .text > *, .traps > * { max-width: none; }
+  .traps { padding: 0; margin-inline: 0; background: none; }
+  .cite { padding: 0; background: none; font-size: .86em; font-weight: 400; }
+  .cite i { font-size: inherit; font-style: normal; }
+  .table { overflow: visible; background: none; }
+  table { min-width: 0; width: 100%; font-size: 8.5pt; }
+  th, td { min-width: 0; padding: 5px 8px 5px 0; overflow-wrap: anywhere; }
+  tr > :first-child { position: static; background: none; }
+  .usd { min-width: 0; }
+  pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); }
+  h1, h2, h3, h4 { break-after: avoid; }
+  tr, pre, li { break-inside: avoid; }
 }

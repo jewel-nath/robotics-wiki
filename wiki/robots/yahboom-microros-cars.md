@@ -15,7 +15,7 @@ links: {repo: "https://github.com/YahboomTechnology/MicroROS-V2-Robot-Car", docs
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: [dc-gear-motor, "2 x MD520Z30 gear motors, 12 V, 1:30, with encoders"], mcu: [espressif-esp32-s3, "ESP32-S3-WROOM-1U-N4R2 on Yahboom's YB-EET01-V2.0 board"], compute: "none on the robot; a PC runs ROS 2 Humble", sensors: ["YDLIDAR T-mini Plus 2D lidar", "QMI8658B IMU", "wheel encoders", "separate ESP32-S3 WiFi camera"], sim_models: ["URDF in the ROS 2 code; no Gazebo model found"], ros2: official}
 cost: {type: kit, usd: 189, as_of: 2026-12-14, source: "RobotShop, MicroROS V2 basic kit page"}
-build: {difficulty: , hours: , print_hours: }
+build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-11, stars: 3, active: true}
 use_cases: [education, navigation, teleop]
 evidence: researched

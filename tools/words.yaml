@@ -97,6 +97,13 @@ component_kinds:  # `kind` of a component: exactly one; `folder` is where its pa
   screw: {folder: mechanical, name: Screw, about: "screws, nuts and threaded inserts"}
   sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}
 
+build_difficulty:  # `build.difficulty` of a robot: the hardest thing the build asks for sets the number
+  1: {name: Very easy, about: "a kit with the robot's parts in it: hand tools, screws and plugs; no printing, no soldering"}
+  2: {name: Easy, about: "print, cut or order the parts from files and screw in bought servos and boards; at most a few solder joints, no machining; often up to about 17 joints"}
+  3: {name: Medium, about: "one or more of these on top: a wiring harness to solder, a board of its own ordered from its files, firmware and many motors to set up, tendons, a large frame; a workshop makes the few special parts"}
+  4: {name: Hard, about: "motors or servos to build or rebuild by hand, parts made to drawings on machines, or a large robot with many boards; for a skilled builder or a small team"}
+  5: {name: Very hard, about: "all of that in one large robot, and parts of the design or firmware are missing, so you develop them yourself"}
+
 uses:  # `use_cases` of a robot: what it is used for, as its sources show
   research: {name: Research, about: "papers and labs work with it"}
   education: {name: Education, about: "made for or used in lessons and courses"}

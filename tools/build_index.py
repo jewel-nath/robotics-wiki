@@ -110,6 +110,12 @@ def cost_text(cost) -> str:
     return cell(f"{words} ({cost['as_of']})" if words and cost.get("as_of") else words)
 
 
+def difficulty_text(level) -> str:
+    """How hard a robot is to build, with the scale's name for the number: "3 (Medium)"."""
+    name = dig(fixed_words("build_difficulty"), level, "name")
+    return cell(f"{level} ({name})" if name else level)
+
+
 def strings_in(value) -> set[str]:
     """Every string anywhere inside a nested value, such as a robot's stack."""
     if isinstance(value, dict):
@@ -136,6 +142,7 @@ def robots_index() -> str:
             cell(dig(d, "specs", "dof")),
             cell(dig(d, "specs", "payload_kg")),
             cost_text(d.get("cost")),
+            difficulty_text(dig(d, "build", "difficulty")),
             cell(d.get("openness")),
             cell(d.get("tier")),
             cell(d.get("evidence")),
@@ -143,7 +150,7 @@ def robots_index() -> str:
         ]
         for path, d in robots
     ]
-    headers = ["Robot", "Type", "Arms", "DOF", "Payload (kg)", "Cost", "Openness", "Tier", "Evidence", "Verified"]
+    headers = ["Robot", "Type", "Arms", "DOF", "Payload (kg)", "Cost", "Build", "Openness", "Tier", "Evidence", "Verified"]
     return (
         f"## All robots\n\n{table(headers, rows)}\n\n"
         f"## By type\n\n{types_table(robots, base)}\n\n"

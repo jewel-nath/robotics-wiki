@@ -15,7 +15,7 @@ links: {repo: "https://github.com/poppy-project/poppy-humanoid", docs: , cad: "h
 specs: {arms: 2, dof: 25, payload_kg: , reach_mm: , mass_kg: 3.5, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "25 Robotis Dynamixel servos: 19 MX-28, 4 MX-64, 2 AX-12", mcu: , compute: "Raspberry Pi 3 or 4 with Poppy's system image, or a PC through a USB2Dynamixel or USB2AX adapter", sensors: [], sim_models: ["URDF (poppy-humanoid repo, hardware/URDF)", "V-REP scene (poppy-humanoid repo, software)", "URDF for Poppy Torso and Ergo Jr (robot_descriptions)"], ros2: none}
 cost: {type: bom, usd: 8000, as_of: 2015-02-16, source: "https://github.com/poppy-project/poppy-humanoid#build-your-own-poppy-humanoid"}
-build: {difficulty: 2, hours: 7, print_hours: }
+build: {difficulty: 3, hours: 7, print_hours: }
 maturity: {last_commit: 2021-12-06, stars: 1107, active: false}
 use_cases: [research, education, locomotion, hri]
 evidence: researched

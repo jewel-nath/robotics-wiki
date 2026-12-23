@@ -52,9 +52,21 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `specs` | `{arms, dof, payload_kg, reach_mm, mass_kg, size_mm, speed_mps, runtime_h}`; `arms` is empty when it has none |
 | `stack` | `{actuators, mcu, compute, sensors, sim_models, ros2}`; part slugs where pages exist |
 | `cost` | `{type: bom \| kit \| retail, usd, as_of, source}` |
-| `build` | `{difficulty: 1–5, hours, print_hours}` |
+| `build` | `{difficulty, hours, print_hours}`; `difficulty` is a whole number from 1 to 5, or empty: see [How hard a robot is to build](#how-hard-a-robot-is-to-build) |
 | `maturity` | `{last_commit, stars, active: true \| false}` for `links.repo`; `active` means a push in the last 180 days and not archived. `check_sources.py --pages --record-pages` fills it |
 | `use_cases` | list of words from `uses` in [tools/words.yaml](../tools/words.yaml), for example `teleop`, `education`, `research` |
+
+### How hard a robot is to build
+
+`build.difficulty` goes from 1, very easy, to 5, very hard. What each number takes is written once, under `build_difficulty` in
+[tools/words.yaml](../tools/words.yaml).
+
+- **It is our own judgement,** made from the robot's build guide and files. It is never a maker's figure.
+- **The hardest thing the build asks for sets the number:** soldering, custom boards, machining, motors to build, missing files. Many
+  joints or a large frame can add one.
+- **If there are two ways, the number is for the build that the page describes.**
+- **Empty means that nobody can build the robot from what is published and sold.** It is only sold finished, or key files or parts are
+  missing.
 
 ## `type: part`
 

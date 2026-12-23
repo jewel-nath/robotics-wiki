@@ -15,7 +15,7 @@ links: {repo: "https://github.com/bitcraze/crazyflie-firmware", docs: "https://w
 specs: {dof: 4, payload_kg: 0.015, reach_mm: , mass_kg: 0.029, size_mm: "92 x 92 x 29", speed_mps: , runtime_h: 0.12}
 stack: {actuators: "four motors with 47-17 propellers (2.1+); four 08028-10000KV brushless motors (2.1 Brushless)", mcu: "STM32F405 (application) and nRF51822 (radio and power)", compute: , sensors: ["BMI088 accelerometer and gyroscope", "BMP388 pressure sensor"], sim_models: ["MJCF (MuJoCo Menagerie, bitcraze_crazyflie_2)", "URDF (crazyswarm2 crazyflie_description)", "crazyflie_sim with the firmware in the loop (crazyswarm2)"], ros2: community}
 cost: {type: retail, usd: 262.20, as_of: 2026-11-18, source: "https://www.robotshop.com/products/bitcraze-crazyflie-21"}
-build: {difficulty: , hours: , print_hours: }
+build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-11-16, stars: 1577, active: true}
 use_cases: [research, education, reinforcement-learning, navigation, hobby]
 evidence: researched

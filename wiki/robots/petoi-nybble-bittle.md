@@ -15,7 +15,7 @@ links: {repo: "https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot", docs:
 specs: {dof: 9, payload_kg: , reach_mm: , mass_kg: , size_mm: "190 x 153 x 107", speed_mps: , runtime_h: 1}
 stack: {actuators: [pwm-servo, "9 Petoi digital PWM servos (P1L plastic-gear Lite or P1S alloy-gear), coreless motors, 8.4 V max"], mcu: "BiBoard: ESP32-WROOM-32D, 12 PWM servo channels, Wi-Fi and Bluetooth", compute: "optional Raspberry Pi on the board socket", sensors: ["6-axis IMU (MPU6050 or ICM42670)"], sim_models: ["URDF and Gazebo for Bittle and Nybble (ROS 1, Petoi ros_opencat)"], ros2: none}
 cost: {type: kit, usd: 319, as_of: 2026-11-18, source: "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled"}
-build: {difficulty: , hours: , print_hours: }
+build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-11-18, stars: 552, active: true}
 use_cases: [education, hobby, locomotion, reinforcement-learning, research]
 evidence: researched

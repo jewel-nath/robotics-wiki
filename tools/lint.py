@@ -81,6 +81,14 @@ def check_enum(report: Report, where: str, field: str, value, allowed: list) -> 
             report.error(where, "E003", f"'{field}' is '{item}'; allowed: {', '.join(map(str, allowed))}")
 
 
+def check_difficulty(report: Report, where: str, build) -> None:
+    """`build.difficulty` is one whole number of the scale, or empty."""
+    value = build.get("difficulty") if isinstance(build, dict) else build
+    scale = list(fixed_words("build_difficulty"))
+    if not is_empty(value) and (type(value) is not int or value not in scale):
+        report.error(where, "E003", f"'build.difficulty' is '{value}'; allowed: {', '.join(map(str, scale))}, or empty")
+
+
 def check_list(report: Report, where: str, field: str, value, most: int | None) -> None:
     if is_empty(value):
         return
@@ -230,6 +238,8 @@ def check_pages(report: Report, schema: dict, known_makers: set[str]) -> None:
                         report.error(where, "E013", f"a cost needs '{field}'")
                 check_date(report, where, "cost.as_of", cost.get("as_of"))
 
+            if kind == "robot":
+                check_difficulty(report, where, data.get("build"))
             if kind == "part":
                 check_component(report, where, path.parent.name, data, known_makers)
             if section == "software":

@@ -26,11 +26,13 @@ from typing import Callable
 from common import (
     ROOT,
     WIKI_SECTIONS,
+    as_list,
     cost_words,
     dig,
     fixed_words,
     load_frontmatter,
     load_yaml,
+    makers,
     page_slug,
     read_text,
     rel,
@@ -189,23 +191,12 @@ def drives_table(base: Path) -> str:
     return table(["Drive", "What it is", "Robots"], rows)
 
 
-PART_KINDS = {  # in the order of the list
-    "actuator": "Motors",
-    "driver": "Motor drivers",
-    "sensor": "Sensors",
-    "compute": "Computers",
-    "mcu": "Microcontrollers",
-    "power": "Power",
-    "material": "Materials",
-}
-
-
 def plain_words(slug: str | None) -> str:
-    """'can-joint-motor' as people write it: CAN joint motor."""
+    """'rs485-encoder' as people write it: RS485 encoder."""
     return " ".join(w.upper() if w in ABBREVIATIONS else {"wifi": "Wi-Fi", "2d": "2D", "3d": "3D"}.get(w, w) for w in str(slug or "").split("-"))
 
 
-ABBREVIATIONS = {"can", "pwm", "dc", "bldc", "mcu", "gpu", "imu", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio", "pcb", "cad"}
+ABBREVIATIONS = {"can", "pwm", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio", "pcb", "cad"}
 
 
 def job_name(path: Path) -> str:
@@ -219,21 +210,24 @@ def components_index() -> str:
     for path, d in pages("robots"):
         for slug in strings_in(d.get("stack")):
             users.setdefault(slug, []).append((short_name(path, d), path))
+    kinds, companies = fixed_words("component_kinds"), makers()
     rows: dict[str, list[list[str]]] = {}
     for path, d in sorted(pages("components"), key=by("name")):
         used = ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(users.get(page_slug(path), [])))
-        rows.setdefault(str(d.get("category")), []).append(
+        rows.setdefault(path.parent.name, []).append(
             [
                 name_link(path, d, base),
-                cell(plain_words(d.get("subcategory"))),
+                cell(dig(kinds, d.get("kind"), "name")),
+                cell([dig(companies, maker, "name") or maker for maker in as_list(d.get("maker"))]),
                 cell(", ".join(map(plain_words, d.get("interfaces") or []))),
                 cost_text(d.get("cost")),
                 used or "—",
                 cell(d.get("last_verified")),
             ]
         )
-    headers = ["Component", "Kind", "Bus or plug", "Cost from", "Used in", "Verified"]
-    return "\n\n".join(f"## {name}\n\n{table(headers, rows[kind])}" for kind, name in PART_KINDS.items() if kind in rows)
+    headers = ["Component", "Kind", "Maker", "Bus or plug", "Cost from", "Used in", "Verified"]
+    folders = fixed_words("component_folders")
+    return "\n\n".join(f"## {about['name']}\n\n{table(headers, rows[folder])}" for folder, about in folders.items() if folder in rows)
 
 
 def licence_text(data: dict) -> str:

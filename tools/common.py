@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import os
 import re
 import sys
@@ -45,9 +46,23 @@ def load_yaml(path: Path):
     return yaml.safe_load(read_text(path))
 
 
+@functools.cache
 def fixed_words(name: str) -> dict[str, dict]:
     """One list of tools/words.yaml in its order: word -> its shown `name` and what it is `about`."""
     return load_yaml(ROOT / "tools" / "words.yaml")[name]
+
+
+@functools.cache
+def makers() -> dict[str, dict]:
+    """The companies of sources/makers.yaml: id -> its `name`, website, shop and country."""
+    return load_yaml(ROOT / "sources" / "makers.yaml")
+
+
+def as_list(value) -> list:
+    """A field that holds one word or a list of words, as a list."""
+    if is_empty(value):
+        return []
+    return value if isinstance(value, list) else [value]
 
 
 def load_frontmatter(path: Path) -> tuple[dict | None, str | None]:

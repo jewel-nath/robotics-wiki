@@ -3,9 +3,8 @@ type: part
 name: Arduino Mega 2560 Rev3
 summary: Arduino's 8-bit ATmega2560 board with 54 I/O pins and 5 V logic; still the base of RAMPS stepper arms and servo-heavy hobby robots, but with 8 KB of SRAM it cannot run micro-ROS.
 tags: [mcu, arduino, avr, atmega2560, 8-bit, 5v-logic, ramps, grbl, marlin, stepper, servo, ch340]
-category: mcu
-subcategory: mcu-board
-maker: Arduino
+kind: board
+maker: arduino
 model: Mega 2560 Rev3
 specs: {cpu: "8-bit AVR (ATmega2560)", clock_mhz: 16, fpu: none, flash_kb: 256, sram_kb: 8, eeprom_kb: 4, logic_v: 5, supply_v: "7-12 via VIN or barrel jack, 5 via USB", gpio: 54, adc_channels: 16, adc_bits: 10, pwm_channels: 15, uart: 4, i2c: 1, spi: 1, usb: "USB-B through an ATmega16U2 USB-serial chip", board_mm: "101.5 x 53.3"}
 interfaces: [uart, i2c, spi, usb]

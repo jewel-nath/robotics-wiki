@@ -31,9 +31,10 @@ types:
       drive: [differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying]
       openness: [full, partial, software-only, closed-reference]
   part:
-    required: [category]
+    required: [kind]  # its `folder` in tools/words.yaml must be the page's; `maker` must be in sources/makers.yaml
+    renamed: {category: kind, subcategory: kind}
     enums:
-      category: [actuator, mcu, driver, sensor, compute, power, material]
+      kind: component_kinds
   tool:
     required: [kind, area]
     enums:
@@ -56,16 +57,6 @@ types:
     required: [scope]
     enums: {}
 
-# A component's folder under wiki/components/ must match its category.
-component_folders:
-  microcontrollers: mcu
-  computers: compute
-  motors: actuator
-  motor-drivers: driver
-  sensors: sensor
-  power: power
-  mechanical: material
-
 # A page's group folder under wiki/software/ must match its area.
 software_folders:
   ros2: [ros2]
@@ -86,6 +77,11 @@ stale_days:
 
 source_note:
   required: [type, name, registry, url, commit, read_on]
+
+# One company in sources/makers.yaml.
+maker:
+  required: [name]
+  fields: [name, website, shop, country, last_checked]
 
 registry:
   required: [id, url, kind, area, relation, status, license, last_checked, history]

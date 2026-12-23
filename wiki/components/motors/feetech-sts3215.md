@@ -3,9 +3,8 @@ type: part
 name: Feetech STS3215
 summary: Feetech's 55 g serial-bus servo with a 360° magnetic encoder, 2.9 N·m stall and 1.0 N·m rated torque in its 12 V version; the joint motor of most low-cost open arms, chained on one three-wire bus, with the stronger STS3250 in the same size.
 tags: [feetech, sts3215, sts3250, sts3095, st-3215-c018, serial-bus-servo, smart-servo, ttl, half-duplex, lerobot, so-101]
-category: actuator
-subcategory: serial-bus-servo
-maker: Feetech
+kind: bus-servo
+maker: feetech
 model: STS3215
 specs: {stall_torque_nm: 2.94, rated_torque_nm: 0.98, speed_rpm: 45, voltage_v: "4-14 (12 V version)", stall_current_a: 2.7, mass_g: 55, size_mm: "45.2 x 24.7 x 35", encoder_counts: 4096, baud: "38400 to 1000000", ids: "0-253"}
 interfaces: [ttl-bus]

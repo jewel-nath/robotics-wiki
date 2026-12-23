@@ -3,9 +3,8 @@ type: part
 name: Waveshare ESP32-S3-Touch-LCD-1.54
 summary: A finished 46 mm cube with an ESP32-S3, a 1.54-inch touch screen, two microphones with an echo reference, a speaker, a motion sensor, three buttons and an optional 1000 mAh cell, for faces, remote controls and voice gadgets; with its pins, its power switch and the faults others met.
 tags: [esp32-s3, waveshare, touch-screen, st7789, cst816, es7210, es8311, qmi8658, echo-cancellation, xiaozhi, voice, desktop-pet, remote-control, lipo, 33869, 33868, 33867, 33866]
-category: mcu
-subcategory: board-with-screen
-maker: Waveshare
+kind: board-with-screen
+maker: waveshare
 model: ESP32-S3-Touch-LCD-1.54
 specs: {cpu: "2x Xtensa LX7", clock_mhz: 240, flash_kb: 16384, psram_kb: 8192, logic_v: 3.3, supply_v: "5 via USB-C, or one 3.7 V lithium cell", screen: "1.54 in IPS, 240 x 240, capacitive touch", wireless: "Wi-Fi 802.11b/g/n 2.4 GHz, Bluetooth 5 LE", size_mm: "46 x 46 x 22.5", mass_g: 49}
 interfaces: [usb, i2c, uart, spi, wifi, bluetooth]

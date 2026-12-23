@@ -3,9 +3,8 @@ type: part
 name: Raspberry Pi RP2040
 summary: Raspberry Pi's dual Cortex-M0+ microcontroller with 264 KB SRAM and eight PIO state machines, sold on the Raspberry Pi Pico; a cheap, well-documented servo and sensor co-processor for a Linux computer, with no FPU, CAN or radio (the Pico W adds the radio).
 tags: [rp2040, raspberry-pi-pico, pico-w, pio, cortex-m0plus, pico-sdk, micropython, arduino-pico, micro-ros, servo-2040, rp2350]
-category: mcu
-subcategory: mcu
-maker: Raspberry Pi
+kind: chip
+maker: raspberry-pi
 model: RP2040
 specs: {cpu: "2x Arm Cortex-M0+", clock_mhz: 133, fpu: none, flash_kb: 2048, sram_kb: 264, logic_v: 3.3, supply_v: "1.8-5.5 via VSYS, 5 via USB", gpio: 26, adc_channels: 3, adc_bits: 12, pwm_channels: 16, uart: 2, i2c: 2, spi: 2, usb: "USB 1.1 device or host, micro-USB", board_mm: "51 x 21"}
 interfaces: [uart, i2c, spi, usb]

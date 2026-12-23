@@ -3,9 +3,8 @@ type: part
 name: RealSense D400 depth cameras
 summary: USB stereo cameras with an infrared projector that measure depth on their own chip - the D435i for bases and heads (0.3 to 3 m), the D405 for the wrist (7 to 50 cm), the D455 for distance (0.6 to 6 m) - at $325 to $499; the most used depth camera in open robots.
 tags: [realsense, intel, d435, d435i, d435if, d405, d455, d456, depth-camera, rgb-d, stereo, imu, librealsense, realsense-ros]
-category: sensor
-subcategory: depth-camera
-maker: RealSense
+kind: depth-camera
+maker: realsense
 model: D400 series
 specs: {range_m: "0.07-0.5 (D405), 0.3-3 (D435i), 0.6-6 (D455)", fov_deg: "87 x 58", depth_px: "1280 x 720", fps: 90, shutter: global, interface: "USB 3"}
 interfaces: [usb]

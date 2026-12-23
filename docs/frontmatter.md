@@ -59,10 +59,10 @@ The lint checks the numbers, the links, the dates and that every citation has it
 
 | Field | Values |
 |---|---|
-| `category` | `actuator`, `mcu`, `driver`, `sensor`, `compute`, `power`, `material` |
-| `subcategory` | text, for example `serial-bus-servo`, `2d-lidar` |
-| `maker`, `model` | text |
-| `specs` | category-specific keys with units |
+| `kind` | one word from `component_kinds` in [tools/words.yaml](../tools/words.yaml), for example `bus-servo`, `2d-lidar`. A page that fits two takes the main one |
+| `maker` | an id from [sources/makers.yaml](../sources/makers.yaml), or a list of ids when the page covers several named makers. Empty when nobody in particular makes it. For a module or chip built on another firm's part it is the company that sells it |
+| `model` | text |
+| `specs` | keys that fit the kind, with units |
 | `interfaces` | list, for example `uart`, `ttl-bus`, `i2c`, `spi`, `can`, `usb`, `ethernet` |
 | `cost` | `{usd, qty, as_of, source}` |
 | `where_to_buy` | list of `{seller, url, as_of}` |
@@ -70,7 +70,20 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `alternatives` | list of part slugs |
 
 The list of components names the robots that use each part, read from the robot pages' `stack`, so a
-part page does not list them itself. A page lives in the folder of `wiki/components/` that matches its `category`.
+part page does not list them itself. A page lives in the folder of `wiki/components/` that its `kind` names in
+`tools/words.yaml`; the folders, their shown names and their order are there too.
+
+### Makers
+
+[sources/makers.yaml](../sources/makers.yaml) holds each company once, under its id. A new company gets its entry there before a
+page names it. A robot's `maker` stays plain text.
+
+| Field | Values |
+|---|---|
+| `name` | the name that readers see; the only field that must be filled |
+| `website`, `shop` | links to its own site and its own shop |
+| `country` | where its head office is, read on its own site or on a page that a comment names |
+| `last_checked` | the day its own site was last opened |
 
 ## `type: tool`
 

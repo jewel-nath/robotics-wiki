@@ -3,9 +3,8 @@ type: part
 name: Hoverboard hub motor
 summary: The 6.5 inch brushless wheel of a hoverboard, new for about $30 in China or free from a broken board; strong enough for a 50 kg robot, but sold with no torque figure and with only 90 counts a turn from its Hall sensors.
 tags: [hoverboard, hub-motor, brushless, hall-sensor, 6.5-inch, odrive, foc, mobile-base, second-hand]
-category: actuator
-subcategory: hub-motor
-maker: many
+kind: hub-motor
+maker:
 model: 6.5 inch hoverboard wheel
 specs: {rated_torque_nm: "not published", voltage_v: "36 in a hoverboard, runs on 24", wheel_diameter_in: 6.5, pole_pairs: 15, hall_counts: 90, speed_constant_rpm_per_v: "about 16"}
 interfaces: [hall]

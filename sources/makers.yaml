@@ -1,0 +1,185 @@
+# The companies that make components, each one once. A component's page writes the id in `maker`; its lists show the name from here.
+# A new company gets its entry here first. tools/lint.py refuses a maker without one, an unknown field and an entry without a name.
+#
+#   name          the company's name as readers see it
+#   website       its own site
+#   shop          its own shop, for international orders where it has several; empty when it has none or none was found
+#   country       where its head office is, read on its own site or on the page that the comment names; never guessed from a phone number
+#   last_checked  the day its own site was last opened
+#
+# What is unknown stays empty. Entries are in the order of the alphabet.
+
+arduino:
+  name: Arduino
+  website: "https://www.arduino.cc/"
+  shop: "https://store.arduino.cc/"
+  country: Italy
+  last_checked: 2026-12-24
+
+ceva:
+  name: CEVA
+  website: "https://www.ceva-ip.com/"
+  shop:
+  country: United States  # en.wikipedia.org/wiki/Ceva_(semiconductor_company), 2026-12-24
+  last_checked:  # the site could not be opened on 2026-12-24
+
+damiao:
+  name: Damiao
+  website: "https://www.mdmbot.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-24
+
+espressif:
+  name: Espressif
+  website: "https://www.espressif.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-24
+
+feetech:
+  name: Feetech
+  website: "https://www.feetechrc.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-24
+
+infineon:
+  name: Infineon
+  website: "https://www.infineon.com/"
+  shop:
+  country: Germany  # en.wikipedia.org/wiki/Infineon_Technologies, 2026-12-24
+  last_checked: 2026-12-24
+
+ldrobot:
+  name: LDROBOT
+  website:
+  shop:
+  country:
+  last_checked:
+
+livox:
+  name: Livox
+  website: "https://www.livoxtech.com/"
+  shop:
+  country:
+  last_checked: 2026-12-24
+
+luxonis:
+  name: Luxonis
+  website: "https://www.luxonis.com/"
+  shop: "https://shop.luxonis.com/"
+  country:
+  last_checked: 2026-12-24
+
+nvidia:
+  name: NVIDIA
+  website: "https://www.nvidia.com/"
+  shop:
+  country: United States
+  last_checked: 2026-12-24
+
+odrive:
+  name: ODrive Robotics
+  website: "https://odriverobotics.com/"
+  shop: "https://shop.odriverobotics.com/"
+  country:
+  last_checked: 2026-12-24
+
+orbbec:
+  name: Orbbec
+  website: "https://www.orbbec.com/"
+  shop: "https://store.orbbec.com/"
+  country: China
+  last_checked: 2026-12-24
+
+pjrc:
+  name: PJRC
+  website: "https://www.pjrc.com/"
+  shop: "https://www.pjrc.com/store/"
+  country: United States
+  last_checked: 2026-12-24
+
+raspberry-pi:
+  name: Raspberry Pi
+  website: "https://www.raspberrypi.com/"
+  shop:
+  country: United Kingdom
+  last_checked: 2026-12-24
+
+realsense:
+  name: RealSense
+  website: "https://www.realsenseai.com/"
+  shop: "https://store.realsenseai.com/"
+  country: United States  # en.wikipedia.org/wiki/RealSense, 2026-12-24
+  last_checked: 2026-12-24
+
+rev-robotics:
+  name: REV Robotics
+  website: "https://www.revrobotics.com/"
+  shop: "https://www.revrobotics.com/"
+  country: United States
+  last_checked: 2026-12-24
+
+robotis:
+  name: ROBOTIS
+  website: "https://www.robotis.com/en/"
+  shop: "https://shop-global.robotis.com/"
+  country: South Korea
+  last_checked: 2026-12-24
+
+slamtec:
+  name: SLAMTEC
+  website: "https://www.slamtec.com/en/"
+  shop:
+  country:
+  last_checked: 2026-12-24
+
+stereolabs:
+  name: Stereolabs
+  website: "https://www.stereolabs.com/"
+  shop: "https://www.stereolabs.com/store"
+  country: United States
+  last_checked: 2026-12-24
+
+stmicroelectronics:
+  name: STMicroelectronics
+  website: "https://www.st.com/"
+  shop:
+  country: Switzerland  # en.wikipedia.org/wiki/STMicroelectronics, 2026-12-24
+  last_checked:  # the site did not answer on 2026-12-24
+
+texas-instruments:
+  name: Texas Instruments
+  website: "https://www.ti.com/"
+  shop:
+  country: United States
+  last_checked: 2026-12-24
+
+toshiba:
+  name: Toshiba
+  website: "https://www.global.toshiba/ww/top.html"
+  shop:
+  country: Japan  # en.wikipedia.org/wiki/Toshiba, 2026-12-24
+  last_checked: 2026-12-24
+
+towerpro:
+  name: TowerPro
+  website: "https://towerpro.com.tw/"
+  shop:
+  country:
+  last_checked: 2026-12-24
+
+waveshare:
+  name: Waveshare
+  website: "https://www.waveshare.com/"
+  shop: "https://www.waveshare.com/"
+  country: China
+  last_checked: 2026-12-24
+
+zltech:
+  name: ZLTECH (Shenzhen ZhongLing)
+  website:
+  shop:
+  country:
+  last_checked:

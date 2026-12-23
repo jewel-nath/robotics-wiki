@@ -7,6 +7,7 @@ the single source of truth; this page explains it and shows the generated summar
 ```
 sources/
 ├── registry.yaml          ← one entry per outside source
+├── makers.yaml            ← each company that makes components, once; fields in docs/frontmatter.md
 ├── README.md              ← this page; the summary below is generated
 ├── <source>.md            ← one triage note per research source (template: templates/source.md)
 ├── benchmarks/<id>/       ← a fixed test per adopted source, with results per version

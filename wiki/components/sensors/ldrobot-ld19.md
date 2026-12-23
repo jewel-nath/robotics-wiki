@@ -3,9 +3,8 @@ type: part
 name: LDROBOT LD19
 summary: A 47 g spinning 2D lidar with 12 m of range that sends its points down one 3.3 V serial wire; small and light enough for a table-top robot, with the STL-27L (25 m, 21,600 points a second) as the same idea for more money.
 tags: [ldrobot, ld19, ld06, ld14p, stl-19p, stl-27l, stl-06p, d500, 2d-lidar, tof, laserscan, micro-ros, small-robot]
-category: sensor
-subcategory: 2d-lidar
-maker: LDROBOT
+kind: 2d-lidar
+maker: ldrobot
 model: LD19
 specs: {range_m: 12, points_per_s: 4500, scan_hz: "5-13, 10 typical", supply_v: 5, current_ma: 180, mass_g: 47, size_mm: "54.0 x 46.3 x 34.8", sunlight_lux: 30000, baud: 230400}
 interfaces: [uart]

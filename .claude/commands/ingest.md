@@ -36,7 +36,8 @@ they say.
 4. **Write the pages** from the templates, in your own words, with `evidence`, `last_verified` and one
    numbered, dated list of sources at the end. Link other people's files; never copy them. Update an existing page instead
    of making a second one. Move each written page's row from "Waiting for a page" to "Pages made"
-   in every triage note that names it.
+   in every triage note that names it. A component takes its `kind` from `tools/words.yaml` and its `maker` from
+   `sources/makers.yaml`: add a new company there first.
 5. **Finish.** Fill `counts` in the triage note's frontmatter, then run
    `uv run tools/build_index.py` and `uv run tools/lint.py` and fix every error.
 6. **Report:** pages made and updated, index-only rows, rejected entries, and anything you were

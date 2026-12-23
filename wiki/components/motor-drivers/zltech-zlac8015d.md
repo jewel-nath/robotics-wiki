@@ -3,9 +3,8 @@ type: part
 name: ZLTECH ZLAC8015D
 summary: One box that drives two hub motors from 24 to 48 V over CANopen or RS485, 15 A each and 30 A for a moment, with an emergency-stop input and outputs for two parking brakes; made for ZLTECH's own wheels.
 tags: [zltech, zhongling, zlac8015d, zlac8030l, hub-motor, servo-driver, dual-channel, canopen, cia402, modbus, rs485, agv, amr]
-category: driver
-subcategory: bldc-driver
-maker: ZLTECH (Shenzhen ZhongLing)
+kind: bldc-driver
+maker: zltech
 model: ZLAC8015D
 specs: {supply_v: "24-48", current_a: "15 typical, 30 peak", channels: 2, bus: "CANopen (CiA 301, 402) or RS485 Modbus RTU", inputs: 2, brake_outputs: 2}
 interfaces: [can, rs485]

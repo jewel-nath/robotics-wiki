@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Check the wiki: page frontmatter, file names, links, the source registry, skills and
+"""Check the wiki: page frontmatter, file names, links, the source registry, the makers, skills and
 the generated sections. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
@@ -30,6 +30,7 @@ from common import (
     ROOT,
     WIKI_SECTIONS,
     as_date,
+    as_list,
     dig,
     fixed_words,
     heading_slug,
@@ -37,6 +38,7 @@ from common import (
     iter_markdown,
     load_frontmatter,
     load_yaml,
+    makers,
     page_slug,
     read_text,
     rel,
@@ -46,6 +48,7 @@ from common import (
 
 TODAY = dt.date.today()
 REGISTRY = "sources/registry.yaml"
+MAKERS = "sources/makers.yaml"
 
 LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 FENCED_CODE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1[^\n]*$", re.S | re.M)
@@ -130,9 +133,55 @@ def check_source_list(report: Report, where: str, text: str) -> None:
         report.error(where, "E015", f"[{number}] is cited, but the list ends at {len(entries)}")
 
 
-def check_pages(report: Report, schema: dict) -> None:
+def check_makers(report: Report, schema: dict) -> set[str]:
+    """Every company has a name and only known fields. Returns the ids that a page may use."""
+    try:
+        entries = makers()
+    except (yaml.YAMLError, ValueError) as exc:
+        report.error(MAKERS, "E019", "invalid YAML: " + str(exc).splitlines()[0])
+        return set()
+    if not isinstance(entries, dict):
+        report.error(MAKERS, "E019", "the file must be a list of companies, each under its id")
+        return set()
+    rules = schema["maker"]
+    for ident, entry in entries.items():
+        where = f"{MAKERS} [{ident}]"
+        if not KEBAB.fullmatch(str(ident)):
+            report.error(where, "E019", "the id must be kebab-case")
+        if not isinstance(entry, dict):
+            report.error(where, "E019", "every entry must be a mapping")
+            continue
+        for field in rules["required"]:
+            if is_empty(entry.get(field)):
+                report.error(where, "E019", f"'{field}' is empty")
+        for field in entry:
+            if field not in rules["fields"]:
+                report.error(where, "E019", f"unknown field '{field}'; allowed: {', '.join(rules['fields'])}")
+        for field in ("website", "shop"):
+            if not is_empty(entry.get(field)) and not re.match(r"https?://", str(entry[field])):
+                report.error(where, "E019", f"'{field}' must be a link")
+        check_date(report, where, "last_checked", entry.get("last_checked"))
+    return set(entries)
+
+
+def check_component(report: Report, where: str, folder: str, data: dict, known_makers: set[str]) -> None:
+    """A component is in the folder of its kind, and its makers are in sources/makers.yaml."""
+    folders, kind = fixed_words("component_folders"), data.get("kind")
+    if folder not in folders:
+        report.error(where, "E005", f"components go in one of: {', '.join(folders)}")
+    elif isinstance(kind, list):
+        report.error(where, "E003", "'kind' must be one word, not a list")
+    elif kind in fixed_words("component_kinds"):
+        expected = fixed_words("component_kinds")[kind]["folder"]
+        if folder != expected:
+            report.error(where, "E005", f"kind '{kind}' belongs in folder '{expected}/', not in '{folder}/'")
+    for maker in as_list(data.get("maker")):
+        if not isinstance(maker, str) or maker not in known_makers:
+            report.error(where, "E019", f"maker '{maker}' is not in {MAKERS}")
+
+
+def check_pages(report: Report, schema: dict, known_makers: set[str]) -> None:
     stale_days = schema["stale_days"]
-    component_folders = schema["component_folders"]
     software_folders = schema["software_folders"]
     for section in WIKI_SECTIONS:
         allowed_types = schema["sections"][section]
@@ -179,12 +228,7 @@ def check_pages(report: Report, schema: dict) -> None:
                 check_date(report, where, "cost.as_of", cost.get("as_of"))
 
             if kind == "part":
-                folder = path.parent.name
-                expected = component_folders.get(folder)
-                if expected is None:
-                    report.error(where, "E005", f"components go in one of: {', '.join(component_folders)}")
-                elif data.get("category") and data["category"] != expected:
-                    report.error(where, "E005", f"category '{data['category']}' does not match folder '{folder}/'")
+                check_component(report, where, path.parent.name, data, known_makers)
             if section == "software":
                 folder = path.parent.name
                 if folder not in software_folders:
@@ -424,7 +468,7 @@ def main() -> int:
     schema = load_yaml(ROOT / "tools" / "schema.yaml")
     report = Report()
     registry = check_registry(report, schema)
-    check_pages(report, schema)
+    check_pages(report, schema, check_makers(report, schema))
     check_source_notes(report, schema, registry)
     check_skills(report, schema, registry)
     check_links(report)

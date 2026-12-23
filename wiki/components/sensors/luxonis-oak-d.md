@@ -3,9 +3,8 @@ type: part
 name: Luxonis OAK-D cameras
 summary: Stereo depth cameras with a chip that runs a neural network on board, so a Raspberry Pi gets both the distance and the name of an object; the OAK-D Lite is $269, the wide OAK-D Pro W with projector and night light $529.
 tags: [luxonis, oak-d, oak-d-lite, oak-d-pro-w, oak-4, depthai, depth-camera, stereo, edge-ai, myriad, rvc2, object-detection]
-category: sensor
-subcategory: depth-camera
-maker: Luxonis
+kind: depth-camera
+maker: luxonis
 model: OAK-D series
 specs: {range_m: "0.8-12 (Lite), 0.7-12 (Pro W)", baseline_mm: 75, fov_deg: "73 x 58 (Lite), 127 x 79.5 (Pro W)", ai_tops: 1.4}
 interfaces: [usb]

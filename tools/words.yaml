@@ -15,3 +15,84 @@ robot_types:  # `types` of a robot: one or two, the main one first
   companion: {name: Companions & Desk Pets, about: "made to talk, react or keep somebody company"}
   water-robot: {name: Water Robots, about: "works on or under water"}
   exoskeleton: {name: Exoskeletons, about: "worn on the body"}
+
+component_folders:  # the folders of wiki/components/, in the order of its list
+  microcontrollers: {name: Microcontrollers, about: "small chips and boards that run one program and drive pins"}
+  computers: {name: Computers, about: "run Linux, cameras, maps and AI models"}
+  motors: {name: Motors, about: "turn or push something"}
+  motor-drivers: {name: Motor drivers, about: "stand between the brain and the motors"}
+  sensors: {name: Sensors, about: "measure the robot or the world around it"}
+  power: {name: Power, about: "store, change, share and cut the electricity"}
+  communication: {name: Communication, about: "carry data between boards, or by radio"}
+  displays-audio: {name: Displays and audio, about: "what people see, hear and press"}
+  mechanical: {name: Mechanical, about: "wheels, bearings, frames and fasteners"}
+
+component_kinds:  # `kind` of a component: exactly one; `folder` is where its page must be
+  # microcontrollers
+  chip: {folder: microcontrollers, name: Microcontroller chip, about: "the chip or its module, to solder on a board of your own"}
+  board: {folder: microcontrollers, name: Microcontroller board, about: "a chip with USB and pins, ready to program"}
+  board-with-screen: {folder: microcontrollers, name: Board with a screen, about: "a microcontroller board with its display on it"}
+  robot-controller: {folder: microcontrollers, name: Robot controller, about: "a microcontroller board with motor or servo ports"}
+  # computers
+  single-board-computer: {folder: computers, name: Single-board computer, about: "a whole Linux computer on one small board"}
+  gpu-module: {folder: computers, name: GPU module, about: "a small computer with a graphics chip for neural networks"}
+  mini-pc: {folder: computers, name: Mini PC, about: "a small desktop PC in its own case"}
+  ai-accelerator: {folder: computers, name: AI accelerator, about: "a card or stick that runs neural networks for another computer"}
+  # motors
+  bus-servo: {folder: motors, name: Bus servo, about: "many on one cable, each with an address; reports its position"}
+  pwm-servo: {folder: motors, name: PWM servo, about: "the length of a pulse sets the angle"}
+  gear-motor: {folder: motors, name: Gear motor, about: "a DC motor with a gearbox"}
+  hub-motor: {folder: motors, name: Hub motor, about: "a motor inside a wheel"}
+  joint-motor: {folder: motors, name: Joint motor, about: "motor, driver and encoder in one housing, for arms and legs"}
+  stepper: {folder: motors, name: Stepper motor, about: "turns in fixed steps"}
+  bldc-motor: {folder: motors, name: BLDC motor, about: "a brushless motor without a gearbox or a driver"}
+  swerve-module: {folder: motors, name: Swerve module, about: "a wheel that is driven and steered"}
+  linear-actuator: {folder: motors, name: Linear actuator, about: "pushes and pulls in a straight line"}
+  # motor-drivers
+  dc-driver: {folder: motor-drivers, name: DC motor driver, about: "for motors with brushes"}
+  bldc-driver: {folder: motor-drivers, name: BLDC motor driver, about: "for brushless motors and hub motors"}
+  stepper-driver: {folder: motor-drivers, name: Stepper driver, about: "for stepper motors"}
+  servo-adapter: {folder: motor-drivers, name: Servo adapter, about: "connects servos to a computer or a microcontroller"}
+  # sensors
+  camera: {folder: sensors, name: Camera, about: "gives a picture without distances"}
+  depth-camera: {folder: sensors, name: Depth camera, about: "gives a picture with distances, stereo cameras included"}
+  2d-lidar: {folder: sensors, name: 2D lidar, about: "measures distances in one flat plane"}
+  3d-lidar: {folder: sensors, name: 3D lidar, about: "measures distances in many directions"}
+  imu: {folder: sensors, name: IMU, about: "measures turning, acceleration and tilt"}
+  distance-sensor: {folder: sensors, name: Distance sensor, about: "one distance, by light or sound"}
+  encoder: {folder: sensors, name: Encoder, about: "measures the angle or the turns of a shaft"}
+  force-sensor: {folder: sensors, name: Force sensor, about: "measures weight, force or torque"}
+  gps: {folder: sensors, name: GPS receiver, about: "gives the position outdoors, from satellites"}
+  touch-sensor: {folder: sensors, name: Touch sensor, about: "feels contact, such as a bumper or a skin"}
+  current-sensor: {folder: sensors, name: Current sensor, about: "measures current, often voltage too"}
+  climate-sensor: {folder: sensors, name: Air and climate sensor, about: "measures temperature, humidity, pressure or gas"}
+  # power
+  battery: {folder: power, name: Battery, about: "a cell or a finished pack"}
+  bms: {folder: power, name: BMS, about: "protects and balances the cells of a battery"}
+  converter: {folder: power, name: Voltage converter, about: "makes one voltage from another"}
+  fuse: {folder: power, name: Fuse, about: "cuts a circuit when the current is too high"}
+  emergency-stop: {folder: power, name: Emergency stop, about: "the button, and the relay or contactor that cuts the power"}
+  connector-wire: {folder: power, name: Connector and wire, about: "carries the current from one part to the next"}
+  # communication
+  can: {folder: communication, name: CAN, about: "adapters and transceivers for the CAN bus"}
+  rs485: {folder: communication, name: RS485, about: "adapters and transceivers for the RS485 bus"}
+  wifi-bluetooth: {folder: communication, name: Wi-Fi and Bluetooth, about: "short-range radio modules and adapters"}
+  lora: {folder: communication, name: LoRa, about: "little data over a long distance"}
+  rc-receiver: {folder: communication, name: RC receiver, about: "takes the signals of a hand-held remote control"}
+  mobile-network: {folder: communication, name: Mobile network, about: "modems for the phone network"}
+  # displays-audio
+  screen: {folder: displays-audio, name: Screen, about: "shows text, a picture or a face"}
+  led: {folder: displays-audio, name: LED, about: "lights and light strips"}
+  speaker: {folder: displays-audio, name: Speaker, about: "speakers and their amplifiers"}
+  microphone: {folder: displays-audio, name: Microphone, about: "one microphone or several in an array"}
+  button: {folder: displays-audio, name: Button, about: "buttons and switches that people press"}
+  joystick: {folder: displays-audio, name: Joystick, about: "a stick that gives two directions"}
+  # mechanical
+  wheel: {folder: mechanical, name: Wheel, about: "wheels without a motor, omni and mecanum wheels included"}
+  caster: {folder: mechanical, name: Caster, about: "a free wheel or ball that only supports"}
+  gearbox: {folder: mechanical, name: Gearbox, about: "trades speed for torque, sold without a motor"}
+  bearing: {folder: mechanical, name: Bearing, about: "lets a shaft or a slide move with little friction"}
+  belt-pulley: {folder: mechanical, name: Belt and pulley, about: "carries motion from one shaft to another"}
+  extrusion: {folder: mechanical, name: Extrusion, about: "aluminium profiles for frames"}
+  screw: {folder: mechanical, name: Screw, about: "screws, nuts and threaded inserts"}
+  sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}

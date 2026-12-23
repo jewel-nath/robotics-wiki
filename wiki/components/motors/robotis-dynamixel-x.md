@@ -3,9 +3,8 @@ type: part
 name: ROBOTIS Dynamixel X series
 summary: ROBOTIS's smart servos from the 18 g XL330 (0.5 N·m stall at 5 V) to the 165 g XM540 (10.6 N·m at 12 V), with an absolute encoder, one bus for all and current control on most models; the usual motor of research hands, desk arms and teaching robots.
 tags: [robotis, dynamixel, xl330, xc330, xl430, xc430, xm430, xm540, u2d2, serial-bus-servo, smart-servo, current-control, protocol-2, dynamixel-sdk]
-category: actuator
-subcategory: serial-bus-servo
-maker: ROBOTIS
+kind: bus-servo
+maker: robotis
 model: Dynamixel X series
 specs: {stall_torque_nm: "0.52 (XL330-M288, 5 V) to 10.6 (XM540-W270, 12 V)", speed_rpm: "30 to 103", voltage_v: "5 or 12 by model", mass_g: "18 to 165", encoder_counts: 4096, baud: "9600 to 4500000", ids: "0-252"}
 interfaces: [ttl-bus, rs485]

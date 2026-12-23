@@ -3,9 +3,8 @@ type: part
 name: Espressif ESP32-S3
 summary: Espressif's dual-core 240 MHz microcontroller with 2.4 GHz Wi-Fi, Bluetooth LE, native USB, one CAN (TWAI) controller and four pulse counters; the usual pick for a small wireless robot that talks to a host over Wi-Fi or USB.
 tags: [esp32-s3, esp32, espressif, wifi, bluetooth-le, twai, can, usb, psram, devkitc-1, esp-idf, arduino, micro-ros]
-category: mcu
-subcategory: wireless-mcu
-maker: Espressif
+kind: chip
+maker: espressif
 model: ESP32-S3
 specs: {cpu: "2x Xtensa LX7", clock_mhz: 240, fpu: single, flash_kb: 32768, sram_kb: 512, psram_kb: 16384, logic_v: 3.3, supply_v: "5 via USB or 5V pin, 3.3 via 3V3 pin", gpio: 36, adc_channels: 20, adc_bits: 12, pwm_channels: 8, uart: 3, i2c: 2, spi: 2, can: 1, usb: "full-speed USB OTG with USB Serial/JTAG; second port through a USB-UART bridge", wireless: "Wi-Fi 802.11b/g/n 2.4 GHz, Bluetooth 5 LE", board_mm: "62.74 x 25.4"}
 interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth, sdio]

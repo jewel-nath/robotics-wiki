@@ -3,9 +3,8 @@ type: part
 name: CEVA BNO085 IMU
 summary: A motion sensor that works out its own orientation and sends a ready angle, right to about 2° at rest and 3.5° in motion, for $30 on a board; the usual tilt and heading sensor of open robots, now that Bosch no longer recommends the older BNO055.
 tags: [bno085, bno086, bno080, bno08x, bno055, ceva, bosch, imu, ahrs, orientation, sensor-fusion, balance, heading, uart-rvc]
-category: sensor
-subcategory: imu
-maker: CEVA, on a chip made by Bosch Sensortec
+kind: imu
+maker: ceva
 model: BNO085
 specs: {axes: 9, error_static_deg: 2.0, error_dynamic_deg: 3.5, heading_drift_deg_per_min: 0.5, latency_ms: "3.7 at 200 Hz", supply_v: "3.3, 5 on breakout boards"}
 interfaces: [i2c, spi, uart]

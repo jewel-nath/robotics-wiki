@@ -3,9 +3,8 @@ type: part
 name:
 summary:
 tags: []
-category:          # actuator | mcu | driver | sensor | compute | power | material
-subcategory:
-maker:
+kind:              # one id from component_kinds in tools/words.yaml; it also says the folder
+maker:             # an id from sources/makers.yaml, or a list of them; empty when nobody in particular makes it
 model:
 specs: {}          # units in key names: stall_torque_kgcm, voltage_v, speed_rpm
 interfaces: []

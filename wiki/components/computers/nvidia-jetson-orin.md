@@ -3,9 +3,8 @@ type: part
 name: NVIDIA Jetson Orin and Thor
 summary: Small computers with an NVIDIA graphics chip for running networks on the robot, from the $399 Orin Nano Super (8 GB, 25 W) to the $5,499 AGX Thor (128 GB, 130 W); after the price rise of July 2026 they cost up to twice what older parts lists say.
 tags: [nvidia, jetson, orin-nano, orin-nano-super, orin-nx, agx-orin, agx-thor, t4000, cuda, tensorrt, isaac-ros, jetpack, edge-ai]
-category: compute
-subcategory: gpu-module
-maker: NVIDIA
+kind: gpu-module
+maker: nvidia
 model: Jetson Orin Nano, Orin NX, AGX Orin, AGX Thor
 specs: {ram_gb: "8 (Orin Nano), 16 (Orin NX), 64 (AGX Orin), 128 (AGX Thor)", ai_tops: "67, 157, 275", power_w: "7-25, 10-40, 15-60, 40-130"}
 interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]

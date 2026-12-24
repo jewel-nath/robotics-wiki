@@ -58,16 +58,19 @@ def write_triangles(model: dict, name: str, folder: Path) -> None:
     print(f"{name:32} {' x '.join(f'{side:.3f}' for side in size)} m, {count:,} triangles, {len(looks)} colours")
 
 
-def photograph(blender: str, names: list[str], folder: Path, samples: int) -> dict[str, float]:
-    """The seconds that Blender needed for each robot."""
+def run_blender(blender: str, script: str, *words: str) -> str:
+    """Run a script of this folder in Blender, without a window. Returns what it printed."""
     options = ["--background", "--factory-startup", "--offline-mode", "--python-exit-code", "1"]
-    done = subprocess.run(
-        [blender, *options, "-P", str(HERE / "blender_studio.py"), "--", str(folder), str(samples), *names],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
-    )  # fmt: skip
+    done = subprocess.run([blender, *options, "-P", str(HERE / script), "--", *words], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if done.returncode:
         sys.exit("Blender failed:\n" + "\n".join((done.stdout + done.stderr).splitlines()[-25:]))
-    return {name: float(seconds) for name, seconds in re.findall(r"^PHOTOGRAPHED (\S+) ([\d.]+)", done.stdout, re.M)}
+    return done.stdout
+
+
+def photograph(blender: str, names: list[str], folder: Path, samples: int) -> dict[str, float]:
+    """The seconds that Blender needed for each robot."""
+    printed = run_blender(blender, "blender_studio.py", str(folder), str(samples), *names)
+    return {name: float(seconds) for name, seconds in re.findall(r"^PHOTOGRAPHED (\S+) ([\d.]+)", printed, re.M)}
 
 
 def fade_shadow(image: Image.Image, edge: float) -> Image.Image:
@@ -163,7 +166,7 @@ def add_credit(text: str, key: str, entry: str) -> str:
         lines[old[0]] = new
     else:
         later = [number for number in same_folder if lines[number].split(":")[0] > key]
-        lines.insert(later[0] if later else same_folder[-1] + 1, new)
+        lines.insert(later[0] if later else same_folder[-1] + 1 if same_folder else len(lines) - 1, new)
     return "\n".join(lines)
 
 

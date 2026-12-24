@@ -574,12 +574,20 @@ def picture_notice() -> list[str]:
         "their makers and are not under this repository's licence."
     )
     lines = [*wrap(text, "", ""), ""]
+    if any(key.startswith("3d/") for key in picture_credits()):
+        text = (
+            "The 3D models in pictures/3d/ are open models of other makers, changed: fewer triangles, other colours and a pose of our own. "
+            "Beside each stands <page>.txt, with its maker, its source and the text of its licence."
+        )
+        lines += [*wrap(text, "", ""), ""]
     terms: dict[str, list[str]] = {}
     for key, entry in picture_credits().items():
         if entry.get("licence") and entry["licence"] != "Apache-2.0":
             terms.setdefault(entry["licence"], []).append(key)
     if terms:
-        text = "These pictures are made from open 3D models with terms of their own. Their entries there name the maker and the source."
+        text = (
+            "These pictures and 3D models are made from open 3D models with terms of their own. Their entries there name the maker and the source."
+        )
         lines += [*wrap(text, "", ""), ""]
         for licence, keys in sorted(terms.items()):
             lines += wrap(f"{licence}: {', '.join(keys)}", "- ", "  ")

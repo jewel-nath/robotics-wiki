@@ -4,11 +4,13 @@ Scripts for the pictures in [pictures/](../../pictures/credits.yaml). They run b
 
 | File | Does |
 |---|---|
-| [render_robots.py](render_robots.py) | The one command for robots: fetch, pose, photograph, and lay all of them on one sheet |
+| [render_robots.py](render_robots.py) | The one command for a robot's pictures: fetch, pose, photograph, and lay all of them on one sheet |
+| [make_3d.py](make_3d.py) | The one command for the 3D model that a robot's page shows |
 | [models.yaml](models.yaml) | For each robot: the repository and commit, the file, the licence, the pose and the colours. Its top explains the fields |
 | [fetch_model.py](fetch_model.py) | Fetches only the folders needed into `vendor/models/<page>/`, and stops when the licence file does not say the licence |
-| [load_model.py](load_model.py) | Loads MJCF, URDF or STEP, poses it, and gives the visible triangles by colour |
+| [load_model.py](load_model.py) | Loads MJCF, URDF or STEP, poses it, and gives what is seen of it: the triangles by colour, or part by part |
 | [blender_studio.py](blender_studio.py) | The studio in Blender: lights, the two cameras, the floor that only shows the shadow |
+| [blender_lighten.py](blender_lighten.py) | Takes triangles away in Blender, in steps, and measures how far each step is from the full shape |
 | [prepare.py](prepare.py) | Makes product pictures of many makers look alike |
 
 ## A robot's pictures
@@ -35,6 +37,41 @@ You need [uv](https://docs.astral.sh/uv/), git and [Blender](https://www.blender
 
 Blender needs 10 to 12 seconds a robot for both pictures, with 64 samples on a processor alone (measured on 2026-12-24 with four robots).
 Fetching and loading take 5 to 20 seconds the first time.
+
+## A robot's 3D model
+
+The robot's page then shows the model in place of the picture, from the same side and in the same light: [arm.js](../site/arm.js).
+
+1. The robot is in `models.yaml` and its picture is made, because both use the same pose and colours.
+2. **May the model be passed on?** The script stops when its licence is not among `models` in [schema.yaml](../schema.yaml). Read the licence of
+   the meshes too: it can differ from that of the code.
+3. Add two lines to the robot in `models.yaml`:
+
+   ```yaml
+   joints: {shoulder_pan: Turn, shoulder_lift: Shoulder}  # a slider for each, at most eight, with a word that everybody knows
+   sway: {shoulder_pan: 0.32}  # how far it moves to each side until somebody touches it, in radians or metres
+   ```
+
+   Without `joints` each joint gets a slider with its name from the model. A robot with more than eight joints then gets none: it can only
+   be turned, and it turns slowly by itself.
+4. Make it. This takes about ten seconds a robot:
+
+   ```bash
+   uv run tools/pictures/make_3d.py so-101
+   ```
+
+   It writes `pictures/3d/<page>.glb`, `.json` and `.txt` with the text of the licence, and the entry in `credits.yaml`.
+5. **Build the site and look at the page.** Turn the robot all round. Do holes, edges and round parts look as in the picture? Move each slider
+   to both ends. Does the right part move, and the right way?
+6. Run the lint.
+
+The weight stays under 600 KB for `.glb` and `.json` together: the shape that is the furthest from its full form gets more triangles first,
+until no more fit. The last words of the printed line say how far off the worst shape is, for 99 of 100 of its vertices. The SO-101 keeps
+35,802 of 323,108 triangles and is at most 0.06 mm off.
+
+- **A hole with four corners may be the maker's own.** The small holes of the SO-101 are like that in the full model too.
+- **A shape that stands in several places is in the file once.** So five equal motors weigh as much as one.
+- **A joint that follows another one** (an `equality` in the model) does not follow here. Leave it out of `joints`, and it stands still.
 
 ## Traps
 

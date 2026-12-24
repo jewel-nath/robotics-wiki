@@ -140,6 +140,44 @@ def credit_line(key: str, kind: str = "kind") -> str:
     }[entry["how"]]()
 
 
+# ---- the 3D stage ----
+
+
+@functools.cache
+def model(name: str) -> dict | None:
+    """What pictures/3d/ says about the 3D model of a page: its joints, and the version of its files. None for a page without a model."""
+    file = PICTURES / "3d" / f"{name}.json"
+    if not file.is_file():
+        return None
+    versions = {kind: hashlib.sha256(file.with_suffix(kind).read_bytes()).hexdigest()[:8] for kind in (".glb", ".json")}
+    return json.loads(read_text(file)) | {"versions": versions}
+
+
+def stage(name: str, scripts: dict[str, str]) -> tuple[str, str]:
+    """What the figure of a page with a model says to arm.js, and the sliders of its joints. `scripts` are arm.js and three.js, from the top
+    of the site. The sliders wait, unseen, until the robot is there."""
+    found = model(name)
+    if not found:
+        return "", ""
+    files = scripts | {key: f"pictures/3d/{name}{kind}?{found['versions'][kind]}" for key, kind in (("model", ".glb"), ("joints", ".json"))}
+    sliders = "".join(
+        f'<label>{html.escape(joint["name"])}<input type="range" min="{joint["range"][0]}" max="{joint["range"][1]}" value="{round(joint["start"])}" autocomplete="off" disabled></label>'
+        for joint in found["joints"]
+    )
+    return f' data-stage="{html.escape(json.dumps(files))}"', f'<div class="joints">{sliders}</div>' if sliders else ""
+
+
+def stage_credit(name: str, root: str, picture_credit: str) -> str:
+    """The line under the stage: how to move the robot, and whose model it is, with its licence. Where the picture has another source, its line
+    stays."""
+    entry, own = picture_credits()[f"3d/{name}"], picture_credits().get(f"robots/{name}") or {}
+    maker = f'<a href="{html.escape(entry["from"])}" rel="noopener">the maker’s open model</a>'
+    licence = f'<a href="{root}pictures/3d/{name}.txt">{html.escape(entry["licence"])}</a>'
+    how = "Drag to turn it, or move a joint." if model(name)["joints"] else "Drag to turn it."
+    same = own.get("how") == "model" and own.get("from") == entry["from"]
+    return f'<span class="how">{how} </span>' + (f"From {maker} ({licence})" if same else f"{picture_credit}. In 3D: from {maker} ({licence})")
+
+
 # ---- files ----
 
 
@@ -232,6 +270,8 @@ def write_pictures(site: Path) -> str:
         old.unlink()
     for picture in pictures:
         place(PICTURES / f"{picture.key}.webp", site / "pictures" / f"{picture.key}.webp")
+    for file in (PICTURES / "3d").glob("*.*"):
+        place(file, site / "pictures" / "3d" / file.name)
     return hashlib.sha256((site / "pictures" / "links" / f"{GENERAL}.jpg").read_bytes()).hexdigest()[:8]
 
 

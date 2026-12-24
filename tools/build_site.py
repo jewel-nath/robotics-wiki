@@ -48,6 +48,7 @@ REPO_URL = "https://github.com/jewel-nath/robotics-wiki"
 PORT = 8765
 WIDE = 1440  # pixels: the screen on which the robots of the front page stand in one row
 FONT = "fonts/mona-sans.woff2"
+THREE = "three/three.js"
 ABOUT = "about.html"
 FIRST_BUDGET = 1000  # in US dollars, where the slider of the front page stands at first
 AGENTS = {"claude": "Claude Code", "codex": "Codex"}  # the first word of a line that installs the plugin: whose line it is
@@ -953,9 +954,10 @@ def licence_line(licence) -> str:
     return "Licence: " + esc(next(iter(parts.values())) if same else ", ".join(f"{'documents' if what == 'docs' else what} {value}" for what, value in parts.items()))
 
 
-def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "") -> str:
+def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "", stage: tuple[str, str] = ("", "")) -> str:
     """The page of a robot or a component: its head with the picture and the ways to its maker, the facts, the text, and what to look at next.
-    `kind` is the type or the folder whose outline stands there when there is no picture, and `lead` stands in place of the summary."""
+    `kind` is the type or the folder whose outline stands there when there is no picture, `lead` stands in place of the summary, and
+    `stage` is what site_pictures.stage gives for a page with a 3D model."""
     title, end, text = body.partition("</h1>")
     ways = "".join(f'<a class="{look}" href="{esc(address)}" rel="noopener">{words}</a>' for address, words, look in buttons if address)
     issue = esc(new_issue(page))
@@ -971,6 +973,8 @@ def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind
         links="".join(f"<p>{line}</p>" for line in links if line),
         picture=site_pictures.show(picture, kind, root_of(page), alt=page.title if site_pictures.find(picture) else "", first=True, main=True),
         size=size,
+        stage=stage[0],
+        joints=stage[1],
         credit=credit,
         facts=facts(page),
         wide="" if beside else " wide",
@@ -982,17 +986,22 @@ def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind
     )
 
 
-def robot_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+def robot_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
     """A robot's page, with four robots to look at next."""
     data, root = page.data, root_of(page)
     by = ", ".join(str(value) for value in (data.get("maker"), data.get("year")) if not is_empty(value))
     shop, maker = address_of(data, "shop"), address_of(data, "site", "repo")
     buttons = [(maker, "Visit the maker", "do"), (shop, "Where to buy", "do light")] if maker != shop else [(shop, "Buy from the maker", "do")]
     links = ", ".join(links_of(data, {key: name[0].upper() + name[1:] for key, name in LINK_NAMES.items() if key != "site"}))
-    picture = f"robots/{page_slug(ROOT / page.path)}"
+    slug = page_slug(ROOT / page.path)
+    picture = f"robots/{slug}"
     ends = row_of_cards("Look at these too", [robot_card(other, root, in_list=False) for other in neighbours(page, pages)])
     credit = site_pictures.credit_line(picture, "type")
-    return thing_page(page, body, pages, picture, data["types"][0], by, buttons, [links, licence_line(data.get("license"))], credit, ends, "Is this your robot?")
+    if site_pictures.model(slug):
+        credit = site_pictures.stage_credit(slug, root, credit)
+    stage = site_pictures.stage(slug, {"script": f"arm.js?{versions['arm.js']}", "three": f"{THREE}?{versions[THREE]}"})
+    ways = [links, licence_line(data.get("license"))]
+    return thing_page(page, body, pages, picture, data["types"][0], by, buttons, ways, credit, ends, "Is this your robot?", stage=stage)
 
 
 def row_of_cards(title: str, cards: list[str], ident: str = "", folded: str = "") -> str:
@@ -1935,7 +1944,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
         shutil.rmtree(SITE)
     pages = load_pages()
     versions = {FONT: version((LOOK / FONT).read_bytes()), site_pictures.GENERAL: site_pictures.write_pictures(SITE)}
-    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "search.js", "list.css", "listing.js", "robots.js", "components.js", "names.js", "home.css", "home.js")}
+    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "search.js", "list.css", "listing.js", "robots.js", "components.js", "names.js", "home.css", "home.js", "arm.js", THREE)}
     looks["panel.html"] = panel(pages)
     md = markdown()
     bodies = {page.address: render(md, page, pages) for page in pages.values() if page.address != "index.html"}  # it also finds the headings
@@ -1954,7 +1963,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
             elif page.path == "wiki/components/README.md":
                 main = component_folders(page, body)
             elif page.data.get("type") == "robot":
-                main = robot_page(page, body, pages)
+                main = robot_page(page, body, pages, versions)
             elif page.data.get("type") == "part":
                 main = component_page(page, body, pages)
             elif page.data.get("type") == "guide":
@@ -1981,6 +1990,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
     write_text(SITE / "404.html", re.sub(r'(href|src|data-root)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
     for name, text in looks.items():
         write_text(SITE / name, text)
+    shutil.copyfile(LOOK / "three" / "LICENSE", SITE / "three" / "LICENSE.txt")
     shutil.copytree(LOOK / "fonts", SITE / "fonts", ignore=shutil.ignore_patterns("*.md", "*.py", "__pycache__"))
     write_text(SITE / "sitemap.xml", sitemap(pages))
     write_text(SITE / ".nojekyll", "")  # GitHub Pages then serves the files as they are, the Markdown too

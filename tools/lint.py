@@ -373,6 +373,7 @@ def check_pages(report: Report, schema: dict) -> None:
 
 CREDITS = "pictures/credits.yaml"
 TILES = "tools/site/tiles.yaml"
+MODEL_FILES = (".glb", ".json", ".txt")  # of a 3D model in pictures/3d/
 
 
 def picture_names(registry: dict[str, dict]) -> dict[str, set[str] | None]:
@@ -380,7 +381,7 @@ def picture_names(registry: dict[str, dict]) -> dict[str, set[str] | None]:
     robots = {page_slug(path) for path in wiki_pages("robots")}
     rows = {section: {str(row.get("id")) for folder, row in readable_rows() if folder.parent.name == section} for section in ("components", "lab-tools")}
     programs = {page_slug(path) for section in ("software", "robot-learning") for path in wiki_pages(section)} | set(registry)
-    return {"robots": robots, "line-up": robots, **rows, "programs": programs, "sections": None}
+    return {"robots": robots, "line-up": robots, "3d": robots, **rows, "programs": programs, "sections": None}
 
 
 def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> str:
@@ -403,10 +404,11 @@ def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> s
             continue
         weight += path.stat().st_size
         folder = path.relative_to(PICTURES).parent.as_posix()
-        if folder == "3d":
+        if folder == "3d" and path.suffix in MODEL_FILES:
+            files.add(f"{folder}/{path.stem}")
             continue
-        if folder not in names or path.suffix != ".webp":
-            report.error(rel(path), "E022", f"only .webp pictures in one of: {', '.join(names)}")
+        if folder == "3d" or folder not in names or path.suffix != ".webp":
+            report.error(rel(path), "E022", f"only .webp pictures in one of: {', '.join(name for name in names if name != '3d')}, and {', '.join(MODEL_FILES)} in 3d")
             continue
         key = f"{folder}/{path.stem}"
         files.add(key)
@@ -427,8 +429,36 @@ def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> s
         elif names[folder] is not None and name not in names[folder]:
             report.error(where, "E022", f"'{name}' is no page, row or program of the wiki")
         check_credit(report, where, key, entry, entries, files, rules)
+    for key in sorted(key for key in files if key.startswith("3d/")):
+        check_model(report, key, entries.get(key), rules["models"])
     check_tiles(report, entries)
     return missing_pictures(entries, names)
+
+
+def check_model(report: Report, key: str, entry, rules: dict) -> None:
+    """A 3D model has all its files, is light enough, has a licence that lets it be passed on, and brings the text of that licence."""
+    paths = [PICTURES / f"{key}{ending}" for ending in MODEL_FILES]
+    if absent := [path.name for path in paths if not path.is_file()]:
+        report.error(f"pictures/{key}", "E022", f"the 3D model is not complete: {', '.join(absent)} is missing")
+        return
+    glb, about, terms = paths
+    weight = glb.stat().st_size + about.stat().st_size
+    if weight > rules["max_kb"] * 1024:
+        report.error(rel(glb), "E022", f"with its .json it has {weight / 1024:.0f} KB; at most {rules['max_kb']} KB")
+    if glb.read_bytes()[:4] != b"glTF":
+        report.error(rel(glb), "E022", "the file is no GLB")
+    try:
+        ready = {"middle", "radius", "joints"} <= set(json.loads(read_text(about)))
+    except (TypeError, ValueError):
+        ready = False
+    if not ready:
+        report.error(rel(about), "E022", "the file does not say `middle`, `radius` and `joints`: make it with tools/pictures/make_3d.py")
+    if not isinstance(entry, dict):
+        report.error(rel(glb), "E022", f"the 3D model has no entry in {CREDITS}")
+    elif entry.get("how") != "model" or entry.get("licence") not in rules["licences"]:
+        report.error(f"{CREDITS} [{key}]", "E022", f"'how' must be 'model', and 'licence' one that lets it be passed on: {', '.join(rules['licences'])}")
+    elif not re.search(rf"^Licence +{re.escape(entry['licence'])}$", read_text(terms), re.M):
+        report.error(rel(terms), "E022", f"the file does not say 'Licence  {entry['licence']}', as {CREDITS} does")
 
 
 def check_picture_file(report: Report, path: Path, limits: dict, measure: dict | None) -> None:
@@ -476,7 +506,7 @@ def check_credit(report: Report, where: str, key: str, entry, entries: dict, fil
     if how == "none" and key in files:
         report.error(where, "E022", "'how' is 'none', but there is a picture")
     elif how != "none" and key not in files:
-        report.error(where, "E022", f"pictures/{key}.webp does not exist")
+        report.error(where, "E022", f"pictures/{key}{'.glb' if key.startswith('3d/') else '.webp'} does not exist")
 
 
 def check_tiles(report: Report, entries: dict) -> None:

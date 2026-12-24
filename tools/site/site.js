@@ -1,5 +1,5 @@
 // Every page works without this script. It adds the panel under the bar, the search window, the sources on hover, the mark in the contents, the copy buttons
-// and the bars behind prices. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
+// the bars behind prices and the 3D stage, for which it loads arm.js. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
 // filters have listing.js, with robots.js or components.js, and the lists of text pages names.js.
 const root = document.body.dataset.root;
 
@@ -393,6 +393,7 @@ const dollars = (amount) => "$" + amount.toLocaleString("en-US");
 /** The picture of the clicked card has the same name as the one in the head of the page, so style.css lets it move there. */
 function travel() {
   const head = document.querySelector(".show .shot > *");
+  const shown = () => document.querySelector(".show.live canvas") ?? head;
   const card = (address) => {
     const file = address?.match(/([\w-]+\.html)(?:[?#]|$)/)?.[1];
     return file && document.querySelector(`.card:has(h3 a:is([href="${file}"], [href$="/${file}"])) .shot > *`);
@@ -400,7 +401,7 @@ function travel() {
   let named; // the picture of a card that has the name now
   const name = (picture) => {
     if (named) named.style.viewTransitionName = "";
-    if (head) head.style.viewTransitionName = picture ? "none" : "";
+    if (head) shown().style.viewTransitionName = picture ? "none" : "";
     if (picture) picture.style.viewTransitionName = "shot";
     named = picture;
   };
@@ -421,7 +422,30 @@ function travel() {
   });
 }
 
+// ---- the 3D stage: arm.js and what it needs come when the picture is in view and the page has nothing else to do ----
+
+function stage() {
+  const show = document.querySelector(".show[data-stage]");
+  if (!show) return;
+  const files = Object.fromEntries(Object.entries(JSON.parse(show.dataset.stage)).map(([name, file]) => [name, new URL(root + file, location).href]));
+  const failed = () => {
+    show.classList.remove("live"); // the picture is still there
+    for (const part of show.querySelectorAll("canvas, .joints, .how")) part.remove();
+  };
+  const load = () => import(files.script).then((script) => script.default(show, { ...files, failed })).catch(failed);
+  const watch = new IntersectionObserver((entries) => {
+    if (!entries.at(-1).isIntersecting) return;
+    watch.disconnect();
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 });
+    else setTimeout(load, 300);
+  });
+  const start = () => watch.observe(show.querySelector(".shot"));
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
+}
+
 sections();
+stage();
 travel();
 search();
 sources();

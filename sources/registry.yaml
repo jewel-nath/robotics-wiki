@@ -1166,3 +1166,23 @@ sources:
       is in tools/site/fonts/OFL.txt.
     history:
       - {date: 2026-12-24, event: registered, note: "copied for the new look of the website, step W1 of docs/robotics-wiki-website-redesign.md"}
+
+  - id: three-js
+    url: https://github.com/mrdoob/three.js
+    kind: tool
+    area: docs
+    relation: copied
+    status: in-use
+    license: MIT
+    pinned: {version: r188, commit: "ef8cc64"}
+    baseline: {as_of: 2026-12-24, commit: "6f694ad", commit_date: 2026-12-23, release: r188, stars: 122339, archived: false}
+    used_in: [tools/site/three]
+    benchmark:
+    last_checked: 2026-12-24
+    notes: Draws the robots of the website that a reader can turn and move, one file with only the parts it needs. tools/site/three/README.md has the command, and upstream.md beside it says what was taken.
+    notice: >
+      Copyright 2010-2026 three.js authors, MIT. tools/site/three/three.js is a bundle of
+      the parts of its release r188 that the website uses. The licence is in
+      tools/site/three/LICENSE.
+    history:
+      - {date: 2026-12-24, event: registered, note: "copied for the 3D stage of the website, step W8 of docs/robotics-wiki-website-redesign.md"}

@@ -156,6 +156,8 @@ front page, with its measures in `line-up/measures.json`.
 - **No picture can be had:** `{how: none, note: "where somebody looked", made: <date>}`. The site then shows the outline of its kind.
 - **The lint checks** names, credits, sizes and weights; the limits are in [tools/schema.yaml](../tools/schema.yaml). It also counts the robots
   and models that nobody has looked for yet.
+- **A robot's page can show a 3D model** in place of its picture: `3d/<page>.glb`, `.json` and `.txt`, made by
+  [make_3d.py](../tools/pictures/README.md#a-robots-3d-model), with the entry `3d/<page>` in `credits.yaml`.
 - **How a picture is chosen and made** is in the [plan of the website](robotics-wiki-website-redesign.md#5-pictures). Product pictures are made
   alike with [prepare.py](../tools/pictures/prepare.py).
 

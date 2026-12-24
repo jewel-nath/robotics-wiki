@@ -37,11 +37,20 @@ This product includes material adapted from the projects below.
   font, renamed "Wiki Sans" inside the file, because the licence reserves
   the name "Mona". The licence is in tools/site/fonts/OFL.txt.
 
+- three-js (https://github.com/mrdoob/three.js), MIT.
+  Copyright 2010-2026 three.js authors, MIT. tools/site/three/three.js is a
+  bundle of the parts of its release r188 that the website uses. The licence
+  is in tools/site/three/LICENSE.
+
 The pictures whose entry in pictures/credits.yaml says `how: maker` or `how:
 logo` belong to their makers and are not under this repository's licence.
 
-These pictures are made from open 3D models with terms of their own. Their
-entries there name the maker and the source.
+The 3D models in pictures/3d/ are open models of other makers, changed:
+fewer triangles, other colours and a pose of our own. Beside each stands
+<page>.txt, with its maker, its source and the text of its licence.
+
+These pictures and 3D models are made from open 3D models with terms of
+their own. Their entries there name the maker and the source.
 
 - BSD-3-Clause: robots/unitree-g1, robots/unitree-go2, line-up/unitree-g1,
   line-up/unitree-go2

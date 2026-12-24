@@ -199,6 +199,24 @@ kbd { padding: 1px 7px; border-radius: 5px; background: var(--tint); font: 500 .
 .show .shot { grid-template-rows: 100%; height: clamp(320px, 38vw, 520px); aspect-ratio: auto; border-radius: 0; background: none; overflow: visible; isolation: auto; }
 .show .shot > * { width: auto; height: 100%; min-height: 0; object-fit: contain; view-transition-name: shot; }
 figcaption { font-size: .94rem; text-align: center; }
+
+/* the 3D stage (arm.js): the robot takes the place of its picture. Its sliders have their room from the start, so nothing jumps */
+.show .shot { position: relative; }
+.show .shot > canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--round); cursor: grab; touch-action: pan-y pinch-zoom; animation: appear .3s both; }
+.show canvas:active { cursor: grabbing; }
+.show canvas:focus-visible { outline-offset: -3px; }
+@keyframes appear { from { opacity: 0; } }
+.live .shot img { visibility: hidden; opacity: 0; view-transition-name: none; transition: opacity .3s .15s, visibility 0s .45s; }
+.joints { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; padding-bottom: 10px; }
+.joints label { display: grid; font-size: .92rem; font-weight: 540; }
+.joints input { width: 86px; height: 26px; margin: 0; appearance: none; background: none; cursor: grab; }
+.joints input:active { cursor: grabbing; }
+.joints input::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: #8593a5; }
+.joints input::-moz-range-track { height: 5px; border-radius: 5px; background: #8593a5; }
+.joints input::-webkit-slider-thumb { appearance: none; width: 19px; height: 19px; margin-top: -7px; border: 5px solid var(--ink); border-radius: 50%; background: var(--page); }
+.joints input::-moz-range-thumb { width: 9px; height: 9px; border: 5px solid var(--ink); border-radius: 50%; background: var(--page); }
+.show:not(.live) :is(.joints, .how) { visibility: hidden; }
+html:not(.js) :is(.joints, .how) { display: none; }
 .alike { padding: 0 var(--side) 10px; }
 .alike .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 22px 0 40px; }
 .alike summary { width: fit-content; padding: 4px 0 20px; color: var(--press); font-weight: 560; cursor: pointer; }
@@ -441,9 +459,10 @@ footer svg { flex: none; }
   @page { margin: 16mm; }
   body, .lead, .top *, .text *, .facts * { color: #000 !important; }
   body { font-size: 10.5pt; }
-  .skip, .bar, .alike, .ask-us, footer, .contents, .code button, .filters, .pick, .tray, .source { display: none !important; }
+  .skip, .bar, .alike, .ask-us, footer, .show canvas, .joints, .how, .contents, .code button, .filters, .pick, .tray, .source { display: none !important; }
   .top, .read, .facts { padding-inline: 0; }
   .top, .thing > .top { padding-top: 0; background: none; }
+  .live .shot img { visibility: visible; opacity: 1; }
   .do { padding: 0; background: none; box-shadow: none; text-decoration: underline; }
   .read { display: block; padding-block: 20px 0; }
   .text > *, .traps > * { max-width: none; }

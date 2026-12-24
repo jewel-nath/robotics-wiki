@@ -1,6 +1,6 @@
-"""Load a robot's model, pose it, and give what a viewer sees of it as triangles by colour: metres, front +x, up +z, on the floor.
+"""Load a robot's model, pose it, and give what a viewer sees of it: metres, front +x, up +z, on the floor.
 
-render_robots.py uses this. MuJoCo reads MJCF and URDF, cascadio reads STEP.
+render_robots.py takes its triangles by colour, make_3d.py its parts and joints. MuJoCo reads MJCF and URDF, cascadio reads STEP.
 """
 
 from __future__ import annotations
@@ -25,8 +25,16 @@ AXES = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "+y": (0, 1, 0), "-y": (0, -1, 0), "+
 class Part(NamedTuple):
     names: tuple[str, ...]  # what models.yaml may call it
     colour: tuple[float, float, float]  # the model's own
-    points: np.ndarray
+    shape: str  # parts of one shape have the same points and triangles
+    points: np.ndarray  # as the shape has them
     triangles: np.ndarray
+    turn: np.ndarray  # 3 x 3 and 3 numbers: from the shape to the place in the posed robot
+    shift: np.ndarray
+    body: int = 0  # MuJoCo's number of the body that the part belongs to
+
+    @property
+    def placed(self) -> np.ndarray:
+        return self.points @ self.turn.T + self.shift
 
 
 class Look(NamedTuple):
@@ -34,8 +42,28 @@ class Look(NamedTuple):
     metal: bool
 
 
+class Robot(NamedTuple):
+    """The posed robot. `turn` and `shift` bring a place in the model to front +x, up +z, the middle over 0 and the feet on the floor."""
+
+    parts: list[tuple[Look, Part]]
+    turn: np.ndarray
+    shift: np.ndarray
+    compiled: mujoco.MjModel | None  # None for CAD, which has no joints
+    data: mujoco.MjData | None
+
+
 def load(model: dict, file: Path) -> dict[Look, tuple[np.ndarray, np.ndarray]]:
-    parts = list(step_parts(file) if model["format"] == "step" else mujoco_parts(model, file))
+    """The robot's triangles by colour."""
+    robot = load_robot(model, file)
+    by_look: dict[Look, list[Part]] = {}
+    for key, part in robot.parts:
+        by_look.setdefault(key, []).append(part)
+    return {key: joined(same, robot) for key, same in by_look.items()}
+
+
+def load_robot(model: dict, file: Path) -> Robot:
+    compiled, data = (None, None) if model["format"] == "step" else posed(model, file)
+    parts = list(step_parts(file) if compiled is None else mujoco_parts(model, compiled, data))
     leave_out, colours = model.get("leave_out", []), model.get("colours", {})
     for pattern in [*leave_out, *colours]:  # a name written wrongly must not pass unseen
         if not any(fits(pattern, part) for part in parts):
@@ -46,18 +74,20 @@ def load(model: dict, file: Path) -> dict[Look, tuple[np.ndarray, np.ndarray]]:
 
     front, up = (np.array(AXES[model.get(key, usual)], float) for key, usual in (("front", "+x"), ("up", "+z")))
     turn = np.stack([front, np.cross(up, front), up])
-    by_look: dict[Look, list[Part]] = {}
-    for part in parts:
-        by_look.setdefault(look(colours, part), []).append(part._replace(points=part.points @ turn.T))
-    everything = np.concatenate([part.points for same in by_look.values() for part in same])
-    low, high = everything.min(0), everything.max(0)
-    place = np.array([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]])
-    return {key: joined(same, place) for key, same in by_look.items()}
+    ends = np.array([end for part in parts for end in ends_of(part.placed @ turn.T)])
+    low, high = ends.min(0), ends.max(0)
+    shift = -np.array([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]])
+    return Robot([(look(colours, part), part) for part in parts], turn, shift, compiled, data)
 
 
-def joined(parts: list[Part], place: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+def ends_of(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    return points.min(0), points.max(0)
+
+
+def joined(parts: list[Part], robot: Robot) -> tuple[np.ndarray, np.ndarray]:
     starts = np.cumsum([0, *(len(part.points) for part in parts[:-1])])
-    return np.concatenate([part.points for part in parts]) - place, np.concatenate([part.triangles + start for part, start in zip(parts, starts)])
+    points = np.concatenate([part.placed for part in parts]) @ robot.turn.T + robot.shift
+    return points, np.concatenate([part.triangles + start for part, start in zip(parts, starts)])
 
 
 # ---- colours ----
@@ -83,14 +113,16 @@ def look(colours: dict[str, str], part: Part) -> Look:
 # ---- MJCF and URDF ----
 
 
-def mujoco_parts(model: dict, file: Path) -> Iterator[Part]:
+def compile_model(model: dict, file: Path) -> mujoco.MjModel:
     with tempfile.TemporaryDirectory() as scratch:
         if model["format"] == "urdf":
             file = readable_urdf(file, model.get("packages", {}), Path(scratch))
         spec = mujoco.MjSpec.from_file(str(file))
         lighten_heavy_meshes(spec, file.parent, Path(scratch))
-        compiled = spec.compile()
-    data = posed(model, compiled)
+        return spec.compile()
+
+
+def mujoco_parts(model: dict, compiled: mujoco.MjModel, data: mujoco.MjData) -> Iterator[Part]:
     groups = model.get("groups", [1, 2])
     for geom in range(compiled.ngeom):
         kind, material = compiled.geom_type[geom], compiled.geom_matid[geom]
@@ -101,8 +133,9 @@ def mujoco_parts(model: dict, file: Path) -> Iterator[Part]:
         named = [("GEOM", geom), ("BODY", compiled.geom_bodyid[geom]), ("MATERIAL", material), ("MESH", mesh)]
         names = tuple(name for what, number in named if number >= 0 and (name := mujoco.mj_id2name(compiled, getattr(mujoco.mjtObj, f"mjOBJ_{what}"), number)))
         points, triangles = mesh_of(compiled, mesh) if mesh >= 0 else plain_shape(kind, compiled.geom_size[geom])
-        points = points @ data.geom_xmat[geom].reshape(3, 3).T + data.geom_xpos[geom]
-        yield Part(names, tuple(float(channel) for channel in colour[:3]), points, triangles)
+        shape = f"mesh {mesh}" if mesh >= 0 else f"plain {kind} {compiled.geom_size[geom].tolist()}"
+        place = data.geom_xmat[geom].reshape(3, 3).copy(), data.geom_xpos[geom].copy()
+        yield Part(names, tuple(float(channel) for channel in colour[:3]), shape, points, triangles, *place, int(compiled.geom_bodyid[geom]))
 
 
 def readable_urdf(file: Path, packages: dict[str, str], scratch: Path) -> Path:
@@ -141,7 +174,8 @@ def lighten_heavy_meshes(spec: mujoco.MjSpec, folder: Path, scratch: Path) -> No
         mesh.file = (scratch / f"light-{number}.stl").as_posix()
 
 
-def posed(model: dict, compiled: mujoco.MjModel) -> mujoco.MjData:
+def posed(model: dict, file: Path) -> tuple[mujoco.MjModel, mujoco.MjData]:
+    compiled = compile_model(model, file)
     data = mujoco.MjData(compiled)
     if keyframe := model.get("keyframe"):
         number = mujoco.mj_name2id(compiled, mujoco.mjtObj.mjOBJ_KEY, keyframe)
@@ -149,13 +183,17 @@ def posed(model: dict, compiled: mujoco.MjModel) -> mujoco.MjData:
             raise RuntimeError(f"the model has no keyframe '{keyframe}'")
         mujoco.mj_resetDataKeyframe(compiled, data, number)
     for joint, value in model.get("pose", {}).items():
-        number = mujoco.mj_name2id(compiled, mujoco.mjtObj.mjOBJ_JOINT, joint)
-        if number < 0:
-            known = [mujoco.mj_id2name(compiled, mujoco.mjtObj.mjOBJ_JOINT, each) or "?" for each in range(compiled.njnt)]
-            raise RuntimeError(f"no joint is called '{joint}'. There are: {', '.join(known)}")
-        data.qpos[compiled.jnt_qposadr[number]] = value
+        data.qpos[compiled.jnt_qposadr[joint_number(compiled, joint)]] = value
     mujoco.mj_forward(compiled, data)
-    return data
+    return compiled, data
+
+
+def joint_number(compiled: mujoco.MjModel, joint: str) -> int:
+    number = mujoco.mj_name2id(compiled, mujoco.mjtObj.mjOBJ_JOINT, joint)
+    if number < 0:
+        known = [mujoco.mj_id2name(compiled, mujoco.mjtObj.mjOBJ_JOINT, each) or "?" for each in range(compiled.njnt)]
+        raise RuntimeError(f"no joint is called '{joint}'. There are: {', '.join(known)}")
+    return number
 
 
 def mesh_of(compiled: mujoco.MjModel, mesh: int) -> tuple[np.ndarray, np.ndarray]:
@@ -192,7 +230,7 @@ def step_parts(file: Path) -> Iterator[Part]:
         scene = trimesh.load_scene(glb)
     for node in scene.graph.nodes_geometry:
         place, name = scene.graph[node]
-        mesh = scene.geometry[name].copy().apply_transform(place)
+        mesh = scene.geometry[name]
         colour = getattr(getattr(mesh.visual, "material", None), "baseColorFactor", None)
         colour = (0.7, 0.7, 0.7) if colour is None else tuple(float(channel) / 255 for channel in colour[:3])
-        yield Part((name,), colour, np.asarray(mesh.vertices, float), np.asarray(mesh.faces))
+        yield Part((name,), colour, f"cad {name}", np.asarray(mesh.vertices, float), np.asarray(mesh.faces), place[:3, :3], place[:3, 3])

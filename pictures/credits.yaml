@@ -1,7 +1,7 @@
 # Whose each picture is and where it is from: one entry for each file in this folder, under its path without ".webp".
 # tools/lint.py refuses a picture without an entry and an entry without its picture. The line under a picture on the site is made from here.
 #
-# how      model       our own render of an open 3D model
+# how      model       our own render of an open 3D model, or in 3d/ that model itself, made lighter
 #          maker       a picture of the maker or of a shop: theirs, and not under this repository's licence
 #          screenshot  our own screenshot
 #          logo        the program's logo: its owner's, like a maker's picture
@@ -110,3 +110,7 @@ sections/board: {how: drawn, made: 2026-12-24}
 sections/lidar: {how: drawn, made: 2026-12-24}
 sections/meter: {how: drawn, made: 2026-12-24}
 sections/printer: {how: drawn, made: 2026-12-24}
+
+# ---- 3D models for the pages of robots: <page>.glb, its joints in <page>.json, its licence in <page>.txt ----
+
+3d/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}

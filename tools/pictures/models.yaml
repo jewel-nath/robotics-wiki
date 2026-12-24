@@ -20,6 +20,10 @@
 #               with " metal" after it for bare metal and silver paint. A part without a line keeps the model's colour, and black
 #               becomes dark grey. Colours given here stay as they are
 # leave_out     parts that are not drawn, named the same way
+# joints        joint: the name on its slider, at most eight, in the order of the sliders. Without this line all joints have one, or none
+#               when there are more than eight. A joint that is not named stands still
+# sway          joint: how far it moves to each side, in radians or metres, until somebody touches the robot. Without it the robot
+#               turns slowly as a whole
 # groups        the geom groups that are drawn: [1, 2] when nothing is said. Collision shapes are mostly in 0 and 3
 # packages      URDF only: package name: its folder, when the folder has another name
 
@@ -48,6 +52,8 @@ so-101:
   by: The Robot Studio
   from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101
   pose: {shoulder_lift: -0.55, elbow_flex: 0.55, wrist_flex: 0.75, gripper: 0.6}
+  joints: {shoulder_pan: Turn, shoulder_lift: Shoulder, elbow_flex: Elbow, wrist_flex: Wrist, wrist_roll: Roll, gripper: Gripper}
+  sway: {shoulder_pan: 0.32, elbow_flex: 0.14, wrist_flex: 0.22, gripper: 0.35}
   colours: {"sts3215*": "#1a1a1a", "*": printed}
 
 unitree-g1:

@@ -385,6 +385,12 @@ PC.
 | 2026-12-24 | The guides stand in three groups, which their own headers decide: Robots and components, Software and learning, Making, buying and selling (`tools/site/guide-groups.yaml`) |
 | 2026-12-24 | The four jobs of Build with AI borrow drawn pictures until each has one of a real result. `pictures/sections/<job>.webp` takes the place as soon as it exists |
 | 2026-12-24 | To look at again in W10: the Go2's silver-grey was set from memory, because Unitree's site refuses this address. Better photos are wanted for `adafruit-n20-encoder-4638`, `adafruit-standard-servo-1142`, `towerpro-sg92r` and `waveshare-ddsm115` |
+| 2026-12-24 | The 3D stage shows the robot from the side and in the light of our renders, not those of the mockup, so that it takes the picture's place without a jump. It therefore casts two soft shadows, where the mockup has one |
+| 2026-12-24 | The camera of the stage steps back when a stretched arm would leave it. The mockup had a fixed distance |
+| 2026-12-24 | A 3D model has a third file, `pictures/3d/<page>.txt`: its source, what was changed, and the text of its licence, which most licences ask for. The line under the stage links to it |
+| 2026-12-24 | Only models under Apache-2.0, MIT, BSD, CC BY 4.0 or CERN-OHL-P are put into the repository (`tools/schema.yaml`). Another licence is read and added first |
+| 2026-12-24 | The 3D files are not compressed: no decoder is needed, and at 600 KB the SO-101 looks like the full model |
+| 2026-12-24 | The sliders of the joints have the darker track of the site's other sliders, for contrast |
 
 ## 10. Checks
 

@@ -134,4 +134,7 @@ picture:
     lab-tools: {sizes: [[600, 600]], max_kb: 50}
     programs: {sizes: [[960, 600]], max_kb: 80}
     sections: {sizes: [[720, 720], [960, 600]], max_kb: 80}
+  models:  # pictures/3d/: <page>.glb and <page>.json together, with <page>.txt, and the licences that let a model be passed on
+    max_kb: 600
+    licences: [Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, CC-BY-4.0, CERN-OHL-P-2.0]
   max_total_mb: 30  # the plugin brings the whole folder along

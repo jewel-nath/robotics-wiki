@@ -211,6 +211,25 @@ figcaption { font-size: .94rem; text-align: center; }
 @media (max-width: 900px) { .alike .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .thing > .top { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---- the heads of a skill and of the page for a wrong address ---- */
+
+.brief { max-width: 860px; margin-top: 20px; }
+.brief div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); padding: 10px 0; border-top: 1px solid var(--floor); }
+.brief dt { color: var(--muted); }
+.brief code { background: var(--page); }
+.lost .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px 40px; align-items: center; }
+.lost .do { margin-top: 24px; }
+html:not(.js) .ask-search { display: none; }
+.lost .shot { background: none; }
+.lost .text ul { display: flex; flex-wrap: wrap; gap: 10px 30px; max-width: none; padding: 0; list-style: none; }
+.lost .text li + li { margin: 0; }
+.lost .text a { color: var(--press); font-size: 1.13rem; font-weight: 560; }
+@media (max-width: 760px) {
+  .brief div { grid-template-columns: minmax(0, 1fr); }
+  .lost .top { grid-template-columns: minmax(0, 1fr); }
+  .lost .shot { max-width: 210px; }
+}
+
 /* ---- facts: one strip under the head ---- */
 
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); padding-left: calc(var(--side) - 18px); border-bottom: 1px solid var(--line); overflow: hidden; } /* cuts off the lines at the right and below */
@@ -256,6 +275,21 @@ figcaption { font-size: .94rem; text-align: center; }
 blockquote { padding-left: 18px; border-left: 3px solid var(--accent); }
 blockquote > * + * { margin-top: 10px; }
 li:target { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); }
+
+.text .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 18px; max-width: 900px; padding: 0; list-style: none; }
+.options li { position: relative; margin: 0 !important; line-height: 1.35; }
+.options .shot { margin-bottom: 9px; aspect-ratio: 1.25; }
+.options a { font-weight: 620; text-decoration: none; }
+.options a::after { content: ""; position: absolute; inset: 0; border-radius: var(--round); }
+.options a:hover { color: inherit; text-decoration: underline 3px var(--accent); text-underline-offset: 4px; }
+.options li > span:last-child { display: block; margin-top: 2px; color: var(--muted); font-size: .95rem; }
+.options b { color: var(--press); font-weight: 640; }
+.options.plain li { padding-top: 10px; border-top: 1px solid var(--line); }
+.text .files { padding: 0; list-style: none; }
+.files li { padding: 10px 0; border-top: 1px solid var(--line); }
+.files li + li, .text .files li > * + * { margin-top: 0; }
+.files a { color: var(--press); font-weight: 560; }
+.files p { color: var(--muted); }
 
 .traps { --under: var(--warm); padding: 24px 26px 26px; border-radius: var(--round); background: var(--warm); }
 .traps h2 { font-size: 1.4rem; }

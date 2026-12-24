@@ -356,7 +356,7 @@ of W7 whose content comes from a later step of the restructure waits for that st
 | W4 | **A robot's page:** head, buttons, facts, sources, similar robots; the field `links.shop` in schema, template and `docs/frontmatter.md` | ten pages of different kinds looked at, long names and empty fields among them | 2026-12-24, `01b1ea3` |
 | W5 | **Front page,** and About and use | the row fits at 1440 px and moves on a phone; every sentence of the README is on the site | 2026-12-24, `cc065a5` |
 | W6 | **Search window** | the ten questions of section 10 find their page | 2026-12-24, `c6adc7a` |
-| W7 | **The other sections:** one component folder (the motors with their pictures), one component, one guide, one skill and one job as examples, shown to the owner; then all of them | the owner said yes to the examples | open |
+| W7 | **The other sections:** one component folder (the motors with their pictures), one component, one guide, one skill and one job as examples, shown to the owner; then all of them | the owner said yes to the examples | the examples are ready since 2026-12-24, `d6c9a89` and the commit after it; they wait for the owner's yes |
 | W8 | **3D stage:** the SO-101, then the other nine | each is under 600 KB, turns on a phone, and the page works without it | open |
 | W9 | **All checks** of section 10, and what they find is fixed | the table there is filled in | open |
 | W10 | **Pictures for all,** about ten robots or thirty products a job: robots with a price first, cheap ones before dear ones; then the other 72 components; then the other robots. New components, lab tools and programs get theirs with their rows, in steps 5 and 7 to 9 of the restructure. `links.shop` is filled on the way | no outline is left where a picture can be had, and each `none` says why | open |
@@ -382,6 +382,8 @@ PC.
 | 2026-12-24 | The ranking of the search is no longer exactly the old one, because "dog", "humanoid" and "cheap arm" found the wrong pages. Sections, types and kinds are results of their own, and `tools/site/related-words.yaml` holds words that mean the same. `tools/site/search_test.py` asks 30 questions; it needs Node, the build does not |
 | 2026-12-24 | Models share a card when they have the same picture, page, maker and kind. The card names the lowest price and the number of versions |
 | 2026-12-24 | The button is "Where to buy" only when the row's price is from the maker or a shop. Otherwise it says "Where the price is from" |
+| 2026-12-24 | The guides stand in three groups, which their own headers decide: Robots and components, Software and learning, Making, buying and selling (`tools/site/guide-groups.yaml`) |
+| 2026-12-24 | The four jobs of Build with AI borrow drawn pictures until each has one of a real result. `pictures/sections/<job>.webp` takes the place as soon as it exists |
 | 2026-12-24 | To look at again in W10: the Go2's silver-grey was set from memory, because Unitree's site refuses this address. Better photos are wanted for `adafruit-n20-encoder-4638`, `adafruit-standard-servo-1142`, `towerpro-sg92r` and `waveshare-ddsm115` |
 
 ## 10. Checks

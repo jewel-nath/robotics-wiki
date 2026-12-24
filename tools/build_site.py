@@ -17,6 +17,7 @@ brings the pictures of pictures/.
 from __future__ import annotations
 
 import argparse
+import ast
 import functools
 import hashlib
 import html
@@ -37,8 +38,8 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 import site_pictures
-from build_index import FIGURES, PRICES, folder_kinds, job_name, model_users, short_name, spec_value, specs_line, strings_in
-from common import ROOT, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, page_slug, read_text, rel, strip_frontmatter, utf8_output, write_text
+from build_index import FIGURES, PRICES, folder_kinds, headline, job_name, model_users, short_name, spec_value, specs_line, strings_in
+from common import KEBAB, ROOT, SKIP_DIRS, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, page_slug, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -91,6 +92,7 @@ ROBOTS_SHOWN = 8  # on the page of a component; the others are folded
 BANK_CARD = (85.6, 54)  # mm, what the true size of a component is drawn beside
 ABOUT_FOUND = 200  # letters of a page's summary in the search; the window shows one line of them
 COMMON_HEADING = 8  # a heading on more pages than this, such as "Traps", is no word to find a page by
+FILTER_FROM = 20  # entries of a list of text pages; a shorter one has no field to filter it
 PRICE_STEPS = 200  # of the slider over a list; the last one is "any price"
 # the words of `?category=` before the robots had types: old addresses of the list still work
 OLD_CATEGORIES = {
@@ -116,6 +118,10 @@ MONEY_HEAD = re.compile(r"\b(?:price|cost|usd)\b", re.I)
 DOLLARS = re.compile(rf"(?:about |~|≈)?(?P<sign>US\$|USD |\$)?(?P<amount>\d[\d,]*(?:\.\d+)?)(?: USD)?(?:,? {DATE})?")
 SOURCE_ENTRY = re.compile(r"^(\d+)\. (.*)$", re.M)
 SECTION_ROW = re.compile(r"^\| \[[^\]]+\]\((\S+)/README\.md\) \| (.+?) \| (.+?) \|$", re.M)  # in the README's table of sections
+FIRST_PARAGRAPH = re.compile(r"\s*<p>(.*?)</p>", re.S)
+TABLE = re.compile(r'<div class="table">.*?</table></div>\n?', re.S)
+WHEN = re.compile(r"(?<=\. )Use (?=when |before |after |for |to )")  # in the description of a skill: from here on it says when to use it
+TESTED = re.compile(r"\b[Rr]un on ((?:(?!\. )[^;])*?\d\.\d(?:(?!\. )[^;])*?)(?:;|\.(?:\s|$))")  # "Run on FreeCAD 1.1.4 and 26.3.0, Windows."
 GROUP_ROW = re.compile(r"^\| `([a-z0-9-]+)([/-])` \| (.+?) \|", re.M)  # a folder or a prefix of names, in the README of a section
 
 
@@ -135,6 +141,10 @@ class Page:
     def is_list(self) -> bool:
         """A README without a header is a list; with one it is a page, such as wiki/build-with-ai/pcb-design/README.md."""
         return posixpath.basename(self.path) == "README.md" and not self.data
+
+    @property
+    def is_skill(self) -> bool:
+        return posixpath.basename(self.path) == "SKILL.md"
 
     @property
     def address(self) -> str:
@@ -524,6 +534,12 @@ def links_of(data: dict, names: dict[str, str]) -> list[str]:
     return [f'<a href="{esc(link)}" rel="noopener">{name}</a>' for key, name in names.items() if (link := address_of(data, key))]
 
 
+def tested_with(page: Page) -> str:
+    """The programs that a skill was run with, when it says so before its first heading."""
+    match = TESTED.search(" ".join(plain(page.body.partition("\n## ")[0]).split()))
+    return esc(match[1]) if match else ""
+
+
 def facts(page: Page) -> str:
     """The header of a page as one strip that a person can read. What is empty stays out."""
     data, rows = page.data, []
@@ -535,9 +551,11 @@ def facts(page: Page) -> str:
     elif kind == "guide":
         rows.append(("Compares", counted(len(data["options"]), "option") if data.get("options") else ""))
     elif kind == "ai-design":
-        rows.append(("Compares", counted(data["ways"], "way")))
+        rows.append(("Compares", f"{counted(data['ways'], 'way')}, {counted(data['tools'], 'tool')}"))
     elif kind == "application":
         rows += [(name, str(dig(data, "counts", key) or "")) for name, key in (("Products", "products"), ("Open projects", "projects"), ("Ideas", "ideas"))]
+    elif page.is_skill:
+        rows.append(("Tested with", tested_with(page)))
     if kind == "robot":  # its licence and links stand in the head of its page
         rows += robot_facts(data)
     else:
@@ -553,13 +571,17 @@ def facts(page: Page) -> str:
     return f'<dl class="facts">{listed}</dl>' if listed else ""
 
 
-def contents(page: Page) -> str:
-    """The headings of a page. style.css shows the list beside the text where there is room, and closed above it where not."""
-    entries = [(slug, text) for level, slug, text in page.headings if level == 2]
+def contents(page: Page, entries: list[tuple[str, str]] | None = None) -> str:
+    """The headings of a page, or these. style.css shows the list beside the text where there is room, and closed above it where not."""
+    entries = entries or main_headings(page)
     if len(entries) < 3:
         return ""
     items = "".join(f'<li><a href="#{esc(slug)}">{esc(text)}</a></li>' for slug, text in entries)
     return f'<nav class="contents" aria-label="On this page"><details><summary>On this page</summary><ul>{items}</ul></details></nav>'
+
+
+def main_headings(page: Page) -> list[tuple[str, str]]:
+    return [(slug, text) for level, slug, text in page.headings if level == 2]
 
 
 # ---- the pages ----
@@ -600,7 +622,7 @@ def groups(section: str, pages: dict[str, Page]) -> list[Group]:
 
 
 def with_groups(body: str, found: list[Group]) -> str:
-    """The list of a section with a heading row for each group, which the panel under the bar leads to."""
+    """The table of a section with a heading row for each group."""
 
     def regroup(table: re.Match) -> str:
         rows = re.findall(r"<tr>.*?</tr>\n", table.group(2), re.S)
@@ -609,7 +631,7 @@ def with_groups(body: str, found: list[Group]) -> str:
             return table.group()
         columns = table.group(1).count("<th")
         return table.group(1) + "".join(
-            f'<tbody id="{group.anchor}">\n<tr class="group"><th colspan="{columns}" scope="rowgroup">{esc(group.name)}</th></tr>\n{"".join(parts[group.anchor])}</tbody>\n'
+            f'<tbody>\n<tr class="group"><th colspan="{columns}" scope="rowgroup">{esc(group.name)}</th></tr>\n{"".join(parts[group.anchor])}</tbody>\n'
             for group in found
         )
 
@@ -670,9 +692,10 @@ def panel(pages: dict[str, Page]) -> str:
 
 
 def picture_of(page: Page) -> str:
-    """The name of the page's picture in pictures/credits.yaml, or "" when it has none. A component's page takes that of its first model."""
+    """The name of the page's picture in pictures/credits.yaml, or "" when it has none. A component's page takes that of its first model,
+    and a job of Build with AI, until it has its own, the one that tiles.yaml names."""
     slug, kind = page_slug(ROOT / page.path), page.data.get("type")
-    names = {"robot": [f"robots/{slug}"], "tool": [f"programs/{slug}"], "ai-design": [f"sections/{slug}"]}.get(kind, [])
+    names = {"robot": [f"robots/{slug}"], "tool": [f"programs/{slug}"], "ai-design": [f"sections/{slug}", site_pictures.stands_for("jobs", slug)]}.get(kind, [])
     if kind == "part":
         names = [picture_key(row) for _, row in models_of(page)]
     return next((name for name in names if site_pictures.find(name)), "")
@@ -734,7 +757,8 @@ def crumbs(page: Page, pages: dict[str, Page]) -> str:
     steps = [step for step in page.folder.removeprefix(section).split("/") if step]
     links = []
     for depth in range(len(steps) + 1):
-        above = pages.get(posixpath.join(section, *steps[:depth], "README.md"))
+        folder = posixpath.join(section, *steps[:depth])
+        above = pages.get(f"{folder}/README.md") or pages.get(f"{folder}/SKILL.md")
         if above and above is not page:
             links.append(f'<a href="{relative(page.address, above.address)}">{esc(above.title if depth else name)}</a>')
     if page.data.get("type") == "robot":
@@ -743,19 +767,24 @@ def crumbs(page: Page, pages: dict[str, Page]) -> str:
     return f'<nav class="crumb" aria-label="Path">{" / ".join(links)}</nav>' if links else ""
 
 
-def article(page: Page, body: str, pages: dict[str, Page]) -> str:
-    """A page of text: its head with path, title and summary, then its facts, its contents and its text."""
-    before, end, text = body.partition("</h1>")
-    title = before + end
+def first_paragraph(text: str) -> tuple[str, str]:
+    """What stands in the first paragraph, with its links, and the text after it."""
+    first = FIRST_PARAGRAPH.match(text)
+    return (first.group(1), text[first.end() :]) if first else ("", text)
+
+
+def article(page: Page, body: str, pages: dict[str, Page], under: str = "", entries: list[tuple[str, str]] | None = None) -> str:
+    """A page of text: its head with path, title and summary, then its facts, its contents and its text. `under` stands in the head in place
+    of the summary, and `entries` are the contents when they are not the headings of the page's Markdown."""
+    title, end, text = body.partition("</h1>")
     lead = f'<p class="lead">{esc(page.summary)}</p>'
     if not (page.data.get("summary") or page.data.get("description")):  # the first paragraph is the summary: it moves up, with its links
-        first = re.match(r"\s*<p>(.*?)</p>", text, re.S)
-        lead = f'<p class="lead">{first.group(1)}</p>' if first else ""
-        text = text[first.end() :] if first else text
-    head = f'<header class="top">{crumbs(page, pages)}{title}{lead}</header>'
-    beside = "" if page.is_list else contents(page)
+        first, text = first_paragraph(text)
+        lead = f'<p class="lead">{first}</p>' if first else ""
+    head = f'<header class="top">{crumbs(page, pages)}{title}{end}{under or lead}</header>'
+    beside = contents(page, entries)
     wide = "" if beside else " wide"
-    return f'<article>{head}{"" if page.is_list else facts(page)}<div class="read{wide}">{beside}<div class="text">{text}</div></div></article>'
+    return f'<article>{head}{facts(page)}<div class="read{wide}">{beside}<div class="text">{text}</div></div></article>'
 
 
 def embedded(value) -> str:
@@ -792,12 +821,17 @@ def robot_name(robot: Page) -> str:
     return short_name(ROOT / robot.path, robot.data)
 
 
-def robot_card(robot: Page, root: str, in_sight: bool = False, in_list: bool = True, way: str = "") -> str:
-    """A robot in the list, or, without the box to compare, on the page of another robot or of a component. `way` leads to the robots' folder."""
+def robot_price(robot: Page) -> tuple[str, str]:
+    """The cost of a robot on a card, and which kind of cost it is."""
     cost = dict(robot.data.get("cost") or {})
     if not is_empty(cost.get("usd")):
         cost["usd"] = round(cost["usd"])  # the page of the robot has the cents
-    price, kind = re.fullmatch(r"(\S*) ?(.*)", cost_words(cost)).groups()
+    return re.fullmatch(r"(\S*) ?(.*)", cost_words(cost)).groups()
+
+
+def robot_card(robot: Page, root: str, in_sight: bool = False, in_list: bool = True, way: str = "") -> str:
+    """A robot in the list, or, without the box to compare, on the page of another robot or of a component. `way` leads to the robots' folder."""
+    price, kind = robot_price(robot)
     slug, name = page_slug(ROOT / robot.path), esc(robot_name(robot))
     picture = site_pictures.show(f"robots/{slug}", robot.data["types"][0], root, first=in_sight)
     maker = esc(in_short(str(robot.data.get("maker") or "")))
@@ -919,9 +953,9 @@ def licence_line(licence) -> str:
     return "Licence: " + esc(next(iter(parts.values())) if same else ", ".join(f"{'documents' if what == 'docs' else what} {value}" for what, value in parts.items()))
 
 
-def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "") -> str:
+def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "") -> str:
     """The page of a robot or a component: its head with the picture and the ways to its maker, the facts, the text, and what to look at next.
-    `kind` is the type or the folder whose outline stands there when there is no picture."""
+    `kind` is the type or the folder whose outline stands there when there is no picture, and `lead` stands in place of the summary."""
     title, end, text = body.partition("</h1>")
     ways = "".join(f'<a class="{look}" href="{esc(address)}" rel="noopener">{words}</a>' for address, words, look in buttons if address)
     issue = esc(new_issue(page))
@@ -932,7 +966,7 @@ def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind
         long=" long" if len(page.headings[0][2]) > LONG_TITLE else "",
         crumbs=crumbs(page, pages),
         title=title + end,
-        summary=esc(page.summary),
+        summary=esc(lead or page.summary),
         maker=f'<div class="maker">{f"<p>By {esc(by)}</p>" if by else ""}{f"<p>{ways}</p>" if ways else ""}</div>' if by or ways else "",
         links="".join(f"<p>{line}</p>" for line in links if line),
         picture=site_pictures.show(picture, kind, root_of(page), alt=page.title if site_pictures.find(picture) else "", first=True, main=True),
@@ -1209,6 +1243,8 @@ def with_thumbs(text: str, page: Page) -> str:
         return f'<tr id="{row["id"]}">\n<td><span class="model">{thumb(row, folder, page)}<span>{match[1]}</span></span></td>'
 
     text = re.sub(r"<tr>\n<td>(.*?)</td>", mark, text)
+    for _, row in models_of(page):  # a page named like its model: the id belongs to the row
+        text = text.replace(f'<h1 id="{row["id"]}">', "<h1>")
     if left:
         raise SystemExit(f"{page.path}: no table row for {', '.join(left)}")
     return text
@@ -1256,6 +1292,290 @@ def component_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     ends = row_of_cards(f"{counted(len(robots), 'robot')} that use{'s' if len(robots) == 1 else ''} it", cards, "used-by", f"Show {len(robots) - ROBOTS_SHOWN} more") if robots else ""
     ends += row_of_cards(title, [component_card(product, page, pages, in_list=False) for product in others]) if others else ""
     return thing_page(page, with_thumbs(body, page), pages, picture_key(row), folder, by, buttons, [], credit, ends, "Is this your product?", true_size(row))
+
+
+# ---- the lists of text pages ----
+
+
+def listed_pages(section: str, pages: dict[str, Page]) -> list[Page]:
+    """The pages that the list of a section names: of a skill only its SKILL.md."""
+    own = [page for path, page in pages.items() if path.startswith(f"{section}/") and not page.is_list and (section != "skills" or page.is_skill)]
+    return sorted(own, key=lambda page: page.title.lower())
+
+
+def one_line(page: Page) -> str:
+    """What the list says of a page: the question of a guide, the first words of a skill's description, else the start of the summary."""
+    if page.is_skill:
+        return plain(headline(page.data["description"]))
+    return str(page.data.get("question") or in_short(plain(str(page.data.get("scope") or page.summary))))
+
+
+def by_group(section: str, own: list[Page], pages: dict[str, Page]) -> list[tuple[str, str, list[Page]]]:
+    """The entries of a list in groups: (anchor, name, pages). They are those of the section's README, or of guide-groups.yaml. A section
+    without groups is one group without a name."""
+    if section == "wiki/guides":
+        chosen = load_yaml(LOOK / "guide-groups.yaml")
+        places = {page.path: guide_group(page, chosen, pages) for page in own}
+        parts = [(group["id"], group["name"], [page for page in own if places[page.path] == group["id"]]) for group in chosen]
+    else:
+        parts = [(group.anchor, group.name, [page for page in own if page.path.startswith(f"{section}/{group.start}")]) for group in groups(section, pages)]
+        if not parts:
+            return [("all", "", own)]
+    if sum(len(part) for _, _, part in parts) != len(own):
+        raise SystemExit(f"{section}/README.md: its table of groups leaves out a page")
+    return [part for part in parts if part[2]]
+
+
+def guide_group(page: Page, chosen: list[dict], pages: dict[str, Page]) -> str:
+    where = Counter(found.page.section[0] for option in page.data.get("options") or [] if (found := option_of(option, pages)))
+    for group in chosen:
+        sections = group.get("options_in") or []
+        if where and 2 * sum(where[section] for section in sections) > where.total():
+            return group["id"]
+        if not where and set(group.get("tags") or []) & set(page.data.get("tags") or []):
+            return group["id"]
+    return chosen[-1]["id"]
+
+
+def entry_picture(page: Page, pages: dict[str, Page]) -> str:
+    """The name of the small picture of an entry: its own, or for a guide that of the first option that has one."""
+    options = [found for option in page.data.get("options") or [] if (found := option_of(option, pages))]
+    return picture_of(page) or next((found.picture for found in options if site_pictures.find(found.picture)), "")
+
+
+def entry(page: Page, base: Page, picture: str) -> str:
+    words = [fixed_words("tags")[tag]["name"] for tag in page.data.get("tags") or [] if tag in fixed_words("tags")] + (page.data.get("keywords") or [])
+    shown = site_pictures.show(picture, "", root_of(base), copy="small") if picture else ""
+    return f'<li data-words="{esc(" ".join(map(str, words)))}">{shown}<div><a href="{relative(base.address, page.address)}">{esc(page.title)}</a><p>{esc(one_line(page))}</p></div></li>'
+
+
+def names_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
+    """The list of a section of text pages: name and one line in two columns, by group. The table of the Markdown is the second view, and
+    names.js filters both."""
+    section = page.folder
+    own = listed_pages(section, pages)
+    title, end, text = with_groups(body, groups(section, pages)).partition("</h1>")
+    lead, text = first_paragraph(text)
+    table = next((found[0] for found in TABLE.finditer(text) if all(f'<td><a href="{relative(page.address, one.address)}">' in found[0] for one in own)), "")
+    before, _, after = text.partition(table) if table else (text, "", "")
+    before = re.sub(r"(<h2[^>]*>)[^<]*(</h2>\s*(?:<p>(?:(?!</p>).)*</p>\s*)?)$", r"\1How to read this list\2", before, flags=re.S)  # it stood over the table
+    rest = (before + after).strip()
+
+    parts = by_group(section, own, pages)
+    blocks = []
+    for anchor, name, here in parts:
+        pictures = {one.path: entry_picture(one, pages) for one in here}
+        shown = " with-pictures" if 2 * sum(map(bool, pictures.values())) >= len(here) else ""
+        items = "\n".join(entry(one, page, pictures[one.path] if shown else "") for one in here)
+        heading = f"<h2>{esc(name)}</h2>" if name else '<h2 class="unseen">All of them</h2>'
+        blocks.append(f'<section id="{anchor}">{heading}\n<ul class="lines{shown}">\n{items}\n</ul></section>')
+
+    noun = {"wiki/guides": "guide", "skills": "skill", "wiki/applications": "area"}.get(section, "page")
+    field = '<label class="word">Filter by a word <input type="search" name="find" autocomplete="off" spellcheck="false"></label>\n' if len(own) >= FILTER_FROM else ""
+    size = counted(len(own), noun)
+    filters = (
+        f'<form class="filters" aria-label="Filter the list"><div class="found">{field}<p role="status" data-all="{size}">{size}</p>\n'
+        '<div class="views" role="group" aria-label="Show as"><button type="button" data-view="list" aria-pressed="true">List</button>'
+        '<button type="button" data-view="table" aria-pressed="false">Table</button></div></div></form>'
+    )
+    links = "".join(f'<a href="#{anchor}">{esc(name)} <b>{len(here)}</b></a>' for anchor, name, here in parts)
+    return template("names.html").substitute(
+        crumbs=crumbs(page, pages),
+        title=title + end,
+        lead=f'<p class="lead">{lead}</p>',
+        jump=f'<nav class="jump" aria-label="Groups of this list">{links}</nav>' if len(parts) > 2 else "",
+        filters=filters if table else "",
+        to_table='<p class="to-table"><a href="#table">The same list as a table, with all its columns</a></p>' if table else "",
+        groups="\n".join(blocks),
+        none='<div class="none" hidden><p>No entry has these words.</p><button type="button" class="do">Show all again</button></div>' if table else "",
+        table=f'<section class="in-table wide" id="table" aria-label="The list as a table">{table}</section>' if table else "",
+        rest=f'<div class="read wide"><div class="text">{rest}</div></div>' if rest else "",
+        scripts=f'<script src="{root_of(page)}names.js?{versions["names.js"]}" defer></script>' if table else "",
+    )
+
+
+def sections_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """All sections: a tile for each, then the text of the Markdown."""
+    about = {folder: (holds, find) for folder, holds, find in SECTION_ROW.findall(pages["README.md"].body)}
+    pictures = site_pictures.tiles()["sections"]
+    tiles = "\n".join(
+        f'<li>{site_pictures.show(pictures.get(folder, ""), folder, root_of(page), copy="medium", first=True)}'
+        f'<h2><a href="{relative(page.address, folder + "/index.html")}">{name}</a></h2>\n'
+        f"<p>{esc(sentence_case(plain(about[folder][1])))}</p>\n<p><b>{esc(about[folder][0])}</b></p></li>"
+        for folder, name, _ in SECTIONS
+        if folder in about and f"{folder}/README.md" in pages
+    )
+    title, end, text = body.partition("</h1>")
+    lead, text = first_paragraph(text)
+    return (
+        f'<header class="top">{title}{end}<p class="lead">{lead}</p></header>\n<ul class="folders">\n{tiles}\n</ul>\n'
+        f'<div class="read wide"><div class="text">{text}</div></div>'
+    )
+
+
+# ---- guides ----
+
+
+@dataclass
+class Option:
+    """Something that a guide compares and that has a page here."""
+
+    page: Page
+    name: str
+    price: str  # its HTML
+    picture: str  # its name in pictures/credits.yaml
+    kind: str  # whose outline stands there without a picture
+
+
+def option_of(option: str, pages: dict[str, Page]) -> Option | None:
+    """What a word in the `options` of a guide names: a page by its slug, or a model by its id or its maker and name."""
+    page = by_slug(option, pages)
+    if page and page.data["type"] == "robot":
+        price, kind = robot_price(page)
+        return Option(page, robot_name(page), f"<b>{esc(price)}</b> {esc(kind)}" if price else "no public price", f"robots/{option}", page.data["types"][0])
+    if page and page.data["type"] == "part":
+        models = [row for _, row in models_of(page)]
+        main = [row for row in models if row["kind"] == as_list(page.data["kind"])[0]]  # without the parts that belong to it
+        named = [row for row in main if row["model"].startswith(page.title)]  # a Pi Zero is no Raspberry Pi 5
+        price = price_range(named or main) or price_range(models)
+        return Option(page, page.title, f"<b>{price}</b>" if price else "no price yet", picture_of(page), posixpath.basename(page.folder))
+    if page:
+        return Option(page, page.title, esc(page.data.get("kind") or ""), picture_of(page), "")
+    for folder, row in model_rows():
+        if row.get("page") and option.lower() in (row["id"], f"{maker_name(row)} {row['model']}".lower()):
+            price = price_range([row])
+            return Option(by_slug(row["page"], pages), row["model"], f"<b>{price}</b>" if price else "no price yet", picture_key(row), folder.name)
+    return None
+
+
+def by_slug(slug: str, pages: dict[str, Page]) -> Page | None:
+    return next((page for path, page in pages.items() if page.data.get("type") in ("robot", "part", "tool") and page_slug(ROOT / path) == slug), None)
+
+
+def options_compared(page: Page, pages: dict[str, Page]) -> str:
+    """The options of a guide that have a page here as small cards, or "". Programs have no picture yet and stand in a row of their own."""
+    named = {str(option): option_of(str(option), pages) for option in page.data.get("options") or []}
+    found = [option for option in named.values() if option]
+    if not found:
+        return ""
+
+    def card(option: Option) -> str:
+        shown = site_pictures.show(option.picture, option.kind, root_of(page), copy="medium") if option.kind or option.picture else ""
+        return f'<li>{shown}<a href="{relative(page.address, option.page.address)}">{esc(option.name)}</a><span>{option.price}</span></li>'
+
+    things = [option for option in found if option.kind or option.picture]
+    programs = [option for option in found if option not in things]
+    rows = [f'<ul class="options{look}">\n{"\n".join(map(card, part))}\n</ul>' for look, part in (("", things), (" plain", programs)) if part]
+    others = [option.replace("-", " ") if KEBAB.fullmatch(option) else option for option, own in named.items() if not own]
+    also = f'<p>Also compared, without a page here: {esc(", ".join(others))}.</p>' if others else ""
+    return f'<h2 id="options">What it compares</h2>\n{"\n".join(rows)}\n{also}\n'
+
+
+def guide_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """A guide: its short answer first, then the options it compares, then the rest of its text."""
+    title, end, text = body.partition("</h1>")
+    entries = main_headings(page)
+    heads = [match.start() for match in re.finditer(r'(?:<section class="traps">\s*)?<h2 ', text)]
+    answer, place = "", heads[0]
+    if entries[0][0] == "short-answer":
+        place = heads[1]
+    else:
+        answer = f'<h2 id="short-answer">Short answer</h2>\n<p>{esc(page.data["recommendation"])}</p>\n'
+        entries.insert(0, ("short-answer", "Short answer"))
+    if options := options_compared(page, pages):
+        entries.insert(1, ("options", "What it compares"))
+    return article(page, title + end + text[:place] + answer + options + text[place:], pages, entries=entries)
+
+
+# ---- skills ----
+
+
+def parts_of_description(description: str) -> tuple[str, str, str]:
+    """What a skill is for, what it covers, and when to use it, from the text that its agent reads."""
+    text = " ".join(description.replace("`", "").split())
+    when = WHEN.search(text)
+    what = text[: when.start()].strip() if when else text
+    for match in re.finditer(r" - |: |; |\. ", what):
+        before = what[: match.start()]
+        if before.count("(") == before.count(")"):
+            return before, what[match.end() :], text[when.end() :] if when else ""
+    return what.rstrip("."), "", text[when.end() :] if when else ""
+
+
+def skill_files(page: Page) -> list[tuple[str, str, str]]:
+    """The other files of a skill: (its path in the folder, its place, what it is)."""
+    folder = ROOT / page.folder
+    files = sorted(path for path in folder.rglob("*") if path.is_file() and path != ROOT / page.path and not SKIP_DIRS & set(path.parts))
+    return [(path.relative_to(folder).as_posix(), rel(path), first_line(path)) for path in files]
+
+
+def first_line(path) -> str:
+    """The title of a Markdown file, or the first sentence of what a Python script says of itself."""
+    if path.suffix == ".md":
+        heading = re.search(r"^# (.+)$", read_text(path), re.M)
+        return plain(heading[1]) if heading else ""
+    if path.suffix == ".py":
+        text = " ".join((ast.get_docstring(ast.parse(read_text(path))) or "").partition("\n\n")[0].split())
+        return re.split(r"(?<=[a-z0-9)`])\.(?= [A-Z])", text, maxsplit=1)[0].rstrip(".")
+    return ""
+
+
+def skill_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """A skill: what it is for and when to use it in the head, then its text, and at the end its other files."""
+    purpose, covers, when = parts_of_description(str(page.data["description"]))
+    rows = [("Use it", esc(when)), ("It covers", esc(covers)), ("Its name", f"<code>{esc(page.title)}</code>")]
+    brief = "".join(f"<div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows if value)
+    install = relative(page.address, ABOUT) + "#use-it"
+    under = f'<p class="lead">{esc(purpose)}.</p><dl class="brief">{brief}</dl><p class="maker"><a class="do" href="{install}">Install the skills</a></p>'
+    entries, files = main_headings(page), skill_files(page)
+    if files:
+        items = "\n".join(
+            f'<li><a href="{html_link(page, name, pages)}">{esc(name)}</a>{f"<p>{esc(about)}</p>" if about else ""}</li>' for name, _, about in files
+        )
+        body += f'<h2 id="files">Its other files</h2>\n<ul class="files">\n{items}\n</ul>\n'
+        entries.append(("files", "Its other files"))
+    return article(page, body, pages, under, entries)
+
+
+# ---- Build with AI ----
+
+
+def job_pages(pages: dict[str, Page]) -> list[Page]:
+    return [page for page in pages.values() if page.data.get("type") == "ai-design"]
+
+
+def job_picture(job: Page, root: str) -> str:
+    return site_pictures.show(picture_of(job), "", root, first=True)
+
+
+def jobs_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """Build with AI: each job as a wide tile with everything that the table of the Markdown holds, then the text."""
+    tiles = []
+    for job in job_pages(pages):
+        name, _ = EVIDENCE[job.data["evidence"]]
+        tiles.append(
+            f'<li>{job_picture(job, root_of(page))}<h2><a href="{relative(page.address, job.address)}">{esc(job_name(ROOT / job.path))}</a></h2>\n'
+            f"<p>{esc(job.data['answer'])}</p>\n<p><b>{counted(job.data['ways'], 'way')} and {counted(job.data['tools'], 'tool')} compared</b></p>\n"
+            f'<p><span class="sure {job.data["evidence"]}"></span>{name}, checked on <span class="whole">{job.checked}</span></p></li>'
+        )
+    title, end, text = body.partition("</h1>")
+    lead, text = first_paragraph(text)
+    return (
+        f'<header class="top">{title}{end}<p class="lead">{lead}</p></header>\n<ul class="folders jobs">\n{"\n".join(tiles)}\n</ul>\n'
+        f'<div class="read wide"><div class="text">{TABLE.sub("", text, count=1)}</div></div>'
+    )
+
+
+def job_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """A job of Build with AI: its picture and its short answer in the head, and the other jobs at the end."""
+    cards = [
+        f'<li class="card">{job_picture(job, root_of(page))}<div class="say"><h3><a href="{relative(page.address, job.address)}">{esc(job_name(ROOT / job.path))}</a></h3>\n'
+        f'<p class="about">{esc(job.data["answer"])}</p></div></li>'
+        for job in job_pages(pages)
+        if job is not page
+    ]
+    picture = picture_of(page)
+    return thing_page(page, body, pages, picture, "", "", [], [esc(page.summary)], site_pictures.credit_line(picture), row_of_cards("The other jobs", cards), "Is something wrong or missing?", lead=page.data["answer"])
 
 
 # ---- the front page ----
@@ -1615,7 +1935,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
         shutil.rmtree(SITE)
     pages = load_pages()
     versions = {FONT: version((LOOK / FONT).read_bytes()), site_pictures.GENERAL: site_pictures.write_pictures(SITE)}
-    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "search.js", "list.css", "listing.js", "robots.js", "components.js", "home.css", "home.js")}
+    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "search.js", "list.css", "listing.js", "robots.js", "components.js", "names.js", "home.css", "home.js")}
     looks["panel.html"] = panel(pages)
     md = markdown()
     bodies = {page.address: render(md, page, pages) for page in pages.values() if page.address != "index.html"}  # it also finds the headings
@@ -1637,14 +1957,27 @@ def build() -> tuple[dict[str, Page], list[str]]:
                 main = robot_page(page, body, pages)
             elif page.data.get("type") == "part":
                 main = component_page(page, body, pages)
+            elif page.data.get("type") == "guide":
+                main = guide_page(page, body, pages)
+            elif page.data.get("type") == "ai-design":
+                main = job_page(page, body, pages)
+            elif page.is_skill:
+                main = skill_page(page, body, pages)
+            elif page.path == "wiki/README.md":
+                main = sections_page(page, body, pages)
+            elif page.path == "wiki/build-with-ai/README.md":
+                main = jobs_page(page, body, pages)
+            elif page.is_list:
+                main = names_page(page, body, pages, versions)
             else:
-                main = article(page, with_groups(body, groups(page.folder, pages)) if page.is_list else body, pages)
-            text = whole_page(page, main, pages, versions, f"{page.title} | Robotics Wiki", "list.css" if is_folder or page.path in ("wiki/robots/README.md", "wiki/components/README.md") else "")
+                main = article(page, body, pages)
+            text = whole_page(page, main, pages, versions, f"{page.title} | Robotics Wiki", "list.css" if page.is_list else "")
         write_text(SITE / page.address, text)
         write_text(SITE / page.path, markdown_copy(page, pages))
     missing = Page("404.md", {"name": "This page is not here"}, "")
+    outline = site_pictures.show("", "robot-arm", root="", first=True)
     sections = "".join(f"<li>{link}</li>" for link in section_links(missing, pages, only_bar=False))
-    text = whole_page(missing, template("404.html").substitute(sections=sections), pages, versions, "Not found | Robotics Wiki")
+    text = whole_page(missing, template("404.html").substitute(sections=sections, outline=outline), pages, versions, "Not found | Robotics Wiki")
     write_text(SITE / "404.html", re.sub(r'(href|src|data-root)="(?!https?:|#|/)', rf'\1="{SITE_URL}', text))
     for name, text in looks.items():
         write_text(SITE / name, text)

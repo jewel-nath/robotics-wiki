@@ -32,3 +32,11 @@ sections:
   wiki/guides: sections/lidar
   skills: sections/printer
   wiki/applications: robots/mabel
+
+# What stands for a job of Build with AI until a picture of a real result is there: that one is pictures/sections/<job>.webp, and it is shown
+# as soon as it exists.
+jobs:
+  2d-drawing: sections/lidar
+  3d-cad: sections/printer
+  pcb-design: sections/board
+  simulation: sections/meter

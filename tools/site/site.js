@@ -1,6 +1,6 @@
 // Every page works without this script. It adds the panel under the bar, the search window, the sources on hover, the mark in the contents, the copy buttons
 // and the bars behind prices. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
-// filters have listing.js, with robots.js or components.js.
+// filters have listing.js, with robots.js or components.js, and the lists of text pages names.js.
 const root = document.body.dataset.root;
 
 function make(tag, properties = {}, ...children) {
@@ -175,7 +175,7 @@ function search() {
   };
 
   for (const reach of ["pointerenter", "focus"]) button.addEventListener(reach, load);
-  button.addEventListener("click", open);
+  for (const one of document.querySelectorAll(".search, .ask-search")) one.addEventListener("click", open);
   input.addEventListener("input", () => draw || begin());
   box.addEventListener("submit", (event) => event.preventDefault());
   box.addEventListener("click", (event) => {

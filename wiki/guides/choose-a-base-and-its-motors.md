@@ -36,8 +36,8 @@ a shelf without shuffling. The one published test found 9 of 10 successes for su
 | Kind | Good | Bad | Robots |
 |---|---|---|---|
 | Two driven wheels, casters | cheap, strong, good odometry | cannot slide sideways | [TurtleBot3](../robots/turtlebot3.md), [AhaRobot](../robots/aharobot.md), [OpenAMRobot](../robots/openamrobot.md) |
-| Three or four omni wheels | sideways for little money | bumpy, slips, weak on carpet | [LeKiwi](../robots/lekiwi.md), [AlohaMini](../robots/alohamini.md) |
-| Four mecanum wheels | sideways, easy to buy | needs a flat floor with all four wheels on it; loses its way | [KUKA youBot](../robots/kuka-youbot.md), [OHHO OmniBot](../robots/ohho-omnibot.md) |
+| Three or four [omni wheels](../components/mechanical/wheel-caster.md) | sideways for little money | bumpy, slips, weak on carpet | [LeKiwi](../robots/lekiwi.md), [AlohaMini](../robots/alohamini.md) |
+| Four [mecanum wheels](../components/mechanical/wheel-caster.md) | sideways, easy to buy | needs a flat floor with all four wheels on it; loses its way | [KUKA youBot](../robots/kuka-youbot.md), [OHHO OmniBot](../robots/ohho-omnibot.md) |
 | Swerve modules | sideways on rubber tyres, strong | two motors a wheel, dear | [MABEL](../robots/mabel.md), [YOR](../robots/yor.md) |
 | Tracks | climbs small things | scrubs the floor when it turns | [MOSS](../robots/moss.md) |
 
@@ -69,6 +69,8 @@ to read from it:
 - **Speed is easy.** 0.5 to 1 m/s is plenty indoors, and a robot with an arm out must go slower.
 
 ## Casters
+
+Models: [Wheels and casters](../components/mechanical/wheel-caster.md).
 
 - **Load:** divide the robot's mass by three, not four. On an uneven floor one caster hangs in the air [2].
 - **Wheel size:** at least three times the height of the step it crosses [2]. A 50 mm caster manages about 15 mm.

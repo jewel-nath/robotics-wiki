@@ -39,7 +39,7 @@ Two generations exist. The buildable one is the tracked v1 (releases 1.0.0 to 1.
 | Motors | 2x Pololu micro metal gearmotor, 6 V, 150 RPM | [4] |
 | Motor driver | Adafruit DC Motor + Stepper FeatherWing, on I2C | [4][7] |
 | Compute | NVIDIA Jetson Nano developer kit, 2 GB or 4 GB | [4] |
-| Displays | 2x 128 x 64 px I2C OLED | [4][6] |
+| Displays | 2x 128 x 64 px I2C [OLED](../components/displays-audio/screen.md) | [4][6] |
 | Camera | Raspberry Pi Camera v2 or Waveshare IMX219-160; ZED mini or RealSense D435i heads | [4] |
 | Power | USB power bank; the holder fits packs up to 66 x 94 x 24 mm since v1.1.0 | [2][4] |
 | Printed parts | 14 pieces from 10 files, about 15 h in total (maker's figure) | [5] |

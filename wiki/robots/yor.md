@@ -48,7 +48,7 @@ originals before you design around one.
 
 ## How it works
 
-The swerve modules sit at the corners of an aluminium extrusion frame, for the widest support, with the
+The swerve modules sit at the corners of an aluminium [extrusion](../components/mechanical/frame-fastener.md) frame, for the widest support, with the
 battery, power parts and computer low in the middle [1]. The paper's module centres are 304 x 212 mm apart
 (computed from its half-spacings), but the code uses 0.170 and 0.1225 m [1][5]: measure your frame and set
 the code to match. The code drives all eight motors through SPARK Flex controllers over CAN and leaves

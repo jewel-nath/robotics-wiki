@@ -43,7 +43,7 @@ licence text of its own and GitHub reports none [1]. Ask the author before copyi
 | Payload per arm | 231 g at full reach if the shoulder servo runs at stall; nothing at half of stall | computed by the maker | [2] |
 | Computer, cameras | Jetson Orin Nano 8 GB; RealSense D455 on the tower, a 1280 x 720 camera on each wrist | built | [5] |
 | Battery | Hilti power-tool pack, 21.6 V, 194.4 Wh, 1.33 kg; about 3 h at 60 W (estimate) | on hand | [6] |
-| Base | Two driven front wheels of 100 mm, 340 mm apart, and a swivel caster 360 mm behind them | design | [2] |
+| Base | Two driven front wheels of 100 mm, 340 mm apart, and a [swivel caster](../components/mechanical/wheel-caster.md) 360 mm behind them | design | [2] |
 | Drive motors | 2 LK-TECH MF5010, direct drive, 0.26 N·m rated; together 10.4 N of thrust, or 1.42 m/s² loaded | on hand; thrust computed | [2] |
 | Mass, size | 6.30 kg empty, 3.0 kg of it assumed; 448 x 365 mm and about 1.0 m tall | design | [2] |
 

@@ -41,7 +41,7 @@ actuator CAD to RL walking policy, for about USD 4,350 in parts, and its actuato
 | Actuator stiffness, backlash | About 319 N·m/rad; maximum backlash 0.0229 rad over six new 6512 units | 2 |
 | Arm repeatability | 3.433 mm standard deviation over 100 reaches, on a 5-joint test arm | 2 |
 | Compute | Intel N95 mini PC (the docs name a Beelink unit), Ubuntu 22.04 | 2, 10 |
-| Buses | Four 1 Mbps CAN 2.0 buses, one per limb, through USB-CAN adapters; 250 Hz to actuators and IMU | 2 |
+| Buses | Four 1 Mbps CAN 2.0 buses, one per limb, through [USB-CAN adapters](../components/communication/can.md); 250 Hz to actuators and IMU | 2 |
 | IMU | BNO085, read over USB through an Arduino | 2 |
 | Battery | 6S 4000 mAh LiPo, about 30 minutes; tethered power also supported | 2 |
 | Locomotion policy | MLP running onboard at 25 Hz | 2 |

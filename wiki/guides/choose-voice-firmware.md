@@ -13,7 +13,7 @@ last_verified: 2026-12-24
 
 # Choose the firmware for a talking device
 
-For builders of a small robot, toy or gadget with a microphone, a speaker and an ESP32. The boards are in
+For builders of a small robot, toy or gadget with a [microphone, a speaker](../components/displays-audio/microphone-speaker.md) and an ESP32. The boards are in
 [Choose a desk pet board and parts](choose-a-desk-pet-board-and-parts.md). For motors and sensors under ROS 2 read
 [Choose an MCU and firmware stack](choose-an-mcu-and-firmware-stack.md) instead.
 

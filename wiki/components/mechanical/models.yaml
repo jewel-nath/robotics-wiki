@@ -1,0 +1,361 @@
+# Wheels, bearings, frames and fasteners, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the
+# kinds and the keys of `specs`. After a change run tools/build_index.py: it writes these rows into the pages and into this folder's
+# README.md. A wheel with a motor inside is a `hub-motor`, and a motor with its gearbox a `gear-motor`, both in motors/.
+
+# ---- wheels that also roll sideways ----
+
+- id: gobilda-mecanum-96mm
+  maker: gobilda
+  model: Mecanum wheel set, 96 mm (3213-3606-0002)
+  kind: wheel
+  does: Four wheels that move a base in every direction on a smooth floor
+  specs: {wheel_diameter_mm: 96, mass_g: 207}
+  interfaces: []
+  price: {usd: 169.99, as_of: 2026-12-25, url: "https://www.gobilda.com/96mm-mecanum-wheel-set-70a-durometer-bearing-supported-rollers/", at: maker}
+  docs: "https://www.gobilda.com/96mm-mecanum-wheel-set-70a-durometer-bearing-supported-rollers/"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: The price is for all four, the mass for one. The rollers turn in ball bearings
+
+- id: gobilda-omni-96mm
+  maker: gobilda
+  model: Omni wheel, 96 mm (3624-0014-0096)
+  kind: wheel
+  does: One wheel with two rows of rubber rollers, for a base with three or four of them
+  specs: {wheel_diameter_mm: 96, bore_mm: 14, mass_g: 119}
+  interfaces: []
+  price: {usd: 21.99, as_of: 2026-12-25, url: "https://www.gobilda.com/96mm-omni-wheel-14mm-bore-50a-durometer/", at: maker}
+  docs: "https://www.gobilda.com/96mm-omni-wheel-14mm-bore-50a-durometer/"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: Screws to goBILDA's hubs on its 16 or 32 mm pattern. Rollers of 50 Shore A
+
+- id: vex-omni-4in-276-8107
+  maker: vex
+  model: 4" omni-directional wheel (276-8107)
+  kind: wheel
+  does: The kind of wheel that LeKiwi's parts list takes from VEX
+  specs: {wheel_diameter_mm: 101.6, mass_g: 105}
+  interfaces: []
+  price:
+  docs: "https://www.vexrobotics.com/wheels.html"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: Sold in pairs. The shop showed only Hong Kong dollars, HK$255 for two. Made for VEX's square shafts, so another motor needs a printed hub
+
+- id: nexus-robot-omni-14049
+  maker: nexus-robot
+  model: 100 mm omni wheel (14049)
+  kind: wheel
+  does: The wheel of LeKiwi's parts list for Europe
+  specs: {wheel_diameter_mm: 100, load_kg: 20, mass_g: 290, size_mm: "Ø100 x 16"}
+  interfaces: []
+  price: {usd: 23.69, as_of: 2026-12-25, url: "https://www.robotshop.com/products/100mm-omnidirectional-wheel-brass-bearing-rollers", at: distributor}
+  docs: "https://www.robotshop.com/products/100mm-omnidirectional-wheel-brass-bearing-rollers"
+  figures_from: seller
+  checked: 2026-12-25
+  page: wheel-caster
+  note: 18 rubber rollers on brass tubes. The hub for your shaft is sold apart. The price has the US customs duty in it
+
+# ---- wheels that grip ----
+
+- id: gobilda-hogback-96mm
+  maker: gobilda
+  model: Hogback wheel, 96 mm (3626-0014-0096)
+  kind: wheel
+  does: A driven wheel with a slight crown, which scrubs less when the robot turns on the spot
+  specs: {wheel_diameter_mm: 96, mass_g: 82}
+  interfaces: []
+  price: {usd: 9.99, as_of: 2026-12-25, url: "https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/", at: maker}
+  docs: "https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: Silicone rubber of 50 Shore A. Needs a hub for your shaft
+
+- id: pololu-wheel-90x10-1439
+  maker: pololu
+  model: Wheel 90×10 mm, pair (1439)
+  kind: wheel
+  does: Pushes straight onto the shaft of a small gear motor
+  specs: {wheel_diameter_mm: 90, bore_mm: 3, mass_g: 23, size_mm: "Ø90 x 10"}
+  interfaces: []
+  price: {usd: 9.49, as_of: 2026-12-25, url: "https://www.pololu.com/product/1439", at: maker}
+  docs: "https://www.pololu.com/product/1439/specs"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: The price is for two. The hole has a D shape. A hub screws on for thicker shafts
+
+- id: sds-colson-4in
+  maker: sds
+  model: Colson wheel, 4 in (am-5171)
+  kind: wheel
+  does: The hard-wearing wheel of swerve modules, as on CMU's Pixel
+  specs: {wheel_diameter_mm: 100, size_mm: "Ø100 x 38"}
+  interfaces: []
+  price: {usd: 18, as_of: 2026-12-25, url: "https://andymark.com/products/sds-colson-wheel", at: distributor}
+  docs: "https://andymark.com/products/sds-colson-wheel"
+  figures_from: seller
+  checked: 2026-12-25
+  page: wheel-caster
+  note: Made to fit SDS MK4 and MK4i modules. The price is for the wheel alone; with a hub or a gear it costs more. 38 mm is 1.5 in
+
+# ---- casters ----
+
+- id: pololu-ball-caster-955
+  maker: pololu
+  model: Ball caster, 3/4" metal (955)
+  kind: caster
+  does: The third foot of a small robot with two driven wheels
+  specs: {wheel_diameter_mm: 19, mass_g: 30}
+  interfaces: []
+  price: {usd: 4.49, as_of: 2026-12-25, url: "https://www.pololu.com/product/955", at: maker}
+  docs: "https://www.pololu.com/product/955"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: 20 to 28 mm high, with its spacers. The diameter is that of the ball
+
+- id: pololu-ball-caster-2691
+  maker: pololu
+  model: Ball caster, 1" plastic (2691)
+  kind: caster
+  does: A larger, lighter ball on three rollers
+  specs: {wheel_diameter_mm: 25.4, mass_g: 16.5}
+  interfaces: []
+  price: {usd: 5.95, as_of: 2026-12-25, url: "https://www.pololu.com/product/2691", at: maker}
+  docs: "https://www.pololu.com/product/2691"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: 29 mm high. The diameter is that of the ball
+
+- id: gobilda-swivel-caster
+  maker: gobilda
+  model: Swivel caster, M8 stud (3621-0001-0001)
+  kind: caster
+  does: A turning wheel for a base that is too heavy for a ball
+  specs: {mass_g: 105}
+  interfaces: []
+  price: {usd: 7.99, as_of: 2026-12-25, url: "https://www.gobilda.com/swivel-caster-wheel-m8-x-1-25mm-male-stud/", at: maker}
+  docs: "https://www.gobilda.com/swivel-caster-wheel-m8-x-1-25mm-male-stud/"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: Polyurethane on a ball-bearing swivel. The page names neither its load nor its height
+
+# ---- gearboxes ----
+
+- id: stepperonline-mg17-g5
+  maker: stepperonline
+  model: MG17-G5
+  kind: gearbox
+  does: Makes a NEMA 17 stepper motor five times stronger and slower, for a joint of a printed arm
+  specs: {peak_torque_nm: 9, gear_ratio: 5, bore_mm: 5, mass_g: 310, size_mm: "42 x 42 x 40"}
+  interfaces: []
+  price: {usd: 13.55, as_of: 2026-12-25, url: "https://www.omc-stepperonline.com/mg-series-planetary-gearbox-gear-ratio-5-1-backlash-30-arc-min-for-nema-17-stepper-motor-mg17-g5", at: maker}
+  docs: "https://www.omc-stepperonline.com/mg-series-planetary-gearbox-gear-ratio-5-1-backlash-30-arc-min-for-nema-17-stepper-motor-mg17-g5"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: Up to 30 arc minutes of play, which is half a degree. Only for motors with a short shaft of 6.5 to 10.5 mm. The output shaft is 8 mm. Up to 100:1 in the series
+
+# ---- bearings, slides and turntables ----
+
+- id: gobilda-bearing-8x22x7
+  maker: gobilda
+  model: Ball bearing 8 × 22 × 7 mm, two (1600-0722-0008)
+  kind: bearing
+  does: The size called 608, for an 8 mm shaft
+  specs: {bore_mm: 8, size_mm: "Ø22 x 7"}
+  interfaces: []
+  price: {usd: 3.99, as_of: 2026-12-25, url: "https://www.gobilda.com/1600-series-non-flanged-ball-bearing-8mm-id-x-22mm-od-7mm-thickness-2-pack/", at: maker}
+  docs: "https://www.gobilda.com/1600-series-non-flanged-ball-bearing-8mm-id-x-22mm-od-7mm-thickness-2-pack/"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: The price is for two. The page names no load
+
+- id: gobilda-bearing-32x39x5
+  maker: gobilda
+  model: Thin ball bearing 32 × 39 × 5 mm (1601-0039-0032)
+  kind: bearing
+  does: A wide hole for the cables through a neck, a wrist or a shoulder
+  specs: {bore_mm: 32, mass_g: 10, size_mm: "Ø39 x 5"}
+  interfaces: []
+  price: {usd: 11.99, as_of: 2026-12-25, url: "https://www.gobilda.com/32mm-id-flanged-ball-bearing-39mm-od-5mm-thickness/", at: maker}
+  docs: "https://www.gobilda.com/32mm-id-flanged-ball-bearing-39mm-od-5mm-thickness/"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: Has a flange that keeps it in a plate. The page names no load
+
+- id: lee-valley-turntable-9in
+  maker: lee-valley
+  model: Aluminium turntable bearing, 9 in (12K6809)
+  kind: bearing
+  does: A flat ring that carries a turning body or a table
+  specs: {load_kg: 50, size_mm: "Ø229 x 13"}
+  interfaces: []
+  price: {usd: 29.5, as_of: 2026-12-25, url: "https://www.leevalley.com/en-us/shop/hardware/project-supplies/metal-parts/44014-aluminum-lazy-susan-bearings", at: maker}
+  docs: "https://www.leevalley.com/en-us/shop/hardware/project-supplies/metal-parts/44014-aluminum-lazy-susan-bearings"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: Made for furniture. 50 kg is 110 lb pressing straight down; nothing is said about a load that wants to tip it. Up to 29.5 in and 990 lb in the series
+
+- id: kb3d-mgn12h
+  maker: kb3d
+  model: MGN12H rail with carriage
+  kind: bearing
+  does: A straight steel rail for a lift, a gripper or an axis without play
+  specs: {}
+  interfaces: []
+  price: {usd: 28.99, as_of: 2026-12-25, url: "https://kb-3d.com/store/motion/377-kb3d-mgn12h-linear-rail-guide-with-carriage-multiple-lengths-1646161437836.html", at: maker}
+  docs: "https://kb-3d.com/store/motion/377-kb3d-mgn12h-linear-rail-guide-with-carriage-multiple-lengths-1646161437836.html"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: The price is for 250 mm; up to 600 mm exist. Stainless steel, with a light preload (Z1). Its shop names no load. Clean and grease it before use
+
+- id: gobilda-viper-slide-336mm
+  maker: gobilda
+  model: Viper-Slide, 336 mm (2500-0014-0336)
+  kind: bearing
+  does: A steel drawer slide that can be stacked into a telescope, for a lift or a reaching arm
+  specs: {mass_g: 243}
+  interfaces: []
+  price: {usd: 19.99, as_of: 2026-12-25, url: "https://www.gobilda.com/steel-viper-slide-14-ball-carriage-336mm-length-244mm-travel/", at: maker}
+  docs: "https://www.gobilda.com/steel-viper-slide-14-ball-carriage-336mm-length-244mm-travel/"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: 244 mm of travel, to either side. The page names no load. Kits of two and four with their belt exist
+
+# ---- belts and pulleys ----
+
+- id: gobilda-gt2-belt-280mm
+  maker: gobilda
+  model: GT2 belt, 280 mm, 140 teeth (3423-0006-0280)
+  kind: belt-pulley
+  does: A closed toothed belt that turns a second shaft without slipping
+  specs: {mass_g: 2.5}
+  interfaces: []
+  price: {usd: 4.89, as_of: 2026-12-25, url: "https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-280mm-pitch-length-140-tooth/", at: maker}
+  docs: "https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-280mm-pitch-length-140-tooth/"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: 2 mm from tooth to tooth, 6 mm wide, neoprene with glass fibre. From 88 to 648 mm in the series
+
+- id: gobilda-gt2-pulley-20t-6mm
+  maker: gobilda
+  model: GT2 pulley, 20 teeth, 6 mm bore (3422-0006-0020)
+  kind: belt-pulley
+  does: The small wheel for that belt, for a 6 mm motor shaft
+  specs: {bore_mm: 6, mass_g: 11}
+  interfaces: []
+  price: {usd: 7.99, as_of: 2026-12-25, url: "https://www.gobilda.com/2mm-pitch-gt2-pinion-timing-pulley-6mm-bore-20-tooth/", at: maker}
+  docs: "https://www.gobilda.com/2mm-pitch-gt2-pinion-timing-pulley-6mm-bore-20-tooth/"
+  checked: 2026-12-25
+  page: bearing-belt-gearbox
+  note: Aluminium, held by a set screw in steel. One turn moves the belt by 40 mm (computed)
+
+# ---- profiles ----
+
+- id: adafruit-extrusion-20x20-1221
+  maker: adafruit
+  model: Slotted extrusion 20 × 20 mm, 610 mm (1221)
+  kind: extrusion
+  does: The usual profile for the frame of a small robot
+  specs: {size_mm: "610 x 20 x 20"}
+  interfaces: []
+  price: {usd: 7.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/1221", at: maker}
+  docs: "https://www.adafruit.com/product/1221"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: A slot on each of the four sides. The hole in the middle is about 4.45 mm
+
+- id: gobilda-gorail-240mm
+  maker: gobilda
+  model: goRAIL, 240 mm (1109-0024-0240)
+  kind: extrusion
+  does: A profile that comes cut and threaded at both ends
+  specs: {bore_mm: 14, mass_g: 128}
+  interfaces: []
+  price: {usd: 8.99, as_of: 2026-12-25, url: "https://www.gobilda.com/1109-series-gorail-240mm-length/", at: maker}
+  docs: "https://www.gobilda.com/1109-series-gorail-240mm-length/"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: For M4 screws and goBILDA's own nuts. Turns inside a 32 mm bearing. From 43 mm upwards in the series
+
+# ---- screws and inserts ----
+
+- id: ruthex-m3x5-7
+  maker: ruthex
+  model: Heat-set insert M3 × 5.7, 100 pieces
+  kind: screw
+  does: A brass thread that a soldering iron melts into a printed part
+  specs: {}
+  interfaces: []
+  price:
+  docs: "https://www.ruthex.de/en/collections/gewindeeinsatze/products/ruthex-gewindeeinsatz-m3-100-stuck-rx-m3x5-7-messing-gewindebuchsen"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: The maker's shop shows euros only, €8.99 for 100 with tax. For PLA, PETG, ABS and other plastics that melt. A short one of 4 mm exists
+
+- id: gobilda-m4-screw-set
+  maker: gobilda
+  model: M4 socket head screws, 550 pieces (3201-0004-0001)
+  kind: screw
+  does: The lengths that a goBILDA frame needs, sorted in a box
+  specs: {}
+  interfaces: []
+  price: {usd: 54.99, as_of: 2026-12-25, url: "https://www.gobilda.com/m4-socket-head-screw-assortment-pack-550-pcs/", at: maker}
+  docs: "https://www.gobilda.com/m4-socket-head-screw-assortment-pack-550-pcs/"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: Zinc-plated steel, for a 3 mm hex key
+
+- id: adafruit-nylon-m3-set-4685
+  maker: adafruit
+  model: Black nylon screws and stand-offs, M3 (4685)
+  kind: screw
+  does: Holds circuit boards without any metal that could short them
+  specs: {}
+  interfaces: []
+  price: {usd: 16.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/4685", at: maker}
+  docs: "https://www.adafruit.com/product/4685"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: For boards only, not for a part that carries a load
+
+# ---- sheets ----
+
+- id: sendcutsend-5052-aluminium
+  maker: sendcutsend
+  model: 5052 H32 aluminium, cut to your drawing
+  kind: sheet
+  does: Plates and bent parts of a chassis, without a workshop
+  specs: {}
+  interfaces: []
+  price:
+  docs: "https://sendcutsend.com/materials/5052-aluminum/"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: 1.02 to 12.7 mm thick, laser cut to 0.13 mm (0.005 in), and bent on request. The price comes from your own drawing
+
+- id: sendcutsend-polycarbonate
+  maker: sendcutsend
+  model: Polycarbonate, cut to your drawing
+  kind: sheet
+  does: Clear covers and guards that must take a knock
+  specs: {}
+  interfaces: []
+  price:
+  docs: "https://sendcutsend.com/materials/polycarbonate/"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: 3, 4.5 and 5.6 mm thick. Routed, not cut by laser. The price comes from your own drawing
+
+- id: dragonplate-economyplate-1-16
+  maker: dragonplate
+  model: EconomyPlate carbon fibre, 1/16" × 12" × 12"
+  kind: sheet
+  does: A stiff and light plate for a small deck or an arm link
+  specs: {size_mm: "305 x 305 x 1.6"}
+  interfaces: []
+  price: {usd: 61.65, as_of: 2026-12-25, url: "https://dragonplate.com/economyplate-solid-carbon-fiber-sheet-1_16-x-12-x-12", at: maker}
+  docs: "https://dragonplate.com/economyplate-solid-carbon-fiber-sheet-1_16-x-12-x-12"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: The size is turned from inches into mm. The fibres run two ways only, so it is weaker on the slant

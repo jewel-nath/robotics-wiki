@@ -65,7 +65,7 @@ comes from two Molicel 18650 cells in series through a 2S BMS [2].
 
 The robot runs a neural-network policy, exported as ONNX, on the Pi. It reads joint positions and speeds,
 the IMU and the foot switches, and outputs servo position targets [7][8]. The runtime repo sets up the Pi
-(I2C, USB latency timer, Xbox controller over Bluetooth) and offers a pre-built SD-card image, release
+(I2C, USB latency timer, [Xbox controller](../components/displays-audio/button-gamepad.md) over Bluetooth) and offers a pre-built SD-card image, release
 0.2.3 [8]. Training happens in Open Duck Playground, built on MuJoCo Playground, with a joystick task and
 optional imitation reward [9]. That reward follows Disney's BD-X paper; the reference motions come from
 a parametric walk engine built on Rhoban's Placo [7][10][11]. Two trained walking policies ship in the
@@ -105,7 +105,7 @@ fitted STS3215 parameters are published, so you do not need to redo the identifi
 offset calibration. The project does not state build hours or print hours.
 
 - **Printing:** about 40 STL parts in PLA at 15% infill; the foot soles are TPU at 40% [4].
-- **Tools:** soldering iron, M3 heat-set inserts, Loctite 243 on metal-to-metal screws only [5].
+- **Tools:** soldering iron, M3 [heat-set inserts](../components/mechanical/frame-fastener.md), Loctite 243 on metal-to-metal screws only [5].
 - **Order of work:** configure each servo first, then assemble trunk, feet, shins, thighs and hips [5][6].
 - **Pitfalls from the docs and issues:**
   - The assembly guide is marked incomplete, and the CAD-to-sim guide is flagged as outdated [5][1].

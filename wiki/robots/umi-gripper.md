@@ -48,7 +48,7 @@ the reference design for robot-free data collection and is cheap to build.
 ## How it works
 
 The body is a printed parallel-jaw gripper: a trigger and handle drive two finger holders through
-printed gears and linkages, riding on two MGN9C linear rails, with a compression spring in the
+printed gears and linkages, riding on two MGN9C [linear rails](../components/mechanical/bearing-belt-gearbox.md), with a compression spring in the
 BOM [1][3]. A GoPro on the wrist records everything: fisheye video for wide context, the two
 mirrors for implicit stereo depth, and IMU data in the same MP4 file, so all streams share one
 clock [1].

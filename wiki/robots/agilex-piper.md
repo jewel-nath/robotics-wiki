@@ -38,7 +38,7 @@ printed servo arms: a real six-axis follower arm that recent learning papers use
 | Reach | 626 mm (maker's claim) | [1] |
 | Mass | 4.2 kg (maker's claim) | [1] |
 | Repeatability | ±0.1 mm (maker's claim) | [1] |
-| Supply and interface | 24 V DC; CAN at 1 Mbit/s through a USB-to-CAN adapter | [1][5] |
+| Supply and interface | 24 V DC; CAN at 1 Mbit/s through a [USB-to-CAN adapter](../components/communication/can.md) | [1][5] |
 | Joint 5 | ±75° range, 225°/s (maker's claim); other joint speeds not published | [1] |
 | Joint limits in the URDF | J1 ±150°, J2 0 to 180°, J3 −170 to 0°, J4 ±100°, J5 ±70°, J6 ±120° | [5] |
 | Gripper travel | 80 mm | [5] |

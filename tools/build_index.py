@@ -213,7 +213,7 @@ def plain_words(slug: str | None) -> str:
     return " ".join(w.upper() if w in ABBREVIATIONS else {"wifi": "Wi-Fi", "2d": "2D", "3d": "3D"}.get(w, w) for w in str(slug or "").split("-"))
 
 
-ABBREVIATIONS = {"can", "pwm", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio", "pcb", "cad", "xt30", "xt60", "ec5", "jst", "ph", "ato", "m8"}
+ABBREVIATIONS = {"can", "pwm", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio", "pcb", "cad", "xt30", "xt60", "ec5", "jst", "ph", "ato", "m8", "i2s", "hdmi", "vga", "crsf", "sbus", "ibus", "ppm"}
 
 
 def job_name(path: Path) -> str:
@@ -547,7 +547,7 @@ def front_page() -> str:
         ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
         ("[Build with AI](wiki/build-with-ai/README.md)", len(jobs()), f"jobs, {len(toolbox_tools())} AI tools", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps"),
         ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"),
-        ("[Components](wiki/components/README.md)", count["components"], f"pages, {len(model_rows())} models", "motors, drivers, lidars, cameras, computers, microcontrollers and power: figures, traps, today's price, and the robots that use each"),
+        ("[Components](wiki/components/README.md)", count["components"], f"pages, {len(model_rows())} models", "motors, drivers, sensors, computers, microcontrollers, power, CAN and radio, screens and sound, wheels and frames: figures, traps, today's price, and the robots that use each"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
         ("[Robot Learning](wiki/robot-learning/README.md)", count["robot-learning"], "pages", "policies, models, datasets, frameworks and benchmarks"),
         ("[Concepts](wiki/concepts/README.md)", count["concepts"], "pages", "how things work, explained for builders"),

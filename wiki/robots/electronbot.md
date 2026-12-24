@@ -36,7 +36,7 @@ rebuild [1]. Peng later co-founded AgiBot [4]. The repo's last commit was 2025-0
 | Degrees of freedom | 6: roll and pitch in each arm, neck, waist; no gripper | [1] |
 | Actuators | modified micro servos; each stock board is replaced by a ServoDrive board (STM32F042P6, FM116B motor driver) that reads the potentiometer, runs PID and talks I2C | [1] |
 | Main controller | STM32F405RGT6 in the head, with a USB3300 high-speed USB PHY and an SD card | [1] |
-| Display | round GC9A01 screen behind a 31.5 mm clear watch-style cover | [1] |
+| Display | round GC9A01 [screen](../components/displays-audio/screen.md) behind a 31.5 mm clear watch-style cover | [1] |
 | Sensors | USB camera, gesture sensor and MPU6050 accelerometer and gyroscope on the body board | [1] |
 | Connection | USB-C in the base; a USB hub inside joins head, camera and sensors | [1] |
 

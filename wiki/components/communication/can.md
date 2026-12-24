@@ -1,0 +1,109 @@
+---
+type: part
+name: CAN adapters and transceivers
+summary: "What joins a computer or a microcontroller to the CAN bus of joint motors: 3.3 V transceivers, boards for a Raspberry Pi and USB adapters. Which ones speak CAN FD, which ones Linux knows as SocketCAN, where the 120 ohm resistor sits, and what is wrong when nothing answers."
+tags: [can-bus, ros2-control, raspberry-pi, esp32, stm32, torque-control]
+keywords: [can, can-fd, socketcan, slcan, gs-usb, usb-can, usb2can, canable, candlelight, canivore, pcan, peak, pi3hat, fdcanusb, mjcanfd-usb-1x, mcp2515, mcp2518fd, sn65hvd230, tja1051, twai, transceiver, termination, 120-ohm, damiao, joint-motor, can-hat]
+kind: can
+alternatives: [rs485, servo-adapter]
+evidence: researched
+last_verified: 2026-12-25
+---
+
+# CAN adapters and transceivers
+
+Joint motors such as [Damiao's](../motors/damiao-dm-j.md) hang on a CAN bus: two wires, many devices, each message with a number. No computer
+has a plug for it, so something from this page stands between.
+
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Maker | Bit rate (Mbit/s) | Logic (V) | Supply (V) | Channels | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| SN65HVD230 CAN Board | Waveshare | 1 | 3.3 | 3-3.6 | — | 3 | — | CAN | [$4.99](https://www.waveshare.com/sn65hvd230-can-board.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/wiki/SN65HVD230_CAN_Board) | No CAN FD. Its 120 Ω resistor is fixed, so it belongs at an end of the bus. The supply range is that of its chip |
+| CAN Pal, TJA1051T/3 (5708) | Adafruit | up to 5 | 3.3-5 | — | — | — | — | CAN | [$3.95](https://www.adafruit.com/product/5708), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/5708) | Runs from 3.3 V and makes the 5 V for its chip itself. The microcontroller needs a CAN controller, and one with FD for more than 1 Mbit/s |
+| RS485 CAN HAT | Waveshare | — | 3.3 | 3.3 | 1 | 18 | 65 × 30 | SPI, UART, CAN, RS485 | [$13.99](https://www.waveshare.com/rs485-can-hat.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/wiki/RS485_CAN_HAT) | SocketCAN through the MCP2515 chip. No CAN FD, not isolated. A small switch turns each 120 Ω resistor on. Boards with an 8 MHz and a 12 MHz crystal exist |
+| 2-CH CAN FD HAT | Waveshare | up to 8 | 3.3-5 | 8-28 | 2 | — | 65 × 56.5 | SPI, CAN | [$46.99](https://www.waveshare.com/2-ch-can-fd-hat.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/wiki/2-CH_CAN_FD_HAT) | SocketCAN. 8 Mbit/s is the limit in theory, says Waveshare. Set its logic jumper to 3.3 V for a Pi. The 8 to 28 V input is optional and feeds the Pi too. 120 Ω by jumper |
+| pi3hat r4.5 | mjbots | up to 5 | — | 8-54 | 5 | — | — | SPI, CAN, XT30 | [$149](https://mjbots.com/products/mjbots-pi3hat-r4-5), 2026-12-25 | [2026-12-25](https://mjbots.com/products/mjbots-pi3hat-r4-5) | For the Pi 3B+ and 4B, not the 5. No SocketCAN, but mjbots' own library. A 120 Ω resistor is fixed at every port, so each must be an end of its bus |
+| USB-CAN-A | Waveshare | up to 1 | — | — | 1 | — | — | USB, CAN | [$18.99](https://www.waveshare.com/usb-can-a.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/wiki/USB-CAN-A) | Neither CAN FD nor SocketCAN, so can-utils and most ROS 2 drivers do not see it. A switch turns the 120 Ω resistor on |
+| USB to CANFD Dual Module | Damiao | — | — | — | 2 | — | — | USB c, CAN | [$25](https://aifitlab.com/products/damiao-usb-to-can-canfd-module), 2026-12-25 | [2026-12-25](https://aifitlab.com/products/damiao-usb-to-can-canfd-module), a seller's figures | The seller says SocketCAN and CAN FD, and names no bit rate, resistor or isolation. $30 with a housing. The cheaper USB to CAN Module has no CAN FD in the seller's table |
+| mjcanfd-usb-1x | mjbots | — | — | — | 1 | 3.4 | 30 × 18 | USB c, CAN, JST PH | [$39](https://mjbots.com/products/mjcanfd-usb-1x), 2026-12-25 | [2026-12-25](https://mjbots.com/products/mjcanfd-usb-1x) | SocketCAN through gs_usb, and a serial port beside it. The program turns the resistor on. Not isolated. Its page names 12 Mbit/s for the standard, not for the board. It takes the place of fdcanusb |
+| CANable 2.0 | Openlight Labs | up to 1 | — | — | 1 | — | — | USB c, CAN, screw terminal | — | [2026-12-25](https://openlightlabs.com/products/canable-2-0) | Sold out on 2026-12-25, and the shop showed no dollars. SocketCAN only through slcand. CAN FD is called beta. A switch turns the resistor on. Its 5 V pin is an output |
+| CANivore | CTR Electronics | — | — | 6-28 | 1 | — | — | USB c, CAN | [$299.99](https://store.ctr-electronics.com/products/canivore), 2026-12-25 | [2026-12-25](https://store.ctr-electronics.com/products/canivore) | On Linux it supports CTR Electronics' own devices, says the maker. Runs from USB too. The program turns the 120 Ω resistor on. Only CAN FD devices work on an FD bus |
+| PCAN-USB FD (IPEH-004022) | PEAK-System | up to 12 | — | 5 | 1 | 68 | 75 × 43 × 22 | USB, CAN | [$368](https://gridconnect.com/products/can-usb-fd-adapter-pcan-usb-fd), 2026-12-25 | [2026-12-25](https://gridconnect.com/products/can-usb-fd-adapter-pcan-usb-fd), a seller's figures | SocketCAN. Isolated up to 500 V. Its resistor is off when it is delivered. D-Sub plug with 9 pins |
+<!-- models:end -->
+
+Lines without a source number are the wiki's own advice, or follow from the figures above.
+
+## Which one
+
+First answer two questions. **Do the motors need CAN FD?** It sends the data part of a message faster than 1 Mbit/s. **Is it SocketCAN?** Then
+Linux shows the bus as `can0`, and can-utils, python-can and most ROS 2 drivers work with it.
+
+| You have | Take | Why |
+|---|---|---|
+| A PC, a Jetson or a mini PC, one bus | **mjcanfd-usb-1x** | CAN FD, and a driver that Linux already has [1] |
+| The same, two arms, little money | Damiao USB to CANFD Dual Module | two buses. All we know of it is the seller's page |
+| Work where a fault must not reach the computer | PCAN-USB FD | isolated. [Allegro Hand](../../robots/allegro-hand.md) names PEAK |
+| A Raspberry Pi, classic CAN | RS485 CAN HAT | cheap, and it has an RS485 bus too |
+| A Raspberry Pi, CAN FD or two buses | 2-CH CAN FD HAT | both buses isolated |
+| A walking robot on mjbots' motors | pi3hat | as in [Upkie](../../robots/upkie.md): five buses and a motion sensor |
+| CTRE's swerve modules | CANivore | as in [TidyBot++](../../robots/tidybot.md) |
+| An ESP32-S3 or an STM32, up to 1 Mbit/s | SN65HVD230 CAN Board | runs on 3.3 V |
+| A chip with CAN FD, such as the [Teensy 4.1](../microcontrollers/pjrc-teensy-4-1.md) | CAN Pal | its resistor can be turned off |
+
+## Using it
+
+- **A transceiver is not a controller.** It only turns the levels of two pins into those of the bus. The chip in front of it must have a CAN
+  controller: an ESP32-S3 (there it is called TWAI) and a Teensy 4 have one [2], a Raspberry Pi has none.
+- **120 Ω at both ends, nowhere else.** With the power off you measure about 60 Ω between CANH and CANL.
+- **Connect three wires:** CANH, CANL and ground. The maker of the CANable says that the bus does not work properly without the ground [3].
+- **One bit rate for all.** Classic CAN, for a motor at 1 Mbit/s:
+
+```bash
+sudo ip link set can0 up type can bitrate 1000000
+```
+
+- **CAN FD needs two rates,** and all devices must have the same two [4]:
+
+```bash
+sudo ip link set can0 up type can bitrate 1000000 dbitrate 5000000 fd on
+```
+
+- **Look before you send:** `candump can0`. The commands, the sample points and the checks are in the skill
+  [fw-serial-can](../../../skills/fw-serial-can/SKILL.md).
+
+## Traps
+
+- **"Supports Linux" is not SocketCAN.** The USB-CAN-A is a serial port with its own protocol [5]. Waveshare's USB-CAN-FD does not work
+  on Linux at all; only its version B does, with a program of Waveshare's own [6]. The CANivore supports CTRE's own devices there [7].
+- **A resistor that you cannot turn off.** Waveshare's SN65HVD230 board has a fixed one, as its circuit shows [8], and so has every port of
+  the pi3hat [9]. Three of them on one bus are too many. Put such a board at an end.
+- **"CAN FD" as a beta.** The CANable 2.0 is sold with FD marked as beta, over a serial protocol [10]. And the free candleLight firmware, which
+  makes the older CANable a true SocketCAN device, does not support boards with the chip STM32G431 yet, such as the CANable-MKS 2.0 [11].
+- **The wrong crystal.** Waveshare's RS485 CAN HAT exists with 8 MHz and with 12 MHz. The number in the Pi's `config.txt` must be the one printed
+  on the part [12]. Otherwise the bus comes up and nothing arrives.
+- **5 V on a 3.3 V pin.** Older transceivers answer with 5 V. Both boards in the list are safe for a 3.3 V chip.
+- **pi3hat and Raspberry Pi 5** do not go together [9].
+- **No stop.** A lost cable, a crashed program or a full bus means that no "stop" arrives. Set the motors' own timeout, and put a
+  [switch in their power](../power/emergency-stop.md).
+
+## Alternatives
+
+- [RS485](rs485.md): for hub motors, grippers and industrial sensors.
+- [Servo adapters](../motor-drivers/servo-adapter.md): for Feetech and Dynamixel servos, which speak another bus.
+
+## Sources
+
+1. [mjbots: mjcanfd-usb-1x](https://mjbots.com/products/mjcanfd-usb-1x), accessed 2026-12-25
+2. [Adafruit: CAN Pal](https://www.adafruit.com/product/5708), accessed 2026-12-25
+3. [CANable: getting started](https://canable.io/getting-started.html), accessed 2026-12-25
+4. [Linux kernel: SocketCAN](https://docs.kernel.org/networking/can.html), accessed 2026-12-25
+5. [Waveshare wiki: USB-CAN-A](https://www.waveshare.com/wiki/USB-CAN-A), accessed 2026-12-25
+6. [Waveshare wiki: USB-CAN-FD](https://www.waveshare.com/wiki/USB-CAN-FD), accessed 2026-12-25
+7. [CTR Electronics: CANivore](https://store.ctr-electronics.com/products/canivore), accessed 2026-12-25
+8. [Waveshare: circuit of the SN65HVD230 CAN Board](https://files.waveshare.com/upload/c/c5/SN65HVD230-CAN-Board-Schematic.pdf), accessed 2026-12-25
+9. [mjbots: pi3hat reference](https://github.com/mjbots/pi3hat/blob/master/docs/reference.md), accessed 2026-12-25
+10. [Openlight Labs: CANable 2.0](https://openlightlabs.com/products/canable-2-0), accessed 2026-12-25
+11. [candleLight firmware: README](https://github.com/candle-usb/candleLight_fw), accessed 2026-12-25
+12. [Waveshare wiki: RS485 CAN HAT](https://www.waveshare.com/wiki/RS485_CAN_HAT), accessed 2026-12-25

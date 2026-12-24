@@ -59,7 +59,7 @@ motors fight only inertia and payload [1]. Two STS3215 servos drive each joint w
 That keeps the gear teeth pressed together and removes the backlash; a small, fast shake overcomes static
 friction [1].
 
-**Base and control.** The chassis is 30 mm aluminium profile, with computer and battery at the rear as a
+**Base and control.** The chassis is 30 mm aluminium [profile](../components/mechanical/frame-fastener.md), with computer and battery at the rear as a
 counterweight. Five ESP32 boards run arms, head and lifts under ROS 2 Humble, with a 66 Hz control loop
 and an emergency stop switch [1]. The MoveIt setup in the workspace is marked as deprecated [4].
 

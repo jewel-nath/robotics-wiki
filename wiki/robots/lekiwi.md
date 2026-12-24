@@ -37,7 +37,7 @@ cannot navigate by itself; and it is close to tipping when the arm reaches strai
 | Item | Value | Source |
 |---|---|---|
 | Degrees of freedom | 9 actuated: 3 wheels, 5 arm joints and the gripper | [5][6] |
-| Drive | 3 x 4-inch omni wheels in a kiwi layout, two in front and one behind; holonomic. The driver takes 125 mm from the centre for each; the URDF, which issue #14 calls outdated, puts the back wheel at 142 mm (computed) | [1][2][5][6][8] |
+| Drive | 3 x 4-inch [omni wheels](../components/mechanical/wheel-caster.md) in a kiwi layout, two in front and one behind; holonomic. The driver takes 125 mm from the centre for each; the URDF, which issue #14 calls outdated, puts the back wheel at 142 mm (computed) | [1][2][5][6][8] |
 | Servos | 9 x Feetech STS3215 on one bus: IDs 1 to 6 in the arm, 7 to 9 on the wheels | [6][7] |
 | Build versions | 12 V servos and battery; 7.4 V servos on a power bank ("5 V"); wired, with no Pi or battery | [2] |
 | Speed | presets of 0.1, 0.2 and 0.3 m/s; the driver's cap allows about 0.27 m/s forward, 0.23 m/s sideways and 105 °/s (computed, see below) | [6][7] |

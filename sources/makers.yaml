@@ -23,6 +23,13 @@ albright:
   country:
   last_checked: 2026-12-24
 
+alfa-network:
+  name: ALFA Network
+  website:
+  shop:
+  country:
+  last_checked:
+
 alpha:
   name: Alpha
   website:
@@ -156,6 +163,13 @@ dfrobot:
   country:
   last_checked: 2026-12-24
 
+dragonplate:
+  name: DragonPlate
+  website: "https://dragonplate.com/"
+  shop: "https://dragonplate.com/"
+  country:
+  last_checked: 2026-12-25
+
 espressif:
   name: Espressif
   website: "https://www.espressif.com/"
@@ -169,6 +183,13 @@ feetech:
   shop:
   country: China
   last_checked: 2026-12-24
+
+flysky:
+  name: FlySky
+  website: "https://www.flysky-cn.com/"
+  shop:
+  country:
+  last_checked: 2026-12-25
 
 gelsight:
   name: GelSight
@@ -233,12 +254,26 @@ intel:
   country:
   last_checked: 2026-12-24
 
+kb3d:
+  name: KB3D
+  website: "https://kb-3d.com/store/"
+  shop: "https://kb-3d.com/store/"
+  country:
+  last_checked: 2026-12-25
+
 ldrobot:
   name: LDROBOT
   website:
   shop:
   country:
   last_checked:
+
+lee-valley:
+  name: Lee Valley Tools
+  website: "https://www.leevalley.com/"
+  shop: "https://www.leevalley.com/en-us/"
+  country:
+  last_checked: 2026-12-25
 
 litime:
   name: LiTime
@@ -303,12 +338,26 @@ maxbotix:
   country: United States
   last_checked: 2026-12-24
 
+microsoft:
+  name: Microsoft
+  website: "https://www.xbox.com/"
+  shop: "https://www.xbox.com/en-US/accessories/controllers/xbox-wireless-controller"
+  country:
+  last_checked: 2026-12-25
+
 mini-box:
   name: Mini-Box
   website: "https://www.mini-box.com/"
   shop: "https://www.mini-box.com/"
   country:
   last_checked: 2026-12-24
+
+mjbots:
+  name: mjbots
+  website: "https://mjbots.com/"
+  shop: "https://mjbots.com/"
+  country:
+  last_checked: 2026-12-25
 
 molicel:
   name: Molicel
@@ -319,6 +368,13 @@ molicel:
 
 murata:
   name: Murata
+  website:
+  shop:
+  country:
+  last_checked:
+
+nexus-robot:
+  name: Nexus Robot
   website:
   shop:
   country:
@@ -337,6 +393,13 @@ odrive:
   shop: "https://shop.odriverobotics.com/"
   country:
   last_checked: 2026-12-24
+
+openlight-labs:
+  name: Openlight Labs
+  website: "https://openlightlabs.com/"
+  shop: "https://openlightlabs.com/"
+  country:
+  last_checked: 2026-12-25
 
 orbbec:
   name: Orbbec
@@ -358,6 +421,13 @@ paxini:
   shop:
   country:
   last_checked:
+
+peak-system:
+  name: PEAK-System
+  website: "https://www.peak-system.com/"
+  shop:
+  country:
+  last_checked:  # the site did not answer on 2026-12-25
 
 pjrc:
   name: PJRC
@@ -386,6 +456,13 @@ powerwerx:
   shop: "https://powerwerx.com/"
   country:
   last_checked: 2026-12-24
+
+radiomaster:
+  name: RadioMaster
+  website: "https://www.radiomasterrc.com/"
+  shop: "https://www.radiomasterrc.com/"
+  country:
+  last_checked: 2026-12-25
 
 raspberry-pi:
   name: Raspberry Pi
@@ -436,6 +513,13 @@ robotis:
   country: South Korea
   last_checked: 2026-12-24
 
+ruthex:
+  name: ruthex
+  website: "https://www.ruthex.de/"
+  shop: "https://www.ruthex.de/en"
+  country:
+  last_checked: 2026-12-25
+
 ryobi:
   name: RYOBI
   website: "https://www.ryobitools.com/"
@@ -457,12 +541,26 @@ schneider:
   country:
   last_checked:
 
+sds:
+  name: Swerve Drive Specialties
+  website:
+  shop:
+  country:
+  last_checked:
+
 seeed-studio:
   name: Seeed Studio
   website: "https://www.seeedstudio.com/"
   shop: "https://www.seeedstudio.com/"
   country:
   last_checked: 2026-12-23
+
+sendcutsend:
+  name: SendCutSend
+  website: "https://sendcutsend.com/"
+  shop: "https://sendcutsend.com/"
+  country:
+  last_checked: 2026-12-25
 
 sharp:
   name: Sharp  # shops write Sharp/Socle for its distance sensors
@@ -491,6 +589,13 @@ sparkfun:
   shop: "https://www.sparkfun.com/"
   country:
   last_checked: 2026-12-24
+
+stepperonline:
+  name: StepperOnline
+  website: "https://www.omc-stepperonline.com/"
+  shop: "https://www.omc-stepperonline.com/"
+  country:
+  last_checked: 2026-12-25
 
 stereolabs:
   name: Stereolabs
@@ -547,6 +652,13 @@ unitree:
   shop: "https://shop.unitree.com/"
   country:
   last_checked:
+
+vex:
+  name: VEX Robotics
+  website: "https://www.vexrobotics.com/"
+  shop: "https://www.vexrobotics.com/"
+  country:
+  last_checked: 2026-12-25
 
 waveshare:
   name: Waveshare

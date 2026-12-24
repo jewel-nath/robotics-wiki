@@ -1,0 +1,299 @@
+# What people see, hear and press on a robot, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the
+# kinds and the keys of `specs`. After a change run tools/build_index.py: it writes these rows into the pages and into this folder's
+# README.md. A microcontroller board with its screen on it is a `board-with-screen` in microcontrollers/.
+
+# ---- screens, from small to large ----
+
+- id: waveshare-1-28inch-lcd-module
+  maker: waveshare
+  model: 1.28inch LCD Module
+  kind: screen
+  does: A small round colour screen, for one eye or a round face
+  specs: {screen_in: 1.28, resolution_px: "240 x 240", voltage_v: "3.3-5", mass_g: 15, size_mm: "40.4 x 37.5"}
+  interfaces: [spi]
+  price: {usd: 14.99, as_of: 2026-12-25, url: "https://www.waveshare.com/1.28inch-lcd-module.htm", at: maker}
+  docs: "https://www.waveshare.com/wiki/1.28inch_LCD_Module"
+  checked: 2026-12-25
+  page: screen
+  note: Chip GC9A01, IPS, no touch
+
+- id: adafruit-oled-1-3-938
+  maker: adafruit
+  model: 1.3" 128x64 OLED (938)
+  kind: screen
+  does: White lines on black that a small microcontroller can draw, for simple eyes, text and the battery level
+  specs: {screen_in: 1.3, resolution_px: "128 x 64", logic_v: "3-5", voltage_v: "3-5", mass_g: 6, size_mm: "35.6 x 33 x 6.2"}
+  interfaces: [i2c, spi]
+  price: {usd: 19.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/938", at: maker}
+  docs: "https://www.adafruit.com/product/938"
+  checked: 2026-12-25
+  page: screen
+  note: Chip SSD1306, address 0x3C or 0x3D. About 40 mA. Dims after 1,000 hours of light, so turn it off when nobody looks
+
+- id: adafruit-st7789-1-54-3787
+  maker: adafruit
+  model: 1.54" 240x240 TFT (3787)
+  kind: screen
+  does: A small square colour screen for a face with a mouth and eyes
+  specs: {screen_in: 1.54, resolution_px: "240 x 240", logic_v: "3.3-5", voltage_v: "3.3-5", mass_g: 9.8, size_mm: "43.7 x 41.8 x 5.5"}
+  interfaces: [spi]
+  price: {usd: 17.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3787", at: maker}
+  docs: "https://www.adafruit.com/product/3787"
+  checked: 2026-12-25
+  page: screen
+  note: Chip ST7789, IPS, no touch, with a slot for a microSD card. Put a cover over it, or its backlight can peel off
+
+- id: waveshare-2-13inch-e-paper-hat
+  maker: waveshare
+  model: 2.13inch e-Paper HAT
+  kind: screen
+  does: Shows a name, a state or a QR code without power, and well in the sun
+  specs: {screen_in: 2.13, resolution_px: "250 x 122", logic_v: "3.3-5", voltage_v: "3.3-5", size_mm: "65 x 30.2"}
+  interfaces: [spi]
+  price: {usd: 14.99, as_of: 2026-12-25, url: "https://www.waveshare.com/2.13inch-e-paper-hat.htm", at: maker}
+  docs: "https://www.waveshare.com/2.13inch-e-paper-hat.htm"
+  checked: 2026-12-25
+  page: screen
+  note: Black and white. 2 s for a whole new picture, 0.3 s for a part of it, so no face that moves. Has no light of its own
+
+- id: waveshare-4inch-720x720-lcd
+  maker: waveshare
+  model: 4inch 720x720 LCD
+  kind: screen
+  does: A round touch screen for the head of a robot with a Raspberry Pi, a Jetson or a mini PC
+  specs: {screen_in: 4, resolution_px: "720 x 720", power_w: 1.8, voltage_v: "4.75-5.25", size_mm: "126 x 126 x 17"}
+  interfaces: [hdmi, usb-c]
+  price: {usd: 89.99, as_of: 2026-12-25, url: "https://www.waveshare.com/4inch-720x720-lcd.htm", at: maker}
+  docs: "https://www.waveshare.com/wiki/4inch_720x720_LCD"
+  checked: 2026-12-25
+  page: screen
+  note: Needs an HDMI and a USB cable. Its frame is 126 mm wide for a picture of 102 mm. Up to ten fingers on a PC and on Raspberry Pi OS, one on a Jetson Nano
+
+- id: raspberry-pi-touch-display-2-7
+  maker: raspberry-pi
+  model: Touch Display 2, 7-inch
+  kind: screen
+  does: A flat touch panel for a Raspberry Pi, with one ribbon cable and no HDMI
+  specs: {screen_in: 7, resolution_px: "720 x 1280", power_w: 2.4, size_mm: "120.2 x 189.3"}
+  interfaces: [dsi]
+  price: {usd: 60, as_of: 2026-12-25, url: "https://www.raspberrypi.com/products/touch-display-2/", at: maker}
+  docs: "https://pip.raspberrypi.com/documents/RP-010429-MM-touch-display-2-7-inch-product-brief.pdf"
+  checked: 2026-12-25
+  page: screen
+  note: Upright by nature. Not for the Pi Zero line. Five fingers. A 5-inch one for $40 and a 10-inch one for $80 exist
+
+- id: waveshare-7inch-hdmi-lcd-h
+  maker: waveshare
+  model: 7inch HDMI LCD (H)
+  kind: screen
+  does: A small monitor with touch for a robot with a mini PC or a Jetson
+  specs: {screen_in: 7, resolution_px: "1024 x 600", voltage_v: "4-5.5"}
+  interfaces: [hdmi, vga, usb]
+  price: {usd: 47.99, as_of: 2026-12-25, url: "https://www.waveshare.com/7inch-hdmi-lcd-h.htm", at: maker}
+  docs: "https://www.waveshare.com/7inch-hdmi-lcd-h.htm"
+  checked: 2026-12-25
+  page: screen
+  note: Up to five fingers, one on a Jetson Nano. Has a plug for a loudspeaker
+
+# ---- lights ----
+
+- id: adafruit-neopixel-ring-1463
+  maker: adafruit
+  model: NeoPixel Ring, 16 LEDs (1463)
+  kind: led
+  does: A ring of colour lights that shows what the robot is doing
+  specs: {mass_g: 3, size_mm: "Ø44.5 x 6.7"}
+  interfaces: [one-wire-led]
+  price: {usd: 9.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/1463", at: maker}
+  docs: "https://www.adafruit.com/product/1463"
+  checked: 2026-12-25
+  page: screen
+  note: WS2812B or alike. The timing is strict, so a microcontroller must drive it, not Linux. About 18 mA for each colour of an LED
+
+- id: adafruit-neopixel-strip-4801
+  maker: adafruit
+  model: NeoPixel strip, 30 LEDs, 1 m (4801)
+  kind: led
+  does: A strip to stick on, for headlights, turn signals and a light under the base
+  specs: {power_w: 4.8, logic_v: "3-5", voltage_v: "3-5", size_mm: "1000 x 14 x 6"}
+  interfaces: [one-wire-led]
+  price: {usd: 12.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/4801", at: maker}
+  docs: "https://www.adafruit.com/product/4801"
+  checked: 2026-12-25
+  page: screen
+  note: Out of stock on 2026-12-25. More than 6 V destroys it, and so may a wrong polarity. 4.8 W is all LEDs on white
+
+- id: adafruit-dotstar-strip-2241
+  maker: adafruit
+  model: DotStar strip, 144 LEDs, 1 m (2241)
+  kind: led
+  does: Lights that a Raspberry Pi can drive itself, because they have a clock wire
+  specs: {voltage_v: 5, size_mm: "1000 x 14 x 4"}
+  interfaces: [spi]
+  price: {usd: 49.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/2241", at: maker}
+  docs: "https://www.adafruit.com/product/2241"
+  checked: 2026-12-25
+  page: screen
+  note: Up to 60 mA for each LED, so 8.6 A for all on white (computed). More than 6 V destroys it
+
+# ---- sound out ----
+
+- id: adafruit-max98357a-3006
+  maker: adafruit
+  model: I2S amplifier, MAX98357A (3006)
+  kind: speaker
+  does: Takes digital sound from an ESP32 or a Raspberry Pi and drives a small loudspeaker
+  specs: {power_w: 3.2, logic_v: "3.3-5", voltage_v: "2.7-5.5", size_mm: "19.4 x 17.8 x 3"}
+  interfaces: [i2s, screw-terminal]
+  price: {usd: 5.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3006", at: maker}
+  docs: "https://www.adafruit.com/product/3006"
+  checked: 2026-12-25
+  page: microphone-speaker
+  note: 3.2 W into 4 Ω at 5 V with 10 % distortion, 1.8 W into 8 Ω. No loudspeaker under 4 Ω, and neither of its wires to ground
+
+- id: adafruit-speaker-3351
+  maker: adafruit
+  model: Enclosed speaker, 3 W, 4 Ω (3351)
+  kind: speaker
+  does: A small loudspeaker with its box already around it
+  specs: {power_w: 3, mass_g: 26.4, size_mm: "70 x 30 x 17"}
+  interfaces: [jst-ph]
+  price: {usd: 3.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3351", at: maker}
+  docs: "https://www.adafruit.com/product/3351"
+  checked: 2026-12-25
+  page: microphone-speaker
+  note: Out of stock on 2026-12-25. Needs an amplifier
+
+- id: adafruit-usb-speaker-3369
+  maker: adafruit
+  model: Mini USB stereo speaker (3369)
+  kind: speaker
+  does: Gives a Raspberry Pi 5, a Jetson or a mini PC a voice with one plug
+  specs: {power_w: 4, voltage_v: 5, mass_g: 73.6, size_mm: "84 x 43 x 32"}
+  interfaces: [usb]
+  price: {usd: 12.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3369", at: maker}
+  docs: "https://www.adafruit.com/product/3369"
+  checked: 2026-12-25
+  page: microphone-speaker
+  note: Two loudspeakers of 2 W. The amplifier is inside
+
+# ---- sound in ----
+
+- id: adafruit-sph0645-3421
+  maker: adafruit
+  model: I2S microphone, SPH0645LM4H (3421)
+  kind: microphone
+  does: One digital microphone for an ESP32 or a Raspberry Pi, for a talk from near by
+  specs: {logic_v: "1.6-3.6", voltage_v: "1.6-3.6", channels: 1, mass_g: 0.4, size_mm: "16.7 x 12.7 x 1.8"}
+  interfaces: [i2s]
+  price: {usd: 6.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3421", at: maker}
+  docs: "https://www.adafruit.com/product/3421"
+  checked: 2026-12-25
+  page: microphone-speaker
+  note: Never 5 V. It hears through the hole in its underside. Two can share the wires as left and right
+
+- id: adafruit-usb-microphone-3367
+  maker: adafruit
+  model: Mini USB microphone (3367)
+  kind: microphone
+  does: The cheapest way to let a computer hear, for first tests
+  specs: {mass_g: 2.2, size_mm: "22.2 x 18.3 x 7"}
+  interfaces: [usb]
+  price: {usd: 5.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3367", at: maker}
+  docs: "https://www.adafruit.com/product/3367"
+  checked: 2026-12-25
+  page: microphone-speaker
+  note: Nothing in it removes noise or the robot's own voice
+
+- id: seeed-studio-respeaker-2-mics-hat
+  maker: seeed-studio
+  model: ReSpeaker 2-Mics Pi HAT
+  kind: microphone
+  does: Two microphones, three lights and a button on a Raspberry Pi
+  specs: {channels: 2}
+  interfaces: [i2s, i2c]
+  price: {usd: 11.61, as_of: 2026-12-25, url: "https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html", at: maker}
+  docs: "https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html"
+  checked: 2026-12-25
+  page: microphone-speaker
+  note: Reduced from $12.90. The new version has the chip TLV320AIC3104 and works on a Pi 5; older ones have the WM8960. The Pi's own processor must remove the noise
+
+- id: seeed-studio-respeaker-xvf3800
+  maker: seeed-studio
+  model: ReSpeaker XVF3800
+  kind: microphone
+  does: Four microphones that hear across a room, say from where, and leave out the robot's own voice
+  specs: {voltage_v: 5, channels: 4, size_mm: "108 x 108 x 18"}
+  interfaces: [usb-c, i2s, i2c]
+  price: {usd: 54.9, as_of: 2026-12-25, url: "https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/"
+  checked: 2026-12-25
+  page: microphone-speaker
+  note: Up to 5 m, says the maker. USB or I2S, chosen by its firmware. Play the robot's voice through its own loudspeaker plug, or it cannot remove it
+
+# ---- to press and to steer ----
+
+- id: adafruit-button-1439
+  maker: adafruit
+  model: 16 mm lit pushbutton, red (1439)
+  kind: button
+  does: A button in the robot's shell for start, pause or pairing, with a light in it
+  specs: {mass_g: 4.6, size_mm: "18.1 x 18 x 29.4"}
+  interfaces: [contact]
+  price: {usd: 1.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/1439", at: maker}
+  docs: "https://www.adafruit.com/product/1439"
+  checked: 2026-12-25
+  page: button-gamepad
+  note: Closed only while it is pressed. The LED needs a resistor of 220 to 1,000 Ω. It is no emergency stop
+
+- id: sparkfun-qwiic-button-red
+  maker: sparkfun
+  model: Qwiic Button, red LED
+  kind: button
+  does: A button on an I2C cable, which remembers a press until the program asks
+  specs: {}
+  interfaces: [i2c]
+  price: {usd: 5.5, as_of: 2026-12-25, url: "https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html", at: maker}
+  docs: "https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html"
+  checked: 2026-12-25
+  page: button-gamepad
+  note: No soldering. The switch itself is 12 mm wide and rated for 50 mA
+
+- id: adafruit-thumb-joystick-512
+  maker: adafruit
+  model: Analog thumb joystick (512)
+  kind: joystick
+  does: Two axes and a click for a remote control that you build yourself
+  specs: {voltage_v: "up to 5", mass_g: 12}
+  interfaces: [analog, contact]
+  price: {usd: 5.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/512", at: maker}
+  docs: "https://www.adafruit.com/product/512"
+  checked: 2026-12-25
+  page: button-gamepad
+  note: Its signals go up to the supply, so feed it with 3.3 V on a 3.3 V board
+
+- id: logitech-f710
+  maker: logitech
+  model: F710
+  kind: joystick
+  does: A gamepad with its own USB receiver, so there is no pairing
+  specs: {}
+  interfaces: [usb, radio-2-4-ghz]
+  price: {usd: 29.99, as_of: 2026-12-25, url: "https://www.logitechg.com/en-us/shop/p/f710-wireless-gamepad", at: maker}
+  docs: "https://www.logitechg.com/en-us/shop/p/f710-wireless-gamepad"
+  checked: 2026-12-25
+  page: button-gamepad
+  note: Reduced from $39.99. The F310 is the same idea with a cable, at half the price. Knows two modes, XInput and DirectInput
+
+- id: microsoft-xbox-wireless-controller
+  maker: microsoft
+  model: Xbox Wireless Controller
+  kind: joystick
+  does: The gamepad that MicroBan, Open Duck Mini and XLeRobot name
+  specs: {}
+  interfaces: [bluetooth]
+  price: {usd: 49.06, as_of: 2026-12-25, url: "https://www.xbox.com/en-US/accessories/controllers/xbox-wireless-controller", at: maker}
+  docs: "https://www.xbox.com/en-US/accessories/controllers/xbox-wireless-controller"
+  checked: 2026-12-25
+  page: button-gamepad
+  note: Reduced from $64.99. Two AA batteries, up to 40 hours, says the maker. Microsoft names no Linux; the free driver xpadneo is for it

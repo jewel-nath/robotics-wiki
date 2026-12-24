@@ -66,7 +66,7 @@ sides), with geared motors that turn the wheels through shafts, keys and flange 
 brakes, on one ZLAC8015D driver over CAN [3][5].
 
 The bought column stands on a 10 mm aluminium plate that offers two positions, 60 or 110 mm ahead of
-the drive axle. On top, a 340 mm length of 60 x 120 mm MISUMI profile holds both arms, 180 mm ahead
+the drive axle. On top, a 340 mm length of 60 x 120 mm MISUMI [profile](../components/mechanical/frame-fastener.md) holds both arms, 180 mm ahead
 of the column's axis, and the head camera rides with them [1]. Three inductive sensors mark stops
 for shoulder heights of 1,000, 1,175 and 1,350 mm; there is no continuous height reading [1][5].
 

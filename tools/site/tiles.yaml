@@ -19,6 +19,9 @@ component_folders:
   motor-drivers: components/odrive-s1
   sensors: components/slamtec-rplidar-a1m8
   power: components/bioenno-blf-2420as
+  communication: components/mjbots-mjcanfd-usb-1x
+  displays-audio: components/waveshare-1-28inch-lcd-module
+  mechanical: components/gobilda-omni-96mm
 
 # The robots on the picture that a chat shows for a link to a page without a picture of its own, from left to right.
 link_picture: [turtlebot3, so-101, lekiwi, xlerobot, upkie, mabel]

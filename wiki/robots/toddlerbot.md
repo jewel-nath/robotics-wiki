@@ -39,7 +39,7 @@ It is a full research platform for RL walking, diffusion-policy manipulation and
 | Actuators (2XC variant) | 2x 2XC430-W250 (hip roll and pitch), 6x 2XL430-W250 (shoulder roll and yaw, elbow, wrist), 6x XC330-T288 (neck, waist, hip yaw), 4x XC430-T240BB (shoulder pitch, ankle roll), 4x XM430-W210 (knee, ankle pitch) | 3, 6 |
 | Actuators (2XM variant) | Stronger hips and arms: by the BOM counts, six 2XC430-W250 take the place of the arms' 2XL430s and four XM430-W350 take the place of the hips' two 2XC430s | 2, 6 |
 | Compute | NVIDIA Jetson Orin NX 16GB | 3, 6 |
-| Sensors | Two fisheye USB cameras, a BNO085 IMU in the chest, two microphones; also a speaker | 3, 6 |
+| Sensors | Two fisheye USB cameras, a BNO085 IMU in the chest, two [microphones](../components/displays-audio/microphone-speaker.md); also a speaker | 3, 6 |
 | Battery | 2000 mAh LiPo (215 g), or a DIY 4S 21700 pack of 5000 mAh (330 g) | 3, 11 |
 | Runtime | Not settled: the paper gives 3 to 5 h of intermittent use in one place and about 2 h in another; the longest untethered walk in its endurance test was 19 min | 3 |
 | Control rates | RL policy at 50 Hz on the Jetson CPU; motor control loop 200 Hz since 2.0 | 2, 3 |

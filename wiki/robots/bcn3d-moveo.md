@@ -34,11 +34,11 @@ that community ROS packages target [6].
 | Item | Value | Source |
 |---|---|---|
 | Axes | 5, plus a servo gripper; `dof: 6` counts the gripper as one | [2][3] |
-| Motors | 6 steppers: NEMA 17 (1.6 A), NEMA 17 with 5:1 planetary gearbox (2 N·m), 2 x NEMA 23 (3 A, 28 kg·cm), NEMA 17 (1.33 A), 35 mm stepper (1 A) | [2] |
+| Motors | 6 steppers: NEMA 17 (1.6 A), NEMA 17 with 5:1 [planetary gearbox](../components/mechanical/bearing-belt-gearbox.md) (2 N·m), 2 x NEMA 23 (3 A, 28 kg·cm), NEMA 17 (1.33 A), 35 mm stepper (1 A) | [2] |
 | Gripper | Hobby servo, 13 kg·cm, 55 g | [2] |
 | Electronics | Arduino Mega 2560, RAMPS 1.4, 6 x TB6560 drivers | [2] |
 | Power | 24 V 320 W supply, 24 V to 12 V converter, two 24 V fans | [2] |
-| Transmission | T5 timing belt (1.8 m) and T5 pulleys | [2] |
+| Transmission | T5 [timing belt](../components/mechanical/bearing-belt-gearbox.md) (1.8 m) and T5 pulleys | [2] |
 | Base | Wooden board, 550 x 550 x 16 mm | [2] |
 | Host link | USB at 250,000 baud | [3][4] |
 | Reach, payload, mass, precision | Not published | — |

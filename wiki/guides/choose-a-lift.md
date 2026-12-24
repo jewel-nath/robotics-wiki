@@ -23,7 +23,7 @@ makes it easier to tip over.
 | Two arms of a few kilograms each, slowly | **one leg of a standing desk** | 600 to 760 mm, 30 to 37 mm/s |
 | The same, with a bending load in writing | an industrial lifting column | 200 to 600 mm, 15 to 40 mm/s |
 | A light lift, or less than 5 kg to carry | a rail with a lead screw, or a servo on a rack | up to 600 mm |
-| Speed | a belt with a brake | 1,200 mm, 300 to 500 mm/s |
+| Speed | a [belt](../components/mechanical/bearing-belt-gearbox.md) with a brake | 1,200 mm, 300 to 500 mm/s |
 
 **First ask whether you need one.** Arms with 700 mm of reach on a fixed post cover a table and one shelf. Every lift brings weight, price
 and play.
@@ -52,7 +52,7 @@ weigh. What nobody publishes is how much it bends sideways, and that decides how
 19 mm/s, with a holding brake [3]. TiMOTION's TL47S-2 carries 700 N over 430 mm at 30 to 42 mm/s and weighs 4.8 kg, without a figure for
 bending [4]. Prices only on request.
 
-**A rail and a screw, built by you.** You choose the length and the stiffness, and it is the lightest. The rail takes the bending, the screw
+**A [rail](../components/mechanical/bearing-belt-gearbox.md) and a screw, built by you.** You choose the length and the stiffness, and it is the lightest. The rail takes the bending, the screw
 only lifts. Nori built one of 600 mm for $287 [2].
 
 **A belt.** Ten times as fast, long and light. It holds nothing by itself: without a brake the arms come down when the power goes.

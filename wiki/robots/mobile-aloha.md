@@ -52,7 +52,7 @@ rate.
 ## How it works
 
 **Base and frame.** The base is an AgileX Tracer, a low differential-drive warehouse robot rated for
-100 kg. An aluminium extrusion frame (4040) carries [two ViperX 300 and two WidowX 250
+100 kg. An aluminium [extrusion](../components/mechanical/frame-fastener.md) frame (4040) carries [two ViperX 300 and two WidowX 250
 arms](interbotix-x-series-arms.md), all facing forward, where ALOHA's face each other [1][2]. The
 battery sits low as ballast against tipping [1]; the tip-over margin is not published.
 

@@ -36,7 +36,7 @@ source [1]. The software is licensed, but **no hardware licence was found** for 
 | Degrees of freedom | 12, three per leg; two optional 9 g ear servos are not counted | [2][4] |
 | Mass, size | About 3 kg; 250 mm long, 220 mm wide, 200 mm high, crouched | [2] |
 | Actuators | Steadywin GIM4305: 4005 brushless motor, 10:1 planetary gearbox, about 3.5 N·m peak, 1.0 N·m continuous with air cooling, about 30 rad/s | [2] |
-| Compute, face | Raspberry Pi 5 (8 GB), M.2 slot for an AI accelerator; 4 x 4 in LCD; 3 W speaker | [2] |
+| Compute, face | Raspberry Pi 5 (8 GB), M.2 slot for an AI accelerator; 4 x 4 in [LCD](../components/displays-audio/screen.md); 3 W [speaker](../components/displays-audio/microphone-speaker.md) | [2] |
 | Sensors | BNO086 IMU; IMX296 fisheye camera (222°) in the nose; microphone; joint angle, velocity and effort; battery voltage | [2] |
 | Power | Two DeWalt 20 V 1.7 Ah power-tool batteries; payload, speed and runtime not published | [4] |
 

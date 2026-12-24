@@ -62,7 +62,7 @@ with the rule in [Choose a base and its motors](../../guides/choose-a-base-and-i
 
 ## Using it
 
-- **Wiring:** two plugs, one for power and one for RS485 [2]. A PC needs a USB-to-RS485 adapter; a microcontroller needs an RS485
+- **Wiring:** two plugs, one for power and one for RS485 [2]. A PC needs a [USB-to-RS485 adapter](../communication/rs485.md); a microcontroller needs an RS485
   transceiver.
 - **A ready board:** Waveshare's DDSM Driver HAT (A) is an ESP32 that takes JSON commands over USB, serial or Wi-Fi. It has four plugs for the
   DDSM115 or DDSM315 and four for the DDSM210 [7]. The DDSM400 needs board (B), because of its LIN bus.

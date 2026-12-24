@@ -40,7 +40,7 @@ themselves against [19][20], and Wonik publishes ROS 2 drivers and models for ea
 | Mass | 1.08 kg: finger 0.17 kg, thumb 0.19 kg (maker's claim) | [1] |
 | Payload | 5 kg (maker's claim) | [1] |
 | Power | 24 V, 100 W | [1] |
-| Host link | CAN at 1 Mbit/s; 333 Hz control rate | [1][4] |
+| Host link | [CAN](../components/communication/can.md) at 1 Mbit/s; 333 Hz control rate | [1][4] |
 | Independent tests | pull-out force 8.5 N per finger [19]; payload 3.6 kg and pinch 1.60 N [20] | [19][20] |
 
 The maker's page gives no size. The LEAP Hand paper describes LEAP as about 30% larger than an

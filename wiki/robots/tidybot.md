@@ -44,7 +44,7 @@ Each TidyBot++ caster is an FRC swerve module with steer and drive motors and an
 all on one CAN bus behind a USB adapter [5][6]. Two printed wheel mounts and a machined shaft move the
 wheel 14 mm off the steering axis; that offset makes it a caster, and the base holonomic [9]. Driving
 all four together moves the base in x, y and yaw at once, avoiding the slow manoeuvres of non-holonomic
-bases [9]. The frame is extrusion with laser-cut acrylic plates, printed mounts and four machined
+bases [9]. The frame is [extrusion](../components/mechanical/frame-fastener.md) with laser-cut acrylic plates, printed mounts and four machined
 shafts [4][5]. A 6 kg lead-acid battery runs the motors and an 8.6 kg power station the arm and the
 computer; both double as counterweights [9].
 

@@ -56,7 +56,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
   and offers UART (DMA or interrupt), USB CDC and UDP-over-LwIP transports; under FreeRTOS the
   task needs over 10 kB of stack, and the README calls it not ready for production [4].
 - **Linking to Linux.** The ST-LINK USB port doubles as a serial port: Zephyr's UART2 console is
-  read from `/dev/ttyACM0` [1]. For CAN, add a transceiver and a USB-CAN adapter on the Linux side.
+  read from `/dev/ttyACM0` [1]. For CAN, add a [transceiver](../communication/can.md) and a USB-CAN adapter on the Linux side.
 
 ## Traps
 

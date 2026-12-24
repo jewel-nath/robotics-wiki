@@ -37,7 +37,7 @@ open: only STLs are out, under a **non-commercial** Creative Commons licence [4]
 | Size, mass | 30 x 20 x 15.5 cm extended; 1.475 kg (Lite 1.35 kg). The launch blog says 28 cm tall, 16 cm wide | [3][5][6] |
 | Motors | Dynamixel: 6 XL330-M288-T (head), 2 XL330-M077-T (antennas), custom XC330-M288-PG with plastic gears (body) | [5] |
 | Camera | Raspberry Pi Camera Module 3 Wide: Sony IMX708, 12 MP, autofocus, 120° | [5] |
-| Audio | 4 PDM MEMS microphones on an XMOS XVF3800 board; 5 W speaker | [5] |
+| Audio | 4 PDM MEMS [microphones](../components/displays-audio/microphone-speaker.md) on an XMOS XVF3800 board; 5 W speaker | [5] |
 | Power | 6.8–7.6 V input; Wireless battery LiFePO4 6.4 V, 2000 mAh, 12.8 Wh; runtime not published, no battery gauge | [5][7] |
 | Assembly | 2 to 3 hours per the guide; testers report 1.5 to 2 hours | [4][7] |
 

@@ -138,7 +138,7 @@ Stopping and leaving the power on (category 2) is no emergency stop [3].
 3. **Letting the button out must not start the robot.** A second button closes the contactor again.
 4. **Keep the computer, the radio and the sensors on.** The robot can then say what happened. A
    [current monitor](../components/sensors/current-sensor.md) shows how full the pack is and which branch took too much.
-5. **A wireless stop comes on top,** never instead. Losing the radio must also stop the robot.
+5. **A [wireless stop](../components/communication/rc-receiver.md) comes on top,** never instead. Losing the radio must also stop the robot.
 
 **What the wiki's robots do:** YOR cuts everything with one normally closed button. OpenAMRobot has two that cut the motors through relays.
 Nori's stop stays latched until somebody resets it. AlohaMini and most robots on bus servos have none: add one between supply and servos.

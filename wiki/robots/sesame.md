@@ -35,7 +35,7 @@ cheap, well-documented, Apache-licensed platform for gaits, expressive faces and
 | Degrees of freedom | 8: two servos per leg, one hip and one leg joint | 1, 3 |
 | Actuators | 8x MG90S metal-gear micro servos, 180-degree type (not continuous rotation) | 2 |
 | Controller | Lolin ESP32-S2 Mini (hand-wired), or Sesame Distro Board V3.1 with an ESP32-S3 | 1, 5 |
-| Display | 0.96 in SSD1306 I2C OLED, 128x64 | 2 |
+| Display | 0.96 in SSD1306 I2C [OLED](../components/displays-audio/screen.md), 128x64 | 2 |
 | Sensors | None in the stock build | 2 |
 | Power | Needs 5 V at 3 A on the servo rail; USB-C PD when tethered, or a battery through a 5 V buck converter. The recommended pack is a Bambu Lab 14500 7.4 V 800 mAh Li-ion | 2 |
 | Printed parts | 11 (internal frame, top and bottom covers, eight leg joints) | 3, 6 |

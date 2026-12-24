@@ -55,7 +55,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
   UART, Wi-Fi UDP and Ethernet UDP on the micro-ROS site [6]; UART and Wi-Fi UDP in
   `micro_ros_setup` [7]. None documents USB. See [micro-ROS](../../software/firmware/micro-ros.md).
 - **Host link and wiring:** the UART port's bridge or the native USB serial device [1][2], or Wi-Fi.
-  TWAI needs a 3.3 V CAN transceiver; a single supply should give 500 mA or more [1].
+  TWAI needs a 3.3 V [CAN transceiver](../communication/can.md); a single supply should give 500 mA or more [1].
 
 ## Classic ESP32
 

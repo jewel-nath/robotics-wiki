@@ -71,6 +71,8 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
   [LeRobot](../robot-learning/frameworks/lerobot.md) knows Feetech and Dynamixel out of the box.
 - **Supply.** Six small servos fit a 12 V, 10 A supply. A pair of CAN arms needs a 24 V battery or a strong supply, fuses and thick wire:
   [Size the power and the emergency stop](size-the-power-and-the-emergency-stop.md).
+- **The adapter.** A computer reaches CAN motors through a [CAN adapter](../components/communication/can.md), serial servos through a
+  [servo adapter](../components/motor-drivers/servo-adapter.md).
 - **Wiring.** Serial servos and CAN motors are chained, so one cable carries the current of all motors behind it. Feed long chains from
   both ends.
 

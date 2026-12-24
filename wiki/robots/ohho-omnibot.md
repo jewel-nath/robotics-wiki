@@ -36,7 +36,7 @@ only; the README says of Nav2 that nothing was run on the real robot [1][2].
 | Item | Value | Source |
 |---|---|---|
 | Degrees of freedom | 10 counted: 4 wheels, 5 arm joints, gripper | [6] |
-| Drive | 4 mecanum wheels of 80 mm, 215 mm apart across and 165 mm along; holonomic | [1][6] |
+| Drive | 4 [mecanum wheels](../components/mechanical/wheel-caster.md) of 80 mm, 215 mm apart across and 165 mm along; holonomic | [1][6] |
 | Speed | The base driver clips every command to 0.12 m/s and 0.5 rad/s. Nav2 and the teleoperation gate are set to 0.20 m/s and 1.0 rad/s | [1][4][7] |
 | Chassis | Two aluminium plates, 265 x 250 mm; arm mounted 242 mm above the floor (from the model) | [6] |
 | Motor board | Yahboom expansion board, USB serial at 115200 baud | [1][7] |

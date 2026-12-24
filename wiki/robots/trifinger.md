@@ -37,7 +37,7 @@ TriFingerPro, ran the Real Robot Challenge, so many papers and public datasets c
 | Variant in frontmatter | TriFingerEdu v1, the open version | [3][9] |
 | Layout | 3 identical fingers on an aluminium frame; can also hang upside down | [3] |
 | DoF | 9, all torque-controlled: 3 per finger | [1][3] |
-| Actuators | T-Motor Antigravity 4004 300kV brushless motors, two-stage 3:1 timing-belt reduction (9:1) | [4][5] |
+| Actuators | T-Motor Antigravity 4004 300kV brushless motors, two-stage 3:1 [timing-belt](../components/mechanical/bearing-belt-gearbox.md) reduction (9:1) | [4][5] |
 | Actuator core | 150 g, 2.5 N·m at 12 A (module core as documented for ODRI legs) | [5] |
 | Joint speed | up to 416 rpm, derived from motor data and gearing | [1] |
 | Encoders | optical, 5,000 lines per channel, 20,000 counts per motor turn | [5] |

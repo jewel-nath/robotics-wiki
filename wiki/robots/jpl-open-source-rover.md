@@ -84,7 +84,7 @@ authors say the code should not depend on the ROS 2 version [9][12]. Its package
 - `osr_interfaces`: custom drive, corner and status messages [10].
 - `osr_bringup`: launch files and parameters, including rover dimensions and wheel radius [10].
 
-A USB gamepad (Xbox-style or a Spektrum transmitter with a USB dongle) drives it by hand [2][13].
+A USB [gamepad](../components/displays-audio/button-gamepad.md) (Xbox-style or a Spektrum transmitter with a USB dongle) drives it by hand [2][13].
 The servos must be calibrated once: a script finds the centre pulse width for each corner [13].
 
 ### Simulation

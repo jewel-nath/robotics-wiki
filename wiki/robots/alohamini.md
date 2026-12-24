@@ -36,7 +36,7 @@ load claims need a careful reading.
 |---|---|---|---|
 | Degrees of freedom | 16: base 3, lift 1, two arms of 5 joints and a gripper | 18: the same with 6-joint arms | [1][14] |
 | Arm reach and payload (claims) | 40 cm, 0.3 kg | 52 cm, 1 kg | [1] |
-| Drive | three 4 in omni wheels, each on an STS3215 (12 V, 1:345) | three 127 mm omni wheels, same servo | [3][5] |
+| Drive | three 4 in [omni wheels](../components/mechanical/wheel-caster.md), each on an STS3215 (12 V, 1:345) | three 127 mm omni wheels, same servo | [3][5] |
 | Base load (claim) | 10 kg | 70 kg, examined below | [1] |
 | Lift | one STS3215; 0 to 60 cm; 5 kg (claim) | one STS3095, 95 kg·cm; ±0.3 m in the URDF; 30 kg (claim) | [1][2][5][9] |
 | Forward speed | presets 0.15 to 0.25 m/s; 0.27 m/s at the code's wheel limit (computed) | same presets; 0.33 m/s (computed) | [10] |

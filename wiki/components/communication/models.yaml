@@ -1,0 +1,334 @@
+# The parts that carry data between boards or by radio, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml
+# holds the kinds and the keys of `specs`. After a change run tools/build_index.py: it writes these rows into the pages and into this
+# folder's README.md. Boards that a servo bus plugs into are in motor-drivers/, and a microcontroller with Wi-Fi is in microcontrollers/.
+
+# ---- CAN: transceivers for a microcontroller ----
+
+- id: waveshare-sn65hvd230-can-board
+  maker: waveshare
+  model: SN65HVD230 CAN Board
+  kind: can
+  does: Puts a 3.3 V microcontroller that has a CAN controller, such as an ESP32-S3 or an STM32, on the bus
+  specs: {bit_rate_mbps: 1, logic_v: 3.3, voltage_v: "3-3.6", mass_g: 3}
+  interfaces: [can]
+  price: {usd: 4.99, as_of: 2026-12-25, url: "https://www.waveshare.com/sn65hvd230-can-board.htm", at: maker}
+  docs: "https://www.waveshare.com/wiki/SN65HVD230_CAN_Board"
+  checked: 2026-12-25
+  page: can
+  note: No CAN FD. Its 120 Ω resistor is fixed, so it belongs at an end of the bus. The supply range is that of its chip
+
+- id: adafruit-can-pal-5708
+  maker: adafruit
+  model: CAN Pal, TJA1051T/3 (5708)
+  kind: can
+  does: Puts a microcontroller with a CAN or CAN FD controller on the bus, with a switch for the resistor
+  specs: {bit_rate_mbps: "up to 5", logic_v: "3.3-5"}
+  interfaces: [can]
+  price: {usd: 3.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/5708", at: maker}
+  docs: "https://www.adafruit.com/product/5708"
+  checked: 2026-12-25
+  page: can
+  note: Runs from 3.3 V and makes the 5 V for its chip itself. The microcontroller needs a CAN controller, and one with FD for more than 1 Mbit/s
+
+# ---- CAN: boards for a Raspberry Pi ----
+
+- id: waveshare-rs485-can-hat
+  maker: waveshare
+  model: RS485 CAN HAT
+  kind: can
+  does: One CAN and one RS485 bus on a Raspberry Pi, for little money
+  specs: {logic_v: 3.3, voltage_v: 3.3, channels: 1, mass_g: 18, size_mm: "65 x 30"}
+  interfaces: [spi, uart, can, rs485]
+  price: {usd: 13.99, as_of: 2026-12-25, url: "https://www.waveshare.com/rs485-can-hat.htm", at: maker}
+  docs: "https://www.waveshare.com/wiki/RS485_CAN_HAT"
+  checked: 2026-12-25
+  page: can
+  note: SocketCAN through the MCP2515 chip. No CAN FD, not isolated. A small switch turns each 120 Ω resistor on. Boards with an 8 MHz and a 12 MHz crystal exist
+
+- id: waveshare-2-ch-can-fd-hat
+  maker: waveshare
+  model: 2-CH CAN FD HAT
+  kind: can
+  does: Two isolated CAN FD buses on a Raspberry Pi, for example one for each arm
+  specs: {bit_rate_mbps: "up to 8", logic_v: "3.3-5", voltage_v: "8-28", channels: 2, size_mm: "65 x 56.5"}
+  interfaces: [spi, can]
+  price: {usd: 46.99, as_of: 2026-12-25, url: "https://www.waveshare.com/2-ch-can-fd-hat.htm", at: maker}
+  docs: "https://www.waveshare.com/wiki/2-CH_CAN_FD_HAT"
+  checked: 2026-12-25
+  page: can
+  note: SocketCAN. 8 Mbit/s is the limit in theory, says Waveshare. Set its logic jumper to 3.3 V for a Pi. The 8 to 28 V input is optional and feeds the Pi too. 120 Ω by jumper
+
+- id: mjbots-pi3hat-r4-5
+  maker: mjbots
+  model: pi3hat r4.5
+  kind: can
+  does: Five CAN FD buses, a motion sensor and the 5 V supply for a Raspberry Pi 4 in a walking robot
+  specs: {bit_rate_mbps: "up to 5", voltage_v: "8-54", channels: 5}
+  interfaces: [spi, can, xt30]
+  price: {usd: 149, as_of: 2026-12-25, url: "https://mjbots.com/products/mjbots-pi3hat-r4-5", at: maker}
+  docs: "https://mjbots.com/products/mjbots-pi3hat-r4-5"
+  checked: 2026-12-25
+  page: can
+  note: For the Pi 3B+ and 4B, not the 5. No SocketCAN, but mjbots' own library. A 120 Ω resistor is fixed at every port, so each must be an end of its bus
+
+# ---- CAN: USB adapters, from cheap to dear ----
+
+- id: waveshare-usb-can-a
+  maker: waveshare
+  model: USB-CAN-A
+  kind: can
+  does: Watches and sends classic CAN from a computer, through a serial port with a protocol of its own
+  specs: {bit_rate_mbps: "up to 1", channels: 1}
+  interfaces: [usb, can]
+  price: {usd: 18.99, as_of: 2026-12-25, url: "https://www.waveshare.com/usb-can-a.htm", at: maker}
+  docs: "https://www.waveshare.com/wiki/USB-CAN-A"
+  checked: 2026-12-25
+  page: can
+  note: Neither CAN FD nor SocketCAN, so can-utils and most ROS 2 drivers do not see it. A switch turns the 120 Ω resistor on
+
+- id: damiao-usb-canfd-dual
+  maker: damiao
+  model: USB to CANFD Dual Module
+  kind: can
+  does: Two CAN FD buses on one USB socket for little money, from the maker of the DM joint motors
+  specs: {channels: 2}
+  interfaces: [usb-c, can]
+  price: {usd: 25, as_of: 2026-12-25, url: "https://aifitlab.com/products/damiao-usb-to-can-canfd-module", at: distributor}
+  docs: "https://aifitlab.com/products/damiao-usb-to-can-canfd-module"
+  figures_from: seller
+  checked: 2026-12-25
+  page: can
+  note: The seller says SocketCAN and CAN FD, and names no bit rate, resistor or isolation. $30 with a housing. The cheaper USB to CAN Module has no CAN FD in the seller's table
+
+- id: mjbots-mjcanfd-usb-1x
+  maker: mjbots
+  model: mjcanfd-usb-1x
+  kind: can
+  does: A tiny CAN FD adapter that Linux knows without a driver to install
+  specs: {channels: 1, mass_g: 3.4, size_mm: "30 x 18"}
+  interfaces: [usb-c, can, jst-ph]
+  price: {usd: 39, as_of: 2026-12-25, url: "https://mjbots.com/products/mjcanfd-usb-1x", at: maker}
+  docs: "https://mjbots.com/products/mjcanfd-usb-1x"
+  checked: 2026-12-25
+  page: can
+  note: SocketCAN through gs_usb, and a serial port beside it. The program turns the resistor on. Not isolated. Its page names 12 Mbit/s for the standard, not for the board. It takes the place of fdcanusb
+
+- id: openlight-labs-canable-2-0
+  maker: openlight-labs
+  model: CANable 2.0
+  kind: can
+  does: The open-hardware adapter that many guides and copies are based on
+  specs: {bit_rate_mbps: "up to 1", channels: 1}
+  interfaces: [usb-c, can, screw-terminal]
+  price:
+  docs: "https://openlightlabs.com/products/canable-2-0"
+  checked: 2026-12-25
+  page: can
+  note: Sold out on 2026-12-25, and the shop showed no dollars. SocketCAN only through slcand. CAN FD is called beta. A switch turns the resistor on. Its 5 V pin is an output
+
+- id: ctr-electronics-canivore
+  maker: ctr-electronics
+  model: CANivore
+  kind: can
+  does: Gives CTRE's swerve motors and encoders a CAN FD bus of their own, as TidyBot++ has it
+  specs: {voltage_v: "6-28", channels: 1}
+  interfaces: [usb-c, can]
+  price: {usd: 299.99, as_of: 2026-12-25, url: "https://store.ctr-electronics.com/products/canivore", at: maker}
+  docs: "https://store.ctr-electronics.com/products/canivore"
+  checked: 2026-12-25
+  page: can
+  note: On Linux it supports CTR Electronics' own devices, says the maker. Runs from USB too. The program turns the 120 Ω resistor on. Only CAN FD devices work on an FD bus
+
+- id: peak-system-pcan-usb-fd
+  maker: peak-system
+  model: PCAN-USB FD (IPEH-004022)
+  kind: can
+  does: The isolated adapter of laboratories, which makers of hands and arms name in their guides
+  specs: {bit_rate_mbps: "up to 12", voltage_v: 5, channels: 1, mass_g: 68, size_mm: "75 x 43 x 22"}
+  interfaces: [usb, can]
+  price: {usd: 368, as_of: 2026-12-25, url: "https://gridconnect.com/products/can-usb-fd-adapter-pcan-usb-fd", at: distributor}
+  docs: "https://gridconnect.com/products/can-usb-fd-adapter-pcan-usb-fd"
+  figures_from: seller
+  checked: 2026-12-25
+  page: can
+  note: SocketCAN. Isolated up to 500 V. Its resistor is off when it is delivered. D-Sub plug with 9 pins
+
+# ---- RS485 ----
+
+- id: waveshare-usb-to-rs485-c
+  maker: waveshare
+  model: USB TO RS485 (C)
+  kind: rs485
+  does: Puts a computer on an RS485 bus of hub motors, grippers or sensors, and keeps their faults away from its USB socket
+  specs: {bit_rate_mbps: "up to 0.512", voltage_v: 5, channels: 1}
+  interfaces: [usb, rs485, screw-terminal]
+  price: {usd: 13.99, as_of: 2026-12-25, url: "https://www.waveshare.com/usb-to-rs485-c.htm", at: maker}
+  docs: "https://www.waveshare.com/usb-to-rs485-c.htm"
+  checked: 2026-12-25
+  page: rs485
+  note: Isolated, for at most 566 V all day. Too slow for a servo bus at 1 Mbaud. 120 Ω is on the board. Changes between sending and receiving by itself
+
+- id: waveshare-2-ch-rs485-hat
+  maker: waveshare
+  model: 2-CH RS485 HAT
+  kind: rs485
+  does: Two isolated RS485 buses on a Raspberry Pi, without a USB socket
+  specs: {bit_rate_mbps: "up to 0.9216", logic_v: "3.3-5", channels: 2, size_mm: "65 x 56.5"}
+  interfaces: [spi, rs485]
+  price: {usd: 18.99, as_of: 2026-12-25, url: "https://www.waveshare.com/2-ch-rs485-hat.htm", at: maker}
+  docs: "https://www.waveshare.com/2-ch-rs485-hat.htm"
+  checked: 2026-12-25
+  page: rs485
+  note: Each bus changes between sending and receiving by itself
+
+- id: sparkfun-rs485-transceiver-10124
+  maker: sparkfun
+  model: Transceiver breakout, RS-485 (BOB-10124)
+  kind: rs485
+  does: Turns the serial port of a 3.3 V microcontroller into RS485
+  specs: {bit_rate_mbps: "up to 10", logic_v: "3.3-5", voltage_v: 3.3}
+  interfaces: [uart, rs485, screw-terminal]
+  price: {usd: 12.5, as_of: 2026-12-25, url: "https://www.sparkfun.com/sparkfun-transceiver-breakout-rs-485.html", at: maker}
+  docs: "https://www.sparkfun.com/sparkfun-transceiver-breakout-rs-485.html"
+  checked: 2026-12-25
+  page: rs485
+  note: Sends or receives, not both at once. One more pin of the microcontroller must change the direction
+
+# ---- Wi-Fi and Bluetooth ----
+
+- id: intel-wi-fi-ax210
+  maker: intel
+  model: Wi-Fi 6E AX210 (AX210.NGWG.NV)
+  kind: wifi-bluetooth
+  does: The card for the M.2 slot of a mini PC or a carrier board, with Wi-Fi and Bluetooth
+  specs: {mass_g: 2.8, size_mm: "22 x 30 x 2.4"}
+  interfaces: [pcie, usb, wifi, bluetooth]
+  price: {usd: 11, as_of: 2026-12-25, url: "https://www.intel.com/content/www/us/en/products/sku/204836/intel-wifi-6e-ax210-gig/ordering.html", at: maker}
+  docs: "https://www.intel.com/content/www/us/en/products/sku/204836/intel-wifi-6e-ax210-gig/specifications.html"
+  checked: 2026-12-25
+  page: radio-module
+  note: 2.4, 5 and 6 GHz, Linux named by Intel. The price is Intel's list price; shops ask more. Two antennas are bought apart. Made for 0 to 50 °C
+
+- id: alfa-network-awus036axml
+  maker: alfa-network
+  model: AWUS036AXML
+  kind: wifi-bluetooth
+  does: Gives a robot in a metal case two outside antennas, over USB
+  specs: {}
+  interfaces: [usb-c, usb, wifi]
+  price: {usd: 69.97, as_of: 2026-12-25, url: "https://store.rokland.com/collections/wi-fi-usb-adapters/products/alfa-awus036axml-802-11ax-wifi-6-1800-mbps-tri-band-wifi-usb-adapter-w-bluetooth", at: distributor}
+  docs: "https://store.rokland.com/collections/wi-fi-usb-adapters/products/alfa-awus036axml-802-11ax-wifi-6-1800-mbps-tri-band-wifi-usb-adapter-w-bluetooth"
+  figures_from: seller
+  checked: 2026-12-25
+  page: radio-module
+  note: 2.4, 5 and 6 GHz with the MT7921AUN chip, which works on Ubuntu, says the seller. The plugs for the antennas are RP-SMA
+
+# ---- LoRa ----
+
+- id: adafruit-rfm95w-3072
+  maker: adafruit
+  model: RFM95W breakout, 868 or 915 MHz (3072)
+  kind: lora
+  does: Sends a few bytes from a field robot to a second one of its kind, up to about 2 km
+  specs: {band_mhz: "868-915", logic_v: "3-5", voltage_v: "3-5", mass_g: 3.1, size_mm: "29 x 25 x 4"}
+  interfaces: [spi]
+  price: {usd: 19.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3072", at: maker}
+  docs: "https://www.adafruit.com/product/3072"
+  checked: 2026-12-25
+  page: radio-module
+  note: You need two. The program sets the frequency, so set the one that your country allows. The antenna is a piece of wire that you solder on
+
+- id: waveshare-sx1262-868m-lora-hat
+  maker: waveshare
+  model: SX1262 868M LoRa HAT
+  kind: lora
+  does: Sends a few bytes over kilometres from a Raspberry Pi, over a plain serial port
+  specs: {bit_rate_mbps: "0.0024-0.0625", band_mhz: "850.125-930.125", logic_v: "3.3-5", voltage_v: 5}
+  interfaces: [uart]
+  price: {usd: 23.99, as_of: 2026-12-25, url: "https://www.waveshare.com/sx1262-868m-lora-hat.htm", at: maker}
+  docs: "https://www.waveshare.com/sx1262-868m-lora-hat.htm"
+  checked: 2026-12-25
+  page: radio-module
+  note: You need two. The lowest price of its versions, which differ by antenna and band, 433 and 470 MHz too. No LoRaWAN. Up to 5 km in the open, says the maker
+
+- id: seeed-studio-wio-e5-mini
+  maker: seeed-studio
+  model: Wio-E5 mini
+  kind: lora
+  does: Reports to a LoRaWAN network, by plain text commands over USB or a serial port
+  specs: {band_mhz: "868-915", voltage_v: "3.7-5", size_mm: "50 x 23"}
+  interfaces: [usb-c, uart]
+  price: {usd: 21.9, as_of: 2026-12-25, url: "https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html", at: maker}
+  docs: "https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html"
+  checked: 2026-12-25
+  page: radio-module
+  note: Has an STM32 of its own that you can program. Up to 10 km in the open, says the maker
+
+# ---- remote control ----
+
+- id: radiomaster-er6
+  maker: radiomaster
+  model: ER6
+  kind: rc-receiver
+  does: Six servo outputs and a serial one for a rover that somebody steers by hand
+  specs: {voltage_v: "4.5-8.4", channels: 6, mass_g: 14.5, size_mm: "43 x 25 x 15"}
+  interfaces: [pwm, crsf, sbus]
+  price: {usd: 24.99, as_of: 2026-12-25, url: "https://www.radiomasterrc.com/products/er6-2-4ghz-elrs-pwm-receiver", at: maker}
+  docs: "https://www.radiomasterrc.com/products/er6-2-4ghz-elrs-pwm-receiver"
+  checked: 2026-12-25
+  page: rc-receiver
+  note: ExpressLRS on 2.4 GHz. Reports the battery's voltage, 4 to 35 V. Set what each output does when the link is lost
+
+- id: radiomaster-rp3-v2
+  maker: radiomaster
+  model: RP3 V2
+  kind: rc-receiver
+  does: A tiny receiver without servo plugs, for a microcontroller that reads all channels from one wire
+  specs: {rate_hz: "25-1000", band_mhz: "2404-2479", voltage_v: 5, mass_g: 4.6, size_mm: "22 x 13 x 4"}
+  interfaces: [crsf]
+  price: {usd: 19.99, as_of: 2026-12-25, url: "https://www.radiomasterrc.com/products/rp3-expresslrs-2-4ghz-nano-receiver", at: maker}
+  docs: "https://www.radiomasterrc.com/products/rp3-expresslrs-2-4ghz-nano-receiver"
+  checked: 2026-12-25
+  page: rc-receiver
+  note: Reduced from $22.99. Sold in two versions, FCC and LBT; take the one for your region, and the same for the transmitter
+
+- id: flysky-fs-ia6b
+  maker: flysky
+  model: FS-iA6B
+  kind: rc-receiver
+  does: Six servo outputs for the cheap FlySky transmitters
+  specs: {voltage_v: "4-8.4", channels: 6, mass_g: 10, size_mm: "47 x 26.2 x 15"}
+  interfaces: [pwm, ppm, ibus, sbus]
+  price: {usd: 15, as_of: 2026-12-25, url: "https://www.helidirect.com/products/flysky-ia6b-6ch-afhds-2a-receiver", at: distributor}
+  docs: "https://www.flysky-cn.com/ia6b-canshu"
+  checked: 2026-12-25
+  page: rc-receiver
+  note: 2.4 GHz with FlySky's own protocol AFHDS 2A. 500 to 1,500 m in the air, says the maker
+
+# ---- the phone network ----
+
+- id: waveshare-sim7670g-hat
+  maker: waveshare
+  model: SIM7670G LTE Cat-1/GNSS HAT
+  kind: mobile-network
+  does: Puts an outdoor robot on the 4G network, for its state, its position and small pictures
+  specs: {bit_rate_mbps: "up to 10", logic_v: 3.3, voltage_v: 5, size_mm: "85 x 56.7"}
+  interfaces: [usb, uart]
+  price: {usd: 44.99, as_of: 2026-12-25, url: "https://www.waveshare.com/sim7670g-lte-cat-1-gnss-hat.htm", at: maker}
+  docs: "https://www.waveshare.com/sim7670g-lte-cat-1-gnss-hat.htm"
+  checked: 2026-12-25
+  page: radio-module
+  note: 4G only, no 2G or 3G to fall back on. 5 Mbit/s up. Has a GPS receiver and three more USB sockets. Compare its bands with your operator's
+
+- id: waveshare-sim7600g-h-hat-b
+  maker: waveshare
+  model: SIM7600G-H 4G HAT (B)
+  kind: mobile-network
+  does: The faster 4G board, for video from the robot
+  specs: {bit_rate_mbps: "up to 150", voltage_v: 5, size_mm: "65 x 32"}
+  interfaces: [usb]
+  price: {usd: 111.99, as_of: 2026-12-25, url: "https://www.waveshare.com/sim7600g-h-4g-hat-b.htm", at: maker}
+  docs: "https://www.waveshare.com/sim7600g-h-4g-hat-b.htm"
+  checked: 2026-12-25
+  page: radio-module
+  note: 50 Mbit/s up, in the best case. Falls back to 3G and 2G. Has a GPS receiver

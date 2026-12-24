@@ -61,7 +61,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
   porting a 3.5 design, level-shift its 5 V encoders and sensors.
 - **Back-powered USB port.** VIN and VUSB are joined: do not power VIN while USB is plugged in, or
   cut the pads on the bottom first [1][2]. Feed servos from their own supply.
-- **CAN silent on the bus.** Each controller needs a transceiver [1]; only one does CAN FD [3].
+- **CAN silent on the bus.** Each controller needs a [transceiver](../communication/can.md) [1]; only one does CAN FD [3].
   Boards made before July 2021 carry the "A" chip; the "B" chip fixes obscure CAN bus bugs [1].
 - **No Ethernet link.** TEENSY41_NE has no PHY; every 4.1 needs the separate MagJack kit [1].
 - **Board vanishes from USB.** If running code ignores USB, auto-programming fails: press Program,

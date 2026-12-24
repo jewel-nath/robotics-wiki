@@ -54,7 +54,7 @@ folders at commit `71add18` [9]; the three larger Waveshare boards were added an
 
 ## What decides it
 
-- **The screen sets the size.** With 1.5 mm walls a 40 mm box leaves about 37 mm inside. A 1.28"
+- **The [screen](../components/displays-audio/screen.md) sets the size.** With 1.5 mm walls a 40 mm box leaves about 37 mm inside. A 1.28"
   round, 1.54" square or 1.69" IPS panel fits. A 1.43" 466×466 AMOLED needs a box of about 42 mm,
   and a 2.0" panel does not fit (calculated from panel sizes).
 - **Voice needs PSRAM, and barge-in needs an echo reference.**

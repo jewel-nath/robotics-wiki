@@ -39,7 +39,7 @@ The authors' figures from the paper, unless marked. Pixel is not a product.
 |---|---|---|
 | Degrees of freedom | 23 commanded: two 7-DoF arms (14), torso pitch (1), head (2), lift (1), base x, y and yaw (3), two grippers (2) | [1] |
 | Size | Footprint 45.5 x 53.5 cm; about 1.5 m tall in the page's 3D model, which does not say how high the lift is | [1][2] |
-| Base | Four SDS MK4n swerve modules with Colson wheels on an aluminium extrusion frame | [1] |
+| Base | Four SDS MK4n swerve modules with [Colson wheels](../components/mechanical/wheel-caster.md) on an aluminium [extrusion](../components/mechanical/frame-fastener.md) frame | [1] |
 | Lift | 430 mm of travel at 75 mm/s; carries 26 kg, designed for 40 kg | [1] |
 | Arms | Two AgileX NERO, rated 3 kg each | [1] |
 | Grippers | Own design: 240 mm opening, 680 g, under $200; 92.9 ± 2.4 N closing force, measured by the authors | [1] |

@@ -36,7 +36,7 @@ Figures are the open build's; the kit's are marked.
 
 | Item | Value | Source |
 |---|---|---|
-| Drive | Two driven wheels and a ball caster; DOF counts the two wheels | [1][4] |
+| Drive | Two driven wheels and a [ball caster](../components/mechanical/wheel-caster.md); DOF counts the two wheels | [1][4] |
 | Wheels | 65 mm across, 25 mm wide (code and model) | [1][2] |
 | Motors | 6 V TT motors with encoders; the kit has 12 V angled motors. Gear ratio not published | [1][4] |
 | Motor control | Arduino Nano and an L298N driver | [1][3] |

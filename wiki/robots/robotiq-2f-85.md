@@ -62,7 +62,7 @@ The gripper has its own controller. A host writes three byte-sized requests (pos
 force, each 0 to 255) over Modbus RTU and reads back position, motor current and an object-status
 flag that says whether the fingers stopped on contact while opening or closing [6]. The force
 register is not a value in newtons: the real grip force also depends on speed, so it cannot be
-converted [6]. It connects through a USB to RS-485 adapter or the tool connector of a Universal
+converted [6]. It connects through a [USB to RS-485 adapter](../components/communication/rs485.md) or the tool connector of a Universal
 Robots arm, at 24 V [6].
 
 Robotiq released its own ROS 2 packages in August 2026: a `ros2_control` hardware interface built

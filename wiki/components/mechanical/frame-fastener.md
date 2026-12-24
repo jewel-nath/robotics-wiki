@@ -1,0 +1,91 @@
+---
+type: part
+name: Frames, sheets, screws and inserts
+summary: "What holds a robot together: slotted aluminium profiles, plates of aluminium, polycarbonate and carbon fibre that a service cuts to your drawing, heat-set inserts for printed parts, and the screws. Which one for a first frame, and why frames come loose."
+tags: [3d-printed, beginner-friendly, low-cost]
+keywords: [frame, chassis, extrusion, aluminium-profile, 2020, t-slot, v-slot, gorail, t-nut, heat-set-insert, threaded-insert, m3, m4, screw, stand-off, nylon, sheet-metal, laser-cutting, 5052, aluminium, polycarbonate, acrylic, plywood, carbon-fibre, thread-locker]
+kind: [extrusion, screw, sheet]
+alternatives: [wheel-caster, bearing-belt-gearbox]
+evidence: researched
+last_verified: 2026-12-25
+---
+
+# Frames, sheets, screws and inserts
+
+Three ways to a frame: profiles that you screw together, plates that somebody cuts, and printed parts. Most robots mix them. [TidyBot++](../../robots/tidybot.md)
+has a frame of profiles with cut acrylic plates and printed mounts.
+
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Extrusion**
+
+| Model | Maker | Bore (mm) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|
+| Slotted extrusion 20 × 20 mm, 610 mm (1221) | Adafruit | — | — | 610 × 20 × 20 | — | [$7.50](https://www.adafruit.com/product/1221), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1221) | A slot on each of the four sides. The hole in the middle is about 4.45 mm |
+| goRAIL, 240 mm (1109-0024-0240) | goBILDA | 14 | 128 | — | — | [$8.99](https://www.gobilda.com/1109-series-gorail-240mm-length/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/1109-series-gorail-240mm-length/) | For M4 screws and goBILDA's own nuts. Turns inside a 32 mm bearing. From 43 mm upwards in the series |
+
+**Screw**
+
+| Model | Maker | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|
+| Heat-set insert M3 × 5.7, 100 pieces | ruthex | — | — | [2026-12-25](https://www.ruthex.de/en/collections/gewindeeinsatze/products/ruthex-gewindeeinsatz-m3-100-stuck-rx-m3x5-7-messing-gewindebuchsen) | The maker's shop shows euros only, €8.99 for 100 with tax. For PLA, PETG, ABS and other plastics that melt. A short one of 4 mm exists |
+| M4 socket head screws, 550 pieces (3201-0004-0001) | goBILDA | — | [$54.99](https://www.gobilda.com/m4-socket-head-screw-assortment-pack-550-pcs/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/m4-socket-head-screw-assortment-pack-550-pcs/) | Zinc-plated steel, for a 3 mm hex key |
+| Black nylon screws and stand-offs, M3 (4685) | Adafruit | — | [$16.95](https://www.adafruit.com/product/4685), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/4685) | For boards only, not for a part that carries a load |
+
+**Sheet**
+
+| Model | Maker | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|
+| 5052 H32 aluminium, cut to your drawing | SendCutSend | — | — | — | [2026-12-25](https://sendcutsend.com/materials/5052-aluminum/) | 1.02 to 12.7 mm thick, laser cut to 0.13 mm (0.005 in), and bent on request. The price comes from your own drawing |
+| Polycarbonate, cut to your drawing | SendCutSend | — | — | — | [2026-12-25](https://sendcutsend.com/materials/polycarbonate/) | 3, 4.5 and 5.6 mm thick. Routed, not cut by laser. The price comes from your own drawing |
+| EconomyPlate carbon fibre, 1/16" × 12" × 12" | DragonPlate | 305 × 305 × 1.6 | — | [$61.65](https://dragonplate.com/economyplate-solid-carbon-fiber-sheet-1_16-x-12-x-12), 2026-12-25 | [2026-12-25](https://dragonplate.com/economyplate-solid-carbon-fiber-sheet-1_16-x-12-x-12) | The size is turned from inches into mm. The fibres run two ways only, so it is weaker on the slant |
+<!-- models:end -->
+
+Lines without a source number are the wiki's own advice, or follow from the figures above.
+
+## Which one
+
+| Job | Take | Why |
+|---|---|---|
+| A first frame that will still change | 20 x 20 mm profile | cut with a hacksaw, and everything can slide |
+| The same without a saw | goRAIL | cut and threaded at the ends |
+| A base of 25 kg and more | profile of 30 or 40 mm | [Mobile ALOHA](../../robots/mobile-aloha.md) uses 40 x 40, [AhaRobot](../../robots/aharobot.md) 30 mm. No row yet: on 2026-12-25 we found no page with both figures and a price |
+| A flat or bent metal part | 5052 aluminium, cut to order | made for bending; 1 to 12.7 mm thick [1] |
+| A clear cover that may get a knock | polycarbonate | tough. Acrylic is clearer, and it cracks |
+| A light and stiff plate | carbon fibre | dear; see the trap about dust and current |
+| A cheap first plate | plywood from any shop, 3 to 6 mm | easy to cut, drill and throw away |
+| A thread in a printed part | heat-set inserts M3 | can be opened many times |
+| Hold circuit boards | nylon stand-offs | cannot make a short circuit |
+
+## Using it
+
+- **Triangles or plates make a frame stiff,** corner brackets alone do not. One plate screwed across a rectangle does more than thicker profile.
+- **Measure the diagonals.** If both are the same, the rectangle is square.
+- **Order plates from a drawing in DXF,** at 1:1 and in millimetres. Put a slot instead of a hole where parts must be moved.
+- **Inserts:** make the hole as the maker of the insert says, melt it in slowly and straight with a soldering iron, and stop just below the surface. The sizes
+  and the limits for PETG are in the skill [cad-design-for-printing](../../../skills/cad-design-for-printing/SKILL.md).
+- **One screw size for the whole robot,** M3 or M4, and one key. You will be glad in the field.
+
+## Traps
+
+- **Frames come loose.** Motors shake every screw. Use thread locker on metal in metal, and a spring or lock nut elsewhere. Look at all of them after
+  the first hour of driving.
+- **No thread locker on plastic.** The usual kinds make polycarbonate and ABS crack.
+- **Carbon fibre conducts.** It shorts a circuit board that lies on it, and it weakens Wi-Fi and GPS behind it. **Its dust harms lungs and eyes:** cut it wet,
+  with a mask and glasses, or have it cut.
+- **Polycarbonate is milled, not laser cut** by SendCutSend [2]. Never put it or PVC into your own laser without asking the maker of the machine: PVC gives off
+  poisonous gas.
+- **Slots are not all alike.** "20 x 20" says nothing about the nut. Buy profile and nuts from the same series.
+- **Inches in a metric frame.** 1/16" is 1.6 mm, and a 10-32 screw is almost, but not, an M5.
+- **Sharp edges cut cables.** Break every edge with a file, and put a rubber ring into each hole that a cable goes through.
+
+## Alternatives
+
+- **Printed parts alone** carry small robots: [design for printing](../../../skills/cad-design-for-printing/SKILL.md).
+- **An IKEA cart** as the base of [XLeRobot](../../robots/xlerobot.md): a frame for a few dollars.
+
+## Sources
+
+1. [SendCutSend: 5052 aluminium](https://sendcutsend.com/materials/5052-aluminum/), accessed 2026-12-25
+2. [SendCutSend: polycarbonate](https://sendcutsend.com/materials/polycarbonate/), accessed 2026-12-25

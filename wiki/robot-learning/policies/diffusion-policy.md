@@ -151,6 +151,12 @@ e-stop, with speed or torque limits. See
 [pi0](../models/pi0.md), [SmolVLA](../models/smolvla.md); benchmarks:
 [LIBERO](../benchmarks/libero.md), [RoboCasa](../benchmarks/robocasa.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[Data Scaling Laws](../../papers/data-collection.md#data-scaling-laws),** 2024: Record in many rooms, with another object in each, and about 50 times per room; more repeats in one room soon stop helping.
+<!-- papers:end -->
+
 ## Sources
 
 1. [diffusion_policy repository: README, LICENSE, conda_environment.yaml, configs, eval_real_robot.py, Push-T env and runner, history](https://github.com/real-stanford/diffusion_policy), accessed 2026-11-25

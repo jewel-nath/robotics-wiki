@@ -36,6 +36,15 @@
 <symbol id="testing" viewBox="0 0 100 100"><path class="l" stroke-width="7" d="M14 78a38 38 0 1 1 72 0"/><path class="l" stroke-width="6" d="M50 72 68 40"/><circle cx="50" cy="74" r="8"/></symbol>
 <symbol id="safety" viewBox="0 0 100 100"><path d="M50 10 84 22v26q0 28-34 42Q16 76 16 48V22z"/></symbol>
 
+<!-- kinds of courses, and a paper -->
+<symbol id="course" viewBox="0 0 100 100"><path d="M50 22 94 42 50 62 6 42z"/><path d="M26 56l24 11 24-11v16q-24 16-48 0z"/><path class="l" stroke-width="4" d="M88 45v25"/></symbol>
+<symbol id="book" viewBox="0 0 100 100"><path d="M47 28q-16-10-37-7v55q21-3 37 7zM53 28q16-10 37-7v55q-21-3-37 7z"/></symbol>
+<symbol id="videos" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M16 20h68q6 0 6 6v44q0 6-6 6H16q-6 0-6-6V26q0-6 6-6zm26 13v30l24-15z"/><path d="M34 82h32v6H34z"/></symbol>
+<symbol id="tutorial" viewBox="0 0 100 100"><path d="M14 20h12v12H14zM14 44h12v12H14zM14 68h12v12H14z"/><path class="l" stroke-width="7" d="M38 26h48M38 50h48M38 74h32"/></symbol>
+<symbol id="interactive" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M12 16h76q4 0 4 4v46q0 4-4 4H78l-8-8h14V32H16v30h26v8H12q-4 0-4-4V20q0-4 4-4z"/><path d="M46 44 82 74 64 76 56 92z"/></symbol>
+<symbol id="competition" viewBox="0 0 100 100"><path d="M30 14h40v24q0 20-20 22-20-2-20-22zM45 58h10v16H45zM32 74h36v12H32z"/><path class="l" stroke-width="6" d="M30 22H16q0 20 16 22M70 22h14q0 20-16 22"/></symbol>
+<symbol id="paper" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M24 10h36l18 18v60H24zm10 28v5h32v-5zm0 13v5h32v-5zm0 13v5h20v-5z"/></symbol>
+
 <!-- sections -->
 <symbol id="mcp" viewBox="0 0 100 100"><path d="M30 34h16v32H30q-14 0-14-16t14-16zM70 34H60v32h10q14 0 14-16T70 34zM46 40h9v6h-9zM46 54h9v6h-9z"/><path class="l" stroke-width="5" d="M16 50H4M84 50h12"/></symbol>
 </svg>

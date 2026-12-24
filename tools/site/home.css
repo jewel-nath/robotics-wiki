@@ -125,7 +125,12 @@ html:not(.js) .room::after { content: ""; position: absolute; left: 0; bottom: 3
   .proof li { padding-left: 18px; }
 }
 @media (max-width: 19.9em) { .keep { white-space: normal; } } /* larger letters on a phone */
-@media (max-width: 26.25em) { .shelf ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 26.25em) { /* rows with the picture at the left, or twelve sections are a long way to scroll */
+  .shelf ul { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .shelf a { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .shelf a > * { grid-column: 2; }
+  .shelf .shot { grid-area: 1 / 1 / span 3; align-self: start; aspect-ratio: 1; margin: 0; }
+}
 
 @media print {
   .floor, .money { display: none; }

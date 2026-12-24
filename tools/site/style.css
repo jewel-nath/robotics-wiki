@@ -1,5 +1,5 @@
 /* A bright photo studio: the robots bring the colour, the page around them is quiet, and orange marks what can be pressed or moved.
-   The parts: font and colours, start, type, bar, pictures, panel, search, head, the head of a robot or a component, facts, reading, sources, tables, code, buttons and cards, foot, motion, print. The front page has a sheet of its own, home.css, and so have the lists, list.css. */
+   The parts: font and colours, start, type, bar, pictures, panel, search, head, the head of a robot or a component, facts, reading, sources, tables, code, buttons and cards, foot, motion, print. The front page has a sheet of its own, home.css, and so have the lists, list.css, and what teaches, learn.css. */
 
 /* ---- font and colours ---- */
 
@@ -63,38 +63,36 @@ p, li { text-wrap: pretty; }
 
 /* ---- bar ---- */
 
-/* The widths at which the page changes are in em: larger letters in the browser's settings then get the layout for a narrow screen. 73.75em is 1180 px, 47.5em is 760 px. */
+/* The widths at which the page changes are in em: larger letters in the browser's settings then get the layout for a narrow screen. 73.75em is 1180 px, 60em is 960 px, 47.5em is 760 px. */
 
 .bar { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 14px; min-height: var(--bar); padding: 0 var(--side); background: var(--lit); border-bottom: 1px solid var(--line); }
 .bar a { text-decoration: none; }
 .bar a:hover { color: inherit; }
 .name { display: flex; flex: none; align-items: center; gap: 9px; font-size: 1.14rem; white-space: nowrap; }
 .bar nav { display: flex; align-self: stretch; margin-left: 10px; }
-.bar nav a { display: grid; place-items: center; padding: 0 clamp(7px, calc((100vw - 1180px) / 10 + 7px), 12px); font-size: .97rem; font-weight: 520; white-space: nowrap; border-block: 3px solid transparent; transition: border-color .18s; }
-.bar nav a:hover, .bar nav a[aria-expanded="true"] { border-bottom-color: var(--floor); }
-.bar nav a[aria-current] { border-bottom-color: var(--accent); }
+.bar nav details { position: relative; display: grid; }
+.bar nav :is(button, summary) { display: grid; place-items: center; padding: 0 clamp(11px, 1.2vw, 19px); font-size: 1rem; font-weight: 520; line-height: 1.62; white-space: nowrap; border-block: 3px solid transparent; list-style: none; cursor: pointer; transition: border-color .18s; }
+.bar nav summary { height: calc(var(--bar) - 1px); }
+.bar nav summary::-webkit-details-marker { display: none; }
+.bar nav :is(button, summary):hover, .bar nav [aria-expanded="true"], .bar nav [open] summary { border-bottom-color: var(--floor); }
+.bar nav [aria-current="true"]:is(button), .bar nav .here > summary { border-bottom-color: var(--accent); }
+.bar nav :focus-visible { outline-offset: -4px; }
+/* only without the script: the links of a group under its name */
+.bar nav ul { position: absolute; top: 100%; left: 0; min-width: 190px; padding: 8px; border: 1px solid var(--line); border-radius: 0 0 10px 10px; background: var(--page); box-shadow: 0 20px 30px -14px rgb(20 32 49 / .28); list-style: none; }
+.bar nav ul a { display: block; padding: 9px 12px; border-radius: 7px; white-space: nowrap; }
+.bar nav ul a:hover { background: var(--tint); }
 .menu, .search { display: none; } /* both need the script */
 .js .search { display: flex; }
-@media (min-width: 73.75em) and (max-width: 89.99em) { /* room for a ninth section */
-  .bar:has(nav a:nth-child(9)) nav { margin-left: 4px; }
-  .bar:has(nav a:nth-child(9)) nav a { padding-inline: clamp(5px, calc((100vw - 1180px) / 20 + 5px), 12px); }
-  .bar:has(nav a:nth-child(9)) .search { padding-right: 13px; }
-  .bar:has(nav a:nth-child(9)) .search span { min-width: 0; }
-  .bar:has(nav a:nth-child(9)) kbd { display: none; }
-}
-@media (min-width: 73.75em) and (max-width: 79.99em) { /* 1280 px: here the magnifier alone, so that the names keep their distance */
-  .bar:has(nav a:nth-child(9)) nav a { padding-inline: clamp(8px, calc((100vw - 1180px) / 20 + 8px), 12px); }
-  .bar:has(nav a:nth-child(9)) .search span { display: none; }
-}
 
-@media (max-width: 73.74em) {
+/* 59.99em is 960 px: narrower, the groups become a menu */
+@media (max-width: 59.99em) {
   .js { --bar: max(60px, 2.7rem); }
   .js .bar nav { display: none; }
   .js .menu { display: block; flex: none; min-width: 72px; min-height: 42px; padding: 0 14px; border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 560; text-align: center; }
   html:not(.js) { scroll-padding-top: 20px; }
   html:not(.js) .bar { position: static; flex-wrap: wrap; gap: 0 14px; padding-top: 10px; }
   html:not(.js) .bar nav { flex-wrap: wrap; flex-basis: 100%; margin: 4px 0 0 -10px; }
-  html:not(.js) .bar nav a { min-height: 42px; padding: 0 10px; }
+  html:not(.js) .bar nav summary { height: 44px; padding: 0 10px; }
 }
 
 /* ---- pictures: each on a studio tile ---- */
@@ -107,48 +105,51 @@ img.outline { filter: brightness(0); } /* only the shape of the robot that stand
 svg.outline { width: 72%; fill: var(--ink); }
 .outline .l { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---- panel: what is inside a section, from panel.html ---- */
+/* ---- panel: the sections of a group and what is inside them, from panel.html ---- */
 
-.panel { position: absolute; z-index: 1; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--bar)); overflow: auto; padding: 26px var(--side) 30px; background: var(--page); border-top: 1px solid var(--line); box-shadow: 0 26px 40px -18px rgb(20 32 49 / .28); animation: drop .2s ease-out; }
+.panel { position: absolute; z-index: 1; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--bar)); overflow: auto; padding: 24px var(--side) 30px; background: var(--page); border-top: 1px solid var(--line); box-shadow: 0 26px 40px -18px rgb(20 32 49 / .28); animation: drop .2s ease-out; }
 @keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -60px 0); } }
 .panel ul { list-style: none; }
-.panel li span, .panel summary span, .hint { color: var(--muted); }
-.panel .tiles ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 6px; }
-.tiles li a { display: grid; justify-items: center; align-content: start; gap: 2px; height: 100%; padding: 8px 6px 12px; border-radius: 10px; text-align: center; font-size: .95rem; line-height: 1.25; }
+.panel li span, .panel h2 span, .panel summary span { color: var(--muted); }
+.inside { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 26px 36px; }
+.inside h2 { padding-bottom: 7px; border-bottom: 1px solid var(--line); font-size: 1.18rem; line-height: 1.3; }
+.inside h2 a:hover { color: var(--press); }
+.bar :is(.inside h2, nav ul) a[aria-current] { text-decoration: underline 3px var(--accent); text-underline-offset: 6px; }
+.inside h2 span { display: block; margin-top: 2px; font-size: .92rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; word-spacing: 0; }
+.inside b { font-weight: 520; }
+.inside .part ul { margin-top: 7px; }
+.part li { break-inside: avoid; }
+.part li a { display: block; padding: 5px 0; font-size: .98rem; line-height: 1.35; }
+.part li a:hover b { color: var(--press); text-decoration: underline; }
+.part li span { font-size: .92rem; white-space: nowrap; }
+.inside .tiles, .inside > .part:nth-child(2):last-child:is(.tiles + .part) { grid-column: 1 / -1; } /* pictures go over the whole width, and so does the one section under them */
+.tiles + .part:last-child ul { columns: 210px; column-gap: 36px; }
+.tiles ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 6px; margin-top: 10px; }
+.tiles li a { display: grid; justify-items: center; align-content: start; gap: 2px; height: 100%; padding: 6px 5px 10px; border-radius: 10px; text-align: center; font-size: .95rem; line-height: 1.25; }
 .tiles li a:hover { background: var(--tint); }
-.tiles b { font-weight: 560; }
-.tiles .shot { max-width: 112px; margin-bottom: 6px; }
+.tiles .shot { max-width: 100px; margin-bottom: 6px; }
 .tiles .shot img { transition: scale .25s; }
 .tiles a:hover .shot img { scale: 1.09; }
-.part { display: grid; grid-template-columns: minmax(240px, 1fr) 3fr; gap: 48px; }
-.part .about h2 { margin-bottom: 8px; font-size: 1.4rem; }
-.part .about p { font-size: .97rem; line-height: 1.5; }
-.part .about p + p { margin-top: 8px; color: var(--muted); }
-.part ul { columns: 3; column-gap: 30px; }
-.part li { break-inside: avoid; }
-.part li a { display: block; padding: 7px 0; line-height: 1.35; }
-.part li a:hover b { color: var(--press); text-decoration: underline; }
-.part b { font-weight: 520; }
-.part li span { font-size: .94rem; white-space: nowrap; }
-.hint { margin-top: 18px; font-size: .94rem; }
-.go { display: block; padding: 11px 4px; color: var(--press); font-weight: 600; }
+@media (max-width: 73.74em) { .tiles li a { padding-inline: 0; font-size: .9rem; } }
 .panel :focus-visible { outline-offset: -1px; }
 
-@media (min-width: 73.75em) { .panel summary, .panel .go, .tiles .about { display: none; } }
-@media (max-width: 73.74em) {
+@media (min-width: 60em) { .panel summary { display: none; } }
+@media (max-width: 59.99em) {
   .held { overflow: hidden; }
   .panel { position: fixed; inset: calc(var(--bar) - 1px) 0 0; max-height: none; padding: 6px var(--side) 60px; overscroll-behavior: contain; box-shadow: none; }
-  .panel summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 54px; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 1.13rem; font-weight: 620; line-height: 1.25; list-style: none; cursor: pointer; }
+  .panel summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 62px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 1.2rem; font-weight: 640; line-height: 1.25; list-style: none; cursor: pointer; }
   .panel summary::-webkit-details-marker { display: none; }
-  .panel summary span { margin-left: auto; font-size: .95rem; font-weight: 400; text-align: right; }
+  .panel summary span { flex: 1; font-size: .92rem; font-weight: 400; text-align: right; }
   .panel summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; rotate: 45deg; }
   .panel [open] summary::after { margin-top: 5px; rotate: 225deg; }
+  .panel [open] summary span { visibility: hidden; }
   .panel .here summary { border-bottom: 3px solid var(--accent); }
-  .panel .about { display: none; }
-  .part { display: block; }
-  .panel ul { padding-bottom: 18px; }
-  .part ul { columns: 260px; }
-  .part li a { padding: 9px 4px; }
+  .inside { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 4px 20px; }
+  .inside h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 0; border: 0; }
+  .inside h2 a { flex: 1; padding: 14px 0 9px; }
+  .inside section { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .inside .part ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; columns: auto; }
+  .part li a { padding: 8px 12px; border-radius: 8px; background: var(--tint); }
 }
 
 /* ---- search: the button in the bar, and the window ---- */
@@ -478,8 +479,8 @@ footer svg { flex: none; }
 /* ---- the system's high-contrast colours: backgrounds and most colours are gone there, so lines say what is a button, a track or chosen ---- */
 
 @media (forced-colors: active) {
-  .bar nav a { border-top-color: Canvas; }
-  .bar nav a:not([aria-current], [aria-expanded="true"], :hover) { border-bottom-color: Canvas; }
+  .bar nav button { border-top-color: Canvas; }
+  .bar nav button:not([aria-current], [aria-expanded="true"], :hover) { border-bottom-color: Canvas; }
   .do, .menu, .types button, .views button, .jump a, .tabs a, .code button { border: 1px solid ButtonText; }
   html .tabs [aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   html :is(:is(.types, .views) [aria-pressed="true"], .shell [aria-selected="true"], .results [aria-selected="true"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }

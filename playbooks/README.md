@@ -3,19 +3,23 @@
 The path from an idea to a working robot, one playbook per stage. Each playbook is a checklist
 that names the skills, wiki pages and tools the stage uses, and says what "done" means.
 
-| # | Stage | Covers |
-|---|---|---|
-| 1 | Idea and requirements | Goal, use cases, budget, constraints, reference robots from the Atlas, existing products, gaps and project ideas from [wiki/applications/](../wiki/applications/) |
-| 2 | Architecture | Block diagram, compute and MCU split, power, safety |
-| 3 | Mechanical | Skeleton, CAD in FreeCAD, design for printing, assembly |
-| 4 | Electronics | Schematic and PCB in KiCad, wiring, BOM |
-| 5 | Firmware | MCU, peripherals, RTOS, micro-ROS, motor control |
-| 6 | Software | ROS 2, perception, navigation, manipulation |
-| 7 | Simulation | MuJoCo model from CAD, checks, Gazebo with ROS 2 |
-| 8 | Integration and bringup | First power-on, calibration, hardware integration |
-| 9 | Testing | Unit, integration, simulation, hardware-in-the-loop, field |
-| 10 | Learning | Data collection, training, deployment on the robot |
-| 11 | Deployment | Production setup, updates, fleets |
-| 12 | Showing it | Documentation and videos |
+<!-- index:start -->
+| # | Stage | Covers | Done when |
+|---|---|---|---|
+| 1 | Idea and requirements | goal, use cases, budget, limits, robots to copy from, and what exists already | — |
+| 2 | Architecture | block diagram, which computer does what, power, safety | — |
+| 3 | Mechanics | skeleton, CAD, design for printing, assembly | — |
+| 4 | Electronics | schematic and circuit board, wiring, list of parts | — |
+| 5 | Firmware | microcontroller, its connections, RTOS, micro-ROS, motor control | — |
+| 6 | Software | ROS 2, seeing, driving, arms | — |
+| 7 | Simulation | a model from the CAD, its checks, and ROS 2 with it | — |
+| 8 | First power-on | power step by step, calibration, all hardware together | — |
+| 9 | Testing | each part, the whole in simulation, with hardware in the loop, in the field | — |
+| 10 | Learning | collect data, train, run it on the robot | — |
+| 11 | Deployment | daily use, updates, several robots | — |
+| 12 | Showing it | documents and films | — |
 
-Not written yet: they are Phase 6 of [the plan](../docs/plan.md#12-roadmap), which also lists the drafts they start from.
+A stage without a link has no page yet.
+<!-- index:end -->
+
+New to all of this? [Education](../wiki/education/README.md) says what to learn first. The template is [templates/playbook.md](../templates/playbook.md).

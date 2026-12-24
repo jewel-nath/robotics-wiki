@@ -1,0 +1,63 @@
+# Four ways through the nine stages of tools/words.yaml. Each stage stands once in every way: under `take`, in the order of the way,
+# or under `skip` with the reason. `page` is a page of the wiki that belongs to the way.
+
+- id: hobby
+  name: A pupil, or somebody who builds for fun
+  about: You have little money and want to see something move soon. Build first, and read when something does not work
+  take:
+    - {stage: electronics, how: "start here: one board, one sensor, one small motor"}
+    - {stage: computer, how: "just enough Python to change your own program; Linux can wait"}
+    - {stage: mechanics, how: "draw and print the parts that your robot needs"}
+    - {stage: motion, how: "make a wheel keep its speed"}
+    - {stage: arms, how: "build a small arm from printed parts"}
+    - {stage: robot-learning, how: "show the arm a task by hand; it needs no formulas"}
+  skip:
+    robot-software: come back when one board is no longer enough
+    simulation: you have the real robot on the table
+    driving: it needs ROS 2; a robot that follows a line does not
+
+- id: programmer
+  name: A programmer
+  about: You write software already. Learn on simulated robots, and buy or print a finished design when you need a real one
+  take:
+    - {stage: simulation, how: "start here: a robot on your screen today, without a purchase"}
+    - {stage: robot-software, how: "how the programs of a robot talk to each other"}
+    - {stage: motion, how: "why a motor does not do at once what the program says"}
+    - {stage: driving, how: "maps and paths, first in simulation"}
+    - {stage: arms, how: "frames and joint angles; here the mathematics begins"}
+    - {stage: robot-learning, how: "train a policy on a cheap arm"}
+    - {stage: electronics, how: "before you touch a battery: voltage, current, a fuse"}
+  skip:
+    computer: you know it; look only at Linux if you never used it
+    mechanics: take a design that others have tested
+
+- id: engineer
+  name: An engineer for mechanics or electronics
+  about: You can build the machine. What you lack is the software that makes it a robot
+  take:
+    - {stage: computer, how: "start here: Linux, Git and Python, because every later stage uses them"}
+    - {stage: motion, how: "you know the theory; now write the loop on a microcontroller"}
+    - {stage: robot-software, how: "ROS 2, and a model of your own machine"}
+    - {stage: simulation, how: "load your CAD and find the mistakes before the workshop does"}
+    - {stage: electronics, how: "if your trade is mechanics"}
+    - {stage: mechanics, how: "if your trade is electronics"}
+    - {stage: driving, how: "if it shall drive"}
+    - {stage: arms, how: "if it shall grasp"}
+  skip:
+    robot-learning: a machine that repeats one motion does not need it
+
+- id: agent
+  name: Somebody who builds with an AI agent
+  about: The agent writes the code and the drawings. You decide, build, measure and say when it is wrong, so learn to judge
+  take:
+    - {stage: computer, how: "start here: run a program, read an error, and go back with Git"}
+    - {stage: simulation, how: "here the agent can test its own work and break nothing"}
+    - {stage: electronics, how: "the agent cannot hold the multimeter; you can"}
+    - {stage: mechanics, how: "let it draw the part, then check it: does it print, does it fit?"}
+    - {stage: robot-software, how: "know the names of things, so that you can ask for them"}
+    - {stage: motion, how: "see what a good and a bad step of a motor look like"}
+    - {stage: driving, how: "if it shall drive"}
+    - {stage: arms, how: "if it shall grasp"}
+  skip:
+    robot-learning: add it when the robot does by program what a program can do
+  page: build-with-ai

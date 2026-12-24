@@ -125,6 +125,12 @@ the shop names 2 to 4 weeks until it ships [13].
   torque sensing, sold on quote.
 - [SO-101](so-101.md): the printed low-cost contrast for imitation learning.
 
+<!-- papers:start -->
+## Papers
+
+- **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
+<!-- papers:end -->
+
 ## Sources
 
 1. [UFACTORY xArm series page](https://www.ufactory.cc/xarm-collaborative-robot/), accessed 2026-11-18

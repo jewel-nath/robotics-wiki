@@ -80,3 +80,13 @@
 - {ask: cad to urdf, pages: [wiki/software/design/onshape-to-robot.md, wiki/software/design/robotcad.md]}
 - {ask: write firmware with ai, pages: [wiki/build-with-ai/firmware/README.md]}
 - {ask: ros 2 with ai, pages: [wiki/build-with-ai/robot-software/README.md]}
+
+# education, papers and concepts
+- {ask: learn robotics, pages: [wiki/education/README.md]}
+- {ask: courses, pages: [wiki/education/courses/README.md]}
+- {ask: robot arm course, pages: ["wiki/education/courses/README.md#robot-academy", "wiki/education/courses/README.md#modern-robotics", wiki/education/arms.md]}
+- {ask: peter corke, pages: ["wiki/education/courses/README.md#robot-academy"]}
+- {ask: gello, pages: [wiki/papers/data-collection.md#gello]}
+- {ask: collect demonstrations without a robot, pages: [wiki/papers/data-collection.md, wiki/papers/data-collection.md#umi, wiki/robots/umi-gripper.md]}
+- {ask: papers, pages: [wiki/papers/README.md]}
+- {ask: motor torque calculator, pages: [wiki/concepts/size-a-drive-motor.md]}

@@ -135,6 +135,12 @@ soldering [1].
   same leader-follower job for a few hundred dollars.
 - GELLO: the low-cost teleoperation project that inspired the leader [2].
 
+<!-- papers:start -->
+## Papers
+
+- **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Koch v1.1 repository README](https://github.com/jess-moss/koch-v1-1), accessed 2026-11-18

@@ -10,7 +10,10 @@ are guidance; delete them as you fill each section.
 | [part.md](part.md) | A component's page, for models that need more than their row in `models.yaml` | `wiki/components/<folder>/` |
 | [lab-tool.md](lab-tool.md) | The page of a tool for the bench, where a reader must choose or can get hurt | `wiki/lab-tools/<folder>/` |
 | [tool.md](tool.md) | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/`, `wiki/robot-learning/<folder>/` |
+| [stage.md](stage.md) | One stage of the path to learn robotics | `wiki/education/` |
 | [concept.md](concept.md) | How something works | `wiki/concepts/` |
+| [paper-topic.md](paper-topic.md) | What the papers of one topic say together | `wiki/papers/` |
+| [playbook.md](playbook.md) | One stage from the idea to the robot | `playbooks/` |
 | [guide.md](guide.md) | A decision guide | `wiki/guides/` |
 | [ai-design.md](ai-design.md) | One job done with AI: the short answer, and every way compared | `wiki/build-with-ai/<job>/README.md` |
 | [ai-steps.md](ai-steps.md) | The same job, step by step, with the faults to look for | `wiki/build-with-ai/<job>/steps.md` |

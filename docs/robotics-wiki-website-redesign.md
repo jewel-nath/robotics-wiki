@@ -142,12 +142,14 @@ The rest of the README becomes a page of its own, **About and use** (`about.html
 
 ## 4. The bar and the search
 
-**Bar:** the name, the sections, the search. Point at a section, or reach it with the keyboard, and one panel shows what is inside: kinds of
-robot and folders of components with picture and number, or the names of jobs and pages, all from the wiki's own lists. Esc closes it, and a click on the section
-opens its list. An orange line marks the section you are in. A section without a page stays out, as today.
+**Bar** (five groups since 2026-12-25): the name, the groups Robots, Hardware, Build with AI, Software and Learn, the search. Each group is a
+button. Point at it, click or tap it, or press Enter or arrow down, and one panel shows its sections with what is inside each: kinds of robot
+and folders of components with picture and number, or the names of jobs, stages and pages, all from the wiki's own lists. Tab goes on into the
+panel and out of it to the next group, the arrows left and right change the group, and Escape or a second click closes it. An orange line marks the
+group you are in, and in the panel the section. A section without a page stays out. `GROUPS` in `tools/build_site.py` says what is in which group.
 
-**Narrower than 1180 px:** a button "Menu" opens the same content over the whole screen, each section to open and close. Without a script the
-bar holds plain links, and the foot of every page lists all sections.
+**Narrower than 960 px:** a button "Menu" opens the same content over the whole screen, each group to open and close. Without a script each
+group in the bar opens to plain links, and the foot of every page lists all sections.
 
 **Search:** a window, opened by the button, by `/` or by Ctrl+K. A result shows a small picture, the name, one line, and the price or the
 number. Arrow keys and Enter work. The ranking is the one of today's `site.js`. `search.json` learns the picture and is loaded when the window

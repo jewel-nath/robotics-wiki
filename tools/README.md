@@ -4,9 +4,9 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 
 | Script | Does |
 |---|---|
-| [build_index.py](build_index.py) | Writes the generated sections: the table on the front page, each wiki section's tables, the list of each folder of components, the models on each component's page, the list of skills, the summary in `sources/README.md`, and `NOTICE` |
-| [lint.py](lint.py) | Checks frontmatter against [schema.yaml](schema.yaml) and [words.yaml](words.yaml), each page's list of sources and its citations, file names, links and anchors, the source registry, the lists of candidates, the makers, the models in each `models.yaml`, the pictures with their credits, skills and their two-way links with the registry, the answers of the AI test, the pages of the search test, and that generated sections are current |
-| [ai-test/](ai-test/README.md) | Asks an AI agent twenty builder's questions and marks its answers: can it find things in this wiki? |
+| [build_index.py](build_index.py) | Writes the generated sections: the table on the front page, each wiki section's tables, the list of each folder of components, the models on each component's page, the path and the courses, the papers of each topic and on the pages they belong to, the stages of the playbooks, the list of skills, the summary in `sources/README.md`, and `NOTICE` |
+| [lint.py](lint.py) | Checks frontmatter against [schema.yaml](schema.yaml) and [words.yaml](words.yaml), each page's list of sources and its citations, file names, links and anchors, the source registry, the lists of candidates, the makers, the models in each `models.yaml`, the rows of courses and papers, the examples of the calculators, the pictures with their credits, skills and their two-way links with the registry, the answers of the AI test, the pages of the search test, and that generated sections are current |
+| [ai-test/](ai-test/README.md) | Asks an AI agent builder's questions and marks its answers: can it find things in this wiki? |
 | [check_sources.py](check_sources.py) | Compares each registry entry with its upstream on GitHub, PyPI and npm: new commits and releases, archived, moved, licence changes, no recent push. `--due` takes only what was not checked for long, `--changed` prints only what changed, and `--before-use ID` tells about one source what is newer than the version tested here. With `--pages`, checks each Robot Atlas page against its repo: moved, archived, licence, and a stale `maturity`. Its parts: [upstream.py](upstream.py) reads the services, [check_pages.py](check_pages.py) is `--pages`, [before_use.py](before_use.py) is `--before-use` |
 | [build_site.py](build_site.py) | Builds the website into `site/`, which git ignores, and checks every link in it: each page as HTML and as plain Markdown, a search, filters over the robots and the components, a map for search engines, and a redirect at the old address of every page that moved. A section without a page stays out. `--serve` shows it on this computer. The look, and which robots, pictures and examples the front page shows, is in [site/](site/). [site_pictures.py](site_pictures.py) makes the small copies of the pictures and those for links, and keeps them in `.cache/` for the next build |
 | [site/search_test.py](site/search_test.py) | Asks the search of the built website what builders type, from [search-test.yaml](site/search-test.yaml): a right page must be among the first three. Needs Node.js. With words behind it, it shows what they find. Words that mean the same are in [related-words.yaml](site/related-words.yaml) |
@@ -16,7 +16,9 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | [words.yaml](words.yaml) | The fixed lists of words for the page headers, such as the types of robots, the kinds of components, the uses, the tags and the keys of a component's figures: each word with its shown name and its meaning, in the order of the lists |
 | [common.py](common.py) | Shared helpers for the scripts above |
 | [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website. A line with a `#` is a heading that went to another page. A page moves again: change its new path here too, or the build fails |
-| `calc/` | Calculators: torque sizing, battery runtime, power budget, wire gauge (Phase 5) |
+| [calc/](calc/drive_motor.py) | Calculators, one script for each formula, such as `drive_motor.py`: plain Python without packages, with units, `--help` and `--json`. Each belongs to a page of [wiki/concepts/](../wiki/concepts/README.md), whose example the lint runs. [How to write one](../docs/frontmatter.md#type-concept) |
+| [calc_to_js.py](calc_to_js.py) | Translates the formula of a calculator into JavaScript when the site is built, so that a visitor can try own numbers with the same formula |
+| [site/calculators_test.py](site/calculators_test.py) | Compares each calculator with its translation, with 300 sets of numbers. Needs Node.js. It also runs on GitHub |
 
 ## Running
 
@@ -33,6 +35,10 @@ uv run tools/lint.py
 
 ```bash
 uv run tools/build_site.py --serve
+```
+
+```bash
+python tools/calc/drive_motor.py --mass 12 --wheel-diameter 101 --speed 0.5
 ```
 
 ```bash

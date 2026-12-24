@@ -281,6 +281,21 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E1: the first stages got sources from our own search.** The lists have almost nothing for `computer`, `electronics` and `mechanics`. They are marked `search`, and step E3 judges them like the others |
 | 2026-12-25 | **E1: only three parts of the list on humanoids were read,** and the list on manipulation only by topic, as section 2 says. Their notes name what was not read |
 
+| 2026-12-25 | **E2, courses: three fields changed.** `when` is new, as with the lab tools, because a learner must choose between good courses. `language` stands only in the row of a course that is not in English: the word `en` in every other row helps nobody. `usd` is there only for a paid one. `robot` may also be `real`: any robot will do |
+| 2026-12-25 | **E2, the first choice stands on the page, not in the row:** `picks` in the header of a stage or a topic, one to three ids, the best first. One course can be the best of one stage and only the third of another, and a row cannot say that. So `read_first` of the papers is gone |
+| 2026-12-25 | **E2, papers: `topic` is gone, `name` and `care` are new, `use_it_when` is `when`.** The file says the topic. Everybody says "UMI" and nobody the title. `care` holds what the idea does not do or what it takes, which a builder must know as much as the idea. `when` has the same name in tools, courses and papers |
+| 2026-12-25 | **E2, papers: the list "ten to read first" is made from the topics:** the first pick of each. No list to keep by hand, and no topic is forgotten |
+| 2026-12-25 | **E2, a paper stands on the page of its robot or model as text of that page,** written by the script before the sources. So an agent that reads only the Markdown sees it too |
+| 2026-12-25 | **E2, all courses have a page of their own,** `wiki/education/courses/`, with filters. With 60 rows on the page Education a beginner would have to scroll past them to find the first stage |
+| 2026-12-25 | **E2, the four ways are rows** in `ways.yaml`. The lint sees to it that each way names each stage once, and a stage gets its link as soon as its page is there |
+| 2026-12-25 | **E2, stages, topics and playbooks are named in `tools/words.yaml`,** and a page is named like its word. So the lists show what is still to come, without a dead link |
+| 2026-12-25 | **E2, courses and papers are lines with a small picture, not cards.** Most have no picture that may be shown, and a wall of 60 cards with the same six shapes is ugly. A course shows the shape of its kind, a paper the robot it belongs to |
+| 2026-12-25 | **E2, a visitor can type own numbers into a calculator.** The formula stands once, in Python. `tools/calc_to_js.py` translates it when the site is built and stops at what it does not know. `tools/site/calculators_test.py` compares both with 300 sets of numbers, on GitHub too |
+| 2026-12-25 | **E2, a calculator refuses nonsense and says what it assumed.** An input that nobody can guess has no default, so an agent cannot forget it |
+| 2026-12-25 | **E2, the bar: a group is a button and no link.** A click used to open the list of a section at once; now it opens the panel, and the section is one click further. In return touch, mouse and keyboard do the same. Five groups fit down to 960 px, so tablets held sideways get the bar in place of the menu |
+| 2026-12-25 | **E2, Connections (MCP) stands under Build with AI,** which section 3 forgot. It left the front page, where Education, Concepts and Papers came in, so that page has three rows of sections as before. On a phone they are rows with a small picture |
+| 2026-12-25 | **E2, the test with an AI agent may grow to forty questions,** because each step of this plan adds two |
+
 ## 11. What waits for the owner
 
 | What | Why it needs you |

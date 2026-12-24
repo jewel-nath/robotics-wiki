@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Ask an AI agent the twenty questions of questions.yaml and mark its answers.
+"""Ask an AI agent the questions of questions.yaml and mark its answers.
 
   uv run tools/ai-test/run.py claude --model claude-haiku-5-5
   uv run tools/ai-test/run.py codex --model gpt-6-luna --effort medium
@@ -12,7 +12,7 @@
 
 The agent's own command line must be installed and signed in; its use counts against your plan. It works in a copy of
 the wiki that leaves this folder out, so it cannot read the answers, with tools that only read files. Four sessions run
-side by side, five questions each. README.md explains the marks and holds the results.
+side by side and share the questions. README.md explains the marks and holds the results.
 """
 
 from __future__ import annotations

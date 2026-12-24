@@ -144,6 +144,13 @@ open-sourced, without naming a licence [1].
 - [Robotiq 2F-85](robotiq-2f-85.md): a common research gripper; UMI's robot side asks for more
   than 85 mm of stroke [2].
 
+<!-- papers:start -->
+## Papers
+
+- **[Data Scaling Laws](../papers/data-collection.md#data-scaling-laws),** 2024: Record in many rooms, with another object in each, and about 50 times per room; more repeats in one room soon stop helping.
+- **[UMI](../papers/data-collection.md#umi),** 2024: Let people record the task with a gripper in the hand and a camera on it, then put the same camera and fingers on the robot.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots (arXiv v3, 2024-03-06)](https://arxiv.org/abs/2402.10329), accessed 2026-11-18

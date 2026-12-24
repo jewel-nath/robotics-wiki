@@ -1,0 +1,49 @@
+<div class="listing courses">
+<header class="top">
+$crumbs
+$title
+<p class="lead">$lead</p>
+</header>
+<form class="filters" aria-label="Filter the courses">
+<div class="types" role="group" aria-label="Stage">
+<button type="button" data-choice="" aria-pressed="true">All <b>$courses</b></button>
+$stages
+</div>
+<button type="button" class="unfold" aria-expanded="false" aria-controls="knobs">Filters</button>
+<div class="knobs" id="knobs">
+<label>Level <select name="level"><option value="">any</option>$levels</select></label>
+<label>Kind <select name="kind"><option value="">any</option>$kinds</select></label>
+<label class="tick"><input type="checkbox" name="free"> Free</label>
+<label class="tick"><input type="checkbox" name="norobot"> No real robot needed</label>
+</div>
+<div class="found">
+<p role="status">$courses of $courses courses</p>
+<button type="button" class="clear" hidden>Clear the filters</button>
+<label class="sort">Sort by <select name="sort"><option value="path">stage</option><option value="level">level</option><option value="newest">newest</option><option value="name">name</option></select></label>
+<div class="views" role="group" aria-label="Show as"><button type="button" data-view="cards" aria-pressed="true">List</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
+</div>
+</form>
+<p class="to-table"><a href="#table">The same courses in one table</a></p>
+<h2 class="unseen">All courses</h2>
+<div class="none" hidden><p>No course fits. Take a filter off.</p><button type="button" class="do clear">Take all filters off</button></div>
+<ul class="cards entries">
+$entries
+</ul>
+<section class="in-table wide" id="table" aria-label="All courses in one table">
+<div class="table"><table>
+<thead>
+<tr><th>Course</th><th>Stage</th><th>Kind</th><th>Level</th><th style="--room:15em">What it teaches</th><th>Know before</th><th>Robot</th><th>Price</th><th>Year</th><th>Hours</th><th>Read</th></tr>
+</thead>
+<tbody>
+$rows
+</tbody>
+</table></div>
+</section>
+</div>
+<div class="read wide"><div class="text">
+<h2 id="how-to-read">How to read this list</h2>
+<p>Somebody opened each course on the day under “Read” in the table, and looked there for its price, its age and the robot that it needs. The year is that of the material. What a maker does not say, such as the hours, stays empty.</p>
+<p>Not sure where to begin? <a href="../index.html">The path</a> has nine stages, and four ways through them.</p>
+</div></div>
+<script type="application/json" id="course-data">$data</script>
+$scripts

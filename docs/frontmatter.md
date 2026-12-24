@@ -20,7 +20,7 @@ and the schema together. The fixed lists of words, with their shown names and th
 
 | Field | Values | Meaning |
 |---|---|---|
-| `type` | `robot`, `part`, `lab-tool`, `tool`, `concept`, `guide`, `ai-design`, `ai-steps`, `ai-tests`, `application` | Which template the page follows |
+| `type` | `robot`, `part`, `lab-tool`, `tool`, `stage`, `concept`, `paper-topic`, `guide`, `ai-design`, `ai-steps`, `ai-tests`, `application`, `playbook` | Which template the page follows |
 | `name` | text | Display name |
 | `summary` | one line | What it is and why it matters |
 | `tags` | list of at most six words from `tags` in [tools/words.yaml](../tools/words.yaml), the most useful first | Topics by which a reader filters pages across sections. Leave out what another field already says. Empty when none fits |
@@ -199,13 +199,15 @@ Traps, Sources.
 ## Pictures
 
 A page does not name its picture: the picture has the page's name. The files are in `pictures/`: `robots/<page>.webp`,
-`components/<id of the row>.webp`, `lab-tools/<id of the row>.webp`, `programs/<page, or id in the source registry>.webp`, and `line-up/<page>.webp` for the row of robots on the
+`components/<id of the row>.webp`, `lab-tools/<id of the row>.webp`, `programs/<page, or id in the source registry>.webp`, `courses/<id of the row>.webp`, `papers/<id of the row>.webp`, and `line-up/<page>.webp` for the row of robots on the
 front page, with its measures in `line-up/measures.json`.
 
 - **Each picture has an entry in [pictures/credits.yaml](../pictures/credits.yaml)** under the same name. The top of that file explains the
   fields. `shows` names the version, where a page is about several. The line under the picture and the lines in `NOTICE` are made from it.
 - **Models that look the same share one picture:** `{same_as: components/<id>}`.
 - **No picture can be had:** `{how: none, note: "where somebody looked", made: <date>}`. The site then shows the outline of its kind.
+- **A course or a paper needs none.** It gets one only where the maker's own picture, a book's cover or an openly licensed one can be had.
+  Otherwise a course shows the shape of its kind, and a paper the robot that it belongs to. No entry is needed for "none".
 - **The lint checks** names, credits, sizes and weights; the limits are in [tools/schema.yaml](../tools/schema.yaml). It also counts the robots
   and models that nobody has looked for yet.
 - **A robot's page can show a 3D model** in place of its picture: `3d/<page>.glb`, `.json` and `.txt`, made by
@@ -235,8 +237,115 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 | Field | Values |
 |---|---|
 | `area` | as for tools |
+| `calculator` | its script, such as `tools/calc/drive_motor.py`; the line stays out when there is none |
 | `prerequisites` | list of concept slugs |
 | `related` | list of slugs: concepts, skills, parts |
+
+**A calculator is one script** in `tools/calc/`, plain Python without packages: a docstring, `INPUTS` and `OUTPUTS` with their units, and
+one function `calculate`. [calculator.py](../tools/calc/calculator.py) gives it its command line, `--help`, `--json` and an error for a number
+that makes no sense. [drive_motor.py](../tools/calc/drive_motor.py) is the one to copy.
+
+- **The worked example is a test.** The page shows a call in a block `bash` and its answer in a block `text`. The lint runs the call and
+  compares, letter by letter. The first call also fills the fields of the calculator on the website.
+- **An input that nobody can guess has no default.** One with a default is printed as `(assumed)`.
+- **The website computes with the same function.** `tools/calc_to_js.py` translates `calculate` when the site is built, and stops at
+  what it does not know: it takes numbers, lists, `if`, loops and `math`. `tools/site/calculators_test.py` compares both with 300 sets of numbers.
+
+## `type: stage`
+
+One page for each stage of the path to learn robotics, in `wiki/education/`. The nine stages, their names and their order are in `stages` of
+[tools/words.yaml](../tools/words.yaml), and the file is named like the word there.
+
+| Field | Values |
+|---|---|
+| `picks` | one to three ids of courses of this stage; the one to start with first |
+| `build` | what to build, in one line |
+| `build_with` | list of one to four pages that the build needs, by their path in `wiki/`: `robots/so-101`, `lab-tools/sets/build-an-so-101` |
+
+The part "Learn it from" is written by `tools/build_index.py` out of the rows.
+
+### Courses
+
+**One course, one row,** in [wiki/education/courses.yaml](../wiki/education/courses.yaml). Books, videos, tutorials and competitions are rows too.
+
+```yaml
+- id: moveit-tutorials
+  name: MoveIt 2 tutorials
+  by: PickNik and the MoveIt community
+  kind: tutorial
+  stage: [arms]
+  level: intermediate
+  teaches: Plan an arm's motion in a viewer, then in your own C++ program, round obstacles, up to pick and place
+  when: you know ROS 2 and want a planner that works, not one that you wrote
+  needs: [ROS 2, Ubuntu, C++]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://moveit.picknik.ai/main/doc/tutorials/tutorials.html"
+  checked: 2026-12-25
+```
+
+Every row has these fields. What is unknown stays empty.
+
+| Field | Values |
+|---|---|
+| `kind`, `level`, `price` | one word from `course_kinds`, `course_levels` and `course_prices` |
+| `stage` | one or two of the nine, the main one first |
+| `teaches` | what somebody learns, in at most 140 letters |
+| `when` | when to take this one and not the others, in at most 160 letters. It is read after the words "Take it when" |
+| `needs` | what to know before, a list of words |
+| `robot` | `none`, `simulated`, `real` (any robot will do), or the page of the one it needs: `robots/so-101` |
+| `year` | of the material, not of the check |
+| `hours` | only when its maker says it |
+| `checked` | the day on which somebody opened it and read price, year and robot there |
+| `language` | only when it is not English |
+| `usd` | the price in US dollars, only with `price: paid` |
+| `note` | what somebody must know besides, in at most 160 letters |
+
+### Ways
+
+[wiki/education/ways.yaml](../wiki/education/ways.yaml) holds the ways through the stages, one for each kind of learner. `take` is a list of
+`{stage, how}` in the order of the way, and `skip` names each other stage with the reason. Every stage stands once in every way.
+
+## `type: paper-topic`
+
+One page for each topic of `wiki/papers/`, beside the file with its rows. The topics are in `paper_topics` of
+[tools/words.yaml](../tools/words.yaml), and both files are named like the word there.
+
+| Field | Values |
+|---|---|
+| `picks` | one to three ids of papers of this topic to read first; the first one also stands in the list of all topics |
+
+The part "The papers" is written by `tools/build_index.py` out of the rows.
+
+### Papers
+
+**One paper, one row,** in `wiki/papers/<topic>.yaml`, at most twelve in a topic. The file says the topic. An example is
+[data-collection.yaml](../wiki/papers/data-collection.yaml).
+
+| Field | Values |
+|---|---|
+| `id`, `name` | a short id and the short name that people use, such as UMI |
+| `title`, `year` | from arXiv or the publisher; the year of the first version |
+| `by` | the first author, "and others" when there are more, and the place, such as "Cheng Chi and others, Stanford" |
+| `idea` | **the reason for the row:** one sentence in our own words, at most 180 letters, that a builder can act on. Begin with what to do. The lint refuses words that say nothing, such as "novel" or "framework for" |
+| `when` | read after the words "Use it when", at most 160 letters |
+| `care` | what it does not do, or what it takes, by the paper's own words, at most 160 letters |
+| `shown_on` | `real-robot`, `simulation` or `both` |
+| `links` | `{paper, code, hardware, site}`, only those that exist; `paper` always |
+| `license` | `{code, weights, hardware}`: one for each link to code or hardware. A repository without a licence gets `none` |
+| `pages` | the pages of the wiki that it belongs to, by their path: `robots/umi-gripper`. The script writes the paper into each of them, under "Papers", before the sources |
+| `checked` | the day on which somebody read the paper, not only its abstract |
+
+## `type: playbook`
+
+One page for each stage from the idea to the robot, in `playbooks/`, named like a word of `playbook_stages` in
+[tools/words.yaml](../tools/words.yaml). It links to pages, skills and calculators and has a list of sources only when it has facts of its own.
+
+| Field | Values |
+|---|---|
+| `done` | what is true when the stage is done, in one line |
 
 ## `type: guide`
 

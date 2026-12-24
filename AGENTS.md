@@ -14,6 +14,9 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | a component: its models with figures, price and the robots that use it | the list of its folder: [microcontrollers](wiki/components/microcontrollers/README.md), [computers](wiki/components/computers/README.md), [motors](wiki/components/motors/README.md), [motor drivers](wiki/components/motor-drivers/README.md), [sensors](wiki/components/sensors/README.md), [power](wiki/components/power/README.md), [communication](wiki/components/communication/README.md), [displays and audio](wiki/components/displays-audio/README.md), [mechanical](wiki/components/mechanical/README.md). [All kinds](wiki/components/README.md) |
 | a tool for the bench, or everything that a job on the bench needs: a cheap and a better pick with price | [wiki/lab-tools/README.md](wiki/lab-tools/README.md): the sets, then the lists of [measuring](wiki/lab-tools/measuring/README.md), [soldering](wiki/lab-tools/soldering/README.md), [wiring](wiki/lab-tools/wiring/README.md), [hand tools](wiki/lab-tools/hand-tools/README.md), [3D printing](wiki/lab-tools/3d-printing/README.md), [PCB assembly](wiki/lab-tools/pcb-assembly/README.md), [testing](wiki/lab-tools/testing/README.md) and [safety](wiki/lab-tools/safety/README.md) |
 | one program, library, policy, model or dataset, such as FreeCAD, KiCad, Nav2 or a slicer, with licence and limits of its free plan | the lists of [software](wiki/software/README.md) and [robot learning](wiki/robot-learning/README.md) |
+| to learn robotics: which course, in which order, what to build | [wiki/education/README.md](wiki/education/README.md): nine stages and four ways through them; [every course](wiki/education/courses/README.md) with level, price and the robot it needs |
+| an idea from research: how others taught, built or moved a robot, and whether their code may be used | [wiki/papers/README.md](wiki/papers/README.md), then the one page of the topic |
+| to compute something: the torque of a drive motor | [wiki/concepts/README.md](wiki/concepts/README.md); run its calculator with the robot's own numbers, `python tools/calc/<name>.py --help` |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
 | to connect an agent to FreeCAD or KiCad | [mcp/README.md](mcp/README.md) |
 | an idea: problems, products and gaps in farming, health, industry, schools and more | [wiki/applications/README.md](wiki/applications/README.md) |
@@ -59,7 +62,11 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | A picture of a robot, component, lab tool or program | `pictures/<folder>/<its page or row>.webp` and its entry in `pictures/credits.yaml` | [Pictures](docs/frontmatter.md#pictures) |
 | A company that makes components or lab tools | an entry in `sources/makers.yaml`, before a row names it | |
 | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/` or `wiki/robot-learning/<folder>/` | `templates/tool.md` |
-| How something works | `wiki/concepts/<slug>.md` | `templates/concept.md` |
+| A course, book, video series, tutorial or competition | a row in `wiki/education/courses.yaml` | [Courses](docs/frontmatter.md#courses) |
+| A stage of the path to learn robotics | `wiki/education/<stage>.md` | `templates/stage.md` |
+| A paper whose idea a builder can use | a row in `wiki/papers/<topic>.yaml`. The script writes it into the pages that it names | [Papers](docs/frontmatter.md#papers) |
+| What the papers of a topic say together | `wiki/papers/<topic>.md` | `templates/paper-topic.md` |
+| How something works | `wiki/concepts/<slug>.md`, with its formula as a script in `tools/calc/` where there is something to compute | `templates/concept.md` |
 | Options compared, with a recommendation | `wiki/guides/<slug>.md` | `templates/guide.md` |
 | How to do a design job with AI: the ways compared, the steps, the tests | `wiki/build-with-ai/<job>/`: `README.md`, `steps.md`, `tests.md` | `templates/ai-design.md`, `ai-steps.md`, `ai-tests.md` |
 | Products, gaps and project ideas in one area | `wiki/applications/<area>.md` | `templates/application.md` |
@@ -70,7 +77,7 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | An MCP server's setup | `mcp/<server>.md` and `.mcp.example.json` | |
 | Work for one robot | that project's own repository | `templates/project/` |
 
-`playbooks/` will hold the path from an idea to a robot, `tools/` holds the scripts, and `docs/` is about the wiki itself:
+`playbooks/` will hold the path from an idea to a robot (`templates/playbook.md`), `tools/` holds the scripts, and `docs/` is about the wiki itself:
 [the plan](docs/plan.md) says what is done and what comes next.
 
 **Rules for a page**
@@ -97,7 +104,7 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | `/new-project <name>` | starts a robot's repository from the template | [new-project.md](.claude/commands/new-project.md) |
 
 **After any change** to a page, a skill or the registry, run both and fix every error. The first writes the tables between
-`<!-- index:start -->` and `<!-- index:end -->`, those between `<!-- models:start -->` and `<!-- models:end -->`, and the file `NOTICE`,
+`<!-- index:start -->` and `<!-- index:end -->`, `models:start` and `models:end`, `papers:start` and `papers:end`, and the file `NOTICE`,
 so never edit those by hand. The second also runs on GitHub.
 
 ```bash

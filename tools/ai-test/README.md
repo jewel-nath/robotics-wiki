@@ -1,8 +1,8 @@
 # Can an AI find the answer?
 
-Twenty questions that a builder would ask, for example "Which robots move on swerve modules?" or "May I sell a product with these
+Questions that a builder would ask, for example "Which robots move on swerve modules?" or "May I sell a product with these
 weights?". Each has an answer that was checked on the pages. An AI agent gets a copy of the wiki and the questions, and nothing else. Two
-of the twenty have no answer in the wiki, because saying so is part of the test.
+of them have no answer in the wiki, because saying so is part of the test.
 
 ## Run it
 
@@ -23,7 +23,7 @@ uv run tools/ai-test/run.py codex --model gpt-6-luna --effort medium
 - **Run it twice.** The same model on the same files moves by one to three answers.
 - `--wiki FOLDER` asks another copy, such as an older one, to compare the two.
 
-**When to run it:** after a change to `AGENTS.md`, to the lists or to many pages. The lint checks on every push that the twenty answers
+**When to run it:** after a change to `AGENTS.md`, to the lists or to many pages. The lint checks on every push that the answers
 still stand on their pages, so the test cannot grow old unnoticed.
 
 ## Results
@@ -87,4 +87,4 @@ improvement. What the test is good for is finding faults:
 ## Add a question
 
 Take one that somebody really asked. Write it the way they said it, put the answer's patterns in `must` and its pages in `pages`, and
-run the lint. Keep the test at about twenty: take an easy one out for each new one.
+run the lint. Keep the test at forty at most: then take an easy one out for each new one.

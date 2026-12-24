@@ -20,10 +20,13 @@ sections:
   lab-tools: [lab-tool]
   software: [tool]
   robot-learning: [tool]
+  education: [stage]
   concepts: [concept]
+  papers: [paper-topic]
   guides: [guide]
   build-with-ai: [ai-design, ai-steps, ai-tests]
   applications: [application]
+  playbooks: [playbook]  # beside wiki/, not in it
 
 types:
   robot:
@@ -54,8 +57,23 @@ types:
       area: *areas
       support: [first-class, documented]
       agent_access: [script, mcp, cli, api, gui-only]
+  stage:  # stage, paper-topic and playbook: the file is named like a word of the list `named_by` in tools/words.yaml
+    named_by: stages
+    required: [picks, build, build_with]
+    max_items: {picks: 3, build_with: 4}
+    enums: {}
+  paper-topic:
+    named_by: paper_topics
+    required: [picks]
+    max_items: {picks: 3}
+    enums: {}
+  playbook:
+    named_by: playbook_stages
+    sources: optional  # it leads to pages that have theirs
+    required: [done]
+    enums: {}
   concept:
-    required: [area]
+    required: [area]  # `calculator` names its script in tools/calc/
     enums:
       area: *areas
   guide:
@@ -95,6 +113,7 @@ stale_days:
   default: 365
   software: 180
   robot-learning: 120
+  education: 180
   applications: 180
   build-with-ai: 90
 
@@ -111,14 +130,14 @@ candidates:
       required: [id, name, topic, title, by, year, why, from]
       optional: [first, code, pages]
       words:
-        topic: [mechanics, hands, touch, data-collection, policies, world-models, walking, sim-to-real, manipulation, navigation, language, safety, people]
+        topic: paper_topics  # a list of tools/words.yaml
     education.yaml:
       key: url
       required: [id, name, by, kind, stage, url, why, from]
       optional: [opened]
       words:
-        kind: [course, book, videos, tutorial, interactive, competition]
-        stage: [computer, electronics, mechanics, motion, robot-software, simulation, driving, arms, robot-learning]
+        kind: course_kinds
+        stage: stages
     robot-learning.yaml:
       key: repo
       required: [id, kind, repo, last_commit, why, from]
@@ -142,6 +161,32 @@ tool_set:
   required: [id, name, about, tools]
   optional: [not_in_sum]  # what somebody must buy or have besides
   tool: {one_of: [tool, component], required: [why]}
+
+# One row of wiki/education/courses.yaml. Every row has all `fields`; unknown is empty.
+course:
+  fields: [id, name, by, kind, stage, level, teaches, when, needs, robot, price, year, hours, url, checked]
+  required: [id, name, by, kind, stage, level, teaches, when, robot, price, url, checked]  # never empty
+  optional: [language, usd, note]  # `language` only when it is not English, `usd` only when it is paid
+  most_stages: 2
+  letters: {teaches: 140, when: 160, note: 160}  # at most
+  enums: {kind: course_kinds, stage: stages, level: course_levels, price: course_prices}
+
+# One way through the stages in wiki/education/ways.yaml.
+way:
+  required: [id, name, about, take, skip]  # `take`: a list of {stage, how} in the order of the way; `skip`: stage and why
+  optional: [page]
+
+# One row of wiki/papers/<topic>.yaml.
+paper:
+  fields: [id, name, title, by, year, idea, when, care, shown_on, links, license, pages, checked]
+  required: [id, name, title, by, year, idea, when, shown_on, links, checked]
+  optional: []
+  letters: {idea: 180, when: 160, care: 160}
+  links: [paper, code, hardware, site]  # `paper` is never empty
+  license: [code, weights, hardware]  # a link to code or hardware needs its licence, or the word none
+  enums: {shown_on: shown_on}
+  most_in_topic: 12
+  no_words: [novel, state-of-the-art, state of the art, framework for, a framework, leverage, leverages, paradigm, seamless, groundbreaking, cutting-edge, we propose, "this paper"]  # they say nothing that a builder can act on
 
 # One company in sources/makers.yaml.
 maker:
@@ -207,6 +252,8 @@ picture:
     components: {sizes: [[600, 600]], max_kb: 50}
     lab-tools: {sizes: [[600, 600]], max_kb: 50}
     programs: {sizes: [[960, 600]], max_kb: 80}
+    courses: {sizes: [[600, 600], [960, 600]], max_kb: 50}
+    papers: {sizes: [[600, 600], [960, 600]], max_kb: 50}
     sections: {sizes: [[720, 720], [960, 600]], max_kb: 80}
   models:  # pictures/3d/: <page>.glb and <page>.json together, with <page>.txt, and the licences that let a model be passed on
     max_kb: 600

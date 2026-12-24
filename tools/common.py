@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import functools
+import importlib
 import os
 import re
 import sys
@@ -15,13 +16,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PICTURES = ROOT / "pictures"
-WIKI_SECTIONS = ("robots", "components", "lab-tools", "software", "robot-learning", "concepts", "guides", "build-with-ai", "applications")
+WIKI_SECTIONS = ("robots", "components", "lab-tools", "software", "robot-learning", "education", "concepts", "papers", "guides", "build-with-ai", "applications")
 SKIP_DIRS = {".git", "vendor", "node_modules", ".venv", "__pycache__", "site"}
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 INDEX_START = "<!-- index:start -->"
 INDEX_END = "<!-- index:end -->"
 MODELS_START = "<!-- models:start -->"
 MODELS_END = "<!-- models:end -->"
+PAPERS_START = "<!-- papers:start -->"
+PAPERS_END = "<!-- papers:end -->"
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
@@ -39,6 +42,25 @@ SHELVES = {
     "lab-tools": Shelf("tool_folders", "tool_kinds", "lab-tool"),
 }
 ROW_PAGES = tuple(shelf.page for shelf in SHELVES.values())  # the types of page whose figures stand in rows
+
+
+@dataclass(frozen=True)
+class Series:
+    """Pages that are known before they are written: one for each word of a list in tools/words.yaml, in its order, named like the word."""
+
+    folder: str
+    words: str
+    page: str
+
+    def path(self, word: str) -> Path:
+        return ROOT / self.folder / f"{word}.md"
+
+
+SERIES = {
+    "stage": Series("wiki/education", "stages", "stage"),
+    "paper-topic": Series("wiki/papers", "paper_topics", "paper-topic"),
+    "playbook": Series("playbooks", "playbook_stages", "playbook"),
+}
 
 
 def utf8_output() -> None:
@@ -112,6 +134,45 @@ def tool_sets() -> list[dict]:
 
 
 @functools.cache
+def courses() -> list[dict]:
+    """The rows of wiki/education/courses.yaml, in the order of the file."""
+    return load_yaml(ROOT / "wiki" / "education" / "courses.yaml") or []
+
+
+@functools.cache
+def ways() -> list[dict]:
+    """The ways through the stages in wiki/education/ways.yaml."""
+    return load_yaml(ROOT / "wiki" / "education" / "ways.yaml") or []
+
+
+def paper_files() -> list[Path]:
+    return sorted((ROOT / "wiki" / "papers").glob("*.yaml"))
+
+
+@functools.cache
+def papers() -> dict[str, list[dict]]:
+    """The rows of each topic that has a file in wiki/papers/, in the order of tools/words.yaml."""
+    return {topic: load_yaml(path) or [] for topic in fixed_words("paper_topics") if (path := ROOT / "wiki" / "papers" / f"{topic}.yaml").is_file()}
+
+
+def calculators() -> list[Path]:
+    """The scripts of tools/calc/, without what they share."""
+    return sorted(path for path in (ROOT / "tools" / "calc").glob("*.py") if path.name != "calculator.py")
+
+
+def load_calculator(path: Path):
+    """The module of a calculator, with its INPUTS, OUTPUTS and `calculate`."""
+    if str(path.parent) not in sys.path:
+        sys.path.insert(0, str(path.parent))  # where it finds calculator.py
+    return importlib.import_module(path.stem)
+
+
+def picks_first(rows: list[dict], picks: list[str]) -> list[dict]:
+    """The rows that a page picks, in the order of its `picks`, then the others as they stand."""
+    return sorted(rows, key=lambda row: picks.index(row["id"]) if row["id"] in picks else len(picks))
+
+
+@functools.cache
 def picture_credits() -> dict[str, dict]:
     """The entries of pictures/credits.yaml: "robots/so-101" -> whose picture it is and where it is from."""
     return load_yaml(PICTURES / "credits.yaml") or {}
@@ -179,6 +240,11 @@ def wiki_pages(section: str) -> Iterator[Path]:
     for path in sorted((ROOT / "wiki" / section).rglob("*.md")):
         if path.name != "README.md" or read_text(path).startswith("---\n"):
             yield path
+
+
+def page_file(name: str) -> Path | None:
+    """The file of a page that a row names without its ending: "robots/so-101", or the folder "lab-tools/sets/build-an-so-101"."""
+    return next((path for path in (ROOT / "wiki" / f"{name}.md", ROOT / "wiki" / name / "README.md") if path.is_file()), None)
 
 
 def page_slug(path: Path) -> str:

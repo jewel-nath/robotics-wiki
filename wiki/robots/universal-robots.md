@@ -141,6 +141,12 @@ sells CB3 arms new [7].
   and UR5e arms [18].
 - [SO-101](so-101.md): the low-cost contrast, a printed hobby-servo arm for imitation learning.
 
+<!-- papers:start -->
+## Papers
+
+- **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
+<!-- papers:end -->
+
 ## Sources
 
 1. [UR5e technical specification (updated October 2026)](https://www.universal-robots.com/manuals/latest/en/datasheets/ur5e/), accessed 2026-11-18

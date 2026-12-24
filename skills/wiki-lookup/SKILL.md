@@ -4,12 +4,12 @@ description: >-
   Look up robots, components, bench tools, software and ways to build with AI in the Robotics Wiki that comes with this skill: open robots to copy
   (cost, arms, drive, files), which arm, motor, lidar, camera, computer, battery, simulator, SLAM system or policy to choose, and every way
   to make circuit boards, 3D models, drawings, simulations, firmware and robot software with AI. Use when somebody plans, compares, buys or builds a
-  robot, or asks which robot, part or tool is better, before searching the web.
+  robot, asks which robot, part or tool is better, how to size a motor, what to learn first, or which paper solved a problem, before searching the web.
 license: Apache-2.0
 metadata:
   sources: []
   evidence: built
-  last_verified: 2026-12-23
+  last_verified: 2026-12-25
 ---
 
 # Look something up in the Robotics Wiki
@@ -23,7 +23,9 @@ number and the date when each was checked.
 2. **Open that list,** such as `../../wiki/robots/README.md`, or for a motor `../../wiki/components/motors/README.md`: each folder of
    components has a list of its own, and so has each folder of tools for the bench, `../../wiki/lab-tools/README.md`. Its table often holds the answer already.
    How to do a job with AI, firmware and robot software among them, is under `../../wiki/build-with-ai/README.md`; programs such as FreeCAD,
-   KiCad, Fusion or a slicer are in `../../wiki/software/README.md`.
+   KiCad, Fusion or a slicer are in `../../wiki/software/README.md`. What to learn and from which course is under
+   `../../wiki/education/README.md`, ideas from research under `../../wiki/papers/README.md`, and formulas under
+   `../../wiki/concepts/README.md`: run the calculator that the page names with the robot's own numbers, do not work it out by hand.
 3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.
 4. **Answer with the page's name, its `evidence` and its date.** `built` means that somebody built or ran it, `researched` that it was
    read in the repository, the documents or the paper, and `vendor-claim` that only the maker says so. Link a page on the

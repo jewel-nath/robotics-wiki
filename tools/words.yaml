@@ -290,6 +290,74 @@ uses:  # `use_cases` of a robot: what it is used for, as its sources show
   imitation-learning: {name: Imitation Learning, about: "learns from demonstrations"}
   reinforcement-learning: {name: Reinforcement Learning, about: "learns by trial, mostly in simulation"}
 
+stages:  # the path of wiki/education/: `stage` of a course, and the file name of a stage's page. In the order of the path; `about` is what somebody can do afterwards
+  computer: {name: Computer, about: "run and change a robot's program, with Linux, Git, Python and a little C++"}
+  electronics: {name: Electronics, about: "read a sensor and drive a small motor from a microcontroller"}
+  mechanics: {name: Mechanics, about: "design a part, print it, and it fits"}
+  motion: {name: Motion, about: "hold the speed of a wheel and the angle of a joint"}
+  robot-software: {name: Robot Software, about: "start a robot in ROS 2 and see it in a viewer"}
+  simulation: {name: Simulation, about: "test a robot before it is built"}
+  driving: {name: Driving, about: "send a robot from room to room"}
+  arms: {name: Arms, about: "pick a thing up and put it down where you want it"}
+  robot-learning: {name: Robots That Learn, about: "teach a robot a task instead of programming it"}
+
+course_kinds:  # `kind` of a course
+  course: {name: Course, about: "lessons with exercises, in a fixed order"}
+  book: {name: Book, about: "to read, and to look things up in"}
+  videos: {name: Videos, about: "to watch, without exercises that somebody checks"}
+  tutorial: {name: Tutorial, about: "steps to follow on your own computer or robot"}
+  interactive: {name: Interactive, about: "runs in the browser or in a notebook while you change it"}
+  competition: {name: Competition, about: "a task, a date and other teams"}
+
+course_levels:  # `level` of a course
+  beginner: {name: Beginner, about: "school mathematics, and nothing else"}
+  intermediate: {name: Intermediate, about: "you can program, and `needs` says what else"}
+  advanced: {name: Advanced, about: "university mathematics"}
+
+course_prices:  # `price` of a course
+  free: {name: Free, about: "all of it"}
+  free-paid-certificate: {name: "Free, certificate paid", about: "the material is free; marked exercises or the certificate cost money"}
+  paid: {name: Paid, about: "it costs money"}
+
+course_robots:  # `robot` of a course: one of these words, or the page of the one robot it needs, such as robots/so-101
+  none: {name: No robot, about: "paper, a computer or a browser is enough"}
+  simulated: {name: A simulated robot, about: "it runs on your computer"}
+  real: {name: A real robot, about: "which one is your choice"}
+
+paper_topics:  # the files of wiki/papers/: <topic>.yaml with the rows and <topic>.md with the page. `about` is the question that its papers answer
+  mechanics: {name: Mechanics, about: "How do joints, gears and frames get strong, light and cheap?"}
+  hands: {name: Hands, about: "How is a hand or gripper built that lasts?"}
+  touch: {name: Touch, about: "How does a robot feel?"}
+  data-collection: {name: Collecting Data, about: "How is a robot taught, with or without a robot?"}
+  policies: {name: Policies, about: "How does a robot go from picture and words to motion?"}
+  world-models: {name: World Models, about: "How does a robot foresee what happens next?"}
+  walking: {name: Walking, about: "How do legs, balance and the whole body work together?"}
+  sim-to-real: {name: Sim-to-Real, about: "How does what was learned in simulation work on the robot?"}
+  manipulation: {name: Manipulation, about: "Where to grasp, and how to move there?"}
+  navigation: {name: Navigation, about: "How does it map, drive and fly?"}
+  language: {name: Language, about: "How does a language model plan, or write a robot's program?"}
+  safety: {name: Safety, about: "What keeps a robot, or an AI that drives one, from doing harm?"}
+  people: {name: People, about: "Which movements and faces do people understand and like?"}
+
+shown_on:  # `shown_on` of a paper: where its authors proved the idea
+  real-robot: {name: On a real robot, about: "the results come from hardware"}
+  simulation: {name: Only in simulation, about: "nobody has shown it on hardware in this paper"}
+  both: {name: In simulation and on a real robot, about: "trained or tested in both"}
+
+playbook_stages:  # the files of playbooks/, in the order of the path from the idea to the robot
+  requirements: {name: Idea and requirements, about: "goal, use cases, budget, limits, robots to copy from, and what exists already"}
+  architecture: {name: Architecture, about: "block diagram, which computer does what, power, safety"}
+  mechanics: {name: Mechanics, about: "skeleton, CAD, design for printing, assembly"}
+  electronics: {name: Electronics, about: "schematic and circuit board, wiring, list of parts"}
+  firmware: {name: Firmware, about: "microcontroller, its connections, RTOS, micro-ROS, motor control"}
+  software: {name: Software, about: "ROS 2, seeing, driving, arms"}
+  simulation: {name: Simulation, about: "a model from the CAD, its checks, and ROS 2 with it"}
+  bringup: {name: First power-on, about: "power step by step, calibration, all hardware together"}
+  testing: {name: Testing, about: "each part, the whole in simulation, with hardware in the loop, in the field"}
+  learning: {name: Learning, about: "collect data, train, run it on the robot"}
+  deployment: {name: Deployment, about: "daily use, updates, several robots"}
+  showing: {name: Showing it, about: "documents and films"}
+
 tags:  # `tags` of any page: at most six topics that cut across the sections. Every other word goes into `keywords`
   # robot software
   ros2: {name: ROS 2, about: "works with ROS 2 or is about it"}

@@ -112,3 +112,13 @@
   question: How much tax in all does Bangladesh take when I import a bare circuit board, and how much for a lithium battery?
   must: ['29\.63', '64\.25']
   pages: [wiki/guides/import-electronics-into-bangladesh.md]
+
+- id: learn-arms
+  question: I can hold one joint at an angle and write a little Python. Which free course should I start with to learn how a robot arm moves, and what should I build beside it?
+  must: ['Robot Academy', 'SO-101']
+  pages: [wiki/education/arms.md, wiki/education/README.md]
+
+- id: many-rooms
+  question: I want to teach a gripper one task so that it also works in rooms it has never seen. In how many rooms should I record, and how often in each?
+  must: ['\b32\b', '\b50\b']
+  pages: [wiki/papers/data-collection.md]

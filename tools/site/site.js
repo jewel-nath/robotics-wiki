@@ -1,6 +1,6 @@
 // Every page works without this script. It adds the panel under the bar, the search window, the sources on hover, the mark in the contents, the copy buttons
 // the bars behind prices and the 3D stage, for which it loads arm.js. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
-// filters have listing.js, with robots.js or components.js, and the lists of text pages names.js.
+// filters have listing.js, with robots.js or components.js, and the lists of text pages names.js. A concept with a calculator has calculator.js.
 const root = document.body.dataset.root;
 
 function make(tag, properties = {}, ...children) {
@@ -9,49 +9,71 @@ function make(tag, properties = {}, ...children) {
   return element;
 }
 
-// ---- the bar: a panel that shows what is inside a section, and the same as a menu over the whole screen on a narrow one ----
+// ---- the bar: five groups, and one panel that shows the sections of a group and what is inside them. On a narrow screen the same as a menu
+// over the whole screen. Without this script each group opens to plain links ----
 
 function sections() {
   const bar = document.querySelector(".bar");
   const menu = bar.querySelector(".menu");
-  const links = [...bar.querySelectorAll("nav a")];
+  const lists = new Map(); // the plain links of each group, for when the panel does not load
+  const buttons = [...bar.querySelectorAll("nav details")].map((group) => {
+    const button = make("button", { type: "button", textContent: group.querySelector("summary").textContent });
+    button.dataset.group = group.dataset.group;
+    if (group.matches(".here")) button.setAttribute("aria-current", "true");
+    button.setAttribute("aria-expanded", false);
+    button.setAttribute("aria-controls", "panel");
+    lists.set(button, group.querySelector("ul"));
+    group.replaceWith(button);
+    return button;
+  });
   const rest = document.querySelectorAll(".skip, main, footer");
-  const narrow = matchMedia("(max-width: 73.74em)"); // as in style.css
-  const hint = make("p", { id: "panel-hint", className: "hint", textContent: "Arrow down goes in, Esc closes." });
+  const narrow = matchMedia("(max-width: 59.99em)"); // as in style.css
   const panel = make("div", { id: "panel", className: "panel", hidden: true });
   bar.append(panel);
   let filled;
   let wait;
-  let shown = null; // the link whose section the panel shows
+  let shown = null; // the button whose group the panel shows
+  let hovered = false; // the pointer opened it: the click that follows keeps it open
 
   const fill = async () => {
     const answer = await fetch(`${root}panel.html?${document.body.dataset.panel}`);
     if (!answer.ok) throw new Error(answer.status);
     panel.innerHTML = (await answer.text()).replace(/ (href|src)="/g, `$&${root}`); // before the browser asks for a picture at the wrong address
-    panel.append(hint);
+    const here = [...panel.querySelectorAll("[data-section]")].find((link) => document.body.dataset.section === link.dataset.section);
+    here?.setAttribute("aria-current", "true");
   };
-  const load = () => (filled ??= fill().catch(() => (filled = undefined))); // the next try may work
-  const part = (link) => [...panel.querySelectorAll("details")].find((one) => new URL(root + one.dataset.section, location).href === link.href);
+  const plain = () => {
+    filled = undefined; // the next try may work
+    panel.replaceChildren(
+      ...buttons.map((button) => {
+        const part = make("details", {}, make("summary", { textContent: button.textContent }), make("div", { className: "inside" }, lists.get(button).cloneNode(true)));
+        part.dataset.group = button.dataset.group;
+        return part;
+      }),
+    );
+  };
+  const load = () => (filled ??= fill().catch(plain));
+  const part = (button) => [...panel.querySelectorAll("details")].find((one) => one.dataset.group === button.dataset.group);
+  const insideOf = (button) => [...part(button).querySelectorAll("a")];
 
   const close = () => {
     clearTimeout(wait);
     shown = null;
     panel.hidden = true;
-    for (const link of links) link.setAttribute("aria-expanded", false);
+    for (const button of buttons) button.setAttribute("aria-expanded", false);
     menu.setAttribute("aria-expanded", false);
     menu.textContent = "Menu";
     document.documentElement.classList.remove("held");
     for (const element of rest) element.inert = false;
   };
-  const open = async (link, byKey) => {
+  const open = async (button, byPointer = false) => {
     clearTimeout(wait);
-    shown = link;
+    shown = button;
+    hovered = byPointer;
     await load();
-    const chosen = part(link);
-    if (shown !== link || !chosen || narrow.matches) return;
-    for (const one of panel.querySelectorAll("details")) one.open = one === chosen;
-    for (const other of links) other.setAttribute("aria-expanded", other === link);
-    hint.hidden = !byKey;
+    if (shown !== button || narrow.matches) return;
+    for (const one of panel.querySelectorAll("details")) one.open = one === part(button);
+    for (const other of buttons) other.setAttribute("aria-expanded", other === button);
     panel.hidden = false;
   };
   const later = (action, time) => {
@@ -64,69 +86,75 @@ function sections() {
     menu.textContent = "Close";
     document.documentElement.classList.add("held");
     for (const element of rest) element.inert = true;
-    hint.hidden = true;
     panel.hidden = false;
     await load();
-    if (!panel.querySelector("details")) return panel.replaceChildren(...links.map((link) => make("a", { className: "go", href: link.href, textContent: link.textContent })));
-    const here = links.find((link) => link.hasAttribute("aria-current"));
-    if (here) part(here)?.classList.add("here");
-    const first = here ?? links[0];
-    for (const one of panel.querySelectorAll("details")) one.open = one === part(first);
+    const here = buttons.find((button) => button.hasAttribute("aria-current"));
+    if (here) part(here).classList.add("here");
+    for (const one of panel.querySelectorAll("details")) one.open = one === part(here ?? buttons[0]);
   };
 
-  for (const link of links) {
-    link.setAttribute("aria-expanded", false);
-    link.setAttribute("aria-controls", "panel");
-    link.setAttribute("aria-describedby", "panel-hint");
-  }
   menu.addEventListener("click", () => (menu.getAttribute("aria-expanded") === "true" ? close() : openMenu()));
-  menu.addEventListener("pointerenter", load);
-  menu.addEventListener("focus", load);
+  for (const reach of ["pointerenter", "focus"]) menu.addEventListener(reach, load);
   narrow.addEventListener("change", close);
 
-  // The pointer. A finger has no hover: its tap opens the section's list.
+  // The pointer. A finger has no hover: its tap is a click.
   bar.addEventListener("pointerover", (event) => {
     if (event.pointerType === "touch" || narrow.matches) return;
     load();
-    const link = event.target.closest("nav a");
-    if (link) link === shown ? clearTimeout(wait) : later(() => open(link), 120);
+    const button = event.target.closest("nav button");
+    if (button) button === shown ? clearTimeout(wait) : later(() => open(button, true), 120);
     else if (panel.contains(event.target)) clearTimeout(wait);
     else leave();
   });
   const leave = () => {
-    if (!narrow.matches) later(() => panel.contains(document.activeElement) || close(), 220);
+    if (!narrow.matches && hovered) later(() => panel.contains(document.activeElement) || close(), 220);
   };
   bar.addEventListener("pointerleave", leave);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (shown !== button) return open(button);
+      if (!hovered) return close();
+      hovered = false; // now it stays until somebody closes it
+    });
+  }
   panel.addEventListener("click", (event) => event.target.closest("a") && close());
+  document.addEventListener("pointerdown", (event) => shown && !bar.contains(event.target) && close());
 
-  // The keyboard. Tab goes from section to section, so that nobody has to pass every link of every panel; arrow down goes in.
-  bar.addEventListener("focusin", (event) => {
-    const link = event.target.closest("nav a");
-    if (link?.matches(":focus-visible")) open(link, true);
-  });
+  // The keyboard. Enter or arrow down opens a group, Tab goes on into the open panel and out of it to the next group, Escape closes.
   bar.addEventListener("focusout", (event) => {
     if (shown && event.relatedTarget && !event.relatedTarget.closest(".bar nav, .panel, .find")) close();
   });
   bar.addEventListener("keydown", async (event) => {
     if (narrow.matches) return;
-    const link = event.target.closest("nav a");
-    if (link && event.key === "ArrowDown") {
+    const button = event.target.closest("nav button");
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    const go = (element) => {
       event.preventDefault();
-      await open(link, true);
-      part(link)?.querySelector("li a").focus();
-    } else if (shown && event.key === "Tab" && panel.contains(event.target)) {
-      const inside = [...part(shown).querySelectorAll("li a")];
-      const next = event.shiftKey ? shown : (links[links.indexOf(shown) + 1] ?? bar.querySelector(".search"));
-      if (event.target !== inside.at(event.shiftKey ? 0 : -1)) return;
+      element.focus();
+    };
+    if (button && event.key === "ArrowDown") {
       event.preventDefault();
-      next.focus();
+      await open(button);
+      insideOf(button)[0]?.focus();
+    } else if (button && step) {
+      const next = buttons.at((buttons.indexOf(button) + step) % buttons.length);
+      if (shown) open(next);
+      go(next);
+    } else if (event.key === "Tab" && shown && !panel.hidden) {
+      const inside = insideOf(shown);
+      const at = inside.indexOf(event.target);
+      if (event.target === shown && !event.shiftKey) go(inside[0]);
+      else if (at === 0 && event.shiftKey) go(shown);
+      else if (at === inside.length - 1 && !event.shiftKey) {
+        go(buttons[buttons.indexOf(shown) + 1] ?? bar.querySelector(".search"));
+        close();
+      } else if (button) close(); // to another group, whose panel is not the open one
     }
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
+    if (event.key !== "Escape" || panel.hidden) return;
     const back = narrow.matches ? menu : shown;
-    const inside = panel.contains(document.activeElement) || (narrow.matches && !panel.hidden);
-    if (inside) back?.focus();
+    if (panel.contains(document.activeElement)) back?.focus();
     close();
   });
 }

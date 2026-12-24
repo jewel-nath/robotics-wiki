@@ -6,7 +6,8 @@
 """Write the wiki's generated sections.
 
 Generated: the tables in README.md, in each wiki section's README, in the README of each folder of components and of lab tools and in skills/README.md, the table of
-models on the page of a component or a lab tool (from the models.yaml files), the page of each set of lab tools (from sets.yaml), the AI toolbox and the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
+models on the page of a component or a lab tool (from the models.yaml files), the page of each set of lab tools (from sets.yaml), the path, the ways and the
+courses of wiki/education/, the papers of each topic and those that a page names (from the rows of wiki/papers/), the stages of playbooks/, the AI toolbox and the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
 The text between the markers and the whole of NOTICE are overwritten, so edit the pages, the rows and the registry, never the output.
 
   uv run tools/build_index.py           write whatever changed
@@ -30,11 +31,15 @@ from common import (
     INDEX_START,
     MODELS_END,
     MODELS_START,
+    PAPERS_END,
+    PAPERS_START,
     ROOT,
+    SERIES,
     SHELVES,
     WIKI_SECTIONS,
     as_list,
     cost_words,
+    courses,
     dig,
     dollars,
     fixed_words,
@@ -45,7 +50,10 @@ from common import (
     load_yaml,
     makers,
     model_rows,
+    page_file,
     page_slug,
+    papers,
+    picks_first,
     picture_credits,
     read_text,
     rel,
@@ -53,6 +61,7 @@ from common import (
     section_of,
     tool_sets,
     utf8_output,
+    ways,
     wiki_pages,
     write_text,
 )
@@ -563,10 +572,213 @@ def tools_index(section: str) -> Callable[[], str]:
 def concepts_index() -> str:
     base = ROOT / "wiki" / "concepts"
     rows = [
-        [name_link(path, d, base), cell(d.get("area")), cell(d.get("summary"))]
+        [name_link(path, d, base), cell(d.get("area")), cell(d.get("summary")), f"[{Path(script).stem}]({href(ROOT / script, base)})" if (script := d.get("calculator")) else "—"]
         for path, d in sorted(pages("concepts"), key=by("area", "name"))
     ]
-    return table(["Concept", "Area", "Summary"], rows)
+    return table(["Concept", "Area", "Summary", "Calculator"], rows)
+
+
+# ---- education: the path, the ways through it, and the courses ----
+
+
+def series_pages(kind: str) -> dict[str, dict]:
+    """The headers of the pages of a series that are written, by their word, in the order of tools/words.yaml."""
+    one = SERIES[kind]
+    return {word: data for word in fixed_words(one.words) if one.path(word).is_file() and (data := load_frontmatter(one.path(word))[0])}
+
+
+def series_link(kind: str, word: str, base: Path) -> str:
+    """The name of a stage, topic or playbook, as a link once its page is written."""
+    one = SERIES[kind]
+    name = fixed_words(one.words)[word]["name"]
+    return f"[{name}]({href(one.path(word), base)})" if one.path(word).is_file() else name
+
+
+def courses_of(stage: str) -> list[dict]:
+    """The courses of a stage: those that its page picks first, then those for which it is the main stage, the easiest first."""
+    levels = list(fixed_words("course_levels"))
+    own = sorted((row for row in courses() if stage in row["stage"]), key=lambda row: (row["stage"][0] != stage, levels.index(row["level"]), row["name"].lower()))
+    return picks_first(own, dig(series_pages("stage"), stage, "picks") or [])
+
+
+def course_by(ident: str) -> dict | None:
+    return next((row for row in courses() if row["id"] == ident), None)
+
+
+def course_price(row: dict) -> str:
+    name = fixed_words("course_prices")[row["price"]]["name"]
+    return f"{name}, {dollars(row['usd'])}" if row.get("usd") else name
+
+
+def course_robot(row: dict) -> str:
+    """What robot a course needs, in words: "No robot", "A simulated robot" or the name of a robot of the wiki."""
+    if row["robot"] in fixed_words("course_robots"):
+        return fixed_words("course_robots")[row["robot"]]["name"]
+    path = page_file(row["robot"])
+    return short_name(path, load_frontmatter(path)[0])
+
+
+def course_facts(row: dict) -> list[str]:
+    """What somebody must know before they begin, in a few words each."""
+    facts = [fixed_words("course_kinds")[row["kind"]]["name"], fixed_words("course_levels")[row["level"]]["name"].lower(), course_price(row).lower(), course_robot(row)[0].lower() + course_robot(row)[1:]]
+    facts += [f"about {row['hours']} hours"] if row.get("hours") else []
+    facts += [f"from {row['year']}"] if row.get("year") else []
+    return facts + ([f"in {row['language']}"] if row.get("language") else [])
+
+
+def way_page(way: dict) -> str:
+    """The title of the page that belongs to a way."""
+    return re.search(r"^# (.+)$", read_text(page_file(way["page"])), re.M).group(1)
+
+
+def education_index() -> str:
+    base = ROOT / "wiki" / "education"
+    written = series_pages("stage")
+
+    def start_with(stage: str) -> str:
+        row = course_by(next(iter(dig(written, stage, "picks") or []), "")) or next(iter(courses_of(stage)), None)
+        return f"[{cell(row['name'])}]({row['url']})" if row else "—"
+
+    rows = [
+        [str(number), series_link("stage", stage, base), cell(about["about"]), start_with(stage), cell(dig(written, stage, "build"))]
+        for number, (stage, about) in enumerate(fixed_words("stages").items(), 1)
+    ]
+    blocks = ["## The path", table(["#", "Stage", "Afterwards you can", "Start with", "Build"], rows)]
+    if len(written) < len(rows):
+        blocks.append("A stage without a link has no page yet.")
+    blocks.append(f"**[All {len(courses())} courses](courses/README.md)** in one list: books, videos, tutorials and competitions, with level, price and the robot that each needs.")
+    blocks += ["## Four ways through it" if len(ways()) == 4 else "## Ways through it", "Take the stages in the order of your way. Nobody needs all nine."]
+    for way in ways():
+        steps = [f"{number}. **{series_link('stage', step['stage'], base)}:** {step['how']}" for number, step in enumerate(way["take"], 1)]
+        skip = "; ".join(f"**{fixed_words('stages')[stage]['name']}**, {why}" for stage, why in way["skip"].items())
+        own = f" Its own part of the wiki: [{way_page(way)}]({href(page_file(way['page']), base)})." if way.get("page") else ""
+        blocks += [f"### {way['name']}", f"{way['about']}.{own}", "\n".join(steps), f"Skip: {skip}."]
+    return "\n\n".join(blocks)
+
+
+def courses_index() -> str:
+    """Every course, by its main stage."""
+    base = ROOT / "wiki" / "education" / "courses"
+
+    def line(row: dict) -> list[str]:
+        note = ". ".join(filter(None, [f"Also for {fixed_words('stages')[row['stage'][1]]['name']}" if len(row["stage"]) > 1 else "", str(row.get("note") or "")]))
+        return [
+            f'<a id="{row["id"]}"></a>[{cell(row["name"])}]({row["url"]})',
+            cell(row["by"]),
+            fixed_words("course_kinds")[row["kind"]]["name"],
+            fixed_words("course_levels")[row["level"]]["name"],
+            cell(row["teaches"]),
+            cell(row["when"]),
+            cell(row.get("needs")),
+            cell(course_robot(row)),
+            course_price(row),
+            cell(row.get("year")),
+            cell(row.get("hours")),
+            cell(row["checked"]),
+            cell(note),
+        ]
+
+    headers = ["Course", "By", "Kind", "Level", "What it teaches", "Take it when", "Know before", "Robot", "Price", "Year", "Hours", "Read", "Note"]
+    blocks = [f"**{len(courses())} courses.** Year is that of the material, and an empty field means that its maker does not say it."]
+    for stage, about in fixed_words("stages").items():
+        if own := [row for row in courses_of(stage) if row["stage"][0] == stage]:
+            blocks.append(f"## {about['name']}\n\n{series_link('stage', stage, base)}: {about['about']}.\n\n{table(headers, list(map(line, own)))}")
+    return "\n\n".join(blocks)
+
+
+def stage_index(stage: str) -> str:
+    """The courses that the page of a stage picks, and the way to its others."""
+    picks = series_pages("stage")[stage]["picks"]
+    others = len(courses_of(stage)) - len(picks)
+    lines = []
+    for place, ident in enumerate(picks):
+        row = course_by(ident)
+        note = f" {row['note']}." if row.get("note") else ""
+        words = f"{'**Start with ' if place == 0 else '**Then, or instead: '}[{row['name']}]({row['url']})** by {row['by']}"
+        lines.append(f"- {words}. {row['teaches']}. Take it when {row['when']}. *{'; '.join(course_facts(row))}.*{note}")
+    more = f"[{others} more for this stage](courses/README.md#{heading_slug(fixed_words('stages')[stage]['name'])}) in the list of courses." if others else ""
+    return "\n\n".join(filter(None, ["## Learn it from", "\n".join(lines), more]))
+
+
+# ---- papers ----
+
+
+def paper_anchor(row: dict) -> str:
+    return heading_slug(row["name"])
+
+
+def topic_papers(topic: str) -> list[dict]:
+    """The papers of a topic: those that its page picks, then the others, the newest first."""
+    return picks_first(sorted(papers().get(topic, []), key=lambda row: -row["year"]), dig(series_pages("paper-topic"), topic, "picks") or [])
+
+
+def paper_links(row: dict) -> str:
+    """The ways to a paper and to what it ships, each with its licence."""
+    names = {"paper": "Paper", "code": "code", "hardware": "drawings and parts", "site": "site"}
+    terms = {key: "no licence, so ask before you use it" if value == "none" else value for key, value in (row.get("license") or {}).items()}
+    parts = [f"[{name}]({row['links'][key]})" + (f" ({terms[key]})" if terms.get(key) else "") for key, name in names.items() if row["links"].get(key)]
+    return ", ".join(parts + ([f"weights: {terms['weights']}"] if terms.get("weights") else []))
+
+
+def page_name_link(name: str, base: Path) -> str:
+    path = page_file(name)
+    return f"[{cell(short_name(path, load_frontmatter(path)[0]))}]({href(path, base)})"
+
+
+def topic_index(topic: str) -> str:
+    base = ROOT / "wiki" / "papers"
+    picks = series_pages("paper-topic")[topic]["picks"]
+    blocks = ["## The papers"]
+    for row in topic_papers(topic):
+        first = "Read first. " if row["id"] in picks else ""
+        care = f" **Care:** {row['care']}." if row.get("care") else ""
+        here = f" In this wiki: {', '.join(page_name_link(name, base) for name in row['pages'])}." if row.get("pages") else ""
+        proof = fixed_words("shown_on")[row["shown_on"]]["name"]
+        blocks += [
+            f"### {row['name']}",
+            f"**{row['idea']}.** Use it when {row['when']}.{care}",
+            f"{first}*{row['title']}*, {row['by']}, {row['year']}. {paper_links(row)}. Shown {proof[0].lower() + proof[1:]}.{here} Read on {row['checked']}.",
+        ]
+    return "\n\n".join(blocks)
+
+
+def papers_index() -> str:
+    """The first paper of each topic, and the topics."""
+    base = ROOT / "wiki" / "papers"
+    written = series_pages("paper-topic")
+    first = [
+        [f"[{cell(row['name'])}]({topic}.md#{paper_anchor(row)}), {row['year']}", cell(row["idea"]), cell(row["when"]), series_link("paper-topic", topic, base)]
+        for topic in written
+        for row in topic_papers(topic)[:1]
+    ]
+    rows = [[series_link("paper-topic", topic, base), about["about"], ", ".join(f"[{cell(row['name'])}]({topic}.md#{paper_anchor(row)})" for row in topic_papers(topic)) or "none yet"] for topic, about in fixed_words("paper_topics").items()]
+    return "\n\n".join(["## Begin with these", "The one to read first in each topic.", table(["Paper", "Its idea", "Use it when", "Topic"], first), "## Topics", table(["Topic", "Its papers answer", "Papers"], rows)])
+
+
+def papers_on(path: Path) -> list[tuple[str, dict]]:
+    """The papers whose row names this page, the newest first."""
+    name = rel(path).removeprefix("wiki/").removesuffix(".md").removesuffix("/README")
+    return sorted(((topic, row) for topic, rows in papers().items() for row in rows if name in (row.get("pages") or [])), key=lambda item: (-item[1]["year"], item[1]["name"].lower()))
+
+
+def with_papers(text: str, path: Path) -> str:
+    """The text of a page with the papers that name it, before its sources. The heading and its marks come and go with the papers."""
+    text = re.sub(rf"{PAPERS_START}\n.*?{PAPERS_END}\n\n", "", text, flags=re.S)
+    lines = [f"- **[{row['name']}]({href(ROOT / 'wiki' / 'papers' / f'{topic}.md', path.parent)}#{paper_anchor(row)}),** {row['year']}: {row['idea']}." for topic, row in papers_on(path)]
+    if not lines:
+        return text
+    block = "\n".join([PAPERS_START, "## Papers", "", *lines, PAPERS_END])
+    return text.replace("\n## Sources\n", f"\n{block}\n\n## Sources\n", 1)
+
+
+def playbooks_index() -> str:
+    """The twelve stages from the idea to the robot. One without a page has no link."""
+    written = series_pages("playbook")
+    rows = [
+        [str(number), series_link("playbook", word, ROOT / "playbooks"), cell(about["about"]), cell(dig(written, word, "done"))]
+        for number, (word, about) in enumerate(fixed_words("playbook_stages").items(), 1)
+    ]
+    return table(["#", "Stage", "Covers", "Done when"], rows) + ("" if len(written) == len(rows) else "\n\nA stage without a link has no page yet.")
 
 
 def guides_index() -> str:
@@ -703,7 +915,7 @@ def front_page() -> str:
     count = {section: len(pages(section)) for section in WIKI_SECTIONS}
     rows_in = {section: sum(path.parent.name == section for path, _ in model_rows()) for section in SHELVES}
     skills = len(list((ROOT / "skills").glob("*/SKILL.md")))
-    playbooks = len([path for path in (ROOT / "playbooks").glob("*.md") if path.name != "README.md"])
+    playbooks = len(series_pages("playbook"))
     rows = [  # link, how many pages, their name, what you find
         ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
         ("[Build with AI](wiki/build-with-ai/README.md)", len(jobs()), f"jobs, {len(toolbox_tools())} AI tools", "every way to do PCB design, 3D CAD, 2D drawings, simulation, firmware and robot software with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps"),
@@ -712,7 +924,9 @@ def front_page() -> str:
         ("[Lab Tools](wiki/lab-tools/README.md)", len({row["kind"] for path, row in model_rows() if path.parent.name == "lab-tools"}), f"tools, {rows_in['lab-tools']} models", "what stays on the bench: tools to measure, solder, wire, print and test, a cheap and a better one of each with today's price, and sets that say what a job needs"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: CAD, circuit board and slicing programs, simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
         ("[Robot Learning](wiki/robot-learning/README.md)", count["robot-learning"], "pages", "policies, models, datasets, frameworks and benchmarks"),
-        ("[Concepts](wiki/concepts/README.md)", count["concepts"], "pages", "how things work, explained for builders"),
+        ("[Education](wiki/education/README.md)", len(courses()), "courses in nine stages", "how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage; and four ways through it, for a pupil, a programmer, an engineer and somebody who builds with an AI agent"),
+        ("[Concepts](wiki/concepts/README.md)", count["concepts"], "concept" if count["concepts"] == 1 else "concepts", "how things work, with formula, example and a calculator for your own numbers: torque of a drive motor"),
+        ("[Papers](wiki/papers/README.md)", sum(map(len, papers().values())), "papers", "ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used"),
         ("[Applications](wiki/applications/README.md)", count["applications"], "areas", "problems, products, gaps and project ideas, from farming to schools"),
         ("[Playbooks](playbooks/README.md)", playbooks, "stages", "the path from an idea to a working robot"),
         ("[Skills](skills/README.md)", skills, "skills", "steps an agent follows, many of them with tested scripts"),
@@ -862,11 +1076,15 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "wiki/lab-tools/README.md": lab_tools_index,
     "wiki/software/README.md": tools_index("software"),
     "wiki/robot-learning/README.md": tools_index("robot-learning"),
+    "wiki/education/README.md": education_index,
+    "wiki/education/courses/README.md": courses_index,
     "wiki/concepts/README.md": concepts_index,
+    "wiki/papers/README.md": papers_index,
     "wiki/guides/README.md": guides_index,
     "wiki/build-with-ai/README.md": ai_design_index,
     "wiki/build-with-ai/ai-toolbox/README.md": toolbox_index,
     "wiki/applications/README.md": applications_index,
+    "playbooks/README.md": playbooks_index,
     "skills/README.md": skills_index,
     "sources/README.md": sources_summary,
 }
@@ -888,6 +1106,13 @@ def render_all() -> dict[Path, str]:
         if text is None:
             raise SystemExit(f"{rel(path)}: the index markers are missing")
         rendered[path] = text
+    for kind, index in (("stage", stage_index), ("paper-topic", topic_index)):
+        for word in series_pages(kind):
+            path = SERIES[kind].path(word)
+            text = replace_index(read_text(path), index(word))
+            if text is None:
+                raise SystemExit(f"{rel(path)}: the index markers are missing")
+            rendered[path] = text
     rendered[ROOT / "NOTICE"] = notice()
     for path in row_pages().values():
         named = [(folder, row) for folder, row in model_rows() if row.get("page") == page_slug(path)]
@@ -896,7 +1121,15 @@ def render_all() -> dict[Path, str]:
             if text is None:
                 raise SystemExit(f"{rel(path)}: the markers {MODELS_START} and {MODELS_END} are missing")
             rendered[path] = text
+    named_pages = {path for rows in papers().values() for row in rows for name in row.get("pages") or [] if (path := page_file(name))}
+    for path in named_pages | set(pages_with_papers()):
+        rendered[path] = with_papers(rendered.get(path) or read_text(path), path)
     return rendered
+
+
+def pages_with_papers() -> list[Path]:
+    """The pages that name papers now, those whose papers are gone among them."""
+    return [path for section in WIKI_SECTIONS for path, _ in pages(section) if PAPERS_START in read_text(path)]
 
 
 def out_of_date(rendered: dict[Path, str] | None = None) -> list[Path]:

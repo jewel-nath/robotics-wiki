@@ -1,0 +1,86 @@
+# Courses, books, videos, tutorials and competitions: one row for each. docs/frontmatter.md, "Courses", says what the fields mean.
+# tools/build_index.py writes them into the page of their stage and into the list of all courses.
+
+- id: robot-academy
+  name: Robot Academy
+  by: Peter Corke, QUT
+  kind: videos
+  stage: [arms, motion]
+  level: beginner
+  teaches: Over 200 lessons of a few minutes on robot arms, frames, motion and robot vision, in any order
+  when: you want to see how an arm works before you read a formula
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year: 2015
+  hours:
+  url: "https://robotacademy.net.au/"
+  checked: 2026-12-25
+  note: The code beside some lessons is for MATLAB. Each masterclass says how much mathematics it expects
+
+- id: modern-robotics
+  name: Modern Robotics
+  by: Kevin Lynch and Frank Park, Northwestern
+  kind: book
+  stage: [arms]
+  level: advanced
+  teaches: The kinematics, dynamics, planning and control of arms, as a free book with videos, code and a simulator
+  when: you want to compute an arm yourself, and to look things up later
+  needs: [linear algebra, calculus, first-year physics, basic programming]
+  robot: simulated
+  price: free-paid-certificate
+  year: 2019
+  hours: 120
+  url: "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+  checked: 2026-12-25
+  note: The hours are those of the six courses on Coursera that follow the book; their marked exercises cost money
+
+- id: robotic-manipulation
+  name: Robotic Manipulation
+  by: Russ Tedrake, MIT
+  kind: course
+  stage: [arms]
+  level: advanced
+  teaches: How an arm sees a thing, finds a grasp, plans the way and moves, as a free online text that you can run
+  when: your arm moves already, and it shall find and grasp things that lie anywhere
+  needs: [Python, linear algebra]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://manipulation.csail.mit.edu/"
+  checked: 2026-12-25
+
+- id: moveit-tutorials
+  name: MoveIt 2 tutorials
+  by: PickNik and the MoveIt community
+  kind: tutorial
+  stage: [arms]
+  level: intermediate
+  teaches: Plan an arm's motion in a viewer, then in your own C++ program, round obstacles, up to pick and place
+  when: you know ROS 2 and want a planner that works, not one that you wrote
+  needs: [ROS 2, Ubuntu, C++]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://moveit.picknik.ai/main/doc/tutorials/tutorials.html"
+  checked: 2026-12-25
+  note: These pages are for the newest MoveIt; they advise ROS 2 Jazzy on Ubuntu 24.04 for beginners
+
+- id: manipulator-kinematics
+  name: A Tutorial on Manipulator Differential Kinematics
+  by: Jesse Haviland and Peter Corke
+  kind: interactive
+  stage: [arms]
+  level: intermediate
+  teaches: Notebooks that move a model of a real arm along a line, avoid its bad poses and find joint angles
+  when: you learn a formula best by running it
+  needs: [Python, linear algebra]
+  robot: simulated
+  price: free
+  year: 2023
+  hours:
+  url: "https://github.com/jhavl/dkt"
+  checked: 2026-12-25
+  note: Tested by its authors with Python 3.7 to 3.10. Two articles go with it, free at arXiv

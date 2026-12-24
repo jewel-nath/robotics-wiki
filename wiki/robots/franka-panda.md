@@ -129,6 +129,12 @@ check its system version, since that decides which libfranka release can drive i
 - [Sawyer](sawyer.md): Rethink Robotics' seven-axis arm, another common research platform.
 - [SO-101](so-101.md): a printed hobby-servo arm for imitation learning, the low-cost contrast.
 
+<!-- papers:start -->
+## Papers
+
+- **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Product Manual Franka Emika Robot (Panda), v10.21, October 2021](https://download.franka.de/documents/100010_Product%20Manual%20Franka%20Emika%20Robot_10.21_EN.pdf), accessed 2026-11-18

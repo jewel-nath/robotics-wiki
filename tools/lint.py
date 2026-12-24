@@ -4,7 +4,7 @@
 # dependencies = ["pyyaml>=6"]
 # ///
 """Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the sets of lab tools, the
-lists of candidates, the pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
+courses and the ways through them, the papers, the examples of the calculators, the lists of candidates, the pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
@@ -16,7 +16,9 @@ Allowed fields and values come from tools/schema.yaml, and the fixed lists of wo
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
+import io
 import json
 import re
 import sys
@@ -33,10 +35,13 @@ from common import (
     PICTURES,
     ROOT,
     ROW_PAGES,
+    SERIES,
     SHELVES,
     WIKI_SECTIONS,
     as_date,
     as_list,
+    calculators,
+    courses,
     dig,
     fixed_words,
     folders,
@@ -44,18 +49,23 @@ from common import (
     is_empty,
     iter_markdown,
     kinds,
+    load_calculator,
     load_frontmatter,
     load_yaml,
     makers,
     model_files,
     model_rows,
+    page_file,
     page_slug,
+    paper_files,
+    papers,
     picture_credits,
     read_text,
     rel,
     replace_index,
     tool_sets,
     utf8_output,
+    ways,
     webp_header,
     wiki_pages,
 )
@@ -378,9 +388,10 @@ def check_row_page(report: Report, where: str, path: Path, data: dict, schema: d
 def check_pages(report: Report, schema: dict) -> None:
     stale_days = schema["stale_days"]
     software_folders = schema["software_folders"]
-    for section in WIKI_SECTIONS:
+    playbooks = [path for path in sorted((ROOT / "playbooks").glob("*.md")) if path.name != "README.md"]
+    for section in (*WIKI_SECTIONS, "playbooks"):
         allowed_types = schema["sections"][section]
-        for path in wiki_pages(section):
+        for path in playbooks if section == "playbooks" else wiki_pages(section):
             where = rel(path)
             if not KEBAB.fullmatch(page_slug(path)):
                 report.error(where, "E006", "the file name must be the kebab-case slug")
@@ -391,7 +402,7 @@ def check_pages(report: Report, schema: dict) -> None:
             kind = data.get("type")
             if kind not in allowed_types:
                 expected = ", ".join(allowed_types)
-                report.error(where, "E005", f"type '{kind}' does not belong in wiki/{section}/ (expected: {expected})")
+                report.error(where, "E005", f"type '{kind}' does not belong in {section}/ (expected: {expected})")
                 continue
 
             rules = schema["types"][kind]
@@ -411,7 +422,10 @@ def check_pages(report: Report, schema: dict) -> None:
                     report.error(where, "E002", f"'{old}' is now '{new}': see docs/frontmatter.md")
             if "sources" in data:
                 report.error(where, "E002", "list the sources once, under '## Sources', not in the frontmatter")
-            check_source_list(report, where, read_text(path))
+            if rules.get("sources") != "optional" or SOURCES_HEADING in read_text(path):
+                check_source_list(report, where, read_text(path))
+            if rules.get("named_by") and page_slug(path) not in fixed_words(rules["named_by"]):
+                report.error(where, "E005", f"the file must be named like a word of '{rules['named_by']}' in tools/words.yaml")
             if rules.get("file"):
                 check_job(report, where, path, rules["file"], [other["file"] for other in schema["types"].values() if other.get("file")])
 
@@ -448,6 +462,191 @@ def check_job(report: Report, where: str, path: Path, name: str, names: list[str
             report.error(where, "E005", f"its job has no {other}")
 
 
+COURSES = "wiki/education/courses.yaml"
+WAYS = "wiki/education/ways.yaml"
+
+
+def rows_in(report: Report, where: str, code: str, read) -> list[dict]:
+    """The rows of a file, or none, with an error, when it does not read."""
+    try:
+        rows = read()
+    except (OSError, yaml.YAMLError, ValueError, AttributeError) as exc:
+        report.error(where, code, "the file does not read: " + str(exc).splitlines()[0])
+        return []
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        report.error(where, code, "the file must be a list of rows")
+        return []
+    return rows
+
+
+def check_row(report: Report, where: str, code: str, row: dict, rules: dict) -> None:
+    """The fields of one row: those it must have, those that may not be empty, its fixed words, and how long a text may be."""
+    allowed = rules["fields"] + rules["optional"]
+    for field in rules["fields"]:
+        if field not in row:
+            report.error(where, code, f"'{field}' is missing; leave it empty when it is unknown")
+        elif field in rules["required"] and is_empty(row[field]):
+            report.error(where, code, f"'{field}' is empty")
+    for field in row:
+        if field not in allowed:
+            report.error(where, code, f"unknown field '{field}'; allowed: {', '.join(allowed)}")
+    if not KEBAB.fullmatch(str(row.get("id"))):
+        report.error(where, code, "the id must be kebab-case")
+    for field, words in rules["enums"].items():
+        check_enum(report, where, field, row.get(field), list(fixed_words(words)))
+    for field, most in rules["letters"].items():
+        text = str(row.get(field) or "")
+        if len(text) > most:
+            report.error(where, code, f"'{field}' has {len(text)} letters; at most {most}")
+        if text.endswith("."):
+            report.error(where, code, f"'{field}' ends with a full stop: the lists set it themselves")
+    if not is_empty(row.get("year")) and not (type(row["year"]) is int and 1950 <= row["year"] <= TODAY.year):
+        report.error(where, code, f"'year' is '{row['year']}'; write one year, such as 2024")
+    check_date(report, where, "checked", row.get("checked"))
+
+
+def check_courses(report: Report, schema: dict) -> None:
+    """The rows of wiki/education/courses.yaml, the picks of each stage, and that every way names each stage once."""
+    rules, seen = schema["course"], set()
+    rows = rows_in(report, COURSES, "E028", courses)
+    for number, row in enumerate(rows, 1):
+        where = f"{COURSES} [{row.get('id') or number}]"
+        check_row(report, where, "E028", row, rules)
+        for key in ("id", "url"):
+            if row.get(key) in seen:
+                report.error(where, "E028", f"'{row[key]}' stands here twice")
+            seen.add(row.get(key))
+        check_list(report, where, "stage", row.get("stage"), rules["most_stages"])
+        check_list(report, where, "needs", row.get("needs"), None)
+        if not re.match(r"https?://", str(row.get("url"))):
+            report.error(where, "E028", "'url' must be a link")
+        if not is_empty(row.get("hours")) and type(row["hours"]) not in (int, float):
+            report.error(where, "E028", "'hours' must be a number, or empty when its maker does not say it")
+        robot = str(row.get("robot"))
+        if robot not in fixed_words("course_robots") and not (robot.startswith("robots/") and page_file(robot)):
+            report.error(where, "E028", f"'robot' is '{robot}'; write {', '.join(fixed_words('course_robots'))}, or a page such as robots/so-101")
+        if "language" in row and (is_empty(row["language"]) or row["language"] == "English"):
+            report.error(where, "E028", "'language' stands only in the row of a course that is not in English")
+        if "usd" in row and (row.get("price") != "paid" or type(row["usd"]) not in (int, float)):
+            report.error(where, "E028", "'usd' is a number, and only for a course whose price is 'paid'")
+    check_picks(report, "stage", {stage: {row.get("id") for row in rows if stage in as_list(row.get("stage"))} for stage in fixed_words("stages")})
+
+    rules = schema["way"]
+    for number, way in enumerate(rows_in(report, WAYS, "E028", ways), 1):
+        where = f"{WAYS} [{way.get('id') or number}]"
+        if set(rules["required"]) - set(way) or set(way) - set(rules["required"] + rules["optional"]) or not isinstance(way.get("skip"), dict):
+            report.error(where, "E028", f"a way has the fields {', '.join(rules['required'])}, and may have {', '.join(rules['optional'])}")
+            continue
+        steps = [step.get("stage") for step in way["take"] if set(step) == {"stage", "how"}]
+        if len(steps) != len(way["take"]):
+            report.error(where, "E028", "each step has a 'stage' and a 'how', in quotes when it has a comma")
+        if sorted([*map(str, steps), *way["skip"]]) != sorted(fixed_words("stages")):
+            report.error(where, "E028", "every stage stands once, under 'take' or under 'skip'")
+        if way.get("page") and not page_file(way["page"]):
+            report.error(where, "E028", f"page 'wiki/{way['page']}' does not exist")
+
+
+def check_picks(report: Report, kind: str, known: dict[str, set]) -> None:
+    """The page of a stage or of a topic picks rows of its own."""
+    for word, data in build_index.series_pages(kind).items():
+        where = rel(SERIES[kind].path(word))
+        for ident in as_list(data.get("picks")):
+            if ident not in known.get(word, set()):
+                report.error(where, "E028" if kind == "stage" else "E029", f"'picks' names '{ident}', which is no row of this {'stage' if kind == 'stage' else 'topic'}")
+        for name in as_list(data.get("build_with")):
+            if not page_file(name):
+                report.error(where, "E028", f"'build_with' names '{name}', which is no page")
+
+
+def check_papers(report: Report, schema: dict) -> None:
+    """The rows of every topic in wiki/papers/: an idea that somebody can act on, the licence of what a paper ships, and pages that exist."""
+    rules, seen = schema["paper"], {}
+    empty_words = re.compile(rf"\b(?:{'|'.join(map(re.escape, rules['no_words']))})\b", re.I)
+    known: dict[str, set] = {}
+    for path in paper_files():
+        topic, names = path.stem, set()
+        if topic not in fixed_words("paper_topics"):
+            report.error(rel(path), "E029", "the file must be named like a word of 'paper_topics' in tools/words.yaml")
+        if not path.with_suffix(".md").is_file():
+            report.error(rel(path), "E029", f"its page {topic}.md is missing: see templates/paper-topic.md")
+        rows = rows_in(report, rel(path), "E029", lambda: load_yaml(path) or [])
+        known[topic] = {row.get("id") for row in rows}
+        if len(rows) > rules["most_in_topic"]:
+            report.error(rel(path), "E029", f"{len(rows)} papers; at most {rules['most_in_topic']}, so take the weakest out")
+        for number, row in enumerate(rows, 1):
+            where = f"{rel(path)} [{row.get('id') or number}]"
+            check_row(report, where, "E029", row, rules)
+            links, terms = (row.get(field) if isinstance(row.get(field), dict) else {} for field in ("links", "license"))
+            for key in (row.get("id"), links.get("paper")):
+                if key in seen:
+                    report.error(where, "E029", f"'{key}' has its row in {seen[key]} already")
+                seen[key] = rel(path)
+            anchor = heading_slug(str(row.get("name")))
+            if anchor in names or anchor == "the-papers":
+                report.error(where, "E029", f"another paper of this topic is named '{row.get('name')}' too")
+            names.add(anchor)
+            idea = str(row.get("idea") or "")
+            if found := empty_words.search(idea):
+                report.error(where, "E029", f"'idea' says '{found[0]}', which helps nobody: write what a builder can do")
+            if re.search(r"[.!?] [A-Z]", idea):
+                report.error(where, "E029", "'idea' is one sentence; the rest goes into 'when' or 'care'")
+            if is_empty(links.get("paper")):
+                report.error(where, "E029", "'links.paper' is empty")
+            for field, allowed, given in (("links", rules["links"], links), ("license", rules["license"], terms)):
+                for key, value in given.items():
+                    if key not in allowed or is_empty(value):
+                        report.error(where, "E029", f"'{field}.{key}' is unknown or empty; allowed: {', '.join(allowed)}, and only with a value")
+            for key, link in links.items():
+                if not re.match(r"https?://", str(link)):
+                    report.error(where, "E029", f"'links.{key}' must be a link")
+                if key in rules["license"] and is_empty(terms.get(key)):
+                    report.error(where, "E029", f"'license.{key}' is missing: the licence of the {key}, or none when it names none")
+            for name in as_list(row.get("pages")):
+                target = page_file(str(name))
+                if not target or not read_text(target).startswith("---\n"):
+                    report.error(where, "E029", f"'pages' names '{name}', which is no page of the wiki")
+    for topic in build_index.series_pages("paper-topic"):
+        if topic not in known:
+            report.error(f"wiki/papers/{topic}.md", "E029", f"its rows {topic}.yaml are missing")
+    check_picks(report, "paper-topic", known)
+
+
+CALL = re.compile(r"^```bash\n(?:python|uv run) (tools/calc/(\w+)\.py)([^\n]*)\n```\n+(?:```text\n(.*?)\n```)?", re.M | re.S)
+
+
+def check_calculators(report: Report) -> None:
+    """Each calculator belongs to a page of wiki/concepts/, and gives the result that stands there."""
+    named = {}
+    for path in wiki_pages("concepts"):
+        data, _ = load_frontmatter(path)
+        script = str((data or {}).get("calculator") or "")
+        if not script:
+            continue
+        where = rel(path)
+        if ROOT / script not in calculators():
+            report.error(where, "E030", f"'calculator' is '{script}', which is no script in tools/calc/")
+            continue
+        named[script] = where
+        calls = [call for call in CALL.findall(read_text(path)) if call[0] == script]
+        if not calls:
+            report.error(where, "E030", f"the page shows no call of its calculator: a block ```bash with 'python {script} ...', and its answer in a block ```text")
+        for _, name, words, shown in calls:
+            try:
+                module = load_calculator(ROOT / script)
+                import calculator  # tools/calc/calculator.py, which load_calculator has made known
+
+                with contextlib.redirect_stderr(io.StringIO()) as said:
+                    answer = calculator.answer(module, words.split())
+            except (Exception, SystemExit) as exc:  # argparse leaves with SystemExit when it does not know an option
+                report.error(where, "E030", f"'{name}.py{words}' does not run: {said.getvalue().strip().rpartition('error: ')[2] or exc}")
+                continue
+            if answer != shown:
+                report.error(where, "E030", f"'{name}.py{words}' answers something else than the page says. It answers:\n{answer}")
+    for path in calculators():
+        if rel(path) not in named:
+            report.error(rel(path), "E030", "no page of wiki/concepts/ names this calculator")
+
+
 CREDITS = "pictures/credits.yaml"
 TILES = "tools/site/tiles.yaml"
 MODEL_FILES = (".glb", ".json", ".txt")  # of a 3D model in pictures/3d/
@@ -458,7 +657,8 @@ def picture_names(registry: dict[str, dict]) -> dict[str, set[str] | None]:
     robots = {page_slug(path) for path in wiki_pages("robots")}
     rows = {section: {str(row.get("id")) for folder, row in readable_rows() if folder.parent.name == section} for section in ("components", "lab-tools")}
     programs = {page_slug(path) for section in ("software", "robot-learning") for path in wiki_pages(section)} | set(registry)
-    return {"robots": robots, "line-up": robots, "3d": robots, **rows, "programs": programs, "sections": None}
+    learn = {"courses": {str(row.get("id")) for row in courses()}, "papers": {str(row.get("id")) for topic in papers().values() for row in topic}}
+    return {"robots": robots, "line-up": robots, "3d": robots, **rows, "programs": programs, "sections": None, **learn}
 
 
 def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> str:
@@ -597,6 +797,10 @@ def check_tiles(report: Report, entries: dict) -> None:
                 report.error(TILES, "E022", f"'{word}' is not in {words} of tools/words.yaml")
             elif word not in as_list(known.get(key)):
                 report.error(TILES, "E022", f"'{key}' does not belong to '{word}'")
+    for words in ("stages", "paper_topics"):
+        for word, key in tiles[words].items():
+            if word not in fixed_words(words) or not (PICTURES / f"{key}.webp").is_file():
+                report.error(TILES, "E022", f"'{word}' is not in {words} of tools/words.yaml, or 'pictures/{key}.webp' does not exist")
     for key in tiles["link_picture"]:
         if f"line-up/{key}" not in entries:
             report.error(TILES, "E022", f"'{key}' has no picture in pictures/line-up/")
@@ -765,7 +969,7 @@ def check_candidates(report: Report, schema: dict, registry: dict[str, dict]) ->
                 if field not in rule["required"] + rule["optional"]:
                     report.error(name, "E027", f"unknown field '{field}'")
             for field, words in rule["words"].items():
-                check_enum(report, name, field, row.get(field), words)
+                check_enum(report, name, field, row.get(field), list(fixed_words(words)) if isinstance(words, str) else words)
             for origin in as_list(row.get("from")):
                 if origin not in origins:
                     report.error(name, "E027", f"'from' names '{origin}', which is not in {REGISTRY}, nor wiki, plan or search")
@@ -919,9 +1123,11 @@ def check_search_test(report: Report) -> None:
             report.error(where, "E023", "a question needs `ask`, in quotes when it is a number, and `pages`")
             continue
         for page in question["pages"]:
-            file, _, choice = page.partition("?")
+            file, _, choice = page.partition("#")[0].partition("?")
             folder = Path(file).parent.name
-            allowed = {f"type={word}" for word in fixed_words("robot_types")} if folder == "robots" else {f"kind={kind}" for kind, about in kinds().items() if about["folder"] == folder}
+            allowed = {f"kind={kind}" for kind, about in kinds().items() if about["folder"] == folder}
+            if folder in ("robots", "courses"):
+                allowed = {f"type={word}" for word in fixed_words("robot_types")} if folder == "robots" else {f"stage={word}" for word in fixed_words("stages")}
             if not (ROOT / file).is_file():
                 report.error(where, "E023", f"page '{file}' does not exist")
             elif choice and choice not in allowed:
@@ -967,6 +1173,9 @@ def main() -> int:
     check_models(report, schema, check_makers(report, schema), args.old_prices)
     check_sets(report, schema)
     check_pages(report, schema)
+    check_courses(report, schema)
+    check_papers(report, schema)
+    check_calculators(report)
     check_source_notes(report, schema, registry)
     check_candidates(report, schema, registry)
     check_skills(report, schema, registry)

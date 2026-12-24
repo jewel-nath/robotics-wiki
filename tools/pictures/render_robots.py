@@ -86,7 +86,7 @@ def fade_shadow(image: Image.Image, edge: float) -> Image.Image:
 
 
 def save(image: Image.Image, file: Path, most_kb: int) -> None:
-    for shadow in (100, 80):  # the soft shadow of a large robot weighs more than the robot: 80 is at most 2 of 255 steps off
+    for shadow in (100, 80, 75):  # the soft shadow of a large robot weighs more than the robot: 75 is at most 3 of 255 steps off
         for quality in range(84, 40, -4):
             image.save(file, "WEBP", quality=quality, alpha_quality=shadow, method=6)
             if file.stat().st_size <= most_kb * 1024:

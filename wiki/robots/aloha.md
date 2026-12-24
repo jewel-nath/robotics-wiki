@@ -60,7 +60,7 @@ above 42 Hz, the rest must fit in about 3.8 ms (1/42 s less 20 ms, computed from
 | Frame | 20 mm extrusion cage braced with crossed steel cables | Simpler, open on the far side for a second person or props | [5][6] |
 | Cameras | Logitech C922x webcams | RealSense D405, with global shutter and depth | [5][6] |
 
-MuJoCo Menagerie models the ALOHA 2 cell, with gains, damping, friction and torque limits fitted to
+MuJoCo Menagerie models the ALOHA 2 cell without its two leader arms, with gains, damping, friction and torque limits fitted to
 11 recorded trajectories [7]. LeRobot keeps ALOHA as two simulated tasks and has no driver for the
 rig; its list of outside plugins has one for Trossen's WidowX and ALOHA-style arms [10].
 
@@ -132,7 +132,7 @@ its tutorial's month. Trossen sold the rig as a kit; its page now says it is dis
 4. [ALOHA 2 bill of materials](https://docs.google.com/spreadsheets/d/1mibobot-dKf3M0cO71KjR7yZXrTZGx0kQ4Enj80XqoU/edit?resourcekey=0-YgOJx3JKd2HEAeZUwuH-0w), accessed 2026-12-18
 5. [ALOHA 2: An Enhanced Low-Cost Hardware for Bimanual Teleoperation](https://arxiv.org/abs/2405.02292), accessed 2026-12-18
 6. [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ALOHA and ACT)](https://arxiv.org/abs/2304.13705), accessed 2026-12-18
-7. [MuJoCo Menagerie: ALOHA 2 model](https://github.com/google-deepmind/mujoco_menagerie/tree/main/aloha), accessed 2026-12-18
+7. [MuJoCo Menagerie: ALOHA 2 model](https://github.com/google-deepmind/mujoco_menagerie/tree/main/aloha), accessed 2026-12-24
 8. [ALOHA repository issues](https://github.com/tonyzhaozh/aloha/issues), accessed 2026-12-18
 9. [Trossen's ROS 2 fork, Interbotix/aloha](https://github.com/Interbotix/aloha), accessed 2026-12-18
 10. [LeRobot 0.7.2: source tree and third-party robot list](https://github.com/huggingface/lerobot), accessed 2026-12-18

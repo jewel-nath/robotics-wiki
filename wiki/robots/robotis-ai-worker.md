@@ -11,10 +11,10 @@ openness: software-only
 maker: ROBOTIS
 year: 2025
 license: {hardware: , software: Apache-2.0, docs: }
-links: {repo: "https://github.com/ROBOTIS-GIT/ai_worker", docs: "https://docs.robotis.com/docs/systems/aiworker/introduction", cad: , paper: , site: "https://robotis.us/ai-worker-ffw-sg2-us/"}
+links: {repo: "https://github.com/ROBOTIS-GIT/ai_worker", docs: "https://docs.robotis.com/docs/systems/aiworker/introduction", cad: , paper: , site: "https://robotis.us/ai-worker-ffw-sg2-us/", shop: "https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html"}
 specs: {arms: 2, dof: 25, payload_kg: 3, reach_mm: 640, mass_kg: 90, size_mm: "604 x 602 x 1623", speed_mps: 1.5, runtime_h: }
 stack: {actuators: [robotis-dynamixel-x, "ROBOTIS DYNAMIXEL-Y: YM080-230 (arm joints 1 to 3, lift) and YM070-210 (arm joints 4 to 6, steering); PH42-020-S300-R (arm joint 7); XH540-V150-R and XH430-V210-R (head); RH-P12-RN grippers; three wheel motors that the docs do not name"], mcu: , compute: [nvidia-jetson-orin, "NVIDIA Jetson AGX Orin 32 GB"], sensors: [realsense-d400, stereolabs-zed, "ZED Mini stereo head camera", "RealSense D405 on each wrist", "2 x LakiBeam 1 2D LiDAR (SG2)", "IMU (SG2)"], sim_models: ["URDF and Gazebo launch files (ai_worker)", "MJCF of BG2, SG2 and SH5 (ai_worker, ffw_description/mujoco)", "USD for Isaac Sim and Isaac Lab (cyclo_lab)"], ros2: official}
-cost: {type: retail, usd: 60000, as_of: 2026-10-22, source: "https://humanoid.guide/?p=4056"}
+cost: {type: retail, usd: 60000, as_of: 2026-12-24, source: "https://humanoid.guide/?p=4056"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-12-21, stars: 211, active: true}
 use_cases: [industry, research, teleop, imitation-learning, data-collection, manipulation, navigation]
@@ -76,8 +76,8 @@ and USD for Isaac Sim in cyclo_lab [1].
 
 ## Cost and BOM
 
-ROBOTIS sells it by quote [6]. On 2026-10-22 the directory humanoid.guide listed $60,000 [8] and a
-European reseller from €64,800 with VAT [7]. Copying it saves little: at the arm versions' retail
+ROBOTIS sells it by quote [6]. On 2026-12-24 the directory humanoid.guide listed $60,000 [8] and a
+European reseller from €54,000, or €64,800 with VAT [7]. Copying it saves little: at the arm versions' retail
 prices, the SG2 needs seven of the larger YM080-230 (no live price found), nine YM070-210 ($2,390
 each [9]), two PH42-020-S300-R ($1,897 [10]) and two grippers ($3,186 [11]) before any computer,
 sensor, battery, drive motor or frame.
@@ -132,8 +132,8 @@ sensor, battery, drive motor or frame.
 4. [Cyclo Intelligence repository](https://github.com/ROBOTIS-GIT/cyclo_intelligence), accessed 2026-11-05
 5. [Cyclo Control repository](https://github.com/ROBOTIS-GIT/cyclo_control), accessed 2026-11-05
 6. [ROBOTIS US: AI Worker FFW-SG2](https://robotis.us/ai-worker-ffw-sg2-us/), accessed 2026-10-22
-7. [Generation Robots: ROBOTIS AI Worker](https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html), accessed 2026-10-22
-8. [humanoid.guide: ROBOTIS AI Worker](https://humanoid.guide/?p=4056), accessed 2026-10-22
+7. [Generation Robots: ROBOTIS AI Worker](https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html), accessed 2026-12-24
+8. [humanoid.guide: ROBOTIS AI Worker](https://humanoid.guide/?p=4056), accessed 2026-12-24
 9. [Generation Robots: DYNAMIXEL YM070-210-R099-RH](https://www.generationrobots.com/en/404235-dynamixel-ym070-210-r099-rh-servo-.html), accessed 2026-10-22
 10. [RobotShop: DYNAMIXEL PH42-020-S300-R](https://www.robotshop.com/products/robotis-dynamixel-ph42-020-s300-r-smart-servo-actuator), accessed 2026-10-22
 11. [RobotShop: ROBOTIS HAND RH-P12-RN](https://www.robotshop.com/products/robotis-hand-rh-p12-rn-robotic-hand), accessed 2026-10-22

@@ -14,6 +14,7 @@ from copy import deepcopy
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Callable, Iterator, NamedTuple
+from xml.dom import minidom
 from xml.etree import ElementTree
 
 import mujoco
@@ -69,11 +70,9 @@ def load(model: dict, file: Path) -> dict[Look, tuple[np.ndarray, np.ndarray]]:
 def load_robot(model: dict, file: Path) -> Robot:
     compiled, data = (None, None) if model["format"] == "step" else posed(model, file)
     parts = list(step_parts(file) if compiled is None else mujoco_parts(model, compiled, data))
-    leave_out, colours, split = model.get("leave_out", []), model.get("colours", {}), model.get("split", [])
+    leave_out, colours, split, cut = model.get("leave_out", []), model.get("colours", {}), model.get("split", []), model.get("cut", {})
     parts = [piece for part in parts for piece in (pieces(part) if any(fits(pattern, part) for pattern in split) else [part])]
-    for pattern in [*split, *leave_out, *colours]:  # a name written wrongly must not pass unseen
-        if not any(fits(pattern, part) for part in parts):
-            raise RuntimeError(f"no part is called '{pattern}'. There are: {', '.join(sorted({name for part in parts for name in part.names}))}")
+    whole = parts
     parts = [part for part in parts if not any(fits(pattern, part) for pattern in leave_out)]
     if not parts:
         raise RuntimeError("nothing is left to draw: look at `groups` and `leave_out`")
@@ -83,7 +82,32 @@ def load_robot(model: dict, file: Path) -> Robot:
     ends = np.array([end for part in parts for end in ends_of(part.placed @ turn.T)])
     low, high = ends.min(0), ends.max(0)
     shift = -np.array([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]])
+    parts = [slab for part in parts for slab in slabs(part, next((where for pattern, where in cut.items() if fits(pattern, part)), None), turn, shift)]
+
+    known = whole + parts
+    for pattern in [*split, *leave_out, *cut, *colours]:  # a name written wrongly must not pass unseen
+        if not any(fits(pattern, part) for part in known):
+            raise RuntimeError(f"no part is called '{pattern}'. There are: {', '.join(sorted({name for part in known for name in part.names}))}")
     return Robot([(look(colours, part), part) for part in parts], turn, shift, compiled, data)
+
+
+def slabs(part: Part, where: list | None, turn: np.ndarray, shift: np.ndarray) -> Iterator[Part]:
+    """The part cut across an axis of the posed robot, such as a chest that is half white and half black. The lowest slab is called <name>|1."""
+    if where is None:
+        yield part
+        return
+    axis, *places = where
+    row = "xyz".index(axis)
+    normal, start = turn[row] @ part.turn, turn[row] @ part.shift + shift[row]  # the axis as the shape has it
+    borders = [-np.inf, *places, np.inf]
+    for number, (low, high) in enumerate(zip(borders, borders[1:]), 1):
+        points, triangles = part.points, part.triangles
+        for way, border in ((1, low), (-1, high)):
+            if np.isfinite(border) and len(triangles):
+                points, triangles, _ = trimesh.intersections.slice_faces_plane(points, triangles, way * normal, normal * (border - start))
+        if len(triangles):
+            names = part.names + tuple(f"{name}|{number}" for name in part.names)
+            yield part._replace(names=names, shape=f"{part.shape} at {part.shift.round(4).tolist()} slab {number}", points=points, triangles=triangles)
 
 
 def pieces(part: Part) -> Iterator[Part]:
@@ -200,11 +224,21 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
     if 0 not in model.get("groups", [1, 2]):  # collision shapes are not drawn, and their files are often of a kind that MuJoCo cannot read
         text = re.sub(r"<collision\b[^>]*/>|<collision\b.*?</collision>", "", text, flags=re.S)
     text = re.sub(r"<robot\b[^>]*>", lambda match: f"{match[0]}<mujoco><compiler {settings}/></mujoco>", text, count=1)
+    text = without_repeats(text)
     if re.search(r'\.dae"', text, re.I):
         text = with_dae_as_stl(text, scratch)
     copy = scratch / "robot.urdf"
     copy.write_text(text, encoding="utf-8")
     return copy
+
+
+def without_repeats(text: str) -> str:
+    """A joint may name its limit twice. ROS takes the first one, MuJoCo refuses the file."""
+    robot = ElementTree.fromstring(text)
+    repeats = [(joint, each) for joint in robot.iter("joint") for each in joint if joint.find(each.tag) is not each]
+    for joint, each in repeats:
+        joint.remove(each)
+    return ElementTree.tostring(robot, encoding="unicode") if repeats else text
 
 
 def with_dae_as_stl(text: str, scratch: Path) -> str:
@@ -283,14 +317,24 @@ def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, s
 
     # $(find package) asks an installed ROS: answer it from the repository
     substitution_args._eval_find = substitution_args._eval_dict["find"] = folder_of
-    named = xacro.get_include_files
+    named, parse = xacro.get_include_files, xacro.parse
     xacro.get_include_files = lambda *words: (file_beside(file, name, top_of(file)) for name in named(*words))  # a wrong path, as for a mesh
+    xacro.parse = lambda *words, **more: with_prefixes(parse(*words, **more))
     try:
         return xacro.process_file(str(file), mappings={name: str(value) for name, value in arguments.items()}).toxml()
     except (xacro.XacroException, substitution_args.SubstitutionException) as problem:
         raise RuntimeError(f"{file.name}: {problem}") from problem
     finally:
-        xacro.get_include_files = named
+        xacro.get_include_files, xacro.parse = named, parse
+
+
+def with_prefixes(document: minidom.Document) -> minidom.Document:
+    """Files from before 2014 write <property> for <xacro:property>. The xacro of today passes over such a line without a word."""
+    for name, needs in {"property": "name", "macro": "params", "include": "filename", "insert_block": "name", "if": "value", "unless": "value"}.items():
+        for element in document.getElementsByTagName(name):
+            if element.getAttribute(needs):
+                element.tagName = element.nodeName = f"xacro:{name}"
+    return document
 
 
 def mend_mesh_paths(spec: mujoco.MjSpec, file: Path) -> None:

@@ -118,6 +118,11 @@ until no more fit. The last words of the printed line say how far off the worst 
   that the URDF gives. Its unit is used and its `up_axis` is not, as in RViz.
 - **A `.xacro` may include a file from a package that is not in its repository,** such as `irobot_create_description` in the LoCoBot's. Name any folder for
   that package in `packages`: a file with the same name in the fetched folders then takes its place.
+- **One piece in two colours,** such as a chest that is half white and half black: `cut` it across an axis of the posed robot. Its slabs are called
+  `<name>|1`, `<name>|2` and so on, and each can get its colour. The AI Worker's chest and the stripes on Reachy 2's shirt are made so.
+- **An old `.xacro` writes `<property>` for `<xacro:property>`,** and may name the limit of a joint twice. Both are read, as in KUKA's youBot.
+- **A URDF may have plain spheres for wheels,** as the youBot has for its mecanum wheels. Look before you keep such a picture.
+- **A figure in a paper may hold the photo of the robot in full size,** with its background cut away: look into the PDF, not only at the web version.
 - **Boxes that stand for sensors or for the place of a gripper** are drawn like real parts, as at Baxter's hands. Put them in `leave_out`.
 - **The arms of a humanoid in a URDF often point to the sides.** Two joints of the shoulder together bring them down, as for Poppy.
 

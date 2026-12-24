@@ -11,7 +11,7 @@ openness: partial
 maker: Hello Robot
 year:
 license: {hardware: CC-BY-NC-SA-4.0 AND Apache-2.0, software: Apache-2.0 AND LGPL-3.0-only AND GPL-3.0-only AND BSD-3-Clause-Clear, docs: }
-links: {repo: "https://github.com/hello-robot/stretch_ros2", docs: "https://docs.hello-robot.com", cad: "https://github.com/hello-robot/stretch_tool_share", paper: "https://arxiv.org/abs/2109.10892", site: "https://hello-robot.com"}
+links: {repo: "https://github.com/hello-robot/stretch_ros2", docs: "https://docs.hello-robot.com", cad: "https://github.com/hello-robot/stretch_tool_share", paper: "https://arxiv.org/abs/2109.10892", site: "https://hello-robot.com", shop: "https://hello-robot.com/purchase/"}
 specs: {arms: 1, dof: 8, payload_kg: 2, reach_mm: 520, mass_kg: 24.5, size_mm: "330 x 340 x 1410", speed_mps: , runtime_h: 2}
 stack: {actuators: [robotis-dynamixel-x, "closed-loop steppers on the lift (belt drive, with brake) and the five-link telescoping arm; Dynamixel XC430, XM540 and XM430 in the wrist; Dynamixel XL430 gripper; Dynamixel head pan and tilt; differential-drive base"], mcu: "Arduino-based boards: Mechaduino-derived stepper controllers, a power and IMU board (Pimu) and a wrist board (Wacc) with an Atmel SAMD21", compute: , sensors: [realsense-d400, ceva-bno085, "Intel RealSense D435if in the head", "wide-angle RGB camera in the head", "Intel RealSense D405 at the gripper", "ReSpeaker 4-mic array", "BNO085 9-DoF IMU in the base", "4 cliff sensors", "ADXL343 wrist accelerometer"], sim_models: ["URDF (hello-robot/stretch_ros2 stretch_description, BSD-3-Clause-Clear)", "MuJoCo driven through ROS 2 (stretch_ros2 stretch_simulation)", "MJCF (MuJoCo Menagerie hello_robot_stretch_3)", "MJCF of Stretch 2 (MuJoCo Menagerie hello_robot_stretch)"], ros2: official}
 cost: {type: retail, usd: 24950, as_of: 2024-02-15, source: "https://www.therobotreport.com/stretch-3-mobile-manipulator-hello-robot-designed-open-source-development/"}
@@ -74,7 +74,7 @@ avoidance from the IMU, and a 100 Hz self-collision check on the robot with MuJo
 ## Cost and BOM
 
 Stretch 3: retail $24,950 at launch on 2024-02-15 [1]. Stretch 4: $29,950 on the purchase page on
-2026-11-18, which offers no upgrades from older Stretches; Stretch 3 sales were not confirmed [3].
+2026-12-24, by a request for a quote. It offers no upgrades from older Stretches and does not sell the Stretch 3 [3].
 
 ## What is open
 
@@ -109,7 +109,7 @@ Stretch 3: retail $24,950 at launch on 2024-02-15 [1]. Stretch 4: $29,950 on the
 
 1. [The Robot Report: Stretch 3 mobile manipulator from Hello Robot (2024-02-15)](https://www.therobotreport.com/stretch-3-mobile-manipulator-hello-robot-designed-open-source-development/), accessed 2026-11-18
 2. [Hello Robot docs (archive): Stretch 3 hardware guide](https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/), accessed 2026-11-18
-3. [Hello Robot: purchase page](https://hello-robot.com/purchase), accessed 2026-11-18
+3. [Hello Robot: purchase page](https://hello-robot.com/purchase/), accessed 2026-12-24
 4. [Hello Robot: Stretch 4 data sheet (Rev 5, as launched)](https://hello-robot.com/wp-content/uploads/2026/05/HelloRobot-DataSheet-Stretch-4-Rev5_AsLaunched.pdf), accessed 2026-11-18
 5. [Kemp et al.: The design of Stretch, a compact, lightweight mobile manipulator for indoor human environments (ICRA 2022)](https://arxiv.org/abs/2109.10892), accessed 2026-11-18
 6. [hello-robot/stretch_ros2 (humble)](https://github.com/hello-robot/stretch_ros2), accessed 2026-11-18

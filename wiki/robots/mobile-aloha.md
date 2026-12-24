@@ -106,6 +106,7 @@ bought.
 | Teleoperation, recording and replay code | Python, ROS 1 | [mobile-aloha](https://github.com/MarkFzp/mobile-aloha) [3] | MIT |
 | Camera mounts, shims, gripper and joint-adapter parts | STL, archives, one PDF | the same repository [3] | MIT |
 | Frame | CAD on Autodesk, with a copy at Vention | links in the tutorial [2] | Not stated |
+| Model of AgileX's later version, with its PiPER arms and Tracer 2 base | URDF, ROS 1 | [mobile_aloha_sim](https://github.com/agilexrobotics/mobile_aloha_sim) [6] | BSD in `package.xml` |
 | BOM and assembly tutorial | Google Doc | linked from the project page [2] | Not stated |
 
 ## Strengths and limits
@@ -144,3 +145,4 @@ bought.
 3. [mobile-aloha repository (commit 0e40324)](https://github.com/MarkFzp/mobile-aloha), accessed 2026-11-05
 4. [TidyBot++: An Open-Source Holonomic Mobile Manipulator for Robot Learning](https://arxiv.org/abs/2412.10447), accessed 2026-11-05
 5. [AhaRobot: A Low-Cost Open-Source Bimanual Mobile Manipulator for Embodied AI (arXiv v2)](https://arxiv.org/abs/2503.10070), accessed 2026-11-05
+6. [AgileX: mobile_aloha_sim (commit f799ae0)](https://github.com/agilexrobotics/mobile_aloha_sim), accessed 2026-12-24

@@ -478,17 +478,18 @@ moves a robot to another row when its model is only a part of the robot.
 
 | Way | Robots |
 |---|---|
-| Render the model in the robot's own repository, or one its page names (41) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, sesame, so-arm-102, stack-chan, turtlebot3, upkie, xlerobot, xlerobot-pro |
+| Render the model in the robot's own repository, or one its page names (40) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, lekiwi, locobot, mabel, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, sesame, so-arm-102, stack-chan, turtlebot3, upkie, xlerobot, xlerobot-pro |
 | Render its CAD files (2) | electronbot, openbot |
 | Render, and keep the model's non-commercial terms in the credit (7) | aharobot, fetch, inmoov, microban, moss, nanosaur, reachy-mini |
-| Take the maker's picture (18) | anki-vector, autorally, blossom, cmu-pixel, coglet, f1tenth, jibo, makerspet, mobile-aloha, nao, pepper, rosmo, ruka, stanford-doggo, trifinger, turtlebot, yahboom-microros-cars, yor |
+| Take the maker's picture (19) | anki-vector, autorally, blossom, cmu-pixel, coglet, f1tenth, jibo, kuka-youbot, makerspet, mobile-aloha, nao, pepper, rosmo, ruka, stanford-doggo, trifinger, turtlebot, yahboom-microros-cars, yor |
 
 Looked at on 2026-12-24 and moved to the maker's picture: the model of ruka has no forearm, where its servos are, the files of blossom are clips and flat plates, those of rosmo only the circuit board,
 the model of coglet has no eyes, and that of makerspet is cylinders and a dome.
 The model of f1tenth is a box and cylinders, that of trifinger has no frame, so its fingers would hang in the air, and the CAD of stanford-doggo
 is only behind a link to Autodesk. The model of turtlebot can be rendered later: its base is in `iRobotEducation/create3_sim`, and the
 loader reads DAE meshes since 2026-12-24. The model of autorally is a plain shell with a picture laid on it, and that of yor an earlier robot
-with a bare frame and other wheels.
+with a bare frame and other wheels. The model of kuka-youbot has plain spheres for its mecanum wheels. The only whole model for mobile-aloha is
+AgileX's, and it shows a later version with other arms.
 
 The models of agibot-x1 and kayra have only the legs, so these two probably need the maker's picture. The meshes of NAO and Pepper are CC BY-NC-ND,
 which allows no pictures made from them.

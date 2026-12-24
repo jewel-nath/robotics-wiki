@@ -53,12 +53,12 @@ These pictures and 3D models are made from open 3D models with terms of
 their own. Their entries there name the maker and the source.
 
 - BSD-2-Clause: robots/robotiq-2f-85, line-up/robotiq-2f-85
-- BSD-3-Clause: robots/baxter, robots/interbotix-x-series-arms,
-  robots/locobot, robots/ufactory-xarm, robots/unitree-g1,
-  robots/unitree-go2, line-up/baxter, line-up/interbotix-x-series-arms,
-  line-up/locobot, line-up/ufactory-xarm, line-up/unitree-g1,
-  line-up/unitree-go2, 3d/interbotix-x-series-arms, 3d/unitree-g1,
-  3d/unitree-go2
+- BSD-3-Clause: robots/aloha, robots/baxter,
+  robots/interbotix-x-series-arms, robots/locobot, robots/ufactory-xarm,
+  robots/unitree-g1, robots/unitree-go2, line-up/aloha, line-up/baxter,
+  line-up/interbotix-x-series-arms, line-up/locobot, line-up/ufactory-xarm,
+  line-up/unitree-g1, line-up/unitree-go2, 3d/interbotix-x-series-arms,
+  3d/unitree-g1, 3d/unitree-go2
 - CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
 - CC-BY-NC-SA: robots/reachy-mini, line-up/reachy-mini
 - CC-BY-NC-SA-4.0: robots/microban, robots/nori-a3, line-up/microban,

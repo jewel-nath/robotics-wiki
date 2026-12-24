@@ -58,7 +58,8 @@ port [2]. The ROS wrapper and descriptions are ROS 1 only: the driver's last com
 
 Models: Webots ships a `Youbot` PROTO whose header says it is licensed for use only with Webots [4];
 the Modern Robotics capstone drives a youBot scene in CoppeliaSim [5]; `youbot_description` has URDF
-for the full robot, arm only, base only and dual arm [3]. Neither MuJoCo Menagerie nor
+for the full robot, arm only, base only and dual arm, with plain spheres in place of the mecanum
+wheels [3]. Neither MuJoCo Menagerie nor
 robot_descriptions has a youBot.
 
 | Variant | Parts | Launch price (2010) | Source |
@@ -108,7 +109,7 @@ frontmatter `cost` (type `retail`, dated 2010-06-11).
 
 1. [IEEE Spectrum: Scoop: KUKA's youBot (2010-06-11)](https://spectrum.ieee.org/scoop-kukas-youbot), accessed 2026-11-18
 2. [youbot_driver repository (youBot API)](https://github.com/youbot/youbot_driver), accessed 2026-11-18
-3. [youbot_description repository (hydro-devel)](https://github.com/youbot/youbot_description), accessed 2026-11-18
+3. [youbot_description repository (hydro-devel)](https://github.com/youbot/youbot_description), accessed 2026-12-24
 4. [Webots: Youbot PROTO](https://github.com/cyberbotics/webots/blob/master/projects/robots/kuka/youbot/protos/Youbot.proto), accessed 2026-11-18
 5. [Modern Robotics: Mobile Manipulation Capstone (Northwestern)](http://hades.mech.northwestern.edu/index.php/Mobile_Manipulation_Capstone), accessed 2026-11-18
 6. [RoboCup@Work mailing list: alternatives to the youBot (2019)](https://lists.robocup.org/archives/list/rc-work@lists.robocup.org/thread/YDRGSB3A3XD5MIGZOBLNLLZSSQ2ZYCFB/), accessed 2026-11-18

@@ -81,7 +81,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [NAO](nao.md) | Humanoids | 2 | 25 | — | $16,990 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [Booster T1](booster-t1.md) | Humanoids | 2 | 23 | — | $41,224 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
 | [Unitree G1](unitree-g1.md) | Humanoids | 2 | 29 | 3 | $53,900 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
-| [ROBOTIS AI Worker (FFW SG2 and BG2)](robotis-ai-worker.md) | Humanoids, Mobile Manipulators | 2 | 25 | 3 | $60,000 to buy (2026-10-22) | — | software-only | B | researched | 2026-11-05 |
+| [ROBOTIS AI Worker (FFW SG2 and BG2)](robotis-ai-worker.md) | Humanoids, Mobile Manipulators | 2 | 25 | 3 | $60,000 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-05 |
 | [Reachy and Reachy 2](reachy.md) | Humanoids, Mobile Manipulators | 2 | 21 | 3 | $70,000 to buy (2025-04-14) | — | software-only | B | researched | 2026-11-18 |
 | [Unitree H1 and H1-2](unitree-h1.md) | Humanoids | 2 | 19 | — | $90,000 to buy (2024-05-15) | — | software-only | B | researched | 2026-11-18 |
 | [AgiBot X1 (Lingxi X1)](agibot-x1.md) | Humanoids | 2 | 31 | 0.5 | — | — | partial | B | researched | 2026-11-18 |
@@ -113,7 +113,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [Blossom](blossom.md) | Companions & Desk Pets | — | 5 | — | $250 in parts (2019-05-21) | 2 (Easy) | full | B | researched | 2026-11-18 |
 | [Reachy Mini](reachy-mini.md) | Companions & Desk Pets | — | 9 | — | $499 to buy (2026-12-24) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
 | [Jibo](jibo.md) | Companions & Desk Pets | — | 3 | — | $899 to buy (2017-10-25) | — | closed-reference | B | researched | 2026-11-18 |
-| [Pepper](pepper.md) | Companions & Desk Pets, Humanoids | 2 | 20 | — | $32,000 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
+| [Pepper](pepper.md) | Companions & Desk Pets, Humanoids | 2 | 20 | — | $32,000 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [ElectronBot](electronbot.md) | Companions & Desk Pets | 2 | 6 | — | — | 4 (Hard) | full | B | researched | 2026-11-18 |
 
 ## By type

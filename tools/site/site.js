@@ -1,5 +1,5 @@
-// Every page works without this script. It adds the panel under the bar, the search, the sources on hover, the mark in the contents, the copy buttons,
-// the filters over the list of robots and the board on the front page.
+// Every page works without this script. It adds the panel under the bar, the search, the sources on hover, the mark in the contents, the copy buttons
+// and the board on the front page. The list of robots has a script of its own, robots.js.
 const root = document.body.dataset.root;
 
 function make(tag, properties = {}, ...children) {
@@ -420,41 +420,6 @@ function sortable(table) {
   });
 }
 
-// ---- the filters over the list of robots ----
-
-function robotFilters() {
-  const form = document.querySelector(".filters");
-  if (!form) return;
-  const about = JSON.parse(form.querySelector("script").textContent);
-  const rows = [...document.querySelector(".filters + .table tbody").rows].map((row) => [row, about[row.querySelector("a").getAttribute("href")]]);
-  for (const [name, value] of new URLSearchParams(location.search)) {
-    const control = form.elements[name];
-    if (control?.type === "checkbox") control.checked = value === "1";
-    else if (control) control.value = value;
-  }
-  const apply = () => {
-    const wanted = Object.fromEntries([...new FormData(form)].filter(([, value]) => value));
-    let shown = 0;
-    for (const [row, robot] of rows) {
-      const fits =
-        (!wanted.type || robot.types.includes(wanted.type)) &&
-        (!wanted.arms || robot.arms.includes(wanted.arms)) &&
-        (!wanted.drive || robot.drive.includes(wanted.drive)) &&
-        (!wanted.max || (robot.usd !== null && robot.usd <= Number(wanted.max))) &&
-        (!wanted.build || robot.build) &&
-        (!wanted.open || robot.open);
-      row.hidden = !fits;
-      shown += fits;
-    }
-    form.querySelector("output").textContent = `${shown} of ${rows.length} robots`;
-    const query = new URLSearchParams(wanted).toString();
-    history.replaceState(null, "", (query ? `?${query}` : location.pathname) + location.hash);
-  };
-  form.addEventListener("input", apply);
-  form.addEventListener("submit", (event) => event.preventDefault());
-  apply();
-}
-
 // ---- the board on the front page ----
 
 const LOWEST = Math.log10(40);
@@ -594,5 +559,4 @@ growBars();
 if (!document.querySelector(".board")) {
   for (const table of document.querySelectorAll(".wide table")) if (table.rows.length > 6) sortable(table); // the lists
 }
-robotFilters();
 board();

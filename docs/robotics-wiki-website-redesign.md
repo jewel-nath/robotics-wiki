@@ -351,8 +351,8 @@ of W7 whose content comes from a later step of the restructure waits for that st
 |---|---|---|---|
 | W0 | This file into `docs/`, a row for it in the roadmap of `docs/plan.md` | the lint has 0 errors | 2026-12-24, with the commit that added this file |
 | W1 | **The frame of every page:** font, colours, bar and panel, phone menu, foot; pages of text with tables, code, source chips, contents, facts | no page is dark green, and each can be read and left without a script | 2026-12-24, `5a020e3`, `a837250` and `2f78fab` |
-| W2 | **Pictures, the base:** folder, credits, their lint, small copies and link pictures; the pictures of [Appendix C](#appendix-c-the-pictures-of-the-mockup); outlines for the rest. **Then product pictures:** the script, and the 37 motors as the first folder | the lint refuses a picture without a credit, and each motor has a picture, a `same_as` or a `none` | 2026-12-24, `03c571b`, `18e3fde` and the commit after it |
-| W3 | **List of robots:** cards, filters, address, table, compare | all robots are in the page without a script, and old addresses still filter | open |
+| W2 | **Pictures, the base:** folder, credits, their lint, small copies and link pictures; the pictures of [Appendix C](#appendix-c-the-pictures-of-the-mockup); outlines for the rest. **Then product pictures:** the script, and the 37 motors as the first folder | the lint refuses a picture without a credit, and each motor has a picture, a `same_as` or a `none` | 2026-12-24, `03c571b`, `18e3fde` and `709a8bd` |
+| W3 | **List of robots:** cards, filters, address, table, compare | all robots are in the page without a script, and old addresses still filter | 2026-12-24, the commit after `709a8bd` |
 | W4 | **A robot's page:** head, buttons, facts, sources, similar robots; the field `links.shop` in schema, template and `docs/frontmatter.md` | ten pages of different kinds looked at, long names and empty fields among them | open |
 | W5 | **Front page,** and About and use | the row fits at 1440 px and moves on a phone; every sentence of the README is on the site | open |
 | W6 | **Search window** | the ten questions of section 10 find their page | open |
@@ -374,6 +374,8 @@ PC.
 | 2026-12-24 | A row of the panel has the names of the wiki's own groups. The lists of Software, Robot Learning and Skills got a heading for each group, so that the panel can lead there |
 | 2026-12-24 | A maker's logo, name or web address at the edge of a photo is never cut off. A name across the product is a reason to take another photo |
 | 2026-12-24 | A render of a robot comes from `tools/pictures/render_robots.py`, about ten seconds each. It reads MJCF, URDF and STEP; DAE, xacro and picture textures are added when W10 needs them |
+| 2026-12-24 | In the list, "to build" means that the robot has a `build.difficulty`, or that its cost is that of a kit or of parts. "Build at most" shows that level and every easier one |
+| 2026-12-24 | The outline of a type is the grey silhouette of its best known robot that has a picture, as in the mockup. A drawn shape stands in where there is none |
 | 2026-12-24 | To look at again in W10: the Go2's silver-grey was set from memory, because Unitree's site refuses this address. Better photos are wanted for `adafruit-n20-encoder-4638`, `adafruit-standard-servo-1142`, `towerpro-sg92r` and `waveshare-ddsm115` |
 
 ## 10. Checks

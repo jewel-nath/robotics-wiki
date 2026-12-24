@@ -1,0 +1,43 @@
+<div class="listing">
+<header class="top">
+$title
+<p class="lead">$robots robots that people build, buy or study.<span class="by-script"> Pick a type, set your budget, and compare up to three.</span></p>
+</header>
+<form class="filters" aria-label="Filter the robots">
+<div class="types" role="group" aria-label="Type">
+<button type="button" data-type="" aria-pressed="true">All <b>$robots</b></button>
+$types
+</div>
+<button type="button" class="unfold" aria-expanded="false" aria-controls="knobs">Filters</button>
+<div class="knobs" id="knobs">
+<label class="budget"><span>Costs at most <output>any price</output></span><input type="range" name="max" min="0" max="$steps" value="$steps" data-low="$low" data-high="$high" aria-valuetext="any price"></label>
+<label>Arms <select name="arms"><option value="">any</option><option value="0">none</option><option>1</option><option>2</option></select></label>
+<label>Moves by <select name="drive"><option value="">any</option>$drives</select></label>
+<label>Build at most <select name="hard"><option value="">any</option>$levels</select></label>
+<label class="tick"><input type="checkbox" name="build" value="1">To build</label>
+<label class="tick"><input type="checkbox" name="open" value="1">Fully open</label>
+</div>
+<div class="found">
+<p role="status">$robots of $robots robots</p>
+<button type="button" class="clear" hidden>Clear the filters</button>
+<label class="sort">Sort by <select name="sort"><option value="price">price</option><option value="name">name</option><option value="newest">newest</option></select></label>
+<div class="views" role="group" aria-label="Show as"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
+</div>
+</form>
+<p class="to-table"><a href="#table">The same robots in one table</a></p>
+<h2 class="unseen" id="all-robots">All robots</h2>
+<div class="none" hidden><p>No robot fits. Raise the budget or take a filter off.</p><button type="button" class="do clear">Take all filters off</button></div>
+<ul class="cards">
+$cards
+</ul>
+<section class="in-table wide" id="table" aria-label="All robots in one table">
+$table
+</section>
+</div>
+<div class="read wide"><div class="text">
+$rest
+</div></div>
+<div class="tray" role="region" aria-label="Robots to compare" hidden><p role="status"></p><button type="button" class="do">Compare</button><button type="button" class="drop">Clear</button></div>
+<dialog class="compare" aria-labelledby="side-by-side"><header><h2 id="side-by-side">Side by side</h2><button type="button" class="close">Close</button></header><div class="sides"></div></dialog>
+<script type="application/json" id="robot-data">$data</script>
+<script src="${root}robots.js?$script" defer></script>

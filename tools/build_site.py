@@ -35,7 +35,7 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 import site_pictures
-from build_index import job_name
+from build_index import job_name, short_name
 from common import ROOT, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, page_slug, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
@@ -81,6 +81,17 @@ MOVES = {
     "flying": "rotors",
 }
 NUMBER = {1: "one", 2: "two"}
+PRICE_STEPS = 200  # of the slider over the list of robots; the last one is "any price"
+# the words of `?category=` before the robots had types: old addresses of the list still work
+OLD_CATEGORIES = {
+    "arm": ["robot-arm"],
+    "mobile-base": ["mobile-robot"],
+    "mobile-manipulator": ["mobile-manipulator"],
+    "humanoid": ["humanoid"],
+    "legged": ["robot-dog", "other-walker"],
+    "social": ["companion"],
+    "gripper": ["hand-gripper"],
+}
 
 FENCED_OR_INLINE_CODE = re.compile(r"(^[ ]*(?P<f>```|~~~)[^\n]*\n.*?^[ ]*(?P=f)[^\n]*$|`[^`\n]*`)", re.S | re.M)
 MARKDOWN_LINK = re.compile(r"(\]\(\s*)<?([^)\s>]+)>?")
@@ -697,34 +708,118 @@ def robot_pages(pages: dict[str, Page]) -> list[Page]:
     return [page for page in pages.values() if page.data.get("type") == "robot"]
 
 
-def with_filters(body: str, pages: dict[str, Page]) -> str:
-    """The list of robots with its filters above the table: written into the page, so that nothing moves when the script starts."""
-    facts = {}
-    for robot in robot_pages(pages):
-        cost = robot.data.get("cost") or {}
-        facts[posixpath.basename(robot.address)] = {
-            "types": robot.data.get("types") or [],
-            "arms": str(dig(robot.data, "specs", "arms") or 0),
-            "drive": robot.data.get("drive") or [],
-            "open": robot.data.get("openness") == "full",
-            "usd": None if is_empty(cost.get("usd")) else float(cost["usd"]),
-            "build": cost.get("type") in ("bom", "kit"),
-        }
+def can_be_built(data: dict) -> bool:
+    return not is_empty(dig(data, "build", "difficulty")) or dig(data, "cost", "type") in ("bom", "kit")
 
-    def options(names: dict[str, str]) -> str:
+
+def in_short(text: str) -> str:
+    """The first sentence, or its part before a semicolon that stands outside brackets. style.css cuts what is still too long for a card."""
+    for match in re.finditer(r"; |(?<=[a-z0-9)])\. (?=[A-Z])", text):
+        before = text[: match.start()]
+        if before.count("(") == before.count(")"):
+            return before
+    return text.rstrip(".")
+
+
+def maker_link(robot: Page) -> str:
+    """The way to whoever makes the robot: their site, or else their repository."""
+    links = robot.data.get("links") or {}
+    address, words = next(((str(links[key]), words) for key, words in (("site", "Maker’s page"), ("repo", "Its repository")) if links.get(key)), ("", ""))
+    # without noreferrer: a maker may see that a visitor comes from here
+    return f'<a href="{esc(address)}" rel="noopener" aria-label="{words}: {esc(robot_name(robot))}">{words}</a>' if address else ""
+
+
+def robot_name(robot: Page) -> str:
+    return short_name(ROOT / robot.path, robot.data)
+
+
+def robot_card(robot: Page, root: str, in_sight: bool) -> str:
+    cost = dict(robot.data.get("cost") or {})
+    if not is_empty(cost.get("usd")):
+        cost["usd"] = round(cost["usd"])  # the page of the robot has the cents
+    price, kind = re.fullmatch(r"(\S*) ?(.*)", cost_words(cost)).groups()
+    slug, name = page_slug(ROOT / robot.path), esc(robot_name(robot))
+    picture = site_pictures.show(f"robots/{slug}", robot.data["types"][0], root, first=in_sight)
+    maker = esc(in_short(str(robot.data.get("maker") or "")))
+    return (
+        f'<li class="card" id="{slug}">{picture}<div class="say"><h3><a href="{slug}.html">{name}</a></h3>\n'
+        f'<p class="price">{f"<b>{esc(price)}</b> {esc(kind)}" if price else "no public price"}</p>\n'
+        f'<p class="about">{esc(in_short(robot.summary))}</p>\n'
+        f'<p class="by"><span>{maker}</span> {maker_link(robot)}</p></div>\n'
+        f'<label class="pick"><input type="checkbox" value="{slug}" aria-label="Compare {name}">Compare</label></li>'
+    )
+
+
+def robot_entry(robot: Page) -> dict:
+    """What robots.js filters, sorts and compares by."""
+    data, known = robot.data, dict(robot_facts(robot.data))
+    evidence = EVIDENCE.get(data.get("evidence"), ("", ""))[0]
+    facts = {
+        "Cost": known.pop("Cost") or "No public price",
+        "Type": esc(", ".join(fixed_words("robot_types")[word]["name"] for word in data["types"])),
+        "Arms": esc(dig(data, "specs", "arms") or "None"),
+        **known,
+        "How sure": esc(evidence),
+        "Maker": f"{esc(data.get('maker') or '')}<br>{maker_link(robot)}",
+    }
+    return {
+        "id": page_slug(ROOT / robot.path),
+        "types": data["types"],
+        "arms": str(dig(data, "specs", "arms") or 0),
+        "drive": data.get("drive") or [],
+        "usd": dig(data, "cost", "usd"),
+        "hard": dig(data, "build", "difficulty"),
+        "build": can_be_built(data),
+        "open": data.get("openness") == "full",
+        "year": data.get("year"),
+        "facts": facts,
+    }
+
+
+def robots_page(page: Page, body: str, pages: dict[str, Page], version: str) -> str:
+    """The list of robots: every card and the table are written into the page, and robots.js only hides, sorts and compares."""
+
+    def price_then_name(robot: Page) -> tuple:
+        usd = dig(robot.data, "cost", "usd")
+        return is_empty(usd), usd or 0, robot_name(robot).lower()
+
+    robots = sorted(robot_pages(pages), key=price_then_name)
+    entries = [robot_entry(robot) for robot in robots]
+    root = relative(page.address, "index.html").removesuffix("index.html")
+    sizes = {word: sum(word in robot["types"] for robot in entries) for word in fixed_words("robot_types")}
+    old_words = {new: old for old, words in OLD_CATEGORIES.items() for new in words}
+    prices = [robot["usd"] for robot in entries if not is_empty(robot["usd"])]
+    drives = {drive for robot in entries for drive in robot["drive"]}
+
+    def type_button(word: str, name: str) -> str:
+        picture = site_pictures.show(site_pictures.stands_for("robot_types", word), word, root, small=True, first=True)
+        return f'<button type="button" data-type="{word}" data-was="{old_words.get(word, "")}" aria-pressed="false">{picture}{esc(name)} <b>{sizes[word]}</b></button>'
+
+    def options(names: dict) -> str:
         return "".join(f'<option value="{esc(value)}">{esc(name)}</option>' for value, name in names.items())
 
-    types = {word for robot in facts.values() for word in robot["types"]}
-    drives = {drive for robot in facts.values() for drive in robot["drive"]}
-
-    form = template("filters.html").substitute(
-        types=options({word: about["name"] for word, about in fixed_words("robot_types").items() if word in types}),
-        drives=options({drive: drive.replace("-", " ") for drive in sorted(drives)}),
-        robots=len(facts),
-        facts=embedded(facts),
+    title, _, text = body.partition("</h1>")
+    intro, _, listed = text.partition('<h2 id="all-robots">All robots</h2>')
+    intro = re.sub(r" The list goes\s[^.]*\.", "", intro)  # true for the Markdown; here the reader chooses the order
+    table, end, rest = listed.partition("</table></div>")
+    # the two lists that the filters replace stay for whoever has no script or wants all names at once, closed
+    rest = re.sub(r'(<h2 id="by-[\w-]+">.*?</h2>)\s*(<div class="table">.*?</table></div>)', r"<details><summary>\1</summary>\2</details>", rest, flags=re.S)
+    return template("robots.html").substitute(
+        title=f"{title}</h1>",
+        robots=len(robots),
+        types="\n".join(type_button(word, about["name"]) for word, about in fixed_words("robot_types").items() if sizes[word]),
+        steps=PRICE_STEPS,
+        low=min(prices),
+        high=max(prices),
+        drives=options({drive: words for drive, words in MOVES.items() if drive in drives}),
+        levels=options({level: about["name"].lower() for level, about in fixed_words("build_difficulty").items()}),
+        cards="\n".join(robot_card(robot, root, in_sight=place < 8) for place, robot in enumerate(robots)),
+        table=table + end,
+        rest=f'<h2 id="how-to-read">How to read this list</h2>{intro}{rest}',
+        data=embedded(entries),
+        root=root,
+        script=version,
     )
-    before, table, rest = body.partition('<div class="table">')
-    return before + form + table + rest
 
 
 def home(page: Page, body: str, pages: dict[str, Page]) -> str:
@@ -735,8 +830,7 @@ def home(page: Page, body: str, pages: dict[str, Page]) -> str:
         cost = robot.data.get("cost") or {}
         if cost.get("type") in ("bom", "kit") and not is_empty(cost.get("usd")):
             about = ", ".join(filter(None, (arms_words(dig(robot.data, "specs", "arms")), moves_words(robot.data))))
-            name = re.sub(r"\s*\([^)]*\)$", "", robot.title)
-            board.append({"name": name, "url": robot.address, "usd": float(cost["usd"]), "cost": cost_words(cost), "about": about})
+            board.append({"name": robot_name(robot), "url": robot.address, "usd": float(cost["usd"]), "cost": cost_words(cost), "about": about})
     board.sort(key=lambda robot: robot["usd"])
     # what the board shows before anybody moves it, so that the page is whole without the script and does not jump
     within = [robot for robot in board if robot["usd"] <= FIRST_BUDGET]
@@ -862,7 +956,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
         shutil.rmtree(SITE)
     pages = load_pages()
     versions = {FONT: version((LOOK / FONT).read_bytes()), site_pictures.GENERAL: site_pictures.write_pictures(SITE)}
-    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js")}
+    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "robots.js")}
     looks["panel.html"] = panel(pages)
     versions |= {name: version(text.encode()) for name, text in looks.items()}
     md = markdown()
@@ -873,10 +967,10 @@ def build() -> tuple[dict[str, Page], list[str]]:
         else:
             body = render(md, page, pages)
             if page.path == "wiki/robots/README.md":
-                body = with_filters(body, pages)
-            elif page.is_list:
-                body = with_groups(body, groups(page.folder, pages))
-            text = whole_page(page, article(page, body, pages), pages, versions, f"{page.title} | Robotics Wiki")
+                main = robots_page(page, body, pages, versions["robots.js"])
+            else:
+                main = article(page, with_groups(body, groups(page.folder, pages)) if page.is_list else body, pages)
+            text = whole_page(page, main, pages, versions, f"{page.title} | Robotics Wiki")
         write_text(SITE / page.address, text)
         write_text(SITE / page.path, markdown_copy(page, pages))
     missing = Page("404.md", {"name": "This page is not here"}, "")

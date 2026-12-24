@@ -4,7 +4,7 @@
 # commit        the commit, in full: a server gives a single commit only by its full name
 # folders       the only folders or files that are fetched, from the top of the repository
 # file          the model
-# format        mjcf (MuJoCo), urdf (also when the file is a .xacro), or step (CAD: a whole assembly in one file)
+# format        mjcf (MuJoCo), urdf (also when the file is a .xacro), or step (CAD: a whole assembly in one file, which may lie in a .zip)
 # licence       the terms of the model, as SPDX writes them. With AND between them when its parts have different ones
 # licence_file  where they stand, or a list with a file for each; the script stops when a file does not say them
 # by            the maker, as readers see it
@@ -16,6 +16,9 @@
 # pose          joint: value, in radians or metres. It is laid over the keyframe. A joint that the model
 #               couples to another one, such as the second finger of a gripper, follows it. Other joints stay at 0
 # front, up     where the robot's front and top look in the model, when not +x and +z. A walker's feet stay as the pose sets them
+#
+# scale         when a unit of the model is not a metre: how many metres it is. Not for a 3D model on a page
+# tolerance     step only: how many mm a drawn surface may lie off the true one, 0.05 when nothing is said. 0.3 for a large assembly
 #
 # colours       part: colour. The part is the name of a material, mesh, geom, body or CAD part, and * stands for any letters. The first
 #               line that fits counts. The colour is "printed" (the wiki's orange, for robots that people print at home) or "#rrggbb",
@@ -335,6 +338,48 @@ crazyflie:
   # black in the photos of Bitcraze
   colours: {propeller_plastic: "#2a2c30"}
 
+electronbot:
+  repo: https://github.com/peng-zhihui/ElectronBot
+  commit: 819927015323181a9a10e0184d64ad2bddfcb407
+  folders: [4.CAD-Model/ElectronBot.step, LICENSE]
+  file: 4.CAD-Model/ElectronBot.step
+  format: step
+  licence: GPL-3.0
+  licence_file: LICENSE
+  by: Peng Zhihui
+  note: "4.CAD-Model/ElectronBot.step: the whole robot"
+  front: -y
+  # grey with white arms, as in 5.Docs/Images/robot1.jpg of its repository: the CAD is white. The names mean front and back shell of the head and of the
+  # body, outer and inner shell of the arm, and base
+  colours: {"头部前壳": "#4b4c4f", "头部后壳": "#77797c", "身体前壳": "#66686b", "身体后壳-?": "#77797c", "手臂外壳*": "#dfe1e3", "手臂内壳*": "#a9abae", "底座?盖": "#a9abae"}
+
+fetch:
+  repo: https://github.com/fetchrobotics/fetch_ros
+  commit: d22b98f6c21577895f4d2e3a8bd54e329083732b
+  folders: [fetch_description]
+  file: fetch_description/robots/fetch.urdf
+  format: urdf
+  licence: CC-BY-NC-SA-4.0
+  licence_file: fetch_description/package.xml
+  by: Fetch Robotics
+  pose: {torso_lift_joint: 0.12, shoulder_pan_joint: 0.35, shoulder_lift_joint: -0.5, elbow_flex_joint: 1.5, wrist_flex_joint: -0.4, l_gripper_finger_joint: 0.04, r_gripper_finger_joint: 0.04}
+  # white, grey and blue, as in the photos in the Robots Guide of IEEE: the pictures that lie on the model
+
+fourier-gr-1:
+  repo: https://github.com/FFTAI/Wiki-GRx-Models
+  commit: aacfbfd4ed78e2b5d6f6f080cc02e2535e4c8fee
+  folders: [GRX/GR1/gr1t2, LICENSE]
+  file: GRX/GR1/gr1t2/urdf/gr1t2_fourier_hand_6dof.urdf
+  format: urdf
+  licence: GPL-3.0
+  licence_file: LICENSE
+  by: Fourier
+  shows: "GR-1 Pro (GR1T2) with Fourier's hands"
+  leave_out: ["*_tip_link", imu_link]
+  pose: {left_elbow_pitch_joint: -0.35, right_elbow_pitch_joint: -0.35, left_shoulder_pitch_joint: 0.12, right_shoulder_pitch_joint: 0.12}
+  # silver, with a black head, chest, hips, hands and feet, as in pictures/gr1t2_three_quarter.png of its repository: the model is all grey
+  colours: {"head_*": "#1f2023", torso_link: "#303236", "*_thigh_roll_link": "#303236", "*_foot_*": "#303236", "?_*_link": "#303236", "*_hand_pitch_link": "#303236", "*_lower_arm_pitch_link": "#303236", "*": "#b9bdc2 metal"}
+
 franka-panda:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -382,6 +427,38 @@ hello-robot-stretch:
   # the colours of the model are those of the maker's data sheet of 2.2024 on docs-arch.hello-robot.com: a drawn picture, not a photo
   pose: {joint_lift: 0.75, joint_arm_l3: 0.06, joint_arm_l2: 0.06, joint_arm_l1: 0.06, joint_arm_l0: 0.06, joint_gripper_slide: 0.03}
 
+icub:
+  repo: https://github.com/robotology/icub-models
+  commit: dca8c618c264be70ce285bad38040411725e3551
+  folders: [iCub_creo2urdf, iCub_manual/meshes, LICENSE]
+  file: iCub_creo2urdf/robots/iCubGazeboV2_10/model.urdf
+  format: urdf
+  licence: CC-BY-SA-4.0
+  licence_file: LICENSE
+  packages: {iCub: iCub_creo2urdf}
+  by: Istituto Italiano di Tecnologia
+  note: "iCub_creo2urdf/robots/iCubGazeboV2_10: version 2.10, with a pack on its back"
+  front: -x
+  pose: {l_shoulder_roll: 0.28, r_shoulder_roll: 0.28, l_elbow: 0.8, r_elbow: 0.8}
+  # black covers over bare metal and a white face, as in two photos in the Robots Guide of IEEE: the model has red covers
+  colours: {head: "#eceef0", "*_eye": "#26272b", "eyes_*": "#26272b", chest: "#2f2c2c", "?_upper_arm": "#2f2c2c", "?_elbow_1": "#2f2c2c", "?_forearm": "#2f2c2c", "?_hip_3": "#26272b", "?_upper_leg": "#26272b", "?_lower_leg": "#26272b", "?_foot": "#26272b", "*": "#b4b8bc metal"}
+
+inmoov:
+  repo: https://github.com/Sentience-Robotics/inmoov_urdf
+  commit: 99df99007dba5eb6df5c65cb76918b5a2b2c147c
+  folders: [description, LICENSE, archive/meshes/stl/ATTRIBUTION.md, package.xml]
+  file: description/urdf/inmoov.urdf.xacro
+  format: urdf
+  licence: CC-BY-NC-4.0
+  licence_file: archive/meshes/stl/ATTRIBUTION.md
+  by: Gaël Langevin and Sentience Robotics
+  shows: "The upper body on a stand, as Sentience Robotics builds it"
+  note: "CC BY-NC 4.0 is what the model says of the parts by Gael Langevin, his own page says CC BY-NC 3.0. The code around them is GPL-3.0"
+  front: -y
+  # white with grey shoulders and blue eyes, as in the photos in Make (2015, m45_InMoov_InternalArt): the model has black shoulders and green eyes.
+  # The photos show nothing below the chest
+  colours: {"*Material-037": "#3f7fc4", "*Material-039": "#3f7fc4", "*Material-254": "#6f7378", "*Material-016": "#6f7378", "*Material-239": "#6f7378", "*Material-012": "#6f7378"}
+
 interbotix-x-series-arms:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -413,6 +490,23 @@ jpl-open-source-rover:
   note: "The wheels of the model are 164 mm across, those of the parts list 144 mm"
   # bare aluminium and black wheels, as in osr-side-outside.jpg of its makers. Its body is of clear plates there: drawn light grey
   colours: {body: "#cfd4d8", wheel: "#26272b", "*": "#c0c4c8 metal"}
+
+kayra:
+  repo: https://github.com/assadollahi/kayra
+  commit: 100f3b7b447109989253179a5547fc84471deaa4
+  folders: [mujoco, STL, LICENSE]
+  file: mujoco/kayraLowerBody.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: LICENSE
+  by: Ramin Assadollahi
+  shows: "Legs and hips: the open model leaves out the chest, the arms and the head"
+  note: "The repository has the other parts one by one, not put together, and no photo of the whole robot was found"
+  groups: [0, 1, 2]
+  scale: 0.1
+  front: +y
+  # yellow, white and grey, as in the maker's film (youtube.com/shorts/mKMwAWRPoXo): the model is yellow, blue, red and white
+  colours: {servoBlock: "#26272b", "6*": "#d8dadc", "4?_knee": "#d8dadc", "3B?_Link": "#d8dadc", "3FU?_Link": "#d8dadc", "3B?U_Link": "#e0a51e", "3FU?U_Link": "#e0a51e", "*": "#8d95a0"}
 
 kinova-gen3:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -480,6 +574,21 @@ leap-hand:
   up: +x
   pose: {if_mcp: 0.3, if_pip: 0.35, if_dip: 0.3, mf_mcp: 0.2, mf_pip: 0.3, mf_dip: 0.25, rf_mcp: 0.3, rf_pip: 0.35, rf_dip: 0.3, th_cmc: 0.6, th_axl: 0.3, th_mcp: 0.3, th_ipl: 0.3}
 
+lekiwi:
+  repo: https://github.com/SIGRobotics-UIUC/LeKiwi
+  commit: efa608d7ee5a495a4803b1d28cd0c955b4f1e033
+  folders: [URDF, LICENSE.txt]
+  file: URDF/LeKiwi.urdf
+  format: urdf
+  licence: Apache-2.0
+  licence_file: LICENSE.txt
+  by: SIGRobotics
+  shows: "With a battery of 12 V"
+  front: +y
+  split: ["4-Omni*"]
+  # black, with white plates and grey rollers, as in media/lekiwi_real.jpg of its repository: the model is all grey
+  colours: {"base_plate*": "#e0e2e4", "4-Omni*/1": "#26272b", "4-Omni*": "#8b8e92", "*": "#26272b"}
+
 locobot:
   repo: https://github.com/Interbotix/interbotix_ros_rovers
   commit: 25a1513fc07e38cf081d986fa3be9afa0ad5413c
@@ -509,6 +618,21 @@ microban:
   # black, as in the photos of its maker: the model is grey
   colours: {"xl330*": "#1f2023", "*idle*": "#1f2023", "*": "#303136"}
 
+mini-cheetah:
+  repo: https://github.com/Derek-TH-Wang/mini_cheetah_urdf
+  commit: 1988bceb26e81f28594a16e7d5e6abe5cbb27ace
+  folders: [urdf/mini_cheetah.urdf, meshes, package.xml]
+  file: urdf/mini_cheetah.urdf
+  format: urdf
+  licence: BSD
+  licence_file: package.xml
+  by: Derek Wang
+  note: "The licence is that in its package.xml, which does not say which BSD licence. Three of its four shapes are the files of MIT's own Cheetah-Software, which is under MIT"
+  pose: {abduct_fr_to_thigh_fr_j: -0.75, thigh_fr_to_knee_fr_j: 1.5, abduct_fl_to_thigh_fl_j: -0.75, thigh_fl_to_knee_fl_j: 1.5, abduct_hr_to_thigh_hr_j: -0.75, thigh_hr_to_knee_hr_j: 1.5, abduct_hl_to_thigh_hl_j: -0.75, thigh_hl_to_knee_hl_j: 1.5}
+  cut: {mini_lower_link: [z, 0.036]}
+  # silver with black feet, as in the photos of MIT News (MIT-Mini-Cheetah-01-PRESS.jpg): the model is all grey
+  colours: {"mini_lower_link|1": "#26272b", mini_abad: "#c4c8cc metal", mini_body: "#b4b6b8", "*": "#b4b8bc metal"}
+
 moss:
   repo: https://github.com/metrox-eth/moss
   commit: 2b48772bd018a1709c77217997042800cd275456
@@ -523,6 +647,20 @@ moss:
   keyframe: home
   # the colours of the photo of its maker: the model has a brighter red and blue
   colours: {"SO101_*": "#c33038", "NC90_*": "#53707d", Upper_cover_R9: "#53707d", "14_Bin*": "#53707d", "Track_*": "#5c625e"}
+
+nanosaur:
+  repo: https://github.com/rnanosaur/nanosaur
+  commit: 181243be435707e6192fc30301258ed096038724
+  folders: [nanosaur_description]
+  file: nanosaur_description/urdf/nanosaur.urdf.xml
+  format: urdf
+  licence: CC-BY-NC-SA-4.0
+  licence_file: nanosaur_description/meshes/LICENSE
+  by: Raffaello Bonghi
+  shows: "The first version, with a Raspberry Pi camera"
+  arguments: {cover_type: pi}
+  # green, as in nanosaur_og.jpg on its page: the green of the model is brighter
+  colours: {"cover*": "#2f8f57", "base_*": "#2f8f57", "flap*": "#2f8f57", "slider*": "#2f8f57", pb_holder: "#2f8f57"}
 
 nori-a3:
   repo: https://github.com/Nori-Robotics/nori_description
@@ -539,6 +677,36 @@ nori-a3:
   pose: {lift_extension_joint: 0.35, left_shoulder_roll_joint: 1.4, right_shoulder_roll_joint: -1.4, left_elbow_pitch_joint: 1.2, right_elbow_pitch_joint: 1.2, left_gripper_joint: 0.3, right_gripper_joint: 0.3}
   colours: {"*__shell": "#c4c8cc"}
 
+odri-solo:
+  repo: https://github.com/open-dynamic-robot-initiative/robot_properties_solo
+  commit: 2201f454f4caffa0cad307fa8cbd1d64dd844008
+  folders: [src/robot_properties_solo/resources/xacro, src/robot_properties_solo/resources/meshes, license.txt]
+  file: src/robot_properties_solo/resources/xacro/solo12.urdf.xacro
+  format: urdf
+  licence: BSD-3-Clause
+  licence_file: license.txt
+  by: Open Dynamic Robot Initiative
+  shows: "Solo-12, without its cables"
+  pose: {FL_HFE: 0.8, FL_KFE: -1.6, FR_HFE: 0.8, FR_KFE: -1.6, HL_HFE: -0.8, HL_KFE: 1.6, HR_HFE: -0.8, HR_KFE: 1.6}
+  # black with white upper legs, as in images/solo12_8.jpg of quadruped_robot_12dof_v1 in open_robot_actuator_hardware. Others there are all black
+  colours: {"*upper_leg*": "#d8d2c2", "*": "#2a2b2f"}
+
+ohho-omnibot:
+  repo: https://github.com/ohho-robotics/ohho-omnibot
+  commit: 5bf1fdedbb7e8afbcab027bf4ed258e0ffa9ab65
+  folders: [omnibot-ros2/omnibot_description, LICENSE]
+  file: omnibot-ros2/omnibot_description/urdf/omnibot.urdf.xacro
+  format: urdf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: OHHO ROBOTICS
+  shows: "A simplified model: plain plates and wheels, without its electronics and cables"
+  pose: {arm_shoulder_lift: -0.55, arm_elbow_flex: 0.55, arm_wrist_flex: 0.75, arm_gripper: 0.6}
+  leave_out: ["apriltag*", imu_link, front_camera_link, rear_camera_link, left_camera_link, right_camera_link, camera_link, wrist_camera_link]
+  # black plates on brass, and a white arm, as in the two photos in assets/ of its repository. The boxes that stand for small cameras are left out
+  split: ["mecanum_wheel_*"]
+  colours: {"*_standoff_link": "#b08d57 metal", "mecanum_wheel_*/1": "#7d8186 metal"}
+
 open-duck-mini:
   repo: https://github.com/apirrone/Open_Duck_Mini
   commit: b23317a485b3cec7d8417f352478778b3475173c
@@ -554,6 +722,22 @@ open-duck-mini:
   # white, black feet and black ears, as in the photos of its maker: the model has them yellow
   colours: {head: "#c4c8cc", "body_*": "#c4c8cc", "*_cache": "#c4c8cc", "trunk_*": "#c4c8cc", "roll_motor_*": "#c4c8cc", "foot_*": "#26272b", "*_antenna_holder": "#26272b", head_bot_sheet: "#26272b", "*_roll_to_pitch": "#26272b", sg90: "#26272b"}
   pose: {left_hip_yaw: 0.002, left_hip_roll: 0.053, left_hip_pitch: -0.63, left_knee: 1.368, left_ankle: -0.784, right_hip_yaw: -0.003, right_hip_roll: -0.065, right_hip_pitch: 0.635, right_knee: 1.379, right_ankle: -0.796}
+
+openamrobot:
+  repo: https://github.com/openAMRobot/openamr-platform-hw
+  commit: 00381494630dd5dd376c02b277d33ac600e379d1
+  folders: [mechanical/cad/OpenAMRobot_2.0_rev23/01_Full_assembly, mechanical/cad/OpenAMRobot_2.0_rev23/README.md, LICENSE, LICENSING.md, NOTICE.md]
+  file: mechanical/cad/OpenAMRobot_2.0_rev23/01_Full_assembly/MMP_00_00_00_000_full_assembly_rev23_A.step.zip
+  format: step
+  licence: CERN-OHL-P-2.0
+  licence_file: LICENSE
+  by: Botshare Ltd
+  shows: "Version 2.0 as designed: it is not built yet"
+  note: "Revision 23 with a Jetson Orin. The arms are OpenArm 2.0 by Enactic"
+  tolerance: 0.3
+  up: +y
+  # the colour scheme of 14 December 2026, as in 09_Renders of the same release: the CAD still has other colours
+  colours: {"OAMR2-COV-01*": "#a9acb0", "MMP.01.00.00.002*": "#a9acb0", "MMP.00.00.00.003*": "#26272b", "MMP.05*": "#26272b", "* 1.4.9": "#a9acb0", "* 1.5.8": "#a9acb0", "* 1.4.10": "#a51c1c", "* 1.4.8": "#1d4fa3", "* 1.1.*": "#d97a1e", "* 1.[45].1[1-3]": "#d97a1e", "EZ*": "#a9acb0", "MEC-003*": "#a9acb0", "LFS*": "#26272b", "* 1.2.*": "#26272b", "ARM*": "#26272b", "UPR*": "#26272b", "UI*": "#26272b", "MMP.20*": "#26272b", "igus*": "#26272b", "ZLLG*": "#26272b", "GH-*": "#26272b", "1111*": "#3a3c40", "BRACKET_MAX*": "#26272b", "0002*": "#26272b", "LENS*": "#26272b", "PCAB*": "#26272b", "SEALING*": "#26272b", "DM*": "#303236", "CBE*": "#3a3c40", "J?*": "#d3d3cf", "end-ef*": "#d3d3cf", "cable_holder*": "#d3d3cf", "camera_mount*": "#d3d3cf", "GEAHS*": "#b4b8bc metal", "SETS*": "#b4b8bc metal", "DBSY*": "#b4b8bc metal", "*ZZ_simplified*": "#b4b8bc metal", "B0495*": "#26272b", "UGREEN*": "#26272b", "Harness*": "#26272b"}
 
 openmanipulator-x:
   repo: https://github.com/ROBOTIS-GIT/open_manipulator
@@ -901,6 +1085,20 @@ toddlerbot:
   # the colours of its CAD, and the name of the red one on its chest
   colours: {"torso_visual/1": "#2f55c4", "*_shoulder_pitch_link": "#2f55c4", "*_shoulder_yaw_link": "#2f55c4", "*_elbow_yaw_link": "#2f55c4", "*_shoulder_gear_drive": "#2f55c4", "*_elbow_gear_drive": "#2f55c4", "head_visual/[56]": "#17181b", "*": "#26272b"}
 
+turtlebot3:
+  repo: https://github.com/ROBOTIS-GIT/turtlebot3
+  commit: 328f6c97d369e60ee237a49ee5362946e169954b
+  folders: [turtlebot3_description, LICENSE]
+  file: turtlebot3_description/urdf/turtlebot3_burger.urdf
+  format: urdf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: ROBOTIS
+  shows: "Burger"
+  split: [burger_base]
+  # black plates on silver posts, as in the picture at the top of ROBOTIS's manual. The green of the two circuit boards is not confirmed there
+  colours: {"burger_base/7": "#2b6a4a", "burger_base/9": "#2b6a4a", "burger_base/3[3-9]": "#c8d2d8 metal", "burger_base/4[0-6]": "#c8d2d8 metal", "*": "#2a2b2f"}
+
 ufactory-xarm:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -1010,6 +1208,35 @@ universal-robots:
   pose: {shoulder_lift_joint: -0.9, elbow_joint: 1.6, wrist_1_joint: -2.27, wrist_2_joint: -1.5708}
   # silver tubes and foot, dark joints and light blue caps, as in ur7e_product_4-3.png on the page of Universal Robots: the model has a dark foot
   colours: {linkgray: "#b8bcc0 metal", base_1: "#b8bcc0 metal", urblue: "#80b8d4", jointgray: "#3c3e41", black: "#26272b"}
+
+upkie:
+  repo: https://github.com/upkie/upkie_description
+  commit: 94735fbe6137276a41de0ff4cc04d2e533fa9e33
+  folders: [urdf, meshes, LICENSE]
+  file: urdf/upkie.urdf
+  format: urdf
+  licence: Apache-2.0 AND CC-BY-4.0
+  licence_file: [LICENSE, meshes/wheel_tire/README.md]
+  by: Stéphane Caron and contributors
+  note: "The body is a plain box in the model. Its tyres are by bramesh501, under CC BY 4.0"
+  packages: {upkie_description: .}
+  # orange, light wood, blue and black, as in the photo at the top of the README of upkie/upkie: the model is paler
+  colours: {torso: "#b8614a", handle: "#b8614a", knee_stator: "#b8614a", "*_knee_horn": "#b8614a", "*_femur": "#c58d68", "*_tibia": "#c58d68", ankle_stator: "#6c98c4", wheel_hub: "#2a2b2f"}
+
+xlerobot:
+  repo: https://github.com/Vector-Wangel/XLeRobot
+  commit: 7af6d56384391a04f5e9ec4978639eb59c0bf113
+  folders: [simulation/Maniskill/assets/xlerobot, LICENSE]
+  file: simulation/Maniskill/assets/xlerobot/xlerobot.urdf
+  format: urdf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: Gaotian (Vector) Wang
+  shows: "The arms and the head on the cart, without its computer, battery and driven wheels"
+  pose: {Pitch: 0.8, Elbow: 0.8, Wrist_Pitch: 0.5, Jaw: 0.4, Pitch_2: 0.8, Elbow_2: 0.8, Wrist_Pitch_2: 0.5, Jaw_2: 0.4}
+  split: [raskogbody]
+  # black, on a cart with a grey and two yellow trays, as in the first picture of its README: the model has a blue cart
+  colours: {"raskogbody/2": "#6d7074", "raskogbody/[13]": "#e0a51e", "raskogbody/4": "#3a3c40", raskogwheel1: "#c8d2d8 metal", tophead6: "#c8ccd0 metal", "*": "#26272b"}
 
 xlerobot-pro:
   repo: https://github.com/Minko82/xlerobot-pro

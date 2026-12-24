@@ -11,7 +11,7 @@ openness: partial
 maker: Istituto Italiano di Tecnologia (IIT), from the EU RobotCub project
 year: 2008
 license: {hardware: CERN-OHL-W-2.0, software: GPL-2.0-or-later AND BSD-3-Clause, docs: }
-links: {repo: "https://github.com/robotology/icub-main", docs: "https://icub-tech-iit.github.io/documentation/", cad: "https://github.com/mesh-iit/cad-mechanics-public", paper: "https://www.robotcub.org/misc/papers/08_Metta_Sandini_Vernon_etal.pdf", site: "https://icub.iit.it"}
+links: {repo: "https://github.com/robotology/icub-main", docs: "https://icub-tech-iit.github.io/documentation/", cad: "https://github.com/mesh-iit/cad-mechanics-public", paper: "https://www.robotcub.org/misc/papers/08_Metta_Sandini_Vernon_etal.pdf", site: "https://icub.iit.it", shop: "https://icub.iit.it/products/product-catalog"}
 specs: {arms: 2, dof: 53, payload_kg: , reach_mm: , mass_kg: 30, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "electric motors; zero-backlash main joints and elastic actuators in the legs (maker's spec)", mcu: , compute: "onboard Intel i7 PC, 4 GB RAM, 32 GB SSD, Ubuntu (Rev 2.5 spec)", sensors: ["2 Point Grey Dragonfly 2 cameras (640 x 480) in the eyes", "2 microphones", "BNO055 IMU in the head", "six-axis force/torque sensors in arms and legs", "over 3000 capacitive tactile sensors", "absolute magnetic joint encoders"], sim_models: ["URDF and SDF (icub-models: iCub v1 to v2.7, Gazebo-tuned versions)", "URDF and a MuJoCo generator script (ergocub-software, ergoCub only)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
@@ -53,7 +53,7 @@ grasping. IIT says all source code, down to the microcontroller code, is on GitH
 An onboard PC runs Ubuntu and YARP, IIT's library for communication and device interfaces [1][5].
 icub-main holds the device drivers and the kinematics, dynamics, gaze, Cartesian control and skin
 modules [4]; yarp-devices-ros2 gives ROS 2 access [6]. icub-models has URDF and SDF files for iCub
-versions 1 to 2.7, some tuned for Gazebo Classic [7]. iCub itself has no MuJoCo model;
+versions 1 to 2.10, some tuned for Gazebo Classic [7]. iCub itself has no MuJoCo model;
 ergocub-software ships ergoCub URDFs and a script that builds a MuJoCo model [10].
 
 | Variant | Height | Mass | DoF | Notes | Source |
@@ -72,7 +72,7 @@ ergocub-software ships ergoCub URDFs and a script that builds a MuJoCo model [10
 
 ## Cost and BOM
 
-IIT's catalogue gives undated indicative prices: €250,000 for a full iCub, €200,000 for an upper body
+IIT's catalogue gives undated indicative prices, the same on 2026-12-24: €250,000 for a full iCub, €200,000 for an upper body
 and €40,000 for a head [2]. No USD price or date is stated, so `cost` stays empty. There is no BOM.
 
 ## What is open
@@ -100,12 +100,12 @@ and €40,000 for a head [2]. No USD price or date is stated, so `cost` stays em
 ## Sources
 
 1. [IIT: Technical specifications of the iCub platform, Rev 2.5 (2019)](https://www.iit.it/documents/175012/528824/Technical-specs_iCub_robot_Rev_2.3_05082019+%282%29.pdf/56ccea3f-af0d-8ecf-f1f5-a387d2223a45), accessed 2026-11-18
-2. [iCub product catalogue (IIT)](https://icub.iit.it/products/product-catalog), accessed 2026-11-18
+2. [iCub product catalogue (IIT)](https://icub.iit.it/products/product-catalog), accessed 2026-12-24
 3. [Metta et al. (2008): The iCub humanoid robot, an open platform for research in embodied cognition](https://www.robotcub.org/misc/papers/08_Metta_Sandini_Vernon_etal.pdf), accessed 2026-11-18
 4. [icub-main repository](https://github.com/robotology/icub-main), accessed 2026-11-18
 5. [YARP repository](https://github.com/robotology/yarp), accessed 2026-11-18
 6. [yarp-devices-ros2 repository](https://github.com/robotology/yarp-devices-ros2), accessed 2026-11-18
-7. [icub-models repository](https://github.com/robotology/icub-models), accessed 2026-11-18
+7. [icub-models repository](https://github.com/robotology/icub-models), accessed 2026-12-24
 8. [cad-mechanics-public (IIT public CAD subset)](https://github.com/mesh-iit/cad-mechanics-public), accessed 2026-11-18
 9. [Dafarra et al.: iCub3 Avatar System](https://arxiv.org/abs/2203.06972), accessed 2026-11-18
 10. [ergocub-software repository](https://github.com/icub-tech-iit/ergocub-software), accessed 2026-11-18

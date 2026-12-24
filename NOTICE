@@ -52,29 +52,37 @@ fewer triangles, other colours and a pose of our own. Beside each stands
 These pictures and 3D models are made from open 3D models with terms of
 their own. Their entries there name the maker and the source.
 
+- Apache-2.0 AND CC-BY-4.0: robots/upkie, line-up/upkie
+- BSD: robots/mini-cheetah, line-up/mini-cheetah
 - BSD-2-Clause: robots/robotiq-2f-85, line-up/robotiq-2f-85
 - BSD-3-Clause: robots/aloha, robots/anymal, robots/baxter,
   robots/boston-dynamics-spot, robots/clearpath-robots,
-  robots/interbotix-x-series-arms, robots/kinova-gen3, robots/kuka-lbr-iiwa,
-  robots/locobot, robots/pr2, robots/ufactory-xarm, robots/unitree-a1,
-  robots/unitree-g1, robots/unitree-go2, robots/unitree-h1,
-  robots/universal-robots, line-up/aloha, line-up/anymal, line-up/baxter,
+  robots/interbotix-x-series-arms, robots/kayra, robots/kinova-gen3,
+  robots/kuka-lbr-iiwa, robots/locobot, robots/odri-solo, robots/pr2,
+  robots/ufactory-xarm, robots/unitree-a1, robots/unitree-g1,
+  robots/unitree-go2, robots/unitree-h1, robots/universal-robots,
+  line-up/aloha, line-up/anymal, line-up/baxter,
   line-up/boston-dynamics-spot, line-up/clearpath-robots,
-  line-up/interbotix-x-series-arms, line-up/kinova-gen3,
-  line-up/kuka-lbr-iiwa, line-up/locobot, line-up/pr2,
+  line-up/interbotix-x-series-arms, line-up/kayra, line-up/kinova-gen3,
+  line-up/kuka-lbr-iiwa, line-up/locobot, line-up/odri-solo, line-up/pr2,
   line-up/ufactory-xarm, line-up/unitree-a1, line-up/unitree-g1,
   line-up/unitree-go2, line-up/unitree-h1, line-up/universal-robots,
   3d/interbotix-x-series-arms, 3d/unitree-g1, 3d/unitree-go2
 - CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
+- CC-BY-NC-4.0: robots/inmoov, line-up/inmoov
 - CC-BY-NC-SA: robots/reachy-mini, line-up/reachy-mini
-- CC-BY-NC-SA-4.0: robots/microban, robots/nori-a3, line-up/microban,
+- CC-BY-NC-SA-4.0: robots/fetch, robots/microban, robots/nanosaur,
+  robots/nori-a3, line-up/fetch, line-up/microban, line-up/nanosaur,
   line-up/nori-a3
 - CC-BY-NC-SA-4.0 AND Apache-2.0: robots/moss, line-up/moss
-- CC-BY-SA-4.0: robots/berkeley-humanoid-lite, robots/poppy-humanoid,
-  line-up/berkeley-humanoid-lite, line-up/poppy-humanoid
-- CERN-OHL-P-2.0: robots/robonine-parallel-gripper,
-  line-up/robonine-parallel-gripper
+- CC-BY-SA-4.0: robots/berkeley-humanoid-lite, robots/icub,
+  robots/poppy-humanoid, line-up/berkeley-humanoid-lite, line-up/icub,
+  line-up/poppy-humanoid
+- CERN-OHL-P-2.0: robots/openamrobot, robots/robonine-parallel-gripper,
+  line-up/openamrobot, line-up/robonine-parallel-gripper
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
+- GPL-3.0: robots/electronbot, robots/fourier-gr-1, line-up/electronbot,
+  line-up/fourier-gr-1
 - GPL-3.0 with added terms that forbid commercial use: robots/aharobot,
   line-up/aharobot
 - MIT: robots/agilex-piper, robots/allegro-hand, robots/bcn3d-moveo,

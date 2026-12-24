@@ -402,6 +402,7 @@ PC.
 | 2026-12-24 | A robot printed at home has its maker's colours when the maker's photos show them clearly, and the wiki's orange when they do not |
 | 2026-12-24 | A picture laid on a mesh is drawn as it is, at most 1024 pixels wide, and `tint` in `models.yaml` changes its colour. In a 3D model for a page such a mesh still has one plain colour |
 | 2026-12-24 | A model that leaves out parts of the robot may be drawn when the line under the picture names them (`shows`), as for XLeRobot-Pro and MOSS |
+| 2026-12-24 | Haller has no picture: its mobile base is not built, the model of it is boxes and cylinders, and its build guide says that photos are still to come |
 
 ## 10. Checks
 
@@ -493,7 +494,7 @@ with a bare frame and other wheels. The model of kuka-youbot has plain spheres f
 AgileX's, and it shows a later version with other arms.
 
 The models of agibot-x1 and kayra have only the legs. AgiBot also publishes the CAD of the whole robot, but without a licence, so agibot-x1 has the maker's
-picture; kayra probably needs it too. The models of agility-digit are of Digit 3, all white: one has a head and hands that are not Digit's, the others have no licence. The meshes of NAO and Pepper are CC BY-NC-ND,
+picture; of kayra no photo of the whole robot was found, so its picture shows the legs and says so. The models of agility-digit are of Digit 3, all white: one has a head and hands that are not Digit's, the others have no licence. The meshes of NAO and Pepper are CC BY-NC-ND,
 which allows no pictures made from them.
 
 ## Appendix C: the pictures of the mockup
@@ -510,7 +511,7 @@ in `window.LINE` of `shared/data.js`.
 | unitree-g1 | a copy of the Menagerie's model | make it again from the Menagerie |
 | unitree-go2 | the older Go1, all in one grey | make it again from the Go2's own model |
 | robonine-parallel-gripper | a community version with long fingers, for lifting glass slides | make it again from `models/` in [its repository](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) |
-| lekiwi, xlerobot, turtlebot3, crazyflie, stack-chan, openbot, upkie | drawn from plain shapes; the first two carry the SO-101's real arm | take them as `drawn`, and replace each by a render of its model in W10 |
+| lekiwi, xlerobot, turtlebot3, crazyflie, stack-chan, openbot, upkie | drawn from plain shapes; the first two carried the SO-101's real arm | replaced by a render of the model on 2026-12-24, but for stack-chan and openbot |
 | servo | the STS3215 out of the SO-101's folder, Apache-2.0 | take it as `components/feetech-sts3215-12v` |
 | lidar, board, meter, printer | drawn from plain shapes, no real product | take them as `drawn`, for the sections |
 | 20 components in `product-pictures/img/` | makers' and shops' pictures, made alike; `credits.yaml` beside them says where each is from | take them with their entries. Replace `towerpro-sg90`, which has its maker's name across it, and `raspberry-pi-5-8gb`, which is small |

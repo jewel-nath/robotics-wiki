@@ -11,7 +11,7 @@ openness: partial
 maker: Botshare Ltd (Cyprus and Berlin)
 year:
 license: {hardware: CERN-OHL-P-2.0, software: MIT, docs: CC-BY-4.0}
-links: {repo: "https://github.com/openAMRobot/openamr-upperbody-sw", docs: "https://docs.openamrobot.ai", cad: "https://github.com/openAMRobot/openamr-platform-hw", paper: , site: "https://botshare.ai/openamrobot"}
+links: {repo: "https://github.com/openAMRobot/openamr-upperbody-sw", docs: "https://docs.openamrobot.ai", cad: "https://github.com/openAMRobot/openamr-platform-hw", paper: , site: "https://botshare.ai/openamrobot", shop: "https://botshare.ai/openamrobot"}
 specs: {arms: 2, dof: 17, payload_kg: , reach_mm: , mass_kg: , size_mm: "781 x 582 x 1700", speed_mps: , runtime_h: }
 stack: {actuators: [zltech-zllg, zltech-zlac8015d, "planned: 2 ZLTECH ZLLG80ASM250-L-B hub motors with holding brakes on one ZLAC8015D V4.2 driver, a DOLD Hexalift V4 lifting column and two OpenArm 2.0 arms; older base: 2 ZD 60 W gearmotors"], mcu: "STM32H723 on a Nucleo-144 (planned); Teensy 4.0 on the older base", compute: [raspberry-pi, nvidia-jetson-orin, "Jetson Orin NX (planned); Raspberry Pi 5, 8 GB, on the older base"], sensors: [slamtec-rplidar, orbbec-gemini-330, stereolabs-zed, "Slamtec RPLIDAR S3", "Orbbec Gemini 336L front depth camera", "ZED Mini head camera", "4 x MaxBotix MB7060 ultrasonic", "2 x Benewake TF-Luna", "TDK ICM-42688-P IMU"], sim_models: ["URDF of base, lift and both arms, run in Gazebo (openamr-upperbody-sw)", "URDF of the 2.0 base (openamr-platform-sw)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
@@ -81,15 +81,15 @@ while the electronics stay on [3][5].
 
 ## Cost and BOM
 
-List prices in euros, without VAT, as summarised from the shop page on 2026-11-05; check them there
-[7]. Early orders cost up to 30% less, until 1 January 2027. First dispatch is planned for April
-2027.
+List prices in euros, without VAT, read on the shop page on 2026-12-24 [7]. They went up on 6 December
+2026, and the page says that they follow the price of NVIDIA's computers. Orders paid by 31 December 2026 cost 20% less.
+Delivery is planned from April 2027, for some assembled robots from the end of January.
 
 | Package | DIY kit | Assembled |
 |---|---|---|
-| Base only | €5,500 | €7,000 |
-| Base, lift, arm stand and wiring, no arms | €7,415 | €8,560 |
-| The same with two arms, grippers and head camera | €14,600 | €16,600 |
+| Base only | €6,000 | €7,500 |
+| Base, lift, arm stand and wiring, no arms | €7,915 | €9,060 |
+| The same with two arms, grippers and head camera | €15,100 | €17,100 |
 
 The battery, wireless charger and delivery are extra [7]. The lift with its stand, wiring and 15
 hours of support adds €1,560 to €1,915 (computed from [7]). The published BOM has no prices [3].
@@ -140,5 +140,5 @@ hours of support adds €1,560 to €1,915 (computed from [7]). The published BO
 4. [openamr-platform-sw: model of the 2.0 base, commit 4926f40](https://github.com/openAMRobot/openamr-platform-sw), accessed 2026-11-05
 5. [OpenAMRobot docs site and roadmap, snapshot of 2026-11-02](https://docs.openamrobot.ai), accessed 2026-11-05
 6. [OpenAMRobot release discussion](https://github.com/orgs/openAMRobot/discussions/27), accessed 2026-11-05
-7. [Botshare shop page for OpenAMRobot](https://botshare.ai/openamrobot), accessed 2026-11-05
+7. [Botshare shop page for OpenAMRobot](https://botshare.ai/openamrobot), accessed 2026-12-24
 8. [openamr-platform-hw: changelog and 2.0 revision 23, commit 0038149](https://github.com/openAMRobot/openamr-platform-hw/blob/main/CHANGELOG.md), accessed 2026-12-23

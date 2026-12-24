@@ -17,6 +17,7 @@ LICENCE_WORDS = {
     "BSD-3-Clause": ["redistribution and use in source and binary forms", "neither the name"],
     "CC-BY-4.0": ["attribution 4.0"],
     "CC-BY-SA-4.0": ["attribution-sharealike 4.0"],
+    "CC-BY-NC-4.0": ["attribution-noncommercial (cc by-nc) 4.0"],
     "CC-BY-NC-SA-4.0": ["attribution-noncommercial-sharealike 4.0"],
     "CC-BY-NC-SA": ["creative commons by-sa-nc"],  # Pollen Robotics names no version
     "CERN-OHL-P-2.0": ["cern open hardware licence version 2", "permissive"],
@@ -27,7 +28,11 @@ LICENCE_WORDS = {
 }
 
 # what a ROS package.xml says when the repository has no text of the licence
-PACKAGE_WORDS = {"Apache-2.0": ["<license>apache 2.0</license>"]}
+PACKAGE_WORDS = {
+    "Apache-2.0": ["<license>apache 2.0</license>"],
+    "BSD": ["<license>bsd</license>"],  # it does not say which BSD licence
+    "CC-BY-NC-SA-4.0": ["<license>creativecommons-attribution-noncommercial-sharealike-4.0-international</license>"],
+}
 
 
 def git(folder: Path, *words: str) -> str:

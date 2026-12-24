@@ -137,5 +137,10 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **A repository without the text of its licence** may name it in its `package.xml`. Write that file as `licence_file`. The script knows the words of
   Apache-2.0 there (`PACKAGE_WORDS`); add those of another licence after you have read it.
 
+- **A model may be built in another unit,** as Kayra's is in tenths of a metre: its line in the list of sizes shows a robot of 3 m. Give `scale: 0.1`.
+- **A whole assembly of 200 MB** takes about 80 seconds to load and one to three minutes to photograph, with `tolerance: 0.3`. It may stay in its `.zip`.
+- **A repository often has several models of one robot.** Look at all: most of iCub's have no eyes, and that in `iCub_creo2urdf` has eyes and fingers.
+- **A PLY, an STL written as text, a box without a size** and a xacro called `.urdf.xml` are read too. MuJoCo alone refuses them.
+
 Not handled yet: pictures in the `.mtl` file of an OBJ that a URDF names, and pictures on the 3D model of a page: `make_3d.py` gives such a mesh the
 colour that is seen most in its picture.

@@ -11,6 +11,7 @@ import re
 import shutil
 import sys
 import tempfile
+import zipfile
 from copy import deepcopy
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -96,7 +97,9 @@ def load(model: dict, file: Path) -> dict[Look, Surface]:
 
 def load_robot(model: dict, file: Path) -> Robot:
     compiled, data = (None, None) if model["format"] == "step" else posed(model, file)
-    parts = list(step_parts(file) if compiled is None else mujoco_parts(model, compiled, data))
+    parts = list(step_parts(file, model.get("tolerance", 0.05)) if compiled is None else mujoco_parts(model, compiled, data))
+    if scale := model.get("scale"):
+        parts = [part._replace(points=part.points * scale, shift=part.shift * scale) for part in parts]
     leave_out, colours, split, cut = model.get("leave_out", []), model.get("colours", {}), model.get("split", []), model.get("cut", {})
     parts = [piece for part in parts for piece in (pieces(part) if any(fits(pattern, part) for pattern in split) else [part])]
     whole = parts
@@ -215,7 +218,7 @@ def compile_model(model: dict, file: Path) -> mujoco.MjModel:
             spec = mujoco.MjSpec.from_string(file.read_text(encoding="utf-8"))
             spec.modelfiledir = str(file.parent)
         mend_mesh_paths(spec, file)
-        lighten_heavy_meshes(spec, file.parent, Path(scratch))
+        make_meshes_readable(spec, file.parent, Path(scratch))
         lay_pictures(spec)
         for mesh in spec.meshes:
             if "/dae-" in mesh.file:  # one colour of a mesh is often an open surface, which has no volume
@@ -303,7 +306,9 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
             raise RuntimeError(f"no folder for the package {name}: name it in `packages`")
         return folder.as_posix()
 
-    text = expanded(file, folder_of, model, scratch) if file.suffix == ".xacro" else file.read_text(encoding="utf-8", errors="replace")
+    text = file.read_text(encoding="utf-8", errors="replace")
+    if file.suffix == ".xacro" or "<xacro:" in text:  # some call it .urdf.xml
+        text = expanded(file, folder_of, model, scratch)
     text = re.sub(r"package://([^/\"]+)/", lambda match: folder_of(match[1]) + "/", text)
     text = re.sub(r'filename="(?:file://)?([^"]+)"', lambda match: f'filename="{file_beside(file, match[1], top)}"', text)
     # strippath: keep the folders. The rest lets a model load whose masses are missing or odd
@@ -312,7 +317,7 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
     if 0 not in model.get("groups", [1, 2]):  # collision shapes are not drawn, and their files are often of a kind that MuJoCo cannot read
         text = re.sub(r"<collision\b[^>]*/>|<collision\b.*?</collision>", "", text, flags=re.S)
     text = re.sub(r"<robot\b[^>]*>", lambda match: f"{match[0]}<mujoco><compiler {settings}/></mujoco>", text, count=1)
-    text = without_repeats(text)
+    text = without_oddities(text)
     if re.search(r'\.dae"', text, re.I):
         text = with_dae_as_stl(text, scratch)
     copy = scratch / "robot.urdf"
@@ -320,13 +325,14 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
     return copy
 
 
-def without_repeats(text: str) -> str:
-    """A joint may name its limit twice. ROS takes the first one, MuJoCo refuses the file."""
+def without_oddities(text: str) -> str:
+    """ROS takes the first of two limits of a joint, and draws nothing for a box without a size. MuJoCo refuses a file with either."""
     robot = ElementTree.fromstring(text)
-    repeats = [(joint, each) for joint in robot.iter("joint") for each in joint if joint.find(each.tag) is not each]
-    for joint, each in repeats:
-        joint.remove(each)
-    return ElementTree.tostring(robot, encoding="unicode") if repeats else text
+    odd = [(joint, each) for joint in robot.iter("joint") for each in joint if joint.find(each.tag) is not each]
+    odd += [(link, shape) for link in robot.iter("link") for shape in link if (box := shape.find("geometry/box")) is not None and not any(map(float, box.get("size", "1").split()))]
+    for parent, each in odd:
+        parent.remove(each)
+    return ElementTree.tostring(robot, encoding="unicode") if odd else text
 
 
 def with_dae_as_stl(text: str, scratch: Path) -> str:
@@ -471,16 +477,26 @@ def mend_mesh_paths(spec: mujoco.MjSpec, file: Path) -> None:
             mesh.file = file_beside(file, path.as_posix(), top_of(file))
 
 
-def lighten_heavy_meshes(spec: mujoco.MjSpec, folder: Path, scratch: Path) -> None:
+def make_meshes_readable(spec: mujoco.MjSpec, folder: Path, scratch: Path) -> None:
+    """MuJoCo reads no PLY, no STL written as text, and none with too many triangles: each of them becomes an STL that it reads."""
     for number, mesh in enumerate(spec.meshes):
         file = Path(folder, spec.meshdir or "", mesh.file)
-        if not mesh.file or file.suffix.lower() != ".stl" or not file.is_file() or file.stat().st_size <= 84 + 50 * MOST_STL_TRIANGLES:
+        if not mesh.file or not file.is_file() or not (file.suffix.lower() == ".ply" or file.suffix.lower() == ".stl" and refused(file)):
             continue
         # trimesh joins the vertices of an STL as it loads it: without that the part tears
-        light = trimesh.load_mesh(file).simplify_quadric_decimation(face_count=MOST_STL_TRIANGLES * 3 // 4)
+        light = trimesh.load_mesh(file)
+        if len(light.faces) > MOST_STL_TRIANGLES:
+            light = light.simplify_quadric_decimation(face_count=MOST_STL_TRIANGLES * 3 // 4)
         light.export(scratch / f"light-{number}.stl")
         mesh.name = mesh.name or file.stem
         mesh.file = (scratch / f"light-{number}.stl").as_posix()
+
+
+def refused(stl: Path) -> bool:
+    """An STL has 84 bytes, of which the last four say how many triangles follow, and 50 for each of them. One written as text does not fit that."""
+    with stl.open("rb") as start:
+        count = int.from_bytes(start.read(84)[80:], "little")
+    return count > MOST_STL_TRIANGLES or stl.stat().st_size < 84 + 50 * count
 
 
 def posed(model: dict, file: Path) -> tuple[mujoco.MjModel, mujoco.MjData]:
@@ -581,12 +597,18 @@ def plain_shape(kind: int, size: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 # ---- CAD ----
 
 
-def step_parts(file: Path) -> Iterator[Part]:
+def step_parts(file: Path, tolerance: float) -> Iterator[Part]:
     import cascadio
 
     with tempfile.TemporaryDirectory() as scratch:
+        if file.suffix == ".zip":  # a large assembly often lies zipped in its repository
+            with zipfile.ZipFile(file) as packed:
+                inside = [name for name in packed.namelist() if name.lower().endswith((".step", ".stp"))]
+                if len(inside) != 1:
+                    raise RuntimeError(f"{file.name} holds {len(inside)} STEP files, not one")
+                file = Path(packed.extract(inside[0], scratch))
         glb = Path(scratch) / "robot.glb"
-        cascadio.step_to_glb(str(file), str(glb), 0.05, 0.3)  # 0.05 mm and 0.3 rad off the true surface
+        cascadio.step_to_glb(str(file), str(glb), tolerance, 0.3)  # so many mm and 0.3 rad off the true surface
         scene = trimesh.load_scene(glb)
     for node in scene.graph.nodes_geometry:
         place, name = scene.graph[node]

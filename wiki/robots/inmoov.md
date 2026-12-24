@@ -10,7 +10,7 @@ openness: partial
 maker: Gaël Langevin
 year: 2012
 license: {hardware: CC-BY-NC-3.0, software: Apache-2.0, docs: }
-links: {repo: "https://github.com/MyRobotLab/InMoov2", docs: "https://inmoov.fr/default-hardware-map/", cad: "https://inmoov.fr/inmoov-stl-parts-viewer/", paper: , site: "https://inmoov.fr"}
+links: {repo: "https://github.com/MyRobotLab/InMoov2", docs: "https://inmoov.fr/default-hardware-map/", cad: "https://inmoov.fr/inmoov-stl-parts-viewer/", paper: , site: "https://inmoov.fr", shop: "https://inmoov.fr/shop/"}
 specs: {arms: 2, dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: [pwm-servo, "hobby servos: HK15298B (fingers, jaw, neck), MG996R (wrists), Hitec HS-805BB (shoulders, arms, head, stomach), DS929HV (eyes)"], mcu: [arduino-mega-2560, "2 x Arduino Mega with Nervo servo boards"], compute: "PC running MyRobotLab; the maker's current build uses an Intel NUC (8th-gen i7)", sensors: [luxonis-oak-d, "Kinect 360 or OAK-D-Lite depth camera", "webcam in the head", "PIR sensor", "2 x HC-SR04 ultrasonic sensors", "finger pressure sensors"], sim_models: ["InMoov2 simulator in MyRobotLab (WebXR)", "URDF/xacro with ros2_control and Gazebo (community inmoov_urdf, ROS 2 Jazzy)"], ros2: community}
 cost: {type: , usd: , as_of: , source: }
@@ -68,7 +68,8 @@ description with ros2_control and Gazebo [6].
 
 The 2016 BOM prices main items in euros, such as €180 for ten hand servos, and warns that prices
 may be outdated [2]. Make wrote in June 2015 that it could be built for under $1,000, depending on
-sourcing [7]. Neither is a dated USD total, so `cost` stays empty.
+sourcing [7]. Neither is a dated USD total, so `cost` stays empty. The maker's shop
+has no kit of the whole robot, only parts of it, such as Nervo boards and a right hand [8].
 
 ## Building it
 
@@ -111,3 +112,4 @@ HK15338 [2].
 5. [InMoov2 service for MyRobotLab](https://github.com/MyRobotLab/InMoov2), accessed 2026-11-18
 6. [Sentience Robotics inmoov_urdf (community ROS 2 description)](https://github.com/Sentience-Robotics/inmoov_urdf), accessed 2026-11-18
 7. [Make: InMoov, the life-size humanoid robot you can print at home (2015)](https://makezine.com/2015/06/19/in-our-image/), accessed 2026-11-18
+8. [InMoov shop](https://inmoov.fr/shop/), accessed 2026-12-24

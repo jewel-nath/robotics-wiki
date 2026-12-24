@@ -24,7 +24,7 @@ search and a slider that shows which robots you can build for your money.
 | [Lab Tools](wiki/lab-tools/README.md) | 40 tools, 92 models | what stays on the bench: tools to measure, solder, wire, print and test, a cheap and a better one of each with today's price, and sets that say what a job needs |
 | [Software](wiki/software/README.md) | 83 pages | tools and libraries: CAD, circuit board and slicing programs, simulators, ROS 2 packages, perception, navigation, manipulation and firmware |
 | [Robot Learning](wiki/robot-learning/README.md) | 36 pages | policies, models, datasets, frameworks and benchmarks |
-| [Education](wiki/education/README.md) | 5 courses in nine stages | how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage; and four ways through it, for a pupil, a programmer, an engineer and somebody who builds with an AI agent |
+| [Education](wiki/education/README.md) | 54 courses in nine stages | how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage; and four ways through it, for a pupil, a programmer, an engineer and somebody who builds with an AI agent |
 | [Concepts](wiki/concepts/README.md) | 1 concept | how things work, with formula, example and a calculator for your own numbers: torque of a drive motor |
 | [Papers](wiki/papers/README.md) | 3 papers | ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used |
 | [Applications](wiki/applications/README.md) | 9 areas | problems, products, gaps and project ideas, from farming to schools |

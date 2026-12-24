@@ -7,13 +7,13 @@
   take:
     - {stage: electronics, how: "start here: one board, one sensor, one small motor"}
     - {stage: computer, how: "just enough Python to change your own program; Linux can wait"}
-    - {stage: mechanics, how: "draw and print the parts that your robot needs"}
+    - {stage: mechanics, how: "draw the parts that your robot needs; paper tests them before you find a printer"}
     - {stage: motion, how: "make a wheel keep its speed"}
     - {stage: arms, how: "build a small arm from printed parts"}
-    - {stage: robot-learning, how: "show the arm a task by hand; it needs no formulas"}
+    - {stage: robot-learning, how: "show the arm a task by hand; it needs no formulas, but a graphics card for some hours"}
   skip:
     robot-software: come back when one board is no longer enough
-    simulation: you have the real robot on the table
+    simulation: the stages that you take begin with small simulated builds already
     driving: it needs ROS 2; a robot that follows a line does not
 
 - id: programmer
@@ -36,11 +36,11 @@
   about: You can build the machine. What you lack is the software that makes it a robot
   take:
     - {stage: computer, how: "start here: Linux, Git and Python, because every later stage uses them"}
+    - {stage: electronics, how: "if your trade is mechanics; the next stage needs a motor that turns"}
+    - {stage: mechanics, how: "if your trade is electronics"}
     - {stage: motion, how: "you know the theory; now write the loop on a microcontroller"}
     - {stage: robot-software, how: "ROS 2, and a model of your own machine"}
     - {stage: simulation, how: "load your CAD and find the mistakes before the workshop does"}
-    - {stage: electronics, how: "if your trade is mechanics"}
-    - {stage: mechanics, how: "if your trade is electronics"}
     - {stage: driving, how: "if it shall drive"}
     - {stage: arms, how: "if it shall grasp"}
   skip:

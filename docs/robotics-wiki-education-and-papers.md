@@ -295,6 +295,17 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E2, the bar: a group is a button and no link.** A click used to open the list of a section at once; now it opens the panel, and the section is one click further. In return touch, mouse and keyboard do the same. Five groups fit down to 960 px, so tablets held sideways get the bar in place of the menu |
 | 2026-12-25 | **E2, Connections (MCP) stands under Build with AI,** which section 3 forgot. It left the front page, where Education, Concepts and Papers came in, so that page has three rows of sections as before. On a phone they are rows with a small picture |
 | 2026-12-25 | **E2, the test with an AI agent may grow to forty questions,** because each step of this plan adds two |
+| 2026-12-25 | **E3, 54 rows and not 60.** Each course was opened at its source. Of the 61 that waited, those that teach what a better one teaches stay out, with the reason in `sources/candidates/education.yaml` |
+| 2026-12-25 | **E3, the best pick of a stage can be begun without money.** Seven of the nine need no robot and nothing to buy, the videos on Arduino can largely be followed in the simulator Wokwi, and the course on driving comes in simulation first |
+| 2026-12-25 | **E3, Duckietown stays out,** though section 7 names it: its repository still builds on ROS Noetic, which is ROS 1 |
+| 2026-12-25 | **E3, two stages have a longer name:** Computer and Python, and Robot Software with ROS 2. A beginner looks for these words, and so does the search |
+| 2026-12-25 | **E3, zero2robot is the first pick of Robots That Learn,** because it trains a first policy in minutes on an ordinary laptop, without a robot, and shows every line. It is from July 2026 and has few users, and its row says so. We read three chapters and did not run its code |
+| 2026-12-25 | **E3, the ramp is the build of Simulation,** because its result can be checked with the wiki's own calculator. It was run in MuJoCo, and the trap on that page is one that we met |
+| 2026-12-25 | **E3, an engineer takes Electronics before Motion.** The loop needs a motor that turns |
+| 2026-12-25 | **E3, the page Education begins with two links that work at once,** one to write Python and one to turn a servo, before the nine stages. From the front page of a phone it is three taps and one more to the first course |
+| 2026-12-25 | **E3, the search leaves out small words such as how, do and with,** so that a whole question finds what its telling words find. A stage is called Learn and its name there |
+| 2026-12-25 | **E3, competitions are marked paid without a sum.** Their pages name fees or costs, or nothing at all, but no figure that we could read |
+| 2026-12-25 | **E3, LeRobot's own guide is the first pick for robots that learn,** and zero2robot the second. zero2robot is six months old, few people use it, and nobody ran it here, so the page says to run it apart from private files |
 
 ## 11. What waits for the owner
 

@@ -33,7 +33,7 @@ Learn first how one joint holds its angle (the stage Motion), and a little Pytho
 - **Then, or instead: [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)** by Kevin Lynch and Frank Park, Northwestern. The kinematics, dynamics, planning and control of arms, as a free book with videos, code and a simulator. Take it when you want to compute an arm yourself, and to look things up later. *Book; advanced; free, certificate paid; a simulated robot; about 120 hours; from 2019.* The hours are those of the six courses on Coursera that follow the book; their marked exercises cost money.
 - **Then, or instead: [Robotic Manipulation](https://manipulation.csail.mit.edu/)** by Russ Tedrake, MIT. How an arm sees a thing, finds a grasp, plans the way and moves, as a free online text that you can run. Take it when your arm moves already, and it shall find and grasp things that lie anywhere. *Course; advanced; free; a simulated robot; from 2026.*
 
-[2 more for this stage](courses/README.md#arms) in the list of courses.
+[5 more for this stage](courses/README.md#arms) in the list of courses.
 <!-- index:end -->
 
 ## Build this

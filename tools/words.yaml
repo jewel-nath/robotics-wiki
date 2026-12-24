@@ -291,11 +291,11 @@ uses:  # `use_cases` of a robot: what it is used for, as its sources show
   reinforcement-learning: {name: Reinforcement Learning, about: "learns by trial, mostly in simulation"}
 
 stages:  # the path of wiki/education/: `stage` of a course, and the file name of a stage's page. In the order of the path; `about` is what somebody can do afterwards
-  computer: {name: Computer, about: "run and change a robot's program, with Linux, Git, Python and a little C++"}
+  computer: {name: Computer and Python, about: "run and change a robot's program, with Linux, Git, Python and a little C++"}
   electronics: {name: Electronics, about: "read a sensor and drive a small motor from a microcontroller"}
   mechanics: {name: Mechanics, about: "design a part, print it, and it fits"}
   motion: {name: Motion, about: "hold the speed of a wheel and the angle of a joint"}
-  robot-software: {name: Robot Software, about: "start a robot in ROS 2 and see it in a viewer"}
+  robot-software: {name: Robot Software with ROS 2, about: "start a robot in ROS 2 and see it in a viewer"}
   simulation: {name: Simulation, about: "test a robot before it is built"}
   driving: {name: Driving, about: "send a robot from room to room"}
   arms: {name: Arms, about: "pick a thing up and put it down where you want it"}

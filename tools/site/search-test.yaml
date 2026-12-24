@@ -90,3 +90,12 @@
 - {ask: collect demonstrations without a robot, pages: [wiki/papers/data-collection.md, wiki/papers/data-collection.md#umi, wiki/robots/umi-gripper.md]}
 - {ask: papers, pages: [wiki/papers/README.md]}
 - {ask: motor torque calculator, pages: [wiki/concepts/size-a-drive-motor.md]}
+- {ask: learn ros 2, pages: [wiki/education/robot-software.md, "wiki/education/courses/README.md#ros2-tutorials"]}
+- {ask: python for beginners, pages: [wiki/education/computer.md, "wiki/education/courses/README.md#futurecoder", "wiki/education/courses/README.md#cs50p"]}
+- {ask: how do I start with robotics, pages: [wiki/education/README.md, wiki/education/computer.md]}
+- {ask: learn electronics, pages: [wiki/education/electronics.md]}
+- {ask: learn soldering, pages: [wiki/education/electronics.md, "wiki/education/courses/README.md#adafruit-soldering", wiki/lab-tools/soldering/soldering-station.md, wiki/lab-tools/sets/first-soldering-bench/README.md]}
+- {ask: pid tuning, pages: [wiki/education/motion.md, "wiki/education/courses/README.md#wpilib-tuning", "wiki/education/courses/README.md#understanding-pid"]}
+- {ask: reinforcement learning course, pages: ["wiki/education/courses/README.md#hf-deep-rl", "wiki/education/courses/README.md#cs224r", wiki/education/robot-learning.md]}
+- {ask: robot competition, pages: ["wiki/education/courses/README.md#robocup", "wiki/education/courses/README.md#world-robot-olympiad", "wiki/education/courses/README.md#first", "wiki/education/courses/README.md#roboracer", wiki/education/courses/README.md]}
+- {ask: learn cad, pages: [wiki/education/mechanics.md, "wiki/education/courses/README.md#freecad-first-part", "wiki/education/courses/README.md#frc-design"]}

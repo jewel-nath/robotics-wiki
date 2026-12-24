@@ -6,6 +6,8 @@ const CARD = 0.7; // a card in a list, such as a tool of the AI toolbox, counts 
 
 // ---- what fits ----
 
+const SMALL = new Set("a an and are can do does for how i in is it me my of on or the to what where which with".split(" ")); // they say nothing, unless nothing else is typed
+
 const flat = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const tight = (text) => flat(text).replaceAll(" ", "");
 /** A word without its plural: batteries, battery. */
@@ -48,7 +50,9 @@ function points(entry, word) {
 
 /** The pages that hold the most of the words, the best first. */
 export function find({ entries, related }, question) {
-  const words = flat(question).split(" ").filter(Boolean).map(one);
+  const typed = flat(question).split(" ").filter(Boolean);
+  const telling = typed.filter((word) => !SMALL.has(word));
+  const words = (telling.length ? telling : typed).map(one);
   const joined = words.join("");
   const each = words.map((word) => {
     const others = related[word] ?? [];

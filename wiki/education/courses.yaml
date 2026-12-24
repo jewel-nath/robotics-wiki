@@ -84,3 +84,836 @@
   url: "https://github.com/jhavl/dkt"
   checked: 2026-12-25
   note: Tested by its authors with Python 3.7 to 3.10. Two articles go with it, free at arXiv
+
+# ---- computer ----
+
+- id: futurecoder
+  name: futurecoder
+  by: Alex Hall and contributors
+  kind: interactive
+  stage: [computer]
+  level: beginner
+  teaches: Python from the very first line, in small steps that the page checks while you type
+  when: you have never programmed and want to begin this minute, in the browser
+  needs: []
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://futurecoder.io/"
+  checked: 2026-12-25
+  note: Works without an account. Open source, also in Spanish, French, Polish, Tamil and Chinese
+
+- id: ubuntu-command-line
+  name: The Linux command line for beginners
+  by: Canonical, the maker of Ubuntu
+  kind: tutorial
+  stage: [computer]
+  level: beginner
+  teaches: Open a terminal, move between folders, make, move and search files, and what sudo does
+  when: a robot's guide tells you to type commands and you do not know what they do
+  needs: []
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/"
+  checked: 2026-12-25
+  note: Needs Ubuntu or another Linux. An older copy on the same site says itself that this one replaces it
+
+- id: learn-git-branching
+  name: Learn Git Branching
+  by: Peter Cottle
+  kind: interactive
+  stage: [computer]
+  level: beginner
+  teaches: Commit, branch, merge and go back in Git, as a tree that changes with each command
+  when: you can use a terminal, and Git still feels like magic
+  needs: [terminal]
+  robot: none
+  price: free
+  year:
+  hours:
+  url: "https://learngitbranching.js.org/"
+  checked: 2026-12-25
+
+- id: cs50p
+  name: CS50's Introduction to Programming with Python
+  by: David J. Malan, Harvard
+  kind: course
+  stage: [computer]
+  level: beginner
+  teaches: Python in ten weeks of lectures and exercises, with tests, files, errors and a project of your own
+  when: you want a whole course with a teacher, and your exercises checked
+  needs: []
+  robot: none
+  price: free-paid-certificate
+  year: 2026
+  hours:
+  url: "https://cs50.harvard.edu/python/"
+  checked: 2026-12-25
+  note: Its own certificate is free, the verified one of edX costs money. Handing in exercises needs an account
+
+- id: missing-semester
+  name: The Missing Semester of Your CS Education
+  by: Anish, Jon and Jose, MIT
+  kind: course
+  stage: [computer]
+  level: intermediate
+  teaches: Shell, editor, debugging, Git, packages and work with coding agents, one lecture for each
+  when: you can program a little, and now want to be quick and safe with the tools around it
+  needs: [basic programming]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://missing.csail.mit.edu/"
+  checked: 2026-12-25
+
+- id: learncpp
+  name: Learn C++
+  by: learncpp.com
+  kind: tutorial
+  stage: [computer]
+  level: beginner
+  teaches: Modern C++ from the first program to classes, in short lessons with small tests
+  when: you want to change firmware or a fast ROS 2 node; Python comes first
+  needs: []
+  robot: none
+  price: free
+  year: 2025
+  hours:
+  url: "https://www.learncpp.com/"
+  checked: 2026-12-25
+
+# ---- electronics ----
+
+- id: mcwhorter-arduino
+  name: Arduino Tutorials
+  by: Paul McWhorter, toptechboy.com
+  kind: videos
+  stage: [electronics]
+  level: beginner
+  teaches: 68 lessons from the first LED over Ohm's law and sensors to servos and DC motors, with homework
+  when: you have never touched a wire and want somebody to show you each step
+  needs: []
+  robot: none
+  price: free
+  year: 2019
+  hours:
+  url: "https://toptechboy.com/arduino-lessons/"
+  checked: 2026-12-25
+  note: Made for an Arduino Uno R3 and a kit of parts. Much of it can be followed in the simulator Wokwi. Take the list called NEW
+
+- id: wokwi
+  name: Wokwi
+  by: Wokwi
+  kind: interactive
+  stage: [electronics]
+  level: beginner
+  teaches: Wire and program an ESP32 or Arduino with sensors, servos and displays in the browser, from ready examples
+  when: you have no parts yet, or want to know whether the fault is in the program or in the wires
+  needs: []
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.wokwi.com/"
+  checked: 2026-12-25
+  note: Free for personal use. Projects of the free plan are public. It has servos and stepper motors, but no DC motor
+
+- id: sparkfun-start
+  name: Where Do I Start?
+  by: SparkFun
+  kind: tutorial
+  stage: [electronics]
+  level: beginner
+  teaches: The way through SparkFun's short pages on circuits, Ohm's law, resistors, buses and measuring
+  when: you want to read about one thing at a time, and to look it up again
+  needs: []
+  robot: none
+  price: free
+  year:
+  hours:
+  url: "https://learn.sparkfun.com/tutorials/where-do-i-start"
+  checked: 2026-12-25
+  note: A shop's pages; the kits that they name are not needed
+
+- id: esp32-first-steps
+  name: Getting Started with the ESP32
+  by: Random Nerd Tutorials
+  kind: tutorial
+  stage: [electronics]
+  level: beginner
+  teaches: Choose an ESP32 board, know its pins, load a first program, then on to sensors and motors
+  when: you hold an ESP32 in your hand and want to see it blink
+  needs: []
+  robot: none
+  price: free
+  year:
+  hours:
+  url: "https://randomnerdtutorials.com/getting-started-with-esp32/"
+  checked: 2026-12-25
+  note: The pages are free, the e-books that they advertise cost money
+
+- id: adafruit-soldering
+  name: Adafruit Guide To Excellent Soldering
+  by: Bill Earl, Adafruit
+  kind: tutorial
+  stage: [electronics]
+  level: beginner
+  teaches: Good and bad solder joints in pictures, the tools, and how to repair a mistake
+  when: you solder for the first time, or your joints break
+  needs: []
+  robot: none
+  price: free
+  year: 2024
+  hours:
+  url: "https://learn.adafruit.com/adafruit-guide-excellent-soldering"
+  checked: 2026-12-25
+
+- id: falstad-circuit
+  name: Circuit Simulator Applet
+  by: Paul Falstad
+  kind: interactive
+  stage: [electronics]
+  level: beginner
+  teaches: See current and voltage move through a circuit, and change its parts while it runs
+  when: a formula does not tell you what the current does
+  needs: []
+  robot: none
+  price: free
+  year:
+  hours:
+  url: "https://www.falstad.com/circuit/"
+  checked: 2026-12-25
+
+- id: electric-circuits-book
+  name: Lessons In Electric Circuits
+  by: Tony R. Kuphaldt
+  kind: book
+  stage: [electronics]
+  level: beginner
+  teaches: Direct and alternating current, semiconductors, digital circuits and experiments, in six free volumes
+  when: you want to know why, and to look things up later
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year: 2023
+  hours:
+  url: "https://www.ibiblio.org/kuphaldt/electricCircuits/"
+  checked: 2026-12-25
+  note: Only volume I was touched in 2023, the others last in 2021. For small robots volumes I and III are enough
+
+- id: kicad-getting-started
+  name: Getting Started in KiCad
+  by: The KiCad project
+  kind: tutorial
+  stage: [electronics]
+  level: intermediate
+  teaches: From an empty schematic to a circuit board that a factory can make, with one small board as the example
+  when: your circuit works on the breadboard and shall become a board
+  needs: [a circuit of your own]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html"
+  checked: 2026-12-25
+  note: For KiCad 10; the page has a switch for older versions and ten other languages
+
+- id: world-robot-olympiad
+  name: World Robot Olympiad
+  by: World Robot Olympiad Association
+  kind: competition
+  stage: [electronics, mechanics]
+  level: beginner
+  teaches: Build and program a robot in a team for a task that changes each season, in four categories
+  when: you are 8 to 19 years old, have a team, and want a date to work for
+  needs: [a team]
+  robot: real
+  price: paid
+  year: 2026
+  hours:
+  url: "https://wro-association.org/"
+  checked: 2026-12-25
+  note: In over 95 countries. In Future Engineers up to 22 years. The country's organiser names the fee
+
+# ---- mechanics ----
+
+- id: freecad-first-part
+  name: "New to FreeCAD? Start HERE"
+  by: Deltahedra
+  kind: videos
+  stage: [mechanics]
+  level: beginner
+  teaches: One real part, the stem of a bicycle, from the first sketch to the finished solid in FreeCAD 1.1
+  when: you have never drawn in 3D and want a free program without limits
+  needs: []
+  robot: none
+  price: free
+  year: 2026
+  hours: 0.9
+  url: "https://www.youtube.com/watch?v=KmtqNaGPiiQ"
+  checked: 2026-12-25
+  note: One video of 56 minutes. It advertises a maker of parts, which you do not need
+
+- id: frc-design
+  name: FRC Design Learning Course
+  by: FRCDesign.org
+  kind: course
+  stage: [mechanics]
+  level: beginner
+  teaches: Onshape and the design of robots together, from a frame over gearboxes to an elevator, by exercises
+  when: you want to design whole mechanisms, not only single parts
+  needs: []
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://www.frcdesign.org/learning-course/"
+  checked: 2026-12-25
+  note: Made for the school teams of FIRST. Needs an account at Onshape, whose licence for learners is free
+
+- id: game-manual-0
+  name: Game Manual 0
+  by: Teams and helpers of the FIRST Tech Challenge
+  kind: book
+  stage: [mechanics, motion]
+  level: beginner
+  teaches: How small robots drive, lift and grip, with gears, belts, slides and 3D printing, and what goes wrong
+  when: you know what your robot shall do, and look for the mechanism that does it
+  needs: []
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://gm0.org/en/latest/"
+  checked: 2026-12-25
+  note: Parts and rules are those of one competition for schools; the mechanics hold for any robot
+
+- id: fundamentals-of-design
+  name: FUNdaMENTALS of Design
+  by: MIT, the course on medical device design
+  kind: book
+  stage: [mechanics]
+  level: intermediate
+  teaches: How to think out a machine, with screws, gears, structures and bearings, and spreadsheets to compute them
+  when: your part bends, wears or jams, and you want to compute it before you build the next one
+  needs: [school physics]
+  robot: none
+  price: free
+  year: 2023
+  hours:
+  url: "https://meddevdesign.mit.edu/fundamentals-downloads/"
+  checked: 2026-12-25
+  note: The date is that of the chapters; most spreadsheets are from 2020
+
+- id: printer-calibration
+  name: 3D Printer Calibration
+  by: Teaching Tech
+  kind: tutorial
+  stage: [mechanics]
+  level: beginner
+  teaches: Adjust a printer step by step, and make the test files for it in the browser
+  when: your printed parts do not have the size that you drew
+  needs: [a 3D printer]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://teachingtechyt.github.io/calibration.html"
+  checked: 2026-12-25
+
+- id: first
+  name: FIRST programs
+  by: FIRST
+  kind: competition
+  stage: [mechanics, motion]
+  level: beginner
+  teaches: Design, build and drive a robot with a team of pupils in one season
+  when: you are at school, and there is a team near you or a teacher who starts one
+  needs: [a team]
+  robot: real
+  price: paid
+  year: 2026
+  hours:
+  url: "https://www.firstinspires.org/programs"
+  checked: 2026-12-25
+  note: Three programs for ages 5 to 18. A team pays to take part; ask for the sum and for grants in your country
+
+# ---- motion ----
+
+- id: wpilib-tuning
+  name: Introduction to controls, with tuning exercises
+  by: WPILib, the FIRST Robotics Competition
+  kind: interactive
+  stage: [motion]
+  level: beginner
+  teaches: Hold the speed of a wheel and the angle of a turret by turning the gains of a simulated motor in the page
+  when: you want to feel what each gain does before you own a motor
+  needs: [school mathematics]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/index.html"
+  checked: 2026-12-25
+  note: Runs in the browser. Go to the pages that begin with Tuning. The site is moving, so the address may change
+
+- id: understanding-pid
+  name: Understanding PID Control
+  by: Brian Douglas, for MATLAB
+  kind: videos
+  stage: [motion]
+  level: beginner
+  teaches: What the three parts of a PID loop do, why the integral runs away, and why noise harms, in seven videos
+  when: you want pictures instead of proofs
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year: 2018
+  hours:
+  url: "https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y"
+  checked: 2026-12-25
+
+- id: beginners-pid
+  name: Improving the Beginner's PID
+  by: Brett Beauregard
+  kind: tutorial
+  stage: [motion]
+  level: intermediate
+  teaches: From a PID loop of ten lines to one that works on a real motor, one fault and its repair at a time
+  when: your own loop jumps, runs away or kicks when you change the target
+  needs: [Arduino or C]
+  robot: none
+  price: free
+  year: 2011
+  hours:
+  url: "http://brettbeauregard.com/blog/2011/04/improving-the-beginners-pid-introduction/"
+  checked: 2026-12-25
+  note: By the author of the PID library for Arduino. Old, and still the same mathematics
+
+- id: linear-algebra-3b1b
+  name: Essence of linear algebra
+  by: Grant Sanderson, 3Blue1Brown
+  kind: videos
+  stage: [motion, arms]
+  level: beginner
+  teaches: What vectors and matrices do to space, in moving pictures
+  when: frames and rotations come next, and matrices are only tables of numbers to you
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year: 2016
+  hours:
+  url: "https://www.3blue1brown.com/?topic=linear-algebra"
+  checked: 2026-12-25
+
+- id: controls-engineering-frc
+  name: Controls Engineering in the FIRST Robotics Competition
+  by: Tyler Veness
+  kind: book
+  stage: [motion]
+  level: advanced
+  teaches: From PID over models of motors and drives to state space and Kalman filters, for real robots
+  when: a tuned PID loop is no longer good enough
+  needs: [calculus, linear algebra, programming]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://github.com/calcmogul/controls-engineering-in-frc"
+  checked: 2026-12-25
+
+- id: kalman-bayesian-filters
+  name: Kalman and Bayesian Filters in Python
+  by: Roger R. Labbe
+  kind: interactive
+  stage: [motion, driving]
+  level: intermediate
+  teaches: Turn noisy sensors into one good guess, from a simple filter to the Kalman filter, in notebooks
+  when: you want to join wheels, IMU and lidar, and understand what the numbers mean
+  needs: [Python, a little probability]
+  robot: none
+  price: free
+  year: 2024
+  hours:
+  url: "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python"
+  checked: 2026-12-25
+
+- id: underactuated
+  name: Underactuated Robotics
+  by: Russ Tedrake, MIT
+  kind: course
+  stage: [motion]
+  level: advanced
+  teaches: Balance, walking, running and flight, as a free online text with code and lecture videos
+  when: your robot falls over unless it keeps moving
+  needs: [Python, linear algebra, differential equations]
+  robot: simulated
+  price: free
+  year: 2024
+  hours:
+  url: "https://underactuated.mit.edu/"
+  checked: 2026-12-25
+
+# ---- robot software ----
+
+- id: ros2-tutorials
+  name: ROS 2 tutorials
+  by: Open Robotics and the ROS community
+  kind: tutorial
+  stage: [robot-software]
+  level: intermediate
+  teaches: Nodes, topics, services, parameters, launch files and frames, first with a turtle on the screen
+  when: you begin with ROS 2; do the two beginner parts in their order
+  needs: [terminal, Python or C++]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.ros.org/en/jazzy/Tutorials.html"
+  checked: 2026-12-25
+  note: This address is for ROS 2 Jazzy. We read the same text in its repository, github.com/ros2/ros2_documentation
+
+- id: ros2-essentials
+  name: Robotics and ROS 2 Essentials
+  by: Henki Robotics and the University of Eastern Finland
+  kind: course
+  stage: [robot-software, driving]
+  level: intermediate
+  teaches: From the first topic to a map, odometry and a planner of your own, in five exercises with slides
+  when: you want one short course that ends with a robot that finds its way
+  needs: [Python, terminal]
+  robot: simulated
+  price: free
+  year: 2025
+  hours:
+  url: "https://github.com/henki-robotics/robotics_essentials_ros2"
+  checked: 2026-12-25
+  note: ROS 2 Humble in Docker, so nothing to install by hand. Written for Ubuntu 22.04
+
+- id: eth-programming-ros
+  name: Programming for Robotics, ROS
+  by: Robotic Systems Lab, ETH Zurich
+  kind: course
+  stage: [robot-software]
+  level: intermediate
+  teaches: ROS 2 in C++ in five days, with launch files, robot models, Gazebo, frames and a first controller
+  when: you write C++ and want the exercises of a university
+  needs: [C++, Python, Docker]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://rsl.ethz.ch/education-students/lectures/ros.html"
+  checked: 2026-12-25
+  note: The material of 2026 is one ZIP file on the page; the lectures themselves are not there
+
+- id: behavior-trees-book
+  name: "Behavior Trees in Robotics and AI: An Introduction"
+  by: Michele Colledanchise and Petter Ögren
+  kind: book
+  stage: [robot-software, driving]
+  level: intermediate
+  teaches: How to build what a robot does out of small parts that stay readable
+  when: your program is full of states and nobody understands it any more, or you change what Nav2 does
+  needs: [basic programming]
+  robot: none
+  price: free
+  year: 2022
+  hours:
+  url: "https://arxiv.org/abs/1709.00084"
+  checked: 2026-12-25
+
+- id: robocup
+  name: RoboCup
+  by: RoboCup Federation
+  kind: competition
+  stage: [robot-software, arms]
+  level: advanced
+  teaches: Football, rescue, work in a home and in industry, against teams from all over the world
+  when: you have a team at a university, or are a pupil up to 19 and take RoboCupJunior
+  needs: [a team]
+  robot: real
+  price: paid
+  year: 2026
+  hours:
+  url: "https://www.robocup.org/"
+  checked: 2026-12-25
+  note: It has leagues in simulation too, which need no robot. We could not read a fee; robots and travel cost money
+
+# ---- simulation ----
+
+- id: mujoco-tutorial
+  name: MuJoCo tutorial notebook
+  by: Google DeepMind
+  kind: interactive
+  stage: [simulation]
+  level: intermediate
+  teaches: Describe bodies and joints, step the time, measure forces, and add motors and sensors
+  when: you want to see physics in the browser today and install nothing
+  needs: [Python, school physics]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://colab.research.google.com/github/google-deepmind/mujoco/blob/main/python/tutorial.ipynb"
+  checked: 2026-12-25
+  note: Google Colab needs a Google account. The same notebook runs on your own computer
+
+- id: gazebo-tutorials
+  name: Gazebo tutorials
+  by: Open Robotics
+  kind: tutorial
+  stage: [simulation]
+  level: intermediate
+  teaches: Build a small robot and its world, move it, and give it sensors
+  when: your robot runs ROS 2, and you want its lidar and camera in the simulation
+  needs: [Linux, terminal]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://gazebosim.org/docs/latest/tutorials/"
+  checked: 2026-12-25
+  note: These pages are for the newest Gazebo, Jetty. With ROS 2 Jazzy choose Harmonic at the top
+
+- id: nvidia-physical-ai
+  name: Physical AI Learning
+  by: NVIDIA
+  kind: course
+  stage: [simulation, robot-learning]
+  level: intermediate
+  teaches: Isaac Sim and Isaac Lab from the first scene to an SO-101 arm that learned its task in simulation
+  when: you have a strong NVIDIA card, or rent one, and need thousands of robots or pictures that look real
+  needs: [Python, Linux]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.nvidia.com/learning/physical-ai/"
+  checked: 2026-12-25
+  note: Begin with Getting Started With Isaac Sim. The part with the SO-101 ends on the real arm
+
+# ---- driving ----
+
+- id: articulated-robotics
+  name: Build a Mobile Robot with ROS
+  by: Josh Newans, Articulated Robotics
+  kind: tutorial
+  stage: [driving, robot-software]
+  level: intermediate
+  teaches: One small robot from the drawing to lidar, map and Nav2, in simulation first and then for real
+  when: you want to build a robot that drives by itself, and see each part and each decision
+  needs: [terminal, a little Python]
+  robot: real
+  price: free
+  year:
+  hours:
+  url: "https://articulatedrobotics.xyz/tutorials/"
+  checked: 2026-12-25
+  note: No robot is needed for most of it. Its commands name ROS 2 Foxy; put your version in their place and expect small changes
+
+- id: nav2-docs
+  name: Nav2 documentation
+  by: The Nav2 project
+  kind: tutorial
+  stage: [driving]
+  level: intermediate
+  teaches: Send a simulated TurtleBot to a goal, then maps, forbidden areas, docking and plugins of your own
+  when: you know what a topic is, and your robot shall find its way
+  needs: [ROS 2]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.nav2.org/jazzy/getting_started/index.html"
+  checked: 2026-12-25
+
+- id: stachniss-slam
+  name: Mobile Sensing and Robotics 2
+  by: Cyrill Stachniss, University of Bonn
+  kind: videos
+  stage: [driving]
+  level: advanced
+  teaches: How a robot makes a map and finds itself in it, with short films of five minutes before the long lectures
+  when: the map comes out wrong and you want to know why
+  needs: [linear algebra, probability]
+  robot: none
+  price: free
+  year: 2021
+  hours:
+  url: "https://www.ipb.uni-bonn.de/msr2-2021/"
+  checked: 2026-12-25
+
+- id: jderobot-academy
+  name: Robotics Academy
+  by: JdeRobot
+  kind: interactive
+  stage: [driving, robot-software]
+  level: intermediate
+  teaches: Tasks for simulated robots in Python, such as a line follower, a vacuum cleaner and a drone
+  when: you want to write the clever part yourself, and somebody else prepared the robot and the world
+  needs: [Python]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://jderobot.github.io/RoboticsAcademy/"
+  checked: 2026-12-25
+  note: ROS 2 Humble in Docker, on Linux, Windows or macOS. It asks for 8 GB of memory at least, better 16
+
+- id: roboracer-course
+  name: RoboRacer course
+  by: The RoboRacer community, formerly F1TENTH
+  kind: course
+  stage: [driving]
+  level: advanced
+  teaches: Emergency brake, wall following, map, path and racing line for a car of one tenth, with ten labs
+  when: slow robots bore you, and you know Linux and C++ or Python
+  needs: [Linux, C++ or Python, linear algebra]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://f1tenth-coursekit.readthedocs.io/en/latest/"
+  checked: 2026-12-25
+  note: Its makers say it is no course for beginners. The simulator's guide still names ROS 2 Foxy
+
+- id: roboracer
+  name: RoboRacer races
+  by: The RoboRacer community
+  kind: competition
+  stage: [driving]
+  level: advanced
+  teaches: Program a car of one tenth so that it drives itself, and race it at robotics conferences
+  when: you finished some labs of the course and want to know how good your car is
+  needs: [ROS 2, a team]
+  robot: robots/f1tenth
+  price: paid
+  year: 2026
+  hours:
+  url: "https://roboracer.ai/"
+  checked: 2026-12-25
+  note: Any team with a car that drives itself can register, for a fee whose sum we did not find
+
+# ---- arms, and robots that learn ----
+
+- id: eth-real-world-robotics
+  name: Real World Robotics
+  by: Robert Katzschmann and others, ETH Zurich
+  kind: course
+  stage: [arms, robot-learning]
+  level: advanced
+  teaches: Build a robot hand, simulate it, and train it by demonstrations and by reward
+  when: an arm with a simple gripper is no longer enough
+  needs: [linear algebra, calculus, control]
+  robot: real
+  price: free
+  year: 2026
+  hours:
+  url: "https://rwr.ethz.ch/"
+  checked: 2026-12-25
+  note: Slides, tutorials and an assembly guide are open, and nearly no lecture is on video
+
+- id: zero2robot
+  name: zero2robot
+  by: The zero2robot contributors
+  kind: interactive
+  stage: [robot-learning, simulation]
+  level: intermediate
+  teaches: Train a first policy in minutes, then imitation, reward and small VLA models, one readable file each
+  when: you have no robot and want to know how learning works inside
+  needs: [Python]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://zero2robot.com/"
+  checked: 2026-12-25
+  note: Young, from July 2026, and few people use it yet. Runs on a laptop, or in Google Colab with a Google account
+
+- id: lerobot-imitation
+  name: Imitation Learning on Real-World Robots
+  by: Hugging Face, LeRobot
+  kind: tutorial
+  stage: [robot-learning]
+  level: intermediate
+  teaches: Steer a cheap arm by hand, record the task, train a policy and let it run
+  when: an SO-101 or another arm of LeRobot stands on your table
+  needs: [Python, terminal]
+  robot: robots/so-101
+  price: free
+  year: 2026
+  hours:
+  url: "https://huggingface.co/docs/lerobot/en/il_robots"
+  checked: 2026-12-25
+  note: Training wants a graphics card or a rented one; LeRobot's own advice is not to train on a processor
+
+- id: robot-learning-tutorial
+  name: "Robot Learning: A Tutorial"
+  by: Francesco Capuano and others, with Hugging Face's LeRobot
+  kind: book
+  stage: [robot-learning]
+  level: advanced
+  teaches: Why robots learn, then reward, imitation and models for many tasks, with code for LeRobot
+  when: you want the whole picture in one text before you choose a method
+  needs: [Python, linear algebra, probability]
+  robot: none
+  price: free
+  year: 2025
+  hours:
+  url: "https://arxiv.org/abs/2510.12403"
+  checked: 2026-12-25
+
+- id: hf-deep-rl
+  name: Deep RL Course
+  by: Hugging Face
+  kind: course
+  stage: [robot-learning]
+  level: intermediate
+  teaches: Learning by reward, from tables to PPO, by training small agents in notebooks
+  when: your robot shall learn by trying, such as walking, and you begin from zero
+  needs: [Python]
+  robot: simulated
+  price: free
+  year:
+  hours:
+  url: "https://huggingface.co/learn/deep-rl-course/unit0/introduction"
+  checked: 2026-12-25
+  note: Its makers now only keep it running; the comparison with others and one unit no longer work
+
+- id: cs224r
+  name: Deep Reinforcement Learning (CS 224R)
+  by: Chelsea Finn, Stanford
+  kind: course
+  stage: [robot-learning]
+  level: advanced
+  teaches: Imitation, learning by reward and learning from old data, with robots among the examples
+  when: you want to change a method, not only use it
+  needs: [Python, machine learning]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://cs224r.stanford.edu/"
+  checked: 2026-12-25
+  note: The open videos are those of spring 2025, on YouTube; the newer ones are for its students only
+
+- id: sutton-barto
+  name: "Reinforcement Learning: An Introduction"
+  by: Richard Sutton and Andrew Barto
+  kind: book
+  stage: [robot-learning]
+  level: advanced
+  teaches: Learning by reward from the ground up, the book on which the others build
+  when: you want to look up what a word or a formula of the courses means
+  needs: [probability, linear algebra]
+  robot: none
+  price: free
+  year: 2018
+  hours:
+  url: "http://incompleteideas.net/book/the-book-2nd.html"
+  checked: 2026-12-25

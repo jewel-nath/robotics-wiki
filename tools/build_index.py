@@ -620,7 +620,7 @@ def course_robot(row: dict) -> str:
 
 def course_facts(row: dict) -> list[str]:
     """What somebody must know before they begin, in a few words each."""
-    facts = [fixed_words("course_kinds")[row["kind"]]["name"], fixed_words("course_levels")[row["level"]]["name"].lower(), course_price(row).lower(), course_robot(row)[0].lower() + course_robot(row)[1:]]
+    facts = [fixed_words("course_kinds")[row["kind"]]["name"], fixed_words("course_levels")[row["level"]]["name"].lower(), course_price(row).lower(), course_robot(row) if course_robot(row)[1].isupper() else course_robot(row)[0].lower() + course_robot(row)[1:]]
     facts += [f"about {row['hours']} hours"] if row.get("hours") else []
     facts += [f"from {row['year']}"] if row.get("year") else []
     return facts + ([f"in {row['language']}"] if row.get("language") else [])

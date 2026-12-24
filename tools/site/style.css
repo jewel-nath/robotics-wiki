@@ -115,7 +115,7 @@ svg.outline { width: 72%; fill: var(--ink); }
 .inside h2 { padding-bottom: 7px; border-bottom: 1px solid var(--line); font-size: 1.18rem; line-height: 1.3; }
 .inside h2 a:hover { color: var(--press); }
 .bar :is(.inside h2, nav ul) a[aria-current] { text-decoration: underline 3px var(--accent); text-underline-offset: 6px; }
-.inside h2 span { display: block; margin-top: 2px; font-size: .92rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; word-spacing: 0; }
+.inside h2 span { display: block; margin-top: 9px; font-size: .92rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; word-spacing: 0; }
 .inside b { font-weight: 520; }
 .inside .part ul { margin-top: 7px; }
 .part li { break-inside: avoid; }

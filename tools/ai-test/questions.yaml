@@ -122,3 +122,13 @@
   question: I want to teach a gripper one task so that it also works in rooms it has never seen. In how many rooms should I record, and how often in each?
   must: ['\b32\b', '\b50\b']
   pages: [wiki/papers/data-collection.md]
+
+- id: first-day
+  question: I am a complete beginner without money, without a robot and without any parts. Which course do I open first to learn programming for robots, and what can I build in electronics without buying anything?
+  must: ['futurecoder', 'Wokwi', 'servo']
+  pages: [wiki/education/README.md, wiki/education/computer.md, wiki/education/electronics.md]
+
+- id: ros-old-course
+  question: Is the online course Self-Driving Cars with Duckietown a good way to learn ROS 2 today, and which free courses should I take instead?
+  must: ['ROS 1|Noetic', 'ROS 2 tutorials|Henki|Essentials|Articulated']
+  pages: [sources/candidates/education.yaml, wiki/education/robot-software.md, wiki/education/driving.md, wiki/education/courses/README.md]

@@ -115,3 +115,4 @@ html:not(.js) .try { display: none; } /* the worked example stays */
 }
 @media print { .try, .turn { display: none; } .entry { break-inside: avoid; } }
 @media (forced-colors: active) { .calc, .chips li { border: 1px solid CanvasText; } .answers button { border: 1px solid ButtonText; } }
+.top .begin { max-width: 42em; margin-top: 14px; }

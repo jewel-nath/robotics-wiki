@@ -1730,9 +1730,10 @@ def beside_it(stage: str, page: Page) -> str:
 
 
 def education_page(page: Page, body: str, pages: dict[str, Page]) -> str:
-    """Education: the nine stages as a path with pictures, the ways through it side by side, and then the text."""
+    """Education: where to begin, the nine stages as a path with pictures, the ways through it side by side, and then the text."""
     title, end, text = body.partition("</h1>")
     lead, text = first_paragraph(text)
+    begin = text[: text.index("<h2")].strip()  # where somebody who knows nothing yet begins
     written = dict(in_series("stage", pages))
     steps = []
     for number, (stage, about) in enumerate(fixed_words("stages").items(), 1):
@@ -1756,10 +1757,10 @@ def education_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     rest = text[text.index('<h2 id="how-this-list-is-kept">') :]
     links = "".join(f'<a href="#{way["id"]}">{esc(way["name"])}</a>' for way in ways())
     return (
-        f'<header class="top">{title}{end}<p class="lead">{lead}</p>\n<p class="maker"><a class="do" href="courses/index.html">All {len(courses())} courses</a></p></header>\n'
+        f'<header class="top">{title}{end}<p class="lead">{lead}</p>\n<div class="begin">{begin}</div>\n<p class="maker"><a class="do" href="courses/index.html">All {len(courses())} courses</a></p></header>\n'
         f'<nav class="jump ask-way" aria-label="Ways through the path"><span>Who are you?</span>{links}</nav>\n'
         f'<h2 class="over" id="the-path">The path</h2>\n<ol class="folders path">\n{"\n".join(steps)}\n</ol>\n'
-        f'<h2 class="over" id="ways">{"Four ways" if len(ways()) == 4 else "Ways"} through it</h2>\n<p class="under">Take the stages in the order of your way. Nobody needs all nine.</p>\n<div class="ways-through">\n{"\n".join(blocks)}\n</div>\n'
+        f'<h2 class="over" id="four-ways-through-it">{"Four ways" if len(ways()) == 4 else "Ways"} through it</h2>\n<p class="under">Take the stages in the order of your way. Nobody needs all nine.</p>\n<div class="ways-through">\n{"\n".join(blocks)}\n</div>\n'
         f'<div class="read wide"><div class="text">{rest}</div></div>'
     )
 
@@ -2425,6 +2426,8 @@ def found_page(page: Page, common: set[str]) -> Found:
     if data.get("type") == "stage":
         words.append("learn course stage how to begin")
     about, title = textwrap.shorten(page.summary, ABOUT_FOUND, placeholder=" …"), page.title
+    if data.get("type") == "stage" and "Learn" not in title:  # so that "learn electronics" finds it before the components
+        title = f"Learn {title}"
     if data.get("type") in JOB_PAGES:  # its name in the bar, so that "pcb" finds the job before the tools with pcb in their name
         file, name = JOB_PAGES[data["type"]]
         words = [page.title, *words]

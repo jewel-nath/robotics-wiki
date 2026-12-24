@@ -11,7 +11,7 @@ openness: software-only
 maker: Unitree Robotics
 year: 2023
 license: {hardware: , software: BSD-3-Clause, docs: }
-links: {repo: "https://github.com/unitreerobotics/unitree_ros2", docs: "https://support.unitree.com/main/en", cad: , paper: , site: "https://www.unitree.com/h1"}
+links: {repo: "https://github.com/unitreerobotics/unitree_ros2", docs: "https://support.unitree.com/main/en", cad: , paper: , site: "https://www.unitree.com/h1", shop: "https://www.generationrobots.com/en/404154-h1-humanoid-robot.html"}
 specs: {arms: 2, dof: 19, payload_kg: , reach_mm: , mass_kg: 47, size_mm: "1805 x 570 x 220", speed_mps: 1.5, runtime_h: }
 stack: {actuators: "Unitree joint motors and gearing; about 360 N·m at the knee, 220 N·m hip, 59 N·m ankle, 75 N·m arm (maker's claims)", mcu: , compute: [nvidia-jetson-orin, "Intel Core i5 for motion control and Intel Core i7 for user development; Core i7 or NVIDIA Jetson Orin NX as options"], sensors: ["3D lidar", "depth camera"], sim_models: ["URDF and MJCF (unitree_ros h1_description, h1_2_description, with or without hands)", "MJCF (MuJoCo Menagerie unitree_h1)", "URDF and MJCF (unitree_rl_gym: h1, h1_2)"], ros2: official}
 cost: {type: retail, usd: 90000, as_of: 2024-05-15, source: "https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/"}
@@ -72,7 +72,8 @@ trains, plays, checks in MuJoCo and deploys policies for `h1` and `h1_2` [7].
 ## Cost and BOM
 
 The Robot Report gave the H1 a base price of $90,000 in May 2024 [3], after Unitree's 2023 hint
-of below $90,000 [2]. A European distributor lists it in euros, with delivery on request [1].
+of below $90,000 [2]. The European distributor Generation Robots sells the H1 and the H1-2 from €93,496
+before VAT, with delivery on request (2026-12-24) [1].
 
 ## What is open
 
@@ -99,7 +100,7 @@ of below $90,000 [2]. A European distributor lists it in euros, with delivery on
 
 ## Sources
 
-1. [Generation Robots: H1 humanoid robot](https://www.generationrobots.com/en/404154-h1-humanoid-robot.html), accessed 2026-11-18
+1. [Generation Robots: H1 humanoid robot](https://www.generationrobots.com/en/404154-h1-humanoid-robot.html), accessed 2026-12-24
 2. [The Robot Report: Unitree teases new H1 humanoid robot (2023-08-15)](https://www.therobotreport.com/unitree-teases-new-h1-humanoid-robot/), accessed 2026-11-18
 3. [The Robot Report: Unitree Robotics unveils G1 humanoid for $16k (2024-05-15)](https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/), accessed 2026-11-18
 4. [unitree_ros: robot descriptions (h1_description, h1_2_description)](https://github.com/unitreerobotics/unitree_ros/tree/master/robots), accessed 2026-11-18

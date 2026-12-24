@@ -27,11 +27,19 @@ def linear(colour):
     return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in colour) + (1,)
 
 
-def material(colour, metal):
+def material(colour, metal, picture):
     made = bpy.data.materials.new("look")
     made.use_nodes = True
     surface = made.node_tree.nodes["Principled BSDF"].inputs
     surface["Base Color"].default_value = linear(colour)
+    if picture is not None:
+        height, width, _ = picture.shape
+        image = bpy.data.images.new("picture", width, height)
+        # Blender wants the lowest row first, and how solid each pixel is
+        image.pixels.foreach_set(np.dstack([picture[::-1] / 255, np.ones((height, width))]).astype(np.float32).ravel())
+        node = made.node_tree.nodes.new("ShaderNodeTexImage")
+        node.image = image
+        made.node_tree.links.new(node.outputs["Color"], surface["Base Color"])
     surface["Metallic"].default_value = 0.75 if metal else 0
     surface["Roughness"].default_value = 0.32 if metal else 0.42 if min(colour) > 0.75 else 0.5
     return made
@@ -42,7 +50,8 @@ def without_flat_triangles(points, triangles):
     _, first, same = np.unique(np.round(points / 1e-5), axis=0, return_index=True, return_inverse=True)
     triangles = same.reshape(-1)[triangles]
     a, b, c = triangles.T
-    return points[first], triangles[(a != b) & (b != c) & (a != c)]
+    solid = (a != b) & (b != c) & (a != c)
+    return points[first], triangles[solid], solid
 
 
 def build(file):
@@ -51,10 +60,15 @@ def build(file):
     keys = sorted({name.split("|")[0] for name in parts.files})
     total = sum(len(parts[f"{key}|triangles"]) for key in keys)
     for key in keys:
-        points, triangles = without_flat_triangles(parts[f"{key}|points"], parts[f"{key}|triangles"])
+        points, triangles, solid = without_flat_triangles(parts[f"{key}|points"], parts[f"{key}|triangles"])
         mesh = bpy.data.meshes.new(key)
         mesh.from_pydata(points.tolist(), [], triangles.tolist())
-        mesh.materials.append(material(parts[f"{key}|colour"].tolist(), bool(parts[f"{key}|metal"])))
+        picture = parts[f"{key}|picture"] if f"{key}|picture" in parts.files else None
+        mesh.materials.append(material(parts[f"{key}|colour"].tolist(), bool(parts[f"{key}|metal"]), picture))
+        if picture is not None:
+            corners = parts[f"{key}|corners"][solid]
+            corners[..., 1] = 1 - corners[..., 1]  # Blender counts from the bottom
+            mesh.uv_layers.new(name="picture").data.foreach_set("uv", corners.ravel())
         robot = bpy.data.objects.new(key, mesh)
         bpy.context.scene.collection.objects.link(robot)
         # a CAD mesh comes face by face: join its vertices, or it tears when triangles are taken away

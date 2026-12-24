@@ -67,8 +67,9 @@ MuJoCo and exports JIT or ONNX policies [5]. Its URDF and MJCF models have only 
 
 ## Cost and BOM
 
-Price on request: AgiBot's page offers only a contact link [1], and RBTX lists the X1 with "Contact
-us" and a usual delivery of 3 weeks [6]. The BOMs give quantities, materials and shop links but no
+Price on request: AgiBot's page offers only a contact link [1], and its own store lists the X2 but not
+the X1 (2026-12-24) [7]. RBTX listed the X1 with "Contact us" on 2026-11-18 [6]; that page was gone on
+2026-12-24. The BOMs give quantities, materials and shop links but no
 prices [3], so `cost` and `build` stay empty.
 
 ## Building it
@@ -106,9 +107,10 @@ BOMs are in Chinese; no build time is stated [3].
 
 ## Sources
 
-1. [AgiBot X1 product page](https://agibot.com/products/X1), accessed 2026-11-18
+1. [AgiBot X1 product page](https://agibot.com/products/X1), accessed 2026-12-24
 2. [AgiBot X1 development guide (open source)](https://www.agibot.com/DOCS/OS), accessed 2026-11-18
 3. [agibot_x1_hardware repository (CAD, drawings, BOM, SOP)](https://github.com/AgibotTech/agibot_x1_hardware), accessed 2026-11-18
 4. [agibot_x1_infer README](https://github.com/AgibotTech/agibot_x1_infer), accessed 2026-11-18
 5. [agibot_x1_train README](https://github.com/AgibotTech/agibot_x1_train), accessed 2026-11-18
-6. [RBTX: AGIBOT X1 humanoid robot listing](https://rbtx.de/en-GB/components/humanoid/agibot-x1-humanoid-robot-humanoid), accessed 2026-11-18
+6. [RBTX: AGIBOT X1 humanoid robot listing](https://rbtx.de/en-GB/components/humanoid/agibot-x1-humanoid-robot-humanoid), accessed 2026-11-18, gone on 2026-12-24
+7. [AgiBot store](https://store.agibot.com/), accessed 2026-12-24

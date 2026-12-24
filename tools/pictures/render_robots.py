@@ -49,12 +49,14 @@ LIT, WALL, FLOOR = (246, 249, 252), (230, 236, 243), (215, 224, 234)  # --lit, -
 def write_triangles(model: dict, name: str, folder: Path) -> None:
     looks = load(model, fetch(model, MODELS / name))
     arrays = {}
-    for number, (look, (points, triangles)) in enumerate(looks.items()):
+    for number, (look, (points, triangles, corners)) in enumerate(looks.items()):
         arrays |= {f"{number}|points": points.astype(np.float32), f"{number}|triangles": triangles.astype(np.int32)}
         arrays |= {f"{number}|colour": np.array(look.colour), f"{number}|metal": np.array(look.metal)}
+        if look.picture:
+            arrays |= {f"{number}|picture": look.picture.pixels, f"{number}|corners": corners.astype(np.float32)}
     np.savez(folder / f"{name}.npz", **arrays)
-    size = np.ptp(np.concatenate([points for points, _ in looks.values()]), axis=0)
-    count = sum(len(triangles) for _, triangles in looks.values())
+    size = np.ptp(np.concatenate([surface.points for surface in looks.values()]), axis=0)
+    count = sum(len(surface.triangles) for surface in looks.values())
     print(f"{name:32} {' x '.join(f'{side:.3f}' for side in size)} m, {count:,} triangles, {len(looks)} colours")
 
 

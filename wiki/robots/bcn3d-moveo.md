@@ -10,7 +10,7 @@ openness: full
 maker: BCN3D Technologies, with the Departament d'Ensenyament of the Generalitat de Catalunya
 year: 2016
 license: {hardware: MIT, software: GPL-3.0-or-later, docs: MIT}
-links: {repo: "https://github.com/BCN3D/BCN3D-Moveo", docs: "https://github.com/BCN3D/BCN3D-Moveo/tree/master/USER%20MANUAL", cad: "https://github.com/BCN3D/BCN3D-Moveo/tree/master/CAD%20files", paper: , site: }
+links: {repo: "https://github.com/BCN3D/BCN3D-Moveo", docs: "https://github.com/BCN3D/BCN3D-Moveo/tree/master/USER%20MANUAL", cad: "https://github.com/BCN3D/BCN3D-Moveo/tree/master/CAD%20files", paper: , site: "https://www.bcn3d.com/bcn3d-moveo-the-future-of-learning-robotic-arm/"}
 specs: {arms: 1, dof: 6, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: [pwm-servo, "6 stepper motors (NEMA 17, one with a 5:1 planetary gearbox; 2 x NEMA 23; one smaller 35 mm motor) on T5 belts, plus a 13 kg·cm hobby servo for the gripper"], mcu: [arduino-mega-2560, "Arduino Mega 2560 with a RAMPS 1.4 shield and 6 x TB6560 stepper drivers"], compute: "host PC sending G-code over USB", sensors: [], sim_models: ["URDF and MoveIt config (community moveo_ros, ROS 1)"], ros2: none}
 cost: {type: , usd: , as_of: , source: }
@@ -68,7 +68,7 @@ ROS 2 package or MuJoCo model was found.
 
 ## Cost and BOM
 
-No cost: the BOM lists parts and quantities but no prices or suppliers [2]. Parts are commodity
+No cost: the BOM lists parts and quantities but no prices or suppliers [2], and BCN3D does not sell the arm [7]. Parts are commodity
 3D-printer and CNC items (steppers, RAMPS, TB6560 drivers, 608 bearings, T5 belts), plus filament
 for 40 printed parts [1][2].
 
@@ -127,3 +127,4 @@ the Arduino IDE and tune motion by hand [1][2][3].
 4. [BCN3D Moveo Marlin firmware](https://github.com/BCN3D/BCN3D-Moveo/tree/master/FIRMWARE/Marlin_BCN3D_Moveo), accessed 2026-11-18
 5. [Andreas Hölldorfer: 3D printable robot arm (Hackaday.io)](https://hackaday.io/project/3800-3d-printable-robot-arm), accessed 2026-11-18
 6. [moveo_ros community ROS packages README](https://github.com/jesseweisberg/moveo_ros), accessed 2026-11-18
+7. [BCN3D: Moveo announcement (2016-07-28)](https://www.bcn3d.com/bcn3d-moveo-the-future-of-learning-robotic-arm/), accessed 2026-12-24

@@ -20,7 +20,8 @@
 # colours       part: colour. The part is the name of a material, mesh, geom, body or CAD part, and * stands for any letters. The first
 #               line that fits counts. The colour is "printed" (the wiki's orange, for robots that people print at home) or "#rrggbb",
 #               with " metal" after it for bare metal and silver paint. A part without a line keeps the model's colour, and black
-#               becomes dark grey. Colours given here stay as they are
+#               becomes dark grey. Colours given here stay as they are. A mesh with a picture on it keeps the picture when it has no line, and
+#               "#rrggbb tint" changes the picture's colour: its white becomes the colour named, and black stays black
 # split         meshes whose loose pieces become parts of their own, called <name>/1, <name>/2 and so on, the largest first. For a mesh
 #               that holds a motor and its holder in one, so that each gets its colour
 # cut           part: [axis, metres, metres ...]. Cuts the part across x (to the front), y (to the robot's left) or z (up from the floor) of
@@ -86,6 +87,20 @@ aharobot:
   # aluminium profiles and black plastic, as in the photos of its makers: the CAD has no colours for the plastic
   colours: {"LCF*": "#c8d2d8 metal", "GT45*": "#c8d2d8 metal", "MGN7C*": "#c8d2d8 metal", "AXK*": "#c8d2d8 metal", "hexagon*": "#908880 metal", "*.step*": "#1f2023", "*": "#2a2b2f"}
 
+allegro-hand:
+  repo: https://github.com/Wonikrobotics-git/allegro_hand_model_v4
+  commit: da96af1bc8f4dec76968265f3215e4dcc098f3e1
+  folders: [src/allegro_hand_model, LICENSE, README.md]
+  file: src/allegro_hand_model/urdf/allegro_hand_r.urdf
+  format: urdf
+  licence: MIT
+  licence_file: LICENSE
+  by: Wonik Robotics
+  shows: "V4, right hand"
+  pose: {jif2: 0.2, jif3: 0.25, jif4: 0.2, jmf2: 0.15, jmf3: 0.2, jmf4: 0.2, jpf2: 0.2, jpf3: 0.25, jpf4: 0.2, jth1: 0.5, jth3: 0.2, jth4: 0.2}
+  # black with white fingertips, as in the photos on Wonik's page of the V4 (product_hand_v4_02): the model has some links in blue
+  colours: {"*_f5": "#dcdfe2", "*": "#26272b"}
+
 aloha:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -134,6 +149,39 @@ am-arm200:
   # all black, as in the photo of its makers: the model has one grey
   colours: {"*": "#26272b"}
 
+angellm-thor:
+  repo: https://github.com/AngelLM/Thor-ROS
+  commit: e11a56b5aa0d89f0b68a3ea7bd084eab4a050952
+  folders: [ws_thor/src/thor_urdf, LICENSE]
+  file: ws_thor/src/thor_urdf/urdf/thor.urdf.xacro
+  packages: {thor_controller: ws_thor}
+  format: urdf
+  licence: Apache-2.0
+  licence_file: ws_thor/src/thor_urdf/LICENSE
+  by: Ángel LM
+  note: "The licence is that of the folder thor_urdf. The rest of the repository, and the design that the model was made from, are CC BY-SA 4.0"
+  front: +y
+  pose: {joint_2: 0.4, joint_3: -1.4, joint_5: -0.4}
+  # red and black, as in the maker's photos on thor.angel-lm.com (ThorFoto.jpg, headerThor2.png). The model's red is pure
+  colours: {"*-color_000000-*": "#26272b", "*-Fusion002": "#26272b", "GripperFinger-*": "#26272b", "*": "#d3231c"}
+
+anymal:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [anybotics_anymal_c]
+  file: anybotics_anymal_c/anymal_c.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: anybotics_anymal_c/LICENSE
+  by: ANYbotics
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/anybotics_anymal_c
+  shows: ANYmal C
+  front: -x
+  pose: {LF_HFE: 0.4, LF_KFE: -0.8, RF_HFE: 0.4, RF_KFE: -0.8, LH_HFE: -0.4, LH_KFE: 0.8, RH_HFE: -0.4, RH_KFE: 0.8}
+  cut: {foot: [z, 0.085]}
+  # red with shanks of bare metal, as in ANYbotics' photos of the C at spectrum.ieee.org (anymal-c-sensor-payload.jpg). The model's pictures are paler
+  colours: {top_shell: "#d08a8a tint", bottom_shell: "#d08a8a tint", face: "#d08a8a tint", "foot|2": "#8d9196 metal"}
+
 baxter:
   repo: https://github.com/RethinkRobotics/baxter_common
   commit: 6c4b0f375fe4e356a3b12df26ef7c0d5e58df86e
@@ -150,6 +198,26 @@ baxter:
   # red arms, dark grey body and a light strip on its chest, as in the photo of Rethink that the Robots Guide of IEEE
   # shows: the model has a darker body and two reds. None of the photos there shows the foot of the pedestal
   colours: {"base_link-Material_006": "#c4c8cc", "base_link-Material_001": "#98161b", "base_link-Material_004": "#3c3f42", "S0-Material_002": "#3c3f42", "W1-Material_001": "#3c3f42", "H0-*": "#3c3f42", "H1-Material": "#98161b", "S1-*": "#98161b", "E?-Material_001": "#98161b", "W0-Material_001": "#98161b"}
+
+bcn3d-moveo:
+  repo: https://github.com/jesseweisberg/moveo_ros
+  commit: b9282bdadbf2505a26d3b94b91e60a98d86efa34
+  folders: [moveo_urdf, LICENSE]
+  file: moveo_urdf/urdf/moveo_urdf.urdf
+  format: urdf
+  licence: MIT
+  licence_file: LICENSE
+  by: Jesse Weisberg
+  shows: "Without its belts and cables"
+  front: +y
+  pose: {Joint_2: 0.35, Joint_3: 0.1, Joint_4: -0.6, Joint_5: 0.75, Gripper_Servo_Gear_Joint: 0.8, Gripper_Idol_Gear_Joint: -0.8}
+  # screws that hang in the air
+  leave_out: ["Link_5/[56]", Link_5/49, "Link_5/5[0-6]"]
+  split: [base_link, "Link_?"]
+  cut: {base_link/1: [z, 0.064]}
+  # black and blue on a wooden board, as in the maker's photo on bcn3d.com (moveo-robot-arm-bcn3d.jpg). The upper rim of the four feet belongs
+  # to the board's slab, so it has the colour of the wood
+  colours: {"base_link/1|2": "#c8a374", "Link_1/[23]": "#1f7fe0", "Link_2/[67]": "#1f7fe0", "Link_4/[34]": "#1f7fe0", "Link_1/[6789]": "#b4b8bc metal", "*Gear": "#1f7fe0", "Pivot_*": "#1f7fe0", "*": "#26272b"}
 
 berkeley-humanoid-lite:
   repo: https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets
@@ -182,6 +250,35 @@ booster-t1:
   split: [Waist]
   # a silver chest and pelvis, a blue-grey head and black limbs, as in the photos of the maker's paper, arXiv 2506.15132
   colours: {Trunk: "#b4b8bb metal", Waist/1: "#b4b8bb metal", H2: "#434851", "*": "#2c2e32"}
+
+boston-dynamics-spot:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [boston_dynamics_spot]
+  file: boston_dynamics_spot/spot.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: boston_dynamics_spot/LICENSE
+  by: Clearpath Robotics
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot
+  shows: "Without the arm, which is an option"
+  keyframe: home
+  # yellow and black, as in the photos on bostondynamics.com/products/spot (spot-banner-cam2-scaled.jpg): the model's own colours
+
+cassie:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [agility_cassie]
+  file: agility_cassie/cassie.xml
+  format: mjcf
+  licence: MIT
+  licence_file: agility_cassie/LICENSE
+  by: Agility Robotics
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/agility_cassie
+  note: "The colours are those of the maker's model. Photos show others too: orange, red, blue and white"
+  keyframe: home
+  # its white is lilac in our light: the tint takes the blue out of it
+  colours: {"*": "#eeeee0 tint"}
 
 crazyflie:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -415,6 +512,22 @@ poppy-humanoid:
   pose: {l_shoulder_y: 1.5, l_shoulder_x: 1.4, r_shoulder_y: -1.5, r_shoulder_x: 1.4, l_elbow_y: -0.35, r_elbow_y: 0.35}
   # white parts, black motors and a dark face, as in doc/img/poppy-humanoid-github.jpg of its makers: the model has one white
   colours: {"head_visual/[346]": "#3a3c40", "?_hip_visual/2": "#cbc8c0", "?_hip_visual": "#26272b", "?_hip_motor_visual/2": "#cbc8c0", "?_hip_motor_visual": "#26272b", "?_shoulder_motor_visual/2": "#cbc8c0", "?_shoulder_motor_visual": "#26272b", "abs_motors_visual": "#26272b", "bust_motors_visual": "#26272b", "?_forearm_visual": "#cbc8c0", "*_visual/1": "#cbc8c0", "*": "#26272b"}
+
+pr2:
+  repo: https://github.com/PR2/pr2_common
+  commit: 9a8e4fbcf66523ca14faf651c23513ee1ac29ccb
+  folders: [pr2_description]
+  file: pr2_description/robots/pr2_no_kinect.urdf.xacro
+  format: urdf
+  licence: BSD-3-Clause
+  licence_file: pr2_description/test/test_urdf.cpp
+  by: Willow Garage
+  shows: "With two arms, without a Kinect camera"
+  note: "The licence is from package.xml, which says BSD, and from the text in the head of its source files. The panel on top of the head came in several colours, and the blue is the model's"
+  leave_out: ["*_accelerometer_link"]
+  pose: {torso_lift_joint: 0.1, l_shoulder_pan_joint: 0.5, l_shoulder_lift_joint: 0.7, l_upper_arm_roll_joint: 1.2, l_elbow_flex_joint: -1.7, l_wrist_flex_joint: -0.6,
+    r_shoulder_pan_joint: -0.5, r_shoulder_lift_joint: 0.7, r_upper_arm_roll_joint: -1.2, r_elbow_flex_joint: -1.7, r_wrist_flex_joint: -0.6}
+  # its colours are pictures laid on the meshes. White and grey, as in Willow Garage's photos in the Robots Guide of IEEE
 
 pupper-v3:
   repo: https://github.com/Nate711/pupperv3-monorepo
@@ -683,6 +796,23 @@ unitree-go2:
   keyframe: home
   # the model's own grey turns lilac in our light; the real one is silver-grey
   colours: {gray: "#a4a9b0", metal: "#c4c8cc metal", white: "#f4f6f8"}
+
+unitree-h1:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [unitree_h1]
+  file: unitree_h1/h1.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: unitree_h1/LICENSE
+  by: Unitree
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1
+  shows: "H1, the first version"
+  note: "Its colours are those of the model. A shop's photos show the same black, with a cloth shirt on some of them. They were not compared with unitree.com"
+  # hip + knee + ankle = 0 keeps the soles flat
+  pose: {left_hip_pitch: -0.15, left_knee: 0.3, left_ankle: -0.15, right_hip_pitch: -0.15, right_knee: 0.3, right_ankle: -0.15,
+    left_shoulder_pitch: 0.2, left_shoulder_roll: 0.12, left_elbow: 0.9, right_shoulder_pitch: 0.2, right_shoulder_roll: -0.12, right_elbow: 0.9}
+  # black, as in the photos of the H1 at generationrobots.com (20233 and 21240)
 
 xlerobot-pro:
   repo: https://github.com/Minko82/xlerobot-pro

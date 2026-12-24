@@ -126,5 +126,11 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **Boxes that stand for sensors or for the place of a gripper** are drawn like real parts, as at Baxter's hands. Put them in `leave_out`.
 - **The arms of a humanoid in a URDF often point to the sides.** Two joints of the shoulder together bring them down, as for Poppy.
 
-Not handled yet: pictures laid on a mesh as its colour. The script says which mesh has one, and `colours` gives it a plain colour. That is not enough where
-the picture is all there is to see, as on AutoRally's body.
+- **A picture laid on a mesh as its colour** is drawn, in an MJCF and in a DAE, as on ANYmal and the PR2. A plain colour in `colours` takes its place, and
+  `"#rrggbb tint"` changes it: ANYmal's pale red became the maker's red so. Each dark part of the picture is lightened a little, like plain black.
+- **A foot and its shank in one mesh** can be parted with `cut`, near the floor. The cut goes through the posed robot, so look at it again after a new pose.
+- **Loose screws in the air** beside a gripper are pieces of a mesh: `split` it and put them in `leave_out`, as for the Moveo.
+- **Fingers and wrists of a URDF often start in a twisted place.** Turn the last joints until the hand points along the forearm.
+
+Not handled yet: pictures in the `.mtl` file of an OBJ that a URDF names, and pictures on the 3D model of a page: `make_3d.py` gives such a mesh the
+colour that is seen most in its picture.

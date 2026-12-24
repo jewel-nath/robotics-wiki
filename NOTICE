@@ -53,12 +53,15 @@ These pictures and 3D models are made from open 3D models with terms of
 their own. Their entries there name the maker and the source.
 
 - BSD-2-Clause: robots/robotiq-2f-85, line-up/robotiq-2f-85
-- BSD-3-Clause: robots/aloha, robots/baxter,
-  robots/interbotix-x-series-arms, robots/locobot, robots/ufactory-xarm,
-  robots/unitree-g1, robots/unitree-go2, line-up/aloha, line-up/baxter,
-  line-up/interbotix-x-series-arms, line-up/locobot, line-up/ufactory-xarm,
-  line-up/unitree-g1, line-up/unitree-go2, 3d/interbotix-x-series-arms,
-  3d/unitree-g1, 3d/unitree-go2
+- BSD-3-Clause: robots/aloha, robots/anymal, robots/baxter,
+  robots/boston-dynamics-spot, robots/interbotix-x-series-arms,
+  robots/locobot, robots/pr2, robots/ufactory-xarm, robots/unitree-g1,
+  robots/unitree-go2, robots/unitree-h1, line-up/aloha, line-up/anymal,
+  line-up/baxter, line-up/boston-dynamics-spot,
+  line-up/interbotix-x-series-arms, line-up/locobot, line-up/pr2,
+  line-up/ufactory-xarm, line-up/unitree-g1, line-up/unitree-go2,
+  line-up/unitree-h1, 3d/interbotix-x-series-arms, 3d/unitree-g1,
+  3d/unitree-go2
 - CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
 - CC-BY-NC-SA: robots/reachy-mini, line-up/reachy-mini
 - CC-BY-NC-SA-4.0: robots/microban, robots/nori-a3, line-up/microban,
@@ -71,12 +74,13 @@ their own. Their entries there name the maker and the source.
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
 - GPL-3.0 with added terms that forbid commercial use: robots/aharobot,
   line-up/aharobot
-- MIT: robots/agilex-piper, robots/crazyflie, robots/fastbot,
-  robots/leap-hand, robots/petoi-nybble-bittle, robots/pupper-v3,
-  robots/toddlerbot, robots/umi-gripper, line-up/agilex-piper,
-  line-up/crazyflie, line-up/fastbot, line-up/leap-hand,
-  line-up/petoi-nybble-bittle, line-up/pupper-v3, line-up/toddlerbot,
-  line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
+- MIT: robots/agilex-piper, robots/allegro-hand, robots/bcn3d-moveo,
+  robots/cassie, robots/crazyflie, robots/fastbot, robots/leap-hand,
+  robots/petoi-nybble-bittle, robots/pupper-v3, robots/toddlerbot,
+  robots/umi-gripper, line-up/agilex-piper, line-up/allegro-hand,
+  line-up/bcn3d-moveo, line-up/cassie, line-up/crazyflie, line-up/fastbot,
+  line-up/leap-hand, line-up/petoi-nybble-bittle, line-up/pupper-v3,
+  line-up/toddlerbot, line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
 - MIT AND BSD-3-Clause AND BSD-2-Clause: robots/tidybot, line-up/tidybot,
   3d/tidybot
 

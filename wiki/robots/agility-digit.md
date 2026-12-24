@@ -49,8 +49,8 @@ hard for GPU simulators: the Berkeley team trained in Isaac Gym with approximati
 policies in Agility's own high-fidelity simulator, which models the chains and sensor noise [6].
 
 Agility's software and API are closed, and there is no ROS 2 driver. Community models: DigitRobot.jl
-gives a URDF with inverse kinematics but no licence file [7]; HumanoidBench ships a Digit MJCF in an
-MIT repo [8]; Digit-MuJoCo-ROS2 wraps a v3 MJCF in a ROS 2 Humble simulation, unlicensed, 2023 [9].
+gives a URDF with inverse kinematics but no licence file [7]; HumanoidBench ships a Digit v3 MJCF, all
+white, with a head of its own and two Shadow hands, in an MIT repo [8]; Digit-MuJoCo-ROS2 wraps a v3 MJCF in a ROS 2 Humble simulation, unlicensed, 2023 [9].
 
 | Version | Year | Notes | Source |
 |---|---|---|---|
@@ -99,13 +99,13 @@ Robot Report described it, gave these Digit 5 terms; it calls the subscription r
 
 ## Sources
 
-1. [Agility: Digit 5 product page (preliminary specifications)](https://www.agilityrobotics.com/solutions/digit-5), accessed 2026-11-18
+1. [Agility: Digit 5 product page (preliminary specifications)](https://www.agilityrobotics.com/solutions/digit-5), accessed 2026-12-24
 2. [IEEE Robots guide: Digit](https://robotsguide.com/robots/digit), accessed 2026-11-18
 3. [The Robot Report: The evolution of Digit, from Cassie to Digit 5 (2026-09-16)](https://www.therobotreport.com/the-evolution-of-digit-agility-robotics-journey-from-cassie-to-digit-5/), accessed 2026-11-18
 4. [The Robot Report: Agility's Digit 5 humanoid has new legs, batteries, safety upgrades (2026-09-15)](https://www.therobotreport.com/agilitys-digit-5-humanoid-has-new-legs-batteries-safety-upgrades/), accessed 2026-11-18
 5. [The Robot Report: Agility Robotics reports $1.8M revenue ahead of humanoid SPAC (2026-09-07)](https://www.therobotreport.com/agility-robotics-reports-18m-revenue-ahead-of-humanoid-spac/), accessed 2026-11-18
 6. [Real-World Humanoid Locomotion with Reinforcement Learning](https://arxiv.org/abs/2303.03381), accessed 2026-11-18
 7. [DigitRobot.jl README](https://github.com/adubredu/DigitRobot.jl), accessed 2026-11-18
-8. [HumanoidBench repository](https://github.com/carlosferrazza/humanoid-bench), accessed 2026-11-18
+8. [HumanoidBench repository](https://github.com/carlosferrazza/humanoid-bench), accessed 2026-12-24
 9. [Digit-MuJoCo-ROS2 README](https://github.com/MindSpaceInc/Digit-MuJoCo-ROS2), accessed 2026-11-18
 10. [Wikipedia: Agility Robotics](https://en.wikipedia.org/wiki/Agility_Robotics), accessed 2026-11-18

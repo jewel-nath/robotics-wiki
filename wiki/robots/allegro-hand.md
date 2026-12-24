@@ -1,7 +1,7 @@
 ---
 type: robot
 name: Allegro Hand
-summary: Commercial four-finger research hand with 16 motor-driven joints from Wonik Robotics; the closed hand most open-hand papers benchmark against, with official ROS 2 drivers and models; price on request.
+summary: Commercial four-finger research hand with 16 motor-driven joints from Wonik Robotics; the closed hand most open-hand papers benchmark against, with official ROS 2 drivers and models; $9,450 for the V4 at a US distributor.
 tags: [ros2, ready-made, isaac-sim, mujoco, can-bus, ros2-control]
 keywords: [dexterous-hand, four-finger, direct-drive, isaac-gym, commercial]
 types: [hand-gripper]
@@ -10,10 +10,10 @@ openness: software-only
 maker: Wonik Robotics (older software and models carry the SimLab name)
 year:
 license: {hardware: , software: , docs: }
-links: {repo: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4", docs: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/blob/main/allegro_hand_bringup/getting_started_v4.md", cad: , paper: , site: "https://www.allegrohand.com/"}
+links: {repo: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4", docs: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/blob/main/allegro_hand_bringup/getting_started_v4.md", cad: , paper: , site: "https://www.allegrohand.com/", shop: "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4"}
 specs: {dof: 16, payload_kg: 5, reach_mm: , mass_kg: 1.08, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "16 geared DC motors (1:369), one per joint", mcu: , compute: "host PC over CAN (for example a PEAK PCAN-USB adapter)", sensors: ["joint potentiometers (16)"], sim_models: ["MJCF (MuJoCo Menagerie, wonik_allegro, Allegro V3)", "URDF (Wonikrobotics-git/allegro_hand_model_v4)", "URDF/Xacro with Gazebo Harmonic plugin (allegro_hand_ros2_v4)", "URDF (RobotLocomotion/models, allegro_hand_description)", "Isaac Gym task (IsaacGymEnvs, AllegroHand)", "USD for Isaac Sim (allegro_hand_ros2_v5, V5 only)"], ros2: official}
-cost: {type: , usd: , as_of: , source: }
+cost: {type: retail, usd: 9450, as_of: 2026-12-24, source: "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-10-29, stars: 0, active: true}
 use_cases: [research, reinforcement-learning, manipulation, teleop]
@@ -89,9 +89,9 @@ vision-based tactile sensing, without a spec table read here [2].
 
 ## Cost and BOM
 
-Price on request: neither Wonik's site nor its product pages list a price [1][2]. On 2026-11-18 the
-US distributor Knox Labs showed "pricing on request" for the V4 next to an original price of
-$9,910 per hand, which included a provisional import allowance but not freight [21]. Papers quote
+The US distributor Knox Labs sells the V4 for **$9,450** a hand, or $10,405.50 with its estimate of the
+US import tariff, without freight and tax (2026-12-24) [21]. On 2026-11-18 it had shown "pricing on
+request". Neither Wonik's site nor its product pages list a price [1][2]. Papers quote
 older figures: "over $16K" in 2023 and $15,000 in 2025 [19][20].
 
 ## What is open
@@ -112,7 +112,7 @@ older figures: "over $16K" in 2023 and $15,000 in 2025 [19][20].
 - **Strengths:** every joint independently torque-controlled; an official ROS 2 driver for each
   version [12]; models for MuJoCo, Gazebo, Isaac Gym and Drake [13][15][16][22]; a large body of
   papers to compare against [19][20].
-- **Limits:** price on request, and eight times LEAP Hand's cost by that paper's count [19];
+- **Limits:** $9,450 a hand [21], and eight times LEAP Hand's cost by that paper's count [19];
   independent tests find weaker fingers than the maker's payload suggests [19][20]; no touch sensing
   on V4 [1]; four digits until V6 [10]; the Menagerie model is V3, not V4 [13]; the V4 driver has no
   licence file, and its README calls the repository private although it can be cloned publicly [3].
@@ -126,7 +126,7 @@ older figures: "over $16K" in 2023 and $15,000 in 2025 [19][20].
 
 ## Sources
 
-1. [Allegro Hand V4 product page](https://www.allegrohand.com/sub/product/p.php?idx=1), accessed 2026-11-18
+1. [Allegro Hand V4 product page](https://www.allegrohand.com/sub/product/p.php?idx=1), accessed 2026-12-24
 2. [Allegro Hand website (product line)](https://www.allegrohand.com/), accessed 2026-11-18
 3. [allegro_hand_ros2_v4 repository README](https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4), accessed 2026-11-18
 4. [Allegro Hand V4 ROS 2 user guide](https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/blob/main/allegro_hand_bringup/getting_started_v4.md), accessed 2026-11-18
@@ -139,12 +139,12 @@ older figures: "over $16K" in 2023 and $15,000 in 2025 [19][20].
 11. [Venture Square: Wonik Robotics launches 5-finger robot hand V6 F](https://www.venturesquare.net/en/1110501/), accessed 2026-11-18
 12. [Wonik Robotics GitHub repositories](https://github.com/orgs/Wonikrobotics-git/repositories), accessed 2026-11-18
 13. [MuJoCo Menagerie: Allegro Hand V3 description](https://github.com/google-deepmind/mujoco_menagerie/tree/main/wonik_allegro), accessed 2026-11-18
-14. [allegro_hand_model_v4 repository](https://github.com/Wonikrobotics-git/allegro_hand_model_v4), accessed 2026-11-18
+14. [allegro_hand_model_v4 repository](https://github.com/Wonikrobotics-git/allegro_hand_model_v4), accessed 2026-12-24
 15. [Allegro Hand Gazebo Harmonic plugin README](https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/blob/main/allegro_hand_hardwares/gazebo/plugin/readme.md), accessed 2026-11-18
 16. [IsaacGymEnvs AllegroHand task](https://github.com/isaac-sim/IsaacGymEnvs/blob/main/isaacgymenvs/tasks/allegro_hand.py), accessed 2026-11-18
 17. [allegro_inhand_rotation repository README](https://github.com/Wonikrobotics-git/allegro_inhand_rotation), accessed 2026-11-18
 18. [In-Hand Object Rotation via Rapid Motor Adaptation](https://arxiv.org/abs/2210.04887), accessed 2026-11-18
 19. [LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning](https://arxiv.org/abs/2309.06440), accessed 2026-11-18
 20. [RUKA: Rethinking the Design of Humanoid Hands with Learning](https://arxiv.org/abs/2504.13165), accessed 2026-11-18
-21. [Knox Labs Allegro Hand V4 listing](https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4), accessed 2026-11-18
+21. [Knox Labs Allegro Hand V4 listing](https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4), accessed 2026-12-24
 22. [RobotLocomotion models, allegro_hand_description](https://github.com/RobotLocomotion/models/tree/master/allegro_hand_description), accessed 2026-11-18

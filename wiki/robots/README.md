@@ -36,7 +36,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [LEAP Hand](leap-hand.md) | Hands & Grippers | — | 16 | — | $1,771.74 in parts (2023-08-01) | 2 (Easy) | full | B | researched | 2026-11-18 |
 | [TriFinger](trifinger.md) | Hands & Grippers | — | 9 | — | $5,000 in parts (2020-08-08) | 4 (Hard) | full | B | researched | 2026-11-18 |
 | [Robotiq 2F-85](robotiq-2f-85.md) | Hands & Grippers | — | 1 | 5 | $9,271.41 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
-| [Allegro Hand](allegro-hand.md) | Hands & Grippers | — | 16 | 5 | — | — | software-only | B | vendor-claim | 2026-11-18 |
+| [Allegro Hand](allegro-hand.md) | Hands & Grippers | — | 16 | 5 | $9,450 to buy (2026-12-24) | — | software-only | B | vendor-claim | 2026-11-18 |
 | [Shadow Dexterous Hand](shadow-dexterous-hand.md) | Hands & Grippers | — | 20 | — | — | — | software-only | B | vendor-claim | 2026-11-18 |
 | [OpenBot](openbot.md) | Mobile Robots | — | 2 | — | $50 in parts (2021-03-10) | 2 (Easy) | full | A | researched | 2026-11-17 |
 | [ROSMO](rosmo.md) | Mobile Robots | — | 4 | — | $80 in parts (2026-12-14) | 2 (Easy) | full | B | researched | 2026-12-14 |

@@ -8,12 +8,14 @@ from __future__ import annotations
 
 import colorsys
 import re
+import shutil
 import sys
 import tempfile
 from copy import deepcopy
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Callable, Iterator, NamedTuple
+from urllib.parse import unquote
 from xml.dom import minidom
 from xml.etree import ElementTree
 
@@ -21,11 +23,27 @@ import mujoco
 import numpy as np
 import trimesh
 from numpy.polynomial import Polynomial
+from PIL import Image
 
 PRINTED = "#ff660f"
 DARKEST = 0.2  # black loses its shape in the picture
 MOST_STL_TRIANGLES = 200_000  # MuJoCo refuses an STL with more
+LARGEST_PICTURE = 1024  # pixels: a robot's own picture shows no more of the one that is laid on a mesh
 AXES = {"+x": (1, 0, 0), "-x": (-1, 0, 0), "+y": (0, 1, 0), "-y": (0, -1, 0), "+z": (0, 0, 1), "-z": (0, 0, -1)}
+
+
+class Picture:
+    """A picture that is laid on a mesh as its colour: rows of red, green and blue from 0 to 255, the top one first. Each is equal only to itself."""
+
+    def __init__(self, pixels: np.ndarray):
+        self.pixels = pixels
+        self._tinted: dict[str, Picture] = {}
+
+    def tinted(self, code: str) -> Picture:
+        """The picture as if seen through a glass of this colour: white becomes the colour itself."""
+        if code not in self._tinted:
+            self._tinted[code] = Picture((self.pixels * channels_of(code)).round().astype(np.uint8))
+        return self._tinted[code]
 
 
 class Part(NamedTuple):
@@ -37,6 +55,8 @@ class Part(NamedTuple):
     turn: np.ndarray  # 3 x 3 and 3 numbers: from the shape to the place in the posed robot
     shift: np.ndarray
     body: int = 0  # MuJoCo's number of the body that the part belongs to
+    picture: Picture | None = None
+    corners: np.ndarray | None = None  # with a picture: for each corner of each triangle its place there, from the left and from the top, 0 to 1
 
     @property
     def placed(self) -> np.ndarray:
@@ -44,8 +64,15 @@ class Part(NamedTuple):
 
 
 class Look(NamedTuple):
-    colour: tuple[float, float, float]
+    colour: tuple[float, float, float]  # with a picture, its middle colour
     metal: bool
+    picture: Picture | None = None
+
+
+class Surface(NamedTuple):
+    points: np.ndarray
+    triangles: np.ndarray
+    corners: np.ndarray | None
 
 
 class Robot(NamedTuple):
@@ -58,7 +85,7 @@ class Robot(NamedTuple):
     data: mujoco.MjData | None
 
 
-def load(model: dict, file: Path) -> dict[Look, tuple[np.ndarray, np.ndarray]]:
+def load(model: dict, file: Path) -> dict[Look, Surface]:
     """The robot's triangles by colour."""
     robot = load_robot(model, file)
     by_look: dict[Look, list[Part]] = {}
@@ -101,13 +128,15 @@ def slabs(part: Part, where: list | None, turn: np.ndarray, shift: np.ndarray) -
     normal, start = turn[row] @ part.turn, turn[row] @ part.shift + shift[row]  # the axis as the shape has it
     borders = [-np.inf, *places, np.inf]
     for number, (low, high) in enumerate(zip(borders, borders[1:]), 1):
-        points, triangles = part.points, part.triangles
+        points, triangles, places = part.points, part.triangles, None
+        if part.corners is not None:  # a point on a seam of the picture has several places in it: give each corner a point of its own
+            points, triangles, places = points[triangles].reshape(-1, 3), np.arange(triangles.size).reshape(-1, 3), part.corners.reshape(-1, 2)
         for way, border in ((1, low), (-1, high)):
             if np.isfinite(border) and len(triangles):
-                points, triangles, _ = trimesh.intersections.slice_faces_plane(points, triangles, way * normal, normal * (border - start))
+                points, triangles, places = trimesh.intersections.slice_faces_plane(points, triangles, way * normal, normal * (border - start), uv=places)
         if len(triangles):
             names = part.names + tuple(f"{name}|{number}" for name in part.names)
-            yield part._replace(names=names, shape=f"{part.shape} at {part.shift.round(4).tolist()} slab {number}", points=points, triangles=triangles)
+            yield part._replace(names=names, shape=f"{part.shape} at {part.shift.round(4).tolist()} slab {number}", points=points, triangles=triangles, corners=None if places is None else places[triangles])
 
 
 def pieces(part: Part) -> Iterator[Part]:
@@ -124,20 +153,23 @@ def pieces(part: Part) -> Iterator[Part]:
     surface = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1)
     largest_first = np.argsort(-np.bincount(group_of, surface, len(groups)), kind="stable")
     for number, group in enumerate(largest_first, 1):
-        used, triangles = np.unique(part.triangles[group_of == group], return_inverse=True)
+        chosen = group_of == group
+        used, triangles = np.unique(part.triangles[chosen], return_inverse=True)
         if len(used):
             names = part.names + tuple(f"{name}/{number}" for name in part.names)
-            yield part._replace(names=names, shape=f"{part.shape} piece {number}", points=part.points[used], triangles=triangles.reshape(-1, 3))
+            corners = None if part.corners is None else part.corners[chosen]
+            yield part._replace(names=names, shape=f"{part.shape} piece {number}", points=part.points[used], triangles=triangles.reshape(-1, 3), corners=corners)
 
 
 def ends_of(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return points.min(0), points.max(0)
 
 
-def joined(parts: list[Part], robot: Robot) -> tuple[np.ndarray, np.ndarray]:
+def joined(parts: list[Part], robot: Robot) -> Surface:
     starts = np.cumsum([0, *(len(part.points) for part in parts[:-1])])
     points = np.concatenate([part.placed for part in parts]) @ robot.turn.T + robot.shift
-    return points, np.concatenate([part.triangles + start for part, start in zip(parts, starts)])
+    corners = None if parts[0].corners is None else np.concatenate([part.corners for part in parts])
+    return Surface(points, np.concatenate([part.triangles + start for part, start in zip(parts, starts)]), corners)
 
 
 # ---- colours ----
@@ -147,13 +179,23 @@ def fits(pattern: str, part: Part) -> bool:
     return any(fnmatchcase(name, pattern) for name in part.names)
 
 
+def channels_of(code: str) -> tuple[float, ...]:
+    return tuple(int(code[i : i + 2], 16) / 255 for i in (1, 3, 5))
+
+
 def look(colours: dict[str, str], part: Part) -> Look:
     for pattern, wanted in colours.items():
         if fits(pattern, part):
             code, _, kind = (PRINTED if wanted == "printed" else wanted).partition(" ")
-            if not re.fullmatch(r"#[0-9a-f]{6}", code) or kind not in ("", "metal"):
-                raise RuntimeError(f"the colour '{wanted}' is neither 'printed' nor '#rrggbb', with or without ' metal'")
-            return Look(tuple(int(code[i : i + 2], 16) / 255 for i in (1, 3, 5)), kind == "metal")
+            if not re.fullmatch(r"#[0-9a-f]{6}", code) or kind not in ("", "metal", "tint"):
+                raise RuntimeError(f"the colour '{wanted}' is neither 'printed' nor '#rrggbb', alone or with ' metal' or ' tint'")
+            if kind != "tint":
+                return Look(channels_of(code), kind == "metal")
+            if not part.picture:
+                raise RuntimeError(f"{part.names[0]} has no picture that '{wanted}' could change")
+            return Look(tuple(round(old * new, 3) for old, new in zip(part.colour, channels_of(code))), False, part.picture.tinted(code))
+    if part.picture:
+        return Look(part.colour, False, part.picture)
     hue, saturation, value = colorsys.rgb_to_hsv(*part.colour)
     if value < DARKEST:
         return Look((DARKEST, DARKEST + 0.01, DARKEST + 0.03), False)
@@ -174,15 +216,56 @@ def compile_model(model: dict, file: Path) -> mujoco.MjModel:
             spec.modelfiledir = str(file.parent)
         mend_mesh_paths(spec, file)
         lighten_heavy_meshes(spec, file.parent, Path(scratch))
+        lay_pictures(spec)
         for mesh in spec.meshes:
             if "/dae-" in mesh.file:  # one colour of a mesh is often an open surface, which has no volume
                 mesh.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL
         return spec.compile()
 
 
+def lay_pictures(spec: mujoco.MjSpec) -> None:
+    """A URDF cannot say that a picture lies on a mesh, so stl_by_colour leaves it beside the mesh."""
+    for mesh in spec.meshes:
+        picture = Path(mesh.file).with_suffix(".png")
+        if "/dae-" not in mesh.file or not picture.is_file():
+            continue
+        name = f"picture {mesh.name or mesh.file}"
+        spec.add_texture(name=name, type=mujoco.mjtTexture.mjTEXTURE_2D, file=picture.as_posix())
+        spec.add_material(name=name).textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = name
+        for geom in spec.geoms:
+            if geom.meshname == (mesh.name or Path(mesh.file).stem):
+                geom.material = name
+
+
+def picture_of(compiled: mujoco.MjModel, material: int, known: dict[int, Picture]) -> Picture | None:
+    """The picture that a material lays on its mesh, in the colour of the material. Black becomes dark grey, as for a plain colour."""
+    if material < 0 or (texture := int(compiled.mat_texid[material, mujoco.mjtTextureRole.mjTEXROLE_RGB])) < 0:
+        return None
+    if compiled.tex_type[texture] != mujoco.mjtTexture.mjTEXTURE_2D:
+        return None
+    if material not in known:
+        height, width, depth = (int(size[texture]) for size in (compiled.tex_height, compiled.tex_width, compiled.tex_nchannel))
+        start = int(compiled.tex_adr[texture])
+        pixels = compiled.tex_data[start : start + height * width * depth].reshape(height, width, depth)
+        image = Image.fromarray(np.repeat(pixels, 3, axis=2) if depth == 1 else pixels[..., :3].copy())
+        image.thumbnail((LARGEST_PICTURE, LARGEST_PICTURE), Image.LANCZOS)
+        shades = np.asarray(image) / 255 * compiled.mat_rgba[material][:3]
+        value = shades.max(2, keepdims=True)
+        shades = shades + np.clip(DARKEST - value, 0, None) * 0.7  # not all of it, or a dark picture loses what is on it
+        known[material] = Picture((shades * 255).round().astype(np.uint8))
+    return known[material]
+
+
+def middle_colour(picture: Picture, corners: np.ndarray) -> tuple[float, float, float]:
+    """What the mesh shows most of the picture: its colour in the middle of each triangle, and of those the median."""
+    height, width, _ = picture.pixels.shape
+    place = (corners.mean(1) % 1 * (width, height)).astype(int)
+    return tuple(round(float(channel) / 255, 3) for channel in np.median(picture.pixels[place[:, 1] % height, place[:, 0] % width], 0))
+
+
 def mujoco_parts(model: dict, compiled: mujoco.MjModel, data: mujoco.MjData) -> Iterator[Part]:
     groups = model.get("groups", [1, 2])
-    drawn = set()
+    drawn, pictures = set(), {}
     for geom in range(compiled.ngeom):
         kind, material = compiled.geom_type[geom], compiled.geom_matid[geom]
         colour = compiled.mat_rgba[material] if material >= 0 else compiled.geom_rgba[geom]
@@ -199,7 +282,12 @@ def mujoco_parts(model: dict, compiled: mujoco.MjModel, data: mujoco.MjData) -> 
         points, triangles = mesh_of(compiled, mesh) if mesh >= 0 else plain_shape(kind, compiled.geom_size[geom])
         shape = f"mesh {mesh}" if mesh >= 0 else f"plain {kind} {compiled.geom_size[geom].tolist()}"
         place = data.geom_xmat[geom].reshape(3, 3).copy(), data.geom_xpos[geom].copy()
-        yield Part(names, tuple(float(channel) for channel in colour[:3]), shape, points, triangles, *place, int(compiled.geom_bodyid[geom]))
+        shade, picture, corners = tuple(float(channel) for channel in colour[:3]), None, None
+        if mesh >= 0 and compiled.mesh_texcoordadr[mesh] >= 0 and (picture := picture_of(compiled, material, pictures)):
+            first, start = int(compiled.mesh_faceadr[mesh]), int(compiled.mesh_texcoordadr[mesh])
+            corners = compiled.mesh_texcoord[start + compiled.mesh_facetexcoord[first : first + len(triangles)]].astype(float)
+            shade = middle_colour(picture, corners)
+        yield Part(names, shade, shape, points, triangles, *place, int(compiled.geom_bodyid[geom]), picture, corners)
 
 
 def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
@@ -257,21 +345,23 @@ def with_dae_as_stl(text: str, scratch: Path) -> str:
             for file, colour in reversed(ready[name]):
                 piece = deepcopy(shape)
                 piece.find("geometry/mesh").set("filename", file.as_posix())
-                if colour:  # the colours in the mesh are finer than the one that the URDF may give to all of it
+                if colour or file.suffix == ".obj":  # the colours in the mesh are finer than the one that the URDF may give to all of it
                     for old in piece.findall("material"):
                         piece.remove(old)
+                if colour:
                     ElementTree.SubElement(ElementTree.SubElement(piece, "material", name=colour), "color", rgba=colour)
                 link.insert(place, piece)
     return ElementTree.tostring(robot, encoding="unicode")
 
 
 def stl_by_colour(file: Path, folder: Path) -> list[tuple[Path, str | None]]:
-    """An STL in metres for each material of a DAE, called <file>-<material>, and its colour as a URDF writes it. None: it names no colour."""
+    """An STL in metres for each material of a DAE, called <file>-<material>, and its colour as a URDF writes it. None: it names no colour.
+    A material with a picture becomes an OBJ, which knows what lies where, with the picture beside it."""
     import collada
 
     unread = [collada.common.DaeUnsupportedError, collada.common.DaeBrokenRefError, collada.common.DaeMalformedError]
     scene = collada.Collada(str(file), ignore=unread)
-    found: dict[str, tuple[str | None, list[np.ndarray]]] = {}
+    found: dict[str, tuple[str | Path | None, list[np.ndarray], list[np.ndarray]]] = {}
     for geometry in scene.scene.objects("geometry") if scene.scene else []:
         for surface in geometry.primitives():
             if isinstance(surface, collada.polylist.BoundPolylist):
@@ -280,22 +370,51 @@ def stl_by_colour(file: Path, folder: Path) -> list[tuple[Path, str | None]]:
                 continue
             material = surface.material
             shade = getattr(getattr(material, "effect", None), "diffuse", None)
-            if isinstance(shade, collada.material.Map):
-                print(f"{file.name}: the picture on {material.name or material.id} is not read. Give its colour in `colours`", file=sys.stderr)
             colour = " ".join(f"{float(channel):.4g}" for channel in shade[:3]) + " 1" if isinstance(shade, tuple) else None
+            if isinstance(shade, collada.material.Map):
+                colour = picture_beside(file, shade.sampler.surface.image.path) if surface.texcoordset else None
+                if colour is None:
+                    print(f"{file.name}: the picture on {material.name or material.id} was not found. Give its colour in `colours`", file=sys.stderr)
             name = re.sub(r"\W+", "-", str(getattr(material, "name", None) or getattr(material, "id", None) or "plain"))
             # a URDF takes the unit of a DAE and leaves its up_axis aside, as RViz does
-            found.setdefault(name, (colour, []))[1].append(surface.vertex[surface.vertex_index].reshape(-1, 3) * (scene.assetInfo.unitmeter or 1))
+            _, corners, places = found.setdefault(name, (colour, [], []))
+            corners.append(surface.vertex[surface.vertex_index].reshape(-1, 3) * (scene.assetInfo.unitmeter or 1))
+            if surface.texcoordset:
+                places.append(surface.texcoordset[0][surface.texcoord_indexset[0]].reshape(-1, surface.texcoordset[0].shape[1])[:, :2])
     if not found:
         raise RuntimeError(f"{file.name} has no surface that can be read")
     folder.mkdir()
     made = []
-    for name, (colour, corners) in found.items():
+    for name, (colour, corners, places) in found.items():
         points = np.concatenate(corners)
+        if isinstance(colour, Path) and len(corners) == len(places):
+            write_obj(folder / f"{file.stem}-{name}.obj", points, np.concatenate(places))
+            if colour.suffix.lower() == ".png":
+                shutil.copyfile(colour, folder / f"{file.stem}-{name}.png")
+            else:  # MuJoCo reads no other kind
+                Image.open(colour).convert("RGB").save(folder / f"{file.stem}-{name}.png")
+            made.append((folder / f"{file.stem}-{name}.obj", None))
+            continue
         stl = folder / f"{file.stem}-{name}.stl"
         trimesh.Trimesh(points, np.arange(len(points)).reshape(-1, 3), process=False).export(stl)
-        made.append((stl, colour))
+        made.append((stl, colour if isinstance(colour, str) else None))
     return made
+
+
+def picture_beside(file: Path, name: str) -> Path | None:
+    """The picture that a DAE names, often with the path of its maker's computer: then the one with this name in the repository."""
+    name = unquote(name).removeprefix("file://").replace("\\", "/")
+    found = [file.parent / name, file.parent / Path(name).name, *top_of(file).rglob(Path(name).name)]
+    return next((path for path in found if path.is_file()), None)
+
+
+def write_obj(file: Path, points: np.ndarray, places: np.ndarray) -> None:
+    """Three points in a row are a triangle, and each has its place in the picture."""
+    with file.open("w", encoding="ascii") as obj:
+        np.savetxt(obj, points, "v %.7g %.7g %.7g")
+        np.savetxt(obj, places, "vt %.7g %.7g")
+        numbers = np.arange(1, len(points) + 1).reshape(-1, 3).repeat(2, axis=1)
+        np.savetxt(obj, numbers, "f %d/%d %d/%d %d/%d")
 
 
 def top_of(file: Path) -> Path:

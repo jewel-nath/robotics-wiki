@@ -13,7 +13,7 @@ license: {hardware: , software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/ROBOTIS-GIT/open_manipulator", docs: "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/overview/", cad: "https://cad.onshape.com/documents/9442f03bd8ccac084fda9dd3/w/039e8dbd53e0782540ea5b0d/e/6f08aa8ac3d3e5b3054f7782", paper: , site: "https://robotis.us/openmanipulator-x-rm-x52-tnm", shop: "https://robotis.us/openmanipulator-x-rm-x52-tnm"}
 specs: {arms: 1, dof: 5, payload_kg: 0.5, reach_mm: 380, mass_kg: 0.7, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: [robotis-dynamixel-x, "Dynamixel XM430-W350-T smart servos (5)"], mcu: [robotis-opencr, "none on the arm; OpenCR board or a U2D2 adapter with power hub, sold separately"], compute: "host PC, or OpenCR alone for simple control", sensors: ["servo encoders"], sim_models: ["URDF and Gazebo (open_manipulator_description)", "MJCF (open_manipulator_description, since 2026-09)", "URDF and SRDF (robot_descriptions, open_manipulator_x_description)"], ros2: official}
-cost: {type: retail, usd: 1629.09, as_of: 2026-11-18, source: "https://robotis.us/openmanipulator-x-rm-x52-tnm"}
+cost: {type: retail, usd: 1629.09, as_of: 2026-12-24, source: "https://robotis.us/openmanipulator-x-rm-x52-tnm"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-11-18, stars: 679, active: true}
 use_cases: [education, research, manipulation, teleop]
@@ -82,11 +82,11 @@ MuJoCo Menagerie has no OpenManipulator-X model; it carries the OMY-3M [12].
 
 | Item | Price (USD) | Type | Date | Source |
 |---|---|---|---|---|
-| OpenManipulator-X kit, unassembled (ROBOTIS US) | 1,629.09 | retail | 2026-11-18 | [4] |
+| OpenManipulator-X kit, unassembled (ROBOTIS US) | 1,629.09 | retail | 2026-12-24 | [4] |
 
 The kit holds the five servos, the plastic frame set, brackets, cables, fasteners and tools. It
 leaves out the 12 V 5 A supply, the U2D2 and power hub or OpenCR, and the base plate [4]. On
-2026-11-18 it was sold out, with stock expected in mid-January [4]. Building it without the kit is
+2026-11-18 and on 2026-12-24 it was sold out, with stock expected in mid-January [4]. Building it without the kit is
 harder: ROBOTIS's part list gives quantities but no prices and does not mark which parts are printed,
 and no licence is named for the hardware files [3][6].
 
@@ -108,7 +108,7 @@ and no licence is named for the hardware files [3][6].
   [1]; a clear upgrade path to the OMX and OMY in the same software [5].
 - **Limits:** only four arm joints, so the gripper cannot take an arbitrary orientation; 500 g
   payload and 380 mm reach (maker's claims) [1]; USD 1,629 before a controller and power supply
-  [4]; no licence named for the hardware files [6]; sold out on the day checked [4].
+  [4]; no licence named for the hardware files [6]; sold out on both days checked [4].
 
 ## What to reuse
 
@@ -128,7 +128,7 @@ and no licence is named for the hardware files [3][6].
 1. [ROBOTIS e-Manual: OpenMANIPULATOR-X specification](https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/), accessed 2026-11-18
 2. [ROBOTIS e-Manual: OpenMANIPULATOR-X overview](https://emanual.robotis.com/docs/en/platform/openmanipulator_x/overview/), accessed 2026-11-18
 3. [ROBOTIS e-Manual: OpenMANIPULATOR-X assembly and part list](https://emanual.robotis.com/docs/en/platform/openmanipulator_x/assembly/), accessed 2026-11-18
-4. [ROBOTIS US store: OpenManipulator-X (RM-X52-TNM)](https://robotis.us/openmanipulator-x-rm-x52-tnm), accessed 2026-11-18
+4. [ROBOTIS US store: OpenManipulator-X (RM-X52-TNM)](https://robotis.us/openmanipulator-x-rm-x52-tnm), accessed 2026-11-18 and 2026-12-24
 5. [open_manipulator repository README and changelog](https://github.com/ROBOTIS-GIT/open_manipulator), accessed 2026-11-18
 6. [ROBOTIS e-Manual: TurtleBot3 open source and licences](https://emanual.robotis.com/docs/en/platform/turtlebot3/opensource/), accessed 2026-11-18
 7. [Open Robotics Discourse: Introducing the OpenManipulator](https://discourse.openrobotics.org/t/introducing-the-openmanipulator/2595), accessed 2026-11-18

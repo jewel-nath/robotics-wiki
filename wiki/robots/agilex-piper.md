@@ -13,7 +13,7 @@ license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/agilexrobotics/agx_arm_ros", docs: "https://github.com/agilexrobotics/piper_sdk", cad: , paper: , site: "https://global.agilex.ai/products/piper", shop: "https://www.roboticscenter.ai/store/product/agilex-agilex-piper"}
 specs: {arms: 1, dof: 7, payload_kg: 1.5, reach_mm: 626, mass_kg: 4.2, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "six joint actuators plus a gripper; motor and gearbox models not published", mcu: "integrated controller in the arm", compute: "host PC over a USB-to-CAN adapter", sensors: ["joint encoders"], sim_models: ["URDF and MJCF (piper_ros, piper_description)", "Gazebo and MuJoCo setups (piper_ros, piper_sim)", "MJCF (MuJoCo Menagerie, agilex_piper)", "URDF and MJCF (robot_descriptions, piper_description and piper_mj_description)"], ros2: official}
-cost: {type: retail, usd: 3500, as_of: 2026-11-18, source: "https://www.roboticscenter.ai/store/product/agilex-agilex-piper"}
+cost: {type: retail, usd: 3500, as_of: 2026-12-24, source: "https://www.roboticscenter.ai/store/product/agilex-agilex-piper"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-14, stars: 72, active: true}
 use_cases: [imitation-learning, teleop, data-collection, research, manipulation, education]
@@ -84,11 +84,11 @@ the MJCF [9].
 
 | Item | Price | Type | Date | Source |
 |---|---|---|---|---|
-| PiPER arm, no gripper, with USB-to-CAN module and power adapter (Robotics Center, US) | USD 3,500 | retail | 2026-11-18 | [13] |
+| PiPER arm, no gripper, with USB-to-CAN module and power adapter (Robotics Center, US) | USD 3,500 | retail | 2026-12-24 | [13] |
 | PiPER arm (Generation Robots, France) | EUR 2,000 excl. VAT | retail | 2026-11-18 | [2] |
 
 AgileX's own site has no online checkout; it sells on inquiry [1]. Resale prices differ widely.
-The gripper and the teach pendant are sold separately [13].
+The gripper and the teach pendant are sold separately, at USD 500 each on 2026-12-24 [13].
 
 ## What is open
 
@@ -133,4 +133,4 @@ The gripper and the teach pendant are sold separately [13].
 10. [LeRobot repository README](https://github.com/huggingface/lerobot), accessed 2026-11-18
 11. [ProgVLA: Progress-Aware Robot Manipulation Skill Learning](https://arxiv.org/abs/2605.28231), accessed 2026-11-18
 12. [Tri-Manual Visuomotor Imitation Learning of Robot Policies](https://arxiv.org/abs/2607.25731), accessed 2026-11-18
-13. [Robotics Center store PiPER page](https://www.roboticscenter.ai/store/product/agilex-agilex-piper), accessed 2026-11-18
+13. [Robotics Center store PiPER page](https://www.roboticscenter.ai/store/product/agilex-agilex-piper), accessed 2026-11-18 and 2026-12-24

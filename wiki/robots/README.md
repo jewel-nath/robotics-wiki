@@ -16,8 +16,8 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [AM-ARM200](am-arm200.md) | Robot Arms | 1 | 7 | 1 | $387.77 in parts (2026-12-18) | 3 (Medium) | full | B | researched | 2026-12-18 |
 | [SO-ARM 102](so-arm-102.md) | Robot Arms | 1 | 6 | 0.3 | $388.40 in parts (2026-11-17) | 2 (Easy) | full | A | researched | 2026-11-17 |
 | [Koch v1.1](koch-v1-1.md) | Robot Arms | 1 | 6 | — | $477 in parts (2024-09-17) | 2 (Easy) | full | B | researched | 2026-11-18 |
-| [OpenManipulator-X](openmanipulator-x.md) | Robot Arms | 1 | 5 | 0.5 | $1,629.09 to buy (2026-11-18) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
-| [AgileX PiPER](agilex-piper.md) | Robot Arms | 1 | 7 | 1.5 | $3,500 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
+| [OpenManipulator-X](openmanipulator-x.md) | Robot Arms | 1 | 5 | 0.5 | $1,629.09 to buy (2026-12-24) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
+| [AgileX PiPER](agilex-piper.md) | Robot Arms | 1 | 7 | 1.5 | $3,500 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [UFACTORY xArm and Lite 6](ufactory-xarm.md) | Robot Arms | 1 | 6 | 5 | $9,175.86 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
 | [Baxter](baxter.md) | Robot Arms | 2 | 15 | 2.2 | $22,000 to buy (2012-09-18) | — | software-only | B | researched | 2026-11-18 |
 | [ALOHA and ALOHA 2](aloha.md) | Robot Arms | 2 | 14 | — | $27,067.41 in parts (2024-01-01) | 3 (Medium) | partial | B | researched | 2026-12-18 |
@@ -43,8 +43,8 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [Makerspet Mini, Loki, Fido and Snoopy](makerspet.md) | Mobile Robots | — | 2 | — | $150 as a kit (2026-12-14) | 1 (Very easy) | partial | B | researched | 2026-12-14 |
 | [Yahboom MicroROS V2 and ESP32 MicroROS car](yahboom-microros-cars.md) | Mobile Robots | — | 2 | — | $159 as a kit (2026-12-24) | 1 (Very easy) | closed-reference | B | researched | 2026-12-14 |
 | [TurtleBot3](turtlebot3.md) | Mobile Robots | — | 2 | 15 | $783.50 as a kit (2026-11-17) | 1 (Very easy) | partial | A | researched | 2026-11-17 |
-| [JPL Open Source Rover](jpl-open-source-rover.md) | Mobile Robots | — | 10 | — | $1,421.18 in parts (2026-11-17) | 3 (Medium) | full | A | researched | 2026-11-17 |
-| [TurtleBot (1, 2 and 4)](turtlebot.md) | Mobile Robots | — | 2 | 9 | $2,708 to buy (2026-11-18) | — | partial | B | researched | 2026-11-18 |
+| [JPL Open Source Rover](jpl-open-source-rover.md) | Mobile Robots | — | 10 | — | $1,421.18 in parts (2026-12-24) | 3 (Medium) | full | A | researched | 2026-11-17 |
+| [TurtleBot (1, 2 and 4)](turtlebot.md) | Mobile Robots | — | 2 | 9 | $2,884 to buy (2026-12-24) | — | partial | B | researched | 2026-11-18 |
 | [F1TENTH (RoboRacer)](f1tenth.md) | Mobile Robots | — | 2 | — | $3,022.29 in parts (2026-05-15) | 3 (Medium) | partial | A | researched | 2026-11-17 |
 | [AutoRally](autorally.md) | Mobile Robots | — | 3 | — | $14,635.25 in parts (2018-03-01) | 4 (Hard) | partial | B | researched | 2026-11-18 |
 | [Clearpath research bases (Husky, Jackal, Dingo, Ridgeback, Boxer)](clearpath-robots.md) | Mobile Robots | — | 4 | 100 | — | — | software-only | B | vendor-claim | 2026-11-18 |
@@ -57,7 +57,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [AhaRobot](aharobot.md) | Mobile Manipulators | 2 | 16 | 1.5 | $1,000 in parts (2026-05-05) | 4 (Hard) | partial | B | researched | 2026-11-05 |
 | [XLeRobot-Pro](xlerobot-pro.md) | Mobile Manipulators | 2 | 17 | — | $1,247.27 in parts (2026-10-26) | 3 (Medium) | full | B | researched | 2026-12-18 |
 | [MOSS](moss.md) | Mobile Manipulators | 1 | 8 | — | $1,390 in parts (2026-12-18) | 3 (Medium) | full | B | researched | 2026-12-18 |
-| [Nori A3](nori-a3.md) | Mobile Manipulators | 2 | 19 | 1.5 | $1,688 to buy (2026-11-05) | — | software-only | B | researched | 2026-11-05 |
+| [Nori A3](nori-a3.md) | Mobile Manipulators | 2 | 19 | 1.5 | $1,688 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-05 |
 | [Stanford TidyBot and TidyBot++](tidybot.md) | Mobile Manipulators | 1 | 16 | — | $5,379.63 in parts (2024-10-01) | 3 (Medium) | partial | B | researched | 2026-11-18 |
 | [Interbotix LoCoBot](locobot.md) | Mobile Manipulators | 1 | 11 | 0.25 | $6,449.95 to buy (2026-05-10) | — | software-only | B | researched | 2026-12-18 |
 | [MABEL](mabel.md) | Mobile Manipulators, Humanoids | 2 | 56 | — | $8,056.03 in parts (2026-07-31) | 5 (Very hard) | full | A | researched | 2026-11-24 |

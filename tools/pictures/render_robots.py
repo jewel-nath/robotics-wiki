@@ -150,7 +150,7 @@ def credit(model: dict, day: str) -> str:
     commit = model["commit"][:7]
     # YAML reads 1234567 and 12345e6 as numbers
     commit = commit if isinstance(yaml.safe_load(commit), str) and not re.fullmatch(r"[\de]+", commit) else text(commit)
-    fields = {"how": "model", "by": model["by"], "from": text(model.get("from", model["repo"])), "commit": commit, "licence": model["licence"], "made": day}
+    fields = {"how": "model", "by": text(model["by"]) if "," in model["by"] else model["by"], "from": text(model.get("from", model["repo"])), "commit": commit, "licence": model["licence"], "made": day}
     for field in ("shows", "note"):
         if model.get(field):
             fields[field] = text(model[field])

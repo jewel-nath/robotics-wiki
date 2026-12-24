@@ -104,8 +104,13 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **A linkage closed by `equality/connect` follows** the joints in `pose`, such as the six rods under Reachy Mini's head. Name the driven joints only.
   The script stops when the linkage cannot close.
 - **A URDF's collision shapes are left out before loading,** unless `groups` names 0: their files are often of a kind that MuJoCo cannot read.
-- **A wrong mesh path in a URDF is mended** when only one file in the fetched folders has that name.
+- **A wrong mesh path in a URDF or an MJCF is mended** when only one file in the fetched folders has that name.
 - **Has the repository both a URDF and an MJCF?** Look at both: in one of them a part may stand in the wrong place, as the tower of XLeRobot-Pro does.
+- **Several colours in one mesh,** such as a motor and its printed holder: name the mesh in `split`. Its loose pieces then become parts of their
+  own, `<name>/1` for the largest, and each can get its colour. Pupper v3 and Berkeley Humanoid Lite need it.
+- **Blender that works for minutes on one robot** without a picture was joining vertices of triangles that have no surface. They are left out now.
+- **A repository may keep its meshes in Git LFS.** They come by themselves when [git-lfs](https://git-lfs.com) is installed. Without it, each mesh is
+  a text of three lines that MuJoCo cannot read.
 - **A still from the maker's film** is a way when there is no photo of the whole robot. Name the film in `file`, and which frame in `note`.
 - **A `.xacro` is a URDF for the script:** write `format: urdf`. It finds `$(find package)` in the repository; `arguments` sets a `xacro:arg`.
 

@@ -58,17 +58,21 @@ their own. Their entries there name the maker and the source.
   3d/unitree-go2
 - CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
 - CC-BY-NC-SA: robots/reachy-mini, line-up/reachy-mini
-- CC-BY-NC-SA-4.0: robots/microban, line-up/microban
+- CC-BY-NC-SA-4.0: robots/microban, robots/nori-a3, line-up/microban,
+  line-up/nori-a3
 - CC-BY-NC-SA-4.0 AND Apache-2.0: robots/moss, line-up/moss
+- CC-BY-SA-4.0: robots/berkeley-humanoid-lite,
+  line-up/berkeley-humanoid-lite
 - CERN-OHL-P-2.0: robots/robonine-parallel-gripper,
   line-up/robonine-parallel-gripper
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
 - GPL-3.0 with added terms that forbid commercial use: robots/aharobot,
   line-up/aharobot
-- MIT: robots/crazyflie, robots/fastbot, robots/leap-hand,
-  robots/petoi-nybble-bittle, robots/umi-gripper, line-up/crazyflie,
+- MIT: robots/agilex-piper, robots/crazyflie, robots/fastbot,
+  robots/leap-hand, robots/petoi-nybble-bittle, robots/pupper-v3,
+  robots/umi-gripper, line-up/agilex-piper, line-up/crazyflie,
   line-up/fastbot, line-up/leap-hand, line-up/petoi-nybble-bittle,
-  line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
+  line-up/pupper-v3, line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
 - MIT AND BSD-3-Clause AND BSD-2-Clause: robots/tidybot, line-up/tidybot,
   3d/tidybot
 

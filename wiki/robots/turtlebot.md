@@ -14,7 +14,7 @@ license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/turtlebot/turtlebot4", docs: "https://turtlebot.github.io/turtlebot4-user-manual/", cad: "https://github.com/turtlebot/turtlebot4-hardware", paper: , site: "https://www.turtlebot.com/", shop: "https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot"}
 specs: {dof: 2, payload_kg: 9, reach_mm: , mass_kg: 3.945, size_mm: "342 x 339 x 351", speed_mps: 0.46, runtime_h: 2.5}
 stack: {actuators: "iRobot Create 3 two-wheel differential drive", mcu: "iRobot Create 3 base", compute: "Raspberry Pi 4B 4GB", sensors: [slamtec-rplidar, luxonis-oak-d, "RPLIDAR A1M8 2D lidar", "OAK-D-Pro stereo depth camera (OAK-D-Lite on the Lite)", "Create 3 base sensors"], sim_models: ["URDF/xacro (turtlebot4_description)", "Gazebo Harmonic on Jazzy, Ignition Fortress on Humble (turtlebot4_simulator)"], ros2: official}
-cost: {type: retail, usd: 2708.00, as_of: 2026-11-18, source: "https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot"}
+cost: {type: retail, usd: 2884.00, as_of: 2026-12-24, source: "https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2025-09-09, stars: 168, active: false}
 use_cases: [education, research, navigation, teleop]
@@ -69,8 +69,8 @@ with Yujin's Kobuki base and a charging dock [1]; the Kobuki driver has a ROS 2 
 
 | Item | Price (USD) | Type | Date | Source |
 |---|---|---|---|---|
-| TurtleBot 4 (Standard), RobotShop US | 2,708.00 | retail | 2026-11-18 | 7 |
-| TurtleBot 4 Lite, RobotShop US | 1,647.00 | retail | 2026-11-18 | 8 |
+| TurtleBot 4 (Standard), RobotShop US | 2,884.00 (2,708.00 on 2026-11-18) | retail | 2026-12-24 | 7 |
+| TurtleBot 4 Lite, RobotShop US | 1,754.00 (1,647.00 on 2026-11-18) | retail | 2026-12-24 | 8 |
 | TurtleBot 4 Standard, launch price | from 1,850 | retail | 2022-05-04 | 6 |
 | TurtleBot 4 Lite, launch price | 1,195 | retail | 2022-05-04 | 6 |
 
@@ -89,7 +89,7 @@ with Yujin's Kobuki base and a charging dock [1]; the Kobuki driver has a ROS 2 
 - **Strengths:** sold assembled with a lidar and a depth camera [2][7]; official ROS 2 packages and a
   Gazebo twin share one interface [3][4]; STEP and DXF drawings of plates and brackets help you add mounts [5].
 - **Limits:** indoor and slow, 0.31 m/s by default [2]; the closed Create 3 base means no rebuild from
-  open files, and the hardware files carry no licence [5][10]; the price rose from $1,850 to $2,708 [6][7].
+  open files, and the hardware files carry no licence [5][10]; the price rose from $1,850 to $2,884 [6][7].
 
 ## Related robots
 
@@ -105,7 +105,7 @@ with Yujin's Kobuki base and a charging dock [1]; the Kobuki driver has a ROS 2 
 4. [TurtleBot 4 User Manual: turtlebot4_simulator](https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_simulator.html), accessed 2026-11-18
 5. [turtlebot4-hardware repository](https://github.com/turtlebot/turtlebot4-hardware), accessed 2026-11-18
 6. [Clearpath Robotics: Clearpath Robotics launches TurtleBot 4 (2022)](https://store.clearpathrobotics.com/blogs/blog/clearpath-robotics-launches-turtlebot-4), accessed 2026-11-18
-7. [RobotShop US: Clearpath Robotics TurtleBot 4](https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot), accessed 2026-11-18
-8. [RobotShop US: Clearpath Robotics TurtleBot 4 Lite](https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-lite-mobile-robot), accessed 2026-11-18
+7. [RobotShop US: Clearpath Robotics TurtleBot 4](https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot), accessed 2026-11-18 and 2026-12-24
+8. [RobotShop US: Clearpath Robotics TurtleBot 4 Lite](https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-lite-mobile-robot), accessed 2026-11-18 and 2026-12-24
 9. [kobuki_ros repository (Kobuki ROS 2 driver)](https://github.com/kobuki-base/kobuki_ros), accessed 2026-11-18
 10. [iRobot Create 3 documentation](https://iroboteducation.github.io/create3_docs/), accessed 2026-11-18

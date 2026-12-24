@@ -21,6 +21,8 @@
 #               line that fits counts. The colour is "printed" (the wiki's orange, for robots that people print at home) or "#rrggbb",
 #               with " metal" after it for bare metal and silver paint. A part without a line keeps the model's colour, and black
 #               becomes dark grey. Colours given here stay as they are
+# split         meshes whose loose pieces become parts of their own, called <name>/1, <name>/2 and so on, the largest first. For a mesh
+#               that holds a motor and its holder in one, so that each gets its colour
 # leave_out     parts that are not drawn, named the same way
 # joints        joint: the name on its slider, at most eight, in the order of the sliders. Without this line all joints have one, or none
 #               when there are more than eight. A joint that is not named stands still, or follows the one that the model
@@ -50,6 +52,21 @@ aero-hand-open:
   pose: {right_index_mcp_flex: 0.12, right_index_pip: 0.15, right_index_dip: 0.1, right_middle_mcp_flex: 0.1, right_middle_pip: 0.13, right_middle_dip: 0.1, right_ring_mcp_flex: 0.12, right_ring_pip: 0.15, right_ring_dip: 0.1, right_pinky_mcp_flex: 0.14, right_pinky_pip: 0.17, right_pinky_dip: 0.1}
   # white plastic with pads of grey silicone, as in the maker's shop
   colours: {"*_tip_link": "#85888c", white: "#c4c8cc"}
+
+agilex-piper:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [agilex_piper]
+  file: agilex_piper/piper.xml
+  format: mjcf
+  licence: MIT
+  licence_file: agilex_piper/LICENSE
+  by: Omar Rayyan
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/agilex_piper
+  shows: With its gripper
+  # base, wrist and gripper black, the two links between them grey, as in the pictures on AgileX's page: the model is all grey
+  pose: {joint2: 1.1, joint3: -1.2, joint5: 0.9, joint7: 0.025}
+  colours: {link2_0: "#6f7276", link2_31: "#b4b8bc metal", link3_18: "#26272b", link3_19: "#26272b", link3_20: "#26272b", "link3_1[4-7]": "#85898d", base_link: "#26272b", "link[145678]": "#26272b"}
 
 aharobot:
   repo: https://github.com/hilookas/Astra_Hardwares
@@ -97,6 +114,22 @@ am-arm200:
   pose: {left_shoulder_lift: 0.5, left_elbow_flex: 0.5, left_wrist_flex: 1.5, left_gripper: 0.3}
   # all black, as in the photo of its makers: the model has one grey
   colours: {"*": "#26272b"}
+
+berkeley-humanoid-lite:
+  repo: https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets
+  commit: fc90fedd008b1e56a22e3c5221548d6b24f49707
+  folders: [data/robots/berkeley_humanoid/berkeley_humanoid_lite/mjcf, data/robots/berkeley_humanoid/berkeley_humanoid_lite/meshes, LICENCE]
+  file: data/robots/berkeley_humanoid/berkeley_humanoid_lite/mjcf/berkeley_humanoid_lite.xml
+  format: mjcf
+  licence: CC-BY-SA-4.0
+  licence_file: LICENCE
+  by: Hybrid Robotics, UC Berkeley
+  shows: Without its cables
+  pose: {leg_left_hip_pitch_joint: -0.2, leg_left_knee_pitch_joint: 0.4, leg_left_ankle_pitch_joint: -0.2, leg_right_hip_pitch_joint: -0.2, leg_right_knee_pitch_joint: 0.4, leg_right_ankle_pitch_joint: -0.2, arm_left_elbow_pitch_joint: 0.5, arm_right_elbow_pitch_joint: -0.5}
+  # each part is one mesh with its motor in it
+  split: ["*_visual"]
+  # white plastic, and black for the motors, the frame and the hands, as in the photo on the site of its makers: the model has only greys
+  colours: {"base_visual/[12]": "#c4c8cc", base: "#26272b", "*_hand_link": "#26272b", "*_visual/[2-5]": "#26272b", "*": "#c4c8cc"}
 
 crazyflie:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -147,6 +180,20 @@ interbotix-x-series-arms:
   colours: {black: "#26272a"}
   joints: {waist: Turn, shoulder: Shoulder, elbow: Elbow, forearm_roll: Forearm, wrist_angle: Wrist, wrist_rotate: Roll, left_finger: Gripper}
   sway: {waist: 0.32, elbow: 0.14, wrist_angle: 0.22, left_finger: 0.015}
+
+jpl-open-source-rover:
+  repo: https://github.com/nasa-jpl/osr-rover-code
+  commit: faa36b94af281d5cadaa15355fb0b9bc9d4709d9
+  folders: [ROS/osr_gazebo/urdf, ROS/osr_gazebo/meshes, ROS/osr_gazebo/package.xml, ROS/osr_bringup/config, LICENSE.txt]
+  file: ROS/osr_gazebo/urdf/osr.urdf.xacro
+  format: urdf
+  licence: Apache-2.0
+  licence_file: LICENSE.txt
+  by: NASA Jet Propulsion Laboratory (JPL)
+  shows: "With a closed body, no electronics, and larger wheels than the parts list of today"
+  note: "The wheels of the model are 164 mm across, those of the parts list 144 mm"
+  # bare aluminium and black wheels, as in osr-side-outside.jpg of its makers. Its body is of clear plates there: drawn light grey
+  colours: {body: "#cfd4d8", wheel: "#26272b", "*": "#c0c4c8 metal"}
 
 koch-v1-1:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -210,6 +257,21 @@ moss:
   # the colours of the photo of its maker: the model has a brighter red and blue
   colours: {"SO101_*": "#c33038", "NC90_*": "#53707d", Upper_cover_R9: "#53707d", "14_Bin*": "#53707d", "Track_*": "#5c625e"}
 
+nori-a3:
+  repo: https://github.com/Nori-Robotics/nori_description
+  commit: b00c80ba353810bae952fef4ae28eb86ca8b72ca
+  folders: [urdf, meshes, config, ros2_control, materials.yaml, package.xml, LICENSE, LICENSES, NOTICE]
+  file: urdf/nori.urdf.xacro
+  format: urdf
+  licence: CC-BY-NC-SA-4.0
+  licence_file: LICENSES/LICENSE-CC-BY-NC-SA-4.0.txt
+  by: Nori Robotics
+  shows: "Without its round ears, the lift half raised, the screen off"
+  note: "For non-commercial use. The column is a plain box in the model"
+  # white and black: the model's own, and the same in Nori's pictures of the head, chest and arms. No picture shows the base
+  pose: {lift_extension_joint: 0.35, left_shoulder_roll_joint: 1.4, right_shoulder_roll_joint: -1.4, left_elbow_pitch_joint: 1.2, right_elbow_pitch_joint: 1.2, left_gripper_joint: 0.3, right_gripper_joint: 0.3}
+  colours: {"*__shell": "#c4c8cc"}
+
 open-duck-mini:
   repo: https://github.com/apirrone/Open_Duck_Mini
   commit: b23317a485b3cec7d8417f352478778b3475173c
@@ -226,6 +288,21 @@ open-duck-mini:
   colours: {head: "#c4c8cc", "body_*": "#c4c8cc", "*_cache": "#c4c8cc", "trunk_*": "#c4c8cc", "roll_motor_*": "#c4c8cc", "foot_*": "#26272b", "*_antenna_holder": "#26272b", head_bot_sheet: "#26272b", "*_roll_to_pitch": "#26272b", sg90: "#26272b"}
   pose: {left_hip_yaw: 0.002, left_hip_roll: 0.053, left_hip_pitch: -0.63, left_knee: 1.368, left_ankle: -0.784, right_hip_yaw: -0.003, right_hip_roll: -0.065, right_hip_pitch: 0.635, right_knee: 1.379, right_ankle: -0.796}
 
+openmanipulator-x:
+  repo: https://github.com/ROBOTIS-GIT/open_manipulator
+  commit: 9d66eee9d563c30df8776dff8681d80279d877e1
+  folders: [open_manipulator_description/mujoco/open_manipulator_x, open_manipulator_description/meshes/open_manipulator_x, open_manipulator_description/urdf/open_manipulator_x, LICENSE]
+  file: open_manipulator_description/mujoco/open_manipulator_x/open_manipulator_x.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: ROBOTIS
+  # the mark of the simulation between the fingers
+  leave_out: [end_effector_link]
+  pose: {joint2: -0.6, joint3: 0.3, joint4: 0.9, gripper_left_joint: 0.01}
+  # all black, as in the shop of ROBOTIS: the model has one grey
+  colours: {"*": "#26272b"}
+
 petoi-nybble-bittle:
   repo: https://github.com/PetoiCamp/ros_opencat
   commit: 85962928970ee47f38d53cad56f8e304863a87f5
@@ -240,6 +317,22 @@ petoi-nybble-bittle:
   # it stands as in the photos of Petoi: the model lies flat
   pose: {shrfs_joint: -0.7, shrft_joint: 2.0, shlfs_joint: -0.7, shlft_joint: 2.0, shrrs_joint: 0.7, shrrt_joint: 2.0, shlrs_joint: 0.7, shlrt_joint: 2.0}
   colours: {"th_*": "#f7b500", "head__1": "#f7b500", "base_link": "#f7b500", "[a-l]_1": "#f7b500", "[a-l]__1": "#f7b500", "screw*": "#a8a8a8 metal", "*": "#26272b"}
+
+pupper-v3:
+  repo: https://github.com/Nate711/pupperv3-monorepo
+  commit: 6f96c5e79faa05492992c19918f8cd90b9243281
+  folders: [ros2_ws/src/pupper_v3_description/description/mujoco_xml, ros2_ws/src/pupper_v3_description/description/meshes/stl, ros2_ws/src/pupper_v3_description/LICENSE]
+  file: ros2_ws/src/pupper_v3_description/description/mujoco_xml/pupper_v3_complete.xml
+  format: mjcf
+  licence: MIT
+  licence_file: ros2_ws/src/pupper_v3_description/LICENSE
+  by: Gabrael Levine
+  shows: "In the colours of its documentation, without its cables"
+  keyframe: home
+  groups: [0, 1]
+  split: ["BodyV4*", "LegAssembly*"]
+  # pink and blue plastic, black motors and rubber feet, as in the film on the first page of its documentation: the model has one grey
+  colours: {"BodyV4*/2": "#26272b", "BodyV4*/6": "#26272b", "BodyV4*/[34]": "#1f86d8", "BodyV4*/5": "#8a8d91", base_link: "#d98fd0", "leg_*_1/1": "#26272b", "leg_*_1": "#d98fd0", "leg_*_2/2": "#d98fd0", "leg_*_2": "#26272b", "leg_*_3/1": "#1f86d8", "leg_*_3": "#26272b"}
 
 reachy-mini:
   repo: https://github.com/pollen-robotics/reachy_mini

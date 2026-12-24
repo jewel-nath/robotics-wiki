@@ -66,8 +66,9 @@ def load(model: dict, file: Path) -> dict[Look, tuple[np.ndarray, np.ndarray]]:
 def load_robot(model: dict, file: Path) -> Robot:
     compiled, data = (None, None) if model["format"] == "step" else posed(model, file)
     parts = list(step_parts(file) if compiled is None else mujoco_parts(model, compiled, data))
-    leave_out, colours = model.get("leave_out", []), model.get("colours", {})
-    for pattern in [*leave_out, *colours]:  # a name written wrongly must not pass unseen
+    leave_out, colours, split = model.get("leave_out", []), model.get("colours", {}), model.get("split", [])
+    parts = [piece for part in parts for piece in (pieces(part) if any(fits(pattern, part) for pattern in split) else [part])]
+    for pattern in [*split, *leave_out, *colours]:  # a name written wrongly must not pass unseen
         if not any(fits(pattern, part) for part in parts):
             raise RuntimeError(f"no part is called '{pattern}'. There are: {', '.join(sorted({name for part in parts for name in part.names}))}")
     parts = [part for part in parts if not any(fits(pattern, part) for pattern in leave_out)]
@@ -80,6 +81,26 @@ def load_robot(model: dict, file: Path) -> Robot:
     low, high = ends.min(0), ends.max(0)
     shift = -np.array([(low[0] + high[0]) / 2, (low[1] + high[1]) / 2, low[2]])
     return Robot([(look(colours, part), part) for part in parts], turn, shift, compiled, data)
+
+
+def pieces(part: Part) -> Iterator[Part]:
+    """The loose pieces of one mesh, such as a motor and its holder. The one with the most surface is called <name>/1."""
+    _, same = np.unique(np.round(part.points, 6), axis=0, return_inverse=True)  # an STL has each corner once for every triangle
+    joined_corners = same.reshape(-1)[part.triangles]
+    edges = np.concatenate([joined_corners[:, :2], joined_corners[:, 1:]])
+    groups = trimesh.graph.connected_components(edges, nodes=np.arange(same.max() + 1), engine="networkx")
+    group_of = np.empty(same.max() + 1, int)
+    for number, group in enumerate(groups):
+        group_of[group] = number
+    group_of = group_of[joined_corners[:, 0]]
+    corners = part.points[part.triangles]
+    surface = np.linalg.norm(np.cross(corners[:, 1] - corners[:, 0], corners[:, 2] - corners[:, 0]), axis=1)
+    largest_first = np.argsort(-np.bincount(group_of, surface, len(groups)), kind="stable")
+    for number, group in enumerate(largest_first, 1):
+        used, triangles = np.unique(part.triangles[group_of == group], return_inverse=True)
+        if len(used):
+            names = part.names + tuple(f"{name}/{number}" for name in part.names)
+            yield part._replace(names=names, shape=f"{part.shape} piece {number}", points=part.points[used], triangles=triangles.reshape(-1, 3))
 
 
 def ends_of(points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -120,6 +141,7 @@ def compile_model(model: dict, file: Path) -> mujoco.MjModel:
         if model["format"] == "urdf":
             file = readable_urdf(file, model, Path(scratch))
         spec = mujoco.MjSpec.from_file(str(file))
+        mend_mesh_paths(spec, file)
         lighten_heavy_meshes(spec, file.parent, Path(scratch))
         return spec.compile()
 
@@ -143,7 +165,7 @@ def mujoco_parts(model: dict, compiled: mujoco.MjModel, data: mujoco.MjData) -> 
 def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
     """A copy with real paths in place of package://, which MuJoCo does not know, and with the visual shapes kept, which it drops."""
     file = file.resolve()  # xacro reads a relative path from the folder of the file that names it
-    top = next(folder for folder in file.parents if (folder / ".git").exists())
+    top = top_of(file)
 
     def folder_of(name: str) -> str:
         packages = model.get("packages", {})
@@ -155,7 +177,7 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
 
     text = expanded(file, folder_of, model.get("arguments", {})) if file.suffix == ".xacro" else file.read_text(encoding="utf-8", errors="replace")
     text = re.sub(r"package://([^/\"]+)/", lambda match: folder_of(match[1]) + "/", text)
-    text = re.sub(r'filename="(?:file://)?(?![A-Za-z]:|/)([^"]+)"', lambda match: f'filename="{mesh_beside(file, match[1], top)}"', text)
+    text = re.sub(r'filename="(?:file://)?([^"]+)"', lambda match: f'filename="{mesh_beside(file, match[1], top)}"', text)
     # strippath: keep the folders. The rest lets a model load whose masses are missing or odd
     settings = 'strippath="false" discardvisual="false" fusestatic="false" balanceinertia="true" boundmass="0.001" boundinertia="0.000001"'
     text = re.sub(r"<mujoco>.*?</mujoco>|<!--.*?-->", "", text, flags=re.S)
@@ -167,8 +189,12 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
     return copy
 
 
+def top_of(file: Path) -> Path:
+    return next(folder for folder in file.resolve().parents if (folder / ".git").exists())
+
+
 def mesh_beside(file: Path, name: str, top: Path) -> str:
-    """The path of a mesh that a URDF names from its own folder. When that path is wrong, the only file with this name in the repository."""
+    """The path of a mesh that a model names from its own folder, or in full. When that path is wrong, the only file with this name in the repository."""
     mesh = (file.parent / name).resolve()
     if not mesh.is_file() and len(found := list(top.rglob(mesh.name))) == 1:
         mesh = found[0]
@@ -186,6 +212,15 @@ def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, s
         return xacro.process_file(str(file), mappings={name: str(value) for name, value in arguments.items()}).toxml()
     except (xacro.XacroException, substitution_args.SubstitutionException) as problem:
         raise RuntimeError(f"{file.name}: {problem}") from problem
+
+
+def mend_mesh_paths(spec: mujoco.MjSpec, file: Path) -> None:
+    """An MJCF may name a folder that its repository does not have. The copy of a URDF is mended before."""
+    for mesh in spec.meshes:
+        path = Path(spec.meshdir or "", mesh.file)
+        if mesh.file and not (file.parent / path).is_file():
+            mesh.name = mesh.name or path.stem
+            mesh.file = mesh_beside(file, path.as_posix(), top_of(file))
 
 
 def lighten_heavy_meshes(spec: mujoco.MjSpec, folder: Path, scratch: Path) -> None:

@@ -11,10 +11,10 @@ openness: software-only
 maker: Nori Robotics
 year: 2026
 license: {hardware: , software: Apache-2.0, docs: }
-links: {repo: "https://github.com/Nori-Robotics/nori_description", docs: "https://docs.norirobotics.com/guide/a3", cad: "https://github.com/Nori-Robotics/nori-printables", paper: "https://arxiv.org/abs/2605.16537", site: "https://www.norirobotics.com"}
+links: {repo: "https://github.com/Nori-Robotics/nori_description", docs: "https://docs.norirobotics.com/guide/a3", cad: "https://github.com/Nori-Robotics/nori-printables", paper: "https://arxiv.org/abs/2605.16537", site: "https://www.norirobotics.com", shop: "https://norirobotics.com/preorder"}
 specs: {arms: 2, dof: 19, payload_kg: 1.5, reach_mm: 550, mass_kg: 22.9, size_mm: "450 x 450 x 690", speed_mps: , runtime_h: 6}
 stack: {actuators: [feetech-sts3215, "Feetech serial-bus servos: 6 x STS3095, 2 x STS3250 and 10 x STS3215 (16 in the arms and grippers, 2 on the wheels); one unnamed electric motor in the lifting column"], mcu: [raspberry-pi-rp2040, "Raspberry Pi Pico for the lift, the IMU and battery voltage"], compute: [raspberry-pi, "Raspberry Pi 5, 4 GB; policies run on a laptop or server"], sensors: ["4 x 720p RGB cameras (two wrists, overhead, front)", "2D LiDAR, 12 m", "IMU"], sim_models: ["URDF/xacro with ros2_control (nori_description)"], ros2: official}
-cost: {type: retail, usd: 1688, as_of: 2026-11-05, source: "https://www.norirobotics.com"}
+cost: {type: retail, usd: 1688, as_of: 2026-12-24, source: "https://www.norirobotics.com"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-12-01, stars: 5, active: true}
 use_cases: [teleop, data-collection, imitation-learning, home]
@@ -77,7 +77,7 @@ tipping [3].
 
 ## Cost and BOM
 
-**$1,688**, retail, assembled, on Nori's site on 2026-11-05 [9]. There is no BOM. The prototype, a
+**$1,688**, retail, assembled, on Nori's site on 2026-11-05 and 2026-12-24 [9]. There is no BOM. The prototype, a
 different robot, took $947 in parts, $287 of it for a ball-screw lift: rails $22, screw and supports
 $80, servo and cable $40, frame $145 [2].
 
@@ -102,7 +102,8 @@ $80, servo and cable $40, frame $145 [2].
   with its wheels and casters 44% (computed from [3]: 7.56 and 10.04 of 22.88 kg).
 - **The sources disagree.** Lift speed is 30 mm/s in the paper [1], 50 mm/s in the protocol [5], 100
   and 150 mm/s in the model [3]. The first wrist axis has an STS3250 in the paper [1], an STS3215 in
-  the control file [3]. The site ships in "Fall 2026" [9]; the paper says since 21 July 2026 [1].
+  the control file [3]. On 2026-11-05 the site said "Fall 2026", on 2026-12-24
+  late December 2026 to early January 2027 for new orders [9]; the paper says since 21 July 2026 [1].
 - **Little is proven:** the SDK lists only base motion, pose, link mode and e-stop as verified on an
   A3 [6]. The assembly, charging, calibration and e-stop pages said "coming soon" [8].
 - **Security:** by the developer docs, the robot does not authenticate clients on the local network.
@@ -138,5 +139,5 @@ $80, servo and cable $40, frame $145 [2].
 6. [nori-sdk-py: Python SDK 1.1.0, commit be990c3](https://github.com/Nori-Robotics/nori-sdk-py), accessed 2026-11-05
 7. [Nori-Lab: laptop app and source of the docs](https://github.com/Nori-Robotics/Nori-Lab), accessed 2026-11-05
 8. [Nori docs: A3 and the guide pages](https://docs.norirobotics.com/guide/a3), accessed 2026-11-05
-9. [Nori Robotics site](https://www.norirobotics.com), accessed 2026-11-05
+9. [Nori Robotics site](https://www.norirobotics.com) and its [order page](https://norirobotics.com/preorder), accessed 2026-11-05 and 2026-12-24
 10. [feetech-motorlab: servo bench](https://github.com/Nori-Robotics/feetech-motorlab), accessed 2026-11-05

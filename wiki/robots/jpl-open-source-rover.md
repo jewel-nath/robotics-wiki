@@ -14,7 +14,7 @@ license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: https://github.com/nasa-jpl/open-source-rover, docs: https://open-source-rover.readthedocs.io, cad: https://cad.onshape.com/documents/e4f00b1a3d2edb1a84bbba1c/w/8ab8f394324bcc586236ef5d/e/9191e5ad2a70f387b419bc55, paper: , site: https://jplopensourcerover.com/}
 specs: {dof: 10, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 1.6, runtime_h: 3}
 stack: {actuators: 6 goBILDA 5203 Yellow Jacket planetary gear motors (223 rpm with encoders) and 4 goBILDA 2000-series dual-mode servos for steering, mcu: 3 RoboClaw 2x7A motor controllers and a PCA9685 servo driver on the custom control board, compute: "Raspberry Pi 3, 4 or 5", sensors: [drive motor encoders, INA260 current and voltage monitor], sim_models: [URDF/xacro (osr-rover-code repo osr_gazebo package)], ros2: official}
-cost: {type: bom, usd: 1421.18, as_of: 2026-11-17, source: https://github.com/nasa-jpl/open-source-rover/blob/master/parts_list/README.md}
+cost: {type: bom, usd: 1421.18, as_of: 2026-12-24, source: https://github.com/nasa-jpl/open-source-rover/blob/master/parts_list/README.md}
 build: {difficulty: 3, hours: 100, print_hours: }
 maturity: {last_commit: 2026-11-06, stars: 9787, active: true}
 use_cases: [education, hobby, research, teleop, navigation]
@@ -89,10 +89,11 @@ The servos must be calibrated once: a script finds the centre pulse width for ea
 
 ### Simulation
 
-`osr_gazebo` holds a URDF/xacro model and a Gazebo Classic world. The simulated rover runs the same
-kinematics code and reads the same dimension file as the hardware [11]. It still needs ROS 2 Humble
-with Gazebo Classic 11 (not Jazzy), and it is excluded from the default build; a Dockerfile runs it
-without a local install [9][11].
+`osr_gazebo` holds a URDF/xacro model and an empty Gazebo world. The simulated rover runs the same
+kinematics code and reads the same dimension file as the hardware [11]. Read on 2026-12-24, it runs in
+Gazebo Harmonic on ROS 2 Jazzy; Gazebo Classic on Humble stays in release v4.1.0 [11]. It is excluded
+from the default build. Its wheels are still the earlier Traxxas ones, 164 mm across and not 144 mm, and
+the launch file corrects the wheel radius for that [11].
 
 ## What it is used for
 
@@ -117,7 +118,7 @@ The parts list links every item to its seller and is generated from two CSV file
 | Electrical parts from Digi-Key | 90.80 | bom | 2 |
 | Extra parts not in the total (RoboClaws, Pi, battery, charger, PCBs, plates, wiring), project's estimate | about 500 | bom | 2 |
 
-- Prices were read on 2026-11-17 from the parts list in the repository; goBILDA may change prices
+- The total was read again on 2026-12-24, unchanged; the prices were read on 2026-11-17 from the parts list in the repository; goBILDA may change prices
   without notice [2].
 - The README headline says about $1,600 total; the parts list plus its own estimate for extras comes
   to about $1,900 (our sum) [1][2].
@@ -181,7 +182,7 @@ Apache-2.0 throughout [1][14].
 - Long build: 100 person-hours or more [1].
 - Costly for a hobby robot: about $1,900 with extras (our sum from the parts list) [2].
 - No sensors for autonomy in the base build; cameras and lidar are left to the builder [1].
-- Simulation lags the hardware stack: Gazebo Classic on Humble only [11].
+- The simulated rover has the older, larger wheels and no IMU yet [11].
 - Tied to the goBILDA catalogue; builders outside the US should check its shipping first [1].
 - Mass and size are not published for the current version.
 
@@ -207,7 +208,7 @@ Apache-2.0 throughout [1][14].
 ## Sources
 
 1. [JPL Open Source Rover repository README](https://github.com/nasa-jpl/open-source-rover), accessed 2026-11-17
-2. [OSR parts list](https://github.com/nasa-jpl/open-source-rover/blob/master/parts_list/README.md), accessed 2026-11-17
+2. [OSR parts list](https://github.com/nasa-jpl/open-source-rover/blob/master/parts_list/README.md), accessed 2026-11-17 and 2026-12-24
 3. [OSR control board assembly v2.0.3](https://github.com/nasa-jpl/open-source-rover/blob/master/electrical/pcb/README.md), accessed 2026-11-17
 4. [OSR wiring guide](https://github.com/nasa-jpl/open-source-rover/blob/master/electrical/wiring/README.md), accessed 2026-11-17
 5. [OSR mechanical overview](https://github.com/nasa-jpl/open-source-rover/blob/master/mechanical/README.md), accessed 2026-11-17
@@ -216,7 +217,7 @@ Apache-2.0 throughout [1][14].
 8. [OSR laser-cut body plates](https://github.com/nasa-jpl/open-source-rover/blob/master/mechanical/body/laser_cut_parts/README.md), accessed 2026-11-17
 9. [OSR rover code repository README](https://github.com/nasa-jpl/osr-rover-code), accessed 2026-11-17
 10. [OSR rover code: ROS overview](https://github.com/nasa-jpl/osr-rover-code/blob/master/ROS/README.md), accessed 2026-11-17
-11. [OSR rover code: Gazebo simulation package](https://github.com/nasa-jpl/osr-rover-code/blob/master/ROS/osr_gazebo/README.md), accessed 2026-11-17
+11. [OSR rover code: Gazebo simulation package](https://github.com/nasa-jpl/osr-rover-code/blob/master/ROS/osr_gazebo/README.md), accessed 2026-12-24
 12. [OSR rover code: Raspberry Pi setup](https://github.com/nasa-jpl/osr-rover-code/blob/master/setup/rpi.md), accessed 2026-11-17
 13. [OSR rover code: rover bringup and servo calibration](https://github.com/nasa-jpl/osr-rover-code/blob/master/setup/rover_bringup.md), accessed 2026-11-17
 14. [OSHWA certification US002551](https://certification.oshwa.org/us002551.html), accessed 2026-11-17

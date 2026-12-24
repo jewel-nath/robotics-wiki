@@ -37,13 +37,21 @@ def material(colour, metal):
     return made
 
 
+def without_flat_triangles(points, triangles):
+    """A CAD mesh may have thousands of triangles without a surface, and Blender then joins its vertices for many minutes."""
+    _, first, same = np.unique(np.round(points / 1e-5), axis=0, return_index=True, return_inverse=True)
+    triangles = same.reshape(-1)[triangles]
+    a, b, c = triangles.T
+    return points[first], triangles[(a != b) & (b != c) & (a != c)]
+
+
 def build(file):
     """The robot as one object for each look. Returns the two corners of the box round it."""
     parts = np.load(file)
     keys = sorted({name.split("|")[0] for name in parts.files})
     total = sum(len(parts[f"{key}|triangles"]) for key in keys)
     for key in keys:
-        points, triangles = parts[f"{key}|points"], parts[f"{key}|triangles"]
+        points, triangles = without_flat_triangles(parts[f"{key}|points"], parts[f"{key}|triangles"])
         mesh = bpy.data.meshes.new(key)
         mesh.from_pydata(points.tolist(), [], triangles.tolist())
         mesh.materials.append(material(parts[f"{key}|colour"].tolist(), bool(parts[f"{key}|metal"])))

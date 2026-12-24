@@ -40,6 +40,23 @@
 # arguments     .xacro only: name: value, for the arguments (xacro:arg) that should not have their default
 # add           .xacro only: lines of xacro that are read after the file, for one that only says how a robot is built and builds none
 
+# Not a robot but one printed part of the SO-101, for the page about 3D models with AI. Do not use --keep: copy vendor/pictures/robots/robots/3d-cad.webp
+# to pictures/sections/ by hand. draw_part.py draws the sheet of the same part.
+3d-cad:
+  repo: https://github.com/TheRobotStudio/SO-ARM100
+  commit: 141aea7bcac2744d92998e30268c413202a56f96
+  folders: [STEP/SO101/Upper_arm_SO101.step, LICENSE]
+  file: STEP/SO101/Upper_arm_SO101.step
+  format: step
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: The Robot Studio
+  tolerance: 0.02
+  # it stands on the end that holds the shoulder's motor
+  front: +y
+  up: +x
+  colours: {"*": printed}
+
 aero-hand-open:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435

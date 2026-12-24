@@ -12,6 +12,9 @@ Scripts for the pictures in [pictures/](../../pictures/credits.yaml). They run b
 | [blender_studio.py](blender_studio.py) | The studio in Blender: lights, the two cameras, the floor that only shows the shadow |
 | [blender_lighten.py](blender_lighten.py) | Takes triangles away in Blender, in steps, and measures how far each step is from the full shape |
 | [prepare.py](prepare.py) | Makes product pictures of many makers look alike |
+| [simulate.py](simulate.py) | Lets the SO-101 pick up a block in MuJoCo, for the picture of Simulation |
+| [draw_part.py](draw_part.py) | Draws the sheet of a printed part, for the picture of 2D drawings |
+| [finish_section.py](finish_section.py) | Makes that sheet, or a render of a circuit board, ready for `pictures/sections/` |
 
 ## A robot's pictures
 
@@ -88,7 +91,28 @@ until no more fit. The last words of the printed line say how far off the worst 
   of its own. Name the one that should have the slider in `joints`. A linkage closed by `equality/connect` stands still under the sliders.
 - **A robot of parts from several makers** needs all their licences: `licence: MIT AND BSD-3-Clause`, and a list of files in `licence_file`.
 
+## The four jobs of Build with AI
+
+Each shows a real result, `pictures/sections/<job>.webp`. Make it again so, look at it, copy it there and set `made` and `commit` in `credits.yaml`:
+
+- **simulation:** `uv run tools/pictures/simulate.py vendor/pictures/simulation.webp`. It prints what the grip carries, which must be the
+  block's weight.
+- **3d-cad:** `uv run tools/pictures/render_robots.py 3d-cad`, without `--keep`. The picture is `vendor/pictures/robots/robots/3d-cad.webp`.
+- **2d-drawing:** the four commands at the top of [draw_part.py](draw_part.py). Then `cad server stop`.
+- **pcb-design:** fetch `hw/x1` of [moteus](https://github.com/mjbots/moteus), a board that brings the 3D models of its parts. In that folder, with
+  KiCad 10 and the folder of its own 3D models (`share/kicad/3dmodels`) in place of `<models>`:
+
+  ```bash
+  kicad-cli pcb render moteus_x1.kicad_pcb -o pcb-design.png -D KICAD6_3DMODEL_DIR=<models> --width 2400 --height 2400 --quality high --perspective --rotate "-42,0,25" --zoom 0.62 --light-top 0.7 --light-camera 0.25 --light-side 0.45 --background transparent
+  ```
+
+  Then `finish_section.py` makes the `.webp` from it.
+
 ## Traps
+
+- **A board without the 3D models of its parts looks empty,** and `kicad-cli` does not say so. Look at the paths in the `.kicad_pcb` (`model "..."`) first.
+- **The middle of the SO-101's open gripper is not the middle between its jaws:** the block must stand nearer to the jaw that does not move, or that
+  jaw comes down on it.
 
 - **A maker's logo, name or web address at the edge of a photo stays.** Never cut it off. Only a name across the product is a reason to take another photo.
 - **A git server gives a single commit only by its full name.** So `commit` in `models.yaml` has all 40 letters.

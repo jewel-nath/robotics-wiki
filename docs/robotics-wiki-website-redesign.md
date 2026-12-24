@@ -403,6 +403,8 @@ PC.
 | 2026-12-24 | A picture laid on a mesh is drawn as it is, at most 1024 pixels wide, and `tint` in `models.yaml` changes its colour. In a 3D model for a page such a mesh still has one plain colour |
 | 2026-12-24 | A model that leaves out parts of the robot may be drawn when the line under the picture names them (`shows`), as for XLeRobot-Pro and MOSS |
 | 2026-12-24 | Haller has no picture: its mobile base is not built, the model of it is boxes and cylinders, and its build guide says that photos are still to come |
+| 2026-12-24 | The four jobs of Build with AI have real results now: an SO-101 that lifts a block in MuJoCo, the board of a moteus x1, and the upper arm of the SO-101 as a part and as a drawing. Nothing on the site uses the drawn `sections/board`, `lidar`, `meter` and `printer` any more |
+| 2026-12-24 | Stack-chan and OpenBot have their makers' pictures. In the line-up a maker's picture may stand when it is seen straight from the front or the side and one of its measures is published: that gives its scale |
 
 ## 10. Checks
 

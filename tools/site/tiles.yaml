@@ -26,17 +26,12 @@ link_picture: [turtlebot3, so-101, lekiwi, xlerobot, upkie, mabel]
 sections:
   wiki/robots: robots/so-101
   wiki/components: components/feetech-sts3215-12v
-  wiki/build-with-ai: sections/board
+  wiki/build-with-ai: sections/pcb-design
   wiki/software: robots/fastbot
   wiki/robot-learning: robots/lekiwi
-  wiki/guides: sections/lidar
-  skills: sections/printer
+  wiki/guides: components/livox-mid-360
+  skills: sections/simulation
   wiki/applications: robots/mabel
 
-# What stands for a job of Build with AI until a picture of a real result is there: that one is pictures/sections/<job>.webp, and it is shown
-# as soon as it exists.
-jobs:
-  2d-drawing: sections/lidar
-  3d-cad: sections/printer
-  pcb-design: sections/board
-  simulation: sections/meter
+# A job of Build with AI shows pictures/sections/<job>.webp, a real result. Name here what stands for a new job until it has one.
+jobs: {}

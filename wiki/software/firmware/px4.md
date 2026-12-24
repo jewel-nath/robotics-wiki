@@ -66,6 +66,11 @@ topics [5]. WSL2 builds but cannot upload [2].
   Dronecode test team [3]. 1 MB `fmu-v2` builds overflow flash [2].
 - **The bridge is unauthenticated** and writes into uORB: use a direct serial or Ethernet link [5].
 
+## Robots that use it
+
+[Holybro X500 V2](../../robots/holybro-x500-v2.md), a kit that PX4's documents build step by step, and
+[ModalAI Starling 2](../../robots/modalai-starling-2.md), with cameras and computer on board.
+
 ## Alternatives
 
 [ArduPilot](ardupilot.md), [MAVROS](../ros2/mavros.md), [micro-ROS](micro-ros.md); Betaflight, INAV (FPV).

@@ -6,7 +6,7 @@ tags: []           # at most 6, the most useful first: the words under tags in t
 keywords: []       # every other word somebody may search for: models, makers, chips, other names
 types: []          # one or two, the main one first: the words under robot_types in tools/words.yaml
 tier:              # A | B
-drive: []          # how it moves: differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying; empty if it stands
+drive: []          # how it moves: differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying, thrusters; empty if it stands
 openness:          # full | partial | software-only | closed-reference
 maker:
 year:

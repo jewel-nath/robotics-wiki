@@ -7,7 +7,7 @@ keywords: [disaster, climate, flood, flash-flood, lightning, cyclone, fire, buil
 scope: Natural and urban hazards and drinking water, with Bangladesh's numbers first; searching collapsed buildings is on the defense page, and hazard ideas are tested only with safe sources and models.
 segments: [flash-floods, river-floods, lightning, cyclones, fires, building-safety, heat, drinking-water, landslides, river-erosion, drainage, sanitation-work, river-plastic]
 counts: {products: 21, projects: 12, ideas: 13}
-related: [espressif-esp32-s3, esp-idf, arduino, yolo, opencv, ardupilot, slam-toolbox, choose-an-mcu-and-firmware-stack]
+related: [espressif-esp32-s3, esp-idf, arduino, yolo, opencv, bluerov2, blueboat, openmantaclaus, ardupilot, slam-toolbox, choose-an-mcu-and-firmware-stack]
 evidence: researched
 last_verified: 2026-11-29
 ---

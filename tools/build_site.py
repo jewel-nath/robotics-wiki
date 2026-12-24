@@ -92,6 +92,7 @@ MOVES = {
     "tracks": "tracks",
     "legs": "legs",
     "flying": "rotors",
+    "thrusters": "propellers in the water",
 }
 LINK_NAMES = {"repo": "code", "docs": "documents", "cad": "CAD", "paper": "paper", "site": "site"}
 ROBOTS_SHOWN = 8  # on the page of a component; the others are folded

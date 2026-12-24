@@ -45,7 +45,7 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `types` | list of one or two words from `robot_types` in [tools/words.yaml](../tools/words.yaml), the main one first. The robot lists show both, and the website's filter finds a robot by either |
 | `tier` | `A` (full profile), `B` (short card) |
 | `openness` | `full`, `partial`, `software-only`, `closed-reference` |
-| `drive` | list of `differential`, `skid-steer`, `omni`, `mecanum`, `swerve`, `ackermann`, `tracks`, `legs`, `flying`; empty when it stands still or nobody says how it moves. The Atlas's table "By how they move" is made from it |
+| `drive` | list of `differential`, `skid-steer`, `omni`, `mecanum`, `swerve`, `ackermann`, `tracks`, `legs`, `flying`, `thrusters`; empty when it stands still or nobody says how it moves. The Atlas's table "By how they move" is made from it |
 | `maker`, `year` | who made it, first public year |
 | `license` | `{hardware, software, docs}`, SPDX ids where they exist |
 | `links` | `{repo, docs, cad, paper, site, shop}`; `shop` is the maker's own shop, or a shop that sells this robot or its kit |

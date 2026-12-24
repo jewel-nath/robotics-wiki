@@ -72,21 +72,21 @@ skills/  mcp/  sources/  tools/  templates/  projects/                   stay wh
 
 `category` becomes `types`: one or two words from this list, the main one first.
 
-| Type | Shown as | Robots, second types counted |
+| Type | Shown as | Robots on 2026-12-25, second types counted |
 |---|---|---|
-| `robot-arm` | Robot Arms | 17 |
+| `robot-arm` | Robot Arms | 18 |
 | `hand-gripper` | Hands & Grippers | 9 |
-| `mobile-robot` | Mobile Robots | 16 |
-| `mobile-manipulator` | Mobile Manipulators: wheels and arms | 25 |
+| `mobile-robot` | Mobile Robots | 19 |
+| `mobile-manipulator` | Mobile Manipulators: wheels and arms | 26 |
 | `humanoid` | Humanoids | 24 |
-| `robot-dog` | Robot Dogs: four legs | 10 |
+| `robot-dog` | Robot Dogs: four legs | 11 |
 | `other-walker` | Other Walkers: two or six legs | 4 |
-| `drone` | Drones | 1 |
+| `drone` | Drones | 5 |
 | `companion` | Companions & Desk Pets | 9 |
-| `water-robot` | Water Robots | 0 |
-| `exoskeleton` | Exoskeletons | 0 |
+| `water-robot` | Water Robots | 4 |
+| `exoskeleton` | Exoskeletons | 3 |
 
-The 103 robots all fit, and `other` is no longer needed. [Appendix A](#appendix-a-robots-whose-type-changes) names those that change.
+The first 103 robots all fit, and so do the 17 of research batch 7; and `other` is no longer needed. [Appendix A](#appendix-a-robots-whose-type-changes) names those that change.
 
 **Not types, but filters of their own:** what it is used for (`use_cases`), how it moves (`drive`), arms, cost, openness and how hard it is to
 build. `build.difficulty` is filled for 45 of 103 robots, so step 2 fills it for every robot that somebody can build.
@@ -345,6 +345,17 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-25 | Seven pages: battery charger; battery spot welder; battery testers; LiPo bag and extinguisher; FDM printer with PLA; hot air with hot plate; thermal camera. The other new tools are rows only |
 | 2026-12-25 | A shop that shows prices in the money of the visitor's country is read with its own address for US dollars (`?currency=USD`), which then is the row's link. A price for a limited time is used, and the note says that it is a sale price |
 | 2026-12-25 | A shop that answered with a refusal or a bot check gave no price: Seeed, GetFPV, Ace Hardware, DigiKey, Prusa and others. A maker's page that could not be opened (HOTA, ZKETECH) is replaced by the shop's page, and `figures_from` says so |
+| 2026-12-25 | Research batch 7, the missing robots: 17 new pages, so 120 robots. Drones: Holybro X500 V2, Flix, LiteWing, ModalAI Starling 2. Water robots: BlueROV2, BlueBoat, OpenMantaClaus, LoCO AUV. Exoskeletons: OpenExo, EduExo Pro, AirExo-2. Kits: Waveshare UGV Rover and RoArm-M2, Yahboom ROSMASTER X3 and M3 Pro, Hiwonder MentorPi and PuppyPi. BlueROV2 and OpenExo are full profiles, the others short cards |
+| 2026-12-25 | A new word for `drive`: `thrusters`, for robots that propellers push through the water. Without it they would stand among those that do not move |
+| 2026-12-25 | A prosthesis takes the place of a limb and is not worn over one, so the Open Source Leg is no `exoskeleton`. No type was added for one robot: the page of OpenExo names it and says why it is not in the list |
+| 2026-12-25 | AirExo-2 has no motors and records how a person moves. It is worn on the arms, so it is an `exoskeleton`, and the page says at once that it helps a robot and not its wearer |
+| 2026-12-25 | Agilicious got no page: its licence allows only researchers to whom the university gives access, and its repository has not changed since March 2023. MeCO, an underwater robot of the makers of LoCO, waits: its repository of documents has not changed since July 2024 |
+| 2026-12-25 | "No licence file" is told as it is. Yahboom's two robots are `closed-reference`, like its cars before, because the lessons are public and nothing says that the code may be used. Flix is `partial` for the same reason, although all its files are there |
+| 2026-12-25 | A robot whose price stands only in Swiss francs or Australian dollars has an empty `cost` and the price in the text (EduExo Pro, OpenMantaClaus). A shop that refused the script gives no price (ModalAI, Holybro); for the X500 another shop's price stands |
+| 2026-12-25 | For a kit in several versions the frontmatter has the cheapest price, and the text says what is not in it. Often that is the computer or the battery |
+| 2026-12-25 | Pages on robots that fly, swim or are worn have a part called Safety. What comes from a source is marked with its number, and the rest is called our own advice. No page calls an exoskeleton safe to wear |
+| 2026-12-25 | OpenExo's price and mass were read once, in the preprint. The second reading was refused by bioRxiv, so they wait for a check in a normal browser |
+| 2026-12-25 | The new robots show their makers' pictures, not our renders. Water pictures and one drone keep their ground, because cutting them out tore their edges |
 
 ## Appendix A: robots whose type changes
 

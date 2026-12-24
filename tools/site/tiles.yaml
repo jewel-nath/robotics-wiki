@@ -11,6 +11,8 @@ robot_types:
   other-walker: robots/upkie
   drone: robots/crazyflie
   companion: robots/stack-chan
+  water-robot: robots/bluerov2
+  exoskeleton: robots/openexo
 
 component_folders:
   microcontrollers: components/espressif-esp32-s3-devkitc-1-n32r16v

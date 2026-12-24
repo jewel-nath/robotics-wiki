@@ -35,6 +35,20 @@
 - {ask: balance robot, pages: [wiki/robots/upkie.md]}
 - {ask: desk robot, pages: ["wiki/robots/README.md?type=companion"]}
 
+# drones, water robots, exoskeletons and the kits
+- {ask: quadcopter, pages: ["wiki/robots/README.md?type=drone"]}
+- {ask: px4 drone kit, pages: [wiki/robots/holybro-x500-v2.md]}
+- {ask: esp32 drone, pages: [wiki/robots/flix.md, wiki/robots/litewing.md]}
+- {ask: water robot, pages: ["wiki/robots/README.md?type=water-robot"]}
+- {ask: underwater robot, pages: ["wiki/robots/README.md?type=water-robot", wiki/robots/bluerov2.md, wiki/robots/openmantaclaus.md, wiki/robots/loco-auv.md]}
+- {ask: rov, pages: [wiki/robots/bluerov2.md]}
+- {ask: robot boat, pages: [wiki/robots/blueboat.md]}
+- {ask: exoskeleton, pages: ["wiki/robots/README.md?type=exoskeleton"]}
+- {ask: open exoskeleton, pages: [wiki/robots/openexo.md, "wiki/robots/README.md?type=exoskeleton"]}
+- {ask: waveshare arm, pages: [wiki/robots/waveshare-roarm-m2.md]}
+- {ask: hiwonder, pages: [wiki/robots/hiwonder-mentorpi.md, wiki/robots/hiwonder-puppypi.md, wiki/components/motors/hiwonder-yahboom-bus-servo.md]}
+- {ask: rosmaster, pages: [wiki/robots/yahboom-rosmaster-x3.md, wiki/robots/yahboom-rosmaster-m3-pro.md]}
+
 # lab tools
 - {ask: multimeter, pages: [wiki/lab-tools/measuring/multimeter.md, "wiki/lab-tools/measuring/README.md?kind=multimeter"]}
 - {ask: soldering iron, pages: [wiki/lab-tools/soldering/soldering-station.md]}

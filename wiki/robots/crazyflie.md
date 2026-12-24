@@ -94,6 +94,9 @@ store refused automated reads, so its price was not checked.
 
 ## Related robots
 
+- [LiteWing](litewing.md): a much cheaper ESP32 drone that the Crazyflie's Python tools can steer.
+- [Flix](flix.md): to build one of this size from loose parts, with code written to be read.
+- [Holybro X500 V2](holybro-x500-v2.md): a large kit with PX4 that carries a computer.
 - [OpenBot](openbot.md): another cheap research platform for learned control, on the ground.
 - [TurtleBot](turtlebot.md): the ground robot many of the same labs use to learn ROS 2.
 

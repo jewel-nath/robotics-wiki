@@ -34,7 +34,7 @@ types:
       types: robot_types
       use_cases: uses
       tier: [A, B]
-      drive: [differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying]
+      drive: [differential, skid-steer, omni, mecanum, swerve, ackermann, tracks, legs, flying, thrusters]
       openness: [full, partial, software-only, closed-reference]
   part:
     required: [kind]  # its `folder` in tools/words.yaml must be the page's; a list when the page's models have several

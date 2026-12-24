@@ -78,6 +78,7 @@ DRIVES = {
     "tracks": "two tracks",
     "legs": "walks",
     "flying": "flies",
+    "thrusters": "propellers push it through the water",
 }
 
 

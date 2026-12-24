@@ -7,7 +7,7 @@ keywords: [health, healthcare, dengue, aedes, tuberculosis, microscopy, newborn,
 scope: Clinics, hospitals, public health, disability and elderly care, with Bangladesh's numbers first; ideas are screening and alerting aids, never treatment, and need a clinical partner and approval before use on patients; disaster rescue is on the defense page.
 segments: [dengue-and-vectors, tuberculosis, malaria, newborn-care, maternal-health, malnutrition, hospital-wards, dispensing, disability-aids, prosthetics, elderly-care]
 counts: {products: 20, projects: 14, ideas: 14}
-related: [espressif-esp32-s3, esp-idf, yolo, opencv, so-101, lerobot, choose-an-mcu-and-firmware-stack]
+related: [espressif-esp32-s3, esp-idf, yolo, opencv, so-101, openexo, eduexo-pro, lerobot, choose-an-mcu-and-firmware-stack]
 evidence: researched
 last_verified: 2026-11-29
 ---

@@ -66,6 +66,11 @@ in `APM/scripts` (`SCR_ENABLE 1`) add drivers [7]; Mission Planner and MAVProxy 
 - **EKF and memory.** Without GPS the EKF needs an origin; 4.7 can reuse the last known one
   (`AHRS_ORIGIN_LAT/LON/ALT`) [5]. A script heap set too large can stop the EKF starting [7].
 
+## Robots that use it
+
+Under water, with ArduSub: [BlueROV2](../../robots/bluerov2.md), [OpenMantaClaus](../../robots/openmantaclaus.md) and
+[LoCO AUV](../../robots/loco-auv.md). On the water, with ArduRover: [BlueBoat](../../robots/blueboat.md).
+
 ## Alternatives
 
 [PX4](px4.md), [MAVROS](../ros2/mavros.md), [micro-ROS](micro-ros.md); Betaflight, INAV (FPV craft).

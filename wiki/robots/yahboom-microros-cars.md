@@ -127,6 +127,7 @@ A plain reading, not legal advice:
 
 ## Related robots
 
+- [Yahboom ROSMASTER X3](yahboom-rosmaster-x3.md): the same maker's larger car, with a computer and a depth camera on it.
 - [Makerspet](makerspet.md): raw lidar bytes in numbered messages of about 480 bytes, decoded on the PC.
 - [ROSMO](rosmo.md): raw lidar bytes in plain UDP, outside micro-ROS.
 - [FastBot](fastbot.md): the lidar on a Raspberry Pi, so the scan is ordinary ROS 2 traffic.

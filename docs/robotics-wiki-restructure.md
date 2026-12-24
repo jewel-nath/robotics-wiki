@@ -244,7 +244,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | 2026-12-24, `3294f98` |
 | 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | 2026-12-24, `a874ae2` and `a7a8ee5` |
 | 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | 2026-12-24, `f6b99af` |
-| 7 | **Components,** in the batches below | each folder has rows and at least one page | running: batches 1 and 2 done 2026-12-24, `570b28f`, `801726d` |
+| 7 | **Components,** in the batches below | each folder has rows and at least one page | running: batches 1 to 3 done 2026-12-24, `570b28f`, `801726d`, `0b48c76` |
 | 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | open |
 | 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | open |
 | 10 | **`docs/plan.md`,** 761 lines of history: a short roadmap and a list of decisions | a new helper reads it in two minutes | open |
@@ -257,7 +257,7 @@ The website's new look can be built after step 2, because its filters need the f
 |---|---|---|---|
 | 1 | USB and Pi cameras, servo adapters, mini PCs, the classic ESP32, the Raspberry Pi and Jetson families | robots in the wiki use them, and they have no page or only one: cameras in 15 robots, adapters in 11, mini PCs in 9, the classic ESP32 in 8 | done 2026-12-24, `570b28f` |
 | 2 | Power: batteries, BMS, converters, fuses, emergency stops | every robot needs them, and there is no page | done 2026-12-24, `801726d` |
-| 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example | open |
+| 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example | done 2026-12-24, `0b48c76` |
 | 4 | The AI toolbox: read each entry at its source | changes fastest | 2026-12-24, `a7a8ee5`: 96 tools |
 | 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | open |
 | 6 | Lab tools: the first 40, then the rest | | open |

@@ -358,7 +358,7 @@ of W7 whose content comes from a later step of the restructure waits for that st
 | W6 | **Search window** | the ten questions of section 10 find their page | 2026-12-24, `c6adc7a` |
 | W7 | **The other sections:** one component folder (the motors with their pictures), one component, one guide, one skill and one job as examples, shown to the owner; then all of them | the owner said yes to the examples | done 2026-12-24, `d6c9a89` and `9dee59f`; the owner said yes the same day. Lab tools, sets and the toolbox get their pages with steps 5 and 8 of the restructure |
 | W8 | **3D stage:** the SO-101, then the other nine | each is under 600 KB, turns on a phone, and the page works without it | 2026-12-24, `fa584f6` and `b128a07`. A real phone has not been tried |
-| W9 | **All checks** of section 10, and what they find is fixed | the table there is filled in | open |
+| W9 | **All checks** of section 10, and what they find is fixed | the table there is filled in | 2026-12-24, `d87fe38`. The owner checks Firefox and Safari later; Lighthouse's own performance score was not to be had here |
 | W10 | **Pictures for all,** about ten robots or thirty products a job: robots with a price first, cheap ones before dear ones; then the other 72 components; then the other robots. New components, lab tools and programs get theirs with their rows, in steps 5 and 7 to 9 of the restructure. `links.shop` is filled on the way | no outline is left where a picture can be had, and each `none` says why | open |
 
 **The site is published by a push to `main`, so that needs the owner's word.** Until then `uv run tools/build_site.py --serve` shows it on the

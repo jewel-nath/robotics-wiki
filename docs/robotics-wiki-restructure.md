@@ -259,7 +259,7 @@ The website's new look can be built after step 2, because its filters need the f
 | 2 | Power: batteries, BMS, converters, fuses, emergency stops | every robot needs them, and there is no page | done 2026-12-24, `801726d` |
 | 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example | done 2026-12-24, `0b48c76` |
 | 4 | The AI toolbox: read each entry at its source | changes fastest | 2026-12-24, `a7a8ee5`: 96 tools |
-| 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | open |
+| 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | running: sensors done 2026-12-25, `1346580` |
 | 6 | Lab tools: the first 40, then the rest | | open |
 | 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types | open |
 | 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page | open |

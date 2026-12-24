@@ -243,7 +243,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | 2026-12-24, `bd73a1f` and `9dbc710` |
 | 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | 2026-12-24, `3294f98` |
 | 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | 2026-12-24, `a874ae2` and `a7a8ee5` |
-| 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | open |
+| 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | 2026-12-24, `f6b99af` |
 | 7 | **Components,** in the batches below | each folder has rows and at least one page | open |
 | 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | open |
 | 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | open |

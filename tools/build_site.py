@@ -30,6 +30,7 @@ import string
 import sys
 import textwrap
 import urllib.parse
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -87,6 +88,8 @@ MOVES = {
     "flying": "rotors",
 }
 LINK_NAMES = {"repo": "code", "docs": "documents", "cad": "CAD", "paper": "paper", "site": "site"}
+ABOUT_FOUND = 200  # letters of a page's summary in the search; the window shows one line of them
+COMMON_HEADING = 8  # a heading on more pages than this, such as "Traps", is no word to find a page by
 PRICE_STEPS = 200  # of the slider over the list of robots; the last one is "any price"
 # the words of `?category=` before the robots had types: old addresses of the list still work
 OLD_CATEGORIES = {
@@ -703,6 +706,7 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
         own_style=f'<link rel="stylesheet" href="{root}{own_style}?{versions[own_style]}">' if own_style else "",
         script=versions["site.js"],
         panel=versions["panel.html"],
+        search=version((versions["search.js"] + versions["search.json"]).encode()),
         data=structured_data(page, chat["image"]),
         navigation="".join(section_links(page, pages, only_bar=True)),
         sections="".join(section_links(page, pages, only_bar=False)),
@@ -1102,32 +1106,121 @@ def row_words(row: dict) -> str:
     return f"{dig(makers(), row.get('maker'), 'name') or ''} {row['model']} {fixed_words('component_kinds')[row['kind']]['name']}".strip()
 
 
-def model_entries(pages: dict[str, Page]) -> list[dict]:
+@dataclass
+class Found:
+    """What the search can show, a page or a place in a list: the fields of a result in search.json."""
+
+    address: str
+    title: str
+    section: str
+    about: str
+    words: str  # that somebody may type, besides the title
+    picture: str  # its HTML
+    number: str = ""  # a price, or how many things a list holds
+
+
+def found_picture(key: str, kind: str) -> str:
+    return site_pictures.show(key, kind, root="", copy="small", first=True)
+
+
+def section_picture(folder: str) -> str:
+    """The picture of a section, as on the front page. A page outside all sections shows that of the robots."""
+    folder = folder or "wiki/robots"
+    return found_picture(site_pictures.tiles()["sections"].get(folder, ""), folder)
+
+
+def price_range(rows: list[dict]) -> str:
+    prices = [usd for row in rows if not is_empty(usd := dig(row, "price", "usd"))]
+    if not prices:
+        return ""
+    low, high = dollars(min(prices)), dollars(max(prices))
+    return low if low == high else f"{low} to {high}"
+
+
+def found_lists(pages: dict[str, Page]) -> list[Found]:
+    """The lists: each section, each type of robot, and each folder and kind of components. The sections of the bar come first, because the
+    window shows them before somebody types."""
+    about = {folder: (holds, find) for folder, holds, find in SECTION_ROW.findall(pages["README.md"].body)}
+    found = [
+        Found(f"{folder}/index.html", name, "", sentence_case(plain(about[folder][1])), "", section_picture(folder), about[folder][0])
+        for folder, name, _ in SECTIONS
+        if folder in about and f"{folder}/README.md" in pages
+    ]
+    types = {words["name"]: (word, words["about"]) for word, words in fixed_words("robot_types").items()}
+    for address, name, number, _ in inside("wiki/robots", pages):
+        word, meaning = types[name]
+        picture = found_picture(site_pictures.stands_for("robot_types", word), word)
+        found.append(Found(address, name, "Robots", sentence_case(meaning), word, picture, counted(int(number), "robot")))
+    folders = {words["name"]: (word, words["about"]) for word, words in fixed_words("component_folders").items()}
+    for address, name, number, _ in inside("wiki/components", pages):
+        folder, meaning = folders[name]
+        picture = found_picture(site_pictures.stands_for("component_folders", folder), folder)
+        found.append(Found(address, name, "Components", sentence_case(meaning), folder, picture, number))
+        for kind, words in fixed_words("component_kinds").items():
+            rows = [f"components/{row['id']}" for _, row in model_rows() if row["kind"] == kind]
+            if words["folder"] == folder and rows:
+                picture = found_picture(next(filter(site_pictures.find, rows), ""), folder)
+                place = f"wiki/components/index.html#{heading_slug(words['name'])}"
+                found.append(Found(place, words["name"], "Components", sentence_case(words["about"]), kind, picture, counted(len(rows), "model")))
+    return found
+
+
+def found_page(page: Page, common: set[str]) -> Found:
+    """A page. `common` are the headings that many pages share: nobody finds a page by them."""
+    data, own, number = page.data, picture_of(page), ""
+    names = [fixed_words("tags")[tag]["name"] for tag in data.get("tags") or [] if tag in fixed_words("tags")]
+    words = [str(word) for key in ("types", "tags", "keywords", "drive") for word in data.get(key) or []]
+    words += names + [text for level, _, text in page.headings if 1 < level < 4 and text not in common]
+    if data.get("type") == "robot":
+        usd = dig(data, "cost", "usd")
+        picture = found_picture(own, data["types"][0])
+        number = "" if is_empty(usd) else dollars(round(usd))
+    elif data.get("type") == "part":
+        rows = [row for _, row in model_rows() if row.get("page") == page_slug(ROOT / page.path)]
+        words += map(row_words, rows)
+        picture, number = found_picture(own, posixpath.basename(page.folder)), price_range(rows)
+    else:
+        picture = found_picture(own, page.section[0]) if own else section_picture(page.section[0])
+    about = textwrap.shorten(page.summary, ABOUT_FOUND, placeholder=" …")
+    return Found(page.address, page.title, page.section[1] or "Start", about, " ".join(dict.fromkeys(words)), picture, number)
+
+
+def found_models(pages: dict[str, Page]) -> list[Found]:
     """The models without a page of their own: the search leads to their place in the list."""
     return [
-        {
-            "url": f"wiki/{folder.parent.name}/index.html#{heading_slug(fixed_words('component_kinds')[row['kind']]['name'])}",
-            "title": f"{dig(makers(), row.get('maker'), 'name') or ''} {row['model']}".strip(),
-            "part": pages[f"wiki/{folder.parent.name}/README.md"].section[1],
-            "about": row["does"],
-            "words": row_words(row),
-        }
+        Found(
+            f"wiki/{folder.parent.name}/index.html#{heading_slug(fixed_words('component_kinds')[row['kind']]['name'])}",
+            f"{dig(makers(), row.get('maker'), 'name') or ''} {row['model']}".strip(),
+            pages[f"wiki/{folder.parent.name}/README.md"].section[1],
+            row["does"],
+            row_words(row),
+            found_picture(f"{folder.parent.name}/{row['id']}", folder.name),
+            price_range([row]),
+        )
         for folder, row in model_rows()
         if not row.get("page")
     ]
 
 
-def search_entry(page: Page) -> dict:
-    models = [row_words(row) for _, row in model_rows() if page.data.get("type") == "part" and f"{row.get('page')}.md" == posixpath.basename(page.path)]
-    names = [fixed_words("tags")[tag]["name"] for tag in page.data.get("tags") or [] if tag in fixed_words("tags")]
-    tags = " ".join(str(word) for key in ("tags", "keywords", "drive") for word in page.data.get(key) or [])
-    return {
-        "url": page.address,
-        "title": page.title,
-        "part": page.section[1] or "Start",
-        "about": textwrap.shorten(page.summary, 200, placeholder=" …"),
-        "words": " ".join([tags, *names, *models, *(text for level, _, text in page.headings if 1 < level < 4 and text != "Sources")]),
+def search_data(pages: dict[str, Page]) -> str:
+    """search.json. A section and a picture stand once in a list of their own, and each result names them by their place there."""
+    sizes = Counter(text for page in pages.values() for text in {text for _, _, text in page.headings})
+    common = {text for text, size in sizes.items() if size > COMMON_HEADING}
+    lists = found_lists(pages)
+    listed = {one.address for one in lists}
+    order = [name for _, name, _ in SECTIONS]  # of two results that fit alike, the one whose section stands first in the bar comes first
+    others = [found_page(page, common) for page in pages.values() if page.address not in listed] + found_models(pages)
+    found = lists + sorted(others, key=lambda one: order.index(one.section) if one.section in order else len(order))
+    sections = list(dict.fromkeys(one.section for one in found))
+    pictures = list(dict.fromkeys(one.picture for one in found))
+    data = {
+        "starts": sum(in_bar and f"{folder}/README.md" in pages for folder, _, in_bar in SECTIONS),
+        "sections": sections,
+        "pictures": pictures,
+        "related": load_yaml(LOOK / "related-words.yaml"),
+        "pages": [[one.address, one.title, sections.index(one.section), one.about, one.words, pictures.index(one.picture), one.number] for one in found],
     }
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 
 
 def sitemap(pages: dict[str, Page]) -> str:
@@ -1204,15 +1297,17 @@ def build() -> tuple[dict[str, Page], list[str]]:
         shutil.rmtree(SITE)
     pages = load_pages()
     versions = {FONT: version((LOOK / FONT).read_bytes()), site_pictures.GENERAL: site_pictures.write_pictures(SITE)}
-    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "robots.js", "home.css", "home.js")}
+    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "search.js", "robots.js", "home.css", "home.js")}
     looks["panel.html"] = panel(pages)
-    versions |= {name: version(text.encode()) for name, text in looks.items()}
     md = markdown()
+    bodies = {page.address: render(md, page, pages) for page in pages.values() if page.address != "index.html"}  # it also finds the headings
+    looks["search.json"] = search_data(pages)
+    versions |= {name: version(text.encode()) for name, text in looks.items()}
     for page in pages.values():
         if page.address == "index.html":
             text = whole_page(page, home(page, pages, versions["home.js"]), pages, versions, "Robotics Wiki: the open wiki for building robots with AI", "home.css")
         else:
-            body = render(md, page, pages)
+            body = bodies[page.address]
             if page.path == "wiki/robots/README.md":
                 main = robots_page(page, body, pages, versions["robots.js"])
             elif page.data.get("type") == "robot":
@@ -1229,8 +1324,6 @@ def build() -> tuple[dict[str, Page], list[str]]:
     for name, text in looks.items():
         write_text(SITE / name, text)
     shutil.copytree(LOOK / "fonts", SITE / "fonts", ignore=shutil.ignore_patterns("*.md", "*.py", "__pycache__"))
-    entries = [search_entry(page) for page in pages.values()] + model_entries(pages)
-    write_text(SITE / "search.json", json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
     write_text(SITE / "sitemap.xml", sitemap(pages))
     write_text(SITE / ".nojekyll", "")  # GitHub Pages then serves the files as they are, the Markdown too
     return pages, write_redirects(pages)

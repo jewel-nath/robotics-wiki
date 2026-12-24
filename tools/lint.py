@@ -4,7 +4,7 @@
 # dependencies = ["pyyaml>=6"]
 # ///
 """Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the pictures,
-skills and the generated sections. Errors exit 1; warnings, such as stale pages, do not.
+skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
@@ -701,6 +701,23 @@ def check_ai_test(report: Report) -> None:
                     report.error(where, "E016", f"'{pattern}' is no longer on its pages: correct the answer")
 
 
+def check_search_test(report: Report) -> None:
+    """The pages that the test of the website's search expects exist, with their type of robot or their kind of component."""
+    path = "tools/site/search-test.yaml"
+    headings = {heading_slug(words["name"]) for name in ("component_folders", "component_kinds") for words in fixed_words(name).values()}
+    for question in load_yaml(ROOT / path):
+        where = f"{path} [{question.get('ask')}]"
+        if not isinstance(question.get("ask"), str) or not question.get("pages"):
+            report.error(where, "E023", "a question needs `ask`, in quotes when it is a number, and `pages`")
+            continue
+        for page in question["pages"]:
+            file, mark, rest = re.fullmatch(r"([^?#]+)([?#]?)(.*)", page).groups()
+            if not (ROOT / file).is_file():
+                report.error(where, "E023", f"page '{file}' does not exist")
+            elif mark and rest not in (headings if mark == "#" else {f"type={word}" for word in fixed_words("robot_types")}):
+                report.error(where, "E023", f"'{mark}{rest}' is no type of robot and no kind of component")
+
+
 def check_manifests(report: Report) -> None:
     """The plugin says the same thing in Claude Code's manifest and in the shared one that Codex reads."""
     claude, shared, claude_shop, codex_shop = (
@@ -744,6 +761,7 @@ def main() -> int:
     check_links(report)
     check_tables(report)
     check_ai_test(report)
+    check_search_test(report)
     check_manifests(report)
     check_generated(report)
 

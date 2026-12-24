@@ -72,7 +72,7 @@ p, li { text-wrap: pretty; }
 .bar nav a:hover, .bar nav a[aria-expanded="true"] { border-bottom-color: var(--floor); }
 .bar nav a[aria-current] { border-bottom-color: var(--accent); }
 .menu, .search { display: none; } /* both need the script */
-.js .search { display: block; }
+.js .search { display: flex; }
 
 @media (max-width: 1179.98px) {
   .js { --bar: 60px; }
@@ -138,18 +138,44 @@ svg.outline { width: 72%; fill: var(--ink); }
   .part li a { padding: 9px 4px; }
 }
 
-/* ---- search ---- */
+/* ---- search: the button in the bar, and the window ---- */
 
-.search { position: relative; flex: 0 1 210px; min-width: 0; margin-left: auto; }
-.search input { display: block; width: 100%; height: 42px; padding: 0 13px; border: 1px solid var(--muted); border-radius: 8px; background: var(--page); font-size: .97rem; }
-.search input::placeholder { color: var(--muted); opacity: 1; }
-@media (max-width: 520px) { .bar { gap: 10px; } .search input { padding: 0 9px; } .bar:has(.search :focus) { .name { display: none; } .search { flex: 1; } } } /* room to type */
-#found { position: absolute; z-index: 2; right: 0; top: calc(100% + 8px); width: min(600px, calc(100vw - 2 * var(--side))); max-height: 75vh; overflow: auto; padding: 8px; border-radius: var(--round); background: var(--page); box-shadow: 0 0 0 1px var(--line), 0 26px 40px -18px rgb(20 32 49 / .28); }
-#found a { display: block; padding: 8px 12px; border-radius: 8px; line-height: 1.4; }
-#found a[aria-selected="true"], #found a:hover { background: var(--tint); }
-#found span, #found small { color: var(--muted); font-size: .92rem; }
-#found small { display: block; }
-@media (max-width: 1179.98px) { .search { position: static; flex: 0 1 260px; } #found { right: var(--side); } } /* the results use the whole width */
+.search { flex: none; align-items: center; gap: 9px; height: 42px; margin-left: auto; padding: 0 10px 0 13px; border: 1px solid var(--muted); border-radius: 8px; background: var(--page); color: var(--muted); font-size: .97rem; }
+.search:hover { border-color: var(--ink); color: var(--ink); }
+.search span { min-width: 74px; }
+kbd { padding: 1px 7px; border-radius: 5px; background: var(--tint); font: 500 .85rem/1.5 var(--text); }
+@media (max-width: 760px) { .bar { gap: 10px; } .search { padding: 0 12px; } .search :is(span, kbd) { display: none; } }
+
+.find { flex-direction: column; width: min(640px, calc(100vw - 32px)); max-width: none; max-height: min(660px, 84vh); margin: 9vh auto auto; padding: 0; border: 0; border-radius: var(--round); background: var(--page); color: var(--ink); box-shadow: 0 30px 80px rgb(20 32 49 / .35); overflow: hidden; }
+.find[open] { display: flex; }
+.find form { display: flex; flex: none; align-items: center; gap: 12px; padding: 0 8px 0 20px; border-bottom: 1px solid var(--line); }
+.find label { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; }
+.find label svg { flex: none; width: 20px; height: 20px; }
+.find input { flex: 1; min-width: 0; height: 66px; padding: 0; border: 0; outline: 0; background: none; font-size: 1.15rem; } /* the only field of the window: its caret shows that it has the keyboard */
+.find input::placeholder { color: var(--muted); opacity: 1; }
+.find .close { height: 44px; padding: 0 12px; }
+.results { padding: 8px; overflow: auto; overscroll-behavior: contain; }
+.results:empty { padding: 0; }
+.results a { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 6px 12px 6px 8px; border-radius: 8px; line-height: 1.45; text-decoration: none; }
+.results a:hover { color: inherit; }
+.results [aria-selected="true"] { background: var(--tint); }
+.results .shot { height: 48px; aspect-ratio: auto; border-radius: 0; background: none; isolation: auto; overflow: visible; }
+.results .shot > * { width: 56px; height: 48px; object-fit: contain; }
+.results :is(.from, .about, .number) { color: var(--muted); font-size: .85rem; }
+.results .from { white-space: nowrap; }
+.results .about { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.results .number { font-size: .9rem; text-align: right; }
+.find .none { padding: 24px 20px 28px; }
+.none ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; }
+.none li a { display: block; padding: 8px 0; color: var(--press); }
+@media (max-width: 760px) { /* over the whole screen, with room for a thumb */
+  .find { width: 100%; height: 100dvh; max-height: none; margin: 0; border-radius: 0; }
+  .find form { padding-left: var(--side); }
+  .find input { height: 60px; }
+  .results a { min-height: 64px; padding-block: 8px; }
+  .results .about { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.35; white-space: normal; }
+  .results .number { max-width: 84px; }
+}
 
 /* ---- the head of a page, on the studio wall ---- */
 
@@ -381,7 +407,7 @@ html:has(.tray:not([hidden])) { scroll-padding-bottom: 100px; }
 html:has(.tray:not([hidden])) body { padding-bottom: 90px; }
 
 .compare { width: min(980px, calc(100vw - 24px)); max-height: 88vh; max-height: 88dvh; margin: auto; padding: 26px 30px 30px; overflow: auto; overscroll-behavior: contain; border: 0; border-radius: var(--round); background: var(--page); color: var(--ink); box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
-.compare::backdrop { background: rgb(20 32 49 / .45); }
+:is(.compare, .find)::backdrop { background: rgb(20 32 49 / .45); }
 .compare header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .compare .close { padding: 8px 0 8px 8px; }
 .sides > p { margin: 4px 0 16px; color: var(--muted); font-size: .97rem; }
@@ -394,7 +420,7 @@ html:has(.tray:not([hidden])) body { padding-bottom: 90px; }
 .compare :is(small, i) { color: var(--muted); font-weight: 400; font-style: normal; }
 .compare small { display: block; }
 .compare tr:last-child > * { border: 0; }
-html:has(.compare[open]) { overflow: hidden; scrollbar-gutter: stable; }
+html:has(:is(.compare, .find)[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 @media (max-width: 760px) {
   .types { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--side); }

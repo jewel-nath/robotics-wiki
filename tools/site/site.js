@@ -1,5 +1,5 @@
-// Every page works without this script. It adds the panel under the bar, the search, the sources on hover, the mark in the contents, the copy buttons
-// and the bars behind prices. The front page and the list of robots have a script of their own, home.js and robots.js.
+// Every page works without this script. It adds the panel under the bar, the search window, the sources on hover, the mark in the contents, the copy buttons
+// and the bars behind prices. The front page and the list of robots have a script of their own, home.js and robots.js, and so has what the search finds, search.js.
 const root = document.body.dataset.root;
 
 function make(tag, properties = {}, ...children) {
@@ -7,9 +7,6 @@ function make(tag, properties = {}, ...children) {
   element.append(...children);
   return element;
 }
-
-let entries;
-const load = () => (entries ??= fetch(root + "search.json").then((answer) => answer.json()));
 
 // ---- the bar: a panel that shows what is inside a section, and the same as a menu over the whole screen on a narrow one ----
 
@@ -107,7 +104,7 @@ function sections() {
     if (link?.matches(":focus-visible")) open(link, true);
   });
   bar.addEventListener("focusout", (event) => {
-    if (shown && event.relatedTarget && !event.relatedTarget.closest(".bar nav, .panel")) close();
+    if (shown && event.relatedTarget && !event.relatedTarget.closest(".bar nav, .panel, .find")) close();
   });
   bar.addEventListener("keydown", async (event) => {
     if (narrow.matches) return;
@@ -118,7 +115,7 @@ function sections() {
       part(link)?.querySelector("li a").focus();
     } else if (shown && event.key === "Tab" && panel.contains(event.target)) {
       const inside = [...part(shown).querySelectorAll("li a")];
-      const next = event.shiftKey ? shown : (links[links.indexOf(shown) + 1] ?? bar.querySelector(".search input"));
+      const next = event.shiftKey ? shown : (links[links.indexOf(shown) + 1] ?? bar.querySelector(".search"));
       if (event.target !== inside.at(event.shiftKey ? 0 : -1)) return;
       event.preventDefault();
       next.focus();
@@ -133,98 +130,66 @@ function sections() {
   });
 }
 
-// ---- search ----
-
-const flat = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-const tight = (text) => flat(text).replaceAll(" ", "");
-
-function points(entry, word) {
-  const title = flat(entry.title);
-  let sum = 0;
-  if (title === word || tight(entry.title) === word) sum += 40;
-  if (title.split(" ").includes(word)) sum += 14;
-  else if (title.includes(word) || tight(entry.title).includes(word)) sum += 8;
-  if (flat(entry.words).includes(word)) sum += 5;
-  if (flat(entry.about).includes(word)) sum += 3;
-  if (flat(entry.part).includes(word)) sum += 2;
-  return sum;
-}
-
-function find(all, question) {
-  const words = flat(question).split(" ").filter(Boolean);
-  const joined = tight(question);
-  return all
-    .map((entry) => {
-      const each = words.map((word) => points(entry, word));
-      const whole = words.length > 1 && tight(entry.title).includes(joined) ? 30 : 0;
-      return { entry, hits: each.filter(Boolean).length, sum: each.reduce((a, b) => a + b, whole) };
-    })
-    .filter((found) => found.hits)
-    .sort((a, b) => b.hits - a.hits || b.sum - a.sum)
-    .filter((found, _, list) => found.hits === list[0].hits)
-    .slice(0, 9)
-    .map((found) => found.entry);
-}
+// ---- search: the window. What it finds comes from search.js and search.json, which it fetches when somebody reaches for it ----
 
 function search() {
-  const form = document.querySelector(".search");
-  const input = form.querySelector("input");
-  const box = form.querySelector("#found");
-  let chosen = -1;
+  const button = document.querySelector(".search");
+  const address = (name) => new URL(`${root}${name}?${document.body.dataset.search}`, document.baseURI).href;
+  const get = async () => {
+    const [{ start }, answer] = await Promise.all([import(address("search.js")), fetch(address("search.json"))]);
+    if (!answer.ok) throw new Error(answer.status);
+    return { start, data: await answer.json() };
+  };
+  let files;
+  const load = () => (files ??= get().catch(() => (files = undefined))); // the next try may work
 
-  const show = (open) => {
-    box.hidden = !open;
-    input.setAttribute("aria-expanded", open);
+  const box = make("dialog", { className: "find", ariaLabel: "Search the wiki" });
+  box.innerHTML = `<form><label>${button.querySelector("svg").outerHTML}<input type="text" placeholder="A robot, a part, a job …" enterkeyhint="go" autocomplete="off" autocapitalize="none" spellcheck="false" role="combobox" aria-label="Search the wiki" aria-autocomplete="list" aria-expanded="false" aria-controls="results"></label><button type="button" class="close">Close</button></form>
+<div class="results" id="results" role="listbox" aria-label="Results" tabindex="-1"></div>
+<div class="none" hidden><p></p><ul><li><a href="${root}wiki/robots/index.html">All robots</a></li><li><a href="${root}wiki/guides/index.html">All guides</a></li><li><a class="everywhere">The full text on GitHub</a></li></ul></div>
+<p class="unseen" role="status"></p>`;
+  document.body.append(box);
+  const input = box.querySelector("input");
+  const none = box.querySelector(".none");
+  let draw;
+
+  const begin = async () => {
+    const found = await load();
+    if (draw) return;
+    if (found) {
+      draw = found.start(box, found.data, root);
+      return draw();
+    }
+    none.querySelector("p").textContent = "The search did not load. These pages may help:";
+    none.querySelector(".everywhere").hidden = true;
+    none.hidden = false;
   };
-  const choose = (number) => {
-    const rows = [...box.children];
-    chosen = (number + rows.length) % rows.length;
-    rows.forEach((row, index) => row.setAttribute("aria-selected", index === chosen));
-    rows[chosen].scrollIntoView({ block: "nearest" });
-    input.setAttribute("aria-activedescendant", rows[chosen].id);
-  };
-  const update = async () => {
-    const question = input.value.trim();
-    if (!question) return show(false);
-    const pages = find(await load(), question);
-    if (question !== input.value.trim()) return;
-    const rows = pages.map((page) =>
-      make("a", { href: root + page.url }, make("strong", { textContent: page.title }), " ", make("span", { textContent: page.part }), make("small", { textContent: page.about })),
-    );
-    const everywhere = "https://github.com/search?type=code&q=" + encodeURIComponent("repo:jewel-nath/robotics-wiki " + question);
-    rows.push(make("a", { href: everywhere, textContent: `${pages.length ? "More: search" : "No page has this in its title or headings. Search"} the full text on GitHub` }));
-    rows.forEach((row, index) => {
-      row.id = `found-${index}`;
-      row.setAttribute("role", "option");
-    });
-    box.replaceChildren(...rows);
-    choose(0);
-    show(true);
+  const open = () => {
+    if (box.open) return;
+    input.value = "";
+    draw?.();
+    box.showModal();
+    input.focus(); // at once: a phone shows its keyboard only during the tap
+    if (!draw) begin();
   };
 
-  input.addEventListener("focus", load, { once: true });
-  input.addEventListener("input", update);
-  input.addEventListener("focus", update);
-  input.addEventListener("keydown", (event) => {
-    if (box.hidden) return;
-    if (event.key === "Escape") {
-      event.stopPropagation(); // the menu behind stays open
-      show(false);
-    }
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      event.preventDefault();
-      choose(chosen + (event.key === "ArrowDown" ? 1 : -1));
-    }
+  for (const reach of ["pointerenter", "focus"]) button.addEventListener(reach, load);
+  button.addEventListener("click", open);
+  input.addEventListener("input", () => draw || begin());
+  box.addEventListener("submit", (event) => event.preventDefault());
+  box.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    const newTab = event.ctrlKey || event.metaKey || event.shiftKey;
+    if (event.target === box || event.target.closest(".close") || (link && !newTab)) box.close();
   });
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!box.hidden) box.children[chosen].click();
-  });
-  document.addEventListener("pointerdown", (event) => form.contains(event.target) || show(false));
+  box.addEventListener("keydown", (event) => event.key === "Escape" && event.stopPropagation()); // the menu or the panel behind stays open
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "/" || event.target.closest("input, textarea, select")) return;
+    const command = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k";
+    const typing = event.target.closest?.("input:not([type=range], [type=checkbox]), textarea, select, [contenteditable]");
+    const slash = event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey && !typing;
+    if (!command && !slash) return;
     event.preventDefault();
-    input.focus();
+    open();
   });
 }
 

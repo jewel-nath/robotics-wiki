@@ -1,0 +1,17 @@
+# Words that mean nearly the same in the search of the website. Who types the word on the left also finds pages with the words on the right,
+# a little lower than pages with the word itself. Write each word in lower case, in the singular and without hyphens.
+# Add a line when somebody's word finds nothing useful, and a question for it in search-test.yaml.
+
+cheap: [low cost]
+budget: [low cost]
+affordable: [low cost]
+quadruped: [robot dog]
+quadcopter: [drone]
+balance: [balancing, wheeled biped]
+balancing: [balance, wheeled biped]
+lipo: [battery]
+brushless: [bldc]
+mcu: [microcontroller]
+sbc: [single board computer]
+license: [licence]
+pcb: [circuit board]

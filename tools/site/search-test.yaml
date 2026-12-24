@@ -1,0 +1,36 @@
+# What a builder types, and the pages that answer it. One of `pages` must be among the first three results: tools/site/search_test.py asks
+# them all. A page is its file in this repository; a list may carry its filter or its heading. tools/lint.py checks that each page exists.
+
+# the ten questions of the plan for the website
+- {ask: so101, pages: [wiki/robots/so-101.md]}
+- {ask: dog, pages: ["wiki/robots/README.md?type=robot-dog"]}
+- {ask: desk pet, pages: [wiki/guides/choose-a-desk-pet-board-and-parts.md, "wiki/robots/README.md?type=companion"]}
+- {ask: lidar, pages: ["wiki/components/README.md#2d-lidar", wiki/guides/choose-a-lidar-and-a-depth-camera.md]}
+- {ask: esp32, pages: [wiki/components/microcontrollers/espressif-esp32-s3.md]}
+- {ask: kicad, pages: [mcp/copperpour.md, skills/pcb-kicad-checks/SKILL.md]}
+- {ask: ddsm115, pages: [wiki/components/motors/waveshare-ddsm115.md]}
+- {ask: humanoid, pages: ["wiki/robots/README.md?type=humanoid"]}
+- {ask: nav2, pages: [wiki/software/navigation/nav2.md]}
+- {ask: cheap arm, pages: [wiki/guides/choose-a-low-cost-arm.md]}
+
+# twenty more
+- {ask: servo, pages: ["wiki/components/README.md#bus-servo", "wiki/components/README.md#pwm-servo"]}
+- {ask: motor driver, pages: ["wiki/components/README.md#motor-drivers"]}
+- {ask: depth camera, pages: ["wiki/components/README.md#depth-camera", wiki/guides/choose-a-lidar-and-a-depth-camera.md]}
+- {ask: raspberry pi, pages: [wiki/components/computers/raspberry-pi.md]}
+- {ask: jetson, pages: [wiki/components/computers/nvidia-jetson-orin.md]}
+- {ask: gripper, pages: ["wiki/robots/README.md?type=hand-gripper"]}
+- {ask: battery, pages: [wiki/guides/size-the-power-and-the-emergency-stop.md]}
+- {ask: slam, pages: [wiki/guides/choose-a-slam-system.md]}
+- {ask: mujoco, pages: [wiki/software/simulation/mujoco.md]}
+- {ask: drone, pages: ["wiki/robots/README.md?type=drone"]}
+- {ask: imu, pages: ["wiki/components/README.md#imu"]}
+- {ask: quadruped, pages: ["wiki/robots/README.md?type=robot-dog"]}
+- {ask: moveit, pages: [wiki/software/manipulation/moveit2.md]}
+- {ask: vla, pages: [wiki/robot-learning/models/openvla.md, wiki/robot-learning/models/smolvla.md]}
+- {ask: emergency stop, pages: [wiki/guides/size-the-power-and-the-emergency-stop.md]}
+- {ask: pcb, pages: [wiki/build-with-ai/pcb-design/README.md]}
+- {ask: cheap lidar, pages: [wiki/components/sensors/slamtec-rplidar.md]}
+- {ask: robot arm, pages: ["wiki/robots/README.md?type=robot-arm"]}
+- {ask: balance robot, pages: [wiki/robots/upkie.md]}
+- {ask: desk robot, pages: ["wiki/robots/README.md?type=companion"]}

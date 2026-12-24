@@ -12,7 +12,7 @@ year: 2026
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/liyiteng/AM-ARM", docs: "https://github.com/liyiteng/AM-ARM/tree/main/am-arm200", cad: "https://github.com/liyiteng/AM-ARM/tree/main/am-arm200/stp", paper: , site: }
 specs: {arms: 1, dof: 7, payload_kg: 1, reach_mm: 520, mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [feetech-sts3215, "Feetech serial-bus servos: follower 3 x STS3095 and 4 x STS3215 (12 V); leader 7 x STS3215 (5 V)"], mcu: [waveshare-bus-servo-driver-board, "none on the arm; one Waveshare bus servo board per arm"], compute: "host PC over USB", sensors: [usb-camera, "servo encoders", "optional 720p USB wrist camera"], sim_models: ["URDF (AM-ARM repo; wrong camera mass and placeholder limits)"], ros2: none}
+stack: {actuators: [feetech-sts3095-12v, feetech-sts3215, "Feetech serial-bus servos: follower 3 x STS3095 and 4 x STS3215 (12 V); leader 7 x STS3215 (5 V)"], mcu: [waveshare-bus-servo-driver-board, "none on the arm; one Waveshare bus servo board per arm"], compute: "host PC over USB", sensors: [usb-camera, "servo encoders", "optional 720p USB wrist camera"], sim_models: ["URDF (AM-ARM repo; wrong camera mass and placeholder limits)"], ros2: none}
 cost: {type: bom, usd: 387.77, as_of: 2026-12-18, source: "https://github.com/liyiteng/AM-ARM/blob/main/am-arm200/bom.md"}
 build: {difficulty: 3, hours: , print_hours: 20}
 maturity: {last_commit: 2026-12-18, stars: 111, active: true}

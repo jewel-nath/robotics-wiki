@@ -1,16 +1,16 @@
 ---
 type: part
-name: Small DC gear motors (TT, N20, 37 mm)
+name: Small DC gear motors (TT, N20, 25 and 37 mm)
 summary: Brushed motors with a gearbox, from the yellow TT for a few dollars to the 37 mm motor with an encoder; the wheels of most teaching robots, enough for about 1, 2 and 6 kg, driven by an H-bridge and a PID loop on a microcontroller.
 tags: [beginner-friendly]
-keywords: [gear-motor, tt-motor, n20, jgb37-520, 37d, micro-metal-gearmotor, brushed, encoder, hall, pololu, dfrobot, education, mobile-base]
+keywords: [gear-motor, tt-motor, n20, jgb37-520, md520, 520-motor, 310-motor, 25d, 37d, micro-metal-gearmotor, brushed, encoder, hall, pololu, dfrobot, yahboom, hiwonder, waveshare, education, mobile-base]
 kind: gear-motor
 alternatives: [waveshare-ddsm115, feetech-sts3215]
 evidence: researched
-last_verified: 2026-12-23
+last_verified: 2026-12-24
 ---
 
-# Small DC gear motors (TT, N20, 37 mm)
+# Small DC gear motors (TT, N20, 25 and 37 mm)
 
 A brushed motor, a box of small gears and, if you choose well, an encoder on the back. Buy them **with an encoder**: without one a robot
 cannot drive straight, measure its way or make a map.
@@ -18,13 +18,25 @@ cannot drive straight, measure its way or make a map.
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Maker | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Gear ratio | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| TT motor, 200 rpm (3777) | Adafruit | — | 185 | 3-6 | 1.2 | 48 | — | 30.6 | 70 × 22 × 18 | PWM | [$2.95](https://www.adafruit.com/product/3777), 2026-12-24 | [2026-12-23](https://www.adafruit.com/product/3777) | Speed and current at 4.5 V |
-| N20 with encoder, 6 V, 1:50 (4638) | Adafruit | — | — | 6 | — | 50 | — | — | 30.5 × 18.5 | PWM, quadrature encoder | [$12.50](https://www.adafruit.com/product/4638), 2026-12-24 | [2026-12-23](https://www.adafruit.com/product/4638) | Size without the shaft |
-| Micro metal gearmotor HPCB 12 V, 100:1 | Pololu | 0.13 | 330 | 12 | 0.75 | 100 | — | — | — | PWM | [$26.45](https://www.pololu.com/product/3041), 2026-12-24 | [2026-12-23](https://www.pololu.com/category/60/micro-metal-gearmotors) | — |
-| 37D gearmotor with encoder, 12 V, 30:1 (4752) | Pololu | 1.4 | 330 | 12 | 5.5 | 30 | 1,920 | — | Ø37 × 68 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4752), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4752) | — |
-| 12 V metal gear motor with encoder, 43.8:1 (FIT0186) | DFRobot | 1.77 | 251 | 12 | 7 | 43.8 | 700 | 205 | — | PWM, quadrature encoder | [$16.50](https://www.dfrobot.com/product-634.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-634.html) | — |
+| Model | Maker | Rated torque (N·m) | Stall torque (N·m) | Peak torque (N·m) | Rated speed (rpm) | No-load speed (rpm) | Supply (V) | Rated current (A) | Stall current (A) | Gear ratio | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TT motor, 200 rpm (3777) | Adafruit | — | — | — | — | 185 | 3-6 | — | 1.2 | 48 | — | 30.6 | 70 × 22 × 18 | PWM | [$2.95](https://www.adafruit.com/product/3777), 2026-12-24 | [2026-12-23](https://www.adafruit.com/product/3777) | Speed and current at 4.5 V |
+| N20 with encoder, 6 V, 1:50 (4638) | Adafruit | — | — | — | — | — | 6 | — | — | 50 | — | — | 30.5 × 18.5 | PWM, quadrature encoder | [$12.50](https://www.adafruit.com/product/4638), 2026-12-24 | [2026-12-23](https://www.adafruit.com/product/4638) | Size without the shaft |
+| Micro metal gearmotor HPCB 12 V, 100:1 | Pololu | — | 0.13 | — | — | 330 | 12 | — | 0.75 | 100 | — | — | — | PWM | [$26.45](https://www.pololu.com/product/3041), 2026-12-24 | [2026-12-23](https://www.pololu.com/category/60/micro-metal-gearmotors) | — |
+| 37D gearmotor with encoder, 12 V, 30:1 (4752) | Pololu | — | 1.4 | — | — | 330 | 12 | — | 5.5 | 30 | 1,920 | — | Ø37 × 68 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4752), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4752) | — |
+| 12 V metal gear motor with encoder, 43.8:1 (FIT0186) | DFRobot | — | 1.77 | — | — | 251 | 12 | — | 7 | 43.8 | 700 | 205 | — | PWM, quadrature encoder | [$16.50](https://www.dfrobot.com/product-634.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-634.html) | — |
+| TT motor with encoder, 120:1 (FIT0450) | DFRobot | 0.02 | 0.08 | — | — | 160 | 3-7.5 | — | 2.8 | 120 | — | 50 | — | PWM, quadrature encoder | [$7.40](https://www.dfrobot.com/product-1457.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-1457.html) | Speed at 6 V |
+| TT motor with encoder, 1:45 | Yahboom | — | — | — | — | 355 | 6 | 0.3 | 1.4 | 45 | 2,340 | 41.3 | — | PWM, quadrature encoder | [$6.40](https://www.yahboom.store/products/encoder-tt-motor), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/encoder-tt-motor) | Yahboom calls 0.12 N·m its rated torque, which does not fit 6 V and 0.3 A |
+| DCGM-N20-12V-EN-200RPM | Waveshare | — | 0.12 | — | — | 200 | 12 | — | 1.1 | 150 | 4,200 | — | — | PWM, quadrature encoder | [$6.99](https://www.waveshare.com/dcgm-n20-12v-en-200rpm.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/dcgm-n20-12v-en-200rpm.htm) | Counts computed: 7 x 4 x 150 |
+| N20 with encoder, 6 V, 100:1 (FIT0483) | DFRobot | 0.07 | — | 0.15 | 90 | 155 | 6 | 0.17 | — | 100 | 1,400 | 18 | — | PWM, quadrature encoder | [$11.90](https://www.dfrobot.com/product-1433.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-1433.html) | — |
+| Micro metal gearmotor HPCB 12 V with encoder, 100:1 (5217) | Pololu | — | 0.13 | — | — | 330 | 12 | — | 0.75 | 100.37 | 1,204 | 11 | 32 × 12 × 10 | PWM, quadrature encoder | [$32.45](https://www.pololu.com/product/5217), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/5217/specs) | Counts computed: 12 x 100.37. Size without shaft and encoder |
+| 310 motor with encoder, 1:20 (MD310Z20) | Yahboom | 0.04 | 0.1 | — | — | 450 | 4.2-8.4 | 0.65 | 1.4 | 20 | 1,040 | 70 | — | PWM, quadrature encoder | [$6.90](https://www.yahboom.store/products/310motor), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/310motor) | Made for 7.4 V: the figures are at that |
+| 25D gearmotor HP 12 V with encoder, 47:1 (4845) | Pololu | — | 1.47 | — | — | 220 | 12 | — | 5 | 46.85 | 2,249 | 101 | Ø25 × 67 | PWM, quadrature encoder | [$56.95](https://www.pololu.com/product/4845), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4845/specs) | Its gearbox bears 0.39 N·m all day |
+| 520 motor with encoder, 1:30 (MD520Z30) | Yahboom | — | 0.47 | — | — | 333 | 11-16 | 0.3 | 3 | 30 | 1,320 | 150 | — | PWM, quadrature encoder | [$7.90](https://www.yahboom.store/products/md520), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/md520) | Made for 12 V. Yahboom calls 0.32 N·m its rated torque, which does not fit 12 V and 0.3 A. Counts computed: 11 x 4 x 30 |
+| DCGM-3865-12V-EN-240RPM | Waveshare | 0.39 | 0.83 | — | 125 | 240 | 12 | 1 | 3.5 | 42 | 2,184 | — | — | PWM, quadrature encoder | [$9.99](https://www.waveshare.com/dcgm-3865-12v-en-240rpm.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/dcgm-3865-12v-en-240rpm.htm) | Counts computed: 13 x 4 x 42 |
+| JGB37-520R90-12, 1:90 | Hiwonder | 0.25 | 1.47 | — | 85 | 110 | 12 | 0.36 | 3.2 | 90 | 3,960 | 152 | — | PWM, quadrature encoder | [$12.99](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor) | Counts computed: 11 x 4 x 90 |
+| 37D gearmotor with encoder, 12 V, 70:1 (4754) | Pololu | — | 2.65 | — | — | 150 | 12 | — | 5.5 | 70 | 4,480 | 205 | Ø37 × 70 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4754), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4754/specs) | Its gearbox bears 0.98 N·m all day |
+| 37D gearmotor with encoder, 24 V, 50:1 (4693) | Pololu | — | 2.26 | — | — | 200 | 24 | — | 3 | 50 | 3,200 | 205 | Ø37 × 70 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4693), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4693/specs) | — |
 <!-- models:end -->
 
 ## Three sizes
@@ -38,11 +50,29 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Price | the cheapest | in between | the dearest; DFRobot's costs about a quarter of Pololu's |
 | Robot | about 1 kg, for the table | about 2 kg: [Makerspet](../../robots/makerspet.md), [ROSMO](../../robots/rosmo.md) | up to about 6 kg: [MOSS](../../robots/moss.md) |
 
+**Between the sizes:** the 25 mm motors, such as Pololu's 25D and Yahboom's 310. The 25D bears 0.39 N·m all day [3].
+
+## Which one with an encoder
+
+| You build | Look at | Why |
+|---|---|---|
+| the cheapest robot that drives straight | a TT motor with an encoder: DFRobot FIT0450 | plastic gears, but it counts |
+| 1 to 2 kg on 12 V | Waveshare DCGM-N20 | a fifth of Pololu's price; Pololu gives a full data sheet and brushes that last longer |
+| 1 to 2 kg on 2 lithium cells | Yahboom 310 | made for 7.4 V. DFRobot's FIT0483 is made for 6 V, so it wants a converter or a limit on its PWM |
+| a car of 3 to 4 kg | Yahboom 520 1:30: its [microROS car](../../robots/yahboom-microros-cars.md) uses it | cheap, 333 rpm |
+| tracks, or a slow strong robot | Hiwonder JGB37-520 1:90 or Pololu 37D 70:1 | about 110 and 150 rpm |
+| a robot on 24 V | Pololu 37D 24 V | about half the current of the 12 V one, thinner wires |
+| a narrow robot | Waveshare DCGM-3865 or Yahboom's L-shaped 520 | the shaft stands beside the motor |
+
+The torques of the Chinese makers and Pololu are converted from kg·cm (1 kg·cm = 0.0981 N·m).
+
 ## Using it
 
 - **Pick speed first, then torque.** Wheel speed in m/s = π × wheel diameter in m × rpm ÷ 60. A 65 mm wheel at 100 rpm does 0.34 m/s, a
   good indoor speed (computed).
 - **Driver:** an H-bridge that carries the motor's **stall** current: [small DC motor drivers](../motor-drivers/dc-motor-driver.md).
+- **Counting an encoder:** a sheet says 11 "lines" or "PPR" for each turn of the motor. With both edges of both signals that makes 4 x 11 x the
+  gear ratio for each turn of the wheel: 1,320 at 1:30. Pololu's "CPR" has the 4 in it already [3].
 - **Encoder:** two signals a quarter turn apart. A microcontroller with counters reads them without losing any:
   [Choose an MCU and firmware stack](../../guides/choose-an-mcu-and-firmware-stack.md).
 - **Speed loop:** a PID loop at about 50 to 100 times a second on the microcontroller, never on the computer over WiFi.
@@ -51,6 +81,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 - **Stall torque is not for use.** Pololu's stall figures are extrapolated; it advises a quarter of the stall current or less for a
   running motor [1], and 1.0 N·m at most on its 37 mm gearboxes [2]. A 150:1 motor "with 4.8 N·m" breaks its own gears.
+- **Check a "rated torque" against the current.** Yahboom gives its 520 motor 0.32 N·m rated at 0.3 A and 12 V [4]. That is 3.6 W going in, but
+  0.32 N·m at 300 rpm would be 10 W coming out (computed). Hiwonder rates its 1:30 motor of the same kind at 1.2 kg·cm, a third of that [5].
+  Plan with a quarter of stall.
 - **A blocked wheel burns the motor in seconds** [1]. Watch the encoder: full power and no counts means stop.
 - **Cheap copies differ.** The same "JGB37-520" comes with many windings and ratios. Measure rpm and stall current on the one you got.
 - **Gear play** of a few degrees makes the first centimetre after a stop uncertain.
@@ -65,3 +98,6 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 1. [Pololu: micro metal gearmotors, table and limits](https://www.pololu.com/category/60/micro-metal-gearmotors), accessed 2026-12-23
 2. [Pololu: 30:1 37D gearmotor with encoder, with the table of all ratios](https://www.pololu.com/product/4752), accessed 2026-12-23
+3. [Pololu: 47:1 25D gearmotor with encoder](https://www.pololu.com/product/4845), accessed 2026-12-24
+4. [Yahboom: 520 motor with encoder](https://www.yahboom.store/products/md520), accessed 2026-12-24
+5. [Hiwonder: 520 motor with encoder, all ratios](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor), accessed 2026-12-24

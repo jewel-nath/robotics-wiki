@@ -13,7 +13,7 @@ year: 2025
 license: {hardware: CC-BY-NC-SA-4.0, software: MIT, docs: MIT}
 links: {repo: https://github.com/hshi74/toddlerbot, docs: https://hshi74.github.io/toddlerbot/, cad: https://cad.onshape.com/documents/565bc33af293a651f66e88d2, paper: https://arxiv.org/abs/2502.00893, site: https://toddlerbot.github.io/, shop: "https://shop.wowrobo.com/products/toddlerbot-2-0-assembly-version"}
 specs: {arms: 2, dof: 30, payload_kg: 1.48, reach_mm: , mass_kg: 3.48, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [robotis-dynamixel-x, "Dynamixel XC330-T288, XC430-T240BB, XM430-W210, 2XL430-W250 and 2XC430-W250 (2XC variant)"], mcu: , compute: [nvidia-jetson-orin, "NVIDIA Jetson Orin NX 16GB"], sensors: [arducam-b0202, ceva-bno085, "2x fisheye USB camera (Arducam)", "BNO085 IMU", "2x microphone"], sim_models: ["MJCF (ToddlerBot repo, toddlerbot/descriptions)", "URDF (ToddlerBot repo, toddlerbot/descriptions)"], ros2: none}
+stack: {actuators: [robotis-xc330-t288, robotis-xm430-w210, robotis-2xl430-w250, robotis-2xc430-w250, robotis-dynamixel-x, "Dynamixel XC330-T288, XC430-T240BB, XM430-W210, 2XL430-W250 and 2XC430-W250 (2XC variant)"], mcu: , compute: [nvidia-jetson-orin, "NVIDIA Jetson Orin NX 16GB"], sensors: [arducam-b0202, ceva-bno085, "2x fisheye USB camera (Arducam)", "BNO085 IMU", "2x microphone"], sim_models: ["MJCF (ToddlerBot repo, toddlerbot/descriptions)", "URDF (ToddlerBot repo, toddlerbot/descriptions)"], ros2: none}
 cost: {type: bom, usd: 5728, as_of: 2026-11-17, source: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQmoxJnTnUaQ_-WAAjnchBhaX5HZ4ElUV5pXksEV6GEbeEjiie1E_BdN9XCMt6FtfBaopXoaeSOeMDg/pubhtml"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-11-16, stars: 804, active: true}

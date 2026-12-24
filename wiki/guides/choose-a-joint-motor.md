@@ -63,7 +63,8 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
 ## What else decides
 
 - **Force control.** To feel a touch or yield to a hand, the motor must take a torque command. All the CAN motors do; so do the Dynamixel
-  XL330, XC330 and XM models. Feetech's servos and the XL430 do not.
+  XL330, XC330 and XM models. Feetech's STS servos and the XL430 do not. Feetech's
+  [HLS series](../components/motors/feetech-hls.md) can hold a torque that you set, which is enough for a gripper [11].
 - **Easy to push back.** Low gearing, 6:1 to 10:1, lets a person move the arm and forgives a knock. High gearing, such as Feetech's 345:1 or
   the 4340's 40:1, holds better and breaks sooner.
 - **Learning from demonstrations** needs the measured angle of every joint, so no hobby servos. The software matters as much:
@@ -75,15 +76,19 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
 
 ## When the power goes
 
-**None of these motors has a brake.** An arm falls on its hand, on the table or on somebody's fingers. Choose one of these before you build:
+**None of the motors in the table has a brake.** An arm falls on its hand, on the table or on somebody's fingers. Choose one of these before you build:
 
 - a **rest pose** in which nothing can fall far, and software that goes there before it switches off;
 - a **stop that holds first and cuts the power a second later;**
 - a **spring or a counterweight** at the shoulder, which also lets you take a smaller motor;
-- a **motor with a brake** for joints that carry a person's weight or stand above people.
+- a **motor with a brake** for joints that carry a person's weight or stand above people. ROBOTIS sells its strong YM motors with one:
+  [Dynamixel Y and P](../components/motors/robotis-dynamixel-y-p.md).
 
 ## When the answer changes
 
+- **A shoulder of an STS3215 arm is too weak:** the [STS3095](../components/motors/feetech-sts3215.md) speaks on the same bus and gives 2.2 N·m
+  all day.
+- **You repair a kit** from Hiwonder or Yahboom: their servos have [languages of their own](../components/motors/hiwonder-yahboom-bus-servo.md).
 - **You build one of the open arms:** take the motor in its parts list. Another one means new parts, limits and tuning.
   [Choose a low-cost arm](choose-a-low-cost-arm.md) compares them.
 - **A shoulder is a little too weak:** two servos on one axle, as in [AhaRobot](../robots/aharobot.md), or a spring, before a new kind of motor.
@@ -102,3 +107,4 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
 8. [Robotics Center: RobStride RS-03](https://www.roboticscenter.ai/store/product/robstride-03/), accessed 2026-12-23
 9. [OpenELAB: what is RobStride 03](https://openelab.io/blogs/learn/what-is-robstride03-qdd-60n-m-actuator), accessed 2026-12-23
 10. [Robotics Center: RobStride RS-04](https://www.roboticscenter.ai/store/product/robstride-04), accessed 2026-12-23
+11. [Feetech: HL-3930-C001](https://www.feetechrc.com/705193), accessed 2026-12-24

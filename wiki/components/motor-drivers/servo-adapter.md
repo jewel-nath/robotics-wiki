@@ -30,6 +30,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Bus Servo Driver Board for XIAO | Seeed Studio | 5-12 | — | 15 | 42 × 25 | USB, UART, TTL bus | [$5.90](https://www.seeedstudio.com/Bus-Servo-Driver-Board-for-XIAO-p-6413.html), 2026-12-24 | [2026-12-24](https://www.seeedstudio.com/Bus-Servo-Driver-Board-for-XIAO-p-6413.html) | Its supply must match the servos |
 | Servo Driver with ESP32 | Waveshare | 6-12 | — | — | 65 × 30 | USB, TTL bus, Wi-Fi, bluetooth | [$15.99](https://www.waveshare.com/servo-driver-with-esp32.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/servo-driver-with-esp32.htm) | Its supply must match the servos |
 | USB2AX v3.2a | Xevelabs | — | — | — | 36 × 16 | USB, TTL bus | — | [2026-12-24](https://files.seeedstudio.com/Bazaar/product_pdf/105990016.pdf), a seller's figures | Its maker's site was empty on 2026-12-24. 1 Mbaud, no RS485, and it does not feed the servos |
+| Bus Servo Driver HAT (A) | Waveshare | 9-25 | — | — | 65 × 57 | USB, UART, TTL bus, RS485, Wi-Fi | [$18.99](https://www.waveshare.com/bus-servo-driver-hat-a.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/bus-servo-driver-hat-a.htm) | Its supply must match the servos |
 
 **Robot controller**
 
@@ -44,6 +45,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|
 | Feetech STS or SCS, 5 to 12 V, moved by a computer | **Waveshare Bus Servo Adapter (A)**, one for each arm | the usual one: [SO-101](../../robots/so-101.md), [LeKiwi](../../robots/lekiwi.md), [XLeRobot](../../robots/xlerobot.md) and more use it |
 | Feetech with four wires (SMS, RS485), or both kinds | FE-URT-2 | it has a plug for each kind [1] |
+| Feetech on RS485, or both kinds from one ESP32 | Waveshare Bus Servo Driver HAT (A) | TTL and RS485 plugs, 9 to 25 V [12] |
+| Hiwonder HX-30HM and others with a magnetic encoder | Hiwonder BusLinker V3.0 | made for them: [Hiwonder and Yahboom bus servos](../motors/hiwonder-yahboom-bus-servo.md) |
 | Feetech, moved by a small board without a computer | Waveshare Servo Driver with ESP32, or Seeed's board with a XIAO | the program runs on the board itself |
 | Dynamixel with three or four wires | U2D2 with its power hub | TTL and RS485, up to 6 Mbaud [2] |
 | Small Dynamixel XL330 or XL430 | the Waveshare board works too | [Koch v1.1](../../robots/koch-v1-1.md) uses one for each arm. Its designer found the U2D2 dear and slow to answer [3] |
@@ -95,3 +98,4 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 9. [ALOHA README: USB ports, hubs and names](https://github.com/tonyzhaozh/aloha), accessed 2026-12-24
 10. [Haller hardware inventory](https://github.com/oscardvs/haller_ws/blob/main/docs/hardware_inventory.md), accessed 2026-12-24
 11. [Waveshare: Bus Servo Adapter (A), shop page](https://www.waveshare.com/bus-servo-adapter-a.htm), accessed 2026-12-24
+12. [Waveshare: Bus Servo Driver HAT (A)](https://www.waveshare.com/bus-servo-driver-hat-a.htm), accessed 2026-12-24

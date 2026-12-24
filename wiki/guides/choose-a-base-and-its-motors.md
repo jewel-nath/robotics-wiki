@@ -89,8 +89,8 @@ to read from it:
 
 | Motor | Driver |
 |---|---|
-| Gear motors | [DRV8833, TB6612FNG or a bigger H-bridge](../components/motor-drivers/dc-motor-driver.md), with a PID loop on the microcontroller |
-| DDSM115 | inside the wheel; RS485 from any microcontroller |
+| Gear motors | [DRV8833, TB6612FNG or a bigger H-bridge](../components/motor-drivers/dc-motor-driver.md), with a PID loop on the microcontroller; or a board that holds the speed of four motors by itself |
+| DDSM115 | inside the wheel; RS485 from any microcontroller, or [Waveshare's ESP32 board for them](../components/motors/waveshare-ddsm115.md) |
 | ZLTECH hub motors | [ZLAC8015D](../components/motor-drivers/zltech-zlac8015d.md), one for two wheels |
 | Hoverboard wheels | [ODrive](../components/motor-drivers/odrive.md), or their own board with free firmware |
 | Swerve modules | two SPARK MAX a module, over CAN |

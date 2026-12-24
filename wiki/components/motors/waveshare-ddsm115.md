@@ -1,16 +1,16 @@
 ---
 type: part
-name: Waveshare DDSM115 direct-drive wheel
-summary: A 101 mm rubber wheel with motor, driver and encoder inside, 0.96 N·m rated at 115 rpm on 18 V over RS485; two of them drive a robot of up to about 10 kg without gears, noise or a motor board.
+name: Waveshare DDSM direct-drive wheels
+summary: A 101 mm rubber wheel with motor, driver and encoder inside, 0.96 N·m rated at 115 rpm on 18 V over RS485; two of them drive a robot of up to about 10 kg without gears, noise or a motor board; with its smaller, faster and larger sisters.
 tags: []
-keywords: [waveshare, ddsm115, ddsm210, ddsm315, ddsm350, dfrobot, m0601, direct-drive, hub-motor, wheel, rs485, mobile-base]
+keywords: [waveshare, ddsm115, ddsm210, ddsm315, ddsm350, ddsm400, lin, dfrobot, m0601, direct-drive, hub-motor, wheel, rs485, mobile-base]
 kind: hub-motor
 alternatives: [zltech-zllg, hoverboard-hub-motor, dc-gear-motor]
 evidence: researched
-last_verified: 2026-12-23
+last_verified: 2026-12-24
 ---
 
-# Waveshare DDSM115 direct-drive wheel
+# Waveshare DDSM direct-drive wheels
 
 A small wheel that is its own motor: no gearbox, with the driver, a Hall sensor and a 4,096-count encoder inside [1]. It closes the gap
 between toy gear motors and the 3 kg hub motors of delivery robots. DFRobot sells what looks like the same
@@ -19,11 +19,22 @@ motor as the M0601: its torque and speed are the same [4].
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
+**Hub motor**
+
 | Model | Maker | Rated torque (N·m) | Stall torque (N·m) | Peak torque (N·m) | Rated speed (rpm) | No-load speed (rpm) | Supply (V) | Rated current (A) | Peak current (A) | Stall current (A) | Counts a turn | Wheel (mm) | Mass (g) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DDSM115 | Waveshare | 0.96 | 2.0 | — | 115 | 200 | 12-24 | 1.25 | — | 2.7 | 4,096 | 101 | 765 | RS485 | [$64.99](https://www.waveshare.com/ddsm115.htm), 2026-12-24 | [2026-12-23](https://www.waveshare.com/ddsm115.htm) | Rated at 18 V |
 | DDSM350-CT | Waveshare | 1.1 | — | 3 | 270 | 350 | 24-36 | 2.2 | 5.8 | — | 4,096 | 110 | 1,286 | CAN, UART | [$109.99](https://www.waveshare.com/ddsm350-ct.htm), 2026-12-24 | [2026-12-24](https://docs.waveshare.com/DDSM350-CT) | Rated at 24 V |
+| DDSM210 | Waveshare | 0.25 | 0.85 | — | 98 | 210 | 11-22 | 0.5 | — | 3 | 4,096 | — | 260 | UART | [$23.99](https://www.waveshare.com/ddsm210.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/ddsm210.htm) | Rated at 14.4 V |
+| DDSM315 | Waveshare | 0.55 | 1.1 | — | 200 | 315 | 12-24 | 1.45 | — | 3.5 | 4,096 | — | 349 | RS485 | [$49.99](https://www.waveshare.com/ddsm315.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/ddsm315.htm) | Rated at 18 V |
+| DDSM400 | Waveshare | 0.15 | 0.3 | — | 100 | 400 | 9-28 | 0.24 | — | 1 | 4,096 | — | 236 | lin | [$25.99](https://www.waveshare.com/ddsm400.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/ddsm400.htm) | Rated at 25.2 V |
 | M0601 | DFRobot | 0.96 | 2.0 | — | 115 | 200 | 18 | 1.25 | — | 2.7 | 4,096 | 102 | — | RS485 | [$64.50](https://www.dfrobot.com/product-3077.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-3077.html) | — |
+
+**Servo adapter**
+
+| Model | Maker | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|
+| DDSM Driver HAT (A) | Waveshare | 11-24 | 85 × 57 | USB, UART, RS485, Wi-Fi | [$21.99](https://www.waveshare.com/ddsm-driver-hat-a.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/ddsm-driver-hat-a.htm) | For DDSM115, DDSM210 and DDSM315; the supply must match the wheels. Board (B) is for the DDSM400 |
 <!-- models:end -->
 
 ## Specs
@@ -40,13 +51,21 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 **What a pair pulls** (computed): 38 N rated and 79 N for a moment, at 0.61 m/s. That moves about 12 kg on carpet up a wheelchair ramp,
 with the rule in [Choose a base and its motors](../../guides/choose-a-base-and-its-motors.md).
 
-**Its family.** The smaller DDSM210 gives a quarter of the torque. The DDSM350-CT runs on 24 to 36 V, speaks CAN or serial (UART),
-and has an emergency-stop input on its plug [3].
+**Its family.** Take the DDSM115 unless one of these fits better:
+
+| Wheel | Talks over | For |
+|---|---|---|
+| DDSM210 | UART [5] | a robot of about 3 kg: a quarter of the torque |
+| DDSM315 | RS485 [6] | faster driving: up to 200 rpm under load, half the torque |
+| DDSM400 | LIN [6] | a light and fast car on any supply from 9 to 28 V |
+| DDSM350-CT | CAN or serial (UART) [3] | more speed and torque on 24 to 36 V, with an emergency-stop input on its plug [3] |
 
 ## Using it
 
 - **Wiring:** two plugs, one for power and one for RS485 [2]. A PC needs a USB-to-RS485 adapter; a microcontroller needs an RS485
   transceiver.
+- **A ready board:** Waveshare's DDSM Driver HAT (A) is an ESP32 that takes JSON commands over USB, serial or Wi-Fi. It has four plugs for the
+  DDSM115 or DDSM315 and four for the DDSM210 [7]. The DDSM400 needs board (B), because of its LIN bus.
 - **Set the ID of each wheel alone** on the bus; it is kept without power [2].
 - **Acceleration** is a field in every speed command, so gentle starts need no code of your own [2].
 
@@ -54,6 +73,7 @@ and has an emergency-stop input on its plug [3].
 
 - **The brake is electric.** It works in speed mode, with the power on [2]. A parked robot on a slope rolls away when the power goes.
 - **The wheel is a tyre, not a hub.** You cannot fit an omni or mecanum wheel on it.
+- **Four sisters, four buses.** A DDSM210, DDSM400 or DDSM350-CT does not work on the RS485 line of the DDSM115.
 - **Left and right wheels turn opposite ways** for the same command. Negate one in code, once, in one place.
 - **It carries about 10 kg at most in a pair on carpet.** Heavier robots need [ZLTECH's hub motors](zltech-zllg.md).
 
@@ -69,3 +89,6 @@ and has an emergency-stop input on its plug [3].
 2. [Waveshare wiki: DDSM115, wiring and protocol](https://www.waveshare.com/wiki/DDSM115), accessed 2026-12-23
 3. [Waveshare docs: DDSM350-CT](https://docs.waveshare.com/DDSM350-CT), accessed 2026-12-24
 4. [DFRobot: M0601 hub motor](https://www.dfrobot.com/product-3077.html), accessed 2026-12-23
+5. [Waveshare: DDSM210](https://www.waveshare.com/ddsm210.htm), accessed 2026-12-24
+6. [Waveshare: DDSM315, with a table of the whole family](https://www.waveshare.com/ddsm315.htm), accessed 2026-12-24
+7. [Waveshare: DDSM Driver HAT (A)](https://www.waveshare.com/ddsm-driver-hat-a.htm), accessed 2026-12-24

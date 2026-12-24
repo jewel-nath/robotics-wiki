@@ -310,6 +310,12 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | `power/` has no kind for a charger and none for a power monitor. The rules for charging stand on the page of the batteries, and monitors such as the INA219 belong to `current-sensor` in `sensors/`, batch 5. A box that shares out fused branches is a `fuse`; a battery board that feeds a Raspberry Pi is a `converter` |
 | 2026-12-24 | A robot's `stack` has no field for power, and none was added: "Used in" stays empty for this folder. The pages name the robots in "Seen in", and ten robot pages link back in their text |
 | 2026-12-24 | A maker's row that covers several versions of one board, such as LLT's BMS, has the lowest price and says so in its note. A price that only a copy by somebody else has is left empty |
+| 2026-12-24 | Research batch 3: a servo that Waveshare sells under its own name (ST3235, ST3025) is a row of Feetech, with Waveshare's price, like the STS3215. Where only the figures are the same (CF35-12, SC09, RSBL85-12), the page or the note says so, and the row takes no price from it |
+| 2026-12-24 | One name with two voltages is two rows, because the wrong supply destroys it: STS3095 for 7.4 V and for 12 V |
+| 2026-12-24 | When a maker contradicts itself, the row takes the figure that is safe for the hardware, and the note names the other. Two of Hiwonder's servos (HTS-21H, HX-12H) have no row, because their pages show the figures of a servo for another voltage |
+| 2026-12-24 | A maker's "rated torque" that its own voltage and current cannot give stays out of the row, and the note says why (Yahboom's 520 and TT motors). `encoder_counts` of a gear motor has all four edges and the gear ratio in it; when the maker gives only lines, it is computed, and the note says so |
+| 2026-12-24 | A board that drives motors, reads their encoders and has a motion sensor is a `robot-controller`, also when it stands beside a computer (Yahboom's ROS control board, Hiwonder's RRC Lite). One that only holds the speed of motors is a `dc-driver`. Waveshare's board for its hub motors is a `servo-adapter`: the drivers are in the wheels |
+| 2026-12-24 | Dynamixel Y and P are `joint-motor`, like Damiao's: they have a rated torque and are made for arm joints. All other Dynamixels are `bus-servo` |
 
 ## Appendix A: robots whose type changes
 

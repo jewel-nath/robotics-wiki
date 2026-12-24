@@ -1,13 +1,13 @@
 ---
 type: part
 name: Hobby PWM servos (SG90, MG90S, MG996R)
-summary: The cheapest way to turn something to an angle, from the 9 g SG90 (0.18 N·m) to the 55 g MG996R (1.1 N·m), set by one pulse wire; good for desk robots, faces and small legs, with no way to know where the joint really is.
+summary: The cheapest way to turn something to an angle, from the 9 g SG90 (0.18 N·m) to the 55 g MG996R (1.1 N·m), set by one pulse wire; good for desk robots, faces and small legs, with no way to know where the joint really is, unless you take one with a feedback wire.
 tags: [beginner-friendly]
-keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, education, desk-robot]
+keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, maestro, fs90-fb, fs5115m-fb, position-feedback, education, desk-robot]
 kind: pwm-servo
 alternatives: [feetech-sts3215, robotis-dynamixel-x]
 evidence: researched
-last_verified: 2026-12-23
+last_verified: 2026-12-24
 ---
 
 # Hobby PWM servos (SG90, MG90S, MG996R)
@@ -20,20 +20,24 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **PWM servo**
 
-| Model | Maker | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| SG90 | TowerPro | 0.18 | 100 | 4.8 | — | 9 | 23 × 12.2 × 29 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/sg90-7/) | Torque at 4.8 V; 0.10 s for 60° |
-| MG90S | TowerPro | 0.18 | 100 | 4.8 | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/mg90s-3/) | Torque at 4.8 V; 0.10 s for 60° |
-| MG996R | TowerPro | 1.08 | 53 | 4.8-6.6 | 1.4 | 55 | 40.7 × 19.7 × 42.9 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/mg996r/) | Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V |
-| SG92R | TowerPro | 0.25 | 100 | 3-6 | — | 9 | 23 × 11 × 29 | PWM | [$5.95](https://www.adafruit.com/product/169), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/169), a seller's figures | Speed at 4.8 V; 0.1 s for 60° |
-| MG90D | TowerPro | 0.21 | 100 | 4.8-6 | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | [$9.95](https://www.adafruit.com/product/1143), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1143), a seller's figures | Torque and speed at 4.8 V; 0.1 s for 60° |
-| Standard servo, metal gears (1142) | Adafruit | 1 | 62.5 | 4.8-6 | — | 62.4 | 40.7 × 19.7 × 42.9 | PWM | [$19.95](https://www.adafruit.com/product/1142), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1142) | Torque and speed at 6 V; 0.16 s for 60°. Its label reads TowerPro MG995R |
+| Model | Maker | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Rated current (A) | Stall current (A) | Gear ratio | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SG90 | TowerPro | — | 0.18 | 100 | 4.8 | — | — | — | 9 | 23 × 12.2 × 29 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/sg90-7/) | Torque at 4.8 V; 0.10 s for 60° |
+| MG90S | TowerPro | — | 0.18 | 100 | 4.8 | — | — | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/mg90s-3/) | Torque at 4.8 V; 0.10 s for 60° |
+| MG996R | TowerPro | — | 1.08 | 53 | 4.8-6.6 | — | 1.4 | — | 55 | 40.7 × 19.7 × 42.9 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/mg996r/) | Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V |
+| SG92R | TowerPro | — | 0.25 | 100 | 3-6 | — | — | — | 9 | 23 × 11 × 29 | PWM | [$5.95](https://www.adafruit.com/product/169), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/169), a seller's figures | Speed at 4.8 V; 0.1 s for 60° |
+| MG90D | TowerPro | — | 0.21 | 100 | 4.8-6 | — | — | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | [$9.95](https://www.adafruit.com/product/1143), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1143), a seller's figures | Torque and speed at 4.8 V; 0.1 s for 60° |
+| Standard servo, metal gears (1142) | Adafruit | — | 1 | 62.5 | 4.8-6 | — | — | — | 62.4 | 40.7 × 19.7 × 42.9 | PWM | [$19.95](https://www.adafruit.com/product/1142), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1142) | Torque and speed at 6 V; 0.16 s for 60°. Its label reads TowerPro MG995R |
+| FS90-FB | Feetech | — | 0.15 | 100 | 4.8-6 | — | 0.6 | — | 13 | 23.2 × 12.5 × 22 | PWM, analog | [$12.26](https://www.pololu.com/product/3436), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/3436), a seller's figures | Torque and speed at 6 V; 0.10 s for 60° |
+| FS5115M-FB | Feetech | — | 1.52 | 50 | 4.8-6 | — | — | — | 62 | 40.8 × 20.1 × 39 | PWM, analog | [$35.77](https://www.pololu.com/product/3443), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/3443), a seller's figures | Torque and speed at 6 V; 0.20 s for 60° |
+| 25 kg digital servo with magnetic encoder (SER0066) | DFRobot | 0.83 | 2.45 | 66 | 5-8.4 | 1.2 | 3.5 | 275 | — | — | PWM | [$21.90](https://www.dfrobot.com/product-2789.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-2789.html) | Torque and speed at 7.4 V. The encoder works inside only: it reports nothing |
 
 **Servo adapter**
 
-| Model | Maker | Channels | Bus or plug | Price | Read |
-|---|---|---|---|---|---|
-| PCA9685 16-channel servo driver (815) | Adafruit | 16 | I2C, PWM | [$14.95](https://www.adafruit.com/product/815), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/815) |
+| Model | Maker | Supply (V) | Channels | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| PCA9685 16-channel servo driver (815) | Adafruit | — | 16 | — | — | I2C, PWM | [$14.95](https://www.adafruit.com/product/815), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/815) | — |
+| Micro Maestro, 6 channels (1350) | Pololu | 5-16 | 6 | 4.8 | 30.5 × 21.6 | USB, UART, PWM | [$27.95](https://www.pololu.com/product/1350), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/1350/specs) | The supply is that of the board: the servos need their own |
 <!-- models:end -->
 
 ## Specs
@@ -48,16 +52,23 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 **The signal:** one pulse of about 1 to 2 ms, 50 times a second. Servos differ: Adafruit's standard one turns 120° on pulses of
 1.5 to 2.5 ms, and further on longer ones [6].
 
+**Two kinds that do more:**
+
+- **A fourth wire that tells the angle:** Feetech's FS90-FB and FS5115M-FB. It carries the voltage of the potentiometer inside, so an analog
+  input of the microcontroller reads where the joint is [8]. Good for a leg or a head that must notice that it is blocked.
+- **A full turn by pulse:** DFRobot's SER0066 has a magnetic encoder inside and goes to any angle of 360° [9]. It still reports nothing.
+
 ## Using it
 
-- **Many servos from two wires:** a PCA9685 board gives 16 pulse outputs over I2C [7]. An ESP32-S3 makes 8 without one.
+- **Many servos from two wires:** a PCA9685 board gives 16 pulse outputs over I2C [7]. An ESP32-S3 makes 8 without one. From a PC, Pololu's
+  Micro Maestro does 6 over USB, and runs a small program of its own [10].
 - **Power them apart from the brain.** A few servos that start together pull several amps and reset the microcontroller. Give them their
   own 5 to 6 V supply, join the grounds, and put a large capacitor at the servos.
 - **Turn the pulses off** when nothing has to be held. It stops the buzzing and saves the battery.
 
 ## Traps
 
-- **You never know where the joint is.** Nothing comes back, so a blocked leg looks like a good one to your code.
+- **You never know where the joint is.** From a normal one nothing comes back, so a blocked leg looks like a good one to your code.
 - **They jump at power-on** to whatever the first pulse says. Send the resting angle first, then switch their power on.
 - **Many are copies.** TowerPro itself warns of fakes [1]. A copy often has less torque and other end stops: test each one.
 - **Not for an arm that learns.** Imitation learning needs the joint's measured angle:
@@ -78,3 +89,6 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 5. [Adafruit: micro servo MG90D](https://www.adafruit.com/product/1143), accessed 2026-12-24
 6. [Adafruit: standard servo, metal gears](https://www.adafruit.com/product/1142), accessed 2026-12-23
 7. [Adafruit: 16-channel PWM and servo driver, PCA9685](https://www.adafruit.com/product/815), accessed 2026-12-23
+8. [Pololu: Feetech FS90-FB with position feedback](https://www.pololu.com/product/3436), accessed 2026-12-24
+9. [DFRobot: 25 kg digital servo with magnetic encoder](https://www.dfrobot.com/product-2789.html), accessed 2026-12-24
+10. [Pololu: Micro Maestro](https://www.pololu.com/product/1350), accessed 2026-12-24

@@ -331,3 +331,29 @@
   checked: 2026-12-24
   page: espressif-esp32
   note: Two motors with encoders, or four in two pairs without
+
+- id: yahboom-ros-control-board-v4
+  maker: yahboom
+  model: ROS robot control board V4.0
+  kind: robot-controller
+  does: One board for a car with four encoder motors, servos and a motion sensor, beside a Raspberry Pi or Jetson
+  specs: {axes: 9, voltage_v: 12, mass_g: 46, size_mm: "85 x 56"}
+  interfaces: [usb, uart, can, ttl-bus, pwm, quadrature-encoder]
+  price: {usd: 79, as_of: 2026-12-24, url: "https://www.yahboom.store/products/ros-driver-board", at: maker}
+  docs: "https://www.yahboom.store/products/ros-driver-board"
+  checked: 2026-12-24
+  page: dc-motor-driver
+  note: STM32F103RCT6. Feeds a Raspberry Pi 5 over USB-C. Older versions have another motion sensor
+
+- id: hiwonder-rrc-lite
+  maker: hiwonder
+  model: RRC Lite
+  kind: robot-controller
+  does: The same kind of board for Hiwonder's cars and arms
+  specs: {axes: 6, clock_mhz: 168, voltage_v: "6-14", mass_g: 32, size_mm: "85 x 56 x 17"}
+  interfaces: [usb, uart, i2c, ttl-bus, pwm, quadrature-encoder]
+  price: {usd: 39.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/rrc-lite", at: maker}
+  docs: "https://www.hiwonder.com/products/rrc-lite"
+  checked: 2026-12-24
+  page: dc-motor-driver
+  note: STM32F407VET6. Feeds a Raspberry Pi 5 with 5 A

@@ -12,7 +12,7 @@ year: 2025
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/ruka-hand/RUKA", docs: "https://ruka.gitbook.io/instructions", cad: "https://cad.onshape.com/documents/6be13b87a3aad01bd61ef6ab/w/86f8cbb4c7b89f36daabaded/e/5b18eb8a388f7b1857d3fdb3", paper: "https://arxiv.org/abs/2504.13165", site: "https://ruka-hand.github.io"}
 specs: {dof: 11, payload_kg: 6, reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [robotis-dynamixel-x, "11 Dynamixel servos in the forearm pulling tendons: 8 x XL330-M288-T for the fingers, 3 x XM430 for the thumb"], mcu: [robotis-u2d2, "none; a Dynamixel U2D2 USB adapter"], compute: "host PC over USB; a MANUS glove to collect controller training data", sensors: ["servo encoders (11)"], sim_models: ["MJCF (RUKA repo, assets/xml)"], ros2: none}
+stack: {actuators: [robotis-xl330-m288, robotis-dynamixel-x, "11 Dynamixel servos in the forearm pulling tendons: 8 x XL330-M288-T for the fingers, 3 x XM430 for the thumb"], mcu: [robotis-u2d2, "none; a Dynamixel U2D2 USB adapter"], compute: "host PC over USB; a MANUS glove to collect controller training data", sensors: ["servo encoders (11)"], sim_models: ["MJCF (RUKA repo, assets/xml)"], ros2: none}
 cost: {type: bom, usd: 1307.11, as_of: 2025-02-19, source: "https://docs.google.com/spreadsheets/d/1bi4XM1knMoRTz975P-abTXNx2L5BT7-KNwVOGFRxrvw/edit?gid=1155455594"}
 build: {difficulty: 3, hours: 7, print_hours: 24}
 maturity: {last_commit: 2025-08-11, stars: 202, active: false}

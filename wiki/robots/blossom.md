@@ -12,7 +12,7 @@ year: 2017
 license: {hardware: MIT, software: MIT, docs: MIT}
 links: {repo: "https://github.com/hrc2/blossom-public", docs: "https://github.com/hrc2/blossom-public/wiki", cad: "https://github.com/hrc2/blossom-public/tree/master/assembly", paper: "https://doi.org/10.1145/3310356", site: }
 specs: {dof: 5, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "5 Dynamixel XL-320 servos: 3 tower motors that pull the head by strings, 1 base yaw, 1 for the ears", mcu: [xevelabs-usb2ax, "USB2AX Dynamixel adapter"], compute: "host computer running Python 3 (pypot, Flask); a Raspberry Pi also works", sensors: [], sim_models: [], ros2: none}
+stack: {actuators: [robotis-xl-320, "5 Dynamixel XL-320 servos: 3 tower motors that pull the head by strings, 1 base yaw, 1 for the ears"], mcu: [xevelabs-usb2ax, "USB2AX Dynamixel adapter"], compute: "host computer running Python 3 (pypot, Flask); a Raspberry Pi also works", sensors: [], sim_models: [], ros2: none}
 cost: {type: bom, usd: 250, as_of: 2019-05-21, source: "https://news.cornell.edu/node/311226"}
 build: {difficulty: 2, hours: 3, print_hours: }
 maturity: {last_commit: 2022-10-31, stars: 52, active: false}

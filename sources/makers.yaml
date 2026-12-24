@@ -149,6 +149,13 @@ gobilda:
   country:
   last_checked: 2026-12-24
 
+hiwonder:
+  name: Hiwonder
+  website: "https://www.hiwonder.com/"
+  shop: "https://www.hiwonder.com/"
+  country: China
+  last_checked: 2026-12-24
+
 hobbywing:
   name: Hobbywing
   website: "https://www.hobbywing.com/"
@@ -294,7 +301,7 @@ pololu:
   website: "https://www.pololu.com/"
   shop: "https://www.pololu.com/"
   country:
-  last_checked: 2026-12-23
+  last_checked: 2026-12-24
 
 powerstream:
   name: PowerStream
@@ -435,6 +442,13 @@ xevelabs:
   shop:
   country:
   last_checked:  # its site was empty on 2026-12-24
+
+yahboom:
+  name: Yahboom
+  website: "https://www.yahboom.net/"
+  shop: "https://www.yahboom.store/"
+  country: China
+  last_checked: 2026-12-24
 
 zltech:
   name: ZLTECH (Shenzhen ZhongLing)

@@ -214,7 +214,7 @@ waveshare:
 
 zltech:
   name: ZLTECH (Shenzhen ZhongLing)
-  website:
+  website: "https://www.robotmotor.com/"
   shop:
-  country:
-  last_checked:
+  country: China
+  last_checked: 2026-12-24

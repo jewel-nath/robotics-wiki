@@ -38,6 +38,7 @@ Fetching and loading take 5 to 20 seconds the first time.
 
 ## Traps
 
+- **A maker's logo, name or web address at the edge of a photo stays.** Never cut it off. Only a name across the product is a reason to take another photo.
 - **A git server gives a single commit only by its full name.** So `commit` in `models.yaml` has all 40 letters.
 - **`git ls-tree --long` in a clone without files fetches every file,** only to say how large it is. Ask GitHub's API for the list instead.
 - **A name that fits no part or no joint stops the script,** and it prints the names there are. That is the quickest way to learn them.

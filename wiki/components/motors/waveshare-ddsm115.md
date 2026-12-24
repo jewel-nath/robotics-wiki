@@ -19,11 +19,11 @@ motor as the M0601: its torque and speed are the same [4].
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Maker | Rated torque (N·m) | Stall torque (N·m) | Rated speed (rpm) | No-load speed (rpm) | Supply (V) | Rated current (A) | Stall current (A) | Counts a turn | Wheel (mm) | Mass (g) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| DDSM115 | Waveshare | 0.96 | 2.0 | 115 | 200 | 12-24 | 1.25 | 2.7 | 4,096 | 101 | 765 | RS485 | [$64.99](https://www.waveshare.com/ddsm115.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/ddsm115.htm) | Rated at 18 V |
-| DDSM350-CT | Waveshare | — | — | — | — | 24 | — | — | — | — | — | CAN | — | [2026-12-23](https://docs.waveshare.com/DDSM350-CT) | — |
-| M0601 | DFRobot | 0.96 | 2.0 | 115 | — | — | — | — | — | — | — | — | — | [2026-12-23](https://www.dfrobot.com/product-3077.html) | — |
+| Model | Maker | Rated torque (N·m) | Stall torque (N·m) | Peak torque (N·m) | Rated speed (rpm) | No-load speed (rpm) | Supply (V) | Rated current (A) | Peak current (A) | Stall current (A) | Counts a turn | Wheel (mm) | Mass (g) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DDSM115 | Waveshare | 0.96 | 2.0 | — | 115 | 200 | 12-24 | 1.25 | — | 2.7 | 4,096 | 101 | 765 | RS485 | [$64.99](https://www.waveshare.com/ddsm115.htm), 2026-12-24 | [2026-12-23](https://www.waveshare.com/ddsm115.htm) | Rated at 18 V |
+| DDSM350-CT | Waveshare | 1.1 | — | 3 | 270 | 350 | 24-36 | 2.2 | 5.8 | — | 4,096 | 110 | 1,286 | CAN, UART | [$109.99](https://www.waveshare.com/ddsm350-ct.htm), 2026-12-24 | [2026-12-24](https://docs.waveshare.com/DDSM350-CT) | Rated at 24 V |
+| M0601 | DFRobot | 0.96 | 2.0 | — | 115 | 200 | 18 | 1.25 | — | 2.7 | 4,096 | 102 | — | RS485 | [$64.50](https://www.dfrobot.com/product-3077.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-3077.html) | — |
 <!-- models:end -->
 
 ## Specs
@@ -40,8 +40,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 **What a pair pulls** (computed): 38 N rated and 79 N for a moment, at 0.61 m/s. That moves about 12 kg on carpet up a wheelchair ramp,
 with the rule in [Choose a base and its motors](../../guides/choose-a-base-and-its-motors.md).
 
-**Its family.** The smaller DDSM210 gives a quarter of the torque. The DDSM350-CT runs on 24 V with CAN, and has an emergency-stop
-input on its plug [3].
+**Its family.** The smaller DDSM210 gives a quarter of the torque. The DDSM350-CT runs on 24 to 36 V, speaks CAN or serial (UART),
+and has an emergency-stop input on its plug [3].
 
 ## Using it
 
@@ -67,5 +67,5 @@ input on its plug [3].
 
 1. [Waveshare: DDSM115 direct-drive servo motor](https://www.waveshare.com/ddsm115.htm), accessed 2026-12-23
 2. [Waveshare wiki: DDSM115, wiring and protocol](https://www.waveshare.com/wiki/DDSM115), accessed 2026-12-23
-3. [Waveshare docs: DDSM350-CT](https://docs.waveshare.com/DDSM350-CT), accessed 2026-12-23
+3. [Waveshare docs: DDSM350-CT](https://docs.waveshare.com/DDSM350-CT), accessed 2026-12-24
 4. [DFRobot: M0601 hub motor](https://www.dfrobot.com/product-3077.html), accessed 2026-12-23

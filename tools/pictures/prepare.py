@@ -18,6 +18,8 @@ tile. Each picture gets one of three words:
   scene   it has no even wall: look for another picture first, otherwise it fills the tile as it is
 
 SMALL means that the product has fewer than 400 pixels, which looks soft.
+
+A maker's logo, name or web address at the edge of a photo stays: never cut it off. Only a name across the product is a reason to take another photo.
 """
 
 from __future__ import annotations

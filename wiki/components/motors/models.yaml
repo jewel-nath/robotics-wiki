@@ -8,12 +8,12 @@
   model: DM-J4310-2EC V1.1
   kind: joint-motor
   does: The smallest of its family, for wrists, elbows and small legs
-  specs: {rated_torque_nm: 3, peak_torque_nm: 7, rated_speed_rpm: 120, voltage_v: "15-32", rated_current_a: 2.5, peak_current_a: 7.5, gear_ratio: 10, mass_g: 300, size_mm: "Ø57 x 46"}
+  specs: {rated_torque_nm: 3, peak_torque_nm: 7, rated_speed_rpm: 120, voltage_v: "15-32", rated_current_a: 3.7, peak_current_a: 7.2, gear_ratio: 10, mass_g: 300, size_mm: "Ø57 x 46"}
   interfaces: [can]
-  price: {usd: 120, as_of: 2026-12-23, url: "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html", at: distributor}
+  price: {usd: 120, as_of: 2026-12-24, url: "https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html", at: distributor}
   docs: "https://wiki.seeedstudio.com/damiao_series/"
   figures_from: seller
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: damiao-dm-j
   note: Supply of the 24 V version
 
@@ -22,12 +22,12 @@
   model: DM-J4340-2EC
   kind: joint-motor
   does: More torque in nearly the same size as the DM-J4310, but slow and stiff
-  specs: {rated_torque_nm: 9, peak_torque_nm: 27, rated_speed_rpm: 36, voltage_v: "15-32", rated_current_a: 2.5, peak_current_a: 8, gear_ratio: 40, mass_g: 362, size_mm: "Ø57 x 53"}
+  specs: {rated_torque_nm: 9, peak_torque_nm: 27, rated_speed_rpm: 36, voltage_v: "15-32", rated_current_a: 3, peak_current_a: 8, gear_ratio: 40, mass_g: 362, size_mm: "Ø57 x 53.3"}
   interfaces: [can]
   price:
   docs: "https://wiki.seeedstudio.com/damiao_series/"
   figures_from: seller
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: damiao-dm-j
   note: Supply of the 24 V version
 
@@ -38,10 +38,10 @@
   does: The DM-J4340 with a cross-roller bearing
   specs: {rated_torque_nm: 9, peak_torque_nm: 27, rated_speed_rpm: 36, voltage_v: "15-32", rated_current_a: 3, peak_current_a: 8, gear_ratio: 40, mass_g: 375, size_mm: "Ø57 x 56.5"}
   interfaces: [can]
-  price: {usd: 175, as_of: 2026-12-23, url: "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html", at: distributor}
+  price: {usd: 175, as_of: 2026-12-24, url: "https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html", at: distributor}
   docs: "https://wiki.seeedstudio.com/damiao_series/"
   figures_from: seller
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: damiao-dm-j
   note: Supply of the 24 V version
 
@@ -50,14 +50,13 @@
   model: DM-J8009P-2EC
   kind: joint-motor
   does: The strong one of the family, for shoulders and legs
-  specs: {rated_torque_nm: 20, peak_torque_nm: 40, rated_speed_rpm: 100, voltage_v: "15-32", rated_current_a: 20, peak_current_a: 50, gear_ratio: 9, mass_g: 896, size_mm: "Ø98 x 62"}
+  specs: {rated_torque_nm: 20, peak_torque_nm: 40, rated_speed_rpm: 100, voltage_v: "24-48", rated_current_a: 20, peak_current_a: 40, gear_ratio: 9, mass_g: 963, size_mm: "Ø98 x 61.7"}
   interfaces: [can]
   price:
-  docs: "https://wiki.seeedstudio.com/damiao_series/"
-  figures_from: seller
-  checked: 2026-12-23
+  docs: "https://www.mdmbot.com/index.php?c=show&id=105"
+  checked: 2026-12-24
   page: damiao-dm-j
-  note: Supply of the 24 V version, speed at 24 V
+  note: One version for 24 and 48 V
 
 # ---- small gear motors ----
 
@@ -66,9 +65,9 @@
   model: TT motor, 200 rpm (3777)
   kind: gear-motor
   does: The yellow plastic gear motor of the smallest robots, without an encoder
-  specs: {no_load_speed_rpm: 185, voltage_v: "3-6", stall_current_a: 1.2}
+  specs: {no_load_speed_rpm: 185, voltage_v: "3-6", stall_current_a: 1.2, gear_ratio: 48, mass_g: 30.6, size_mm: "70 x 22 x 18"}
   interfaces: [pwm]
-  price: {usd: 2.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/3777", at: maker}
+  price: {usd: 2.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/3777", at: maker}
   docs: "https://www.adafruit.com/product/3777"
   checked: 2026-12-23
   page: dc-gear-motor
@@ -79,12 +78,13 @@
   model: N20 with encoder, 6 V, 1:50 (4638)
   kind: gear-motor
   does: A thumb-sized metal gear motor with an encoder, for robots of about 2 kg
-  specs: {voltage_v: 6, gear_ratio: 50}
+  specs: {voltage_v: 6, gear_ratio: 50, size_mm: "30.5 x 18.5"}
   interfaces: [pwm, quadrature-encoder]
-  price: {usd: 12.5, as_of: 2026-12-23, url: "https://www.adafruit.com/product/4638", at: maker}
+  price: {usd: 12.5, as_of: 2026-12-24, url: "https://www.adafruit.com/product/4638", at: maker}
   docs: "https://www.adafruit.com/product/4638"
   checked: 2026-12-23
   page: dc-gear-motor
+  note: Size without the shaft
 
 - id: pololu-hpcb-12v-100-1
   maker: pololu
@@ -93,7 +93,7 @@
   does: A thumb-sized metal gear motor with long-life brushes
   specs: {stall_torque_nm: 0.13, no_load_speed_rpm: 330, voltage_v: 12, stall_current_a: 0.75, gear_ratio: 100}
   interfaces: [pwm]
-  price:
+  price: {usd: 26.45, as_of: 2026-12-24, url: "https://www.pololu.com/product/3041", at: maker}
   docs: "https://www.pololu.com/category/60/micro-metal-gearmotors"
   checked: 2026-12-23
   page: dc-gear-motor
@@ -103,11 +103,11 @@
   model: 37D gearmotor with encoder, 12 V, 30:1 (4752)
   kind: gear-motor
   does: A 37 mm metal gear motor with an encoder, for the wheels of robots up to about 6 kg
-  specs: {stall_torque_nm: 1.4, no_load_speed_rpm: 330, voltage_v: 12, stall_current_a: 5.5, gear_ratio: 30, encoder_counts: 1920}
+  specs: {stall_torque_nm: 1.4, no_load_speed_rpm: 330, voltage_v: 12, stall_current_a: 5.5, gear_ratio: 30, encoder_counts: 1920, size_mm: "Ø37 x 68"}
   interfaces: [pwm, quadrature-encoder]
-  price: {usd: 60.95, as_of: 2026-12-23, url: "https://www.pololu.com/product/4752", at: maker}
+  price: {usd: 60.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/4752", at: maker}
   docs: "https://www.pololu.com/product/4752"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: dc-gear-motor
 
 - id: dfrobot-fit0186
@@ -115,11 +115,11 @@
   model: 12 V metal gear motor with encoder, 43.8:1 (FIT0186)
   kind: gear-motor
   does: A cheaper 37 mm metal gear motor with an encoder
-  specs: {no_load_speed_rpm: 251, voltage_v: 12, gear_ratio: 43.8}
+  specs: {stall_torque_nm: 1.77, no_load_speed_rpm: 251, voltage_v: 12, stall_current_a: 7, gear_ratio: 43.8, encoder_counts: 700, mass_g: 205}
   interfaces: [pwm, quadrature-encoder]
-  price: {usd: 16.5, as_of: 2026-12-23, url: "https://www.dfrobot.com/product-634.html", at: maker}
+  price: {usd: 16.5, as_of: 2026-12-24, url: "https://www.dfrobot.com/product-634.html", at: maker}
   docs: "https://www.dfrobot.com/product-634.html"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: dc-gear-motor
 
 # ---- Feetech ----
@@ -131,9 +131,9 @@
   does: The joint motor of most low-cost open arms
   specs: {rated_torque_nm: 0.98, stall_torque_nm: 2.94, no_load_speed_rpm: 45, voltage_v: "4-14", stall_current_a: 2.7, encoder_counts: 4096, mass_g: 55, size_mm: "45.2 x 24.7 x 35"}
   interfaces: [ttl-bus]
-  price: {usd: 16.99, as_of: 2026-12-23, url: "https://www.waveshare.com/st3215-servo.htm", at: distributor}
+  price: {usd: 16.99, as_of: 2026-12-24, url: "https://www.waveshare.com/st3215-servo.htm", at: distributor}
   docs: "https://www.feetechrc.com/525603.html"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: feetech-sts3215
   note: The shop's lowest price for the STS3215; it depends on the version
 
@@ -144,10 +144,10 @@
   does: The same servo for a lower voltage; with other gears it makes the leader arm of the SO-101
   specs: {stall_torque_nm: 1.91, no_load_speed_rpm: 52, voltage_v: "4-7.4", stall_current_a: 2.5, encoder_counts: 4096}
   interfaces: [ttl-bus]
-  price: {usd: 13.89, as_of: 2026-12-23, url: "https://github.com/TheRobotStudio/SO-ARM100", at: marketplace}
+  price: {usd: 13.89, as_of: 2026-12-24, url: "https://github.com/TheRobotStudio/SO-ARM100", at: marketplace}
   docs: "https://www.waveshare.com/st3215-servo.htm"
   figures_from: seller
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: feetech-sts3215
   note: The price is the one in the SO-101's parts list
 
@@ -156,11 +156,11 @@
   model: STS3250 (ST-3250-C001)
   kind: bus-servo
   does: A stronger servo in the size of the STS3215, with an aluminium case
-  specs: {rated_torque_nm: 1.57, stall_torque_nm: 4.90, no_load_speed_rpm: 75, voltage_v: "6-12", stall_current_a: 4.2, encoder_counts: 4096, mass_g: 74.5}
+  specs: {rated_torque_nm: 1.57, stall_torque_nm: 4.90, no_load_speed_rpm: 75, voltage_v: "6-12", stall_current_a: 4.2, encoder_counts: 4096, mass_g: 74.5, size_mm: "45.22 x 24.72 x 35"}
   interfaces: [ttl-bus]
   price:
   docs: "https://www.feetechrc.com/562636.html"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: feetech-sts3215
   note: 0.133 s for 60°
 
@@ -187,11 +187,11 @@
   model: SG90
   kind: pwm-servo
   does: The 9 g plastic servo for faces, ears and light flaps
-  specs: {stall_torque_nm: 0.18, no_load_speed_rpm: 100, voltage_v: "4.8-6", mass_g: 9}
+  specs: {stall_torque_nm: 0.18, no_load_speed_rpm: 100, voltage_v: 4.8, mass_g: 9, size_mm: "23 x 12.2 x 29"}
   interfaces: [pwm]
   price:
   docs: "https://towerpro.com.tw/product/sg90-7/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: pwm-servo
   note: Torque at 4.8 V; 0.10 s for 60°
 
@@ -200,11 +200,11 @@
   model: MG90S
   kind: pwm-servo
   does: The size of the SG90 with metal gears
-  specs: {stall_torque_nm: 0.18, no_load_speed_rpm: 100, mass_g: 13.4}
+  specs: {stall_torque_nm: 0.18, no_load_speed_rpm: 100, voltage_v: 4.8, mass_g: 13.4, size_mm: "22.8 x 12.2 x 28.5"}
   interfaces: [pwm]
   price:
   docs: "https://towerpro.com.tw/product/mg90s-3/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: pwm-servo
   note: Torque at 4.8 V; 0.10 s for 60°
 
@@ -213,11 +213,11 @@
   model: MG996R
   kind: pwm-servo
   does: The standard-size servo with metal gears, for small legs and arms
-  specs: {stall_torque_nm: 1.08, no_load_speed_rpm: 53, voltage_v: "4.8-6", stall_current_a: 1.4, mass_g: 55}
+  specs: {stall_torque_nm: 1.08, no_load_speed_rpm: 53, voltage_v: "4.8-6.6", stall_current_a: 1.4, mass_g: 55, size_mm: "40.7 x 19.7 x 42.9"}
   interfaces: [pwm]
   price:
   docs: "https://towerpro.com.tw/product/mg996r/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: pwm-servo
   note: Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V
 
@@ -226,38 +226,41 @@
   model: SG92R
   kind: pwm-servo
   does: A 9 g servo like the SG90, as Adafruit sells it
-  specs: {mass_g: 9}
+  specs: {stall_torque_nm: 0.25, no_load_speed_rpm: 100, voltage_v: "3-6", mass_g: 9, size_mm: "23 x 11 x 29"}
   interfaces: [pwm]
-  price: {usd: 5.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/169", at: distributor}
+  price: {usd: 5.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/169", at: distributor}
   docs: "https://www.adafruit.com/product/169"
   figures_from: seller
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: pwm-servo
+  note: Speed at 4.8 V; 0.1 s for 60°
 
 - id: towerpro-mg90d
   maker: towerpro
   model: MG90D
   kind: pwm-servo
   does: A 13 g servo with metal gears, as Adafruit sells it
-  specs: {mass_g: 13}
+  specs: {stall_torque_nm: 0.21, no_load_speed_rpm: 100, voltage_v: "4.8-6", mass_g: 13.4, size_mm: "22.8 x 12.2 x 28.5"}
   interfaces: [pwm]
-  price: {usd: 9.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/1143", at: distributor}
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/1143", at: distributor}
   docs: "https://www.adafruit.com/product/1143"
   figures_from: seller
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: pwm-servo
+  note: Torque and speed at 4.8 V; 0.1 s for 60°
 
 - id: adafruit-standard-servo-1142
   maker: adafruit
   model: Standard servo, metal gears (1142)
   kind: pwm-servo
   does: A standard-size servo with metal gears, from a shop that ships worldwide
-  specs: {stall_torque_nm: 1}
+  specs: {stall_torque_nm: 1, no_load_speed_rpm: 62.5, voltage_v: "4.8-6", mass_g: 62.4, size_mm: "40.7 x 19.7 x 42.9"}
   interfaces: [pwm]
-  price: {usd: 19.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/1142", at: maker}
+  price: {usd: 19.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/1142", at: maker}
   docs: "https://www.adafruit.com/product/1142"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: pwm-servo
+  note: Torque and speed at 6 V; 0.16 s for 60°. Its label reads TowerPro MG995R
 
 # ---- REV Robotics ----
 
@@ -268,9 +271,9 @@
   does: A metal wheel module that drives and steers; sold without motors and controllers
   specs: {wheel_diameter_mm: 76, mass_g: 1720, size_mm: "133 x 133 x 171.5"}
   interfaces: []
-  price: {usd: 275, as_of: 2026-12-23, url: "https://www.revrobotics.com/rev-21-3005/", at: maker}
+  price: {usd: 275, as_of: 2026-12-24, url: "https://www.revrobotics.com/rev-21-3005/", at: maker}
   docs: "https://www.revrobotics.com/rev-21-3005/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: rev-maxswerve
   note: Mass with a NEO motor
 
@@ -279,23 +282,24 @@
   model: NEO V1.1 (REV-21-1650)
   kind: bldc-motor
   does: The brushless motor that drives the wheel of a MAXSwerve module
-  specs: {stall_torque_nm: 2.6, voltage_v: 12, stall_current_a: 105, speed_constant_rpm_per_v: 473, mass_g: 425}
+  specs: {stall_torque_nm: 2.6, no_load_speed_rpm: 5676, voltage_v: 12, stall_current_a: 105, speed_constant_rpm_per_v: 473, encoder_counts: 42, mass_g: 425, size_mm: "Ø60 x 58.25"}
   interfaces: []
-  price: {usd: 50, as_of: 2026-12-23, url: "https://www.revrobotics.com/rev-21-1650/", at: maker}
+  price: {usd: 42.5, as_of: 2026-12-24, url: "https://www.revrobotics.com/rev-21-1650/", at: maker}
   docs: "https://www.revrobotics.com/rev-21-1650/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: rev-maxswerve
+  note: No longer made; the shop sells the rest at a lower price
 
 - id: rev-robotics-neo-550
   maker: rev-robotics
   model: NEO 550 (REV-21-1651)
   kind: bldc-motor
   does: The small brushless motor that steers a MAXSwerve module
-  specs: {}
+  specs: {stall_torque_nm: 0.97, no_load_speed_rpm: 11000, voltage_v: 12, stall_current_a: 100, speed_constant_rpm_per_v: 917, encoder_counts: 42, mass_g: 142, size_mm: "Ø35 x 44.5"}
   interfaces: []
-  price: {usd: 30, as_of: 2026-12-23, url: "https://www.revrobotics.com/rev-21-1651/", at: maker}
+  price: {usd: 30, as_of: 2026-12-24, url: "https://www.revrobotics.com/rev-21-1651/", at: maker}
   docs: "https://www.revrobotics.com/rev-21-1651/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: rev-maxswerve
 
 # ---- ROBOTIS ----
@@ -305,11 +309,11 @@
   model: Dynamixel XL330-M288-T
   kind: bus-servo
   does: An 18 g smart servo that takes a torque command, for fingers, heads and desk robots
-  specs: {stall_torque_nm: 0.52, no_load_speed_rpm: 103, voltage_v: "3.7-6", stall_current_a: 1.47, encoder_counts: 4096, mass_g: 18}
+  specs: {stall_torque_nm: 0.52, no_load_speed_rpm: 103, voltage_v: "3.7-6", stall_current_a: 1.47, gear_ratio: 288.4, encoder_counts: 4096, mass_g: 18, size_mm: "20 x 34 x 26"}
   interfaces: [ttl-bus]
-  price: {usd: 27.49, as_of: 2026-12-23, url: "https://robotis.us/products/dynamixel-xl330-m288-t", at: maker}
+  price: {usd: 27.49, as_of: 2026-12-24, url: "https://robotis.us/products/dynamixel-xl330-m288-t", at: maker}
   docs: "https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl330-m288/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 5 V
 
@@ -318,11 +322,11 @@
   model: Dynamixel XC330-M288-T
   kind: bus-servo
   does: The size of the XL330 with metal gears and more torque
-  specs: {stall_torque_nm: 0.93, no_load_speed_rpm: 81, voltage_v: "3.7-6", stall_current_a: 1.80, encoder_counts: 4096, mass_g: 23}
+  specs: {stall_torque_nm: 0.93, no_load_speed_rpm: 81, voltage_v: "3.7-6", stall_current_a: 1.80, gear_ratio: 288.35, encoder_counts: 4096, mass_g: 23, size_mm: "20 x 34 x 26"}
   interfaces: [ttl-bus]
-  price: {usd: 103.39, as_of: 2026-12-23, url: "https://robotis.us/products/dynamixel-xc330-m288-t", at: maker}
+  price: {usd: 103.39, as_of: 2026-12-24, url: "https://robotis.us/products/dynamixel-xc330-m288-t", at: maker}
   docs: "https://docs.robotis.com/docs/dxl/model_reference/x_series/xc_series/xc330-m288/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 5 V
 
@@ -331,11 +335,11 @@
   model: Dynamixel XL430-W250-T
   kind: bus-servo
   does: The best value of the series, for desk arms and small wheels; no torque command
-  specs: {stall_torque_nm: 1.4, no_load_speed_rpm: 57, voltage_v: "6.5-12", stall_current_a: 1.3, encoder_counts: 4096, mass_g: 57}
+  specs: {stall_torque_nm: 1.4, no_load_speed_rpm: 57, voltage_v: "6.5-12", stall_current_a: 1.3, gear_ratio: 258.5, encoder_counts: 4096, mass_g: 57, size_mm: "28.5 x 46.5 x 34"}
   interfaces: [ttl-bus]
-  price: {usd: 27.5, as_of: 2026-12-23, url: "https://robotis.us/products/dynamixel-xl430-w250-t", at: maker}
+  price: {usd: 27.5, as_of: 2026-12-24, url: "https://robotis.us/products/dynamixel-xl430-w250-t", at: maker}
   docs: "https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl430-w250/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 11.1 V
 
@@ -344,11 +348,11 @@
   model: Dynamixel XC430-W240-T
   kind: bus-servo
   does: The size of the XL430 with metal gears; no torque command
-  specs: {stall_torque_nm: 1.9, no_load_speed_rpm: 70, voltage_v: "6.5-14.8", stall_current_a: 1.4, encoder_counts: 4096, mass_g: 65}
+  specs: {stall_torque_nm: 1.9, no_load_speed_rpm: 70, voltage_v: "6.5-14.8", stall_current_a: 1.4, gear_ratio: 245.22, encoder_counts: 4096, mass_g: 65, size_mm: "28.5 x 46.5 x 34"}
   interfaces: [ttl-bus]
-  price:
+  price: {usd: 137.89, as_of: 2026-12-24, url: "https://robotis.us/products/dynamixel-xc430-w240-t", at: maker}
   docs: "https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V
 
@@ -357,11 +361,11 @@
   model: Dynamixel XM430-W350
   kind: bus-servo
   does: A metal smart servo that takes a torque command, for arms and grippers in research
-  specs: {stall_torque_nm: 4.1, no_load_speed_rpm: 46, voltage_v: "10-14.8", stall_current_a: 2.3, encoder_counts: 4096, mass_g: 82}
+  specs: {stall_torque_nm: 4.1, no_load_speed_rpm: 46, voltage_v: "10-14.8", stall_current_a: 2.3, gear_ratio: 353.5, encoder_counts: 4096, mass_g: 82, size_mm: "28.5 x 46.5 x 34"}
   interfaces: [ttl-bus, rs485]
-  price: {usd: 310.39, as_of: 2026-12-23, url: "https://robotis.us/products/dynamixel-xm430-w350-t", at: maker}
+  price: {usd: 310.39, as_of: 2026-12-24, url: "https://robotis.us/products/dynamixel-xm430-w350-t", at: maker}
   docs: "https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm430-w350/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T
 
@@ -370,11 +374,11 @@
   model: Dynamixel XM540-W270
   kind: bus-servo
   does: The strongest of the series here, for shoulders and elbows
-  specs: {stall_torque_nm: 10.6, no_load_speed_rpm: 30, voltage_v: "10-14.8", stall_current_a: 4.4, encoder_counts: 4096, mass_g: 165}
+  specs: {stall_torque_nm: 10.6, no_load_speed_rpm: 30, voltage_v: "10-14.8", stall_current_a: 4.4, gear_ratio: 272.5, encoder_counts: 4096, mass_g: 165, size_mm: "33.5 x 58.5 x 44"}
   interfaces: [ttl-bus, rs485]
-  price: {usd: 482.89, as_of: 2026-12-23, url: "https://robotis.us/products/dynamixel-xm540-w270-t", at: maker}
+  price: {usd: 482.89, as_of: 2026-12-24, url: "https://robotis.us/products/dynamixel-xm540-w270-t", at: maker}
   docs: "https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm540-w270/"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T
 
@@ -387,7 +391,7 @@
   does: A wheel with motor, driver and encoder inside, and no gearbox
   specs: {rated_torque_nm: 0.96, stall_torque_nm: 2.0, rated_speed_rpm: 115, no_load_speed_rpm: 200, voltage_v: "12-24", rated_current_a: 1.25, stall_current_a: 2.7, encoder_counts: 4096, wheel_diameter_mm: 101, mass_g: 765}
   interfaces: [rs485]
-  price: {usd: 64.99, as_of: 2026-12-23, url: "https://www.waveshare.com/ddsm115.htm", at: maker}
+  price: {usd: 64.99, as_of: 2026-12-24, url: "https://www.waveshare.com/ddsm115.htm", at: maker}
   docs: "https://www.waveshare.com/ddsm115.htm"
   checked: 2026-12-23
   page: waveshare-ddsm115
@@ -398,23 +402,24 @@
   model: DDSM350-CT
   kind: hub-motor
   does: A larger wheel of the same kind, on CAN, with an emergency-stop input on its plug
-  specs: {voltage_v: 24}
-  interfaces: [can]
-  price:
+  specs: {rated_torque_nm: 1.1, peak_torque_nm: 3, rated_speed_rpm: 270, no_load_speed_rpm: 350, voltage_v: "24-36", rated_current_a: 2.2, peak_current_a: 5.8, encoder_counts: 4096, wheel_diameter_mm: 110, mass_g: 1286}
+  interfaces: [can, uart]
+  price: {usd: 109.99, as_of: 2026-12-24, url: "https://www.waveshare.com/ddsm350-ct.htm", at: maker}
   docs: "https://docs.waveshare.com/DDSM350-CT"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: waveshare-ddsm115
+  note: Rated at 24 V
 
 - id: dfrobot-m0601
   maker: dfrobot
   model: M0601
   kind: hub-motor
   does: What looks like the DDSM115 under another name
-  specs: {rated_torque_nm: 0.96, stall_torque_nm: 2.0, rated_speed_rpm: 115}
-  interfaces: []
-  price:
+  specs: {rated_torque_nm: 0.96, stall_torque_nm: 2.0, rated_speed_rpm: 115, no_load_speed_rpm: 200, voltage_v: 18, rated_current_a: 1.25, stall_current_a: 2.7, encoder_counts: 4096, wheel_diameter_mm: 102}
+  interfaces: [rs485]
+  price: {usd: 64.5, as_of: 2026-12-24, url: "https://www.dfrobot.com/product-3077.html", at: maker}
   docs: "https://www.dfrobot.com/product-3077.html"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: waveshare-ddsm115
 
 # ---- ZLTECH ----

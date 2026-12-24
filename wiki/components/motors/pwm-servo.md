@@ -20,14 +20,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **PWM servo**
 
-| Model | Maker | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Mass (g) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|
-| SG90 | TowerPro | 0.18 | 100 | 4.8-6 | — | 9 | PWM | — | [2026-12-23](https://towerpro.com.tw/product/sg90-7/) | Torque at 4.8 V; 0.10 s for 60° |
-| MG90S | TowerPro | 0.18 | 100 | — | — | 13.4 | PWM | — | [2026-12-23](https://towerpro.com.tw/product/mg90s-3/) | Torque at 4.8 V; 0.10 s for 60° |
-| MG996R | TowerPro | 1.08 | 53 | 4.8-6 | 1.4 | 55 | PWM | — | [2026-12-23](https://towerpro.com.tw/product/mg996r/) | Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V |
-| SG92R | TowerPro | — | — | — | — | 9 | PWM | [$5.95](https://www.adafruit.com/product/169), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/169), a seller's figures | — |
-| MG90D | TowerPro | — | — | — | — | 13 | PWM | [$9.95](https://www.adafruit.com/product/1143), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/1143), a seller's figures | — |
-| Standard servo, metal gears (1142) | Adafruit | 1 | — | — | — | — | PWM | [$19.95](https://www.adafruit.com/product/1142), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/1142) | — |
+| Model | Maker | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| SG90 | TowerPro | 0.18 | 100 | 4.8 | — | 9 | 23 × 12.2 × 29 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/sg90-7/) | Torque at 4.8 V; 0.10 s for 60° |
+| MG90S | TowerPro | 0.18 | 100 | 4.8 | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/mg90s-3/) | Torque at 4.8 V; 0.10 s for 60° |
+| MG996R | TowerPro | 1.08 | 53 | 4.8-6.6 | 1.4 | 55 | 40.7 × 19.7 × 42.9 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/mg996r/) | Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V |
+| SG92R | TowerPro | 0.25 | 100 | 3-6 | — | 9 | 23 × 11 × 29 | PWM | [$5.95](https://www.adafruit.com/product/169), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/169), a seller's figures | Speed at 4.8 V; 0.1 s for 60° |
+| MG90D | TowerPro | 0.21 | 100 | 4.8-6 | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | [$9.95](https://www.adafruit.com/product/1143), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1143), a seller's figures | Torque and speed at 4.8 V; 0.1 s for 60° |
+| Standard servo, metal gears (1142) | Adafruit | 1 | 62.5 | 4.8-6 | — | 62.4 | 40.7 × 19.7 × 42.9 | PWM | [$19.95](https://www.adafruit.com/product/1142), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1142) | Torque and speed at 6 V; 0.16 s for 60°. Its label reads TowerPro MG995R |
 
 **Servo adapter**
 
@@ -43,7 +43,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Gears | plastic [1] | metal [2] | metal [3] |
 | Current | 0.5 to 2 A while moving [1] | not given | stall current in the table above |
 
-Adafruit sells one of each size: a 9 g one [4], a 13 g one with metal gears [5] and a standard one of 1 N·m [6].
+Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5] and a standard one of 1 N·m [6].
 
 **The signal:** one pulse of about 1 to 2 ms, 50 times a second. Servos differ: Adafruit's standard one turns 120° on pulses of
 1.5 to 2.5 ms, and further on longer ones [6].
@@ -75,6 +75,6 @@ Adafruit sells one of each size: a 9 g one [4], a 13 g one with metal gears [5] 
 2. [TowerPro: MG90S](https://towerpro.com.tw/product/mg90s-3/), accessed 2026-12-23
 3. [TowerPro: MG996R](https://towerpro.com.tw/product/mg996r/), accessed 2026-12-23
 4. [Adafruit: micro servo SG92R](https://www.adafruit.com/product/169), accessed 2026-12-23
-5. [Adafruit: micro servo MG90D](https://www.adafruit.com/product/1143), accessed 2026-12-23
+5. [Adafruit: micro servo MG90D](https://www.adafruit.com/product/1143), accessed 2026-12-24
 6. [Adafruit: standard servo, metal gears](https://www.adafruit.com/product/1142), accessed 2026-12-23
 7. [Adafruit: 16-channel PWM and servo driver, PCA9685](https://www.adafruit.com/product/815), accessed 2026-12-23

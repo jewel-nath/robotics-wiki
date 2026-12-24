@@ -49,7 +49,7 @@ load of 0.8 kg at 0.5 m, and an arm of 0.6 kg with its middle at 0.25 m, ask the
 | Dynamixel XM540-W270 | 3.5* / 10.6 N·m | 165 g | 21 | $483 [5] | $137 | 12 V, serial |
 | Damiao DM-J4310-2EC | 3 / 7 N·m | 300 g | 10 | $120 | $40 | 24 V, CAN |
 | Damiao DM-J4340P-2EC | 9 / 27 N·m | 375 g | 24 | $175 | $19 | 24 V, CAN |
-| Damiao DM-J8009P-2EC | 20 / 40 N·m | 896 g | 22 | $395 [6] | $20 | 24 V, CAN |
+| Damiao DM-J8009P-2EC | 20 / 40 N·m | 963 g | 21 | $395 [6] | $20 | 24 V (24 to 48), CAN |
 | CubeMars AK70-10 | 8.3 / 24.8 N·m [7] | 621 g | 13 | $399 [7] | $48 | 24 or 48 V, CAN |
 | RobStride 03 | 20 / 60 N·m [8] | 880 g | 23 | $306 [8] | $15 | 48 V (15 to 60), CAN [9] |
 | RobStride 04 | 40 / 120 N·m [10] | 1,420 g | 28 | $330 [10] | $8 | 48 V, CAN |

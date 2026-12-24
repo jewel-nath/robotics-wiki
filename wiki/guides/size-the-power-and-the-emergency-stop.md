@@ -65,7 +65,8 @@ Now compare it with what each part can stand:
 |---|---|
 | [REV SPARK MAX](../components/motors/rev-maxswerve.md) | rated to 24 V, breaks above 30 V |
 | [Livox Mid-360](../components/sensors/livox-mid-360.md) | 27 V |
-| [Damiao motors](../components/motors/damiao-dm-j.md), 24 V version | 15 to 32 V |
+| [Damiao](../components/motors/damiao-dm-j.md) DM-J4310 and DM-J4340, 24 V version | 15 to 32 V |
+| Damiao DM-J8009P | 24 to 48 V |
 | [ZLAC8015D](../components/motor-drivers/zltech-zlac8015d.md) | 24 to 48 V |
 | [Feetech STS3215](../components/motors/feetech-sts3215.md), 12 V version | 14 V |
 | [Dynamixel](../components/motors/robotis-dynamixel-x.md) XM430, XM540 | 10 to 14.8 V |

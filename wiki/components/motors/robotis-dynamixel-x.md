@@ -20,14 +20,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **Bus servo**
 
-| Model | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Counts a turn | Mass (g) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Dynamixel XL330-M288-T | 0.52 | 103 | 3.7-6 | 1.47 | 4,096 | 18 | TTL bus | [$27.49](https://robotis.us/products/dynamixel-xl330-m288-t), 2026-12-23 | [2026-12-23](https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl330-m288/) | Torque, speed and current at 5 V |
-| Dynamixel XC330-M288-T | 0.93 | 81 | 3.7-6 | 1.8 | 4,096 | 23 | TTL bus | [$103.39](https://robotis.us/products/dynamixel-xc330-m288-t), 2026-12-23 | [2026-12-23](https://docs.robotis.com/docs/dxl/model_reference/x_series/xc_series/xc330-m288/) | Torque, speed and current at 5 V |
-| Dynamixel XL430-W250-T | 1.4 | 57 | 6.5-12 | 1.3 | 4,096 | 57 | TTL bus | [$27.50](https://robotis.us/products/dynamixel-xl430-w250-t), 2026-12-23 | [2026-12-23](https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl430-w250/) | Torque, speed and current at 11.1 V |
-| Dynamixel XC430-W240-T | 1.9 | 70 | 6.5-14.8 | 1.4 | 4,096 | 65 | TTL bus | — | [2026-12-23](https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/) | Torque, speed and current at 12 V |
-| Dynamixel XM430-W350 | 4.1 | 46 | 10-14.8 | 2.3 | 4,096 | 82 | TTL bus, RS485 | [$310.39](https://robotis.us/products/dynamixel-xm430-w350-t), 2026-12-23 | [2026-12-23](https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm430-w350/) | Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T |
-| Dynamixel XM540-W270 | 10.6 | 30 | 10-14.8 | 4.4 | 4,096 | 165 | TTL bus, RS485 | [$482.89](https://robotis.us/products/dynamixel-xm540-w270-t), 2026-12-23 | [2026-12-23](https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm540-w270/) | Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T |
+| Model | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Gear ratio | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Dynamixel XL330-M288-T | 0.52 | 103 | 3.7-6 | 1.47 | 288.4 | 4,096 | 18 | 20 × 34 × 26 | TTL bus | [$27.49](https://robotis.us/products/dynamixel-xl330-m288-t), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl330-m288/) | Torque, speed and current at 5 V |
+| Dynamixel XC330-M288-T | 0.93 | 81 | 3.7-6 | 1.8 | 288.35 | 4,096 | 23 | 20 × 34 × 26 | TTL bus | [$103.39](https://robotis.us/products/dynamixel-xc330-m288-t), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xc_series/xc330-m288/) | Torque, speed and current at 5 V |
+| Dynamixel XL430-W250-T | 1.4 | 57 | 6.5-12 | 1.3 | 258.5 | 4,096 | 57 | 28.5 × 46.5 × 34 | TTL bus | [$27.50](https://robotis.us/products/dynamixel-xl430-w250-t), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl430-w250/) | Torque, speed and current at 11.1 V |
+| Dynamixel XC430-W240-T | 1.9 | 70 | 6.5-14.8 | 1.4 | 245.22 | 4,096 | 65 | 28.5 × 46.5 × 34 | TTL bus | [$137.89](https://robotis.us/products/dynamixel-xc430-w240-t), 2026-12-24 | [2026-12-24](https://emanual.robotis.com/docs/en/dxl/x/xc430-w240/) | Torque, speed and current at 12 V |
+| Dynamixel XM430-W350 | 4.1 | 46 | 10-14.8 | 2.3 | 353.5 | 4,096 | 82 | 28.5 × 46.5 × 34 | TTL bus, RS485 | [$310.39](https://robotis.us/products/dynamixel-xm430-w350-t), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm430-w350/) | Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T |
+| Dynamixel XM540-W270 | 10.6 | 30 | 10-14.8 | 4.4 | 272.5 | 4,096 | 165 | 33.5 × 58.5 × 44 | TTL bus, RS485 | [$482.89](https://robotis.us/products/dynamixel-xm540-w270-t), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm540-w270/) | Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T |
 
 **Servo adapter**
 

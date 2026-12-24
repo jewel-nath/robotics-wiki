@@ -23,14 +23,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Wheel (mm) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|
-| 3 in MAXSwerve module (REV-21-3005) | 76 | 1,720 | 133 × 133 × 171.5 | — | [$275](https://www.revrobotics.com/rev-21-3005/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-21-3005/) | Mass with a NEO motor |
+| 3 in MAXSwerve module (REV-21-3005) | 76 | 1,720 | 133 × 133 × 171.5 | — | [$275](https://www.revrobotics.com/rev-21-3005/), 2026-12-24 | [2026-12-24](https://www.revrobotics.com/rev-21-3005/) | Mass with a NEO motor |
 
 **BLDC motor**
 
-| Model | Stall torque (N·m) | Supply (V) | Stall current (A) | Speed constant (rpm/V) | Mass (g) | Bus or plug | Price | Read |
-|---|---|---|---|---|---|---|---|---|
-| NEO V1.1 (REV-21-1650) | 2.6 | 12 | 105 | 473 | 425 | — | [$50](https://www.revrobotics.com/rev-21-1650/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-21-1650/) |
-| NEO 550 (REV-21-1651) | — | — | — | — | — | — | [$30](https://www.revrobotics.com/rev-21-1651/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-21-1651/) |
+| Model | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Speed constant (rpm/V) | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NEO V1.1 (REV-21-1650) | 2.6 | 5,676 | 12 | 105 | 473 | 42 | 425 | Ø60 × 58.25 | — | [$42.50](https://www.revrobotics.com/rev-21-1650/), 2026-12-24 | [2026-12-24](https://www.revrobotics.com/rev-21-1650/) | No longer made; the shop sells the rest at a lower price |
+| NEO 550 (REV-21-1651) | 0.97 | 11,000 | 12 | 100 | 917 | 42 | 142 | Ø35 × 44.5 | — | [$30](https://www.revrobotics.com/rev-21-1651/), 2026-12-24 | [2026-12-24](https://www.revrobotics.com/rev-21-1651/) | — |
 
 **BLDC motor driver**
 

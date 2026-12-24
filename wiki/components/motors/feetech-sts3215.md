@@ -23,9 +23,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Maker | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| STS3215, 12 V (ST-3215-C018) | Feetech | 0.98 | 2.94 | 45 | 4-14 | 2.7 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$16.99](https://www.waveshare.com/st3215-servo.htm), 2026-12-23 | [2026-12-23](https://www.feetechrc.com/525603.html) | The shop's lowest price for the STS3215; it depends on the version |
-| STS3215, 7.4 V | Feetech | — | 1.91 | 52 | 4-7.4 | 2.5 | 4,096 | — | — | TTL bus | [$13.89](https://github.com/TheRobotStudio/SO-ARM100), 2026-12-23, marketplace | [2026-12-23](https://www.waveshare.com/st3215-servo.htm), a seller's figures | The price is the one in the SO-101's parts list |
-| STS3250 (ST-3250-C001) | Feetech | 1.57 | 4.9 | 75 | 6-12 | 4.2 | 4,096 | 74.5 | — | TTL bus | — | [2026-12-23](https://www.feetechrc.com/562636.html) | 0.133 s for 60° |
+| STS3215, 12 V (ST-3215-C018) | Feetech | 0.98 | 2.94 | 45 | 4-14 | 2.7 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$16.99](https://www.waveshare.com/st3215-servo.htm), 2026-12-24 | [2026-12-24](https://www.feetechrc.com/525603.html) | The shop's lowest price for the STS3215; it depends on the version |
+| STS3215, 7.4 V | Feetech | — | 1.91 | 52 | 4-7.4 | 2.5 | 4,096 | — | — | TTL bus | [$13.89](https://github.com/TheRobotStudio/SO-ARM100), 2026-12-24, marketplace | [2026-12-24](https://www.waveshare.com/st3215-servo.htm), a seller's figures | The price is the one in the SO-101's parts list |
+| STS3250 (ST-3250-C001) | Feetech | 1.57 | 4.9 | 75 | 6-12 | 4.2 | 4,096 | 74.5 | 45.22 × 24.72 × 35 | TTL bus | — | [2026-12-24](https://www.feetechrc.com/562636.html) | 0.133 s for 60° |
 
 **Servo adapter**
 

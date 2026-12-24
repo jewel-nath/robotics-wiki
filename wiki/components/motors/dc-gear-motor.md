@@ -18,13 +18,13 @@ cannot drive straight, measure its way or make a map.
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Maker | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Gear ratio | Counts a turn | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| TT motor, 200 rpm (3777) | Adafruit | — | 185 | 3-6 | 1.2 | — | — | PWM | [$2.95](https://www.adafruit.com/product/3777), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/3777) | Speed and current at 4.5 V |
-| N20 with encoder, 6 V, 1:50 (4638) | Adafruit | — | — | 6 | — | 50 | — | PWM, quadrature encoder | [$12.50](https://www.adafruit.com/product/4638), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/4638) | — |
-| Micro metal gearmotor HPCB 12 V, 100:1 | Pololu | 0.13 | 330 | 12 | 0.75 | 100 | — | PWM | — | [2026-12-23](https://www.pololu.com/category/60/micro-metal-gearmotors) | — |
-| 37D gearmotor with encoder, 12 V, 30:1 (4752) | Pololu | 1.4 | 330 | 12 | 5.5 | 30 | 1,920 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4752), 2026-12-23 | [2026-12-23](https://www.pololu.com/product/4752) | — |
-| 12 V metal gear motor with encoder, 43.8:1 (FIT0186) | DFRobot | — | 251 | 12 | — | 43.8 | — | PWM, quadrature encoder | [$16.50](https://www.dfrobot.com/product-634.html), 2026-12-23 | [2026-12-23](https://www.dfrobot.com/product-634.html) | — |
+| Model | Maker | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Gear ratio | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TT motor, 200 rpm (3777) | Adafruit | — | 185 | 3-6 | 1.2 | 48 | — | 30.6 | 70 × 22 × 18 | PWM | [$2.95](https://www.adafruit.com/product/3777), 2026-12-24 | [2026-12-23](https://www.adafruit.com/product/3777) | Speed and current at 4.5 V |
+| N20 with encoder, 6 V, 1:50 (4638) | Adafruit | — | — | 6 | — | 50 | — | — | 30.5 × 18.5 | PWM, quadrature encoder | [$12.50](https://www.adafruit.com/product/4638), 2026-12-24 | [2026-12-23](https://www.adafruit.com/product/4638) | Size without the shaft |
+| Micro metal gearmotor HPCB 12 V, 100:1 | Pololu | 0.13 | 330 | 12 | 0.75 | 100 | — | — | — | PWM | [$26.45](https://www.pololu.com/product/3041), 2026-12-24 | [2026-12-23](https://www.pololu.com/category/60/micro-metal-gearmotors) | — |
+| 37D gearmotor with encoder, 12 V, 30:1 (4752) | Pololu | 1.4 | 330 | 12 | 5.5 | 30 | 1,920 | — | Ø37 × 68 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4752), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4752) | — |
+| 12 V metal gear motor with encoder, 43.8:1 (FIT0186) | DFRobot | 1.77 | 251 | 12 | 7 | 43.8 | 700 | 205 | — | PWM, quadrature encoder | [$16.50](https://www.dfrobot.com/product-634.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-634.html) | — |
 <!-- models:end -->
 
 ## Three sizes

@@ -11,7 +11,7 @@ openness: partial
 maker: ROBOTIS
 year: 2017
 license: {hardware: , software: Apache-2.0, docs: }
-links: {repo: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3", docs: "https://emanual.robotis.com/docs/en/platform/op3/introduction/", cad: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP-Series-Data/tree/master/ROBOTIS-OP3", paper: , site: }
+links: {repo: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3", docs: "https://emanual.robotis.com/docs/en/platform/op3/introduction/", cad: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP-Series-Data/tree/master/ROBOTIS-OP3", paper: , site: , shop: "https://www.generationrobots.com/en/402897-robotis-op-3.html"}
 specs: {arms: 2, dof: 20, payload_kg: , reach_mm: , mass_kg: 3.5, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: [robotis-dynamixel-x, "Dynamixel XM430-W350-R servos"], mcu: [robotis-opencr, "OpenCR sub-controller"], compute: "Intel NUC with Core i3, 8 GB DDR4, 250 GB SSD (2025 version)", sensors: ["Logitech C920 HD Pro webcam (1920 x 1080)", "3-axis gyroscope, accelerometer and magnetometer"], sim_models: ["URDF/Xacro (ROBOTIS-OP3-Common: op3_description)", "Gazebo Classic (ROBOTIS-OP3-Common: op3_gazebo, ROS 1 branch)", "MJCF (MuJoCo Menagerie: robotis_op3)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
@@ -72,8 +72,9 @@ MJCF model derived from that URDF with simplified convex meshes [7].
 
 ## Cost and BOM
 
-Not verified. ROBOTIS's US shop answered automated requests with HTTP 429 on 2026-11-18, and the
-other listings found were resellers in GBP or EUR, so `cost` stays empty.
+Generation Robots sells the OP3 (rev 3) from €10,094.06 without VAT, delivered within two weeks
+(2026-12-24) [10]. No price in USD was verified, because ROBOTIS's US shop answers automated requests with
+HTTP 429, so `cost` stays empty.
 
 ## What is open
 
@@ -109,3 +110,4 @@ other listings found were resellers in GBP or EUR, so `cost` stays empty.
 7. [MuJoCo Menagerie: robotis_op3](https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3), accessed 2026-11-18
 8. [Haarnoja et al.: Learning Agile Soccer Skills for a Bipedal Robot with Deep Reinforcement Learning](https://arxiv.org/abs/2304.13653), accessed 2026-11-18
 9. [RoboCup Humanoid League team spec: Hardware specification for Robotis OP3 (2026)](https://hsl.robocup.org/wp-content/uploads/2026/03/small_Blenders_FC-specs-698052b2b0901.pdf), accessed 2026-11-18
+10. [Generation Robots: Robotis OP3](https://www.generationrobots.com/en/402897-robotis-op-3.html), accessed 2026-12-24

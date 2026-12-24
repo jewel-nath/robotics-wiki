@@ -26,6 +26,9 @@ LICENCE_WORDS = {
     "GPL-3.0 with added terms that forbid commercial use": ["gnu general public license v3.0", "may not use the material for commercial purposes"],
 }
 
+# what a ROS package.xml says when the repository has no text of the licence
+PACKAGE_WORDS = {"Apache-2.0": ["<license>apache 2.0</license>"]}
+
 
 def git(folder: Path, *words: str) -> str:
     done = subprocess.run(["git", "-C", str(folder), *words], capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -62,9 +65,9 @@ def check_licence(model: dict, folder: Path) -> None:
         file = folder / name
         if not file.is_file():
             raise RuntimeError(f"the licence file {name} is not there")
-        words = LICENCE_WORDS.get(licence)
+        words = (PACKAGE_WORDS if file.name == "package.xml" else LICENCE_WORDS).get(licence)
         if words is None:
-            raise RuntimeError(f"read {file}, then add the words of {licence} to LICENCE_WORDS")
+            raise RuntimeError(f"read {file}, then add the words of {licence} to LICENCE_WORDS or PACKAGE_WORDS")
         text = " ".join(file.read_text(encoding="utf-8", errors="replace").lower().split())
         if missing := [word for word in words if word not in text]:
             raise RuntimeError(f"{name} does not say {licence}: no \"{missing[0]}\" in it")

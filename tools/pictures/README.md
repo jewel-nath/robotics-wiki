@@ -132,5 +132,10 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **Loose screws in the air** beside a gripper are pieces of a mesh: `split` it and put them in `leave_out`, as for the Moveo.
 - **Fingers and wrists of a URDF often start in a twisted place.** Turn the last joints until the hand points along the forearm.
 
+- **A `.xacro` may only say how a robot is built,** in a macro, and build none, as Clearpath's do. Call the macro in `add`, and those of its bumpers and
+  other parts that stand in files of their own.
+- **A repository without the text of its licence** may name it in its `package.xml`. Write that file as `licence_file`. The script knows the words of
+  Apache-2.0 there (`PACKAGE_WORDS`); add those of another licence after you have read it.
+
 Not handled yet: pictures in the `.mtl` file of an OBJ that a URDF names, and pictures on the 3D model of a page: `make_3d.py` gives such a mesh the
 colour that is seen most in its picture.

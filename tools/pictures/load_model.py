@@ -303,7 +303,7 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
             raise RuntimeError(f"no folder for the package {name}: name it in `packages`")
         return folder.as_posix()
 
-    text = expanded(file, folder_of, model.get("arguments", {})) if file.suffix == ".xacro" else file.read_text(encoding="utf-8", errors="replace")
+    text = expanded(file, folder_of, model, scratch) if file.suffix == ".xacro" else file.read_text(encoding="utf-8", errors="replace")
     text = re.sub(r"package://([^/\"]+)/", lambda match: folder_of(match[1]) + "/", text)
     text = re.sub(r'filename="(?:file://)?([^"]+)"', lambda match: f'filename="{file_beside(file, match[1], top)}"', text)
     # strippath: keep the folders. The rest lets a model load whose masses are missing or odd
@@ -429,10 +429,16 @@ def file_beside(file: Path, name: str, top: Path) -> str:
     return wanted.as_posix()
 
 
-def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, str]) -> str:
+def expanded(file: Path, folder_of: Callable[[str], str], model: dict, scratch: Path) -> str:
     """The URDF that a .xacro describes. xacro works out sums, but runs no code of the repository."""
     import xacro
     from xacro import substitution_args
+
+    whole = file
+    if model.get("add"):  # the file may only say how a robot is built, for other files to ask for one
+        whole = scratch / "whole.xacro"
+        include = f'<xacro:include filename="{file.as_posix()}"/>'
+        whole.write_text("\n".join(['<robot name="robot" xmlns:xacro="http://www.ros.org/wiki/xacro">', include, *model["add"], "</robot>"]), encoding="utf-8")
 
     # $(find package) asks an installed ROS: answer it from the repository
     substitution_args._eval_find = substitution_args._eval_dict["find"] = folder_of
@@ -440,7 +446,7 @@ def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, s
     xacro.get_include_files = lambda *words: (file_beside(file, name, top_of(file)) for name in named(*words))  # a wrong path, as for a mesh
     xacro.parse = lambda *words, **more: with_prefixes(parse(*words, **more))
     try:
-        return xacro.process_file(str(file), mappings={name: str(value) for name, value in arguments.items()}).toxml()
+        return xacro.process_file(str(whole), mappings={name: str(value) for name, value in model.get("arguments", {}).items()}).toxml()
     except (xacro.XacroException, substitution_args.SubstitutionException) as problem:
         raise RuntimeError(f"{file.name}: {problem}") from problem
     finally:

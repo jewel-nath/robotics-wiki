@@ -10,9 +10,9 @@ openness: closed-reference
 maker: Galaxea, Rainbow Robotics, Trossen Robotics, i2RT, Sunday Robotics and the Cone-E authors
 year:
 license: {hardware: , software: , docs: }
-links: {repo: , docs: , cad: , paper: , site: }
+links: {repo: , docs: , cad: , paper: , site: "https://rainbow-robotics.com/en/products/rb-y1/"}
 specs: {arms: 2, dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: , mcu: , compute: , sensors: [], sim_models: ["URDF and MuJoCo models, RB-Y1 only (RainbowRobotics/rby1-sdk)"], ros2: }
+stack: {actuators: , mcu: , compute: , sensors: [], sim_models: ["URDF and MuJoCo models, RB-Y1 only (RainbowRobotics/rby1-sdk)", "MJCF of RB-Y1, versions A and M (MuJoCo Menagerie, rainbow_robotics_rby1)"], ros2: }
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }
@@ -93,13 +93,15 @@ against 131 and 170 kg on the page; the base link, 60.1 and 82.9 kg, is about ha
 As listed on 2026-11-05: Trossen Mobile AI, $33,695.95, or $40,025.80 with a laptop [5]; i2RT
 LinearBot, $18,999 from a reseller [8]; Cone-E, a $12K BOM shown only as a picture [9]. Memo has
 no announced price; the database gives an unverified target under $10,000 at scale and about $20,000
-to build now [12]. Galaxea's guide and Rainbow's page list no price [1][3].
+to build now [12]. Galaxea's guide and Rainbow's page list no price [1][3]; at its
+launch in May 2024 the RB-Y1 was offered at $80,000 for research and $120,000 for commercial use, before tax [16].
 
 ## What is open
 
 | Item | Format | Where | Licence |
 |---|---|---|---|
 | RB-Y1 SDK; models of A, M, upper body and leader arm | Python, C++; URDF, MuJoCo | [rby1-sdk](https://github.com/RainbowRobotics/rby1-sdk) [4] | Apache-2.0 |
+| RB-Y1, versions A and M, with and without grippers | MJCF | Menagerie [`rainbow_robotics_rby1`](https://github.com/google-deepmind/mujoco_menagerie/tree/main/rainbow_robotics_rby1) [17] | Apache-2.0 |
 | Mobile AI | dimension drawings | [Trossen docs](https://docs.trossenrobotics.com/trossen_arm/main/specifications/mobile_ai.html) [6] | Not stated |
 | Cone-E | nothing released yet | [project page](https://cone-e.pages.dev) [9] | Site CC BY-NC-SA 4.0; none named for hardware or code |
 | R1, LinearBot, Memo | no open files found | — | — |
@@ -150,3 +152,5 @@ to build now [12]. Galaxea's guide and Rainbow's page list no price [1][3].
 13. [Designboom: Sunday's home robot Memo (2025-11-20)](https://www.designboom.com/technology/half-bodied-personal-home-robot-memo-cartoon-character-humanoid-sunday-11-20-2025/), accessed 2026-11-05
 14. [Gigazine: Sunday's Memo robot (2025-11-21)](https://gigazine.net/gsc_news/en/20251121-sunday-memo-robot-ai), accessed 2026-11-05
 15. [The Neuron: explainer on Memo and its training data](https://www.theneuron.ai/explainer-articles/this-home-robot-learned-to-do-your-dishes-from-10-million-real-family-routines), accessed 2026-11-05
+16. [RoboticsTomorrow: Rainbow Robotics begins pre-orders of the RB-Y1 (2024-05-08)](https://www.roboticstomorrow.com/news/2024/05/08/rainbow-robotics-begins-pre-orders-of-bimanual-mobile-manipulator-rb-y1-the-worlds-first-research-platform-for-ai-experts-for-80000-usd/22544/), accessed 2026-12-24
+17. [MuJoCo Menagerie: rainbow_robotics_rby1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/rainbow_robotics_rby1), accessed 2026-12-24

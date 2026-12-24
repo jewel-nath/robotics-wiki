@@ -35,6 +35,7 @@
 # groups        the geom groups that are drawn: [1, 2] when nothing is said. Collision shapes are mostly in 0 and 3
 # packages      URDF only: package name: its folder, when the folder has another name
 # arguments     .xacro only: name: value, for the arguments (xacro:arg) that should not have their default
+# add           .xacro only: lines of xacro that are read after the file, for one that only says how a robot is built and builds none
 
 aero-hand-open:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -251,6 +252,25 @@ booster-t1:
   # a silver chest and pelvis, a blue-grey head and black limbs, as in the photos of the maker's paper, arXiv 2506.15132
   colours: {Trunk: "#b4b8bb metal", Waist/1: "#b4b8bb metal", H2: "#434851", "*": "#2c2e32"}
 
+boston-dynamics-atlas:
+  repo: https://github.com/osrf/drcsim
+  commit: 020259c1a12f5cb12fe0dc5151fdbd5a2edbeb68
+  folders: [atlas_description/robots, atlas_description/urdf, atlas_description/meshes_v3, atlas_description/materials, atlas_description/package.xml, multisense_sl_description]
+  file: atlas_description/robots/atlas_v3.urdf.xacro
+  format: urdf
+  licence: Apache-2.0
+  licence_file: atlas_description/package.xml
+  by: Open Source Robotics Foundation
+  shows: "The hydraulic Atlas of 2013, without hands and hoses"
+  note: "The licence is from package.xml: the repository has no text of it"
+  # its files name some meshes by a package that is not in the repository
+  packages: {atlas: atlas_description}
+  leave_out: ["*imu_link", "*_situational_awareness_camera_link"]
+  pose: {l_arm_shx: -1.3, r_arm_shx: 1.3, l_arm_ely: 1.6, r_arm_ely: 1.6, l_arm_elx: 0.6, r_arm_elx: -0.6, l_leg_hpy: -0.15, l_leg_kny: 0.3, l_leg_aky: -0.15, r_leg_hpy: -0.15, r_leg_kny: 0.3, r_leg_aky: -0.15}
+  # its colours are pictures laid on the meshes: dark, as in the photo of the robot in Boston Dynamics' hall in the Robots Guide of IEEE
+  # (robotsguide.com/robots/atlas2013). The feet are black there, with no brown sole
+  colours: {"?_foot-*": "#2c2d30"}
+
 boston-dynamics-spot:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -279,6 +299,27 @@ cassie:
   keyframe: home
   # its white is lilac in our light: the tint takes the blue out of it
   colours: {"*": "#eeeee0 tint"}
+
+clearpath-robots:
+  repo: https://github.com/clearpathrobotics/clearpath_common
+  commit: 3ef850050f5b55a4b6672e94fee2fa372be74405
+  folders: [clearpath_platform_description/meshes/a300, clearpath_platform_description/urdf/a300, clearpath_platform_description/urdf/generic, clearpath_control/config/a300, LICENSE]
+  file: clearpath_platform_description/urdf/a300/a300.urdf.xacro
+  format: urdf
+  licence: BSD-3-Clause
+  licence_file: LICENSE
+  by: Clearpath Robotics
+  shows: Husky A300
+  # the file only describes the parts: here stands the robot of the photo, with its bumpers and its top plate
+  add:
+    - <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/attachments/bumper.urdf.xacro"/>
+    - <xacro:include filename="$(find clearpath_platform_description)/urdf/a300/attachments/top_plate.urdf.xacro"/>
+    - <xacro:a300/>
+    - <xacro:bumper name="front_bumper" parent_link="front_bumper_mount"><origin/></xacro:bumper>
+    - <xacro:bumper name="rear_bumper" parent_link="rear_bumper_mount"><origin/></xacro:bumper>
+    - <xacro:top_plate name="top_plate" parent_link="default_mount"><origin/></xacro:top_plate>
+  # yellow and black, as in Husky_A300_Webpage1.png on Clearpath's page: the model's yellow is more orange, and its wheels are grey
+  colours: {"livery*": "#f0c000", "outdoor_*": "#2c2d30", "suspension_*": "#2c2d30", motor: "#2c2d30"}
 
 crazyflie:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -311,6 +352,21 @@ franka-panda:
   pose: {finger_joint1: 0.025}
   joints: {joint1: Base, joint2: Shoulder, joint3: Upper arm, joint4: Elbow, joint5: Forearm, joint6: Wrist, joint7: Hand, finger_joint1: Gripper}
   sway: {joint1: 0.3, joint4: 0.18, joint6: 0.22, finger_joint1: 0.014}
+
+google-robot:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [google_robot]
+  file: google_robot/robot.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: google_robot/LICENSE
+  by: Google
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/google_robot
+  pose: {joint_shoulder: 0.5, joint_elbow: 1.2, joint_wrist: 0.8}
+  # light grey with pale yellow fingertips, as in the still of X's film on x.company/projects/everyday-robots: the model is a purer white.
+  # That still ends below its arm, so the colour of the base is the model's
+  colours: {robot_mtl: "#dcdcd8 tint", finger_tip_mtl: "#e3cf8a"}
 
 hello-robot-stretch:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -358,6 +414,23 @@ jpl-open-source-rover:
   # bare aluminium and black wheels, as in osr-side-outside.jpg of its makers. Its body is of clear plates there: drawn light grey
   colours: {body: "#cfd4d8", wheel: "#26272b", "*": "#c0c4c8 metal"}
 
+kinova-gen3:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [kinova_gen3]
+  file: kinova_gen3/gen3.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: kinova_gen3/LICENSE
+  by: Kinova
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3
+  shows: "Gen3 with 7 joints and the camera in its wrist"
+  keyframe: home
+  split: [bracelet_with_vision_link, base_link]
+  cut: {base_link/1: [z, 0.043]}
+  # white with a blue foot and a blue flange, as in the pictures on Kinova's page (gen3-specs, Gen3-robots-img-Cover-img): the model is all grey
+  colours: {"base_link/1|1": "#26389a", bracelet_with_vision_link/3: "#26389a", bracelet_with_vision_link/4: "#26272b", "*": "#c4c8cc"}
+
 koch-v1-1:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -373,6 +446,21 @@ koch-v1-1:
   colours: {black: "#1a1a1a", white: printed}
   joints: {base_rotation: Turn, pitch: Shoulder, elbow: Elbow, wrist_pitch: Wrist, wrist_roll: Roll, gripper: Gripper}
   sway: {base_rotation: 0.32, elbow: 0.14, wrist_pitch: 0.22, gripper: 0.35}
+
+kuka-lbr-iiwa:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [kuka_iiwa_14]
+  file: kuka_iiwa_14/iiwa14.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: kuka_iiwa_14/LICENSE
+  by: the Drake project
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/kuka_iiwa_14
+  shows: LBR iiwa 14 R820
+  keyframe: home
+  # silver and orange, with white rings, as in lbr-iiwa.png on KUKA's page: the model is a dull grey
+  colours: {gray: "#b4b8bc metal", light_gray: "#dfe2e4", orange: "#f07a12", black: "#26272b"}
 
 leap-hand:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -482,6 +570,21 @@ openmanipulator-x:
   # all black, as in the shop of ROBOTIS: the model has one grey
   colours: {"*": "#26272b"}
 
+pal-talos:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [pal_talos]
+  file: pal_talos/talos.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: pal_talos/LICENSE
+  by: PAL Robotics
+  shows: Without the orange rings at its shoulders and the white discs at its knees
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos
+  pose: {arm_left_1_joint: 0.25, arm_left_2_joint: 0.25, arm_left_4_joint: -0.6, arm_right_1_joint: -0.25, arm_right_2_joint: -0.25, arm_right_4_joint: -0.6, leg_left_3_joint: -0.2, leg_left_4_joint: 0.4, leg_left_5_joint: -0.2, leg_right_3_joint: -0.2, leg_right_4_joint: 0.4, leg_right_5_joint: -0.2}
+  # white, black and orange, as in TALOS-Robot.webp on PAL's page: the model has grey feet
+  colours: {white: "#d8dadc", "*_ankle_*": "#d8dadc"}
+
 petoi-nybble-bittle:
   repo: https://github.com/PetoiCamp/ros_opencat
   commit: 85962928970ee47f38d53cad56f8e304863a87f5
@@ -580,6 +683,22 @@ reachy-mini:
   pose: {stewart_1: 0.525, stewart_2: -0.669, stewart_3: 0.607, stewart_4: -0.607, stewart_5: 0.669, stewart_6: -0.525}
   colours: {body_down_3dprint_material: "#c4c8cc", body_top_3dprint_material: "#c4c8cc", "head_*_3dprint_material": "#c4c8cc", "*_lens_d?0_material": "#17181b"}
 
+reference-lift-column-robots:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [rainbow_robotics_rby1]
+  file: rainbow_robotics_rby1/rby1a_1.2.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: rainbow_robotics_rby1/LICENSE
+  by: Rainbow Robotics
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/rainbow_robotics_rby1
+  shows: "RB-Y1 of Rainbow Robotics, version A"
+  note: "The only whole robot of this page with an open model"
+  pose: {torso_1: 0.6, torso_2: -1.2, torso_3: 0.6, right_arm_0: 0.3, right_arm_1: -0.2, right_arm_3: -1.2, left_arm_0: 0.3, left_arm_1: 0.2, left_arm_3: -1.2}
+  # white, black and silver, as in RB-Y1-main.png and RB-Y1-tabs01.png on Rainbow Robotics' page: the model has white wheels and no silver
+  colours: {WHEEL: "#2a2b2f", LINK_9_0: "#c0c4c8 metal", LINK_16_0: "#c0c4c8 metal", LINK_10_0: "#c0c4c8 metal", LINK_17_0: "#c0c4c8 metal", "254,254,255*": "#cdd0d3"}
+
 robonine-parallel-gripper:
   repo: https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper
   commit: 42b4e72ffc3777820dc9d307787ade6a4e7b5bab
@@ -593,6 +712,20 @@ robonine-parallel-gripper:
   front: +z
   up: +y
   colours: {"RB9.01.*": printed, "Rod *": "#c8d2d8 metal", "*screw*": "#908880 metal", "*nut*": "#908880 metal"}
+
+robot-soccer-kit:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [robot_soccer_kit]
+  file: robot_soccer_kit/robot_soccer_kit.xml
+  format: mjcf
+  licence: MIT
+  licence_file: robot_soccer_kit/LICENSE
+  by: Rhoban
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/robot_soccer_kit
+  shows: "Without its cables, and with a blue marker: others are green"
+  note: "The licence is that of the model. The files to build the robot are for non-commercial use: CC BY-NC 2.0"
+  # white plates and wheels and a dark circuit board, as in docs/imgs/cover-2022.jpg of its makers: the model's own colours
 
 robotiq-2f-85:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -626,6 +759,22 @@ robotis-ai-worker:
   # docs.robotis.com and generationrobots.com: the model has a white chest and visor, and grey wheels
   colours: {"body_arm_assy/1|1": "#eceef0", "body_arm_assy/2|1": "#eceef0", body_arm_assy: "#26272b", head_link2/1: "#eceef0", head_link2: "#26272b", zedm: "#26272b", lift_link: "#b4b8bb metal", "*_wheel_drive_link": "#3a3c40"}
 
+robotis-op3:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [robotis_op3]
+  file: robotis_op3/op3.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: robotis_op3/LICENSE
+  by: ROBOTIS
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3
+  shows: "Without its cables and its skin"
+  pose: {l_sho_roll: 1.2, r_sho_roll: -1.2, l_el: 0.3, r_el: -0.3, l_hip_pitch: 0.3, l_knee: -0.6, l_ank_pitch: -0.3, r_hip_pitch: -0.3, r_knee: 0.6, r_ank_pitch: 0.3}
+  split: [h2]
+  # black, with rings like brass round its eyes, as in op3_product_rev2.png in the manual of ROBOTIS: the model is all dark grey
+  colours: {"h2/[34]": "#b08d57 metal", "*": "#303134"}
+
 sawyer:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -653,6 +802,23 @@ sesame:
   front: -x
   up: +y
   colours: {COMPOUND_1: printed, Bottom-Cover: printed, "foot-joint-??": printed, "femur-joint-??": printed, "femurjoint-??": printed}
+
+shadow-dexterous-hand:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [shadow_hand]
+  file: shadow_hand/right_hand.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: shadow_hand/LICENSE
+  by: Shadow Robot Company
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_hand
+  shows: "Right hand with five fingers, version E3M5"
+  front: -z
+  up: +x
+  pose: {rh_FFJ4: -0.12, rh_RFJ4: -0.1, rh_LFJ4: -0.25, rh_FFJ3: 0.15, rh_FFJ2: 0.25, rh_FFJ1: 0.15, rh_MFJ3: 0.12, rh_MFJ2: 0.22, rh_MFJ1: 0.12, rh_RFJ3: 0.15, rh_RFJ2: 0.25, rh_RFJ1: 0.15, rh_LFJ3: 0.2, rh_LFJ2: 0.3, rh_LFJ1: 0.15, rh_THJ4: 0.4, rh_THJ1: 0.3}
+  # black, with a ring and knuckles of bare metal, as in the photos on Shadow's page (dexterous-series.png)
+  colours: {black: "#2c2d30", metallic: "#b4b8bc metal", forearm_0: "#b4b8bc metal"}
 
 so-101:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -767,6 +933,21 @@ umi-gripper:
   # white burns out in our light: this grey looks white
   colours: {"*_mirror": "#c8d2d8 metal", white: "#c4c8cc", orange: "#e8561c", light_gray: "#a8a8a8 metal"}
 
+unitree-a1:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [unitree_a1]
+  file: unitree_a1/a1.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: unitree_a1/LICENSE
+  by: Unitree
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_a1
+  shows: "A1, without its handle"
+  note: "Its colours are those of the model. A shop's photo shows the same black. They were not compared with unitree.com"
+  keyframe: home
+  # black, as in the photo of the A1 at mybotshop.de (unitree-a1-quadruped.jpg)
+
 unitree-g1:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -813,6 +994,22 @@ unitree-h1:
   pose: {left_hip_pitch: -0.15, left_knee: 0.3, left_ankle: -0.15, right_hip_pitch: -0.15, right_knee: 0.3, right_ankle: -0.15,
     left_shoulder_pitch: 0.2, left_shoulder_roll: 0.12, left_elbow: 0.9, right_shoulder_pitch: 0.2, right_shoulder_roll: -0.12, right_elbow: 0.9}
   # black, as in the photos of the H1 at generationrobots.com (20233 and 21240)
+
+universal-robots:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [universal_robots_ur5e]
+  file: universal_robots_ur5e/ur5e.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: universal_robots_ur5e/LICENSE
+  by: ROS-Industrial
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e
+  shows: "UR5e, which is called UR7e now"
+  front: -x
+  pose: {shoulder_lift_joint: -0.9, elbow_joint: 1.6, wrist_1_joint: -2.27, wrist_2_joint: -1.5708}
+  # silver tubes and foot, dark joints and light blue caps, as in ur7e_product_4-3.png on the page of Universal Robots: the model has a dark foot
+  colours: {linkgray: "#b8bcc0 metal", base_1: "#b8bcc0 metal", urblue: "#80b8d4", jointgray: "#3c3e41", black: "#26272b"}
 
 xlerobot-pro:
   repo: https://github.com/Minko82/xlerobot-pro

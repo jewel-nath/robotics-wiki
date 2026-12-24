@@ -11,8 +11,8 @@ openness: software-only
 maker: Clearpath Robotics (Rockwell Automation since 2023)
 year:
 license: {hardware: , software: BSD-3-Clause, docs: }
-links: {repo: "https://github.com/clearpathrobotics/clearpath_common", docs: "https://docs.clearpathrobotics.com/docs/ros/", cad: , paper: , site: "https://clearpathrobotics.com/"}
-specs: {dof: 4, payload_kg: 100, reach_mm: , mass_kg: 80, size_mm: "990 x 698 x 372", speed_mps: 2.0, runtime_h: 4}
+links: {repo: "https://github.com/clearpathrobotics/clearpath_common", docs: "https://docs.clearpathrobotics.com/docs/ros/", cad: , paper: , site: "https://clearpathrobotics.com/", shop: "https://www.generationrobots.com/en/404267-husky-a300-ugv-mobile-base-1809.html"}
+specs: {dof: 4, payload_kg: 100, reach_mm: , mass_kg: 80, size_mm: "990 x 698 x 381", speed_mps: 2.0, runtime_h: 4}
 stack: {actuators: "four brushless motors, skid steer (Husky A300)", mcu: , compute: "Intel Core i3-13100TE (standard) or i7-13700TE (performance) PC, GPU optional", sensors: ["wheel odometry", "motor current and battery monitoring", "e-stop status"], sim_models: ["URDF/xacro for A200, A300, J100, Dingo-D and -O, R100, W200 (clearpath_common)", "Gazebo (clearpath_simulator)"], ros2: official}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
@@ -35,7 +35,7 @@ buy or simulate: the hardware is closed, but the ROS 2 stack and Gazebo setup ar
 |---|---|---|
 | Variant in frontmatter | Husky A300, the current Husky; the A200 is the previous version | 1, 3 |
 | Drive, protection | Four brushless motors, skid steer, `dof: 4`; IP54, -20 to +40 °C | 1 |
-| Size, mass | 990 x 698 x 372 mm, 80 kg (maker's claims) | 1 |
+| Size, mass | 990 x 698 x 381 mm, 80 kg (maker's claims); its comparison page gives a height of 372 mm | 1, 2 |
 | Payload, speed | 100 kg max, 50 kg on all terrain, 30° climb; 2.0 m/s (maker's claims) | 1 |
 | Battery, runtime | LiFePO4 at 25.6 V: 40, 80 or 120 Ah for about 4, 8 or 12 h (maker's claims) | 1 |
 | Computer, software | Intel Core i3-13100TE or i7-13700TE, GPU optional; ships with ROS 2 Jazzy | 1, 2 |
@@ -56,7 +56,7 @@ ROS 2 Jazzy [1]. We found no MuJoCo Menagerie model of a Clearpath base.
 
 | Variant | Use | Size (mm) | Mass | Payload | Max speed | Source |
 |---|---|---|---|---|---|---|
-| Husky A300 | outdoor | 990 x 698 x 372 | 80 kg | 100 kg | 2.0 m/s | 1 |
+| Husky A300 | outdoor | 990 x 698 x 381 | 80 kg | 100 kg | 2.0 m/s | 1, 2 |
 | Husky A200 | outdoor | 990 x 670 x 390 | 50 kg | 75 kg | 1.0 m/s | 1 |
 | Jackal | outdoor | 508 x 430 x 250 | 17 kg | 20 kg | 2.0 m/s | 6 |
 | Dingo | indoor | 686 x 517 x 114 | 13 kg | 20 kg | 1.3 m/s | 7 |
@@ -72,7 +72,9 @@ ROS 2 Jazzy [1]. We found no MuJoCo Menagerie model of a Clearpath base.
 
 ## Cost and BOM
 
-Price on request: the Husky A300, Jackal, Dingo and Ridgeback pages offer only a quote form [2][6][7][8].
+Clearpath gives no price: the Husky A300, Jackal, Dingo and Ridgeback pages offer only a quote form [2][6][7][8].
+Generation Robots, a reseller, lists the A300 from €22,500 without VAT, delivered within 11 weeks (2026-12-24) [11].
+No price in USD was found, so `cost` stays empty.
 
 ## What is open
 
@@ -87,7 +89,7 @@ Price on request: the Husky A300, Jackal, Dingo and Ridgeback pages offer only a
 
 - **Strengths:** one BSD-3 ROS 2 stack and one config file serve every current base, real or simulated,
   so sensors and arms are added by config [5]; IP54 and IP62 outdoor bases [1][6].
-- **Limits:** price on request [2]; closed hardware [5]; the A200 and A300 need different ROS
+- **Limits:** no public price from Clearpath itself [2]; closed hardware [5]; the A200 and A300 need different ROS
   versions [1]; Boxer depends on OTTO software and is not on the current product page [3][9].
 
 ## Related robots
@@ -100,7 +102,7 @@ Price on request: the Husky A300, Jackal, Dingo and Ridgeback pages offer only a
 ## Sources
 
 1. [Clearpath: Husky A300 vs A200 spec comparison](https://clearpathrobotics.com/husky-spec-comparison/), accessed 2026-11-18
-2. [Clearpath: Husky A300 product page](https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/), accessed 2026-11-18
+2. [Clearpath: Husky A300 product page](https://clearpathrobotics.com/husky-a300-unmanned-ground-vehicle-robot/), accessed 2026-12-24
 3. [Clearpath Robotics home page (product line-up)](https://clearpathrobotics.com/), accessed 2026-11-18
 4. [Logistics Business: Rockwell completes acquisition of Clearpath Robotics (2023-10-03)](https://logisticsbusiness.com/materials-handling-warehousing/agv-amr-robots/rockwell-completes-acquisition-of-clearpath-robotics/), accessed 2026-11-18
 5. [clearpath_common repository (jazzy branch)](https://github.com/clearpathrobotics/clearpath_common), accessed 2026-11-18
@@ -109,3 +111,4 @@ Price on request: the Husky A300, Jackal, Dingo and Ridgeback pages offer only a
 8. [Clearpath: Ridgeback product page](https://clearpathrobotics.com/ridgeback-indoor-robot-platform/), accessed 2026-11-18
 9. [Clearpath docs: Boxer user manual](https://docs.clearpathrobotics.com/docs_robots/indoor_robots/boxer/user_manual_boxer), accessed 2026-11-18
 10. [Clearpath: Husky dual UR5 mobile manipulation demo (ROS Indigo tutorial)](https://clearpathrobotics.com/assets/guides/indigo/husky/HuskyDualManip.html), accessed 2026-11-18
+11. [Generation Robots: Husky A300 UGV mobile base](https://www.generationrobots.com/en/404267-husky-a300-ugv-mobile-base-1809.html), accessed 2026-12-24

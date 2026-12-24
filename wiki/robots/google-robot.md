@@ -10,7 +10,7 @@ openness: closed-reference
 maker: Everyday Robots (Alphabet X), with Google Research
 year: 2019
 license: {hardware: , software: Apache-2.0, docs: }
-links: {repo: , docs: , cad: , paper: "https://arxiv.org/abs/2212.06817", site: }
+links: {repo: , docs: , cad: , paper: "https://arxiv.org/abs/2212.06817", site: "https://x.company/projects/everyday-robots/"}
 specs: {arms: 1, dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: , mcu: , compute: , sensors: ["RGB camera (256 x 320 images in the RT-1 dataset)"], sim_models: ["MJCF (MuJoCo Menagerie, google_robot)", "SAPIEN / ManiSkill2 (SimplerEnv Google Robot environments)"], ros2: none}
 cost: {type: , usd: , as_of: , source: }

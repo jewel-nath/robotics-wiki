@@ -10,10 +10,10 @@ openness: software-only
 maker: Universal Robots (Teradyne Robotics)
 year: 2008
 license: {hardware: , software: BSD-3-Clause, docs: }
-links: {repo: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver", docs: "https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/", cad: , paper: , site: "https://www.universal-robots.com"}
+links: {repo: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver", docs: "https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/", cad: , paper: , site: "https://www.universal-robots.com", shop: "https://vention.com/parts/universal-robots-ur7e-collaborative-robot-arm-3412"}
 specs: {arms: 1, dof: 6, payload_kg: 5, reach_mm: 850, mass_kg: 20.7, size_mm: , speed_mps: 4, runtime_h: }
 stack: {actuators: "6 revolute joints, ±360° each", mcu: , compute: "UR control box (CB3, CB5 or Gen 7 controller); external Linux PC over Ethernet for ROS 2", sensors: ["joint encoders", "6-axis force/torque sensor at the tool flange (e-Series)"], sim_models: ["URDF/Xacro (Universal_Robots_ROS2_Description, all UR models)", "MJCF (MuJoCo Menagerie, universal_robots_ur5e and universal_robots_ur10e)", "URSim offline controller simulator (Docker images from UR)", "URDF and MJCF (robot_descriptions)"], ros2: official}
-cost: {type: , usd: , as_of: , source: }
+cost: {type: retail, usd: 38363, as_of: 2026-12-24, source: "https://vention.com/parts/universal-robots-ur7e-collaborative-robot-arm-3412"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-13, stars: 847, active: true}
 use_cases: [research, manipulation, teleop, imitation-learning, data-collection]
@@ -95,8 +95,10 @@ parts continue until December 2032 [7].
 
 ## Cost and BOM
 
-Price on request. UR's product pages list no prices [3][4], and its FAQ sends buyers to
-distributors [6], so the frontmatter `cost` stays empty. UR no longer sells CB3 arms new [7].
+Vention, a distributor, lists the UR7e, the new name of the UR5e, at $38,363 with its control box and
+teach pendant (2026-12-24); it marks this version, with PolyScope 5, as obsolete, but still sells it [20].
+UR's own product pages list no prices [3][4], and its FAQ sends buyers to distributors [6]. UR no longer
+sells CB3 arms new [7].
 
 ## What is open
 
@@ -115,7 +117,7 @@ distributors [6], so the frontmatter `cost` stays empty. UR no longer sells CB3 
   every UR model [9]; URSim for testing without an arm [12]; built-in tool force/torque sensing on
   the e-Series [1]; direct torque control from ROS 2 [11]; a large installed base, with CB3 spares
   and service promised until 2032 [1][7].
-- **Limits:** closed hardware and price on request; six joints only, so no redundant elbow and no
+- **Limits:** closed hardware, and about $38,000 for a UR7e [20]; six joints only, so no redundant elbow and no
   joint torque sensors like the seven-axis research arms; no Cartesian control modes in the driver
   [10]; torque control has no effect in URSim [12]; the rename and new reach measurement make spec
   comparisons across years confusing [6]; Menagerie has only two models [16].
@@ -160,3 +162,4 @@ distributors [6], so the frontmatter `cost` stays empty. UR no longer sells CB3 
 17. [robot_descriptions model list](https://github.com/robot-descriptions/robot_descriptions.py), accessed 2026-11-18
 18. [Universal Manipulation Interface repository README](https://github.com/real-stanford/universal_manipulation_interface), accessed 2026-11-18
 19. [GELLO project page](https://wuphilipp.github.io/gello_site/), accessed 2026-11-18
+20. [Vention: Universal Robots UR7e, PolyScope 5](https://vention.com/parts/universal-robots-ur7e-collaborative-robot-arm-3412), accessed 2026-12-24

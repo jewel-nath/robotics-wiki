@@ -10,10 +10,10 @@ openness: software-only
 maker: Kinova
 year: 2019
 license: {hardware: , software: BSD-3-Clause, docs: }
-links: {repo: "https://github.com/Kinovarobotics/ros2_kortex", docs: "https://github.com/Kinovarobotics/kortex", cad: , paper: , site: "https://www.kinovarobotics.com/product/gen3-robots"}
+links: {repo: "https://github.com/Kinovarobotics/ros2_kortex", docs: "https://github.com/Kinovarobotics/kortex", cad: , paper: , site: "https://www.kinovarobotics.com/product/gen3-robots", shop: "https://www.robotshop.com/products/kinova-gen3-robot-7dof-l53"}
 specs: {arms: 1, dof: 7, payload_kg: 2, reach_mm: 902, mass_kg: 8.2, size_mm: , speed_mps: 0.5, runtime_h: }
 stack: {actuators: "7 Kinova actuators with integrated torque sensors and infinite rotation", mcu: , compute: "controller inside the arm base; external PC over Ethernet with the Kortex API", sensors: [realsense-d400, "joint position", "joint torque", "current, voltage and temperature", "accelerometer and gyroscope", "optional wrist vision module: colour camera and Intel RealSense depth sensor"], sim_models: ["URDF/Xacro (ros2_kortex kortex_description: Gen3 6 and 7 DoF, Gen3 lite)", "Gazebo Harmonic (ros2_kortex simulation packages)", "MJCF (MuJoCo Menagerie, kinova_gen3)", "URDF and MJCF (robot_descriptions: Gen3, Gen3 lite, Gen2 and JACO2 variants)"], ros2: official}
-cost: {type: , usd: , as_of: , source: }
+cost: {type: retail, usd: 35792.91, as_of: 2026-12-24, source: "https://www.robotshop.com/products/kinova-gen3-robot-7dof-l53"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-09-18, stars: 135, active: true}
 use_cases: [research, manipulation, imitation-learning, teleop, education, hri]
@@ -87,8 +87,10 @@ still listed among its products [5].
 
 ## Cost and BOM
 
-Price on request. Both the Gen3 and Gen3 lite pages on Clearpath's store, a Kinova reseller, offer
-only a quote form [2][3], so the frontmatter `cost` stays empty.
+RobotShop lists the seven-axis Gen3 at $35,792.91 as a special order (2026-12-24); the page does not say
+whether the wrist camera is included [13]. The price was read through a summarising tool, because the shop
+refuses a direct check: look at it before you plan with it. Kinova gives no price, and the Gen3 and Gen3 lite pages on
+Clearpath's store, a Kinova reseller, offer only a quote form [2][3].
 
 ## What is open
 
@@ -110,7 +112,7 @@ only a quote form [2][3], so the frontmatter `cost` stays empty.
 - **Limits:** only 2 kg payload across the full workspace, 4 kg only mid-range [1]; 50 cm/s top
   Cartesian speed [1]; IP33 [1]; the Kortex C++ library comes only as a prebuilt binary, Linux
   x86-64 in the ros2_kortex build [6][7];
-  Jazzy only from source [6]; price on request [2]; Gen2 arms have no ROS 2 driver from Kinova [8].
+  Jazzy only from source [6]; costly, at almost $36,000 [13]; Gen2 arms have no ROS 2 driver from Kinova [8].
 
 ## Related robots
 
@@ -135,3 +137,4 @@ only a quote form [2][3], so the frontmatter `cost` stays empty.
 10. [robot_descriptions model list](https://github.com/robot-descriptions/robot_descriptions.py), accessed 2026-11-18
 11. [Pre-training Auto-regressive Robotic Models with 4D Representations](https://arxiv.org/abs/2502.13142), accessed 2026-11-18
 12. [Kinova Gen3 lite product page (title only readable)](https://www.kinovarobotics.com/product/gen3-lite-robots), accessed 2026-11-18
+13. [RobotShop: Kinova Gen3 Robot 7DoF L53](https://www.robotshop.com/products/kinova-gen3-robot-7dof-l53), accessed 2026-12-24

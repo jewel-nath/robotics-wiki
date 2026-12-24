@@ -11,7 +11,7 @@ openness: software-only
 maker: Unitree Robotics
 year: 2020
 license: {hardware: , software: BSD-3-Clause, docs: }
-links: {repo: "https://github.com/unitreerobotics/unitree_ros", docs: , cad: , paper: , site: "https://www.unitree.com/a1/"}
+links: {repo: "https://github.com/unitreerobotics/unitree_ros", docs: , cad: , paper: , site: "https://www.unitree.com/a1/", shop: "https://www.mybotshop.de/Unitree-A1-Quadruped_1"}
 specs: {dof: 12, payload_kg: 5, reach_mm: , mass_kg: 12, size_mm: "500 x 300 x 400", speed_mps: 3.3, runtime_h: 1}
 stack: {actuators: "12 Unitree joint motors, 33.5 N·m and 21 rad/s each (reseller listing)", mcu: , compute: "Raspberry Pi (Basic) or NVIDIA TX2 / NX (Explorer) for perception, per a reseller listing", sensors: [realsense-d400, "Intel RealSense depth camera", "optional 2D lidar"], sim_models: ["URDF (unitree_ros: a1, aliengo, laikago)", "MJCF (MuJoCo Menagerie unitree_a1)", "Isaac Gym (legged_gym a1 task)", "USD (Isaac Lab A1 velocity task)"], ros2: none}
 cost: {type: , usd: , as_of: , source: }
@@ -72,7 +72,8 @@ are dead [5][10].
 
 New Atlas reported a launch price under US$10,000 for the A1 [1]; no exact price was
 found, so `cost` stays empty. Unitree's shop now lists the Aliengo at US$50,000 and the Go1 from
-US$2,700 (2026-11-18) [9]. MYBOTSHOP lists the A1 as price on request [2].
+US$2,700 (2026-11-18) [9]. MYBOTSHOP lists the A1 as price
+on request, ready 21 days after an order (checked again on 2026-12-24) [2].
 
 ## What is open
 

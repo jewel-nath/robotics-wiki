@@ -40,7 +40,7 @@ charge for the same things. "Computed" means worked out here from those publishe
 - **Who can lay out a board.** Power, antenna and motor currents go wrong first. For an ESP32-S3 start from
   [Espressif's rules](../../skills/pcb-esp32-board/SKILL.md), and before any order go through
   [the freeze gate](../../skills/pcb-freeze-gate/SKILL.md). An AI agent can draw much of it:
-  [Make a circuit board with AI](../build-with-ai/pcb-design/README.md).
+  [Make a circuit board with AI](../build-with-ai/pcb-design/README.md), with [its steps](../build-with-ai/pcb-design/steps.md).
 
 ## Options compared
 

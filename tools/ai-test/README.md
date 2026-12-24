@@ -28,7 +28,7 @@ still stand on their pages, so the test cannot grow old unnoticed.
 
 ## Results
 
-Two runs each, with four sessions side by side.
+Two runs each, unless the row says otherwise, with four sessions side by side.
 
 | Date | Wiki | Agent | Right, of 20 | From the right page | Seconds |
 |---|---|---|---|---|---|
@@ -58,6 +58,8 @@ Two runs each, with four sessions side by side.
 | 2026-12-24 | the same | GPT-6 Luna, medium effort | 17, 19 | 18, 19 | 40, 40 |
 | 2026-12-24 | those lists show the note of a model too | Claude Haiku 5.5 | 20, 19 | 20, 18 | 36, 42 |
 | 2026-12-24 | the same | GPT-6 Luna, medium effort | 17, 20 | 18, 20 | 34, 38 |
+| 2026-12-24 | each job of Build with AI has three short pages, one run each | Claude Haiku 5.5 | 20 | 19 | 30 |
+| 2026-12-24 | the same | GPT-6 Luna, medium effort | 18 | 19 | 41 |
 
 **What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's gets 18 to 20
 of 20. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an

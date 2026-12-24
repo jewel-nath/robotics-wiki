@@ -64,6 +64,7 @@ FENCED_CODE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1[^\n]*$", re.S | re.M)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
 HEADING = re.compile(r"^#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)
+ROW_ANCHOR = re.compile(r'<a id="([^"]+)"></a>')  # of a row in the AI toolbox
 SOURCES_HEADING = "\n## Sources\n"
 SOURCE_ENTRY = re.compile(r"^(\d+)\. (.*(?:\n(?!\d+\. |\n).*)*)", re.M)
 SOURCE_LINK = re.compile(r"\]\(https?://")
@@ -346,6 +347,8 @@ def check_pages(report: Report, schema: dict) -> None:
             if "sources" in data:
                 report.error(where, "E002", "list the sources once, under '## Sources', not in the frontmatter")
             check_source_list(report, where, read_text(path))
+            if rules.get("file"):
+                check_job(report, where, path, rules["file"], [other["file"] for other in schema["types"].values() if other.get("file")])
 
             verified = check_date(report, where, "last_verified", data.get("last_verified"))
             limit = stale_days.get(section, stale_days["default"])
@@ -369,6 +372,15 @@ def check_pages(report: Report, schema: dict) -> None:
                     report.error(where, "E005", f"software goes in one of: {', '.join(software_folders)}")
                 elif data.get("area") and data["area"] not in software_folders[folder]:
                     report.error(where, "E005", f"area '{data['area']}' does not match folder '{folder}/'")
+
+
+def check_job(report: Report, where: str, path: Path, name: str, names: list[str]) -> None:
+    """A page of a job of Build with AI has the file name of its type, and the job has its other pages too."""
+    if path.name != name:
+        report.error(where, "E005", f"this type of page is named {name}")
+    for other in names:
+        if not (path.parent / other).is_file():
+            report.error(where, "E005", f"its job has no {other}")
 
 
 CREDITS = "pictures/credits.yaml"
@@ -628,6 +640,9 @@ def check_toolbox(report: Report, schema: dict, registry: dict[str, dict]) -> No
         does = str(row.get("does") or "")
         if does and not low <= len(does) <= high:
             report.error(where, "E024", f"'toolbox.does' has {len(does)} letters; it needs {low} to {high}")
+        care = row.get("care")
+        if "care" in row and (not isinstance(care, str) or not 0 < len(care) <= rules["care_letters"]):
+            report.error(where, "E024", f"'toolbox.care' has {len(str(care or ''))} letters; it needs 1 to {rules['care_letters']}")
         if row.get("proof") not in (None, "claimed") and not any(str(path).startswith("skills/") for path in entry.get("used_in") or []):
             report.error(where, "E024", f"'{row['proof']}' needs a skill in 'used_in' that says what was tried here; otherwise it is 'claimed'")
         if not re.match(r"https?://", str(entry.get("url"))):
@@ -725,6 +740,7 @@ def anchors(path: Path, cache: dict[Path, set]) -> set:
             count = seen.get(slug, 0)
             found.add(slug if count == 0 else f"{slug}-{count}")
             seen[slug] = count + 1
+        found.update(ROW_ANCHOR.findall(read_text(path)))
         cache[path] = found
     return cache[path]
 

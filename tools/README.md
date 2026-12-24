@@ -15,7 +15,7 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | [pictures/make_3d.py](pictures/README.md#a-robots-3d-model) | Makes the 3D model that a robot's page shows, from the same open model: lighter, with the names and limits of its joints |
 | [words.yaml](words.yaml) | The fixed lists of words for the page headers, such as the types of robots, the kinds of components, the uses, the tags and the keys of a component's figures: each word with its shown name and its meaning, in the order of the lists |
 | [common.py](common.py) | Shared helpers for the scripts above |
-| [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website. A page moves again: change its new path here too, or the build fails |
+| [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website. A line with a `#` is a heading that went to another page. A page moves again: change its new path here too, or the build fails |
 | `calc/` | Calculators: torque sizing, battery runtime, power budget, wire gauge (Phase 5) |
 
 ## Running

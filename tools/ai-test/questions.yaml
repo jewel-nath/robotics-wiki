@@ -32,17 +32,17 @@
 - id: ai-circuit-board
   question: What is the best way today to make a circuit board with an AI agent, and what stays my job?
   must: ['KiCad', 'approv|placement|review|check']
-  pages: [wiki/build-with-ai/pcb-design/README.md, wiki/build-with-ai/README.md]
+  pages: [wiki/build-with-ai/pcb-design/README.md, wiki/build-with-ai/pcb-design/steps.md, wiki/build-with-ai/README.md]
 
 - id: ai-board-measured
   question: Was the USB audio board that an AI designed ever built and measured? Give its input noise in the simulation and on the bench.
   must: ['116\.7', '115\.3']
-  pages: [wiki/build-with-ai/simulation/README.md, wiki/build-with-ai/pcb-design/README.md]
+  pages: [wiki/build-with-ai/simulation/tests.md, wiki/build-with-ai/pcb-design/tests.md]
 
 - id: closed-tray
   question: In MuJoCo nothing falls into my robot's tray, as if the tray were closed. Why, and what fixes it?
   must: ['convex|wrap', 'split|CoACD|decompos|several|separate']
-  pages: [skills/sim-mujoco/SKILL.md, skills/sim-mujoco/references/traps.md, wiki/build-with-ai/simulation/README.md, wiki/software/simulation/mujoco.md]
+  pages: [skills/sim-mujoco/SKILL.md, skills/sim-mujoco/references/traps.md, wiki/build-with-ai/simulation/steps.md, wiki/software/simulation/mujoco.md]
 
 - id: freecad-crash
   question: An agent has to rebuild a FreeCAD model while I work in the open window. How does it make sure that a crash cannot touch my window?

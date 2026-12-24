@@ -296,6 +296,12 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | A tool that lives inside a larger repository (ESP-IDF, Isaac Sim, Isaac Lab) has that repository as its `url`, so the script sees new releases and licences |
 | 2026-12-24 | A maker's own server comes before a volunteer's for the same thing: Saleae's, Keysight's and Espressif's took the place of three from Appendix B |
 | 2026-12-24 | No price on the maker's pages and no fee named in its guide: `not-stated`, a fourth word for `price`, because unknown is not free (Keysight, Nordic) |
+| 2026-12-24 | The three pages of a job have three types, `ai-design`, `ai-steps` and `ai-tests`, and the lint asks for all three files. A job counts once, by its `README.md` |
+| 2026-12-24 | A tool of the toolbox is named on a job's page with a link to its row, and with what matters for that job only. Its price stands there when the page knows more than the row's one word. A plain program keeps its link and licence on the page |
+| 2026-12-24 | Every row of the toolbox has an anchor, its ID, in the first table that names the tool: `ai-toolbox/README.md#copperpour` |
+| 2026-12-24 | What is right for every job, such as the four words for proof, stands once, on the page of Build with AI |
+| 2026-12-24 | A line with a `#` in `tools/moved.yaml` is a heading that went to another page. The website leads its old address there with a script; without one the visitor stays on the first page of the job, with the row of links. GitHub cannot do it |
+| 2026-12-24 | `care` in a `toolbox` block, at most 90 letters: only for what moves real hardware, writes to a chip, puts voltage on a board, or trains on a design on its free plan. 26 tools have one, each taken from `notes` or from what the tool does |
 
 ## Appendix A: robots whose type changes
 

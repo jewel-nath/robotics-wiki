@@ -77,7 +77,7 @@ sources:
     benchmark:
     install: uvx freecad-mcp@0.1.28, plus the FreeCADMCP addon 0.1.28 in FreeCAD's Mod folder
     last_checked: 2026-12-24
-    notes: No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. 0.1.34 is the newest tag. The headless build was run on FreeCAD 26.3.0; the live window was not.
+    notes: No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. 0.1.35 is the newest (2026-12-24). The headless build was run on FreeCAD 26.3.0; the live window was not.
     history:
       - {date: 2026-11-03, event: adopted, note: in OrbiBot, pinned at 0.1.28}
       - {date: 2026-11-12, event: registered, note: workspace MCP config}
@@ -751,7 +751,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {name: "Google DeepMind's robotics plugins", job: [simulation, real-robots, cad, robot-learning], does: "Five plugins to build MuJoCo scenes, train and test controllers, start a real arm such as the SO-101, and design printed parts", works_with: [Antigravity, MuJoCo, SO-101], price: free-paid-parts, proof: claimed}
+    toolbox: {name: "Google DeepMind's robotics plugins", job: [simulation, real-robots, cad, robot-learning], does: "Five plugins to build MuJoCo scenes, train and test controllers, start a real arm such as the SO-101, and design printed parts", works_with: [Antigravity, MuJoCo, SO-101], price: free-paid-parts, proof: claimed, care: "Some of its skills start a real robot arm."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "d4a1de7", commit_date: 2026-12-18, release: , stars: 618, archived: false}
     used_in: [wiki/guides/choose-ai-tools-for-robot-hardware.md, skills/sim-mujoco]
@@ -1317,7 +1317,7 @@ sources:
     relation: referenced
     status: watching
     license: proprietary
-    toolbox: {name: "Zookeeper in Zoo Design Studio", job: [cad], does: "An agent inside Zoo's CAD program: from words, a picture or a sketch it makes a part that stays editable as code", works_with: [Zoo Design Studio, any MCP client], price: free-paid-parts, proof: claimed}
+    toolbox: {name: "Zookeeper in Zoo Design Studio", job: [cad], does: "An agent inside Zoo's CAD program: from words, a picture or a sketch it makes a part that stays editable as code", works_with: [Zoo Design Studio, any MCP client], price: free-paid-parts, proof: claimed, care: "On the free plan Zoo may train on your design, and you cannot refuse."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
     used_in: [wiki/build-with-ai/3d-cad/README.md]
@@ -1612,7 +1612,7 @@ sources:
     relation: referenced
     status: watching
     license: proprietary
-    toolbox: {name: "Quilter", job: [pcb], does: "Places and routes a finished schematic by itself, offers several layouts, and works around what you drew", works_with: [KiCad, Altium, Allegro, Xpedition], price: free-paid-parts, proof: claimed}
+    toolbox: {name: "Quilter", job: [pcb], does: "Places and routes a finished schematic by itself, offers several layouts, and works around what you drew", works_with: [KiCad, Altium, Allegro, Xpedition], price: free-paid-parts, proof: claimed, care: "On the free plan your board helps to train its engine."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
     used_in: [wiki/build-with-ai/pcb-design/README.md]
@@ -1814,7 +1814,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {name: "ROS-MCP-Server", job: [ros2, real-robots, simulation], does: "Lets an agent see and use the topics, services, actions and settings of a robot through rosbridge, ROS 1 included", works_with: [ROS 2, ROS 1, rosbridge, any MCP client], price: free, proof: claimed}
+    toolbox: {name: "ROS-MCP-Server", job: [ros2, real-robots, simulation], does: "Lets an agent see and use the topics, services, actions and settings of a robot through rosbridge, ROS 1 included", works_with: [ROS 2, ROS 1, rosbridge, any MCP client], price: free, proof: claimed, care: "It moves a real robot as it does a simulated one: check which one is connected."}
     pinned: {version: , commit: }
     package: {pypi: ros-mcp}
     baseline: {as_of: 2026-12-24, commit: "476591a", commit_date: 2026-09-23, release: 3.1.2, stars: 1609, archived: false}
@@ -1833,7 +1833,7 @@ sources:
     relation: referenced
     status: watching
     license: MPL-2.0
-    toolbox: {name: "ROS2 MCP", job: [ros2, real-robots], does: "Lets an agent read, publish and call on a ROS 2 robot without rosbridge, and see maps and point clouds as pictures", works_with: [ROS 2 Jazzy, ROS 2 Humble, Docker, any MCP client], price: free, proof: claimed}
+    toolbox: {name: "ROS2 MCP", job: [ros2, real-robots], does: "Lets an agent read, publish and call on a ROS 2 robot without rosbridge, and see maps and point clouds as pictures", works_with: [ROS 2 Jazzy, ROS 2 Humble, Docker, any MCP client], price: free, proof: claimed, care: "It can move a real robot. ROS2_MCP_READONLY=1 takes away the tools that act."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "4f287b0", commit_date: 2026-10-14, release: 2610, stars: 102, archived: false}
     used_in: []
@@ -1925,7 +1925,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {name: "Nav2 MCP Server", job: [ros2, real-robots], does: "Lets an agent send a Nav2 robot to a place, through waypoints or to its dock, watch the way and cancel it", works_with: [Nav2, ROS 2, any MCP client], price: free, proof: claimed}
+    toolbox: {name: "Nav2 MCP Server", job: [ros2, real-robots], does: "Lets an agent send a Nav2 robot to a place, through waypoints or to its dock, watch the way and cancel it", works_with: [Nav2, ROS 2, any MCP client], price: free, proof: claimed, care: "It moves a real robot; try it in simulation first."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "7cf6321", commit_date: 2026-05-22, release: , stars: 89, archived: false}
     used_in: []
@@ -1945,7 +1945,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {name: "DimOS", job: [real-robots, simulation], does: "A robot system for agents: maps, navigation, grasping and memory as tools, for dogs, humanoids, arms and drones", works_with: [Unitree Go2 and G1, xArm, AgileX Piper, MuJoCo, any MCP client], price: free-paid-parts, proof: claimed}
+    toolbox: {name: "DimOS", job: [real-robots, simulation], does: "A robot system for agents: maps, navigation, grasping and memory as tools, for dogs, humanoids, arms and drones", works_with: [Unitree Go2 and G1, xArm, AgileX Piper, MuJoCo, any MCP client], price: free-paid-parts, proof: claimed, care: "It moves real robots; begin with its recorded or simulated run."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "6529b9e", commit_date: 2026-12-24, release: v0.0.16.post1, stars: 4892, archived: false}
     used_in: [wiki/robots/moss.md]
@@ -1963,7 +1963,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {name: "MAVLinkMCP", job: [real-robots], does: "Lets an agent arm, fly and land a drone over MAVLink, and check a flight plan before it is sent", works_with: [PX4, MAVSDK, any MCP client], price: free, proof: claimed}
+    toolbox: {name: "MAVLinkMCP", job: [real-robots], does: "Lets an agent arm, fly and land a drone over MAVLink, and check a flight plan before it is sent", works_with: [PX4, MAVSDK, any MCP client], price: free, proof: claimed, care: "It can start a real drone: PX4 simulator first, and a person ready to land it."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "776b05e", commit_date: 2026-08-31, release: , stars: 26, archived: false}
     used_in: []
@@ -1981,7 +1981,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {name: "Reachy Mini MCP", job: [real-robots], does: "Seven tools with which an agent speaks, listens, looks and shows feelings through the desk robot Reachy Mini", works_with: [Reachy Mini, MuJoCo, Deepgram, any MCP client], price: free-paid-parts, proof: claimed}
+    toolbox: {name: "Reachy Mini MCP", job: [real-robots], does: "Seven tools with which an agent speaks, listens, looks and shows feelings through the desk robot Reachy Mini", works_with: [Reachy Mini, MuJoCo, Deepgram, any MCP client], price: free-paid-parts, proof: claimed, care: "It moves a real robot. What the robot hears goes to an outside service."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "0ad7fc8", commit_date: 2026-07-29, release: , stars: 30, archived: false}
     used_in: []
@@ -1999,7 +1999,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {name: "Unitree Go2 MCP Server", job: [real-robots], does: "Turns your words into ROS 2 commands for the robot dog Unitree Go2, such as walk, turn and stretch", works_with: [Unitree Go2, ROS 2 Humble, ROS 2 Foxy, any MCP client], price: free, proof: claimed}
+    toolbox: {name: "Unitree Go2 MCP Server", job: [real-robots], does: "Turns your words into ROS 2 commands for the robot dog Unitree Go2, such as walk, turn and stretch", works_with: [Unitree Go2, ROS 2 Humble, ROS 2 Foxy, any MCP client], price: free, proof: claimed, care: "It moves a real robot from one sentence: keep space around it, the remote in your hand."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "e7a6737", commit_date: 2026-06-10, release: , stars: 91, archived: false}
     used_in: []
@@ -2017,7 +2017,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {job: [real-robots], does: "Lets an agent turn the head of the desk robot StackChan, look through its camera, feel a touch and change its face", works_with: [M5Stack StackChan, Claude Code, any MCP client], price: free, proof: claimed}
+    toolbox: {job: [real-robots], does: "Lets an agent turn the head of the desk robot StackChan, look through its camera, feel a touch and change its face", works_with: [M5Stack StackChan, Claude Code, any MCP client], price: free, proof: claimed, care: "It replaces the robot's own firmware. Set the token, or your whole network can connect."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "8ffa4f4", commit_date: 2026-12-14, release: firmware-v1.18.0, stars: 197, archived: false}
     used_in: []
@@ -2037,7 +2037,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {job: [robot-learning], does: "Lets an agent find and inspect LeRobot datasets and policies, and run LeRobot's commands, first as a dry run", works_with: [LeRobot, Claude Code, Codex, any MCP client], price: free, proof: claimed}
+    toolbox: {job: [robot-learning], does: "Lets an agent find and inspect LeRobot datasets and policies, and run LeRobot's commands, first as a dry run", works_with: [LeRobot, Claude Code, Codex, any MCP client], price: free, proof: claimed, care: "It can start every LeRobot command, those that move an arm too."}
     pinned: {version: , commit: }
     package: {pypi: lerobot-mcp}
     baseline: {as_of: 2026-12-24, commit: "6dda21e", commit_date: 2026-09-25, release: 0.2.0, stars: 1, archived: false}
@@ -2074,7 +2074,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {name: "NVIDIA's agent skills", job: [robot-learning, simulation], does: "A large collection by NVIDIA. For robots: set up and tune a Jetson, train and deploy policies, and make training data", works_with: [Jetson, Isaac, Claude Code, Codex, Cursor], price: free, proof: claimed}
+    toolbox: {name: "NVIDIA's agent skills", job: [robot-learning, simulation], does: "A large collection by NVIDIA. For robots: set up and tune a Jetson, train and deploy policies, and make training data", works_with: [Jetson, Isaac, Claude Code, Codex, Cursor], price: free, proof: claimed, care: "The skills for Jetson can flash a board."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "6082b69", commit_date: 2026-12-21, release: , stars: 4606, archived: false}
     used_in: []
@@ -2112,7 +2112,7 @@ sources:
     relation: referenced
     status: watching
     license: Apache-2.0
-    toolbox: {name: "The server inside ESP-IDF", job: [firmware], does: "By Espressif: an agent sets the chip, builds the project, flashes it to the board and looks up the serial ports", works_with: [ESP-IDF 6, ESP32 family, Claude Code, Cursor], price: free, proof: claimed}
+    toolbox: {name: "The server inside ESP-IDF", job: [firmware], does: "By Espressif: an agent sets the chip, builds the project, flashes it to the board and looks up the serial ports", works_with: [ESP-IDF 6, ESP32 family, Claude Code, Cursor], price: free, proof: claimed, care: "It writes to the board you connected."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "b30ad8b", commit_date: 2026-12-23, release: v6.1.1, stars: 19824, archived: false}
     used_in: [wiki/software/firmware/esp-idf.md]
@@ -2130,7 +2130,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {name: "PIO Agent (PlatformIO MCP)", job: [firmware], does: "Lets an agent set up, build, flash and watch a PlatformIO project, explain a failed build and check the pins", works_with: [PlatformIO, ESP32, Arduino, Claude Code, Codex], price: free, proof: claimed}
+    toolbox: {name: "PIO Agent (PlatformIO MCP)", job: [firmware], does: "Lets an agent set up, build, flash and watch a PlatformIO project, explain a failed build and check the pins", works_with: [PlatformIO, ESP32, Arduino, Claude Code, Codex], price: free, proof: claimed, care: "It writes to real boards."}
     pinned: {version: , commit: }
     package: {npm: platformio-mcp}
     baseline: {as_of: 2026-12-24, commit: "297fcb0", commit_date: 2026-11-07, release: 3.1.0, stars: 58, archived: false}
@@ -2149,7 +2149,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {name: "Embedded Debugger MCP", job: [firmware], does: "Lets an agent stop a chip, read its memory, set breakpoints, flash it, read its log and explain a crash", works_with: [ST-Link, J-Link, OpenOCD, STM32, ESP32-S3, any MCP client], price: free, proof: claimed}
+    toolbox: {name: "Embedded Debugger MCP", job: [firmware], does: "Lets an agent stop a chip, read its memory, set breakpoints, flash it, read its log and explain a crash", works_with: [ST-Link, J-Link, OpenOCD, STM32, ESP32-S3, any MCP client], price: free, proof: claimed, care: "A stopped chip no longer controls its motors: cut the motor power first."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "b6d4d8b", commit_date: 2026-12-08, release: v0.4.0, stars: 231, archived: false}
     used_in: []
@@ -2167,7 +2167,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {job: [firmware], does: "Lets an agent build an STM32CubeIDE project, flash it, talk to the board over serial and read its memory", works_with: [STM32CubeIDE, ST-Link, OpenOCD, Claude Code], price: free, proof: claimed}
+    toolbox: {job: [firmware], does: "Lets an agent build an STM32CubeIDE project, flash it, talk to the board over serial and read its memory", works_with: [STM32CubeIDE, ST-Link, OpenOCD, Claude Code], price: free, proof: claimed, care: "It flashes a real board, and gives the agent your probe and serial ports with no sandbox."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "17fa980", commit_date: 2026-10-27, release: , stars: 27, archived: false}
     used_in: []
@@ -2185,7 +2185,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {job: [firmware], does: "Lets an agent work a debug probe: flash, stop and step a chip, read registers by name, and explain a crash in one call", works_with: [J-Link, OpenOCD, Black Magic Probe, Claude Code, any MCP client], price: free, proof: claimed}
+    toolbox: {job: [firmware], does: "Lets an agent work a debug probe: flash, stop and step a chip, read registers by name, and explain a crash in one call", works_with: [J-Link, OpenOCD, Black Magic Probe, Claude Code, any MCP client], price: free, proof: claimed, care: "It can write the chip's flash, and a stopped chip no longer controls its motors."}
     pinned: {version: , commit: }
     package: {npm: jlink-mcp}
     baseline: {as_of: 2026-12-24, commit: "ad0c023", commit_date: 2026-10-26, release: 0.8.0, stars: 58, archived: false}
@@ -2204,7 +2204,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {name: "Embedded AI Harness", job: [firmware], does: "Leads an agent from an idea to tested firmware: a written spec first, then code, flash and tests on a real ESP32", works_with: [ESP32, Claude Code], price: free, proof: claimed}
+    toolbox: {name: "Embedded AI Harness", job: [firmware], does: "Leads an agent from an idea to tested firmware: a written spec first, then code, flash and tests on a real ESP32", works_with: [ESP32, Claude Code], price: free, proof: claimed, care: "It flashes real boards by itself, and its test bench has no password."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "db6a093", commit_date: 2026-10-09, release: v1.0.1, stars: 311, archived: false}
     used_in: []
@@ -2222,7 +2222,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {name: "Arduino MCP Server", job: [firmware], does: "Lets an agent compile and upload an Arduino sketch, read and write the serial port, and check a pin's current first", works_with: [Arduino CLI, Arduino boards, ESP32, any MCP client], price: free, proof: claimed}
+    toolbox: {name: "Arduino MCP Server", job: [firmware], does: "Lets an agent compile and upload an Arduino sketch, read and write the serial port, and check a pin's current first", works_with: [Arduino CLI, Arduino boards, ESP32, any MCP client], price: free, proof: claimed, care: "It writes to a real board, and its check of the pins is a table of rules, no measurement."}
     pinned: {version: , commit: }
     package: {npm: arduino-mcp-server}
     baseline: {as_of: 2026-12-24, commit: "c020098", commit_date: 2026-08-22, release: 0.2.8, stars: 27, archived: false}
@@ -2241,7 +2241,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {job: [firmware], does: "Gives an agent a serial port: it keeps what a board sends, waits for a text, answers, and catches the board's start", works_with: [USB serial adapters, Arduino, STM32, ESP32, any MCP client], price: free, proof: claimed}
+    toolbox: {job: [firmware], does: "Gives an agent a serial port: it keeps what a board sends, waits for a text, answers, and catches the board's start", works_with: [USB serial adapters, Arduino, STM32, ESP32, any MCP client], price: free, proof: claimed, care: "It can write to any serial port: a motor controller there obeys it too."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "0b1dacc", commit_date: 2026-12-24, release: v0.9.4, stars: 24, archived: false}
     used_in: []
@@ -2297,7 +2297,7 @@ sources:
     relation: referenced
     status: watching
     license: proprietary
-    toolbox: {name: "Keysight MCP Server", job: [test-instruments], does: "By Keysight: an agent sets up its oscilloscopes, supplies and meters and measures; you approve every command first", works_with: [Keysight instruments, Claude Code, Claude Desktop, GitHub Copilot], price: not-stated, proof: claimed}
+    toolbox: {name: "Keysight MCP Server", job: [test-instruments], does: "By Keysight: an agent sets up its oscilloscopes, supplies and meters and measures; you approve every command first", works_with: [Keysight instruments, Claude Code, Claude Desktop, GitHub Copilot], price: not-stated, proof: claimed, care: "A supply can put voltage on your board: read each command before you approve it."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
     used_in: []
@@ -2315,7 +2315,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {job: [test-instruments], does: "Lets an agent set up a Rigol oscilloscope, measure, look at its screen and save a recorded signal for later", works_with: [Rigol oscilloscopes, Claude, Codex, Cursor], price: free, proof: claimed}
+    toolbox: {job: [test-instruments], does: "Lets an agent set up a Rigol oscilloscope, measure, look at its screen and save a recorded signal for later", works_with: [Rigol oscilloscopes, Claude, Codex, Cursor], price: free, proof: claimed, care: "It works a real oscilloscope. When you share it over the network, set its token."}
     pinned: {version: , commit: }
     package: {pypi: rigol-mcp}
     baseline: {as_of: 2026-12-24, commit: "de944a3", commit_date: 2026-12-05, release: 0.1.1, stars: 48, archived: false}
@@ -2334,7 +2334,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    toolbox: {job: [test-instruments], does: "Lets an agent set up a Siglent oscilloscope over the network, measure, read the signal and take its screen", works_with: [Siglent SDS1000X-E, Claude Code, any MCP client], price: free, proof: claimed}
+    toolbox: {job: [test-instruments], does: "Lets an agent set up a Siglent oscilloscope over the network, measure, read the signal and take its screen", works_with: [Siglent SDS1000X-E, Claude Code, any MCP client], price: free, proof: claimed, care: "The oscilloscope has no password: anybody in the same network can control it."}
     pinned: {version: , commit: }
     package: {npm: siglent-sds-mcp}
     baseline: {as_of: 2026-12-24, commit: "721c27c", commit_date: 2026-11-16, release: 2.1.0, stars: 16, archived: false}
@@ -2373,7 +2373,7 @@ sources:
     relation: referenced
     status: watching
     license: GPL-2.0
-    toolbox: {name: "MCP 3D Printer Server", job: [3d-printing], does: "Lets an agent slice a model, send it to your printer, start, watch and stop the print, and change an STL file", works_with: [OctoPrint, Klipper, Bambu Lab, Prusa, Duet, Creality], price: free, proof: claimed}
+    toolbox: {name: "MCP 3D Printer Server", job: [3d-printing], does: "Lets an agent slice a model, send it to your printer, start, watch and stop the print, and change an STL file", works_with: [OctoPrint, Klipper, Bambu Lab, Prusa, Duet, Creality], price: free, proof: claimed, care: "It starts a real, hot printer: look at the bed first, and do not leave it alone."}
     pinned: {version: , commit: }
     package: {npm: mcp-3d-printer-server}
     baseline: {as_of: 2026-12-24, commit: "e3ee8bc", commit_date: 2026-12-24, release: 1.2.105, stars: 290, archived: false}
@@ -2392,7 +2392,7 @@ sources:
     relation: referenced
     status: watching
     license: AGPL-3.0
-    toolbox: {name: "Kiln", job: [3d-printing, cad], does: "An agent designs a part in OpenSCAD, checks if it can be printed, and prints it on your printer when you agree", works_with: [OpenSCAD, Bambu Lab, Prusa, Klipper, OctoPrint, any MCP client], price: free-paid-parts, proof: claimed}
+    toolbox: {name: "Kiln", job: [3d-printing, cad], does: "An agent designs a part in OpenSCAD, checks if it can be printed, and prints it on your printer when you agree", works_with: [OpenSCAD, Bambu Lab, Prusa, Klipper, OctoPrint, any MCP client], price: free-paid-parts, proof: claimed, care: "It starts a real, hot printer. Its installer connects itself to every AI app it finds."}
     pinned: {version: , commit: }
     package: {pypi: kiln3d}
     baseline: {as_of: 2026-12-24, commit: "a19f7a0", commit_date: 2026-12-24, release: 1.6.3, stars: 319, archived: false}

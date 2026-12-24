@@ -7,7 +7,7 @@ whose repository was archived in November 2026 when it went closed source. How t
 
 **Version:** 0.21.1, the newest on 2026-12-24. It finished the layout of a private four-layer board of 294 parts on Windows with
 KiCad 10.0.8 (registry `copperpour`, AGPL-3.0, beta). Before it, 0.16.1 to 0.18.0 were used on the same board. Read its
-[known trap](../wiki/build-with-ai/pcb-design/README.md#1-for-an-agent-in-an-editor) first.
+[known trap](../wiki/build-with-ai/pcb-design/steps.md#faults-to-look-for) first.
 
 ## Install
 

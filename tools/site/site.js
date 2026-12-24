@@ -444,6 +444,21 @@ function stage() {
   else addEventListener("load", start, { once: true });
 }
 
+// ---- a heading that went to another page: its old address leads there. The list is made from tools/moved.yaml ----
+
+function movedHeadings() {
+  const list = document.querySelector("#moved");
+  if (!list) return;
+  const moved = JSON.parse(list.textContent);
+  const go = () => {
+    const place = moved[location.hash.slice(1)];
+    if (place) location.replace(place);
+  };
+  addEventListener("hashchange", go);
+  go();
+}
+
+movedHeadings();
 sections();
 stage();
 travel();

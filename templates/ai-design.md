@@ -7,15 +7,15 @@ keywords: []       # every other word somebody may search for: models, makers, c
 job:               # circuit-board | 3d-model | 2d-drawing | simulation | firmware
 answer:            # the best way today, in one line, with its condition
 ways:              # how many ways the page compares
-tools:             # how many tools it names in its tables
+tools:             # how many tools it names
 evidence:          # built | researched | vendor-claim
 last_verified:
 ---
 
 # <The job> with AI
 
-<!-- One paragraph: for whom, what is covered, when it was read, and whether anything was run here. Keep every
-section below, in this order, so that all pages of this part read the same way. -->
+<!-- One paragraph: for whom, what is covered, when it was read, and whether anything was run here. Link to
+steps.md and tests.md. Keep every section below, in this order, so that all pages of this part read the same way. -->
 
 ## Short answer
 
@@ -37,21 +37,8 @@ software's own checks only. Claimed: only the maker says so. -->
 
 ## The tools
 
-<!-- One table a way: tool with its version, licence or price, and what to know before starting. -->
-
-## What tests show
-
-<!-- Real things made with AI, with what a person still did; then benchmarks; then what they agree on. -->
-
-## Step by step
-
-| Step | The AI | You | Go on when |
-|---|---|---|---|
-
-## Faults to look for
-
-| Look for | What happened |
-|---|---|
+<!-- One table a way. An MCP server, skill set, plugin or AI app: its name links to its row in the AI toolbox, `../ai-toolbox/README.md#<id>`,
+with only what matters for this job. A plain program: its own link, version and licence. -->
 
 ## When the answer changes
 

@@ -20,7 +20,7 @@ and the schema together. The fixed lists of words, with their shown names and th
 
 | Field | Values | Meaning |
 |---|---|---|
-| `type` | `robot`, `part`, `tool`, `concept`, `guide`, `ai-design`, `application` | Which template the page follows |
+| `type` | `robot`, `part`, `tool`, `concept`, `guide`, `ai-design`, `ai-steps`, `ai-tests`, `application` | Which template the page follows |
 | `name` | text | Display name |
 | `summary` | one line | What it is and why it matters |
 | `tags` | list of at most six words from `tags` in [tools/words.yaml](../tools/words.yaml), the most useful first | Topics by which a reader filters pages across sections. Leave out what another field already says. Empty when none fits |
@@ -196,15 +196,20 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 
 ## `type: ai-design`
 
-One page per job in [wiki/build-with-ai/](../wiki/build-with-ai/): every way to do that job with an AI agent, what
-each has shown, which is better for whom, the steps and the faults to look for.
+A job in [wiki/build-with-ai/](../wiki/build-with-ai/) is a folder with three pages. This is its `README.md`: the short answer, every way
+to do the job with an AI agent, compared, and which is better for whom.
 
 | Field | Values |
 |---|---|
 | `job` | `circuit-board`, `3d-model`, `2d-drawing`, `simulation`, `firmware` |
 | `answer` | the best way today, in one line, with its condition |
 | `ways` | how many ways the page compares |
-| `tools` | how many tools its tables name |
+| `tools` | how many tools it names |
+
+## `type: ai-steps` and `type: ai-tests`
+
+The two other pages of a job, `steps.md` and `tests.md`: how to do it with the faults to look for, and what was really built, measured or
+claimed. Their only field of their own is `job`, the same word as in the `README.md`.
 
 ## `type: application`
 

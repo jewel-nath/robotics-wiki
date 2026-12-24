@@ -81,7 +81,7 @@ to read from it:
 - **Put the battery and the motors as low as possible, and between the wheels.** [Mobile ALOHA](../robots/mobile-aloha.md) uses its battery as
   ballast for this reason.
 - **Draw the shape between the points that touch the floor.** The centre of mass must stay inside it with the arms stretched out, on a
-  ramp and while braking. Keep a margin of a few centimetres, and check it in a [simulation](../build-with-ai/simulation/README.md).
+  ramp and while braking. Keep a margin of a few centimetres, and check it in a [simulation](../build-with-ai/simulation/steps.md).
 - **Try it:** load the base with weights, drive, brake hard and measure the motor current. TidyBot++'s
   authors loaded their base to 122 kg [3].
 

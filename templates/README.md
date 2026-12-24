@@ -11,7 +11,9 @@ are guidance; delete them as you fill each section.
 | [tool.md](tool.md) | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/`, `wiki/robot-learning/<folder>/` |
 | [concept.md](concept.md) | How something works | `wiki/concepts/` |
 | [guide.md](guide.md) | A decision guide | `wiki/guides/` |
-| [ai-design.md](ai-design.md) | One job done with AI: every way, compared, with steps and faults | `wiki/build-with-ai/<job>/README.md` |
+| [ai-design.md](ai-design.md) | One job done with AI: the short answer, and every way compared | `wiki/build-with-ai/<job>/README.md` |
+| [ai-steps.md](ai-steps.md) | The same job, step by step, with the faults to look for | `wiki/build-with-ai/<job>/steps.md` |
+| [ai-tests.md](ai-tests.md) | The same job: what was really built, measured or claimed | `wiki/build-with-ai/<job>/tests.md` |
 | [application.md](application.md) | An application area: existing products, gaps, project ideas | `wiki/applications/` |
 | [source.md](source.md) | The triage note for one research source | `sources/` |
 | [skill/SKILL.md](skill/SKILL.md) | An agent skill | `skills/<prefix>-<name>/` |

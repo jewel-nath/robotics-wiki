@@ -21,7 +21,7 @@ sections:
   robot-learning: [tool]
   concepts: [concept]
   guides: [guide]
-  build-with-ai: [ai-design]
+  build-with-ai: [ai-design, ai-steps, ai-tests]
   applications: [application]
 
 types:
@@ -56,9 +56,20 @@ types:
     required: [question]
     enums: {}
   ai-design:
+    file: README.md  # the three pages of a job stand in its folder, all of them
     required: [job, answer]
     enums:
-      job: [circuit-board, 3d-model, 2d-drawing, simulation, firmware]
+      job: &ai_jobs [circuit-board, 3d-model, 2d-drawing, simulation, firmware]
+  ai-steps:
+    file: steps.md
+    required: [job]
+    enums:
+      job: *ai_jobs
+  ai-tests:
+    file: tests.md
+    required: [job]
+    enums:
+      job: *ai_jobs
   application:
     required: [scope]
     enums: {}
@@ -125,9 +136,10 @@ registry:
   toolbox:
     kinds: ai_kinds
     required: [job, does, works_with, price, proof]
-    optional: [name]  # what readers call it, when that is not its id
+    optional: [name, care]  # what readers call it, when that is not its id; and a warning that a builder must see before use
     lists: [job, works_with]
     does_letters: [60, 140]
+    care_letters: 90  # at most
     enums: {job: toolbox_jobs, price: toolbox_prices, proof: proofs}
 
 skill:

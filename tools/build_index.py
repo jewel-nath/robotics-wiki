@@ -418,20 +418,26 @@ def guides_index() -> str:
     return table(["Guide", "Question", "Recommendation"], rows)
 
 
+def jobs() -> list[tuple[Path, dict]]:
+    """The first page of each job of Build with AI, by name. Its steps and its tests stand beside it."""
+    return sorted((page for page in pages("build-with-ai") if page[1].get("type") == "ai-design"), key=lambda page: page_slug(page[0]))
+
+
 def ai_design_index() -> str:
     base = ROOT / "wiki" / "build-with-ai"
     rows = [
         [
             f"[{job_name(path)}]({href(path, base)})",
             cell(d.get("answer")),
+            ", ".join(f"[{name}]({href(path.with_name(f'{name}.md'), base)})" for name in ("steps", "tests")),
             cell(d.get("ways")),
             cell(d.get("tools")),
             cell(d.get("evidence")),
             cell(d.get("last_verified")),
         ]
-        for path, d in sorted(pages("build-with-ai"), key=lambda item: page_slug(item[0]))
+        for path, d in jobs()
     ]
-    return table(["Job", "Best answer today", "Ways", "Tools", "Evidence", "Verified"], rows)
+    return table(["Job", "Best answer today", "How to do it, and what was tried", "Ways", "Tools", "Evidence", "Verified"], rows)
 
 
 @functools.cache
@@ -464,13 +470,14 @@ def tried_version(entry: dict) -> str:
 def toolbox_index() -> str:
     base = ROOT / "wiki" / "build-with-ai" / "ai-toolbox"
 
-    def line(entry: dict) -> list[str]:
+    def line(job: str, entry: dict) -> list[str]:
         row, skill = entry["toolbox"], tried_skill(entry)
         name, proof = tool_name(entry), fixed_words("proofs")[row["proof"]]["name"]
+        anchor = f'<a id="{entry["id"]}"></a>' if job == next(one for one in fixed_words("toolbox_jobs") if one in row["job"]) else ""  # in its first table
         return [
-            f"[{cell(name)}]({entry['url']})" + (f" `{entry['id']}`" if name != entry["id"] else ""),
+            f"{anchor}[{cell(name)}]({entry['url']})" + (f" `{entry['id']}`" if name != entry["id"] else ""),
             fixed_words("ai_kinds")[entry["kind"]]["name"],
-            cell(row["does"]),
+            cell(row["does"]) + (f". **Care:** {cell(row['care'])}" if row.get("care") else ""),
             cell(row["works_with"]),
             fixed_words("toolbox_prices")[row["price"]]["name"],
             cell(entry["license"]),
@@ -482,7 +489,7 @@ def toolbox_index() -> str:
     headers = ["Tool", "What it is", "What it does", "Works with", "Price", "Licence", "Proof", "Last check", "Tested here"]
     blocks = [f"**{len(toolbox_tools())} tools.** One that does several jobs stands at each of them."]
     for job, entries in toolbox().items():
-        blocks.append(f"## {fixed_words('toolbox_jobs')[job]['name']}\n\n{table(headers, list(map(line, entries)), empty='_No tool here yet._')}")
+        blocks.append(f"## {fixed_words('toolbox_jobs')[job]['name']}\n\n{table(headers, [line(job, entry) for entry in entries], empty='_No tool here yet._')}")
     return "\n\n".join(blocks)
 
 
@@ -538,7 +545,7 @@ def front_page() -> str:
     playbooks = len([path for path in (ROOT / "playbooks").glob("*.md") if path.name != "README.md"])
     rows = [  # link, how many pages, their name, what you find
         ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
-        ("[Build with AI](wiki/build-with-ai/README.md)", count["build-with-ai"], f"jobs, {len(toolbox_tools())} AI tools", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps"),
+        ("[Build with AI](wiki/build-with-ai/README.md)", len(jobs()), f"jobs, {len(toolbox_tools())} AI tools", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps"),
         ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"),
         ("[Components](wiki/components/README.md)", count["components"], f"pages, {len(model_rows())} models", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),

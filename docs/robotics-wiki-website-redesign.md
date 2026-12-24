@@ -405,6 +405,8 @@ PC.
 | 2026-12-24 | Haller has no picture: its mobile base is not built, the model of it is boxes and cylinders, and its build guide says that photos are still to come |
 | 2026-12-24 | The four jobs of Build with AI have real results now: an SO-101 that lifts a block in MuJoCo, the board of a moteus x1, and the upper arm of the SO-101 as a part and as a drawing. Nothing on the site uses the drawn `sections/board`, `lidar`, `meter` and `printer` any more |
 | 2026-12-24 | The AI toolbox is a page of its own with cards and a table, like a folder of components, and Build with AI leads to it with a link for each job. A result in the search leads to the tool's card. The four jobs stand in the search under their names in the bar, such as PCB Design |
+| 2026-12-24 | The three pages of a job are held together by a row of links under the head's text: Short answer, Steps, Tests, in the look of the filters. The picture and the line of facts stand on the first page only. The panel shows a job once; the search shows its three pages as PCB Design, PCB Design: Steps and PCB Design: Tests |
+| 2026-12-24 | The warning of a tool stands on its card and in the table with a triangle and the word "Care", on the colour of the traps |
 | 2026-12-24 | Stack-chan and OpenBot have their makers' pictures. In the line-up a maker's picture may stand when it is seen straight from the front or the side and one of its measures is published: that gives its scale |
 
 ## 10. Checks

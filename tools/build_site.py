@@ -51,6 +51,7 @@ WIDE = 1440  # pixels: the screen on which the robots of the front page stand in
 FONT = "fonts/mona-sans.woff2"
 THREE = "three/three.js"
 ABOUT = "about.html"
+JOB_PAGES = {"ai-design": ("README.md", "Short answer"), "ai-steps": ("steps.md", "Steps"), "ai-tests": ("tests.md", "Tests")}  # the three pages of a job
 TOOLBOX = "wiki/build-with-ai/ai-toolbox/README.md"  # made from the source registry, so it has no pages under it
 FIRST_BUDGET = 1000  # in US dollars, where the slider of the front page stands at first
 AGENTS = {"claude": "Claude Code", "codex": "Codex"}  # the first word of a line that installs the plugin: whose line it is
@@ -550,6 +551,8 @@ def facts(page: Page) -> str:
     """The header of a page as one strip that a person can read. What is empty stays out."""
     data, rows = page.data, []
     kind = data.get("type")
+    if kind in ("ai-steps", "ai-tests"):  # they stand on the first page of the job
+        return ""
     if kind == "part":
         rows += part_facts(page)
     elif kind == "tool":
@@ -663,7 +666,7 @@ def inside(section: str, pages: dict[str, Page]) -> list[tuple[str, str, str, st
             if sizes[word]
         ]
     if section == "wiki/build-with-ai":
-        jobs = [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way"), "") for page in own if page.path != TOOLBOX]
+        jobs = [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way"), "") for page in job_pages(pages)]
         return [*jobs, (pages[TOOLBOX].address, pages[TOOLBOX].title, counted(len(toolbox_tools()), "tool"), "")]
     if section == "wiki/applications":
         return [(page.address, page.title, counted(dig(page.data, "counts", "ideas"), "idea"), "") for page in own]
@@ -702,7 +705,10 @@ def picture_of(page: Page) -> str:
     """The name of the page's picture in pictures/credits.yaml, or "" when it has none. A component's page takes that of its first model,
     and a job of Build with AI, until it has its own, the one that tiles.yaml names."""
     slug, kind = page_slug(ROOT / page.path), page.data.get("type")
-    names = {"robot": [f"robots/{slug}"], "tool": [f"programs/{slug}"], "ai-design": [f"sections/{slug}", site_pictures.stands_for("jobs", slug)]}.get(kind, [])
+    names = {"robot": [f"robots/{slug}"], "tool": [f"programs/{slug}"]}.get(kind, [])
+    if kind in JOB_PAGES:
+        job = posixpath.basename(page.folder)
+        names = [f"sections/{job}", site_pictures.stands_for("jobs", job)]
     if kind == "part":
         names = [picture_key(row) for _, row in models_of(page)]
     return next((name for name in names if site_pictures.find(name)), "")
@@ -734,6 +740,7 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
     root = root_of(page)
     copy = esc(posixpath.basename(page.path))
     chat = link_image(page, versions)
+    moved = moved_headings(page)
     in_wiki = page.path in pages  # all but the page for a wrong address, which has no file to correct or to read
     return template("page.html").substitute(
         title=esc(title),
@@ -753,6 +760,7 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
         navigation="".join(section_links(page, pages, only_bar=True)),
         sections="".join(section_links(page, pages, only_bar=False)),
         main=main,
+        moved=f'<script type="application/json" id="moved">{embedded(moved)}</script>' if moved else "",
         own=f'<a href="{REPO_URL}/edit/main/{page.path}">Correct this page</a><a href="{copy}">This page as Markdown</a>' if in_wiki else "",
         repo=REPO_URL,
     )
@@ -767,7 +775,8 @@ def crumbs(page: Page, pages: dict[str, Page]) -> str:
         folder = posixpath.join(section, *steps[:depth])
         above = pages.get(f"{folder}/README.md") or pages.get(f"{folder}/SKILL.md")
         if above and above is not page:
-            links.append(f'<a href="{relative(page.address, above.address)}">{esc(above.title if depth else name)}</a>')
+            words = name if not depth else job_name(ROOT / above.path) if above.data.get("type") == "ai-design" else above.title
+            links.append(f'<a href="{relative(page.address, above.address)}">{esc(words)}</a>')
     if page.data.get("type") == "robot":
         names = fixed_words("robot_types")
         links.append(", ".join(f'<a href="index.html?type={word}">{esc(names[word]["name"])}</a>' for word in page.data["types"]))
@@ -960,7 +969,7 @@ def licence_line(licence) -> str:
     return "Licence: " + esc(next(iter(parts.values())) if same else ", ".join(f"{'documents' if what == 'docs' else what} {value}" for what, value in parts.items()))
 
 
-def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "", stage: tuple[str, str] = ("", "")) -> str:
+def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "", stage: tuple[str, str] = ("", ""), tabs: str = "") -> str:
     """The page of a robot or a component: its head with the picture and the ways to its maker, the facts, the text, and what to look at next.
     `kind` is the type or the folder whose outline stands there when there is no picture, `lead` stands in place of the summary, and
     `stage` is what site_pictures.stage gives for a page with a 3D model."""
@@ -975,6 +984,7 @@ def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind
         crumbs=crumbs(page, pages),
         title=title + end,
         summary=esc(lead or page.summary),
+        tabs=tabs,
         maker=f'<div class="maker">{f"<p>By {esc(by)}</p>" if by else ""}{f"<p>{ways}</p>" if ways else ""}</div>' if by or ways else "",
         links="".join(f"<p>{line}</p>" for line in links if line),
         picture=site_pictures.show(picture, kind, root_of(page), alt=page.title if site_pictures.find(picture) else "", first=True, main=True),
@@ -1584,8 +1594,20 @@ def jobs_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     )
 
 
+def job_tabs(page: Page) -> str:
+    """The row of links that holds the three pages of a job together."""
+    links = [
+        f'<a href="{relative(page.address, posixpath.join(page.folder, "index.html" if file == "README.md" else file[:-3] + ".html"))}"{" aria-current=\"page\"" if kind == page.data["type"] else ""}>{name}</a>'
+        for kind, (file, name) in JOB_PAGES.items()
+    ]
+    return f'<nav class="tabs" aria-label="The pages of this job">{"".join(links)}</nav>'
+
+
 def job_page(page: Page, body: str, pages: dict[str, Page]) -> str:
-    """A job of Build with AI: its picture and its short answer in the head, and the other jobs at the end."""
+    """A job of Build with AI: its picture and its short answer in the head, and the other jobs at the end. Its steps and its tests are pages
+    of text with the same row of links."""
+    if page.data["type"] != "ai-design":
+        return article(page, body, pages, under=f'<p class="lead">{esc(page.summary)}</p>{job_tabs(page)}')
     cards = [
         f'<li class="card">{job_picture(job, root_of(page))}<div class="say"><h3><a href="{relative(page.address, job.address)}">{esc(job_name(ROOT / job.path))}</a></h3>\n'
         f'<p class="about">{esc(job.data["answer"])}</p></div></li>'
@@ -1593,7 +1615,7 @@ def job_page(page: Page, body: str, pages: dict[str, Page]) -> str:
         if job is not page
     ]
     picture = picture_of(page)
-    return thing_page(page, body, pages, picture, "", "", [], [esc(page.summary)], site_pictures.credit_line(picture), row_of_cards("The other jobs", cards), "Is something wrong or missing?", lead=page.data["answer"])
+    return thing_page(page, body, pages, picture, "", "", [], [esc(page.summary)], site_pictures.credit_line(picture), row_of_cards("The other jobs", cards), "Is something wrong or missing?", lead=page.data["answer"], tabs=job_tabs(page))
 
 
 # ---- the AI toolbox ----
@@ -1611,13 +1633,20 @@ def tool_proof(tool: dict, page: Page, pages: dict[str, Page]) -> str:
     return f'<span class="whole"><span class="sure {PROOF_MARKS[proof]}"></span>{word}</span>'
 
 
+def tool_care(tool: dict) -> str:
+    """What to know before use, with a sign and a word, so that it is seen without colour too."""
+    care = tool["toolbox"].get("care")
+    sign = '<svg width="18" height="17" viewBox="0 0 18 17" aria-hidden="true"><path d="M9 1.5 17 15.5H1Z"/><path d="M9 6.5v4M9 12.6v.6"/></svg>'
+    return f'<span class="care">{sign}<b>Care:</b> {esc(care)}</span>' if care else ""
+
+
 def tool_card(tool: dict, page: Page, pages: dict[str, Page], in_sight: bool) -> str:
     row, version = tool["toolbox"], tried_version(tool)
     return (
         f'<li class="card" id="{tool["id"]}">{site_pictures.show(tool_key(tool), "mcp", root_of(page), first=in_sight)}'
         f'<div class="say"><h3>{outside(tool["url"], tool_name(tool))}</h3>\n'
         f'<p class="price"><b>{fixed_words("toolbox_prices")[row["price"]]["name"]}</b> {fixed_words("ai_kinds")[tool["kind"]]["name"]}</p>\n'
-        f'<p class="about">{esc(row["does"])}</p>\n'
+        f'<p class="about">{esc(row["does"])}</p>\n{tool_care(tool)}'
         f'<p class="proof">{tool_proof(tool, page, pages)}{f" with {esc(version)}" if version else ""}</p>\n'
         f'<p class="by"><span>{esc(tool["license"])}, looked at on <span class="whole">{tool["last_checked"]}</span></span></p></div></li>'
     )
@@ -1629,7 +1658,7 @@ def tool_row(tool: dict, page: Page, pages: dict[str, Page]) -> str:
     cells = [
         f'<span class="model">{picture}<span>{outside(tool["url"], name)}{small(tool["id"] if name != tool["id"] else "")}</span></span>',
         fixed_words("ai_kinds")[tool["kind"]]["name"],
-        esc(row["does"]),
+        esc(row["does"]) + tool_care(tool),
         esc(", ".join(fixed_words("toolbox_jobs")[job]["name"] for job in row["job"])),
         esc(", ".join(row["works_with"])),
         fixed_words("toolbox_prices")[row["price"]]["name"],
@@ -1952,8 +1981,10 @@ def found_page(page: Page, common: set[str]) -> Found:
     else:
         picture = found_picture(own, page.section[0]) if own else section_picture(page.section[0])
     about, title = textwrap.shorten(page.summary, ABOUT_FOUND, placeholder=" …"), page.title
-    if data.get("type") == "ai-design":  # its name in the bar, so that "pcb" finds the job before the tools with pcb in their name
-        words, title = [page.title, *words], job_name(ROOT / page.path)
+    if data.get("type") in JOB_PAGES:  # its name in the bar, so that "pcb" finds the job before the tools with pcb in their name
+        file, name = JOB_PAGES[data["type"]]
+        words = [page.title, *words]
+        title = job_name(ROOT / page.folder / "README.md") + ("" if file == "README.md" else f": {name}")
     return Found(page.address, title, page.section[1] or "Start", about, " ".join(dict.fromkeys(words)), picture, number)
 
 
@@ -2018,12 +2049,25 @@ REDIRECT = string.Template("""<!doctype html>
 """)
 
 
+def moved_headings(page: Page) -> dict[str, str]:
+    """The headings that left this page, each with its new place, from the lines of tools/moved.yaml that have a #."""
+    lines = {old.partition("#")[2]: new for old, new in load_yaml(ROOT / "tools" / "moved.yaml").items() if old.startswith(f"{page.address}#")}
+    return {anchor: relative(page.address, new) for anchor, new in lines.items()}
+
+
 def write_redirects(pages: dict[str, Page]) -> list[str]:
     """At each old address in tools/moved.yaml, a page that leads to the new one, and a note beside it at the old address of the
     Markdown, because a plain file cannot redirect. Returns what is wrong with the map."""
     by_address = {page.address: page for page in pages.values()}
     wrong = []
     for old, new in load_yaml(ROOT / "tools" / "moved.yaml").items():
+        if "#" in old:  # a heading: site.js leads to its new place
+            (left, anchor), (goal, place) = old.split("#"), new.split("#")
+            if goal not in by_address or place not in ids_of(goal):
+                wrong.append(f"tools/moved.yaml: {old} leads to {new}, which is no heading")
+            elif left not in by_address or anchor in ids_of(left):
+                wrong.append(f"tools/moved.yaml: {old} still stands there, or its page does not")
+            continue
         page = by_address.get(new)
         old_markdown = re.sub(r"index\.html$", "README.html", old).removesuffix(".html") + ".md"
         if not page:
@@ -2037,10 +2081,14 @@ def write_redirects(pages: dict[str, Page]) -> list[str]:
     return wrong
 
 
+def ids_of(address: str) -> set[str]:
+    return set(re.findall(r'\sid="([^"]+)"', read_text(SITE / address)))
+
+
 def broken_links() -> list[str]:
     """Every link of the built site that leads to no file or to no heading."""
     built = {path.relative_to(SITE).as_posix(): read_text(path) for path in SITE.rglob("*.html")}
-    ids = {name: set(re.findall(r'\sid="([^"]+)"', text)) for name, text in built.items()}
+    ids = {name: ids_of(name) for name in built}
     broken = []
     for name, text in built.items():
         links = re.findall(r'(?:href|src)="([^"]*)"', text)
@@ -2095,7 +2143,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
                 main = component_page(page, body, pages)
             elif page.data.get("type") == "guide":
                 main = guide_page(page, body, pages)
-            elif page.data.get("type") == "ai-design":
+            elif page.data.get("type") in JOB_PAGES:
                 main = job_page(page, body, pages)
             elif page.is_skill:
                 main = skill_page(page, body, pages)

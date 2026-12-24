@@ -52,9 +52,10 @@ The block `toolbox` makes an entry's row in [the AI toolbox](../wiki/build-with-
 | `job` | one or more words from `toolbox_jobs` in [tools/words.yaml](../tools/words.yaml), the main one first |
 | `does` | what it does, in our own words, 60 to 140 letters |
 | `works_with` | the programs and agents it works with, as readers write them |
-| `price` | `free`, `free-paid-parts` or `paid`: of the tool alone, without the AI agent |
+| `price` | `free`, `free-paid-parts`, `paid` or `not-stated`: of the tool alone, without the AI agent |
 | `proof` | `measured`, `made` or `checked` only for what was tried here and stands in a skill that `used_in` names. All else is `claimed` |
 | `name` | only when readers know it by another name than its `id` |
+| `care` | only for a tool that can move real hardware, write to a chip, put voltage on a board, or train on your design on its free plan: what a builder must know before use, at most 90 letters, from `notes`. It shows on its card and in its row |
 
 **The picture comes with the row:** `pictures/programs/<id>.webp`, one still picture of the program at work from its own repository or
 documents, otherwise its logo, otherwise `how: none` with the reason in [credits.yaml](../pictures/credits.yaml). No people, no private

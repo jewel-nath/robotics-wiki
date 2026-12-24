@@ -1,4 +1,36 @@
 # Old web path: new web path, for every page that moved on 2026-12-24. The website's redirects are made from it.
+# A line with a # is a heading that went to another page, while its old page still stands: site.js leads there.
+wiki/build-with-ai/2d-drawing/index.html#what-tests-show: wiki/build-with-ai/2d-drawing/tests.html#drawings-and-cut-files
+wiki/build-with-ai/2d-drawing/index.html#drawings-and-cut-files: wiki/build-with-ai/2d-drawing/tests.html#drawings-and-cut-files
+wiki/build-with-ai/2d-drawing/index.html#reading-drawings: wiki/build-with-ai/2d-drawing/tests.html#reading-drawings
+wiki/build-with-ai/2d-drawing/index.html#what-they-agree-on: wiki/build-with-ai/2d-drawing/tests.html#what-they-agree-on
+wiki/build-with-ai/2d-drawing/index.html#step-by-step: wiki/build-with-ai/2d-drawing/steps.html#a-part-drawing
+wiki/build-with-ai/2d-drawing/index.html#a-part-drawing: wiki/build-with-ai/2d-drawing/steps.html#a-part-drawing
+wiki/build-with-ai/2d-drawing/index.html#a-cut-file: wiki/build-with-ai/2d-drawing/steps.html#a-cut-file
+wiki/build-with-ai/2d-drawing/index.html#a-diagram: wiki/build-with-ai/2d-drawing/steps.html#a-diagram
+wiki/build-with-ai/2d-drawing/index.html#faults-to-look-for: wiki/build-with-ai/2d-drawing/steps.html#faults-to-look-for
+wiki/build-with-ai/3d-cad/index.html#what-tests-show: wiki/build-with-ai/3d-cad/tests.html#parts-made-with-ai
+wiki/build-with-ai/3d-cad/index.html#parts-made-with-ai: wiki/build-with-ai/3d-cad/tests.html#parts-made-with-ai
+wiki/build-with-ai/3d-cad/index.html#benchmarks: wiki/build-with-ai/3d-cad/tests.html#benchmarks
+wiki/build-with-ai/3d-cad/index.html#what-they-agree-on: wiki/build-with-ai/3d-cad/tests.html#what-they-agree-on
+wiki/build-with-ai/3d-cad/index.html#step-by-step: wiki/build-with-ai/3d-cad/steps.html#seven-steps
+wiki/build-with-ai/3d-cad/index.html#faults-to-look-for: wiki/build-with-ai/3d-cad/steps.html#faults-to-look-for
+wiki/build-with-ai/pcb-design/index.html#tool-calls-or-scripts: wiki/build-with-ai/pcb-design/steps.html#tool-calls-or-scripts
+wiki/build-with-ai/pcb-design/index.html#what-tests-show: wiki/build-with-ai/pcb-design/tests.html#boards-made-with-ai
+wiki/build-with-ai/pcb-design/index.html#boards-made-with-ai: wiki/build-with-ai/pcb-design/tests.html#boards-made-with-ai
+wiki/build-with-ai/pcb-design/index.html#benchmarks: wiki/build-with-ai/pcb-design/tests.html#benchmarks
+wiki/build-with-ai/pcb-design/index.html#what-they-agree-on: wiki/build-with-ai/pcb-design/tests.html#what-they-agree-on
+wiki/build-with-ai/pcb-design/index.html#step-by-step: wiki/build-with-ai/pcb-design/steps.html#the-circuit
+wiki/build-with-ai/pcb-design/index.html#faults-to-look-for: wiki/build-with-ai/pcb-design/steps.html#faults-to-look-for
+wiki/build-with-ai/pcb-design/index.html#using-an-autorouter: wiki/build-with-ai/pcb-design/steps.html#using-an-autorouter
+wiki/build-with-ai/simulation/index.html#what-tests-show: wiki/build-with-ai/simulation/tests.html#compared-with-the-real-thing
+wiki/build-with-ai/simulation/index.html#compared-with-the-real-thing: wiki/build-with-ai/simulation/tests.html#compared-with-the-real-thing
+wiki/build-with-ai/simulation/index.html#simulations-that-proved-less-than-they-seem: wiki/build-with-ai/simulation/tests.html#simulations-that-proved-less-than-they-seem
+wiki/build-with-ai/simulation/index.html#benchmarks: wiki/build-with-ai/simulation/tests.html#benchmarks
+wiki/build-with-ai/simulation/index.html#what-they-agree-on: wiki/build-with-ai/simulation/tests.html#what-they-agree-on
+wiki/build-with-ai/simulation/index.html#step-by-step: wiki/build-with-ai/simulation/steps.html#nine-steps
+wiki/build-with-ai/simulation/index.html#masses-in-published-robot-models: wiki/build-with-ai/simulation/tests.html#masses-in-published-robot-models
+wiki/build-with-ai/simulation/index.html#faults-to-look-for: wiki/build-with-ai/simulation/steps.html#faults-to-look-for
 wiki/design-with-ai/2d-drawings.html: wiki/build-with-ai/2d-drawing/index.html
 wiki/design-with-ai/3d-models.html: wiki/build-with-ai/3d-cad/index.html
 wiki/design-with-ai/index.html: wiki/build-with-ai/index.html

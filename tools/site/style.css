@@ -194,6 +194,13 @@ kbd { padding: 1px 7px; border-radius: 5px; background: var(--tint); font: 500 .
 .lead { max-width: 720px; margin-top: 16px; font-size: 1.18rem; line-height: 1.52; }
 .lead + .lead { margin-top: 10px; }
 
+/* The three pages of a job of Build with AI, as one row: the look of the filters over a list */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
+.tabs a { display: grid; place-items: center; min-height: 46px; padding: 0 16px; border-radius: 9px; background: rgb(255 255 255 / .6); font-size: .97rem; font-weight: 540; text-decoration: none; }
+.tabs a:hover { background: var(--page); color: inherit; }
+.tabs [aria-current], .tabs [aria-current]:hover { background: var(--ink); color: var(--page); }
+@media (max-width: 47.5em) { .tabs a { padding-inline: 13px; } }
+
 /* ---- the head of a robot's or a component's page: its picture stands on the wall itself ---- */
 
 .thing > .top { display: grid; grid-template-columns: minmax(330px, 1fr) minmax(0, 1.25fr); gap: 20px 40px; align-items: center; padding-block: 26px 24px; background: radial-gradient(60% 90% at 74% 20%, var(--page), transparent 75%), linear-gradient(var(--lit), var(--wall) 70%, var(--floor)); }
@@ -469,7 +476,8 @@ footer svg { flex: none; }
 @media (forced-colors: active) {
   .bar nav a { border-top-color: Canvas; }
   .bar nav a:not([aria-current], [aria-expanded="true"], :hover) { border-bottom-color: Canvas; }
-  .do, .menu, .types button, .views button, .jump a, .code button { border: 1px solid ButtonText; }
+  .do, .menu, .types button, .views button, .jump a, .tabs a, .code button { border: 1px solid ButtonText; }
+  html .tabs [aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   html :is(:is(.types, .views) [aria-pressed="true"], .shell [aria-selected="true"], .results [aria-selected="true"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   html .types [aria-pressed="true"] b, .results [aria-selected="true"] * { color: inherit; }
   :is(.money, .budget input, .joints input)::-webkit-slider-runnable-track { forced-color-adjust: none; background: ButtonText; }
@@ -489,7 +497,7 @@ footer svg { flex: none; }
   @page { margin: 16mm; }
   body, .lead, .top *, .text *, .facts * { color: #000 !important; }
   body { font-size: 10.5pt; }
-  .skip, .bar, .alike, .ask-us, footer, .show canvas, .joints, .how, .contents, .code button, .filters, .pick, .tray, .source { display: none !important; }
+  .skip, .bar, .alike, .ask-us, footer, .show canvas, .joints, .how, .contents, .tabs, .code button, .filters, .pick, .tray, .source { display: none !important; }
   .top, .read, .facts { padding-inline: 0; }
   .top, .thing > .top { padding-top: 0; background: none; }
   .live .shot img { visibility: visible; opacity: 1; }

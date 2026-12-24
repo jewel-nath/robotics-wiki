@@ -87,4 +87,5 @@ Every script but the last has a `--self-test`; run them after changing one or af
 
 - [pcb-freeze-gate](../pcb-freeze-gate/SKILL.md), [pcb-esp32-board](../pcb-esp32-board/SKILL.md), [pcb-design-review](../pcb-design-review/SKILL.md),
   [pcb-kicad-mcp](../pcb-kicad-mcp/SKILL.md), [pcb-datasheets](../pcb-datasheets/SKILL.md)
-- [Make a circuit board with AI](../../wiki/build-with-ai/pcb-design/README.md)
+- [Make a circuit board with AI](../../wiki/build-with-ai/pcb-design/README.md), and the
+  [faults that pass DRC](../../wiki/build-with-ai/pcb-design/steps.md#faults-to-look-for)

@@ -275,15 +275,6 @@
     drawWindow();
   });
 
-  // The picture of the card grows into the one on the robot's page, once style.css asks for `@view-transition` and that page names its picture.
-  addEventListener("pageswap", ({ viewTransition, activation }) => {
-    const card = viewTransition && byId.get(activation.entry?.url?.match(/([\w-]+)\.html/)?.[1])?.card;
-    const picture = card?.querySelector(".shot > *");
-    if (!picture) return;
-    picture.style.viewTransitionName = "shot";
-    viewTransition.finished.finally(() => (picture.style.viewTransitionName = ""));
-  });
-
   for (const id of history.state?.picked ?? []) if (byId.has(id)) picked.add(id);
   read();
   draw();

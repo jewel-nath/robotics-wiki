@@ -10,7 +10,7 @@ openness: software-only
 maker: UFACTORY
 year: 2018
 license: {hardware: , software: BSD-3-Clause, docs: }
-links: {repo: "https://github.com/xArm-Developer/xarm_ros2", docs: "https://docs.xarm.ufactory.cc", cad: , paper: , site: "https://www.ufactory.cc"}
+links: {repo: "https://github.com/xArm-Developer/xarm_ros2", docs: "https://docs.xarm.ufactory.cc", cad: , paper: , site: "https://www.ufactory.cc", shop: "https://www.robotshop.com/products/xarm-6-dof-robotic-arm"}
 specs: {arms: 1, dof: 6, payload_kg: 5, reach_mm: 700, mass_kg: 12.5, size_mm: , speed_mps: 1, runtime_h: }
 stack: {actuators: "6 joint drives; motor and reducer types not published", mcu: , compute: "AC or DC control box; host PC over Ethernet", sensors: ["joint position sensing", "optional 6-axis force/torque sensor at the wrist"], sim_models: ["URDF/Xacro and Gazebo (xarm_ros2 xarm_description: xArm5, xArm6, xArm7, Lite 6, 850)", "MJCF (MuJoCo Menagerie: ufactory_xarm7, ufactory_lite6)", "URDF and MJCF (robot_descriptions: xarm6, xarm7)"], ros2: official}
 cost: {type: retail, usd: 9175.86, as_of: 2026-11-18, source: "https://www.robotshop.com/products/xarm-6-dof-robotic-arm"}

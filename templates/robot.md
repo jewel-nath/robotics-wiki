@@ -11,7 +11,7 @@ openness:          # full | partial | software-only | closed-reference
 maker:
 year:
 license: {hardware: , software: , docs: }
-links: {repo: , docs: , cad: , paper: , site: }
+links: {repo: , docs: , cad: , paper: , site: , shop: }
 specs: {arms: , dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: , mcu: , compute: , sensors: [], sim_models: [], ros2: }
 cost: {type: , usd: , as_of: , source: }   # type: bom | kit | retail

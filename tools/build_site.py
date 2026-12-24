@@ -22,12 +22,14 @@ import hashlib
 import html
 import http.server
 import json
+import math
 import posixpath
 import re
 import shutil
 import string
 import sys
 import textwrap
+import urllib.parse
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -68,6 +70,7 @@ EVIDENCE = {
 }
 OPENNESS = {"full": "Fully open", "partial": "Partly open", "software-only": "Only the software", "closed-reference": "Closed"}
 SYSTEMS = {"linux": "Linux", "windows": "Windows", "macos": "macOS"}
+LONG_TITLE = 24  # letters; a longer name of a robot is set smaller
 SHORT_FACT = 44  # letters that fit on two lines of the strip
 MOVES = {
     "differential": "two driven wheels",
@@ -80,6 +83,7 @@ MOVES = {
     "legs": "legs",
     "flying": "rotors",
 }
+LINK_NAMES = {"repo": "code", "docs": "documents", "cad": "CAD", "paper": "paper", "site": "site"}
 NUMBER = {1: "one", 2: "two"}
 PRICE_STEPS = 200  # of the slider over the list of robots; the last one is "any price"
 # the words of `?category=` before the robots had types: old addresses of the list still work
@@ -409,9 +413,13 @@ def arms_words(arms) -> str:
     return "" if is_empty(arms) else f"{NUMBER.get(arms, arms)} arm{'s' if arms != 1 else ''}"
 
 
+def licence_parts(licence) -> dict[str, str]:
+    return {what: str(value) for what, value in licence.items() if not is_empty(value)} if isinstance(licence, dict) else {"": str(licence or "")}
+
+
 def licence_fact(licence) -> str:
     """The licence in a few letters. A long one opens to its full text."""
-    parts = {what: str(value) for what, value in licence.items() if not is_empty(value)} if isinstance(licence, dict) else {"": str(licence or "")}
+    parts = licence_parts(licence)
     values = list(dict.fromkeys(parts.values()))
     full = values[0] if len(values) == 1 else ", ".join(f"{what} {value}" for what, value in parts.items())
     if len(full) <= SHORT_FACT:
@@ -475,13 +483,21 @@ def tool_facts(data: dict) -> list[tuple[str, str]]:
     ]
 
 
+def address_of(data: dict, *keys: str) -> str:
+    """The first of these links that a page has."""
+    return next((str(link) for key in keys if str(link := dig(data, "links", key) or "").startswith("http")), "")
+
+
+def links_of(data: dict, names: dict[str, str]) -> list[str]:
+    # without noreferrer: a maker may see that a visitor comes from here
+    return [f'<a href="{esc(link)}" rel="noopener">{name}</a>' for key, name in names.items() if (link := address_of(data, key))]
+
+
 def facts(page: Page) -> str:
     """The header of a page as one strip that a person can read. What is empty stays out."""
     data, rows = page.data, []
     kind = data.get("type")
-    if kind == "robot":
-        rows += robot_facts(data)
-    elif kind == "part":
+    if kind == "part":
         rows += part_facts(page)
     elif kind == "tool":
         rows += tool_facts(data)
@@ -491,13 +507,12 @@ def facts(page: Page) -> str:
         rows.append(("Compares", counted(data["ways"], "way")))
     elif kind == "application":
         rows += [(name, str(dig(data, "counts", key) or "")) for name, key in (("Products", "products"), ("Open projects", "projects"), ("Ideas", "ideas"))]
-    rows.append(("Licence", licence_fact(data.get("license"))))
+    if kind == "robot":  # its licence and links stand in the head of its page
+        rows += robot_facts(data)
+    else:
+        rows += [("Licence", licence_fact(data.get("license"))), ("Links", ", ".join(links_of(data, LINK_NAMES)))]
     weights = str(data.get("weights_license") or "")
     rows.append(("Weights", opening(textwrap.shorten(weights, SHORT_FACT, placeholder=" …"), weights) if len(weights) > SHORT_FACT else esc(weights)))
-    links = data.get("links") if isinstance(data.get("links"), dict) else {}
-    names = {"repo": "code", "docs": "documents", "cad": "CAD", "paper": "paper", "site": "site"}
-    found = [f'<a href="{esc(links[key])}">{name}</a>' for key, name in names.items() if str(links.get(key) or "").startswith("http")]
-    rows.append(("Links", ", ".join(found)))
     evidence = data.get("evidence") or dig(data, "metadata", "evidence")
     if evidence in EVIDENCE:
         name, meaning = EVIDENCE[evidence]
@@ -640,8 +655,11 @@ def link_image(page: Page, versions: dict[str, str]) -> dict[str, str]:
     return {"image": f"{SITE_URL}pictures/links/{name}.jpg?{version}", "shows": esc(page.title if picture else "Open robots of the wiki side by side, at one scale")}
 
 
-def structured_data(page: Page) -> str:
-    data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": page.title, "description": page.summary, "url": SITE_URL + page.address}
+def structured_data(page: Page, image: str) -> str:
+    data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": page.title, "description": page.summary, "url": SITE_URL + page.address, "image": image}
+    if page.data.get("type") == "robot":
+        about = {"@type": "ProductModel", "name": page.title, "manufacturer": page.data.get("maker")}
+        data["about"] = {key: value for key, value in about.items() if value}
     if page.checked:
         data["dateModified"] = page.checked
     data |= {"license": "https://www.apache.org/licenses/LICENSE-2.0", "isPartOf": {"@type": "WebSite", "name": "Robotics Wiki", "url": SITE_URL}}
@@ -651,19 +669,20 @@ def structured_data(page: Page) -> str:
 def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str, str], title: str) -> str:
     root = relative(page.address, "index.html").removesuffix("index.html")
     copy = esc(posixpath.basename(page.path))
+    chat = link_image(page, versions)
     in_wiki = page.path in pages  # all but the page for a wrong address, which has no file to correct or to read
     return template("page.html").substitute(
         title=esc(title),
         description=esc(textwrap.shorten(page.summary, 300, placeholder=" …")),
         address=SITE_URL + page.address.removesuffix("index.html"),
         alternate=f'<link rel="alternate" type="text/markdown" href="{copy}" title="This page as Markdown">' if in_wiki else "",
-        **link_image(page, versions),
+        **chat,
         root=root,
         font=versions[FONT],
         style=versions["style.css"],
         script=versions["site.js"],
         panel=versions["panel.html"],
-        data=structured_data(page),
+        data=structured_data(page, chat["image"]),
         navigation="".join(section_links(page, pages, only_bar=True)),
         sections="".join(section_links(page, pages, only_bar=False)),
         main=main,
@@ -681,6 +700,9 @@ def crumbs(page: Page, pages: dict[str, Page]) -> str:
         above = pages.get(posixpath.join(section, *steps[:depth], "README.md"))
         if above and above is not page:
             links.append(f'<a href="{relative(page.address, above.address)}">{esc(above.title if depth else name)}</a>')
+    if page.data.get("type") == "robot":
+        names = fixed_words("robot_types")
+        links.append(", ".join(f'<a href="index.html?type={word}">{esc(names[word]["name"])}</a>' for word in page.data["types"]))
     return f'<nav class="crumb" aria-label="Path">{" / ".join(links)}</nav>' if links else ""
 
 
@@ -733,7 +755,8 @@ def robot_name(robot: Page) -> str:
     return short_name(ROOT / robot.path, robot.data)
 
 
-def robot_card(robot: Page, root: str, in_sight: bool) -> str:
+def robot_card(robot: Page, root: str, in_sight: bool = False, in_list: bool = True) -> str:
+    """A robot in the list, or, without the box to compare, on the page of another robot."""
     cost = dict(robot.data.get("cost") or {})
     if not is_empty(cost.get("usd")):
         cost["usd"] = round(cost["usd"])  # the page of the robot has the cents
@@ -741,12 +764,12 @@ def robot_card(robot: Page, root: str, in_sight: bool) -> str:
     slug, name = page_slug(ROOT / robot.path), esc(robot_name(robot))
     picture = site_pictures.show(f"robots/{slug}", robot.data["types"][0], root, first=in_sight)
     maker = esc(in_short(str(robot.data.get("maker") or "")))
+    pick = f'\n<label class="pick"><input type="checkbox" value="{slug}" aria-label="Compare {name}">Compare</label>' if in_list else ""
     return (
-        f'<li class="card" id="{slug}">{picture}<div class="say"><h3><a href="{slug}.html">{name}</a></h3>\n'
+        f'<li class="card"{f' id="{slug}"' if in_list else ""}>{picture}<div class="say"><h3><a href="{slug}.html">{name}</a></h3>\n'
         f'<p class="price">{f"<b>{esc(price)}</b> {esc(kind)}" if price else "no public price"}</p>\n'
         f'<p class="about">{esc(in_short(robot.summary))}</p>\n'
-        f'<p class="by"><span>{maker}</span> {maker_link(robot)}</p></div>\n'
-        f'<label class="pick"><input type="checkbox" value="{slug}" aria-label="Compare {name}">Compare</label></li>'
+        f'<p class="by"><span>{maker}</span> {maker_link(robot)}</p></div>{pick}</li>'
     )
 
 
@@ -819,6 +842,76 @@ def robots_page(page: Page, body: str, pages: dict[str, Page], version: str) -> 
         data=embedded(entries),
         root=root,
         script=version,
+    )
+
+
+def neighbours(robot: Page, pages: dict[str, Page]) -> list[Page]:
+    """Four robots to look at next: those of the same main type first, then those that share a type, then the rest. Among them the nearest
+    price comes first, by ratio, so that $100 is as near to $50 as to $200. Without a price it is the most similar in openness and difficulty."""
+    types, usd = robot.data["types"], dig(robot.data, "cost", "usd")
+    levels = list(OPENNESS)
+
+    def apart(one, other) -> float:
+        return (one != other) * 9 if is_empty(one) or is_empty(other) else abs(one - other)
+
+    def distance(other: Page) -> tuple:
+        theirs = other.data["types"]
+        kind = 0 if theirs[0] == types[0] else 1 if set(theirs) & set(types) else 2
+        alike = (
+            apart(levels.index(robot.data["openness"]), levels.index(other.data["openness"])),
+            apart(dig(robot.data, "build", "difficulty"), dig(other.data, "build", "difficulty")),
+        )
+        price = dig(other.data, "cost", "usd")
+        cost = 0 if is_empty(usd) else math.inf if is_empty(price) else abs(math.log(price / usd))
+        return kind, cost, *alike, not picture_of(other), robot_name(other).lower()
+
+    return sorted((other for other in robot_pages(pages) if other is not robot), key=distance)[:4]
+
+
+def new_issue(robot: Page) -> str:
+    """The address that opens an issue on GitHub with its title and the page filled in."""
+    words = f"Page: {SITE_URL}{robot.address}\n\nWhat is wrong or missing, with a link where we can read it:\n\n\nA picture we may show, and whose it is:\n"
+    return f"{REPO_URL}/issues/new?" + urllib.parse.urlencode({"title": f"{robot_name(robot)}: picture or correction", "body": words}, quote_via=urllib.parse.quote)
+
+
+def licence_line(licence) -> str:
+    parts = licence_parts(licence)
+    if not any(parts.values()):
+        return ""
+    same = len(parts) == len(licence) and len(set(parts.values())) == 1
+    return "Licence: " + esc(next(iter(parts.values())) if same else ", ".join(f"{'documents' if what == 'docs' else what} {value}" for what, value in parts.items()))
+
+
+def robot_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """A robot's page: its head with the picture and the ways to its maker, the facts, the text, and four robots to look at next."""
+    data, slug = page.data, page_slug(ROOT / page.path)
+    root = relative(page.address, "index.html").removesuffix("index.html")
+    title, end, text = body.partition("</h1>")
+    by = ", ".join(str(value) for value in (data.get("maker"), data.get("year")) if not is_empty(value))
+    shop, maker = address_of(data, "shop"), address_of(data, "site", "repo")
+    buttons = [(maker, "Visit the maker", "do"), (shop, "Where to buy", "do light")] if maker != shop else [(shop, "Buy from the maker", "do")]
+    ways = "".join(f'<a class="{look}" href="{esc(address)}" rel="noopener">{words}</a>' for address, words, look in buttons if address)
+    links = ", ".join(links_of(data, {key: name[0].upper() + name[1:] for key, name in LINK_NAMES.items() if key != "site"}))
+    picture = f"robots/{slug}"
+    credit = site_pictures.credit_line(picture, "type")
+    if not site_pictures.find(picture):
+        credit += f'. <a href="{esc(new_issue(page))}" rel="noopener">Send one</a>'
+    beside = contents(page)
+    return template("robot.html").substitute(
+        long=" long" if len(page.headings[0][2]) > LONG_TITLE else "",
+        crumbs=crumbs(page, pages),
+        title=title + end,
+        summary=esc(page.summary),
+        maker=f'<div class="maker">{f"<p>By {esc(by)}</p>" if by else ""}{f"<p>{ways}</p>" if ways else ""}</div>' if by or ways else "",
+        links="".join(f"<p>{line}</p>" for line in (links, licence_line(data.get("license"))) if line),
+        picture=site_pictures.show(picture, data["types"][0], root, alt=page.title if site_pictures.find(picture) else "", first=True, main=True),
+        credit=credit,
+        facts=facts(page),
+        wide="" if beside else " wide",
+        contents=beside,
+        text=text,
+        cards="\n".join(robot_card(other, root, in_list=False) for other in neighbours(page, pages)),
+        issue=esc(new_issue(page)),
     )
 
 
@@ -968,6 +1061,8 @@ def build() -> tuple[dict[str, Page], list[str]]:
             body = render(md, page, pages)
             if page.path == "wiki/robots/README.md":
                 main = robots_page(page, body, pages, versions["robots.js"])
+            elif page.data.get("type") == "robot":
+                main = robot_page(page, body, pages)
             else:
                 main = article(page, with_groups(body, groups(page.folder, pages)) if page.is_list else body, pages)
             text = whole_page(page, main, pages, versions, f"{page.title} | Robotics Wiki")

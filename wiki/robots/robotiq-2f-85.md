@@ -10,7 +10,7 @@ openness: software-only
 maker: Robotiq
 year: 2012
 license: {hardware: , software: BSD-3-Clause, docs: }
-links: {repo: "https://github.com/robotiq/robotiq-ros", docs: "https://github.com/robotiq/robotiq-sdk/tree/main/grippers", cad: "https://blog.robotiq.com/hubfs/support-files/2F85_Opened_20190924-Sep-06-2024-02-25-46-4707-PM.step", paper: , site: "https://robotiq.com/products/adaptive-grippers"}
+links: {repo: "https://github.com/robotiq/robotiq-ros", docs: "https://github.com/robotiq/robotiq-sdk/tree/main/grippers", cad: "https://blog.robotiq.com/hubfs/support-files/2F85_Opened_20190924-Sep-06-2024-02-25-46-4707-PM.step", paper: , site: "https://robotiq.com/products/adaptive-grippers", shop: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85"}
 specs: {dof: 1, payload_kg: 5, reach_mm: , mass_kg: 0.9, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "one electric drive; both fingers coupled through linkages", mcu: "built-in gripper controller, Modbus RTU over RS-485", compute: "host PC or robot controller", sensors: ["finger position", "motor current", "object-detection status", "optional TSF-85 tactile fingertips"], sim_models: ["URDF/Xacro (robotiq/robotiq-ros robotiq_description, 2F-85 and 2F-140)", "MJCF (MuJoCo Menagerie, robotiq_2f85)", "MJCF (MuJoCo Menagerie, robotiq_2f85_v4)", "USD (robotiq/isaacsim_assets, PhysX and Newton variants)", "MJCF (robosuite Robotiq85Gripper and Robotiq140Gripper)"], ros2: official}
 cost: {type: retail, usd: 9271.41, as_of: 2026-11-18, source: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85"}

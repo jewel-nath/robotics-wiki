@@ -48,7 +48,7 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `drive` | list of `differential`, `skid-steer`, `omni`, `mecanum`, `swerve`, `ackermann`, `tracks`, `legs`, `flying`; empty when it stands still or nobody says how it moves. The Atlas's table "By how they move" is made from it |
 | `maker`, `year` | who made it, first public year |
 | `license` | `{hardware, software, docs}`, SPDX ids where they exist |
-| `links` | `{repo, docs, cad, paper, site}` |
+| `links` | `{repo, docs, cad, paper, site, shop}`; `shop` is the maker's own shop, or a shop that sells this robot or its kit |
 | `specs` | `{arms, dof, payload_kg, reach_mm, mass_kg, size_mm, speed_mps, runtime_h}`; `arms` is empty when it has none |
 | `stack` | `{actuators, mcu, compute, sensors, sim_models, ros2}`; part slugs where pages exist |
 | `cost` | `{type: bom \| kit \| retail, usd, as_of, source}` |

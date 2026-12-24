@@ -81,35 +81,42 @@ def outlines() -> dict[str, str]:
     return {name: f'<svg class="outline" viewBox="{box}" aria-hidden="true">{shape}</svg>' for name, box, shape in shapes}
 
 
-def show(key: str, kind: str, root: str, alt: str = "", small: bool = False, first: bool = False, credit: bool = False) -> str:
+def show(key: str, kind: str, root: str, alt: str = "", small: bool = False, first: bool = False, main: bool = False) -> str:
     """The HTML of a picture on its tile.
 
     key     its name in credits.yaml, for example robots/so-101 or components/pololu-drv8833
-    kind    the robot type or the component folder whose outline stands there when there is no picture
+    kind    the robot type or the component folder whose outline stands there when there is no picture: for a type the silhouette of the
+            robot that stands for it, or else the shape in outlines.svg
     root    the way from the page to the top of the site
     alt     what the picture shows; empty where the name stands beside it
     small   the copy of 240 px, for tiles, tables and the search
     first   the picture is in sight when the page opens, so it is not loaded late
-    credit  add the line that says whose picture it is
+    main    the page's largest picture, which the browser fetches before the others
     """
-    picture = find(key)
+    own = find(key)
+    picture = own or silhouette(kind)
     if picture:
         scale = min(1, SMALL / max(picture.width, picture.height)) if small else 1
         address = f"{root}pictures/{'small/' if small else ''}{picture.key}.webp?{picture.version}"
-        white = ' class="on-white"' if picture.on_white else ""
-        late = "" if first else ' loading="lazy"'
-        shown = f'<img{white} src="{address}" width="{round(picture.width * scale)}" height="{round(picture.height * scale)}" alt="{html.escape(alt)}"{late}>'
+        look = ' class="outline"' if not own else ' class="on-white"' if picture.on_white else ""
+        when = ' fetchpriority="high"' if main else "" if first else ' loading="lazy"'
+        shown = f'<img{look} src="{address}" width="{round(picture.width * scale)}" height="{round(picture.height * scale)}" alt="{html.escape(alt)}"{when}>'
     else:
         shown = outlines().get(kind, "")
-    tile = f'<span class="shot">{shown}</span>'
-    return f'<figure class="picture">{tile}<figcaption>{credit_line(key)}</figcaption></figure>' if credit else tile
+    return f'<span class="shot">{shown}</span>'
 
 
-def credit_line(key: str) -> str:
-    """Whose picture it is, with a link to where it is from."""
+def silhouette(kind: str) -> Picture | None:
+    """The picture of the robot that stands for a type, of which style.css shows only the shape. Only a see-through picture has one."""
+    picture = find(stands_for("robot_types", kind))
+    return picture if picture and picture.see_through else None
+
+
+def credit_line(key: str, kind: str = "kind") -> str:
+    """Whose picture it is, with a link to where it is from. `kind` is what a page calls the group whose outline stands there instead."""
     picture = find(key)
     if not picture:
-        return "No picture yet: this outline shows its kind"
+        return f"No picture yet: this outline shows its {kind}"
     entry = picture_credits().get(picture.key) or {}
 
     def link(text: str) -> str:

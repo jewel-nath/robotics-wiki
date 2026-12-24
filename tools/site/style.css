@@ -1,5 +1,5 @@
 /* A bright photo studio: the robots bring the colour, the page around them is quiet, and orange marks what can be pressed or moved.
-   The parts: font and colours, start, type, bar, pictures, panel, search, head, facts, reading, sources, tables, code, the list of robots, front page, foot, motion, print. */
+   The parts: font and colours, start, type, bar, pictures, panel, search, head, a robot's head, facts, reading, sources, tables, code, the list of robots, front page, foot, motion, print. */
 
 /* ---- font and colours ---- */
 
@@ -89,7 +89,9 @@ p, li { text-wrap: pretty; }
 .shot { display: grid; place-items: center; width: 100%; aspect-ratio: 1.18; border-radius: var(--round); background: linear-gradient(var(--lit), var(--wall) 62%, var(--floor)); overflow: hidden; isolation: isolate; }
 .shot img { width: 88%; height: auto; }
 .shot .on-white { width: 76%; mix-blend-mode: multiply; } /* the white takes the colour of the tile */
-.outline { width: 72%; fill: var(--ink); opacity: .16; }
+.outline { opacity: .13; }
+img.outline { filter: brightness(0); } /* only the shape of the robot that stands for the type */
+svg.outline { width: 72%; fill: var(--ink); }
 .outline .l { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---- panel: what is inside a section, from panel.html ---- */
@@ -156,6 +158,26 @@ p, li { text-wrap: pretty; }
 .crumb { margin-bottom: 14px; color: var(--muted); font-size: .97rem; }
 .lead { max-width: 720px; margin-top: 16px; font-size: 1.18rem; line-height: 1.52; }
 .lead + .lead { margin-top: 10px; }
+
+/* ---- the head of a robot's page: its picture stands on the wall itself ---- */
+
+.robot > .top { display: grid; grid-template-columns: minmax(330px, 1fr) minmax(0, 1.25fr); gap: 20px 40px; align-items: center; padding-block: 26px 24px; background: radial-gradient(60% 90% at 74% 20%, var(--page), transparent 75%), linear-gradient(var(--lit), var(--wall) 70%, var(--floor)); }
+.who { min-width: 0; }
+.long h1 { font-size: clamp(1.9rem, 3.3vw, 3rem); }
+.maker { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 20px; }
+.maker p + p, .maker p:only-child:has(a) { display: flex; flex-wrap: wrap; gap: 10px; }
+.maker, .ways, figcaption { color: var(--muted); }
+.ways { margin-top: 18px; font-size: .97rem; }
+.ways p + p { margin-top: 4px; }
+.show { min-width: 0; }
+.show .shot { grid-template-rows: 100%; height: clamp(320px, 38vw, 520px); aspect-ratio: auto; border-radius: 0; background: none; overflow: visible; isolation: auto; }
+.show .shot > * { width: auto; height: 100%; min-height: 0; object-fit: contain; view-transition-name: shot; }
+figcaption { font-size: .94rem; text-align: center; }
+.alike { padding: 0 var(--side) 80px; }
+.alike .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 22px 0 40px; }
+.alike p > a { color: var(--press); }
+@media (max-width: 900px) { .alike .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .robot > .top { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---- facts: one strip under the head ---- */
 
@@ -279,8 +301,9 @@ pre code { padding: 0; background: none; }
 
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 html:not(.js) :is(.filters, .pick, .by-script), .js :is(.to-table, .listing:not([data-view="table"]) .in-table, [data-view="table"] .cards) { display: none; }
-.do { padding: 11px 18px; border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 560; }
-.do:hover { background: var(--press); }
+.do { padding: 11px 18px; border-radius: 8px; background: var(--ink); color: var(--page); font-weight: 560; text-decoration: none; }
+.do.light { background: var(--page); color: var(--ink); box-shadow: inset 0 0 0 1px var(--muted); }
+.do:hover, .do.light:hover { background: var(--press); color: var(--page); box-shadow: none; }
 .do:disabled { background: var(--tint); color: var(--muted); cursor: default; }
 
 .js .listing .top { padding-bottom: 22px; }
@@ -390,6 +413,7 @@ html:has(.compare[open]) { overflow: hidden; scrollbar-gutter: stable; }
   .views { margin-left: auto; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
   .card .about, .card .by { display: none; }
+  .card h3 { font-size: 1.02rem; } /* so that the longest word of a name fits */
   .pick { top: 0; right: 0; padding: 12px; background: none; font-size: 0; }
   .tray { width: calc(100vw - 24px); justify-content: space-between; gap: 12px; padding: 10px 12px; font-size: .97rem; }
   .compare { width: calc(100vw - 16px); max-width: none; padding: 16px 13px 22px; }
@@ -440,6 +464,13 @@ footer svg { flex: none; }
 
 /* ---- motion ---- */
 
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+.bar { view-transition-name: bar; } /* the picture passes behind it */
+.on-white { view-transition-class: on-white; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+::view-transition-group(shot) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-group(*.on-white) { mix-blend-mode: multiply; } /* or a white square flies along */
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -451,9 +482,10 @@ footer svg { flex: none; }
   @page { margin: 16mm; }
   body, .lead, .top *, .text *, .facts * { color: #000 !important; }
   body { font-size: 10.5pt; }
-  .skip, .bar, footer, .contents, .code button, .filters, .pick, .tray, .source { display: none !important; }
+  .skip, .bar, .alike, footer, .contents, .code button, .filters, .pick, .tray, .source { display: none !important; }
   .top, .read, .facts { padding-inline: 0; }
-  .top { padding-top: 0; background: none; }
+  .top, .robot > .top { padding-top: 0; background: none; }
+  .do { padding: 0; background: none; box-shadow: none; text-decoration: underline; }
   .read { display: block; padding-block: 20px 0; }
   .text > *, .traps > * { max-width: none; }
   .traps { padding: 0; margin-inline: 0; background: none; }

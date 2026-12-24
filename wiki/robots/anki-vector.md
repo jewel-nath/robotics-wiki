@@ -11,7 +11,7 @@ openness: software-only
 maker: Anki (2018–2019); Digital Dream Labs since 2019
 year: 2018
 license: {hardware: , software: Apache-2.0 AND MIT, docs: }
-links: {repo: "https://github.com/kercre123/wire-pod", docs: "https://github.com/anki/vector-python-sdk", cad: , paper: , site: }
+links: {repo: "https://github.com/kercre123/wire-pod", docs: "https://github.com/anki/vector-python-sdk", cad: , paper: , site: , shop: "https://www.robotshop.com/products/vector-20-ai-robot-companion"}
 specs: {dof: 4, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: 1}
 stack: {actuators: "4 motors: left and right treads, head tilt, lift", mcu: , compute: "Qualcomm APQ8009 quad-core on board; speech and knowledge through a cloud or self-hosted server over Wi-Fi", sensors: ["HD camera (1280 x 720 on Vector 1.0, 2 MP on 2.0)", "time-of-flight distance sensor", "four cliff sensors", "four microphones", "touch sensor", "accelerometer and gyroscope"], sim_models: ["Webots worlds and controllers (digital-dream-labs/vector, Webots R2018a/R2020a, DDL licence)"], ros2: community}
 cost: {type: retail, usd: 265.98, as_of: 2026-11-18, source: "https://www.robotshop.com/products/vector-20-ai-robot-companion"}

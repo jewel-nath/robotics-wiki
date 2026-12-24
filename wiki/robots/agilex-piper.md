@@ -10,7 +10,7 @@ openness: software-only
 maker: AgileX Robotics
 year: 2024
 license: {hardware: , software: MIT, docs: }
-links: {repo: "https://github.com/agilexrobotics/agx_arm_ros", docs: "https://github.com/agilexrobotics/piper_sdk", cad: , paper: , site: "https://global.agilex.ai/products/piper"}
+links: {repo: "https://github.com/agilexrobotics/agx_arm_ros", docs: "https://github.com/agilexrobotics/piper_sdk", cad: , paper: , site: "https://global.agilex.ai/products/piper", shop: "https://www.roboticscenter.ai/store/product/agilex-agilex-piper"}
 specs: {arms: 1, dof: 7, payload_kg: 1.5, reach_mm: 626, mass_kg: 4.2, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "six joint actuators plus a gripper; motor and gearbox models not published", mcu: "integrated controller in the arm", compute: "host PC over a USB-to-CAN adapter", sensors: ["joint encoders"], sim_models: ["URDF and MJCF (piper_ros, piper_description)", "Gazebo and MuJoCo setups (piper_ros, piper_sim)", "MJCF (MuJoCo Menagerie, agilex_piper)", "URDF and MJCF (robot_descriptions, piper_description and piper_mj_description)"], ros2: official}
 cost: {type: retail, usd: 3500, as_of: 2026-11-18, source: "https://www.roboticscenter.ai/store/product/agilex-agilex-piper"}

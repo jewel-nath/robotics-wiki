@@ -549,7 +549,39 @@ function board() {
   draw();
 }
 
+// ---- from a card to its page, and back ----
+
+/** The picture of the clicked card has the same name as the one in the head of the robot's page, so style.css lets it move there. */
+function travel() {
+  const head = document.querySelector(".show .shot > *");
+  const card = (address) => {
+    const file = address?.match(/([\w-]+\.html)(?:[?#]|$)/)?.[1];
+    return file && document.querySelector(`.card:has(h3 a[href="${file}"]) .shot > *`);
+  };
+  let named; // the picture of a card that has the name now
+  const name = (picture) => {
+    if (named) named.style.viewTransitionName = "";
+    if (head) head.style.viewTransitionName = picture ? "none" : "";
+    if (picture) picture.style.viewTransitionName = "shot";
+    named = picture;
+  };
+  addEventListener("pageswap", ({ viewTransition, activation }) => {
+    const back = head && activation?.navigationType === "traverse"; // not by a click on a card
+    name(viewTransition && !back ? card(activation?.entry?.url) : null);
+  });
+  addEventListener("pagereveal", ({ viewTransition }) => {
+    name(null); // the browser may have kept the page as it was left
+    if (!viewTransition || head) return;
+    const picture = card(window.navigation?.activation?.from?.url);
+    const place = picture?.getBoundingClientRect();
+    if (!place?.width || place.bottom < 0 || place.top > innerHeight) return;
+    name(picture);
+    viewTransition.finished.finally(() => name(null));
+  });
+}
+
 sections();
+travel();
 search();
 sources();
 contents();

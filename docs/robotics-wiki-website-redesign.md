@@ -373,7 +373,7 @@ PC.
 | 2026-12-24 | The panel's content is one small file, `panel.html`, which a page fetches when somebody first points at the bar. So no page carries a copy |
 | 2026-12-24 | A row of the panel has the names of the wiki's own groups. The lists of Software, Robot Learning and Skills got a heading for each group, so that the panel can lead there |
 | 2026-12-24 | A maker's logo, name or web address at the edge of a photo is never cut off. A name across the product is a reason to take another photo |
-| 2026-12-24 | A render of a robot comes from `tools/pictures/render_robots.py`, about ten seconds each. It reads MJCF, URDF and STEP; DAE, xacro and picture textures are added when W10 needs them |
+| 2026-12-24 | A render of a robot comes from `tools/pictures/render_robots.py`, about ten seconds each. It reads MJCF, URDF and STEP; xacro and DAE meshes were added in W10; pictures laid on a mesh are not read |
 | 2026-12-24 | In the list, "to build" means that the robot has a `build.difficulty`, or that its cost is that of a kit or of parts. "Build at most" shows that level and every easier one |
 | 2026-12-24 | The outline of a type is the grey silhouette of its best known robot that has a picture, as in the mockup. A drawn shape stands in where there is none |
 | 2026-12-24 | "Where to buy" was filled for 16 robots whose price came from their shop's page. W10 fills the others. The links and the full licence stand under the buttons, not in the strip of facts |
@@ -478,15 +478,17 @@ moves a robot to another row when its model is only a part of the robot.
 
 | Way | Robots |
 |---|---|
-| Render the model in the robot's own repository, or one its page names (43) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, autorally, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, sesame, so-arm-102, stack-chan, turtlebot3, upkie, xlerobot, xlerobot-pro, yor |
+| Render the model in the robot's own repository, or one its page names (41) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, sesame, so-arm-102, stack-chan, turtlebot3, upkie, xlerobot, xlerobot-pro |
 | Render its CAD files (2) | electronbot, openbot |
 | Render, and keep the model's non-commercial terms in the credit (7) | aharobot, fetch, inmoov, microban, moss, nanosaur, reachy-mini |
-| Take the maker's picture (16) | anki-vector, blossom, cmu-pixel, coglet, f1tenth, jibo, makerspet, mobile-aloha, nao, pepper, rosmo, ruka, stanford-doggo, trifinger, turtlebot, yahboom-microros-cars |
+| Take the maker's picture (18) | anki-vector, autorally, blossom, cmu-pixel, coglet, f1tenth, jibo, makerspet, mobile-aloha, nao, pepper, rosmo, ruka, stanford-doggo, trifinger, turtlebot, yahboom-microros-cars, yor |
 
 Looked at on 2026-12-24 and moved to the maker's picture: the model of ruka has no forearm, where its servos are, the files of blossom are clips and flat plates, those of rosmo only the circuit board,
 the model of coglet has no eyes, and that of makerspet is cylinders and a dome.
 The model of f1tenth is a box and cylinders, that of trifinger has no frame, so its fingers would hang in the air, and the CAD of stanford-doggo
-is only behind a link to Autodesk. The model of turtlebot can be rendered later: its meshes are DAE, and its base is in `iRobotEducation/create3_sim`.
+is only behind a link to Autodesk. The model of turtlebot can be rendered later: its base is in `iRobotEducation/create3_sim`, and the
+loader reads DAE meshes since 2026-12-24. The model of autorally is a plain shell with a picture laid on it, and that of yor an earlier robot
+with a bare frame and other wheels.
 
 The models of agibot-x1 and kayra have only the legs, so these two probably need the maker's picture. The meshes of NAO and Pepper are CC BY-NC-ND,
 which allows no pictures made from them.

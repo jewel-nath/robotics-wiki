@@ -12,7 +12,7 @@ maker: "New York University, UC Berkeley and CUNY"
 year: 2026
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/YOR-robot/YOR", docs: "https://build.yourownrobot.ai/", cad: "https://yourownrobot.ai/#build", paper: "https://arxiv.org/abs/2602.11150", site: "https://yourownrobot.ai"}
-specs: {arms: 2, dof: 18, payload_kg: , reach_mm: , mass_kg: , size_mm: "430 x 345 footprint", speed_mps: , runtime_h: }
+specs: {arms: 2, dof: 18, payload_kg: 1.5, reach_mm: , mass_kg: 27, size_mm: "430 x 345 footprint", speed_mps: , runtime_h: 4}
 stack: {actuators: [robotis-dynamixel-x, rev-maxswerve, dc-motor-driver, "REV NEO Vortex (drive) and NEO 550 (steer) in four REV 3 in MAXSwerve modules; FlexiSpot E6 desk column on a BTS7960; two AgileX PiPER arms; Dynamixel XL430 grippers"], mcu: "Raspberry Pi Pico (lift)", compute: [raspberry-pi, nvidia-jetson-orin, "Raspberry Pi 5 (16 GB); Jetson Orin NX for optional SLAM"], sensors: [stereolabs-zed, "two iPhones as wrist cameras", "ZED 2i head camera (optional)", "single-channel encoder on the lift"], sim_models: ["MuJoCo (YOR repository)"], ros2: }
 cost: {type: bom, usd: 9241.86, as_of: 2026-11-05, source: "https://docs.google.com/spreadsheets/d/1GDxBS6ucfL-fw-ZQtKJndYl2ijbO_JREO6FNqKc-5tE/edit?gid=0#gid=0"}
 build: {difficulty: 3, hours: , print_hours: }
@@ -34,12 +34,13 @@ for the hardware was found in any of its sources: ask the authors before you sel
 | Item | Value | Source |
 |---|---|---|
 | Degrees of freedom | 18 counted: base 3 (x, y, turn), lift 1, arms 2 x 6, grippers 2 | [1][4] |
-| Footprint | 430 x 345 mm; height, mass and payload not published | [1] |
-| Lift | One FlexiSpot E6 desk column: 635 mm at 35 mm/s, self-locking; shoulders 0.60 to 1.24 m high | [1] |
+| Footprint, mass | 430 x 345 mm, 27 kg (figure 1 of the paper, read 2026-12-24); height not published | [1] |
+| Payload | 1.5 kg an arm (figure 2 of the paper, read 2026-12-24) | [1] |
+| Lift | One FlexiSpot E6 desk column: 635 mm at 35 mm/s, self-locking; shoulders 0.60 to 1.24 m high by the paper's text, 0.48 to 1.24 m by its figure 1 | [1] |
 | Arms | Two AgileX PiPER, 6 DoF, 4.2 kg and $2,500 each; the guide also has a plate for 7-DoF NERO arms | [1][3] |
 | Base | Four REV 3 in MAXSwerve modules, a NEO Vortex driving and a NEO 550 steering each | [1][4] |
 | Speed | 1.5 m/s mechanical; software cap 0.25 m/s in the paper, but 1.0 m/s by default in the code | [1][5] |
-| Battery | 24 V, 20 Ah LiFePO4; running time not published | [4] |
+| Battery | 24 V, 20 Ah: LiFePO4 in the parts list, NMC in the paper's figure of the base; 4 to 5 h by the paper's figure 2 (authors' figure) | [1][4] |
 | Computer | Raspberry Pi 5 (16 GB) and a Raspberry Pi Pico for the lift; a Jetson Orin NX for optional SLAM | [4] |
 
 Figures from the paper [1] and the guide [3] were read through an automated summary: check them in the
@@ -112,7 +113,7 @@ controllers to set up.
 
 - **Strengths:** little to machine beyond one bent plate; a build guide that covers wiring, fuses and an
   e-stop; a simulation; two arms and a lift for under $10,000 in parts.
-- **Limits:** no published height, mass, payload or running time; a lift with no limit switch or current
+- **Limits:** no published height; a lift with no limit switch or current
   limit; wheels that coast; module spacing, speed cap and prices that differ between paper, code and
   sheet; no hardware licence; four commits, the last in March 2026 [5].
 
@@ -131,7 +132,7 @@ controllers to set up.
 
 ## Sources
 
-1. [YOR: Your Own Mobile Manipulator for Generalizable Robotics](https://arxiv.org/abs/2602.11150), accessed 2026-11-05
+1. [YOR: Your Own Mobile Manipulator for Generalizable Robotics](https://arxiv.org/abs/2602.11150), accessed 2026-11-05 and 2026-12-24
 2. [YOR project site](https://yourownrobot.ai), accessed 2026-11-05
 3. [YOR build guide](https://build.yourownrobot.ai/), accessed 2026-11-05
 4. [YOR parts list spreadsheet](https://docs.google.com/spreadsheets/d/1GDxBS6ucfL-fw-ZQtKJndYl2ijbO_JREO6FNqKc-5tE/edit?gid=0#gid=0), accessed 2026-11-05

@@ -16,7 +16,7 @@ specs: {arms: 2, dof: 25, payload_kg: , reach_mm: , mass_kg: 3.5, size_mm: , spe
 stack: {actuators: "25 Robotis Dynamixel servos: 19 MX-28, 4 MX-64, 2 AX-12", mcu: , compute: "Raspberry Pi 3 or 4 with Poppy's system image, or a PC through a USB2Dynamixel or USB2AX adapter", sensors: [], sim_models: ["URDF (poppy-humanoid repo, hardware/URDF)", "V-REP scene (poppy-humanoid repo, software)", "URDF for Poppy Torso and Ergo Jr (robot_descriptions)"], ros2: none}
 cost: {type: bom, usd: 8000, as_of: 2015-02-16, source: "https://github.com/poppy-project/poppy-humanoid#build-your-own-poppy-humanoid"}
 build: {difficulty: 3, hours: 7, print_hours: }
-maturity: {last_commit: 2021-12-06, stars: 1107, active: false}
+maturity: {last_commit: 2026-12-03, stars: 1120, active: false}
 use_cases: [research, education, locomotion, hri]
 evidence: researched
 last_verified: 2026-11-18
@@ -26,8 +26,9 @@ last_verified: 2026-11-18
 
 A 3D-printed humanoid from Inria's Flowers lab, started in 2012 and first shown at Humanoids 2013,
 to study how body shape affects movement and learning, and used to teach [1][3]. It stands 84 cm,
-weighs 3.5 kg and moves 25 Dynamixel servos from Python [2][3]. It is **dormant**: the last commit is
-from December 2021, and poppy-project.org, its docs and forum did not resolve on 2026-11-18.
+weighs 3.5 kg and moves 25 Dynamixel servos from Python [2][3]. It is **dormant**: after December
+2021 came only one small fix, to file names in the URDF, merged on 2026-12-03 [1]. poppy-project.org,
+its docs and forum did not resolve on 2026-11-18 and 2026-12-24.
 
 ## Specs
 
@@ -55,8 +56,8 @@ There is no ROS 2 driver; `poppy_controllers` is a ROS Noetic package that suppo
 
 | Variant | DoF | Hardware | Cost | Last commit | Source |
 |---|---|---|---|---|---|
-| Poppy Humanoid | 25 | Dynamixel MX-28, MX-64, AX-12; Raspberry Pi | $8,000–9,000 to build (2015) | 2021-12 | [1][2] |
-| Poppy Torso | 13 | the Humanoid's upper body on a table mount; Python 3 and Snap! | €5,300 kit at Génération Robots, undated | 2022-03 | [5][8] |
+| Poppy Humanoid | 25 | Dynamixel MX-28, MX-64, AX-12; Raspberry Pi | $8,000–9,000 to build (2015) | 2026-12 | [1][2] |
+| Poppy Torso | 13 | the Humanoid's upper body on a table mount; Python 3 and Snap! | €5,300 kit at Génération Robots, undated [5]; €5,356.15 without VAT with its printed parts, out of stock on 2026-12-24 [9] | 2022-03 | [5][8][9] |
 | Poppy Ergo Jr | 6 | printed teaching arm: Dynamixel XL-320, Raspberry Pi 2 or 3, Pixl board; lamp, gripper and pen tools | — | 2022-04 | [6] |
 
 ## What it is used for
@@ -70,7 +71,8 @@ There is no ROS 2 driver; `poppy_controllers` is a ROS Noetic package that suppo
 
 The README has said since February 2015 that a full build costs $8,000–9,000, about 60% of it for
 the 25 Dynamixels [1]; the frontmatter takes the low end. The detailed BOM was on the offline docs
-site; the Ergo Jr BOM is in its repo [6].
+site; the Ergo Jr BOM is in its repo [6]. Génération Robots sold a kit of the Humanoid too; on
+2026-12-24 its address led only to the shop's list of humanoids.
 
 ## Building it
 
@@ -102,7 +104,7 @@ guides were on the offline docs site.
 
 ## Sources
 
-1. [Poppy Humanoid repository README](https://github.com/poppy-project/poppy-humanoid), accessed 2026-11-18
+1. [Poppy Humanoid repository README](https://github.com/poppy-project/poppy-humanoid) and its commits, accessed 2026-11-18 and 2026-12-24
 2. [Poppy Humanoid motor configuration](https://github.com/poppy-project/poppy-humanoid/blob/master/software/poppy_humanoid/configuration/poppy_humanoid.json), accessed 2026-11-18
 3. [Lapeyre et al. (2014): Poppy Project, open-source fabrication of 3D printed humanoid robot for science, education and art](https://inria.hal.science/hal-01096338), accessed 2026-11-18
 4. [pypot repository](https://github.com/poppy-project/pypot), accessed 2026-11-18
@@ -110,3 +112,4 @@ guides were on the offline docs site.
 6. [Poppy Ergo Jr repository README and BOM](https://github.com/poppy-project/poppy-ergo-jr), accessed 2026-11-18
 7. [poppy_controllers (ROS Noetic) README](https://github.com/poppy-project/poppy_controllers), accessed 2026-11-18
 8. [robot_descriptions model list](https://github.com/robot-descriptions/robot_descriptions.py), accessed 2026-11-18
+9. [Génération Robots: Poppy Torso](https://www.generationrobots.com/en/281-robot-poppy-torso), accessed 2026-12-24

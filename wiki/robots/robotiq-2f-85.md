@@ -13,7 +13,7 @@ license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/robotiq/robotiq-ros", docs: "https://github.com/robotiq/robotiq-sdk/tree/main/grippers", cad: "https://blog.robotiq.com/hubfs/support-files/2F85_Opened_20190924-Sep-06-2024-02-25-46-4707-PM.step", paper: , site: "https://robotiq.com/products/adaptive-grippers", shop: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85"}
 specs: {dof: 1, payload_kg: 5, reach_mm: , mass_kg: 0.9, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: "one electric drive; both fingers coupled through linkages", mcu: "built-in gripper controller, Modbus RTU over RS-485", compute: "host PC or robot controller", sensors: ["finger position", "motor current", "object-detection status", "optional TSF-85 tactile fingertips"], sim_models: ["URDF/Xacro (robotiq/robotiq-ros robotiq_description, 2F-85 and 2F-140)", "MJCF (MuJoCo Menagerie, robotiq_2f85)", "MJCF (MuJoCo Menagerie, robotiq_2f85_v4)", "USD (robotiq/isaacsim_assets, PhysX and Newton variants)", "MJCF (robosuite Robotiq85Gripper and Robotiq140Gripper)"], ros2: official}
-cost: {type: retail, usd: 9271.41, as_of: 2026-11-18, source: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85"}
+cost: {type: retail, usd: 9271.41, as_of: 2026-12-24, source: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-17, stars: 13, active: true}
 use_cases: [manipulation, research, imitation-learning, data-collection]
@@ -98,7 +98,7 @@ Robotiq lists no price; its page asks you to request pricing [1].
 
 | Item | Price (USD) | Type | Date | Source |
 |---|---|---|---|---|
-| 2F-85 basic gripper unit, distributor | 9,271.41 | retail | 2026-11-18 | [14] |
+| 2F-85 basic gripper unit, distributor | 9,271.41 | retail | 2026-12-24 | [14] |
 | 2F-85 UR installation kit: gripper, coupling, 10 m cable, USB to RS-485 adapter, fingertips | 10,482.66 | retail | 2026-11-18 | [15] |
 
 The basic-unit page does not say whether a coupling or cable is included [14].
@@ -159,7 +159,7 @@ The basic-unit page does not say whether a coupling or cable is included [14].
 11. [robosuite robots and grippers](https://robosuite.ai/docs/modules/robots.html), accessed 2026-11-18
 12. [DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset](https://arxiv.org/abs/2403.12945), accessed 2026-11-18
 13. [Robotics 24/7: Robotiq launches TSF-85 tactile sensor fingertips (2026-02-02)](https://www.robotics247.com/article/robotiq-launches-tsf-85-tactile-sensor-fingertips-for-2f-85-adaptive-gripper), accessed 2026-11-18
-14. [Automation Distribution: Robotiq 2F-85 basic adaptive gripper unit](https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85), accessed 2026-11-18
+14. [Automation Distribution: Robotiq 2F-85 basic adaptive gripper unit](https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85), accessed 2026-11-18 and 2026-12-24
 15. [Automation Distribution: Robotiq 2F-85 Universal Robots installation kit](https://automationdistribution.com/robotiq-2-finger-85-gripper-universal-robots-installation-kit-agc-ur-kit-002), accessed 2026-11-18
 16. [UMI project page](https://umi-gripper.github.io/), accessed 2026-11-18
 17. [Kinova ros2_kortex README](https://github.com/Kinovarobotics/ros2_kortex), accessed 2026-11-18

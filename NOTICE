@@ -52,8 +52,11 @@ fewer triangles, other colours and a pose of our own. Beside each stands
 These pictures and 3D models are made from open 3D models with terms of
 their own. Their entries there name the maker and the source.
 
-- BSD-3-Clause: robots/interbotix-x-series-arms, robots/unitree-g1,
-  robots/unitree-go2, line-up/interbotix-x-series-arms, line-up/unitree-g1,
+- BSD-2-Clause: robots/robotiq-2f-85, line-up/robotiq-2f-85
+- BSD-3-Clause: robots/baxter, robots/interbotix-x-series-arms,
+  robots/locobot, robots/ufactory-xarm, robots/unitree-g1,
+  robots/unitree-go2, line-up/baxter, line-up/interbotix-x-series-arms,
+  line-up/locobot, line-up/ufactory-xarm, line-up/unitree-g1,
   line-up/unitree-go2, 3d/interbotix-x-series-arms, 3d/unitree-g1,
   3d/unitree-go2
 - CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
@@ -61,8 +64,8 @@ their own. Their entries there name the maker and the source.
 - CC-BY-NC-SA-4.0: robots/microban, robots/nori-a3, line-up/microban,
   line-up/nori-a3
 - CC-BY-NC-SA-4.0 AND Apache-2.0: robots/moss, line-up/moss
-- CC-BY-SA-4.0: robots/berkeley-humanoid-lite,
-  line-up/berkeley-humanoid-lite
+- CC-BY-SA-4.0: robots/berkeley-humanoid-lite, robots/poppy-humanoid,
+  line-up/berkeley-humanoid-lite, line-up/poppy-humanoid
 - CERN-OHL-P-2.0: robots/robonine-parallel-gripper,
   line-up/robonine-parallel-gripper
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
@@ -70,9 +73,10 @@ their own. Their entries there name the maker and the source.
   line-up/aharobot
 - MIT: robots/agilex-piper, robots/crazyflie, robots/fastbot,
   robots/leap-hand, robots/petoi-nybble-bittle, robots/pupper-v3,
-  robots/umi-gripper, line-up/agilex-piper, line-up/crazyflie,
-  line-up/fastbot, line-up/leap-hand, line-up/petoi-nybble-bittle,
-  line-up/pupper-v3, line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
+  robots/toddlerbot, robots/umi-gripper, line-up/agilex-piper,
+  line-up/crazyflie, line-up/fastbot, line-up/leap-hand,
+  line-up/petoi-nybble-bittle, line-up/pupper-v3, line-up/toddlerbot,
+  line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
 - MIT AND BSD-3-Clause AND BSD-2-Clause: robots/tidybot, line-up/tidybot,
   3d/tidybot
 

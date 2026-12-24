@@ -27,7 +27,7 @@ last_verified: 2026-11-05
 A wheeled, two-armed research humanoid from Carnegie Mellon University. Its authors designed the
 robot, the gear that records demonstrations, the controller and the policy together, so that what a
 person records without a robot also works on the robot [1]. **Nothing can be downloaded yet:** on
-2026-11-04 the project page said "Open Sourced Soon!", and hardware files, code, data and a licence
+2026-11-04 and 2026-12-24 the project page said "Open Sourced Soon!", and hardware files, code, data and a licence
 were all missing [2]. Until they appear, read the paper: it backs its main choices with figures and
 tests.
 
@@ -134,4 +134,4 @@ would let you check it are not out, and `cost` holds that upper bound.
 ## Sources
 
 1. [Pixel: A Co-Designed Full-Stack Robot System for Learning General-Purpose Mobile Manipulation (version 1, 2026-11-02)](https://arxiv.org/abs/2611.03648), accessed 2026-11-05
-2. [Pixel project page and its 3D model](https://pixel-robot.com/pixel/), accessed 2026-11-04
+2. [Pixel project page and its 3D model](https://pixel-robot.com/pixel/), accessed 2026-11-04 and 2026-12-24

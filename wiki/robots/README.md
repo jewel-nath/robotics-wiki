@@ -18,7 +18,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [Koch v1.1](koch-v1-1.md) | Robot Arms | 1 | 6 | — | $477 in parts (2024-09-17) | 2 (Easy) | full | B | researched | 2026-11-18 |
 | [OpenManipulator-X](openmanipulator-x.md) | Robot Arms | 1 | 5 | 0.5 | $1,629.09 to buy (2026-12-24) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
 | [AgileX PiPER](agilex-piper.md) | Robot Arms | 1 | 7 | 1.5 | $3,500 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
-| [UFACTORY xArm and Lite 6](ufactory-xarm.md) | Robot Arms | 1 | 6 | 5 | $9,175.86 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
+| [UFACTORY xArm and Lite 6](ufactory-xarm.md) | Robot Arms | 1 | 6 | 5 | $8,399 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [Baxter](baxter.md) | Robot Arms | 2 | 15 | 2.2 | $22,000 to buy (2012-09-18) | — | software-only | B | researched | 2026-11-18 |
 | [ALOHA and ALOHA 2](aloha.md) | Robot Arms | 2 | 14 | — | $27,067.41 in parts (2024-01-01) | 3 (Medium) | partial | B | researched | 2026-12-18 |
 | [Sawyer](sawyer.md) | Robot Arms | 1 | 8 | 4 | $29,000 to buy (2015-03-19) | — | software-only | B | researched | 2026-11-18 |
@@ -35,7 +35,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [RUKA](ruka.md) | Hands & Grippers | — | 11 | 6 | $1,307.11 in parts (2025-02-19) | 3 (Medium) | partial | B | researched | 2026-11-18 |
 | [LEAP Hand](leap-hand.md) | Hands & Grippers | — | 16 | — | $1,771.74 in parts (2023-08-01) | 2 (Easy) | full | B | researched | 2026-11-18 |
 | [TriFinger](trifinger.md) | Hands & Grippers | — | 9 | — | $5,000 in parts (2020-08-08) | 4 (Hard) | full | B | researched | 2026-11-18 |
-| [Robotiq 2F-85](robotiq-2f-85.md) | Hands & Grippers | — | 1 | 5 | $9,271.41 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
+| [Robotiq 2F-85](robotiq-2f-85.md) | Hands & Grippers | — | 1 | 5 | $9,271.41 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [Allegro Hand](allegro-hand.md) | Hands & Grippers | — | 16 | 5 | — | — | software-only | B | vendor-claim | 2026-11-18 |
 | [Shadow Dexterous Hand](shadow-dexterous-hand.md) | Hands & Grippers | — | 20 | — | — | — | software-only | B | vendor-claim | 2026-11-18 |
 | [OpenBot](openbot.md) | Mobile Robots | — | 2 | — | $50 in parts (2021-03-10) | 2 (Easy) | full | A | researched | 2026-11-17 |
@@ -61,7 +61,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [Stanford TidyBot and TidyBot++](tidybot.md) | Mobile Manipulators | 1 | 16 | — | $5,379.63 in parts (2024-10-01) | 3 (Medium) | partial | B | researched | 2026-11-18 |
 | [Interbotix LoCoBot](locobot.md) | Mobile Manipulators | 1 | 11 | 0.25 | $6,449.95 to buy (2026-05-10) | — | software-only | B | researched | 2026-12-18 |
 | [MABEL](mabel.md) | Mobile Manipulators, Humanoids | 2 | 56 | — | $8,056.03 in parts (2026-07-31) | 5 (Very hard) | full | A | researched | 2026-11-24 |
-| [YOR](yor.md) | Mobile Manipulators | 2 | 18 | — | $9,241.86 in parts (2026-11-05) | 3 (Medium) | partial | B | researched | 2026-11-05 |
+| [YOR](yor.md) | Mobile Manipulators | 2 | 18 | 1.5 | $9,241.86 in parts (2026-11-05) | 3 (Medium) | partial | B | researched | 2026-11-05 |
 | [KUKA youBot](kuka-youbot.md) | Mobile Manipulators | 1 | 10 | 0.5 | $24,200 to buy (2010-06-11) | — | software-only | B | researched | 2026-11-18 |
 | [Hello Robot Stretch (RE1, Stretch 2, Stretch 3, Stretch 4)](hello-robot-stretch.md) | Mobile Manipulators | 1 | 8 | 2 | $24,950 to buy (2024-02-15) | — | partial | B | researched | 2026-11-18 |
 | [Mobile ALOHA](mobile-aloha.md) | Mobile Manipulators | 2 | 16 | 0.75 | $31,757.86 in parts (2024-01-04) | 3 (Medium) | partial | B | researched | 2026-11-05 |
@@ -78,7 +78,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [ToddlerBot](toddlerbot.md) | Humanoids | 2 | 30 | 1.48 | $5,728 in parts (2026-11-17) | 3 (Medium) | full | A | researched | 2026-11-17 |
 | [Poppy Humanoid](poppy-humanoid.md) | Humanoids | 2 | 25 | — | $8,000 in parts (2015-02-16) | 3 (Medium) | full | B | researched | 2026-11-18 |
 | [Pixel (Carnegie Mellon)](cmu-pixel.md) | Humanoids, Mobile Manipulators | 2 | 23 | 3 | $15,000 in parts (2026-11-02) | — | closed-reference | B | researched | 2026-11-05 |
-| [NAO](nao.md) | Humanoids | 2 | 25 | — | $16,990 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
+| [NAO](nao.md) | Humanoids | 2 | 25 | — | $16,990 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [Booster T1](booster-t1.md) | Humanoids | 2 | 23 | — | $41,224 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
 | [Unitree G1](unitree-g1.md) | Humanoids | 2 | 29 | 3 | $53,900 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
 | [ROBOTIS AI Worker (FFW SG2 and BG2)](robotis-ai-worker.md) | Humanoids, Mobile Manipulators | 2 | 25 | 3 | $60,000 to buy (2026-10-22) | — | software-only | B | researched | 2026-11-05 |

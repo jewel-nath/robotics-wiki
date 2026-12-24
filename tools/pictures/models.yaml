@@ -115,6 +115,23 @@ am-arm200:
   # all black, as in the photo of its makers: the model has one grey
   colours: {"*": "#26272b"}
 
+baxter:
+  repo: https://github.com/RethinkRobotics/baxter_common
+  commit: 6c4b0f375fe4e356a3b12df26ef7c0d5e58df86e
+  folders: [baxter_description, LICENSE]
+  file: baxter_description/urdf/baxter.urdf
+  format: urdf
+  licence: BSD-3-Clause
+  licence_file: LICENSE
+  by: Rethink Robotics
+  shows: "On its pedestal, without grippers, the screen off"
+  # plain boxes that stand for sensors and for the place of a gripper
+  leave_out: ["*_hand_camera", "*_hand_range", "*_hand_accelerometer", "*_gripper_base", "*_gripper", "collision_head_link_*"]
+  pose: {left_s0: 0.3, left_s1: -1.0, left_e0: -1.19, left_e1: 1.94, left_w0: 0.67, left_w1: 1.03, left_w2: -0.5, right_s0: -0.3, right_s1: -1.0, right_e0: 1.19, right_e1: 1.94, right_w0: -0.67, right_w1: 1.03, right_w2: 0.5}
+  # red arms, dark grey body and a light strip on its chest, as in the photo of Rethink that the Robots Guide of IEEE
+  # shows: the model has a darker body and two reds. None of the photos there shows the foot of the pedestal
+  colours: {"base_link-Material_006": "#c4c8cc", "base_link-Material_001": "#98161b", "base_link-Material_004": "#3c3f42", "S0-Material_002": "#3c3f42", "W1-Material_001": "#3c3f42", "H0-*": "#3c3f42", "H1-Material": "#98161b", "S1-*": "#98161b", "E?-Material_001": "#98161b", "W0-Material_001": "#98161b"}
+
 berkeley-humanoid-lite:
   repo: https://github.com/HybridRobotics/Berkeley-Humanoid-Lite-Assets
   commit: fc90fedd008b1e56a22e3c5221548d6b24f49707
@@ -229,6 +246,22 @@ leap-hand:
   up: +x
   pose: {if_mcp: 0.3, if_pip: 0.35, if_dip: 0.3, mf_mcp: 0.2, mf_pip: 0.3, mf_dip: 0.25, rf_mcp: 0.3, rf_pip: 0.35, rf_dip: 0.3, th_cmc: 0.6, th_axl: 0.3, th_mcp: 0.3, th_ipl: 0.3}
 
+locobot:
+  repo: https://github.com/Interbotix/interbotix_ros_rovers
+  commit: 25a1513fc07e38cf081d986fa3be9afa0ad5413c
+  folders: [interbotix_ros_xslocobots/interbotix_xslocobot_descriptions, LICENSE]
+  file: interbotix_ros_xslocobots/interbotix_xslocobot_descriptions/urdf/locobot.urdf.xacro
+  format: urdf
+  licence: BSD-3-Clause
+  licence_file: LICENSE
+  by: Trossen Robotics
+  shows: "Create 3 base, WidowX 250 6DOF arm, no lidar"
+  arguments: {robot_model: locobot_wx250s, robot_name: locobot, arm_model: mobile_wx250s, base_model: create3, use_lidar: false, show_ar_tag: false}
+  packages: {irobot_create_description: interbotix_ros_xslocobots/interbotix_xslocobot_descriptions/urdf/create3_version, interbotix_common_sim: interbotix_ros_xslocobots/interbotix_xslocobot_descriptions/meshes}
+  pose: {shoulder: -1.0, elbow: 0.8, wrist_angle: 1.65, left_finger: 0.03, right_finger: -0.03}
+  # all black, with a silver camera and battery, as in locobotwx250sc.png in its maker's documents: the model is grey
+  colours: {locobot_camera: "#a9adb1", locobot_battery: "#a8a8a8 metal", "*body_visual-ABS-Top*": "#3a3c40", "*": "#26272b"}
+
 microban:
   repo: https://github.com/Rhoban/microban
   commit: d0a128d180ecfce69eaaf31b295a0fce31280bfd
@@ -318,6 +351,22 @@ petoi-nybble-bittle:
   pose: {shrfs_joint: -0.7, shrft_joint: 2.0, shlfs_joint: -0.7, shlft_joint: 2.0, shrrs_joint: 0.7, shrrt_joint: 2.0, shlrs_joint: 0.7, shlrt_joint: 2.0}
   colours: {"th_*": "#f7b500", "head__1": "#f7b500", "base_link": "#f7b500", "[a-l]_1": "#f7b500", "[a-l]__1": "#f7b500", "screw*": "#a8a8a8 metal", "*": "#26272b"}
 
+poppy-humanoid:
+  repo: https://github.com/poppy-project/poppy-humanoid
+  commit: 7e2d9c73c51d5868aeea4b2a9f4c6892d328c149
+  folders: [hardware/URDF, hardware/LICENSE.md]
+  file: hardware/URDF/robots/Poppy_Humanoid.URDF
+  format: urdf
+  licence: CC-BY-SA-4.0
+  licence_file: hardware/LICENSE.md
+  by: Inria Flowers laboratory
+  shows: "Without its cables, and without the shoes that it wears in photos"
+  front: -y
+  split: ["*_visual"]
+  pose: {l_shoulder_y: 1.5, l_shoulder_x: 1.4, r_shoulder_y: -1.5, r_shoulder_x: 1.4, l_elbow_y: -0.35, r_elbow_y: 0.35}
+  # white parts, black motors and a dark face, as in doc/img/poppy-humanoid-github.jpg of its makers: the model has one white
+  colours: {"head_visual/[346]": "#3a3c40", "?_hip_visual/2": "#cbc8c0", "?_hip_visual": "#26272b", "?_hip_motor_visual/2": "#cbc8c0", "?_hip_motor_visual": "#26272b", "?_shoulder_motor_visual/2": "#cbc8c0", "?_shoulder_motor_visual": "#26272b", "abs_motors_visual": "#26272b", "bust_motors_visual": "#26272b", "?_forearm_visual": "#cbc8c0", "*_visual/1": "#cbc8c0", "*": "#26272b"}
+
 pupper-v3:
   repo: https://github.com/Nate711/pupperv3-monorepo
   commit: 6f96c5e79faa05492992c19918f8cd90b9243281
@@ -362,6 +411,21 @@ robonine-parallel-gripper:
   front: +z
   up: +y
   colours: {"RB9.01.*": printed, "Rod *": "#c8d2d8 metal", "*screw*": "#908880 metal", "*nut*": "#908880 metal"}
+
+robotiq-2f-85:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [robotiq_2f85_v4]
+  file: robotiq_2f85_v4/2f85.xml
+  format: mjcf
+  licence: BSD-2-Clause
+  licence_file: robotiq_2f85_v4/LICENSE
+  by: ROS-Industrial
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotiq_2f85_v4
+  # the pads on the fingers are drawn only as a collision shape
+  groups: [2, 3]
+  # black, with fingertips of bare metal and black pads, as in the studio photo on Robotiq's page (2F_Adaptive_Grippers_White.png)
+  colours: {"*_pad?": "#26272b", tongue: "#b4b8bc metal", driver: "#b4b8bc metal", c-a01-85-open: "#b4b8bc metal", "*": "#26272b"}
 
 sesame:
   repo: https://github.com/dorianborian/sesame-robot
@@ -421,6 +485,41 @@ tidybot:
   # the base is light grey in the films of its makers, not dark
   colours: {gray: "#b4b8b6", dark_gray: "#a7abaa"}
   keyframe: home
+
+toddlerbot:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [toddlerbot_2xc]
+  file: toddlerbot_2xc/toddlerbot_2xc.xml
+  format: mjcf
+  licence: MIT
+  licence_file: toddlerbot_2xc/LICENSE
+  by: Haochen Shi
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/toddlerbot_2xc
+  keyframe: home
+  shows: "2XC, with compliant palms, without its cables"
+  note: "The licence is that of the model. The design files, from which it was made, are for non-commercial use: CC BY-NC-SA 4.0"
+  split: [torso_visual, head_visual, "*_shoulder_roll_link_visual", "*_elbow_roll_link_visual"]
+  # black, with a blue body and arms, as "Arya" in docs/_static/banner.png of its repository, where half of the body is black. The model has
+  # the colours of its CAD, and the name of the red one on its chest
+  colours: {"torso_visual/1": "#2f55c4", "*_shoulder_pitch_link": "#2f55c4", "*_shoulder_yaw_link": "#2f55c4", "*_elbow_yaw_link": "#2f55c4", "*_shoulder_gear_drive": "#2f55c4", "*_elbow_gear_drive": "#2f55c4", "head_visual/[56]": "#17181b", "*": "#26272b"}
+
+ufactory-xarm:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [ufactory_xarm7]
+  file: ufactory_xarm7/xarm7_nohand.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: ufactory_xarm7/LICENSE
+  by: UFACTORY
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7
+  keyframe: home
+  groups: [0, 2]
+  shows: "xArm7, without a gripper"
+  note: "The narrow metal rings at its joints are white here, because each link is one part in the model"
+  # white with a base of bare metal, as in the pictures on UFACTORY's page of the xArm
+  colours: {link_base: "#b4b8bc metal", gray: "#b4b8bc metal", white: "#c4c8cc"}
 
 umi-gripper:
   repo: https://github.com/google-deepmind/mujoco_menagerie

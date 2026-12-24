@@ -11,7 +11,7 @@ openness: full
 maker: Stanford University (Haochen Shi, Weizhuo Wang, Shuran Song, C. Karen Liu)
 year: 2025
 license: {hardware: CC-BY-NC-SA-4.0, software: MIT, docs: MIT}
-links: {repo: https://github.com/hshi74/toddlerbot, docs: https://hshi74.github.io/toddlerbot/, cad: https://cad.onshape.com/documents/565bc33af293a651f66e88d2, paper: https://arxiv.org/abs/2502.00893, site: https://toddlerbot.github.io/}
+links: {repo: https://github.com/hshi74/toddlerbot, docs: https://hshi74.github.io/toddlerbot/, cad: https://cad.onshape.com/documents/565bc33af293a651f66e88d2, paper: https://arxiv.org/abs/2502.00893, site: https://toddlerbot.github.io/, shop: "https://shop.wowrobo.com/products/toddlerbot-2-0-assembly-version"}
 specs: {arms: 2, dof: 30, payload_kg: 1.48, reach_mm: , mass_kg: 3.48, size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: [robotis-dynamixel-x, "Dynamixel XC330-T288, XC430-T240BB, XM430-W210, 2XL430-W250 and 2XC430-W250 (2XC variant)"], mcu: , compute: [nvidia-jetson-orin, "NVIDIA Jetson Orin NX 16GB"], sensors: [ceva-bno085, "2x fisheye USB camera (Arducam)", "BNO085 IMU", "2x microphone"], sim_models: ["MJCF (ToddlerBot repo, toddlerbot/descriptions)", "URDF (ToddlerBot repo, toddlerbot/descriptions)"], ros2: none}
 cost: {type: bom, usd: 5728, as_of: 2026-11-17, source: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQmoxJnTnUaQ_-WAAjnchBhaX5HZ4ElUV5pXksEV6GEbeEjiie1E_BdN9XCMt6FtfBaopXoaeSOeMDg/pubhtml"}
@@ -113,11 +113,11 @@ The BOM is a published Google Sheet with two quantity columns, one per variant [
 | Optional parallel-jaw gripper (2x XC330-T288) | USD 206.78, not in the totals above | bom | 6 |
 | Tools: Bambu Lab X1-Carbon, bench supply, screwdrivers, soldering kit | USD 1,976.13 | bom | 6 |
 | Extras: teleop leader arms with ROG Ally X, DIY battery, safety stand, sysID clamp | USD 2,252.73 | bom | 6 |
-| ToddlerBot 2.0 fully assembled, WowRobo | USD 4,299, without Jetson, Wi-Fi card or battery | retail | 6 |
+| ToddlerBot 2.0 fully assembled, WowRobo | USD 4,299, without Jetson, Wi-Fi card or battery; sold out on 2026-12-24 | retail | 6, 16 |
 
 The paper says motors and computer make up about 90 % of the cost [3]. The assembled-robot listing
-comes from the project's BOM, which says the team is not affiliated with that seller. We could not
-open the seller's page to check the price [6]. The PCB is not in the BOM. The docs say its price
+comes from the project's BOM, which says the team is not affiliated with that seller [6]. The seller's
+shop showed the same price on 2026-12-24, and the robot as sold out [16]. The PCB is not in the BOM. The docs say its price
 depends on JLCPCB fees and tariffs, and that five boards cost little more than two [8].
 
 ## Building it
@@ -209,3 +209,4 @@ The design files are **non-commercial** (CC BY-NC-SA); the code and docs are MIT
 13. [ToddlerBot Onshape document](https://cad.onshape.com/documents/565bc33af293a651f66e88d2), accessed 2026-11-17
 14. [ToddlerBot MakerWorld release](https://makerworld.com/en/models/1733983), accessed 2026-11-17
 15. [ToddlerBot GitHub issues](https://github.com/hshi74/toddlerbot/issues), accessed 2026-11-17
+16. [WowRobo shop: ToddlerBot 2.0, fully assembled version](https://shop.wowrobo.com/products/toddlerbot-2-0-assembly-version), seen in the shop's own search on 2026-12-24

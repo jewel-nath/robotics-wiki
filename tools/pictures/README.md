@@ -8,7 +8,7 @@ Scripts for the pictures in [pictures/](../../pictures/credits.yaml). They run b
 | [make_3d.py](make_3d.py) | The one command for the 3D model that a robot's page shows |
 | [models.yaml](models.yaml) | For each robot: the repository and commit, the file, the licence, the pose and the colours. Its top explains the fields |
 | [fetch_model.py](fetch_model.py) | Fetches only the folders needed into `vendor/models/<page>/`, and stops when the licence file does not say the licence |
-| [load_model.py](load_model.py) | Loads MJCF, URDF, xacro or STEP, poses it, and gives what is seen of it: the triangles by colour, or part by part |
+| [load_model.py](load_model.py) | Loads MJCF, URDF (its meshes may be DAE), xacro or STEP, poses it, and gives what is seen of it: the triangles by colour, or part by part |
 | [blender_studio.py](blender_studio.py) | The studio in Blender: lights, the two cameras, the floor that only shows the shadow |
 | [blender_lighten.py](blender_lighten.py) | Takes triangles away in Blender, in steps, and measures how far each step is from the full shape |
 | [prepare.py](prepare.py) | Makes product pictures of many makers look alike |
@@ -114,4 +114,12 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **A still from the maker's film** is a way when there is no photo of the whole robot. Name the film in `file`, and which frame in `note`.
 - **A `.xacro` is a URDF for the script:** write `format: urdf`. It finds `$(find package)` in the repository; `arguments` sets a `xacro:arg`.
 
-Not handled yet: DAE meshes in a URDF, and pictures laid on a mesh as its colour.
+- **A DAE mesh becomes one part for each of its colours,** called `<file>-<material>`, such as `H1-Material`. The colours in it count more than the one
+  that the URDF gives. Its unit is used and its `up_axis` is not, as in RViz.
+- **A `.xacro` may include a file from a package that is not in its repository,** such as `irobot_create_description` in the LoCoBot's. Name any folder for
+  that package in `packages`: a file with the same name in the fetched folders then takes its place.
+- **Boxes that stand for sensors or for the place of a gripper** are drawn like real parts, as at Baxter's hands. Put them in `leave_out`.
+- **The arms of a humanoid in a URDF often point to the sides.** Two joints of the shoulder together bring them down, as for Poppy.
+
+Not handled yet: pictures laid on a mesh as its colour. The script says which mesh has one, and `colours` gives it a plain colour. That is not enough where
+the picture is all there is to see, as on AutoRally's body.

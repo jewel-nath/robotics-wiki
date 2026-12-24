@@ -14,7 +14,7 @@ license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/ros-naoqi/naoqi_driver2", docs: "http://doc.aldebaran.com/2-8/family/nao_technical/index_dev_naov6.html", cad: , paper: , site: "https://maxtronics.com/en/nao", shop: "https://www.robotlab.com/store/nao-v6-standard-edition/"}
 specs: {arms: 2, dof: 25, payload_kg: , reach_mm: , mass_kg: 5.48, size_mm: , speed_mps: , runtime_h: 1.5}
 stack: {actuators: "DC motors with reduction gears (five motor types)", mcu: , compute: "Intel Atom E3845 quad-core 1.91 GHz, 4 GB DDR3, 32 GB eMMC; NAOqi OS (Gentoo-based Linux)", sensors: ["two 5 MP cameras", "four microphones", "sonar", "IMU (gyroscope and accelerometer)", "force sensors in each foot", "tactile sensors on head, hands and feet"], sim_models: ["URDF/Xacro (ros-naoqi/nao_robot nao_description, ROS 1)", "meshes (ros-naoqi/nao_meshes2, CC-BY-NC-ND-4.0)"], ros2: community}
-cost: {type: retail, usd: 16990, as_of: 2026-11-18, source: "https://www.robotlab.com/store/nao-v6-standard-edition/"}
+cost: {type: retail, usd: 16990, as_of: 2026-12-24, source: "https://www.robotlab.com/store/nao-v6-standard-edition/"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-06-22, stars: 21, active: true}
 use_cases: [education, research, competition]
@@ -44,7 +44,9 @@ Maxtronics runs the NAO6 support site [3][5], and resellers such as RobotLAB sti
 ## How it works
 
 NAOqi OS runs on the robot, and users program it with Choregraphe or the SDK, both included [1].
-Maxtronics' site links a "NAO7 project" but gives no details [5].
+Maxtronics says that a NAO7 is under development: a new computer in the head, six microphones, new leg
+actuators and hands, and a touch screen on the body. It names no price and no date (read 2026-12-24) [11].
+For the NAO6 it gives quotes [12].
 
 ROS 2 support comes from the ros-naoqi project, not the current maker; its naoqi_driver2 bridges
 NAOqi to ROS 2 through libqi, lists SoftBank Robotics staff among its maintainers, and its release
@@ -70,7 +72,7 @@ the meshes are CC BY-NC-ND 4.0, accepted at build time [6].
 
 | Item | Price (USD) | Type | Date | Source |
 |---|---|---|---|---|
-| NAO V6 Standard Edition: robot, charger, battery, Choregraphe, SDK, curriculum, 1-year warranty | 16,990 (starting at) | retail | 2026-11-18 | [1] |
+| NAO V6 Standard Edition: robot, charger, battery, Choregraphe, SDK, curriculum, 1-year warranty | 16,990 (starting at) | retail | 2026-12-24 | [1] |
 | NAO V6 for RoboCup teams, North and Latin America; 2-year warranty, no shipping or tax | 7,970 | retail | 2024 | [10] |
 
 RobotLAB also offers leasing [1]; the 2024 RoboCup price for Europe, Asia-Pacific and Japan was €5,784 [10].
@@ -99,7 +101,7 @@ RobotLAB also offers leasing [1]; the 2024 RoboCup price for Europe, Asia-Pacifi
 
 ## Sources
 
-1. [RobotLAB: NAO V6 Standard Edition](https://www.robotlab.com/store/nao-v6-standard-edition/), accessed 2026-11-18
+1. [RobotLAB: NAO V6 Standard Edition](https://www.robotlab.com/store/nao-v6-standard-edition/), accessed 2026-11-18 and 2026-12-24
 2. [Aldebaran NAO V6 developer guide: motors](http://doc.aldebaran.com/2-8/family/nao_technical/motors_naov6.html), accessed 2026-11-18
 3. [Wikipedia: Nao (robot)](https://en.wikipedia.org/wiki/Nao_(robot)), accessed 2026-11-18
 4. [The Robot Report: Maxvision buys core robot assets, including NAO and Pepper, from Aldebaran (2025-07-19)](https://www.therobotreport.com/maxvision-buys-core-robot-assets-including-nao-pepper-aldebaran/), accessed 2026-11-18
@@ -109,3 +111,5 @@ RobotLAB also offers leasing [1]; the 2024 RoboCup price for Europe, Asia-Pacifi
 8. [ros-naoqi nao_robot repository](https://github.com/ros-naoqi/nao_robot), accessed 2026-11-18
 9. [RoboCup-nao mailing list: Newsletter 1, new RoboCup soccer league (2025-10-07)](https://lists.robocup.org/archives/list/robocup-nao@lists.robocup.org/thread/UKXU72T3LDRS256SOYCASVTVHTGWBNSC/), accessed 2026-11-18
 10. [RoboCup SPL: Robot Pricing 2024](https://spl.robocup.org/?p=3962), accessed 2026-11-18
+11. [Maxtronics: NAO7](https://maxtronics.com/en/nao7/), accessed 2026-12-24
+12. [Maxtronics: NAO6](https://maxtronics.com/en/nao6/), accessed 2026-12-24

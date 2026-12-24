@@ -1,17 +1,20 @@
 """Load a robot's model, pose it, and give what a viewer sees of it: metres, front +x, up +z, on the floor.
 
-render_robots.py takes its triangles by colour, make_3d.py its parts and joints. MuJoCo reads MJCF and URDF, xacro turns a .xacro into a URDF, and
-cascadio reads STEP.
+render_robots.py takes its triangles by colour, make_3d.py its parts and joints. MuJoCo reads MJCF and URDF, xacro turns a .xacro into a URDF,
+pycollada reads the DAE meshes of a URDF, and cascadio reads STEP.
 """
 
 from __future__ import annotations
 
 import colorsys
 import re
+import sys
 import tempfile
+from copy import deepcopy
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Callable, Iterator, NamedTuple
+from xml.etree import ElementTree
 
 import mujoco
 import numpy as np
@@ -140,14 +143,22 @@ def compile_model(model: dict, file: Path) -> mujoco.MjModel:
     with tempfile.TemporaryDirectory() as scratch:
         if model["format"] == "urdf":
             file = readable_urdf(file, model, Path(scratch))
-        spec = mujoco.MjSpec.from_file(str(file))
+        if file.suffix in (".xml", ".urdf"):
+            spec = mujoco.MjSpec.from_file(str(file))
+        else:  # MuJoCo goes by the ending and does not know .mjcf
+            spec = mujoco.MjSpec.from_string(file.read_text(encoding="utf-8"))
+            spec.modelfiledir = str(file.parent)
         mend_mesh_paths(spec, file)
         lighten_heavy_meshes(spec, file.parent, Path(scratch))
+        for mesh in spec.meshes:
+            if "/dae-" in mesh.file:  # one colour of a mesh is often an open surface, which has no volume
+                mesh.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL
         return spec.compile()
 
 
 def mujoco_parts(model: dict, compiled: mujoco.MjModel, data: mujoco.MjData) -> Iterator[Part]:
     groups = model.get("groups", [1, 2])
+    drawn = set()
     for geom in range(compiled.ngeom):
         kind, material = compiled.geom_type[geom], compiled.geom_matid[geom]
         colour = compiled.mat_rgba[material] if material >= 0 else compiled.geom_rgba[geom]
@@ -156,6 +167,11 @@ def mujoco_parts(model: dict, compiled: mujoco.MjModel, data: mujoco.MjData) -> 
         mesh = compiled.geom_dataid[geom] if kind == mujoco.mjtGeom.mjGEOM_MESH else -1
         named = [("GEOM", geom), ("BODY", compiled.geom_bodyid[geom]), ("MATERIAL", material), ("MESH", mesh)]
         names = tuple(name for what, number in named if number >= 0 and (name := mujoco.mj_id2name(compiled, getattr(mujoco.mjtObj, f"mjOBJ_{what}"), number)))
+        if mesh >= 0:  # the same mesh in the same place, once to be seen and once for collisions, would flicker black in the picture
+            spot = mesh, *np.round(data.geom_xpos[geom], 5), *np.round(data.geom_xmat[geom], 3)
+            if spot in drawn:
+                continue
+            drawn.add(spot)
         points, triangles = mesh_of(compiled, mesh) if mesh >= 0 else plain_shape(kind, compiled.geom_size[geom])
         shape = f"mesh {mesh}" if mesh >= 0 else f"plain {kind} {compiled.geom_size[geom].tolist()}"
         place = data.geom_xmat[geom].reshape(3, 3).copy(), data.geom_xpos[geom].copy()
@@ -177,28 +193,87 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
 
     text = expanded(file, folder_of, model.get("arguments", {})) if file.suffix == ".xacro" else file.read_text(encoding="utf-8", errors="replace")
     text = re.sub(r"package://([^/\"]+)/", lambda match: folder_of(match[1]) + "/", text)
-    text = re.sub(r'filename="(?:file://)?([^"]+)"', lambda match: f'filename="{mesh_beside(file, match[1], top)}"', text)
+    text = re.sub(r'filename="(?:file://)?([^"]+)"', lambda match: f'filename="{file_beside(file, match[1], top)}"', text)
     # strippath: keep the folders. The rest lets a model load whose masses are missing or odd
     settings = 'strippath="false" discardvisual="false" fusestatic="false" balanceinertia="true" boundmass="0.001" boundinertia="0.000001"'
     text = re.sub(r"<mujoco>.*?</mujoco>|<!--.*?-->", "", text, flags=re.S)
     if 0 not in model.get("groups", [1, 2]):  # collision shapes are not drawn, and their files are often of a kind that MuJoCo cannot read
         text = re.sub(r"<collision\b[^>]*/>|<collision\b.*?</collision>", "", text, flags=re.S)
     text = re.sub(r"<robot\b[^>]*>", lambda match: f"{match[0]}<mujoco><compiler {settings}/></mujoco>", text, count=1)
+    if re.search(r'\.dae"', text, re.I):
+        text = with_dae_as_stl(text, scratch)
     copy = scratch / "robot.urdf"
     copy.write_text(text, encoding="utf-8")
     return copy
+
+
+def with_dae_as_stl(text: str, scratch: Path) -> str:
+    """The URDF with each DAE mesh as one STL for every colour in it, because MuJoCo reads no DAE and gives a mesh one colour."""
+    robot = ElementTree.fromstring(text)
+    ready: dict[str, list[tuple[Path, str | None]]] = {}
+    for link in robot.iter("link"):
+        for shape in [each for each in link if each.tag in ("visual", "collision")]:
+            mesh = shape.find("geometry/mesh")
+            if mesh is None or not (name := mesh.get("filename", "")).lower().endswith(".dae"):
+                continue
+            if name not in ready:
+                ready[name] = stl_by_colour(Path(name), scratch / f"dae-{len(ready)}")
+            place = list(link).index(shape)
+            link.remove(shape)
+            for file, colour in reversed(ready[name]):
+                piece = deepcopy(shape)
+                piece.find("geometry/mesh").set("filename", file.as_posix())
+                if colour:  # the colours in the mesh are finer than the one that the URDF may give to all of it
+                    for old in piece.findall("material"):
+                        piece.remove(old)
+                    ElementTree.SubElement(ElementTree.SubElement(piece, "material", name=colour), "color", rgba=colour)
+                link.insert(place, piece)
+    return ElementTree.tostring(robot, encoding="unicode")
+
+
+def stl_by_colour(file: Path, folder: Path) -> list[tuple[Path, str | None]]:
+    """An STL in metres for each material of a DAE, called <file>-<material>, and its colour as a URDF writes it. None: it names no colour."""
+    import collada
+
+    unread = [collada.common.DaeUnsupportedError, collada.common.DaeBrokenRefError, collada.common.DaeMalformedError]
+    scene = collada.Collada(str(file), ignore=unread)
+    found: dict[str, tuple[str | None, list[np.ndarray]]] = {}
+    for geometry in scene.scene.objects("geometry") if scene.scene else []:
+        for surface in geometry.primitives():
+            if isinstance(surface, collada.polylist.BoundPolylist):
+                surface = surface.triangleset()
+            if not isinstance(surface, collada.triangleset.BoundTriangleSet) or not len(surface):  # lines have no surface
+                continue
+            material = surface.material
+            shade = getattr(getattr(material, "effect", None), "diffuse", None)
+            if isinstance(shade, collada.material.Map):
+                print(f"{file.name}: the picture on {material.name or material.id} is not read. Give its colour in `colours`", file=sys.stderr)
+            colour = " ".join(f"{float(channel):.4g}" for channel in shade[:3]) + " 1" if isinstance(shade, tuple) else None
+            name = re.sub(r"\W+", "-", str(getattr(material, "name", None) or getattr(material, "id", None) or "plain"))
+            # a URDF takes the unit of a DAE and leaves its up_axis aside, as RViz does
+            found.setdefault(name, (colour, []))[1].append(surface.vertex[surface.vertex_index].reshape(-1, 3) * (scene.assetInfo.unitmeter or 1))
+    if not found:
+        raise RuntimeError(f"{file.name} has no surface that can be read")
+    folder.mkdir()
+    made = []
+    for name, (colour, corners) in found.items():
+        points = np.concatenate(corners)
+        stl = folder / f"{file.stem}-{name}.stl"
+        trimesh.Trimesh(points, np.arange(len(points)).reshape(-1, 3), process=False).export(stl)
+        made.append((stl, colour))
+    return made
 
 
 def top_of(file: Path) -> Path:
     return next(folder for folder in file.resolve().parents if (folder / ".git").exists())
 
 
-def mesh_beside(file: Path, name: str, top: Path) -> str:
-    """The path of a mesh that a model names from its own folder, or in full. When that path is wrong, the only file with this name in the repository."""
-    mesh = (file.parent / name).resolve()
-    if not mesh.is_file() and len(found := list(top.rglob(mesh.name))) == 1:
-        mesh = found[0]
-    return mesh.as_posix()
+def file_beside(file: Path, name: str, top: Path) -> str:
+    """The path of a mesh or a part of the model, named from the model's folder or in full. When it is wrong, the only file with this name in the repository."""
+    wanted = (file.parent / name).resolve()
+    if not wanted.is_file() and len(found := list(top.rglob(wanted.name))) == 1:
+        wanted = found[0]
+    return wanted.as_posix()
 
 
 def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, str]) -> str:
@@ -208,10 +283,14 @@ def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, s
 
     # $(find package) asks an installed ROS: answer it from the repository
     substitution_args._eval_find = substitution_args._eval_dict["find"] = folder_of
+    named = xacro.get_include_files
+    xacro.get_include_files = lambda *words: (file_beside(file, name, top_of(file)) for name in named(*words))  # a wrong path, as for a mesh
     try:
         return xacro.process_file(str(file), mappings={name: str(value) for name, value in arguments.items()}).toxml()
     except (xacro.XacroException, substitution_args.SubstitutionException) as problem:
         raise RuntimeError(f"{file.name}: {problem}") from problem
+    finally:
+        xacro.get_include_files = named
 
 
 def mend_mesh_paths(spec: mujoco.MjSpec, file: Path) -> None:
@@ -220,7 +299,7 @@ def mend_mesh_paths(spec: mujoco.MjSpec, file: Path) -> None:
         path = Path(spec.meshdir or "", mesh.file)
         if mesh.file and not (file.parent / path).is_file():
             mesh.name = mesh.name or path.stem
-            mesh.file = mesh_beside(file, path.as_posix(), top_of(file))
+            mesh.file = file_beside(file, path.as_posix(), top_of(file))
 
 
 def lighten_heavy_meshes(spec: mujoco.MjSpec, folder: Path, scratch: Path) -> None:

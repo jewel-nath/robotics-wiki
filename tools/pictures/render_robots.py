@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["cascadio>=0.0.17", "fast-simplification>=0.1.9", "mujoco>=3.3", "networkx>=3", "numpy>=2", "pillow>=11", "pyyaml>=6", "trimesh>=4.6", "xacro>=2.2"]
+# dependencies = ["cascadio>=0.0.17", "fast-simplification>=0.1.9", "mujoco>=3.3", "networkx>=3", "numpy>=2", "pillow>=11", "pycollada>=0.9", "pyyaml>=6", "trimesh>=4.6", "xacro>=2.2"]
 # ///
 """Render the pictures of robots from their open 3D models, as tools/pictures/models.yaml describes them.
 
@@ -86,10 +86,11 @@ def fade_shadow(image: Image.Image, edge: float) -> Image.Image:
 
 
 def save(image: Image.Image, file: Path, most_kb: int) -> None:
-    for quality in range(84, 40, -4):
-        image.save(file, "WEBP", quality=quality, method=6)
-        if file.stat().st_size <= most_kb * 1024:
-            return
+    for shadow in (100, 80):  # the soft shadow of a large robot weighs more than the robot: 80 is at most 2 of 255 steps off
+        for quality in range(84, 40, -4):
+            image.save(file, "WEBP", quality=quality, alpha_quality=shadow, method=6)
+            if file.stat().st_size <= most_kb * 1024:
+                return
     raise RuntimeError(f"{file.name} is still over {most_kb} KB")
 
 

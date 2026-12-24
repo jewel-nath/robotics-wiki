@@ -51,6 +51,53 @@ aero-hand-open:
   # white plastic with pads of grey silicone, as in the maker's shop
   colours: {"*_tip_link": "#85888c", white: "#c4c8cc"}
 
+aharobot:
+  repo: https://github.com/hilookas/Astra_Hardwares
+  commit: 27528e9831311ebd2a5b1e9a651940c1c18a08d3
+  folders: [Astra/Astra.STEP, README.md]
+  file: Astra/Astra.STEP
+  format: step
+  licence: GPL-3.0 with added terms that forbid commercial use
+  licence_file: README.md
+  by: "Haiqin Cui, Yifu Yuan, Yan Zheng and Jianye Hao"
+  shows: "Both arms are at the lower end of their rails"
+  note: "Astra/Astra.STEP: the whole robot"
+  front: +z
+  up: +y
+  # aluminium profiles and black plastic, as in the photos of its makers: the CAD has no colours for the plastic
+  colours: {"LCF*": "#c8d2d8 metal", "GT45*": "#c8d2d8 metal", "MGN7C*": "#c8d2d8 metal", "AXK*": "#c8d2d8 metal", "hexagon*": "#908880 metal", "*.step*": "#1f2023", "*": "#2a2b2f"}
+
+alohamini:
+  repo: https://github.com/liyiteng/AlohaMini
+  commit: a8ebf772ee206d682412a01da23e25f917d5c107
+  folders: [AlohaMini2/urdf/alohamini2, LICENSE]
+  file: AlohaMini2/urdf/alohamini2/urdf/alohamini2.urdf
+  format: urdf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: Li Yiteng and Wu Zhiyong
+  shows: AlohaMini2
+  packages: {alohamini2_urdf: AlohaMini2/urdf/alohamini2}
+  front: -y
+  # white parts and black arms, as in the photos of its makers: the model has one grey
+  colours: {"Link*": "#4a5260", "*_camera": "#26272b", base_link: "#c4c8cc", vertical_link: "#c4c8cc", "*": "#26272b"}
+
+am-arm200:
+  repo: https://github.com/liyiteng/AM-ARM
+  commit: c8dffab5763c34d822f069b64a1dbf3d4437e5c1
+  folders: [am-arm200/urdf, LICENSE]
+  file: am-arm200/urdf/urdf/am-arm200.urdf
+  format: urdf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: Li Yiteng and Wu Zhiyong
+  packages: {am-arm200: am-arm200/urdf}
+  shows: The follower arm
+  front: -y
+  pose: {left_shoulder_lift: 0.5, left_elbow_flex: 0.5, left_wrist_flex: 1.5, left_gripper: 0.3}
+  # all black, as in the photo of its makers: the model has one grey
+  colours: {"*": "#26272b"}
+
 crazyflie:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -135,6 +182,50 @@ leap-hand:
   up: +x
   pose: {if_mcp: 0.3, if_pip: 0.35, if_dip: 0.3, mf_mcp: 0.2, mf_pip: 0.3, mf_dip: 0.25, rf_mcp: 0.3, rf_pip: 0.35, rf_dip: 0.3, th_cmc: 0.6, th_axl: 0.3, th_mcp: 0.3, th_ipl: 0.3}
 
+microban:
+  repo: https://github.com/Rhoban/microban
+  commit: d0a128d180ecfce69eaaf31b295a0fce31280bfd
+  folders: [src/model/mjcf, LICENSE, cad/LICENSE]
+  file: src/model/mjcf/robot.xml
+  format: mjcf
+  # the header of robot.xml says Apache-2.0, but its shapes come from the CAD, which cad/LICENSE keeps for non-commercial use
+  licence: CC-BY-NC-SA-4.0
+  licence_file: LICENSE
+  by: Marc Duclusaud
+  # black, as in the photos of its maker: the model is grey
+  colours: {"xl330*": "#1f2023", "*idle*": "#1f2023", "*": "#303136"}
+
+moss:
+  repo: https://github.com/metrox-eth/moss
+  commit: 2b48772bd018a1709c77217997042800cd275456
+  folders: [simulation/mujoco, LICENSE, LICENSE-HARDWARE, NOTICE]
+  file: simulation/mujoco/model/moss_robot.xml
+  format: mjcf
+  licence: CC-BY-NC-SA-4.0 AND Apache-2.0
+  licence_file: [LICENSE-HARDWARE, LICENSE]
+  by: Laurent Genoud
+  shows: "V0.6, without its lidar, cameras and computer"
+  note: "The rover is under CC BY-NC-SA 4.0, the SO-101 arm and the gripper under Apache-2.0. The model leaves out the electronics"
+  keyframe: home
+  # the colours of the photo of its maker: the model has a brighter red and blue
+  colours: {"SO101_*": "#c33038", "NC90_*": "#53707d", Upper_cover_R9: "#53707d", "14_Bin*": "#53707d", "Track_*": "#5c625e"}
+
+open-duck-mini:
+  repo: https://github.com/apirrone/Open_Duck_Mini
+  commit: b23317a485b3cec7d8417f352478778b3475173c
+  folders: [mini_bdx/robots/open_duck_mini_v2, LICENSE]
+  file: mini_bdx/robots/open_duck_mini_v2/robot.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: Antoine Pirrone
+  shows: Version 2
+  note: "The model has no lamps in its eyes and no torch on its head"
+  groups: [0]
+  # white, black feet and black ears, as in the photos of its maker: the model has them yellow
+  colours: {head: "#c4c8cc", "body_*": "#c4c8cc", "*_cache": "#c4c8cc", "trunk_*": "#c4c8cc", "roll_motor_*": "#c4c8cc", "foot_*": "#26272b", "*_antenna_holder": "#26272b", head_bot_sheet: "#26272b", "*_roll_to_pitch": "#26272b", sg90: "#26272b"}
+  pose: {left_hip_yaw: 0.002, left_hip_roll: 0.053, left_hip_pitch: -0.63, left_knee: 1.368, left_ankle: -0.784, right_hip_yaw: -0.003, right_hip_roll: -0.065, right_hip_pitch: 0.635, right_knee: 1.379, right_ankle: -0.796}
+
 petoi-nybble-bittle:
   repo: https://github.com/PetoiCamp/ros_opencat
   commit: 85962928970ee47f38d53cad56f8e304863a87f5
@@ -149,6 +240,21 @@ petoi-nybble-bittle:
   # it stands as in the photos of Petoi: the model lies flat
   pose: {shrfs_joint: -0.7, shrft_joint: 2.0, shlfs_joint: -0.7, shlft_joint: 2.0, shrrs_joint: 0.7, shrrt_joint: 2.0, shlrs_joint: 0.7, shlrt_joint: 2.0}
   colours: {"th_*": "#f7b500", "head__1": "#f7b500", "base_link": "#f7b500", "[a-l]_1": "#f7b500", "[a-l]__1": "#f7b500", "screw*": "#a8a8a8 metal", "*": "#26272b"}
+
+reachy-mini:
+  repo: https://github.com/pollen-robotics/reachy_mini
+  commit: 67514b7b4e622db14cc9710f002a27bc70901f6d
+  folders: [src/reachy_mini/descriptions/reachy_mini/mjcf, README.md]
+  file: src/reachy_mini/descriptions/reachy_mini/mjcf/reachy_mini.xml
+  format: mjcf
+  # the README: "Hardware design files are licensed under Creative Commons BY-SA-NC". It names no version
+  licence: CC-BY-NC-SA
+  licence_file: README.md
+  by: Pollen Robotics
+  note: "The code of the repository is under Apache-2.0, its hardware files are for non-commercial use"
+  # awake, as the program of its maker holds the head; the six rods under it follow
+  pose: {stewart_1: 0.525, stewart_2: -0.669, stewart_3: 0.607, stewart_4: -0.607, stewart_5: 0.669, stewart_6: -0.525}
+  colours: {body_down_3dprint_material: "#c4c8cc", body_top_3dprint_material: "#c4c8cc", "head_*_3dprint_material": "#c4c8cc", "*_lens_d?0_material": "#17181b"}
 
 robonine-parallel-gripper:
   repo: https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper
@@ -267,3 +373,18 @@ unitree-go2:
   keyframe: home
   # the model's own grey turns lilac in our light; the real one is silver-grey
   colours: {gray: "#a4a9b0", metal: "#c4c8cc metal", white: "#f4f6f8"}
+
+xlerobot-pro:
+  repo: https://github.com/Minko82/xlerobot-pro
+  commit: 5966bbebe912909b720dfcc9b601cd8a6f01d2bd
+  folders: [src/xlerobot_pro/assets/xlerobot, LICENSE]
+  file: src/xlerobot_pro/assets/xlerobot/xlerobot.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: Artemis Shaw and seven co-authors
+  shows: "The makers' model, without its computer, power station and omni wheels"
+  front: -x
+  pose: {Pitch_L: 0.8, Elbow_L: 0.8, Wrist_Pitch_L: 0.5, Jaw_L: 0.4, Pitch_R: 0.8, Elbow_R: 0.8, Wrist_Pitch_R: 0.5, Jaw_R: 0.4}
+  # black and cyan, as in the photos of its makers. No photo shows the whole cart, so its black is only seen at the top
+  colours: {raskogbody: "#26272b", "raskogwheel*": "#26272b", topbase1: "#1fa5ad", tophead1: "#1fa5ad", tophead5: "#1fa5ad", tophead6: "#c8ccd0 metal", white: "#2a2b2f"}

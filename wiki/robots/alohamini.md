@@ -118,7 +118,8 @@ stops on a servo overload after 650 ms, or 80 ms near stall. By default it opens
 - **AlohaMini1:** a ROS package with RViz for ROS 1 and ROS 2, Gazebo for ROS 1 only [8]. All 13 moving
   joints have limits of zero: PyBullet freezes them, MuJoCo leaves them free (issue 20) [8][11].
 - **AlohaMini2:** the URDF adds up to 75.5 kg, because three body cameras and three wheel links each carry
-  a 10.1 kg copy of base and carriage. The wheels are fixed; the base slides on virtual joints [9].
+  a 10.1 kg copy of base and carriage. The wheels are fixed; the base slides on virtual joints [9]. The visual
+  and collision meshes of both arm bases have a wrong path, so correct it before loading (seen 2026-12-24) [9].
 - **Isaac Sim:** the fork builds a scene from a phone video of a room and scripts episodes in it [10].
 
 ## What it is used for
@@ -194,7 +195,7 @@ authors claim about 60 and 120 minutes, with the arms already built [1][2].
 6. [AlohaMini2 assembly guide, with photos](https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini2/docs/assembly_guide.md), accessed 2026-12-18
 7. [AlohaMini2 print guide](https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini2/docs/print_guide.md), accessed 2026-11-05
 8. [AlohaMini1 simulation package and URDF](https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini1/simulation), accessed 2026-12-18
-9. [AlohaMini2 and AlohaMini2 Pro URDFs](https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini2/urdf), accessed 2026-12-18
+9. [AlohaMini2 and AlohaMini2 Pro URDFs](https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini2/urdf), accessed 2026-12-18 and 2026-12-24
 10. [lerobot_alohamini, the LeRobot fork (docs, robot classes, debug scripts)](https://github.com/liyiteng/lerobot_alohamini), accessed 2026-12-18
 11. [AlohaMini issue tracker](https://github.com/liyiteng/AlohaMini/issues), accessed 2026-12-18
 12. [lerobot_alohamini pull requests](https://github.com/liyiteng/lerobot_alohamini/pulls), accessed 2026-12-18

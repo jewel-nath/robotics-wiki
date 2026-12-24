@@ -85,7 +85,7 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **A hole with four corners may be the maker's own.** The small holes of the SO-101 are like that in the full model too.
 - **A shape that stands in several places is in the file once.** So five equal motors weigh as much as one.
 - **A joint that the model couples to another one** (`equality/joint`), such as the second finger of a gripper, moves with it and gets no slider
-  of its own. Name the one that should have the slider in `joints`. A linkage closed by `equality/connect` stands still.
+  of its own. Name the one that should have the slider in `joints`. A linkage closed by `equality/connect` stands still under the sliders.
 - **A robot of parts from several makers** needs all their licences: `licence: MIT AND BSD-3-Clause`, and a list of files in `licence_file`.
 
 ## Traps
@@ -101,6 +101,12 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **Bare metal needs the word `metal`.** Without it, silver looks like grey plastic.
 - **CAD often has +y up.** Set `front` and `up`.
 
+- **A linkage closed by `equality/connect` follows** the joints in `pose`, such as the six rods under Reachy Mini's head. Name the driven joints only.
+  The script stops when the linkage cannot close.
+- **A URDF's collision shapes are left out before loading,** unless `groups` names 0: their files are often of a kind that MuJoCo cannot read.
+- **A wrong mesh path in a URDF is mended** when only one file in the fetched folders has that name.
+- **Has the repository both a URDF and an MJCF?** Look at both: in one of them a part may stand in the wrong place, as the tower of XLeRobot-Pro does.
+- **A still from the maker's film** is a way when there is no photo of the whole robot. Name the film in `file`, and which frame in `note`.
 - **A `.xacro` is a URDF for the script:** write `format: urdf`. It finds `$(find package)` in the repository; `arguments` sets a `xacro:arg`.
 
 Not handled yet: DAE meshes in a URDF, and pictures laid on a mesh as its colour.

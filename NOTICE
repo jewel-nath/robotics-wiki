@@ -57,9 +57,14 @@ their own. Their entries there name the maker and the source.
   line-up/unitree-go2, 3d/interbotix-x-series-arms, 3d/unitree-g1,
   3d/unitree-go2
 - CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
+- CC-BY-NC-SA: robots/reachy-mini, line-up/reachy-mini
+- CC-BY-NC-SA-4.0: robots/microban, line-up/microban
+- CC-BY-NC-SA-4.0 AND Apache-2.0: robots/moss, line-up/moss
 - CERN-OHL-P-2.0: robots/robonine-parallel-gripper,
   line-up/robonine-parallel-gripper
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
+- GPL-3.0 with added terms that forbid commercial use: robots/aharobot,
+  line-up/aharobot
 - MIT: robots/crazyflie, robots/fastbot, robots/leap-hand,
   robots/petoi-nybble-bittle, robots/umi-gripper, line-up/crazyflie,
   line-up/fastbot, line-up/leap-hand, line-up/petoi-nybble-bittle,

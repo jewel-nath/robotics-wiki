@@ -18,10 +18,12 @@ LICENCE_WORDS = {
     "CC-BY-4.0": ["attribution 4.0"],
     "CC-BY-SA-4.0": ["attribution-sharealike 4.0"],
     "CC-BY-NC-SA-4.0": ["attribution-noncommercial-sharealike 4.0"],
+    "CC-BY-NC-SA": ["creative commons by-sa-nc"],  # Pollen Robotics names no version
     "CERN-OHL-P-2.0": ["cern open hardware licence version 2", "permissive"],
     "CERN-OHL-S-2.0": ["cern open hardware licence version 2", "strongly reciprocal"],
     "CERN-OHL-W-2.0": ["cern open hardware licence version 2", "weakly reciprocal"],
     "GPL-3.0": ["gnu general public license", "version 3"],
+    "GPL-3.0 with added terms that forbid commercial use": ["gnu general public license v3.0", "may not use the material for commercial purposes"],
 }
 
 

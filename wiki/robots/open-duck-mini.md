@@ -11,7 +11,7 @@ openness: full
 maker: Antoine Pirrone and contributors
 year: 2024
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
-links: {repo: "https://github.com/apirrone/Open_Duck_Mini", docs: "https://tnkr.ai/explore/docs/open-duck-mini/open-duck-mini-v2", cad: "https://cad.onshape.com/documents/64074dfcfa379b37d8a47762/w/3650ab4221e215a4f65eb7fe/e/0505c262d882183a25049d05", paper: , site: }
+links: {repo: "https://github.com/apirrone/Open_Duck_Mini", docs: "https://tnkr.ai/explore/docs/open-duck-mini/open-duck-mini-v2", cad: "https://cad.onshape.com/documents/64074dfcfa379b37d8a47762/w/3650ab4221e215a4f65eb7fe/e/0505c262d882183a25049d05", paper: , site: , shop: "https://tnkr.ai/open-duck-mini/open-duck-mini-v2/kit"}
 specs: {dof: 16, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
 stack: {actuators: [feetech-sts3215, pwm-servo, "14 Feetech STS3215 serial-bus servos (7.4 V) and 2 9 g hobby servos"], mcu: , compute: "Raspberry Pi Zero 2W", sensors: ["BNO055 IMU", "4 foot contact switches"], sim_models: ["URDF (Open_Duck_Mini repo)", "MJCF (Open_Duck_Mini repo and Open_Duck_Playground)"], ros2: none}
 cost: {type: bom, usd: 437, as_of: 2026-11-17, source: "https://docs.google.com/spreadsheets/d/1gq4iWWHEJVgAA_eemkTEsshXqrYlFxXAPwO515KpCJc/edit?usp=sharing"}
@@ -93,8 +93,8 @@ fitted STS3215 parameters are published, so you do not need to redo the identifi
   The sheet's own lowest-price estimate is EUR 331.10 (about USD 364) [2].
 - **With the expression package:** EUR 432.34 (about USD 475); some of these parts only come in bulk packs [2].
 - **Biggest item:** 14 STS3215 servos at EUR 14 each, EUR 196 in total, about half the BOM [2].
-- **Kit:** Tnkr sells an Open Duck kit with parts, hardware and electronics, listed at USD 600 on
-  2026-11-17 (seller's price) [13].
+- **Kit:** Tnkr sells an Open Duck kit with parts, hardware and electronics, listed at USD 600
+  without shipping on 2026-12-24 (seller's price); a camera, a microphone and a cable sheath are not in it [18].
 - The README rounds the target to "under $400" [1]; the itemised sheet is in euros and links to EU shops.
 - **Buy instead:** Pollen Robotics announced Microduck, a 25 cm duck robot at USD 399, in August 2026.
   It is a separate product, not a kit of this design [17].
@@ -184,3 +184,4 @@ so reuse rights for that code are unclear until the authors add one [8][9][10].
 15. [Hackaday, Disney's bipedal BDX-series droid gets the DIY treatment](https://hackaday.com/2025/04/05/disneys-bipedal-bdx-series-droid-gets-the-diy-treatment), accessed 2026-11-17
 16. [Open_Duck_Mini issue tracker](https://github.com/apirrone/Open_Duck_Mini/issues), accessed 2026-11-17
 17. [TechCrunch, Hugging Face is selling a 399 USD open-source duck robot](https://techcrunch.com/2026/08/27/hugging-face-is-selling-a-cute-399-open-source-duck-robot-microduck/), accessed 2026-11-17
+18. [Tnkr: Open Duck Mini V2 kit](https://tnkr.ai/open-duck-mini/open-duck-mini-v2/kit), accessed 2026-12-24

@@ -399,6 +399,8 @@ PC.
 | 2026-12-24 | The small copies of see-through pictures keep their shadow at `alpha_quality=80`, at most 2 of 255 steps off. With it, and counted as GitHub Pages sends it, the front page weighs 458 KB before scrolling. The 597 KB above were counted without compression |
 | 2026-12-24 | When a ninth section comes, the bar moves closer together below 1440 px and leaves out the sign "/", so that it fits from 1180 px on |
 | 2026-12-24 | The front page keeps its amount for whoever opens a robot and comes back |
+| 2026-12-24 | A robot printed at home has its maker's colours when the maker's photos show them clearly, and the wiki's orange when they do not |
+| 2026-12-24 | A model that leaves out parts of the robot may be drawn when the line under the picture names them (`shows`), as for XLeRobot-Pro and MOSS |
 
 ## 10. Checks
 
@@ -476,12 +478,12 @@ moves a robot to another row when its model is only a part of the robot.
 
 | Way | Robots |
 |---|---|
-| Render the model in the robot's own repository, or one its page names (47) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, autorally, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, f1tenth, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, ruka, sesame, so-arm-102, stack-chan, trifinger, turtlebot, turtlebot3, upkie, xlerobot, xlerobot-pro, yor |
+| Render the model in the robot's own repository, or one its page names (46) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, autorally, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, f1tenth, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, sesame, so-arm-102, stack-chan, trifinger, turtlebot, turtlebot3, upkie, xlerobot, xlerobot-pro, yor |
 | Render its CAD files (3) | electronbot, openbot, stanford-doggo |
 | Render, and keep the model's non-commercial terms in the credit (7) | aharobot, fetch, inmoov, microban, moss, nanosaur, reachy-mini |
-| Take the maker's picture (11) | anki-vector, blossom, cmu-pixel, coglet, jibo, makerspet, mobile-aloha, nao, pepper, rosmo, yahboom-microros-cars |
+| Take the maker's picture (12) | anki-vector, blossom, cmu-pixel, coglet, jibo, makerspet, mobile-aloha, nao, pepper, rosmo, ruka, yahboom-microros-cars |
 
-Looked at on 2026-12-24 and moved to the maker's picture: the files of blossom are clips and flat plates, those of rosmo only the circuit board,
+Looked at on 2026-12-24 and moved to the maker's picture: the model of ruka has no forearm, where its servos are, the files of blossom are clips and flat plates, those of rosmo only the circuit board,
 the model of coglet has no eyes, and that of makerspet is cylinders and a dome.
 
 The models of agibot-x1 and kayra have only the legs, so these two probably need the maker's picture. The meshes of NAO and Pepper are CC BY-NC-ND,

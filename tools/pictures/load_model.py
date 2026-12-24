@@ -155,14 +155,24 @@ def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
 
     text = expanded(file, folder_of, model.get("arguments", {})) if file.suffix == ".xacro" else file.read_text(encoding="utf-8", errors="replace")
     text = re.sub(r"package://([^/\"]+)/", lambda match: folder_of(match[1]) + "/", text)
-    text = re.sub(r'filename="(?:file://)?(?![A-Za-z]:|/)([^"]+)"', lambda match: f'filename="{(file.parent / match[1]).resolve().as_posix()}"', text)
+    text = re.sub(r'filename="(?:file://)?(?![A-Za-z]:|/)([^"]+)"', lambda match: f'filename="{mesh_beside(file, match[1], top)}"', text)
     # strippath: keep the folders. The rest lets a model load whose masses are missing or odd
     settings = 'strippath="false" discardvisual="false" fusestatic="false" balanceinertia="true" boundmass="0.001" boundinertia="0.000001"'
-    text = re.sub(r"<mujoco>.*?</mujoco>", "", text, flags=re.S)
+    text = re.sub(r"<mujoco>.*?</mujoco>|<!--.*?-->", "", text, flags=re.S)
+    if 0 not in model.get("groups", [1, 2]):  # collision shapes are not drawn, and their files are often of a kind that MuJoCo cannot read
+        text = re.sub(r"<collision\b[^>]*/>|<collision\b.*?</collision>", "", text, flags=re.S)
     text = re.sub(r"<robot\b[^>]*>", lambda match: f"{match[0]}<mujoco><compiler {settings}/></mujoco>", text, count=1)
     copy = scratch / "robot.urdf"
     copy.write_text(text, encoding="utf-8")
     return copy
+
+
+def mesh_beside(file: Path, name: str, top: Path) -> str:
+    """The path of a mesh that a URDF names from its own folder. When that path is wrong, the only file with this name in the repository."""
+    mesh = (file.parent / name).resolve()
+    if not mesh.is_file() and len(found := list(top.rglob(mesh.name))) == 1:
+        mesh = found[0]
+    return mesh.as_posix()
 
 
 def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, str]) -> str:
@@ -204,8 +214,29 @@ def posed(model: dict, file: Path) -> tuple[mujoco.MjModel, mujoco.MjData]:
     for follower, (leader, curve) in couplings(compiled, set(given)).items():
         if follower not in given:
             data.qpos[compiled.jnt_qposadr[follower]] = curve(data.qpos[compiled.jnt_qposadr[leader]])
+    if given and np.any(compiled.eq_active0 & (compiled.eq_type == mujoco.mjtEq.mjEQ_CONNECT)):
+        close_linkages(compiled, data, set(given))
     mujoco.mj_forward(compiled, data)
     return compiled, data
+
+
+def close_linkages(compiled: mujoco.MjModel, data: mujoco.MjData, held: set[int]) -> None:
+    """Move the joints that `pose` does not name until the rods of a linkage meet again, such as those under a head on six rods."""
+    still = [dof for dof in range(compiled.nv) if compiled.dof_jntid[dof] in held]
+    for _ in range(100):
+        mujoco.mj_forward(compiled, data)
+        slopes = np.zeros((data.nefc, compiled.nv))
+        if mujoco.mj_isSparse(compiled):
+            mujoco.mju_sparse2dense(slopes, data.efc_J, data.efc_J_rownnz, data.efc_J_rowadr, data.efc_J_colind)
+        else:
+            slopes[:] = data.efc_J.reshape(slopes.shape)
+        apart, slopes = data.efc_pos[: data.ne], slopes[: data.ne]  # the rows of the couplings come first
+        if np.abs(apart).max() < 1e-5:
+            return
+        slopes[:, still] = 0
+        step = -np.linalg.lstsq(slopes, apart, rcond=1e-6)[0]
+        mujoco.mj_integratePos(compiled, data.qpos, step * min(1, 0.3 / np.abs(step).max()), 1)
+    raise RuntimeError(f"with this pose the linkage stays {np.abs(apart).max() * 1000:.1f} mm open")
 
 
 def joint_number(compiled: mujoco.MjModel, joint: str) -> int:

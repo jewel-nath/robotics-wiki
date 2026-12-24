@@ -111,7 +111,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [Coglet](coglet.md) | Companions & Desk Pets | — | 9 | — | $189.38 as a kit (2026-11-17) | 3 (Medium) | partial | A | researched | 2026-11-17 |
 | [Vector (Anki, Digital Dream Labs)](anki-vector.md) | Companions & Desk Pets, Mobile Robots | — | 4 | — | $249.99 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [Blossom](blossom.md) | Companions & Desk Pets | — | 5 | — | $250 in parts (2019-05-21) | 2 (Easy) | full | B | researched | 2026-11-18 |
-| [Reachy Mini](reachy-mini.md) | Companions & Desk Pets | — | 9 | — | $499 to buy (2026-11-18) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
+| [Reachy Mini](reachy-mini.md) | Companions & Desk Pets | — | 9 | — | $499 to buy (2026-12-24) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
 | [Jibo](jibo.md) | Companions & Desk Pets | — | 3 | — | $899 to buy (2017-10-25) | — | closed-reference | B | researched | 2026-11-18 |
 | [Pepper](pepper.md) | Companions & Desk Pets, Humanoids | 2 | 20 | — | $32,000 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
 | [ElectronBot](electronbot.md) | Companions & Desk Pets | 2 | 6 | — | — | 4 (Hard) | full | B | researched | 2026-11-18 |

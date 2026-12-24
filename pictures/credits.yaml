@@ -20,6 +20,9 @@
 # ---- robots, and the same robots at one scale for the line-up ----
 
 robots/aero-hand-open: {how: model, by: TetherIA, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/tetheria_aero_hand_open", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24, shows: "Right hand", note: "The palm is one part in the model, so its grey pad is not seen"}
+robots/aharobot: {how: model, by: "Haiqin Cui, Yifu Yuan, Yan Zheng and Jianye Hao", from: "https://github.com/hilookas/Astra_Hardwares", commit: "27528e9", licence: GPL-3.0 with added terms that forbid commercial use, made: 2026-12-24, shows: "Both arms are at the lower end of their rails", note: "Astra/Astra.STEP: the whole robot"}
+robots/alohamini: {how: model, by: Li Yiteng and Wu Zhiyong, from: "https://github.com/liyiteng/AlohaMini", commit: a8ebf77, licence: Apache-2.0, made: 2026-12-24, shows: "AlohaMini2"}
+robots/am-arm200: {how: model, by: Li Yiteng and Wu Zhiyong, from: "https://github.com/liyiteng/AM-ARM", commit: c8dffab, licence: Apache-2.0, made: 2026-12-24, shows: "The follower arm"}
 robots/anki-vector: {how: maker, by: ANKI, from: "https://anki.bot/products/vector-robot", file: "https://anki.bot/cdn/shop/products/Vector_Product_LookingRight_1000px.jpg", made: 2026-12-24, shows: "Vector 2.0"}
 robots/blossom: {how: maker, by: "Hoffman Lab, Cornell", from: "https://sites.coecis.cornell.edu/hrc2/project/blossom/", file: "http://guyhoffman.com/wp-content/uploads/2017/08/blossom-jellyfish.jpg", made: 2026-12-24, note: "Cut out of its wall. The repository has only clips and flat plates as CAD"}
 robots/coglet: {how: maker, by: NMRobotics, from: "https://nmrobots.com/products/pre-assembled-coglet-1", file: "https://nmrobots.com/cdn/shop/files/Coglet_Graphics_18.png", made: 2026-12-24, note: "The open model has no eyes"}
@@ -27,15 +30,21 @@ robots/crazyflie: {how: model, by: whoenig, from: "https://github.com/google-dee
 robots/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/legalaspro/fastbot", commit: a9e9f64, licence: MIT, made: 2026-12-24}
 robots/franka-panda: {how: model, by: Franka Emika, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24, shows: "Panda"}
 robots/interbotix-x-series-arms: {how: model, by: Trossen Robotics, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_vx300s", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24, shows: "ViperX 300 S"}
+robots/jibo: {how: maker, by: Jibo Inc., from: "https://robotsguide.com/robots/jibo", file: "https://cdn.sanity.io/images/7p2whiua/production/5223056186e6111ed2ab17634240cc441216185b-2048x1536.jpg", made: 2026-12-24, note: "Cut out of its room by hand. The page of the maker is gone: the Robots Guide of IEEE keeps the photo and credits it to Jibo"}
 robots/koch-v1-1: {how: model, by: s1lent4gnt, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/low_cost_robot_arm", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24}
 robots/leap-hand: {how: model, by: Ananye Agarwal, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "The first version, right hand"}
 robots/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 robots/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
 robots/makerspet: {how: maker, by: Makerspet, from: "https://github.com/makerspet/makerspet_mini", file: "https://github.com/user-attachments/assets/a637f379-5ba2-4407-a00a-5fa81ebb6755", made: 2026-12-24, shows: "Mini", note: "The open model is only cylinders and a dome"}
+robots/microban: {how: model, by: Marc Duclusaud, from: "https://github.com/Rhoban/microban", commit: d0a128d, licence: CC-BY-NC-SA-4.0, made: 2026-12-24}
+robots/moss: {how: model, by: Laurent Genoud, from: "https://github.com/metrox-eth/moss", commit: 2b48772, licence: CC-BY-NC-SA-4.0 AND Apache-2.0, made: 2026-12-24, shows: "V0.6, without its lidar, cameras and computer", note: "The rover is under CC BY-NC-SA 4.0, the SO-101 arm and the gripper under Apache-2.0. The model leaves out the electronics"}
+robots/open-duck-mini: {how: model, by: Antoine Pirrone, from: "https://github.com/apirrone/Open_Duck_Mini", commit: b23317a, licence: Apache-2.0, made: 2026-12-24, shows: "Version 2", note: "The model has no lamps in its eyes and no torch on its head"}
 robots/openbot: {how: drawn, made: 2026-12-24}
 robots/petoi-nybble-bittle: {how: model, by: Petoi, from: "https://github.com/PetoiCamp/ros_opencat", commit: "8596292", licence: MIT, made: 2026-12-24, shows: "Bittle, the version with the NyBoard", note: "The model is all grey: the colours are those of the Bittle X V2 in Petoi's shop"}
+robots/reachy-mini: {how: model, by: Pollen Robotics, from: "https://github.com/pollen-robotics/reachy_mini", commit: 67514b7, licence: CC-BY-NC-SA, made: 2026-12-24, note: "The code of the repository is under Apache-2.0, its hardware files are for non-commercial use"}
 robots/robonine-parallel-gripper: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", commit: 42b4e72, licence: CERN-OHL-P-2.0, made: 2026-12-24, note: "models/RB9.01.062.000 Gripper.STEP: the whole gripper with its servo and the camera on its holder"}
 robots/rosmo: {how: maker, by: the ROSMO project, from: "https://rosmo-robot.github.io", file: "https://raw.githubusercontent.com/rosmo-robot/rosmo-robot.github.io/master/assets/img/v1/0.8-side.jpeg", made: 2026-12-24, shows: "Version 0.8 with four motors, a lidar and a gripper", note: "Cut out of its carpet by hand. The repository has only the circuit board as a model"}
+robots/ruka: {how: maker, by: "the RUKA project, New York University", from: "https://ruka-hand.github.io", file: "https://ruka-hand.github.io/static/videos/durability.mp4", made: 2026-12-24, note: "The sixth frame of the film, cut out of its table. The open model has only the hand and the palm, not the forearm with the servos"}
 robots/sesame: {how: model, by: Dorian Todd, from: "https://github.com/dorianborian/sesame-robot", commit: fe4a1aa, licence: Apache-2.0, made: 2026-12-24}
 robots/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
 robots/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24}
@@ -47,9 +56,13 @@ robots/unitree-g1: {how: model, by: Unitree, from: "https://github.com/google-de
 robots/unitree-go2: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
 robots/upkie: {how: drawn, made: 2026-12-24}
 robots/xlerobot: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
+robots/xlerobot-pro: {how: model, by: Artemis Shaw and seven co-authors, from: "https://github.com/Minko82/xlerobot-pro", commit: 5966bbe, licence: Apache-2.0, made: 2026-12-24, shows: "The makers' model, without its computer, power station and omni wheels"}
 robots/yahboom-microros-cars: {how: maker, by: Yahboom, from: "https://www.yahboom.store/products/microros-v2", file: "https://www.yahboom.store/cdn/shop/files/MicroROS_V2_version_2.jpg", made: 2026-12-24, shows: "MicroROS V2, basic kit"}
 
 line-up/aero-hand-open: {how: model, by: TetherIA, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/tetheria_aero_hand_open", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24, shows: "Right hand", note: "The palm is one part in the model, so its grey pad is not seen"}
+line-up/aharobot: {how: model, by: "Haiqin Cui, Yifu Yuan, Yan Zheng and Jianye Hao", from: "https://github.com/hilookas/Astra_Hardwares", commit: "27528e9", licence: GPL-3.0 with added terms that forbid commercial use, made: 2026-12-24, shows: "Both arms are at the lower end of their rails", note: "Astra/Astra.STEP: the whole robot"}
+line-up/alohamini: {how: model, by: Li Yiteng and Wu Zhiyong, from: "https://github.com/liyiteng/AlohaMini", commit: a8ebf77, licence: Apache-2.0, made: 2026-12-24, shows: "AlohaMini2"}
+line-up/am-arm200: {how: model, by: Li Yiteng and Wu Zhiyong, from: "https://github.com/liyiteng/AM-ARM", commit: c8dffab, licence: Apache-2.0, made: 2026-12-24, shows: "The follower arm"}
 line-up/crazyflie: {how: model, by: whoenig, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "Crazyflie 2"}
 line-up/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/legalaspro/fastbot", commit: a9e9f64, licence: MIT, made: 2026-12-24}
 line-up/franka-panda: {how: model, by: Franka Emika, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24, shows: "Panda"}
@@ -58,8 +71,12 @@ line-up/koch-v1-1: {how: model, by: s1lent4gnt, from: "https://github.com/google
 line-up/leap-hand: {how: model, by: Ananye Agarwal, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "The first version, right hand"}
 line-up/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 line-up/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
+line-up/microban: {how: model, by: Marc Duclusaud, from: "https://github.com/Rhoban/microban", commit: d0a128d, licence: CC-BY-NC-SA-4.0, made: 2026-12-24}
+line-up/moss: {how: model, by: Laurent Genoud, from: "https://github.com/metrox-eth/moss", commit: 2b48772, licence: CC-BY-NC-SA-4.0 AND Apache-2.0, made: 2026-12-24, shows: "V0.6, without its lidar, cameras and computer", note: "The rover is under CC BY-NC-SA 4.0, the SO-101 arm and the gripper under Apache-2.0. The model leaves out the electronics"}
+line-up/open-duck-mini: {how: model, by: Antoine Pirrone, from: "https://github.com/apirrone/Open_Duck_Mini", commit: b23317a, licence: Apache-2.0, made: 2026-12-24, shows: "Version 2", note: "The model has no lamps in its eyes and no torch on its head"}
 line-up/openbot: {how: drawn, made: 2026-12-24}
 line-up/petoi-nybble-bittle: {how: model, by: Petoi, from: "https://github.com/PetoiCamp/ros_opencat", commit: "8596292", licence: MIT, made: 2026-12-24, shows: "Bittle, the version with the NyBoard", note: "The model is all grey: the colours are those of the Bittle X V2 in Petoi's shop"}
+line-up/reachy-mini: {how: model, by: Pollen Robotics, from: "https://github.com/pollen-robotics/reachy_mini", commit: 67514b7, licence: CC-BY-NC-SA, made: 2026-12-24, note: "The code of the repository is under Apache-2.0, its hardware files are for non-commercial use"}
 line-up/robonine-parallel-gripper: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", commit: 42b4e72, licence: CERN-OHL-P-2.0, made: 2026-12-24, note: "models/RB9.01.062.000 Gripper.STEP: the whole gripper with its servo and the camera on its holder"}
 line-up/sesame: {how: model, by: Dorian Todd, from: "https://github.com/dorianborian/sesame-robot", commit: fe4a1aa, licence: Apache-2.0, made: 2026-12-24}
 line-up/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
@@ -72,6 +89,7 @@ line-up/unitree-g1: {how: model, by: Unitree, from: "https://github.com/google-d
 line-up/unitree-go2: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
 line-up/upkie: {how: drawn, made: 2026-12-24}
 line-up/xlerobot: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
+line-up/xlerobot-pro: {how: model, by: Artemis Shaw and seven co-authors, from: "https://github.com/Minko82/xlerobot-pro", commit: 5966bbe, licence: Apache-2.0, made: 2026-12-24, shows: "The makers' model, without its computer, power station and omni wheels"}
 
 # ---- components: the id of the row in models.yaml ----
 

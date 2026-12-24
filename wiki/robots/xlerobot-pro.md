@@ -13,7 +13,7 @@ year: 2026
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/Minko82/xlerobot-pro", docs: "https://minko82.github.io/xlerobot-pro-website/", cad: "https://github.com/Minko82/xlerobot-pro/tree/main/hardware", paper: "https://arxiv.org/abs/2603.09051", site: "https://minko82.github.io/xlerobot-pro-website/"}
 specs: {arms: 2, dof: 17, payload_kg: , reach_mm: 400, mass_kg: , size_mm: , speed_mps: 0.27, runtime_h: }
-stack: {actuators: [feetech-sts3215, "17 x Feetech STS3215, 12 V (12 in the arms, 2 in the neck, 3 on omni wheels)"], mcu: "none; two bus servo adapters (USB to serial bus)", compute: [nvidia-jetson-orin, "Jetson Orin Nano Super 8 GB on the robot"], sensors: [realsense-d400, "Intel RealSense D435 on the neck", "servo encoders", "optional wrist cameras"], sim_models: ["URDF for viewing and inverse kinematics (masses are placeholders)"], ros2: none}
+stack: {actuators: [feetech-sts3215, "17 x Feetech STS3215, 12 V (12 in the arms, 2 in the neck, 3 on omni wheels)"], mcu: "none; two bus servo adapters (USB to serial bus)", compute: [nvidia-jetson-orin, "Jetson Orin Nano Super 8 GB on the robot"], sensors: [realsense-d400, "Intel RealSense D435 on the neck", "servo encoders", "optional wrist cameras"], sim_models: ["URDF for viewing and inverse kinematics (masses are placeholders)", "MJCF (repo, src/xlerobot_pro/assets/xlerobot)"], ros2: none}
 cost: {type: bom, usd: 1247.27, as_of: 2026-10-26, source: "https://github.com/Minko82/xlerobot-pro"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-10-27, stars: 15, active: true}

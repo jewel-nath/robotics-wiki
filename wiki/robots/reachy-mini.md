@@ -10,10 +10,10 @@ openness: partial
 maker: Pollen Robotics and Hugging Face
 year: 2025
 license: {hardware: CC-BY-NC-SA, software: Apache-2.0, docs: }
-links: {repo: "https://github.com/pollen-robotics/reachy_mini", docs: "https://huggingface.co/docs/reachy_mini/", cad: "https://github.com/pollen-robotics/reachy_mini/tree/main/src/reachy_mini/descriptions/reachy_mini/mjcf/assets", paper: , site: "https://www.pollen-robotics.com/reachy-mini/"}
+links: {repo: "https://github.com/pollen-robotics/reachy_mini", docs: "https://huggingface.co/docs/reachy_mini/", cad: "https://github.com/pollen-robotics/reachy_mini/tree/main/src/reachy_mini/descriptions/reachy_mini/mjcf/assets", paper: , site: "https://www.pollen-robotics.com/reachy-mini/", shop: "https://store.pollen-robotics.com/collections/reachy-mini"}
 specs: {dof: 9, payload_kg: , reach_mm: , mass_kg: 1.475, size_mm: "300 x 200 x 155", speed_mps: , runtime_h: }
 stack: {actuators: [robotis-dynamixel-x, "9 ROBOTIS Dynamixel servos: 6 XL330-M288-T in the Stewart-platform head, 2 XL330-M077-T for the antennas, 1 custom XC330-M288-PG for body rotation"], mcu: , compute: "Raspberry Pi Compute Module 4 (CM4104016: Wi-Fi, 4 GB RAM, 16 GB flash) in the Wireless; the Lite runs from a computer over USB-C", sensors: ["Raspberry Pi Camera Module 3 Wide (Sony IMX708, 12 MP, autofocus)", "4 PDM MEMS microphones on an XMOS XVF3800 board", "IMU (Wireless only)"], sim_models: ["URDF and MJCF with STL meshes (reachy_mini repo, descriptions/)", "MuJoCo simulation daemon (reachy-mini[mujoco])"], ros2: none}
-cost: {type: retail, usd: 499, as_of: 2026-11-18, source: "https://www.pollen-robotics.com/reachy-mini/"}
+cost: {type: retail, usd: 499, as_of: 2026-12-24, source: "https://www.pollen-robotics.com/reachy-mini/"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-11-18, stars: 1673, active: true}
 use_cases: [hri, education, hobby, research]
@@ -65,8 +65,10 @@ ships no ROS 2 package. The repo holds URDF and MJCF models with STL meshes, and
 
 ## Cost and BOM
 
-Retail, from Pollen: **Wireless $499, Lite $399** on 2026-11-18, excluding shipping, duties and taxes;
-orders ship within 90 days, and buyers outside the EU, UK, US and Canada go through Seeed Studio [1].
+Retail, from Pollen: **Wireless $499, Lite $399** on 2026-12-24, excluding shipping, duties and taxes [1].
+Pollen's shop shows them at €435 and €350, in stock, and ships within 2 to 5 business days from the US
+and Europe [10]. On 2026-11-18 it was within 90 days, and buyers outside the EU, UK, US and Canada went
+through Seeed Studio [1].
 A $149 Hoverboard base for the Wireless is on pre-order [1]. Launch prices on 2025-07-09 were $449 and
 $299 [2]. No BOM is published.
 
@@ -100,7 +102,7 @@ $299 [2]. No BOM is published.
 
 ## Sources
 
-1. [Pollen Robotics Reachy Mini page (prices)](https://www.pollen-robotics.com/reachy-mini/), accessed 2026-11-18
+1. [Pollen Robotics Reachy Mini page (prices)](https://www.pollen-robotics.com/reachy-mini/), accessed 2026-11-18 and 2026-12-24
 2. [TechCrunch: Hugging Face opens up orders for its Reachy Mini desktop robots (2025-07-09)](https://techcrunch.com/2025/07/09/hugging-face-opens-up-orders-for-its-reachy-mini-desktop-robots/), accessed 2026-11-18
 3. [Hugging Face blog: Reachy Mini launch (2025-07-09)](https://huggingface.co/blog/reachy-mini), accessed 2026-11-18
 4. [reachy_mini repository README and licence](https://github.com/pollen-robotics/reachy_mini), accessed 2026-11-18
@@ -109,3 +111,4 @@ $299 [2]. No BOM is published.
 7. [Reachy Mini troubleshooting and FAQ](https://huggingface.co/docs/reachy_mini/troubleshooting), accessed 2026-11-18
 8. [Reachy Mini simulation guide](https://huggingface.co/docs/reachy_mini/platforms/simulation/get_started), accessed 2026-11-18
 9. [Hugging Face blog: acquisition of Pollen Robotics (2025-04-14)](https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition), accessed 2026-11-18
+10. [Pollen Robotics shop: Reachy Mini](https://store.pollen-robotics.com/collections/reachy-mini), accessed 2026-12-24

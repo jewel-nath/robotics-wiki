@@ -247,6 +247,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 7 | **Components,** in the batches below | each folder has rows and at least one page | done 2026-12-25: batches 1, 2, 3 and 5, `570b28f`, `801726d`, `0b48c76`, `1346580`, `1f51d8b` |
 | 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | running: the section, 16 tools and one set 2026-12-25, `4c5915a` |
 | 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | open |
+| E | **Education, papers and what an AI agent needs:** the eight steps of [their own plan](robotics-wiki-education-and-papers.md), asked for by the owner on 2026-12-25. After step 9, before step 10 | its steps E1 to E8 are done | open |
 | 10 | **`docs/plan.md`,** 761 lines of history: a short roadmap and a list of decisions | a new helper reads it in two minutes | open |
 
 The website's new look can be built after step 2, because its filters need the fixed lists.

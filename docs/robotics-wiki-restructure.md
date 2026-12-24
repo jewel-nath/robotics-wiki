@@ -241,7 +241,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 1 | **Move and rename:** 140 pages and the 867 links to them, by script; then the scripts, templates, `AGENTS.md`, the lookup skill and the AI test. Each old web address leads to the new one | the lint has 0 errors, the website 0 broken links, and the AI test is as good as before | 2026-12-24, `987569d` and `aa428bc` |
 | 2 | **Headers:** `types` for the robots; fixed lists for types, kinds, makers, uses and tags | the lint refuses a word that is on no list, and no robot is `other` | 2026-12-24, `b8100f3`, `1f15249`, `d7d2e37` and `475c9b2` |
 | 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | 2026-12-24, `bd73a1f` and `9dbc710` |
-| 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | open |
+| 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | 2026-12-24, `3294f98` |
 | 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | open |
 | 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | open |
 | 7 | **Components,** in the batches below | each folder has rows and at least one page | open |

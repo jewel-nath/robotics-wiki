@@ -12,6 +12,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | to make a circuit board, 3D model, drawing or simulation with AI | [wiki/build-with-ai/README.md](wiki/build-with-ai/README.md): for each job the ways compared, `steps.md` and `tests.md` |
 | an MCP server, skill set, plugin or AI app for a job: price, licence, proof, last check | [wiki/build-with-ai/ai-toolbox/README.md](wiki/build-with-ai/ai-toolbox/README.md) |
 | a component: its models with figures, price and the robots that use it | the list of its folder: [microcontrollers](wiki/components/microcontrollers/README.md), [computers](wiki/components/computers/README.md), [motors](wiki/components/motors/README.md), [motor drivers](wiki/components/motor-drivers/README.md), [sensors](wiki/components/sensors/README.md), [power](wiki/components/power/README.md), [communication](wiki/components/communication/README.md), [displays and audio](wiki/components/displays-audio/README.md), [mechanical](wiki/components/mechanical/README.md). [All kinds](wiki/components/README.md) |
+| a tool for the bench, or everything that a job on the bench needs: a cheap and a better pick with price | [wiki/lab-tools/README.md](wiki/lab-tools/README.md): the sets, then the lists of [measuring](wiki/lab-tools/measuring/README.md), [soldering](wiki/lab-tools/soldering/README.md), [wiring](wiki/lab-tools/wiring/README.md), [hand tools](wiki/lab-tools/hand-tools/README.md) and [safety](wiki/lab-tools/safety/README.md) |
 | one program, library, policy, model or dataset | the lists of [software](wiki/software/README.md) and [robot learning](wiki/robot-learning/README.md) |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
 | to connect an agent to FreeCAD or KiCad | [mcp/README.md](mcp/README.md) |
@@ -53,8 +54,10 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | Facts about a robot | `wiki/robots/<slug>.md` | `templates/robot.md` |
 | A model of a component: figures, price | a row in `wiki/components/<folder>/models.yaml` | [Models](docs/frontmatter.md#models) |
 | More to say about it: traps, wiring, how it compares | a page `wiki/components/<folder>/<maker>-<family>.md`, which its rows name | `templates/part.md` |
-| A picture of a robot, component or program | `pictures/<folder>/<its page or row>.webp` and its entry in `pictures/credits.yaml` | [Pictures](docs/frontmatter.md#pictures) |
-| A company that makes components | an entry in `sources/makers.yaml`, before a row names it | |
+| A tool that stays on the bench | a row in `wiki/lab-tools/<folder>/models.yaml` with its level, and a page only where a reader must choose or can get hurt | [Lab tools](docs/frontmatter.md#lab-tools), `templates/lab-tool.md` |
+| What one job on the bench needs | an entry in `wiki/lab-tools/sets.yaml` | [Sets](docs/frontmatter.md#sets) |
+| A picture of a robot, component, lab tool or program | `pictures/<folder>/<its page or row>.webp` and its entry in `pictures/credits.yaml` | [Pictures](docs/frontmatter.md#pictures) |
+| A company that makes components or lab tools | an entry in `sources/makers.yaml`, before a row names it | |
 | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/` or `wiki/robot-learning/<folder>/` | `templates/tool.md` |
 | How something works | `wiki/concepts/<slug>.md` | `templates/concept.md` |
 | Options compared, with a recommendation | `wiki/guides/<slug>.md` | `templates/guide.md` |
@@ -74,7 +77,7 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 - **Header:** the fields in [docs/frontmatter.md](docs/frontmatter.md). The file name is the slug. `tags` and `use_cases` take only words
   from [tools/words.yaml](tools/words.yaml); any other word goes into `keywords`.
 - **Every number has a source:** a `[n]` in the text and an entry in the one numbered list at the end. What is unknown stays empty.
-- **Costs** are in USD, with date and source. A robot's says its kind too: `bom`, `kit` or `retail`. A component's price stands only in
+- **Costs** are in USD, with date and source. A robot's says its kind too: `bom`, `kit` or `retail`. The price of a component or a lab tool stands only in
   its row in `models.yaml`; its page says it in words.
 - **Plain English.** Short sentences and common words, for readers whose first language is not English.
 - **Our own words.** Link to other people's files. Copying one needs a licence that allows it, a `copied` entry in the registry and

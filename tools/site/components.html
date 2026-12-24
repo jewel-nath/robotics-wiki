@@ -13,12 +13,13 @@ $kinds
 <button type="button" class="unfold" aria-expanded="false" aria-controls="knobs">Filters</button>
 <div class="knobs" id="knobs">
 <label class="budget"><span>Costs at most <output>any price</output></span><input type="range" name="max" min="0" max="$steps" value="$steps" data-low="$low" data-high="$high" aria-valuetext="any price"></label>
+$level
 <label>Maker <select name="maker"><option value="">any</option>$makers</select></label>
 </div>
 <div class="found">
 <p role="status">$models of $models models</p>
 <button type="button" class="clear" hidden>Clear the filters</button>
-<label class="sort">Sort by <select name="sort"><option value="price">price</option><option value="name">name</option><option value="used">most used</option></select></label>
+<label class="sort">Sort by <select name="sort"><option value="price">price</option><option value="name">name</option>$used</select></label>
 <div class="views" role="group" aria-label="Show as"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
 </div>
 </form>
@@ -31,7 +32,7 @@ $cards
 <section class="in-table wide" id="table" aria-label="All models in one table">
 <div class="table"><table>
 <thead>
-<tr><th>Model</th><th>Maker</th><th style="--room:15em">Main figures</th><th>Price</th><th>Robots</th><th>Read</th></tr>
+<tr><th>Model</th><th>Maker</th><th style="--room:15em">Main figures</th><th>Price</th>$last<th>Read</th></tr>
 </thead>
 <tbody>
 $rows

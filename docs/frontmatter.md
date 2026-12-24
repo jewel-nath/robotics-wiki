@@ -20,7 +20,7 @@ and the schema together. The fixed lists of words, with their shown names and th
 
 | Field | Values | Meaning |
 |---|---|---|
-| `type` | `robot`, `part`, `tool`, `concept`, `guide`, `ai-design`, `ai-steps`, `ai-tests`, `application` | Which template the page follows |
+| `type` | `robot`, `part`, `lab-tool`, `tool`, `concept`, `guide`, `ai-design`, `ai-steps`, `ai-tests`, `application` | Which template the page follows |
 | `name` | text | Display name |
 | `summary` | one line | What it is and why it matters |
 | `tags` | list of at most six words from `tags` in [tools/words.yaml](../tools/words.yaml), the most useful first | Topics by which a reader filters pages across sections. Leave out what another field already says. Empty when none fits |
@@ -127,10 +127,10 @@ Every row has all fields but the last two of this table. What is unknown stays e
 - **A price stands only in its row.** On the page say it in words: "cheaper", "about a third of the price". The lint refuses an amount
   in dollars there. Guides and robot pages keep the dated prices of their own sums.
 - **The picture comes with the row.** Whoever writes or checks a row has the product's page open and takes its picture in the same visit:
-  `pictures/components/<id>.webp`, with an entry in `pictures/credits.yaml` that says whose it is and where it is from. Where none can be
+  `pictures/components/<id>.webp`, for a lab tool `pictures/lab-tools/<id>.webp`, with an entry in `pictures/credits.yaml` that says whose it is and where it is from. Where none can be
   had, the entry says `how: none` and why. [How a picture is chosen and made](robotics-wiki-website-redesign.md#components-lab-tools-and-programs).
 - **A page's own table** holds only what a row cannot say: conditions, measured values, sources that disagree.
-- **Old prices:** `uv run tools/lint.py --old-prices` names every price older than 90 days.
+- **Old prices:** `uv run tools/lint.py --old-prices` names every price older than 90 days, those of lab tools too.
 
 ### Makers
 
@@ -144,10 +144,62 @@ model names it. A robot's `maker` stays plain text.
 | `country` | where its head office is, read on its own site or on a page that a comment names |
 | `last_checked` | the day its own site was last opened |
 
+## `type: lab-tool`
+
+The page of a tool in `wiki/lab-tools/<folder>/`. Write one only where a reader must choose, or can get hurt. It is short: Which one, Using it,
+Traps, Sources.
+
+| Field | Values |
+|---|---|
+| `kind` | one word from `tool_kinds` in [tools/words.yaml](../tools/words.yaml), or a list when its picks have several. As for a part, it says the folder |
+
+### Lab tools
+
+**One pick, one row,** in `wiki/lab-tools/<folder>/models.yaml`, with all fields of a [model](#models) and these:
+
+```yaml
+- id: chip-quik-smd291
+  maker: chip-quik
+  model: SMD291 no-clean tack flux, 5 g syringe
+  kind: solder-flux-wick
+  piece: flux
+  level: good
+  does: A sticky flux that stays where you put it and holds small parts for a moment
+  when: you solder SMD parts or repair a joint
+  # specs, interfaces, price, docs, checked, page and note as for a component
+```
+
+| Field | Values |
+|---|---|
+| `kind` | the tool: one word from `tool_kinds` |
+| `level` | `budget`, `good` or `pro`, from `pick_levels`. A tool has at most one pick of each |
+| `when` | when to take this one and not the others, in at most 160 letters. It is read after the words "Take it when" |
+| `piece` | only where the kind has `pieces`, because it is several things that are bought one by one: solder, flux and wick. The levels then count for each piece |
+
+- **A measuring category, a mains voltage, a missing fuse** or anything else that can hurt stands in the `note`, from the document of the maker or of an
+  official body.
+- **Out of stock** goes into the `note` too. The price stays as it was read.
+- **What is a component already** gets no second row: a USB adapter for CAN, a gamepad, a heat-set insert. Link to it.
+
+### Sets
+
+[wiki/lab-tools/sets.yaml](../wiki/lab-tools/sets.yaml) says what one job on the bench needs.
+
+| Field | Values |
+|---|---|
+| `id`, `name`, `about` | its address, its name, and what somebody can do with it |
+| `tools` | one line for each: `tool`, a kind of lab tool, or `component`, the id of a component's row; and `why` the job needs it |
+| `not_in_sum` | what somebody must have or buy besides |
+
+- **A sum is never written.** It is added up from the prices of the picks, with the day on which they were read. Where a tool has no pick of a level,
+  the nearest cheaper one counts, or else the next dearer one.
+- **A set waits** while one of its tools has no pick yet. Then no list and no page shows it. With the last one `tools/build_index.py` makes its
+  page, `wiki/lab-tools/sets/<id>/README.md`, whose text around the table is then kept by hand.
+
 ## Pictures
 
 A page does not name its picture: the picture has the page's name. The files are in `pictures/`: `robots/<page>.webp`,
-`components/<id of the row>.webp`, `programs/<page, or id in the source registry>.webp`, and `line-up/<page>.webp` for the row of robots on the
+`components/<id of the row>.webp`, `lab-tools/<id of the row>.webp`, `programs/<page, or id in the source registry>.webp`, and `line-up/<page>.webp` for the row of robots on the
 front page, with its measures in `line-up/measures.json`.
 
 - **Each picture has an entry in [pictures/credits.yaml](../pictures/credits.yaml)** under the same name. The top of that file explains the

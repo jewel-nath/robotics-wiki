@@ -1,4 +1,4 @@
-/* The lists: the robots, the folders of components, each folder, the jobs of Build with AI, the AI toolbox, and the names of text pages. Loaded after style.css, whose cards and buttons they use. */
+/* The lists: the robots, the folders of components and lab tools, each folder, the sets of lab tools, the jobs of Build with AI, the AI toolbox, and the names of text pages. Loaded after style.css, whose cards and buttons they use. */
 
 /* ---- filters ---- */
 
@@ -84,6 +84,34 @@ input[type="checkbox"] { width: 19px; height: 19px; margin: 0; accent-color: var
 .to-toolbox .jump a { background: var(--tint); }
 .to-toolbox .jump a:hover { background: var(--floor); }
 
+/* ---- lab tools ---- */
+
+.listing .in-table td:last-child a { white-space: nowrap; } /* a date stays in one piece */
+.over { padding: 34px var(--side) 0; }
+.over + .folders { padding-top: 18px; }
+.sets { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.together { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 4px 14px; margin-bottom: 14px; padding: 16px 20px; border-radius: var(--round); background: linear-gradient(var(--lit), var(--wall) 62%, var(--floor)); isolation: isolate; }
+.together .shot { aspect-ratio: 1; margin: 0; border-radius: 0; background: none; isolation: auto; overflow: visible; }
+.together .shot img { width: 100%; }
+.sets p { max-width: 900px; }
+.level { margin-bottom: 4px; color: var(--muted); font-size: .92rem; font-weight: 560; }
+.when { margin-top: 6px; font-size: .95rem; line-height: 1.45; }
+.when b { font-weight: 560; }
+
+/* A set shows one level at a time. The round buttons do it without a script */
+.levels { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0 0; padding: 0; border: 0; }
+.levels legend { padding: 0 0 8px; color: var(--muted); font-size: .97rem; }
+.levels label { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 16px 0 13px; border-radius: 9px; background: rgb(255 255 255 / .6); font-size: .97rem; font-weight: 540; cursor: pointer; }
+.levels label:hover { background: var(--page); }
+.levels label:has(:checked) { background: var(--ink); color: var(--page); }
+.levels label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.levels input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); outline: none; }
+.set:has(#level-budget:checked) .at-level:not([data-level="budget"]),
+.set:has(#level-good:checked) .at-level:not([data-level="good"]),
+.set:has(#level-pro:checked) .at-level:not([data-level="pro"]) { display: none; }
+.sum { padding: 24px var(--side) 8px; color: var(--muted); }
+.sum b { color: var(--ink); font-size: 1.3rem; }
+
 /* ---- the AI toolbox ---- */
 
 .toolbox .about { -webkit-line-clamp: 5; } /* 140 letters */
@@ -143,7 +171,8 @@ html:has(.tray:not([hidden])) body { padding-bottom: 90px; }
 .compare tr:last-child > * { border: 0; }
 
 @media (max-width: 47.5em) {
-  .toolbox .card .about { display: block; } /* the name of a tool alone says little */
+  .toolbox .card .about, .set .card .about { display: block; } /* the name of a tool alone says little */
+  .card .when { display: none; }
   .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--side); }
   .jump a:focus-visible { outline-offset: -3px; }
   .lines, .jobs { grid-template-columns: minmax(0, 1fr); }

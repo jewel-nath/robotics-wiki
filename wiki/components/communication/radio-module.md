@@ -26,7 +26,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Maker | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|
 | Wi-Fi 6E AX210 (AX210.NGWG.NV) | Intel | 2.8 | 22 × 30 × 2.4 | PCIE, USB, Wi-Fi, bluetooth | [$11](https://www.intel.com/content/www/us/en/products/sku/204836/intel-wifi-6e-ax210-gig/ordering.html), 2026-12-25 | [2026-12-25](https://www.intel.com/content/www/us/en/products/sku/204836/intel-wifi-6e-ax210-gig/specifications.html) | 2.4, 5 and 6 GHz, Linux named by Intel. The price is Intel's list price; shops ask more. Two antennas are bought apart. Made for 0 to 50 °C |
-| AWUS036AXML | ALFA Network | — | — | USB c, USB, Wi-Fi | [$69.97](https://store.rokland.com/collections/wi-fi-usb-adapters/products/alfa-awus036axml-802-11ax-wifi-6-1800-mbps-tri-band-wifi-usb-adapter-w-bluetooth), 2026-12-25 | [2026-12-25](https://store.rokland.com/collections/wi-fi-usb-adapters/products/alfa-awus036axml-802-11ax-wifi-6-1800-mbps-tri-band-wifi-usb-adapter-w-bluetooth), a seller's figures | 2.4, 5 and 6 GHz with the MT7921AUN chip, which works on Ubuntu, says the seller. The plugs for the antennas are RP-SMA |
+| AWUS036AXML | ALFA Network | — | — | USB C, USB, Wi-Fi | [$69.97](https://store.rokland.com/collections/wi-fi-usb-adapters/products/alfa-awus036axml-802-11ax-wifi-6-1800-mbps-tri-band-wifi-usb-adapter-w-bluetooth), 2026-12-25 | [2026-12-25](https://store.rokland.com/collections/wi-fi-usb-adapters/products/alfa-awus036axml-802-11ax-wifi-6-1800-mbps-tri-band-wifi-usb-adapter-w-bluetooth), a seller's figures | 2.4, 5 and 6 GHz with the MT7921AUN chip, which works on Ubuntu, says the seller. The plugs for the antennas are RP-SMA |
 
 **LoRa**
 
@@ -34,7 +34,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | RFM95W breakout, 868 or 915 MHz (3072) | Adafruit | — | 868-915 | 3-5 | 3-5 | 3.1 | 29 × 25 × 4 | SPI | [$19.95](https://www.adafruit.com/product/3072), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/3072) | You need two. The program sets the frequency, so set the one that your country allows. The antenna is a piece of wire that you solder on |
 | SX1262 868M LoRa HAT | Waveshare | 0.0024-0.0625 | 850.125-930.125 | 3.3-5 | 5 | — | — | UART | [$23.99](https://www.waveshare.com/sx1262-868m-lora-hat.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/sx1262-868m-lora-hat.htm) | You need two. The lowest price of its versions, which differ by antenna and band, 433 and 470 MHz too. No LoRaWAN. Up to 5 km in the open, says the maker |
-| Wio-E5 mini | Seeed Studio | — | 868-915 | — | 3.7-5 | — | 50 × 23 | USB c, UART | [$21.90](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html), 2026-12-25 | [2026-12-25](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html) | Has an STM32 of its own that you can program. Up to 10 km in the open, says the maker |
+| Wio-E5 mini | Seeed Studio | — | 868-915 | — | 3.7-5 | — | 50 × 23 | USB C, UART | [$21.90](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html), 2026-12-25 | [2026-12-25](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html) | Has an STM32 of its own that you can program. Up to 10 km in the open, says the maker |
 
 **Mobile network**
 

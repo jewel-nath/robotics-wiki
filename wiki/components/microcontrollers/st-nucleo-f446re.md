@@ -13,7 +13,7 @@ last_verified: 2026-11-27
 # ST NUCLEO-F446RE
 
 ST's Nucleo-64 board for the STM32F446RE: a 180 MHz Cortex-M4 with FPU, two CAN controllers and an
-onboard ST-LINK debugger, with Arduino Uno and ST morpho headers [1]. It suits robots with CAN
+onboard ST-LINK [debugger](../../lab-tools/measuring/debugger-usb-uart.md), with Arduino Uno and ST morpho headers [1]. It suits robots with CAN
 motor drivers or quadrature encoders that talk to a Linux computer over USB or CAN. It is the
 wiki's STM32 reference: [Crazyflie](../../robots/crazyflie.md) and
 [ElectronBot](../../robots/electronbot.md) run STM32F405s from the same F4 family, and

@@ -1,0 +1,212 @@
+# The tools for soldering by hand, and what they use up: one row for each pick. docs/frontmatter.md explains the fields; tools/words.yaml holds
+# the kinds, the levels and the keys of `specs`. After a change run tools/build_index.py.
+
+# ---- soldering stations ----
+
+- id: pine64-pinecil-v2
+  maker: pine64
+  model: Pinecil V2
+  kind: soldering-station
+  level: budget
+  does: A slim iron with a display that runs from a USB-C charger or a battery and sleeps when it lies still
+  when: you own a strong USB-C charger, have little room, or solder away from home too
+  specs: {voltage_v: "12-24"}
+  interfaces: [usb-c, barrel plug]
+  price: {usd: 25.99, as_of: 2026-12-25, url: "https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/", at: maker}
+  docs: "https://wiki.pine64.org/wiki/Pinecil"
+  checked: 2026-12-25
+  page: soldering-station
+  note: Without a charger and without a stand. Its maker's wiki advises a USB-C PD charger with 65 W and 20 V. 24 V only at the round plug
+
+- id: hakko-fx-888dx
+  maker: hakko
+  model: FX-888DX
+  kind: soldering-station
+  level: good
+  does: A bench station with a dial, an iron stand and two kinds of tip cleaner
+  when: you solder every week, or a class does
+  specs: {power_w: 100, temperature_c: "50-480", voltage_v: 120, mass_g: 1200, size_mm: "100 x 120 x 125"}
+  interfaces: []
+  price: {usd: 129.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/hakko-fx-888dx-soldering-station.html", at: distributor}
+  docs: "https://cdn.sparkfun.com/assets/d/9/6/9/f/FX-888DX_Datasheet.pdf"
+  checked: 2026-12-25
+  page: soldering-station
+  note: This one is for 120 V mains only. The iron itself takes 65 W. Mass and size are those of the station
+
+# ---- solder, flux and wick ----
+
+- id: sparkfun-solder-lead-free-15-g
+  maker: sparkfun
+  model: Lead-free solder, 0.031 in, 15 g
+  kind: solder-flux-wick
+  piece: solder
+  level: budget
+  does: A small tube of lead-free solder with a flux core, enough for the first kits
+  when: you want to try before you buy a spool
+  specs: {diameter_mm: 0.79, mass_g: 15}
+  interfaces: []
+  price: {usd: 4.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/solder-lead-free-15-gram-tube.html", at: maker}
+  docs: "https://www.sparkfun.com/solder-lead-free-15-gram-tube.html"
+  checked: 2026-12-25
+  page: soldering-station
+  note: 96.5 % tin, 3 % silver, 0.5 % copper. The diameter is computed from inches
+
+- id: adafruit-sac305-solder-1930
+  maker: adafruit
+  model: SAC305 lead-free solder, 0.5 mm, 50 g (1930)
+  kind: solder-flux-wick
+  piece: solder
+  level: good
+  does: A thin wire of the same metal, for pins and small parts
+  when: you solder often, or parts with narrow pins
+  specs: {diameter_mm: 0.5, mass_g: 50}
+  interfaces: []
+  price: {usd: 27.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/1930", at: maker}
+  docs: "https://www.adafruit.com/product/1930"
+  checked: 2026-12-25
+  page: soldering-station
+  note: Its core is a rosin flux that need not be washed off. Rosin smoke can cause asthma
+
+- id: chip-quik-cq4lf
+  maker: chip-quik
+  model: CQ4LF no-clean flux pen, 10 ml
+  kind: solder-flux-wick
+  piece: flux
+  level: budget
+  does: Draws a thin film of liquid flux where the solder should flow
+  when: you solder pin headers, wires and larger parts
+  specs: {}
+  interfaces: []
+  price: {usd: 7.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3468", at: distributor}
+  docs: "https://cdn-shop.adafruit.com/product-files/3468/3468_MSDS.pdf"
+  checked: 2026-12-25
+  page: soldering-station
+  note: Its safety sheet warns of asthma when it is breathed in, and asks for good air and eye protection
+
+- id: chip-quik-smd291
+  maker: chip-quik
+  model: SMD291 no-clean tack flux, 5 g syringe
+  kind: solder-flux-wick
+  piece: flux
+  level: good
+  does: A sticky flux that stays where you put it and holds small parts for a moment
+  when: you solder SMD parts or repair a joint
+  specs: {mass_g: 5}
+  interfaces: []
+  price: {usd: 11.5, as_of: 2026-12-25, url: "https://www.sparkfun.com/chip-quik-no-clean-tack-flux-in-5cc-syringe-with-tips.html", at: distributor}
+  docs: "https://cdn.sparkfun.com/assets/2/0/5/1/b/SMD291-5M.pdf"
+  checked: 2026-12-25
+  page: soldering-station
+  note: Must not freeze. Let it warm up for four hours when it comes from a refrigerator
+
+- id: chip-quik-solder-wick-1-5
+  maker: chip-quik
+  model: No-clean solder wick no. 2, 1.5 mm, 1.5 m
+  kind: solder-flux-wick
+  piece: wick
+  level: budget
+  does: Copper braid with flux that drinks up solder you want to be rid of
+  when: you correct a joint now and then
+  specs: {}
+  interfaces: []
+  price: {usd: 2.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/solder-wick-2-5ft-generic.html", at: distributor}
+  docs: "https://www.sparkfun.com/solder-wick-2-5ft-generic.html"
+  checked: 2026-12-25
+  page: soldering-station
+  note: Out of stock on that day
+
+- id: techspray-solder-wick-2
+  maker: techspray
+  model: Pro Wick no. 2, 1.4 mm, 1.5 m
+  kind: solder-flux-wick
+  piece: wick
+  level: good
+  does: The braid that repair benches use, with a rosin flux
+  when: you take parts off boards often
+  specs: {}
+  interfaces: []
+  price: {usd: 10.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/solder-wick-2-5ft-techspray.html", at: distributor}
+  docs: "https://www.sparkfun.com/solder-wick-2-5ft-techspray.html"
+  checked: 2026-12-25
+  page: soldering-station
+
+# ---- PCB holders ----
+
+- id: adafruit-third-hand-291
+  maker: adafruit
+  model: Helping Third Hand with magnifier, MZ101 (291)
+  kind: pcb-holder
+  level: budget
+  does: Two clips on a heavy foot hold a wire or a small board under a magnifying glass
+  when: you mostly join wires
+  specs: {}
+  interfaces: []
+  price: {usd: 6.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/291", at: maker}
+  docs: "https://www.adafruit.com/product/291"
+  checked: 2026-12-25
+  page:
+  note: The glass has a diameter of 2.5 in and enlarges four times. The shop found that such stands tip over with an iron in them
+
+- id: proskit-sn-390
+  maker: proskit
+  model: SN-390
+  kind: pcb-holder
+  level: good
+  does: Grips a board at two edges and lets it turn over, so that you reach both sides
+  when: you build kits with parts that go through the board
+  specs: {mass_g: 450, size_mm: "300 x 165 x 125"}
+  interfaces: []
+  price: {usd: 19.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3791", at: distributor}
+  docs: "https://www.adafruit.com/product/3791"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: For boards up to 200 x 140 mm
+
+- id: stickvise-pcb-vise
+  maker: stickvise
+  model: Stickvise
+  kind: pcb-holder
+  level: pro
+  does: A low vice with a spring that holds the board flat, just above the table
+  when: you solder SMD parts, or work under a microscope
+  specs: {}
+  interfaces: []
+  price: {usd: 41.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3197", at: distributor}
+  docs: "https://www.adafruit.com/product/3197"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: Its nylon jaws do not like hot air; jaws for heat are sold separately
+
+# ---- fume extractors ----
+
+- id: hakko-fa-400
+  maker: hakko
+  model: FA-400, 120 V
+  kind: fume-extractor
+  level: budget
+  does: A fan with a carbon mat that pulls the smoke away from your face
+  when: you solder now and then, beside an open window
+  specs: {power_w: 19, voltage_v: 120}
+  interfaces: []
+  price: {usd: 82.99, as_of: 2026-12-25, url: "https://www.ifixit.com/products/smoke-absorber-hakko-fa-400", at: distributor}
+  docs: "https://www.hakko.com/english/products/hakko_fa400_spec.html"
+  checked: 2026-12-25
+  page: fume-extractor
+  note: Most of the smoke goes through such a mat and back into the room. This shop sends it within the USA only; Hakko lists versions for 100 to 240 V
+
+- id: hakko-fa-430
+  maker: hakko
+  model: FA-430
+  kind: fume-extractor
+  level: pro
+  does: Sucks the smoke in through a hose at the joint and cleans it with a HEPA filter
+  when: you solder for hours, several people do, or the room has no window
+  specs: {power_w: 110, mass_g: 7500, size_mm: "330 x 366 x 343"}
+  interfaces: []
+  price: {usd: 689.99, as_of: 2026-12-25, url: "https://www.ifixit.com/products/fume-extractor-hakko-fa-430", at: distributor}
+  docs: "https://www.hakko.com/english/products/hakko_fa430_spec.html"
+  checked: 2026-12-25
+  page: fume-extractor
+  note: Holds back 99.97 % of particles of 0.3 µm, says Hakko. The hose is sold separately. This shop sends it within the USA only

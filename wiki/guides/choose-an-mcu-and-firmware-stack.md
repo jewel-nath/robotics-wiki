@@ -65,7 +65,7 @@ and [fw-serial-can](../../skills/fw-serial-can/SKILL.md); the board pages are li
   whole ESP32; the [Pico SDK](../../skills/fw-mcu/references/pico-sdk.md) and
   [STM32CubeMX](../../skills/fw-mcu/references/stm32-hal.md) are the vendor routes; Zephyr spans
   vendors but asks for CMake, Kconfig and devicetree; FreeRTOS comes inside ESP-IDF or CubeMX;
-  PlatformIO pins the whole build per project. Debug probes: ST-LINK on the Nucleo, USB-JTAG built
+  PlatformIO pins the whole build per project. [Debug probes](../lab-tools/measuring/debugger-usb-uart.md): ST-LINK on the Nucleo, USB-JTAG built
   into the ESP32-S3, none on the Teensy or Mega.
 - **Supply.** OpenCR was sold out at ROBOTIS US on 2026-11-27; the Pico is made until at least
   January 2036; PJRC calls Teensy 3.x legacy; the DevKitC-1 N8 and N8R2 boards are end of life.

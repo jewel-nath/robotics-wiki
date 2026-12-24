@@ -147,7 +147,7 @@ parts to tested machine [1]; the site says "one weekend" [4]. What the files lac
   Check each Damiao motor's ranges in the maker's tool: a mismatch silently rescales every command. The
   neck servo line is 5 V logic, which the Teensy does not tolerate: add a level shifter [2].
 - **Tools and checks:** two or three 3D printers, one with a large bed, for about a week of printing
-  (authors' estimate); a bench supply with a current limit; about 60 Ω across each CAN chain; a powered
+  (authors' estimate); a [bench supply](../lab-tools/measuring/dc-power-supply.md) with a current limit; about 60 Ω across each CAN chain; a powered
   USB port for the lidar. The two wrist cameras share one hub, which holds them to about 15 Hz [6].
 
 ## What is open

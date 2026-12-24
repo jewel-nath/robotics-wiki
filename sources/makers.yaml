@@ -1,4 +1,4 @@
-# The companies that make components, each one once. A component's page writes the id in `maker`; its lists show the name from here.
+# The companies that make components and lab tools, each one once. A row in a models.yaml writes the id in `maker`; its lists show the name from here.
 # A new company gets its entry here first. tools/lint.py refuses a maker without one, an unknown field and an entry without a name.
 #
 #   name          the company's name as readers see it
@@ -79,6 +79,13 @@ arduino:
   country: Italy
   last_checked: 2026-12-24
 
+artech:
+  name: Artech
+  website:
+  shop:
+  country:
+  last_checked:
+
 asus:
   name: ASUS
   website: "https://www.asus.com/"
@@ -128,12 +135,26 @@ broadcom:
   country:
   last_checked:  # its document could not be opened on 2026-12-24
 
+brymen:
+  name: Brymen
+  website:
+  shop:
+  country:
+  last_checked:
+
 ceva:
   name: CEVA
   website: "https://www.ceva-ip.com/"
   shop:
   country: United States  # en.wikipedia.org/wiki/Ceva_(semiconductor_company), 2026-12-24
   last_checked:  # the site could not be opened on 2026-12-24
+
+chip-quik:
+  name: Chip Quik
+  website:
+  shop:
+  country:
+  last_checked:
 
 ctr-electronics:
   name: CTR Electronics
@@ -170,6 +191,13 @@ dragonplate:
   country:
   last_checked: 2026-12-25
 
+dreamsourcelab:
+  name: DreamSourceLab
+  website: "https://www.dreamsourcelab.com/"
+  shop: "https://www.dreamsourcelab.com/"
+  country:
+  last_checked: 2026-12-25
+
 espressif:
   name: Espressif
   website: "https://www.espressif.com/"
@@ -184,10 +212,24 @@ feetech:
   country: China
   last_checked: 2026-12-24
 
+fluke:
+  name: Fluke
+  website: "https://www.fluke.com/"
+  shop: "https://www.fluke.com/"
+  country:
+  last_checked: 2026-12-25
+
 flysky:
   name: FlySky
   website: "https://www.flysky-cn.com/"
   shop:
+  country:
+  last_checked: 2026-12-25
+
+fnirsi:
+  name: FNIRSI
+  website: "https://www.fnirsi.com/"
+  shop: "https://www.fnirsi.com/"
   country:
   last_checked: 2026-12-25
 
@@ -212,6 +254,13 @@ gobilda:
   country:
   last_checked: 2026-12-24
 
+hakko:
+  name: Hakko
+  website: "https://www.hakko.com/english/"
+  shop:
+  country:
+  last_checked: 2026-12-25
+
 hiwonder:
   name: Hiwonder
   website: "https://www.hiwonder.com/"
@@ -232,6 +281,13 @@ hokuyo:
   shop:
   country:
   last_checked: 2026-12-24
+
+ifixit:
+  name: iFixit
+  website: "https://www.ifixit.com/"
+  shop: "https://www.ifixit.com/"
+  country:
+  last_checked: 2026-12-25
 
 infineon:
   name: Infineon
@@ -429,6 +485,13 @@ peak-system:
   country:
   last_checked:  # the site did not answer on 2026-12-25
 
+pine64:
+  name: PINE64
+  website: "https://wiki.pine64.org/"
+  shop: "https://pine64.com/"
+  country:
+  last_checked: 2026-12-25
+
 pjrc:
   name: PJRC
   website: "https://www.pjrc.com/"
@@ -456,6 +519,20 @@ powerwerx:
   shop: "https://powerwerx.com/"
   country:
   last_checked: 2026-12-24
+
+proskit:
+  name: Pro'sKit
+  website:
+  shop:
+  country:
+  last_checked:
+
+pyramex:
+  name: Pyramex
+  website: "https://www.pyramex.com/"
+  shop:
+  country:
+  last_checked: 2026-12-25
 
 radiomaster:
   name: RadioMaster
@@ -527,6 +604,13 @@ ryobi:
   country:
   last_checked: 2026-12-24
 
+saleae:
+  name: Saleae
+  website: "https://www.saleae.com/"
+  shop: "https://www.saleae.com/"
+  country:
+  last_checked: 2026-12-25
+
 same-sky:
   name: Same Sky (once CUI Devices)
   website: "https://www.sameskydevices.com/"
@@ -555,6 +639,13 @@ seeed-studio:
   country:
   last_checked: 2026-12-23
 
+segger:
+  name: SEGGER
+  website:
+  shop:
+  country:
+  last_checked:
+
 sendcutsend:
   name: SendCutSend
   website: "https://sendcutsend.com/"
@@ -575,6 +666,13 @@ sick:
   shop:
   country:
   last_checked: 2026-12-24
+
+siglent:
+  name: Siglent
+  website: "https://siglentna.com/"
+  shop: "https://siglentna.com/"
+  country:
+  last_checked: 2026-12-25
 
 slamtec:
   name: SLAMTEC
@@ -604,6 +702,13 @@ stereolabs:
   country: United States
   last_checked: 2026-12-24
 
+stickvise:
+  name: Stickvise
+  website:
+  shop:
+  country:
+  last_checked:
+
 stmicroelectronics:
   name: STMicroelectronics
   website: "https://www.st.com/"
@@ -624,6 +729,13 @@ te-connectivity:
   shop:
   country:
   last_checked: 2026-12-24
+
+techspray:
+  name: Techspray
+  website:
+  shop:
+  country:
+  last_checked:
 
 texas-instruments:
   name: Texas Instruments

@@ -63,7 +63,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **Triangles or plates make a frame stiff,** corner brackets alone do not. One plate screwed across a rectangle does more than thicker profile.
 - **Measure the diagonals.** If both are the same, the rectangle is square.
 - **Order plates from a drawing in DXF,** at 1:1 and in millimetres. Put a slot instead of a hole where parts must be moved.
-- **Inserts:** make the hole as the maker of the insert says, melt it in slowly and straight with a soldering iron, and stop just below the surface. The sizes
+- **Inserts:** make the hole as the maker of the insert says, melt it in slowly and straight with a [soldering iron](../../lab-tools/soldering/soldering-station.md), and stop just below the surface. The sizes
   and the limits for PETG are in the skill [cad-design-for-printing](../../../skills/cad-design-for-printing/SKILL.md).
 - **One screw size for the whole robot,** M3 or M4, and one key. You will be glad in the field.
 

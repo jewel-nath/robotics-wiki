@@ -1,0 +1,79 @@
+# What somebody needs for one job on the bench. A set names kinds of lab tools (`tool`) and, where the thing is one, a row of the components
+# (`component`); its sums are added up from the picks, and never written here. docs/frontmatter.md, "Sets", explains the fields.
+#
+# A set with a kind that has no pick yet waits: it has no page, and the lists and the website leave it out. When its last tool gets a row,
+# tools/build_index.py makes its page, wiki/lab-tools/sets/<id>/README.md.
+
+- id: first-soldering-bench
+  name: A first soldering bench
+  about: Everything to solder a first kit and the wires of a small robot, and to check the result
+  tools:
+    - {tool: soldering-station, why: The iron. One that holds its temperature forgives most beginner's mistakes}
+    - {tool: solder-flux-wick, why: "Solder to join, flux to make it flow, wick to take it away again"}
+    - {tool: pcb-holder, why: "You need one hand for the iron and one for the solder, and none is left for the board"}
+    - {tool: fume-extractor, why: The smoke of the flux can cause asthma}
+    - {tool: safety-glasses, why: "Cut legs of parts fly far, and hot flux can spit"}
+    - {tool: cutters-pliers-tweezers, why: "To trim, to bend and to hold what is small or hot"}
+    - {tool: wire-stripper, why: A knife cuts strands that you then miss}
+    - {tool: heat-shrink, why: Bare joints in a robot meet each other sooner or later}
+    - {tool: heat-gun, why: Closes the sleeves evenly and without a flame}
+    - {tool: multimeter, why: Find a short circuit before you connect the battery}
+  not_in_sum: "For the Pinecil a USB-C charger with 65 W and an iron stand; a mat that bears heat; and for the first try a kit to practise on"
+
+- id: build-an-so-101
+  name: Build an SO-101 arm
+  about: Print the parts of the arm, screw in its servos and fix it to the table
+  tools:
+    - {tool: fdm-printer, why: Prints the frame of both arms}
+    - {tool: pla, why: "The plastic of the frame"}
+    - {tool: precision-screwdrivers, why: The servos and their horns are held by small screws}
+    - {tool: cutters-pliers-tweezers, why: Takes the supports off the printed parts}
+    - {tool: clamps, why: "An arm that is not held to the table tips over when it reaches out"}
+    - {tool: usb-power-meter, why: Shows whether the supply gives enough when all servos move}
+
+- id: smd-parts-on-a-board
+  name: Put SMD parts on a board
+  about: Solder small parts onto a board of your own, and see whether each joint is good
+  tools:
+    - {tool: solder-paste, why: Goes on all pads at once}
+    - {tool: hot-plate, why: Melts all joints of the board together}
+    - {tool: hot-air-station, why: Takes a wrong part off again}
+    - {tool: soldering-station, why: "For the plugs, and to correct single pins"}
+    - {tool: solder-flux-wick, why: Bridges between pins go away with flux and wick}
+    - {tool: cutters-pliers-tweezers, why: Tweezers set each part}
+    - {tool: digital-microscope, why: No eye sees a bad joint of a small chip}
+    - {tool: esd-mat, why: Static electricity can kill a chip without a trace}
+    - {tool: fume-extractor, why: Paste smokes too}
+    - {tool: multimeter, why: Look for a short circuit before the first power}
+    - {tool: dc-power-supply, why: A current limit saves a board with a fault}
+
+- id: build-a-battery-pack
+  name: Build a battery pack
+  about: Sort lithium cells, join them, and charge the pack for the first time
+  tools:
+    - {tool: cell-resistance-tester, why: Weak cells pull the others down}
+    - {tool: battery-capacity-tester, why: Shows what a cell really holds}
+    - {tool: battery-spot-welder, why: Soldering heats a cell too much}
+    - {tool: battery-charger, why: Watches each group of cells while it charges}
+    - {tool: multimeter, why: Every voltage is checked before two things are joined}
+    - {tool: heat-shrink, why: Covers what is live}
+    - {tool: heat-gun, why: Closes the sleeve round the pack}
+    - {tool: safety-glasses, why: Sparks fly from the welder and from every slip}
+    - {tool: gloves, why: Nickel strip cuts}
+    - {tool: lipo-bag, why: For charging and for the shelf}
+    - {tool: lithium-extinguisher, why: A burning cell feeds its own fire}
+
+- id: test-a-motor
+  name: Test a motor
+  about: "Let a motor run on the table and see its speed, current, signals and heat"
+  tools:
+    - {tool: dc-power-supply, why: "Its current limit protects motor, driver and fingers"}
+    - {tool: servo-motor-tester, why: Moves the motor before any program exists}
+    - {tool: clamps, why: A motor that is not held jumps when it starts}
+    - {tool: multimeter, why: Checks wires and voltages first}
+    - {tool: tachometer, why: Measures the speed that the encoder only claims}
+    - {tool: oscilloscope, why: Shows PWM and the noise that a motor makes}
+    - {tool: logic-analyser, why: Reads what goes over the bus}
+    - {component: waveshare-usb-can-a, why: Speaks to motors with CAN}
+    - {tool: thermal-camera, why: Finds the part that gets too hot}
+    - {tool: safety-glasses, why: "A loose part on a fast shaft is a bullet"}

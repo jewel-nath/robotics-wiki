@@ -8,6 +8,7 @@ are guidance; delete them as you fill each section.
 |---|---|---|
 | [robot.md](robot.md) | A Robot Atlas profile | `wiki/robots/` |
 | [part.md](part.md) | A component's page, for models that need more than their row in `models.yaml` | `wiki/components/<folder>/` |
+| [lab-tool.md](lab-tool.md) | The page of a tool for the bench, where a reader must choose or can get hurt | `wiki/lab-tools/<folder>/` |
 | [tool.md](tool.md) | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/`, `wiki/robot-learning/<folder>/` |
 | [concept.md](concept.md) | How something works | `wiki/concepts/` |
 | [guide.md](guide.md) | A decision guide | `wiki/guides/` |

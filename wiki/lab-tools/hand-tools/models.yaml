@@ -1,0 +1,83 @@
+# Tools for the hand: one row for each pick. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds, the levels and the keys
+# of `specs`. After a change run tools/build_index.py.
+
+- id: hakko-chp-170
+  maker: hakko
+  model: CHP-170
+  kind: cutters-pliers-tweezers
+  piece: cutters
+  level: budget
+  does: Cuts wires and legs of parts flat at the board
+  when: "always: it costs little, and most benches keep it for years"
+  specs: {diameter_mm: "up to 1.3"}
+  interfaces: []
+  price: {usd: 7.25, as_of: 2026-12-25, url: "https://www.adafruit.com/product/152", at: distributor}
+  docs: "https://www.sparkfun.com/flush-cutters-hakko.html"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: For soft copper up to 16 AWG; the millimetres are computed. Steel wire and screws spoil its edge. The cut end flies off, so wear glasses
+
+- id: adafruit-pliers-146
+  maker: adafruit
+  model: Simple pliers (146)
+  kind: cutters-pliers-tweezers
+  piece: pliers
+  level: budget
+  does: A pointed nose for bending legs and pulling wires
+  when: you need pliers only now and then
+  specs: {}
+  interfaces: []
+  price: {usd: 3, as_of: 2026-12-25, url: "https://www.adafruit.com/product/146", at: maker}
+  docs: "https://www.adafruit.com/product/146"
+  checked: 2026-12-25
+  page:
+  note: Colour and handle differ from one delivery to the next
+
+- id: hakko-pn-2002
+  maker: hakko
+  model: PN-2002 flat pliers
+  kind: cutters-pliers-tweezers
+  piece: pliers
+  level: good
+  does: Short flat jaws without teeth, which leave no marks on pins and connectors
+  when: you straighten pins and close connectors by hand
+  specs: {mass_g: 74}
+  interfaces: []
+  price: {usd: 14.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/1368", at: distributor}
+  docs: "https://www.adafruit.com/product/1368"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: The shop does not name the model; it stands on the pliers in its photo
+
+- id: sparkfun-tweezers-10602
+  maker: sparkfun
+  model: Tweezers, curved, ESD safe (10602)
+  kind: cutters-pliers-tweezers
+  piece: tweezers
+  level: budget
+  does: A bent, very fine tip for picking up small parts
+  when: one pair is enough
+  specs: {}
+  interfaces: []
+  price: {usd: 4.75, as_of: 2026-12-25, url: "https://www.sparkfun.com/tweezers-curved-esd-safe.html", at: maker}
+  docs: "https://www.sparkfun.com/tweezers-curved-esd-safe.html"
+  checked: 2026-12-25
+  page:
+
+- id: ifixit-precision-tweezers
+  maker: ifixit
+  model: Precision Tweezers Set
+  kind: cutters-pliers-tweezers
+  piece: tweezers
+  level: good
+  does: Three steel tweezers in a pouch, pointed, bent and blunt
+  when: you solder SMD parts and repair devices too
+  specs: {}
+  interfaces: []
+  price: {usd: 11.95, as_of: 2026-12-25, url: "https://www.ifixit.com/products/precision-tweezers-set", at: maker}
+  docs: "https://www.ifixit.com/products/precision-tweezers-set"
+  checked: 2026-12-25
+  page:
+  note: ESD safe, says iFixit

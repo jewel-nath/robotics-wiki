@@ -1,6 +1,6 @@
 # Wiring checks for CAN, RS-485 and UART
 
-Part of [fw-serial-can](../SKILL.md). What to check with a multimeter and the Linux tools before
+Part of [fw-serial-can](../SKILL.md). What to check with a [multimeter](../../../wiki/lab-tools/measuring/multimeter.md) and the Linux tools before
 blaming firmware. Numbers come from TI's application reports SLLA270 (CAN physical layer, 2008)
 and SLLA272D (RS-485 design guide, 2021) and from the kernel SocketCAN docs; your transceiver's
 data sheet wins where it differs.

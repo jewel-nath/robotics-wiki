@@ -1,0 +1,93 @@
+# The tools that make wires ready and safe: one row for each pick. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds,
+# the levels and the keys of `specs`. After a change run tools/build_index.py.
+
+- id: adafruit-wire-stripper-147
+  maker: adafruit
+  model: Multi-size wire stripper and cutter, 5023 (147)
+  kind: wire-stripper
+  level: budget
+  does: One hole for each size of wire, a cutter and a small gripping nose
+  when: you strip the usual hook-up wire and ribbon cable
+  specs: {diameter_mm: "0.25-0.81"}
+  interfaces: []
+  price: {usd: 6.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/147", at: maker}
+  docs: "https://www.adafruit.com/product/147"
+  checked: 2026-12-25
+  page:
+  note: For 30 to 20 AWG; the millimetres are computed. The shop says it is not exact at 30 AWG. Too small for battery cable
+
+- id: hakko-csp-30-1
+  maker: hakko
+  model: CSP-30-1
+  kind: wire-stripper
+  level: good
+  does: The same shape with ground holes, which leave thin strands whole
+  when: you wire sensors and encoders with thin cable
+  specs: {diameter_mm: "0.2-0.8"}
+  interfaces: []
+  price: {usd: 13.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/wire-strippers-30awg-hakko.html", at: distributor}
+  docs: "https://www.sparkfun.com/wire-strippers-30awg-hakko.html"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: For 30 to 20 AWG. Too small for battery cable
+
+- id: sparkfun-heaterizer-xl-3000
+  maker: sparkfun
+  model: Heaterizer XL-3000
+  kind: heat-gun
+  level: budget
+  does: A small gun with one heat, made for heat-shrink
+  when: heat-shrink is all you need it for, and your mains has 110 V
+  specs: {power_w: 300, voltage_v: 110}
+  interfaces: []
+  price: {usd: 22.5, as_of: 2026-12-25, url: "https://www.sparkfun.com/heaterizer-xl-3000-heat-gun.html", at: maker}
+  docs: "https://www.sparkfun.com/heaterizer-xl-3000-heat-gun.html"
+  checked: 2026-12-25
+  page: heat-gun
+  note: For 110 V only. It switches itself off when it gets too hot
+
+- id: fnirsi-sag-55
+  maker: fnirsi
+  model: SAG-55, US or EU plug
+  kind: heat-gun
+  level: good
+  does: A slim gun with set temperature and air, and a stand that lets it cool down when you put it back
+  when: you also want to take small parts off a board, or your mains has 230 V
+  specs: {power_w: 550, temperature_c: "100-450"}
+  interfaces: []
+  price: {usd: 44.99, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/sag-55", at: maker}
+  docs: "https://www.fnirsi.com/products/sag-55"
+  checked: 2026-12-25
+  page: heat-gun
+  note: "Two versions: 100 to 140 V with a US plug, 200 to 240 V with an EU plug. The plug cannot be changed later"
+
+- id: adafruit-heat-shrink-pack-344
+  maker: adafruit
+  model: Heat Shrink Pack (344)
+  kind: heat-shrink
+  level: budget
+  does: Black sleeves in six sizes, 24 pieces of 15 cm to cut to length
+  when: you cover joints inside the robot
+  specs: {diameter_mm: "2.4-12.7"}
+  interfaces: []
+  price: {usd: 4.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/344", at: maker}
+  docs: "https://www.adafruit.com/product/344"
+  checked: 2026-12-25
+  page: heat-gun
+  note: Shrinks to half its size. The millimetres are computed from inches
+
+- id: sparkfun-heat-shrink-kit-9353
+  maker: sparkfun
+  model: Heat Shrink Kit (9353)
+  kind: heat-shrink
+  level: good
+  does: 95 pieces of 10 cm in five colours and clear, some with glue inside
+  when: you mark plus, minus and signals by colour, or a joint must bear pulling and damp
+  specs: {diameter_mm: "1.5-9.5"}
+  interfaces: []
+  price: {usd: 10.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/heat-shrink-kit.html", at: maker}
+  docs: "https://www.sparkfun.com/heat-shrink-kit.html"
+  checked: 2026-12-25
+  page: heat-gun
+  note: Only the black pieces of 6.5 and 9.5 mm come with glue too

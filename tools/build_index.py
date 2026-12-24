@@ -5,8 +5,8 @@
 # ///
 """Write the wiki's generated sections.
 
-Generated: the tables in README.md, in each wiki section's README, in the README of each folder of components and in skills/README.md, the table of models on each component's
-page (from the models.yaml files), the AI toolbox and the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
+Generated: the tables in README.md, in each wiki section's README, in the README of each folder of components and of lab tools and in skills/README.md, the table of
+models on the page of a component or a lab tool (from the models.yaml files), the page of each set of lab tools (from sets.yaml), the AI toolbox and the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
 The text between the markers and the whole of NOTICE are overwritten, so edit the pages, the rows and the registry, never the output.
 
   uv run tools/build_index.py           write whatever changed
@@ -31,13 +31,16 @@ from common import (
     MODELS_END,
     MODELS_START,
     ROOT,
+    SHELVES,
     WIKI_SECTIONS,
     as_list,
     cost_words,
     dig,
     dollars,
     fixed_words,
+    folders,
     heading_slug,
+    kinds,
     load_frontmatter,
     load_yaml,
     makers,
@@ -47,6 +50,8 @@ from common import (
     read_text,
     rel,
     replace_index,
+    section_of,
+    tool_sets,
     utf8_output,
     wiki_pages,
     write_text,
@@ -210,10 +215,10 @@ def drives_table(base: Path) -> str:
 
 def plain_words(slug: str | None) -> str:
     """'rs485-encoder' as people write it: RS485 encoder."""
-    return " ".join(w.upper() if w in ABBREVIATIONS else {"wifi": "Wi-Fi", "2d": "2D", "3d": "3D"}.get(w, w) for w in str(slug or "").split("-"))
+    return " ".join(w.upper() if w in ABBREVIATIONS else {"wifi": "Wi-Fi", "2d": "2D", "3d": "3D", "a": "A", "c": "C"}.get(w, w) for w in str(slug or "").split("-"))
 
 
-ABBREVIATIONS = {"can", "pwm", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio", "pcb", "cad", "xt30", "xt60", "ec5", "jst", "ph", "ato", "m8", "i2s", "hdmi", "vga", "crsf", "sbus", "ibus", "ppm"}
+ABBREVIATIONS = {"can", "pwm", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "sdio", "pcb", "cad", "swd", "jtag", "xt30", "xt60", "ec5", "jst", "ph", "ato", "m8", "i2s", "hdmi", "vga", "crsf", "sbus", "ibus", "ppm"}
 
 
 def job_name(path: Path) -> str:
@@ -263,9 +268,19 @@ def buses(names) -> str:
     return cell(", ".join(map(plain_words, names or [])))
 
 
+def piece_name(row: dict) -> str:
+    """Which piece of its tool a row is: "Flux" of solder, flux and wick. "" for a tool that is one thing."""
+    return dig(kinds(), row["kind"], "pieces", row.get("piece")) or ""
+
+
+def level_text(row: dict) -> str:
+    """The level of a lab tool, with its piece: "Flux, budget" or "Budget"."""
+    level = fixed_words("pick_levels")[row["level"]]["name"]
+    return f"{piece_name(row)}, {level.lower()}" if row.get("piece") else level
+
+
 def models_table(rows: list[dict]) -> str:
     """The models of one page, with every figure that one of them has. A table for each kind."""
-    kinds = fixed_words("component_kinds")
     groups: dict[str, list[dict]] = {}
     for row in rows:
         groups.setdefault(row["kind"], []).append(row)
@@ -274,17 +289,21 @@ def models_table(rows: list[dict]) -> str:
     for kind, group in groups.items():
         keys = [key for key in fixed_words("spec_keys") if any(key in (row.get("specs") or {}) for row in group)]
         columns = [("Model", lambda row: cell(row["model"]))]
+        if group[0].get("level"):  # a lab tool
+            columns += [("Level", level_text), ("Take it when", lambda row: cell(row["when"]))]
         if several_makers:
             columns.append(("Maker", maker_name))
         for key in keys:
             about = fixed_words("spec_keys")[key]
             title = f"{about['name']} ({about['unit']})" if about["unit"] else about["name"]
             columns.append((title, lambda row, key=key: cell(spec_value((row.get("specs") or {}).get(key, "")))))
-        columns += [("Bus or plug", lambda row: buses(row.get("interfaces"))), ("Price", lambda row: price_text(row.get("price"))), ("Read", read_cell)]
+        if not group[0].get("level") or any(row.get("interfaces") for row in group):  # most tools have no plug at all
+            columns.append(("Bus or plug", lambda row: buses(row.get("interfaces"))))
+        columns += [("Price", lambda row: price_text(row.get("price"))), ("Read", read_cell)]
         if any(row.get("note") for row in group):
             columns.append(("Note", lambda row: cell(row.get("note"))))
         made = table([title for title, _ in columns], [[show(row) for _, show in columns] for row in group])
-        blocks.append(f"**{kinds[kind]['name']}**\n\n{made}" if len(groups) > 1 else made)
+        blocks.append(f"**{kinds()[kind]['name']}**\n\n{made}" if len(groups) > 1 else made)
     return "\n\n".join([f"{FIGURES} {PRICES}", *blocks])
 
 
@@ -324,28 +343,163 @@ def robots_line(robots: list[tuple[str, Path]], base: Path) -> str:
 
 
 def folder_kinds(folder: str) -> dict[str, list[dict]]:
-    """The models of a folder of components by their kind, in the order of tools/words.yaml. A kind without a model stays out."""
+    """The models of a folder by their kind, in the order of tools/words.yaml. A kind without a model stays out."""
     rows = [row for path, row in model_rows() if path.name == folder]
-    return {kind: here for kind in fixed_words("component_kinds") if (here := [row for row in rows if row["kind"] == kind])}
+    return {kind: here for kind in kinds() if (here := [row for row in rows if row["kind"] == kind])}
+
+
+def shelf_index(section: str, kinds_head: str) -> str:
+    """The folders of the components or of the lab tools, each with its kinds and numbers. One without a row stays out."""
+    base = ROOT / "wiki" / section
+    rows = []
+    for folder, about in fixed_words(SHELVES[section].folders).items():
+        here = folder_kinds(folder)
+        if here:
+            links = [f"[{name}]({folder}/README.md#{heading_slug(name)}) {len(models)}" for kind, models in here.items() for name in [kinds()[kind]["name"]]]
+            written = sum(path.parent == base / folder for path, _ in pages(section))
+            rows.append([f"[{about['name']}]({folder}/README.md)", about["about"], ", ".join(links), str(sum(map(len, here.values()))), str(written)])
+    return table(["Folder", "About", kinds_head, "Models", "Pages"], rows)
 
 
 def components_index() -> str:
-    """The folders of components, each with its kinds and numbers."""
-    base = ROOT / "wiki" / "components"
-    rows = []
-    for folder, about in fixed_words("component_folders").items():
-        kinds = folder_kinds(folder)
-        if kinds:
-            links = [f"[{name}]({folder}/README.md#{heading_slug(name)}) {len(models)}" for kind, models in kinds.items() for name in [fixed_words("component_kinds")[kind]["name"]]]
-            written = sum(path.parent == base / folder for path, _ in pages("components"))
-            rows.append([f"[{about['name']}]({folder}/README.md)", about["about"], ", ".join(links), str(sum(map(len, kinds.values()))), str(written)])
-    return table(["Folder", "About", "Kinds, with their number of models", "Models", "Pages"], rows)
+    return shelf_index("components", "Kinds, with their number of models")
+
+
+def lab_tools_index() -> str:
+    """The sets that have all of their tools, then the folders."""
+    base = ROOT / "wiki" / "lab-tools"
+    levels = fixed_words("pick_levels")
+    rows = [
+        [f"[{cell(one.name)}]({href(set_page(one), base)})", cell(one.about), str(len(one.lines)), *(sum_text(one.at(level)) for level in levels)]
+        for one in ready_sets()
+    ]
+    heads = ["Set", "What it is for", "Tools", *(about["name"] for about in levels.values())]
+    return f"## Sets\n\n{table(heads, rows)}\n\n{SUMS}\n\n## All tools\n\n{shelf_index('lab-tools', 'Tools, with their number of models')}"
+
+
+# ---- sets of lab tools ----
+
+SUMS = "A sum is added up from the prices of its picks, without shipping and tax, each read on its day. Where a tool has no pick of a level, the nearest cheaper one counts, or else the next dearer one."
+
+
+@dataclass
+class SetLine:
+    """One line of a set: a lab tool with its picks, or a component."""
+
+    name: str
+    why: str
+    rows: list[dict]
+
+    def at(self, level: str) -> list[dict]:
+        """What somebody buys at this level: one row, or one for each piece of the tool."""
+        order = list(fixed_words("pick_levels"))
+        wanted = order.index(level)
+        pieces: dict[str | None, list[dict]] = {}
+        for row in self.rows:
+            pieces.setdefault(row.get("piece"), []).append(row)
+
+        def far(row: dict) -> tuple[bool, int]:
+            place = order.index(row["level"]) if row.get("level") else wanted
+            return place > wanted, abs(place - wanted)  # the cheaper side comes first
+
+        return [min(picks, key=far) for picks in pieces.values()]
+
+
+@dataclass
+class ToolSet:
+    ident: str
+    name: str
+    about: str
+    lines: list[SetLine]
+    not_in_sum: str
+
+    def at(self, level: str) -> list[dict]:
+        return [row for line in self.lines for row in line.at(level)]
+
+
+@functools.cache
+def ready_sets() -> list[ToolSet]:
+    """The sets of wiki/lab-tools/sets.yaml of which every tool has a pick. The others wait."""
+    rows = [row for _, row in model_rows()]
+    found = []
+    for entry in tool_sets():
+        lines = []
+        for line in entry["tools"]:
+            own = [row for row in rows if row["kind"] == line["tool"]] if "tool" in line else [row for row in rows if row["id"] == line["component"]]
+            pieces = dig(kinds(), line.get("tool"), "pieces") or {None: ""}
+            if set(pieces) <= {row.get("piece") for row in own}:
+                lines.append(SetLine(kinds()[line["tool"]]["name"] if "tool" in line else own[0]["model"], line["why"], own))
+        if len(lines) == len(entry["tools"]):
+            found.append(ToolSet(entry["id"], entry["name"], entry["about"], lines, entry.get("not_in_sum") or ""))
+    return found
+
+
+def set_page(one: ToolSet) -> Path:
+    return ROOT / "wiki" / "lab-tools" / "sets" / one.ident / "README.md"
+
+
+@dataclass
+class Sum:
+    usd: float
+    first: str  # the days on which its prices were read, the oldest and the newest
+    last: str
+    without: int  # how many of its rows have no price
+
+    @property
+    def days(self) -> str:
+        return self.first if self.first == self.last else f"{self.first} to {self.last}"
+
+
+def sum_of(rows: list[dict]) -> Sum:
+    prices = [row["price"] for row in rows if row.get("price")]
+    days = sorted(str(price["as_of"]) for price in prices) or [""]
+    return Sum(round(sum(price["usd"] for price in prices), 2), days[0], days[-1], len(rows) - len(prices))
+
+
+def sum_text(rows: list[dict]) -> str:
+    total = sum_of(rows)
+    return f"{dollars(total.usd)}, {total.days}" + (f", and {total.without} without a price" if total.without else "")
+
+
+def set_index(one: ToolSet) -> str:
+    """The tools of one set, with the pick for each level, and the sum of each level."""
+    base = set_page(one).parent
+    by_slug = row_pages()
+    levels = fixed_words("pick_levels")
+
+    def pick(row: dict) -> str:
+        page = by_slug.get(row.get("page"))
+        name = f"[{cell(row['model'])}]({href(page, base) if page else row['docs']})"
+        return f"{name} {price_text(row.get('price')).partition(',')[0]}"
+
+    def tool(line: SetLine) -> str:
+        row = line.rows[0]
+        folder = kinds()[row["kind"]]["folder"]
+        target = ROOT / "wiki" / section_of(row) / folder / "README.md"
+        return f"[{cell(line.name)}]({href(target, base)}#{heading_slug(kinds()[row['kind']]['name'])})"
+
+    rows = [[tool(line), cell(line.why), *("<br>".join(map(pick, line.at(level))) for level in levels)] for line in one.lines]
+    rows.append(["**Sum**", "", *(f"**{sum_text(one.at(level))}**" for level in levels)])
+    rest = f"\n\n**Not in the sum:** {one.not_in_sum}." if one.not_in_sum else ""
+    return f"{table(['Tool', 'Why', *(about['name'] for about in levels.values())], rows)}\n\n{SUMS}{rest}"
+
+
+def new_set(one: ToolSet) -> str:
+    """The page of a set that has all of its tools for the first time. What stands around the table is then kept by hand."""
+    return f"# {one.name}\n\n{one.about}.\n\n{INDEX_START}\n{INDEX_END}\n"
+
+
+def row_pages() -> dict[str, Path]:
+    """The pages that a row may name, by their slug."""
+    return {page_slug(path): path for section in SHELVES for path, _ in pages(section)}
 
 
 def models_index(folder: str) -> str:
-    """Every model of one folder, by kind. The robots of a family stand at its first model."""
-    base = ROOT / "wiki" / "components" / folder
-    by_slug = {page_slug(path): path for path, _ in pages("components")}
+    """Every model of one folder, by kind. The robots of a family stand at its first model. A lab tool has its level in place of the robots."""
+    section = folders()[folder]["section"]
+    base = ROOT / "wiki" / section / folder
+    by_slug = row_pages()
+    of_robots = section == "components"
 
     def used_in(row: dict) -> str:
         users = model_users()[row["id"]]
@@ -359,17 +513,22 @@ def models_index(folder: str) -> str:
         page = by_slug.get(row.get("page"))
         name = f"[{cell(row['model'])}]({href(page, base)})" if page else cell(row["model"])
         specs, bus, price = cell(specs_line(row.get("specs") or {})), buses(row.get("interfaces")), price_text(row.get("price"))
-        return [name, maker_name(row), cell(row["does"]), specs, bus, price, read_cell(row), cell(row.get("note")), used_in(row)]
+        shared = [specs, bus, price, read_cell(row), cell(row.get("note"))]
+        if of_robots:
+            return [name, maker_name(row), cell(row["does"]), *shared, used_in(row)]
+        return [name, level_text(row), maker_name(row), cell(row["does"]), cell(row["when"]), *shared]
 
-    headers = ["Model", "Maker", "What it does", "Main figures", "Bus or plug", "Price", "Read", "Note", "Used in"]
-    note = f"{FIGURES} {PRICES} \"Used in\" counts a page's whole family and stands at its first model. A model without a link has no page of its own."
-    names = fixed_words("component_kinds")
+    shared = ["Main figures", "Bus or plug", "Price", "Read", "Note"]
+    headers = ["Model", "Maker", "What it does", *shared, "Used in"] if of_robots else ["Model", "Level", "Maker", "What it does", "Take it when", *shared]
+    used = "\"Used in\" counts a page's whole family and stands at its first model. " if of_robots else ""
+    note = f"{FIGURES} {PRICES} {used}A model without a link has no page of its own."
+    names = kinds()
     return "\n\n".join([note, *(f"## {names[kind]['name']}\n\n{table(headers, list(map(line, rows)))}" for kind, rows in folder_kinds(folder).items())])
 
 
 def new_list(folder: str) -> str:
     """The list of a folder that gets its first model. The line under the title is then kept by hand."""
-    about = fixed_words("component_folders")[folder]
+    about = folders()[folder]
     return f"# {about['name']}\n\nThey {about['about']}.\n\n{INDEX_START}\n{INDEX_END}\n"
 
 
@@ -541,13 +700,15 @@ def first_sentence(text, limit: int = 140) -> str:
 def front_page() -> str:
     """The wiki's own table of contents, with today's numbers."""
     count = {section: len(pages(section)) for section in WIKI_SECTIONS}
+    rows_in = {section: sum(path.parent.name == section for path, _ in model_rows()) for section in SHELVES}
     skills = len(list((ROOT / "skills").glob("*/SKILL.md")))
     playbooks = len([path for path in (ROOT / "playbooks").glob("*.md") if path.name != "README.md"])
     rows = [  # link, how many pages, their name, what you find
         ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
         ("[Build with AI](wiki/build-with-ai/README.md)", len(jobs()), f"jobs, {len(toolbox_tools())} AI tools", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps"),
         ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"),
-        ("[Components](wiki/components/README.md)", count["components"], f"pages, {len(model_rows())} models", "motors, drivers, sensors, computers, microcontrollers, power, CAN and radio, screens and sound, wheels and frames: figures, traps, today's price, and the robots that use each"),
+        ("[Components](wiki/components/README.md)", count["components"], f"pages, {rows_in['components']} models", "motors, drivers, sensors, computers, microcontrollers, power, CAN and radio, screens and sound, wheels and frames: figures, traps, today's price, and the robots that use each"),
+        ("[Lab Tools](wiki/lab-tools/README.md)", len({row["kind"] for path, row in model_rows() if path.parent.name == "lab-tools"}), f"tools, {rows_in['lab-tools']} models", "what stays on the bench: tools to measure, solder and wire, a cheap and a better one of each with today's price, and sets that say what a job needs"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
         ("[Robot Learning](wiki/robot-learning/README.md)", count["robot-learning"], "pages", "policies, models, datasets, frameworks and benchmarks"),
         ("[Concepts](wiki/concepts/README.md)", count["concepts"], "pages", "how things work, explained for builders"),
@@ -697,6 +858,7 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "README.md": front_page,
     "wiki/robots/README.md": robots_index,
     "wiki/components/README.md": components_index,
+    "wiki/lab-tools/README.md": lab_tools_index,
     "wiki/software/README.md": tools_index("software"),
     "wiki/robot-learning/README.md": tools_index("robot-learning"),
     "wiki/concepts/README.md": concepts_index,
@@ -718,15 +880,15 @@ def render_all() -> dict[Path, str]:
         if text is None:
             raise SystemExit(f"{relpath}: the index markers are missing")
         rendered[path] = text
-    for folder in fixed_words("component_folders"):
-        path = ROOT / "wiki" / "components" / folder / "README.md"
-        if folder_kinds(folder):
-            text = replace_index(read_text(path) if path.exists() else new_list(folder), models_index(folder))
-            if text is None:
-                raise SystemExit(f"{rel(path)}: the index markers are missing")
-            rendered[path] = text
+    lists = [(ROOT / "wiki" / about["section"] / folder / "README.md", new_list, models_index, folder) for folder, about in folders().items() if folder_kinds(folder)]
+    lists += [(set_page(one), new_set, set_index, one) for one in ready_sets()]
+    for path, new, index, what in lists:
+        text = replace_index(read_text(path) if path.exists() else new(what), index(what))
+        if text is None:
+            raise SystemExit(f"{rel(path)}: the index markers are missing")
+        rendered[path] = text
     rendered[ROOT / "NOTICE"] = notice()
-    for path, _ in pages("components"):
+    for path in row_pages().values():
         named = [(folder, row) for folder, row in model_rows() if row.get("page") == page_slug(path)]
         if rows := [row for _, row in sorted(named, key=lambda item: item[0] != path.parent)]:  # its own folder first
             text = replace_index(read_text(path), models_table(rows), MODELS_START, MODELS_END)

@@ -105,7 +105,7 @@ fitted STS3215 parameters are published, so you do not need to redo the identifi
 offset calibration. The project does not state build hours or print hours.
 
 - **Printing:** about 40 STL parts in PLA at 15% infill; the foot soles are TPU at 40% [4].
-- **Tools:** soldering iron, M3 [heat-set inserts](../components/mechanical/frame-fastener.md), Loctite 243 on metal-to-metal screws only [5].
+- **Tools:** [soldering iron](../lab-tools/soldering/soldering-station.md), M3 [heat-set inserts](../components/mechanical/frame-fastener.md), Loctite 243 on metal-to-metal screws only [5].
 - **Order of work:** configure each servo first, then assemble trunk, feet, shins, thighs and hips [5][6].
 - **Pitfalls from the docs and issues:**
   - The assembly guide is marked incomplete, and the CAD-to-sim guide is flagged as outdated [5][1].

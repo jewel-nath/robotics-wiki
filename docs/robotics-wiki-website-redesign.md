@@ -408,6 +408,9 @@ PC.
 | 2026-12-24 | The three pages of a job are held together by a row of links under the head's text: Short answer, Steps, Tests, in the look of the filters. The picture and the line of facts stand on the first page only. The panel shows a job once; the search shows its three pages as PCB Design, PCB Design: Steps and PCB Design: Tests |
 | 2026-12-24 | The warning of a tool stands on its card and in the table with a triangle and the word "Care", on the colour of the traps |
 | 2026-12-24 | Stack-chan and OpenBot have their makers' pictures. In the line-up a maker's picture may stand when it is seen straight from the front or the side and one of its measures is published: that gives its scale |
+| 2026-12-25 | Lab Tools is built with the code of the components: the same tiles, cards, table and pages. A card says the level above the name and "Take it when" below; the list has a filter for the level in place of "most used" |
+| 2026-12-25 | A set shows one level at a time, chosen with three round buttons that need no script. Its tile has the pictures of its tools side by side, one for each tool. In the panel and the search it stands before the folders, with its lowest sum |
+| 2026-12-25 | Products on a dark wall are cut out with a segmentation model (rembg, model isnet-general-use) before `prepare.py`: that leaves no ragged shadow |
 
 ## 10. Checks
 

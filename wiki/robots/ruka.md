@@ -100,7 +100,7 @@ calibrating.
 - **Wiring:** a 5 V harness for the XL330 servos and a 12 V harness for the XM430s, soldered by hand
   [8].
 - **Time:** about 7 hours to assemble; most repairs take under 20 minutes [2][3].
-- **Tools:** printer, soldering iron, Allen keys (4, 2.5 and 1.5 mm), small Phillips screwdriver,
+- **Tools:** printer, [soldering iron](../lab-tools/soldering/soldering-station.md), Allen keys (4, 2.5 and 1.5 mm), small Phillips screwdriver,
   tweezers and a razor blade [6].
 - **Mounting:** the base plate fits Franka and xArm arms directly; a printed adapter fits Kinova
   arms [9].

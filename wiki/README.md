@@ -8,6 +8,7 @@ The knowledge half of Robotics Wiki: **one entity per page**, each with frontmat
 |---|---|---|
 | [robots/](robots/) | The Robot Atlas: one research profile per robot | [robot.md](../templates/robot.md) |
 | [components/](components/) | What ends up in the robot: actuators, MCUs, drivers, sensors, compute, power, materials | [part.md](../templates/part.md) |
+| [lab-tools/](lab-tools/) | What stays on the bench: tools to measure, solder and wire, each with a cheap and a better pick, and sets for a job | [lab-tool.md](../templates/lab-tool.md) |
 | [software/](software/) | The programs and platforms you work in, and the libraries and packages you build on: simulators, ROS 2, Nav2, MoveIt 2, slam_toolbox, OpenCV | [tool.md](../templates/tool.md) |
 | [robot-learning/](robot-learning/) | Policies, foundation models, datasets | [tool.md](../templates/tool.md) |
 | [guides/](guides/) | Decision guides that compare options and recommend one | [guide.md](../templates/guide.md) |

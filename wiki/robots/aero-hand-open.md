@@ -115,7 +115,7 @@ hand-soldered wiring, and flashing firmware.
   only; keep the given orientations [1]. A full set takes about 13 h; one finger about 45 min [2].
   Any printer with a 200 x 200 mm bed works, but tolerances may change [1][3].
 - **Tools:** a floss threader for routing cables, silicone adhesive, a 2.1 mm drill, Torx drivers,
-  a soldering iron for heat-set inserts, pliers and a marker for servo numbers [4].
+  a [soldering iron](../lab-tools/soldering/soldering-station.md) for heat-set inserts, pliers and a marker for servo numbers [4].
 - **Pitfalls:** pins and bearings vary by supplier, so buy undersized pins for a slip fit [3];
   tendons need regular re-tensioning [1]; overloading can deform parts or damage servos [1]; a
   hand-wired board may not deliver peak current to all servos [10]. Assembly time is not stated.

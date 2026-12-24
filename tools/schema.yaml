@@ -17,6 +17,7 @@ common:
 sections:
   robots: [robot]
   components: [part]
+  lab-tools: [lab-tool]
   software: [tool]
   robot-learning: [tool]
   concepts: [concept]
@@ -38,9 +39,14 @@ types:
   part:
     required: [kind]  # its `folder` in tools/words.yaml must be the page's; a list when the page's models have several
     renamed: {category: kind, subcategory: kind}
-    in_rows: [maker, model, specs, interfaces, cost, where_to_buy, datasheet]  # these stand in models.yaml, not on the page
+    in_rows: &in_rows [maker, model, specs, interfaces, cost, where_to_buy, datasheet]  # these stand in models.yaml, not on the page
     enums:
       kind: component_kinds
+  lab-tool:
+    required: [kind]  # as for a part, from `tool_kinds`
+    in_rows: *in_rows
+    enums:
+      kind: tool_kinds
   tool:
     required: [kind, area]
     enums:
@@ -95,13 +101,22 @@ stale_days:
 source_note:
   required: [type, name, registry, url, commit, read_on]
 
-# One model in a models.yaml. Its `kind`, `specs`, `figures_from` and `price.at` take their words from tools/words.yaml.
+# One model in a models.yaml. Its `kind`, `level`, `specs`, `figures_from` and `price.at` take their words from tools/words.yaml.
 model:
   fields: [id, maker, model, kind, does, specs, interfaces, price, docs, checked, page]  # every row has them all; unknown is empty
   required: [id, model, kind, does, docs, checked]  # these are never empty
   optional: [figures_from, note]
+  also:  # what a row of one section needs besides
+    lab-tools: {fields: [level, when], optional: [piece]}  # `piece` where the kind has `pieces`
+  when_letters: 160  # at most
   price: [usd, as_of, url, at]
   old_price_days: 90  # tools/lint.py --old-prices names the older ones
+
+# One set of lab tools in wiki/lab-tools/sets.yaml, and one line of its `tools`, which names a kind of lab tool or a component.
+tool_set:
+  required: [id, name, about, tools]
+  optional: [not_in_sum]  # what somebody must buy or have besides
+  tool: {one_of: [tool, component], required: [why]}
 
 # One company in sources/makers.yaml.
 maker:

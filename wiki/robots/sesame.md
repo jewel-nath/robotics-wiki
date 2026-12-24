@@ -127,8 +127,8 @@ the flashing step [3].
 - **Printing:** PLA or PLA+, 8 to 10 % infill, two walls, honeycomb infill. Only the top cover needs
   supports, placed by hand [6]. No print time is given.
 - **Time:** the build guide splits the work into five phases of one or two sessions each; it gives no hours [3].
-- **Tools:** soldering iron with leaded solder and flux, flush cutters, a precision screwdriver and
-  heat shrink [2]. The DIY harness uses 30 AWG wire for signals and 22 AWG for power [4].
+- **Tools:** [soldering iron](../lab-tools/soldering/soldering-station.md) with leaded solder and flux, [flush cutters](../lab-tools/hand-tools/README.md), a precision screwdriver and
+  [heat shrink](../lab-tools/wiring/heat-gun.md) [2]. The DIY harness uses 30 AWG wire for signals and 22 AWG for power [4].
 - **Calibration:** run the motor-test firmware with the joints off. Set each servo to its pose, then
   press the joints on at the angles the guide shows [3].
 - **Pitfalls the docs and issues name:**

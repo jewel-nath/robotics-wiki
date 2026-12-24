@@ -92,7 +92,7 @@ its site says 21 [14][16][17].
 | Assembled v1 hand from the team | about 2,200 | retail (approximate) | read 2026-11-18 | [8] |
 
 The sixteen servos are $1,439.84 of the Full BOM [3]. Tools are extra; the list suggests a $299.99
-printer, hex keys, a PH00 screwdriver and a soldering iron for inserts [3]. Assembled hands are
+printer, hex keys, a PH00 screwdriver and a [soldering iron](../lab-tools/soldering/soldering-station.md) for inserts [3]. Assembled hands are
 ordered by email from the team's Pennsylvania company, which warns that copies sold on Taobao and
 similar sites are not theirs [8].
 

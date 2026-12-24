@@ -34,3 +34,12 @@
 - {ask: robot arm, pages: ["wiki/robots/README.md?type=robot-arm"]}
 - {ask: balance robot, pages: [wiki/robots/upkie.md]}
 - {ask: desk robot, pages: ["wiki/robots/README.md?type=companion"]}
+
+# lab tools
+- {ask: multimeter, pages: [wiki/lab-tools/measuring/multimeter.md, "wiki/lab-tools/measuring/README.md?kind=multimeter"]}
+- {ask: soldering iron, pages: [wiki/lab-tools/soldering/soldering-station.md]}
+- {ask: soldering bench, pages: [wiki/lab-tools/sets/first-soldering-bench/README.md]}
+- {ask: logic analyzer, pages: [wiki/lab-tools/measuring/oscilloscope-logic-analyser.md, "wiki/lab-tools/measuring/README.md?kind=logic-analyser"]}
+- {ask: bench power supply, pages: [wiki/lab-tools/measuring/dc-power-supply.md, "wiki/lab-tools/measuring/README.md?kind=dc-power-supply"]}
+- {ask: safety glasses, pages: [wiki/lab-tools/safety/safety-glasses.md, "wiki/lab-tools/safety/README.md?kind=safety-glasses"]}
+- {ask: what tools do i need to solder, pages: [wiki/lab-tools/sets/first-soldering-bench/README.md, wiki/lab-tools/soldering/soldering-station.md]}

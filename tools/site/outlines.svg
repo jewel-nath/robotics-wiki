@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-<!-- One plain shape for each type of robot and each folder of components, for where no picture is there yet. Each stands on the floor at
+<!-- One plain shape for each type of robot and each folder of components and lab tools, for where no picture is there yet. Each stands on the floor at
      y = 88 of a square of 100. site_pictures.py writes a shape into the page; style.css gives it its colour. Lines: class "l". -->
 
 <!-- types of robots -->
@@ -25,6 +25,16 @@
 <symbol id="communication" viewBox="0 0 100 100"><path d="M22 62h56q4 0 4 4v18q0 4-4 4H22q-4 0-4-4V66q0-4 4-4zM47 34h6v26h-6z"/><circle cx="50" cy="32" r="6"/><path class="l" stroke-width="5" d="M36 44q-9-12 0-24M64 44q9-12 0-24M25 50q-15-18 0-36M75 50q15-18 0-36"/></symbol>
 <symbol id="displays-audio" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M14 18h72q4 0 4 4v46q0 4-4 4H14q-4 0-4-4V22q0-4 4-4zm4 8v38h64V26z"/><path d="M30 80h40v8H30zM32 38h9l11-8v30l-11-8h-9z"/><path class="l" stroke-width="4" d="M60 37q7 8 0 16"/></symbol>
 <symbol id="mechanical" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 24a26 26 0 1 1-.1 0zm0 15a11 11 0 1 0 .1 0z"/><path class="l" stroke-width="10" d="M50 25v-8M50 75v8M25 50h-8M75 50h8M32 32l-6-6M68 32l6-6M32 68l-6 6M68 68l6 6"/></symbol>
+
+<!-- folders of lab tools -->
+<symbol id="measuring" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M32 12h36q6 0 6 6v64q0 6-6 6H32q-6 0-6-6V18q0-6 6-6zm2 8v20h32V20zm16 28a11 11 0 1 0 .1 0zM36 74a4 4 0 1 0 .1 0zm28 0a4 4 0 1 0 .1 0z"/></symbol>
+<symbol id="soldering" viewBox="0 0 100 100"><path d="M84 12 90 18 58 54 48 44z"/><path class="l" stroke-width="5" d="M50 52 34 68"/><path d="M12 80h50q4 0 4 4v4H8v-4q0-4 4-4z"/><path class="l" stroke-width="4" d="M30 58q-8-8 0-16t0-16"/></symbol>
+<symbol id="wiring" viewBox="0 0 100 100"><path class="l" stroke-width="9" d="M8 76q26 0 30-24t30-24"/><path class="l" stroke-width="4" d="M72 24 90 18M73 29 92 29M71 33 88 40"/></symbol>
+<symbol id="hand-tools" viewBox="0 0 100 100"><path class="l" stroke-width="10" d="M34 88 46 56 30 14M66 88 54 56 70 14"/><circle cx="50" cy="52" r="9"/></symbol>
+<symbol id="3d-printing" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M14 12h72v76H14zm8 8v58h56V20z"/><path d="M42 20h16v12l-5 8h-6l-5-8zM34 56h32v18H34z"/></symbol>
+<symbol id="pcb-assembly" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M12 24h76v64H12zm20 18v26h26V42zm36 0v8h12v-8zm0 18v8h12v-8z"/><path d="M42 8h6v26h-6z"/></symbol>
+<symbol id="testing" viewBox="0 0 100 100"><path class="l" stroke-width="7" d="M14 78a38 38 0 1 1 72 0"/><path class="l" stroke-width="6" d="M50 72 68 40"/><circle cx="50" cy="74" r="8"/></symbol>
+<symbol id="safety" viewBox="0 0 100 100"><path d="M50 10 84 22v26q0 28-34 42Q16 76 16 48V22z"/></symbol>
 
 <!-- sections -->
 <symbol id="mcp" viewBox="0 0 100 100"><path d="M30 34h16v32H30q-14 0-14-16t14-16zM70 34H60v32h10q14 0 14-16T70 34zM46 40h9v6h-9zM46 54h9v6h-9z"/><path class="l" stroke-width="5" d="M16 50H4M84 50h12"/></symbol>

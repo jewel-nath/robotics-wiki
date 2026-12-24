@@ -108,7 +108,7 @@ A ready-to-run vehicle can be ordered. The body guide says Amazon, but on 2026-1
 **Difficulty 2:** a printed shell with off-the-shelf modules on Dupont cables; the only soldering is motor leads, and the firmware flashes from a browser.
 
 - **Printing:** the regular body needs a 240 x 150 mm bed and prints without supports in PLA, ABS or CPE at 0.2 mm layers and 20% infill [5]. On an Ultimaker S5 the paper reports 13.5 h for the bottom and 9.5 h for the top, using 146 g and 103 g of filament [2]. The Compact body needs about 12 h and 305 g of PLA [8].
-- **Tools:** soldering iron for the motor leads, M3 screws and nuts, a USB OTG cable for the phone [4].
+- **Tools:** [soldering iron](../lab-tools/soldering/soldering-station.md) for the motor leads, M3 screws and nuts, a USB OTG cable for the phone [4].
 - **Custom PCB:** order it with SMT assembly from the Gerber, BOM and centroid files; the guide found JLCPCB the cheapest and fastest option [6].
 - **Pitfalls in the docs:**
   - Clone Arduino Nanos need the CH340 USB driver [11].

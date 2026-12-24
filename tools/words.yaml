@@ -97,6 +97,67 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   screw: {folder: mechanical, name: Screw, about: "screws, nuts and threaded inserts"}
   sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}
 
+tool_folders:  # the folders of wiki/lab-tools/, in the order of its list
+  measuring: {name: Measuring, about: "show what a circuit does, feed it, and talk to its chips"}
+  soldering: {name: Soldering, about: "join parts to boards and wires, and take them off again"}
+  wiring: {name: Wiring, about: "strip, join and protect wires"}
+  hand-tools: {name: Hand tools, about: "cut, grip, turn, drill and measure by hand"}
+  3d-printing: {name: 3D printing, about: "make parts from plastic, with what the machines use up"}
+  pcb-assembly: {name: PCB assembly, about: "put small parts on a board and check it"}
+  testing: {name: Testing, about: "try motors, batteries and whole robots, and measure them"}
+  safety: {name: Safety, about: "protect eyes, lungs, hands and the room"}
+
+tool_kinds:  # `kind` of a lab tool: exactly one; `folder` is where its row must be. A kind without a row is one that a set still waits for
+  # `pieces`: a tool made of several things that are bought one by one. Each row then says which one it is in `piece`
+  # measuring
+  multimeter: {folder: measuring, name: Multimeter, about: "measures voltage, current and resistance, and beeps when two points are joined"}
+  usb-power-meter: {folder: measuring, name: USB-C power meter, about: "sits in a USB cable and shows volts, amperes and watts"}
+  dc-power-supply: {folder: measuring, name: DC power supply, about: "gives the voltage you set and never more than the current you allow"}
+  oscilloscope: {folder: measuring, name: Oscilloscope, about: "draws how a voltage changes in time"}
+  logic-analyser: {folder: measuring, name: Logic analyser, about: "records digital signals and reads I2C, SPI, UART or CAN out of them"}
+  usb-uart-adapter: {folder: measuring, name: USB-to-UART adapter, about: "joins the serial pins of a board to a computer"}
+  debugger: {folder: measuring, name: JTAG/SWD debugger, about: "loads a program into a chip, stops it and looks inside"}
+  battery-charger: {folder: measuring, name: Battery charger, about: "charges and balances lithium packs"}
+  battery-spot-welder: {folder: measuring, name: Battery spot welder, about: "joins nickel strip to cells without heating them through"}
+  servo-motor-tester: {folder: measuring, name: Servo and motor tester, about: "moves a motor without a program"}
+  # soldering
+  soldering-station: {folder: soldering, name: Soldering station, about: "an iron that holds its temperature"}
+  solder-flux-wick: {folder: soldering, name: "Solder, flux and wick", about: "the metal, what makes it flow, and what takes it away again", pieces: {solder: Solder, flux: Flux, wick: Wick}}
+  pcb-holder: {folder: soldering, name: PCB holder, about: "holds the board, so that both hands are free"}
+  fume-extractor: {folder: soldering, name: Fume extractor, about: "draws the smoke of the flux away from your face"}
+  hot-air-station: {folder: soldering, name: Hot air station, about: "melts all joints of a small part at once"}
+  hot-plate: {folder: soldering, name: Hot plate, about: "heats a whole board from below"}
+  digital-microscope: {folder: soldering, name: Digital microscope, about: "shows small joints large on a screen"}
+  esd-mat: {folder: soldering, name: ESD mat and strap, about: "leads static electricity away before it reaches a chip"}
+  # wiring
+  wire-stripper: {folder: wiring, name: Wire stripper, about: "takes the plastic off a wire and leaves the copper whole"}
+  heat-gun: {folder: wiring, name: Heat gun, about: "hot air for heat-shrink"}
+  heat-shrink: {folder: wiring, name: Heat-shrink set, about: "sleeves that close round a joint when they get hot"}
+  # hand-tools
+  cutters-pliers-tweezers: {folder: hand-tools, name: "Cutters, pliers and tweezers", about: "cut, bend and hold small things", pieces: {cutters: Cutters, pliers: Pliers, tweezers: Tweezers}}
+  precision-screwdrivers: {folder: hand-tools, name: Precision screwdrivers, about: "for the small screws of servos and boards"}
+  clamps: {folder: hand-tools, name: Clamps, about: "hold a robot or a part to the table"}
+  # 3d-printing
+  fdm-printer: {folder: 3d-printing, name: Enclosed FDM printer, about: "lays melted plastic in lines, behind closed doors"}
+  pla: {folder: 3d-printing, name: PLA, about: "the plastic that is easiest to print"}
+  # pcb-assembly
+  solder-paste: {folder: pcb-assembly, name: Solder paste, about: "solder and flux as a paste that melts under hot air or on a plate"}
+  # testing
+  battery-capacity-tester: {folder: testing, name: Battery capacity tester, about: "empties a cell and counts what was in it"}
+  cell-resistance-tester: {folder: testing, name: Cell resistance tester, about: "finds the cells that do not fit the others"}
+  tachometer: {folder: testing, name: Tachometer, about: "counts the turns of a shaft"}
+  thermal-camera: {folder: testing, name: Thermal camera, about: "shows what gets hot"}
+  # safety
+  safety-glasses: {folder: safety, name: Safety glasses, about: "keep cut leads and hot solder out of the eyes"}
+  lipo-bag: {folder: safety, name: LiPo bag, about: "for lithium packs while they charge and wait"}
+  gloves: {folder: safety, name: Gloves, about: "protect the hands from heat, edges and chemicals"}
+  lithium-extinguisher: {folder: safety, name: Lithium battery extinguisher, about: "for a burning battery"}
+
+pick_levels:  # `level` of a lab tool: each tool has at most one pick of each, and so has each piece of it
+  budget: {name: Budget, about: "enough to begin with"}
+  good: {name: Good, about: "for years on a bench at home or in a school"}
+  pro: {name: Pro, about: "for daily work, and where a mistake costs more than the tool"}
+
 spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in every folder. The most telling first: the lists show the first five
   # and `sides: true` marks a value of two or three numbers, such as "45.2 x 24.7 x 35"
   range_m: {name: Range, unit: m, about: "how far it measures well; for a lidar on a bright thing"}
@@ -105,6 +166,10 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   fov_deg: {name: View, unit: °, sides: true, about: "width x height; for a depth camera that of the depth"}
   screen_in: {name: Screen, unit: in, about: "its diagonal"}
   resolution_px: {name: Pixels, unit: "", sides: true, about: "width x height of the picture, of the depth picture or of a screen"}
+  display_counts: {name: Counts, unit: "", about: "the largest number that a meter shows; more counts show smaller steps"}
+  bandwidth_mhz: {name: Bandwidth, unit: MHz, about: "of an oscilloscope: up to here it shows a sine nearly at its true height"}
+  sample_rate_msps: {name: Samples, unit: million/s, about: "how often an oscilloscope or a logic analyser looks at a signal, at best"}
+  adc_bits: {name: Steps of the voltage, unit: bit, about: "how finely an oscilloscope tells voltages apart: 8 bits are 256 steps"}
   points_per_s: {name: Points a second, unit: "", about: "how many distances a lidar measures"}
   bit_rate_mbps: {name: Bit rate, unit: Mbit/s, about: "of a bus adapter on its bus, or of a radio link to the robot, in the best case"}
   band_mhz: {name: Band, unit: MHz, about: "the radio frequencies it can use; the law of a country allows only some of them"}
@@ -125,7 +190,9 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   error_mm: {name: Error, unit: mm, about: "of a distance"}
   sunlight_lux: {name: Sunlight, unit: lux, about: "how much light it still works in"}
   baseline_mm: {name: Eyes apart, unit: mm, about: "between the two cameras of a stereo camera; farther apart sees farther"}
-  power_w: {name: Power, unit: W, about: "what it draws; for a loudspeaker or its amplifier the power of the sound that it bears or gives"}
+  power_w: {name: Power, unit: W, about: "what it draws; for a bench supply what it gives, for a loudspeaker or its amplifier the power of the sound"}
+  temperature_c: {name: Temperature, unit: °C, about: "that an iron or a heat gun can be set to, or reaches at its tip"}
+  diameter_mm: {name: Diameter, unit: mm, about: "of solder, of the copper that a stripper takes, or inside a sleeve before it shrinks"}
   force_n: {name: Force, unit: N, about: "the most that a force or touch sensor measures; 9.8 N are the weight of 1 kg"}
   rated_torque_nm: {name: Rated torque, unit: N·m, about: "what it can hold all day"}
   stall_torque_nm: {name: Stall torque, unit: N·m, about: "with the shaft blocked; for seconds"}
@@ -138,9 +205,9 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   cells: {name: Cells in a row, unit: "", about: "how many cells in series a BMS watches"}
   voltage_v: {name: Supply, unit: V, about: "the voltage it runs on; for a driver that of the motor supply, for a converter its input"}
   output_v: {name: Output, unit: V, about: "what a converter gives"}
-  max_voltage_v: {name: Voltage limit, unit: V, about: "the highest direct voltage that a fuse, contact or connector is made for, or that a current sensor may touch"}
-  channels: {name: Channels, unit: "", about: "how many motors or servos it drives; for a bus adapter its buses, for a remote control its outputs, for an array its microphones"}
-  rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, what a driver gives on each channel, or what a battery, converter, fuse or contact can give or carry; for a current sensor the most it measures"}
+  max_voltage_v: {name: Voltage limit, unit: V, about: "the highest direct voltage that a fuse, contact or connector is made for, or that a current sensor or a measuring tool may touch"}
+  channels: {name: Channels, unit: "", about: "how many motors or servos it drives; for a bus adapter its buses, for a remote control or a power supply its outputs, for a measuring tool its inputs, for an array its microphones"}
+  rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, what a driver gives on each channel, or what a battery, converter, fuse or contact can give or carry; for a current sensor or a meter the most it measures"}
   peak_current_a: {name: Peak current, unit: A, about: "for a moment"}
   stall_current_a: {name: Stall current, unit: A, about: "what a motor takes with the shaft blocked"}
   speed_constant_rpm_per_v: {name: Speed constant, unit: rpm/V, about: "how much faster a brushless motor turns with each volt"}

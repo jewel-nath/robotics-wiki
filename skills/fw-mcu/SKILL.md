@@ -92,7 +92,7 @@ The same loop for arduino-cli, `idf.py`, STM32 CMake, the Pico SDK and `west`:
    [references/build-flash.md](references/build-flash.md).
    *Check:* the flasher exits 0 and the captured output shows the new build ID.
 
-4. **Connect a debug probe.** SWD (Cortex-M, RP2040) or JTAG (ESP32 built-in) with OpenOCD,
+4. **Connect a [debug probe](../../wiki/lab-tools/measuring/debugger-usb-uart.md).** SWD (Cortex-M, RP2040) or JTAG (ESP32 built-in) with OpenOCD,
    probe-rs or `STM32_Programmer_CLI`; GDB in batch mode for a backtrace; a fault handler that
    saves the fault and stops the motors. Never halt or single-step with motor power on: timers
    keep driving PWM while the CPU is stopped. [references/debug.md](references/debug.md).
@@ -104,7 +104,7 @@ The same loop for arduino-cli, `idf.py`, STM32 CMake, the Pico SDK and `west`:
    external pull resistor to the off state and avoid boot-strapping pins for it.
    STM32: [references/stm32-hal.md](references/stm32-hal.md); ESP32:
    [references/esp-idf.md](references/esp-idf.md); RP2040: [references/pico-sdk.md](references/pico-sdk.md).
-   *Check:* the printed core and bus clocks match the plan; a scope or logic analyser shows the
+   *Check:* the printed core and bus clocks match the plan; a [scope or logic analyser](../../wiki/lab-tools/measuring/oscilloscope-logic-analyser.md) shows the
    PWM frequency and duty you set; driver enables stay off from power-on until the firmware enables them.
 
 6. **Interrupts, timers and DMA.** One hardware timer sets the control tick; ISRs only latch data

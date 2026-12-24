@@ -135,8 +135,8 @@ laser-cut plates, servo calibration and Pi setup; no machining, but a long build
 
 - Time: JPL says no less than 100 person-hours, more for beginners [1]. The wiring harness alone takes
   2 to 5 hours [4].
-- Mandatory tools: metric hex keys, pliers, wire snips and strippers, soldering iron and a
-  multimeter. A 3D printer, laser cutter and bench supply are optional [1].
+- Mandatory tools: metric hex keys, pliers, wire snips and strippers, [soldering iron](../lab-tools/soldering/soldering-station.md) and a
+  [multimeter](../lab-tools/measuring/multimeter.md). A 3D printer, laser cutter and [bench supply](../lab-tools/measuring/dc-power-supply.md) are optional [1].
 - Build order: order parts, make the wiring, assemble and test the PCBs, build the mechanical
   subassemblies, then set up the software [1].
 

@@ -1,0 +1,32 @@
+# What protects people and the room: one row for each pick. The figures and the standards come from the maker's own documents. docs/frontmatter.md
+# explains the fields; tools/words.yaml holds the kinds, the levels and the keys of `specs`. After a change run tools/build_index.py.
+
+- id: pyramex-alair-s3210st
+  maker: pyramex
+  model: Alair, clear, anti-fog (S3210ST)
+  kind: safety-glasses
+  level: budget
+  does: Light glasses in one piece, cheap enough to keep a pair for each visitor
+  when: you wear no glasses of your own
+  specs: {mass_g: 22}
+  interfaces: []
+  price: {usd: 2.39, as_of: 2026-12-25, url: "https://safetyglassesusa.com/products/s3210st-html", at: distributor}
+  docs: "https://www.pyramex.com/products/alair"
+  checked: 2026-12-25
+  page: safety-glasses
+  note: ANSI/ISEA Z87.1-2020 with the plus for high impact, and EN 166, says Pyramex
+
+- id: pyramex-ots-s3510stj
+  maker: pyramex
+  model: OTS, clear, anti-fog (S3510STJ)
+  kind: safety-glasses
+  level: good
+  does: A larger pair that fits over the glasses you wear
+  when: you wear glasses, or the arms must be set to your head
+  specs: {mass_g: 33}
+  interfaces: []
+  price: {usd: 4.79, as_of: 2026-12-25, url: "https://safetyglassesusa.com/products/pyramex-ots-over-the-glass-safety-glasses-with-clear-h2x-anti-fog-lenses", at: distributor}
+  docs: "https://www.pyramex.com/products/ots%C2%AE"
+  checked: 2026-12-25
+  page: safety-glasses
+  note: ANSI/ISEA Z87.1-2020 with the plus for high impact, and EN 166, says Pyramex. Fits over frames up to 137 x 44 mm

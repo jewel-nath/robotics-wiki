@@ -3,8 +3,8 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6"]
 # ///
-"""Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the pictures,
-skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
+"""Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the sets of lab tools, the
+pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
@@ -32,14 +32,18 @@ from common import (
     MODELS_START,
     PICTURES,
     ROOT,
+    ROW_PAGES,
+    SHELVES,
     WIKI_SECTIONS,
     as_date,
     as_list,
     dig,
     fixed_words,
+    folders,
     heading_slug,
     is_empty,
     iter_markdown,
+    kinds,
     load_frontmatter,
     load_yaml,
     makers,
@@ -50,6 +54,7 @@ from common import (
     read_text,
     rel,
     replace_index,
+    tool_sets,
     utf8_output,
     webp_header,
     wiki_pages,
@@ -58,6 +63,7 @@ from common import (
 TODAY = dt.date.today()
 REGISTRY = "sources/registry.yaml"
 MAKERS = "sources/makers.yaml"
+SETS = "wiki/lab-tools/sets.yaml"
 
 LINK = re.compile(r"!?\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 FENCED_CODE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1[^\n]*$", re.S | re.M)
@@ -234,10 +240,14 @@ def check_price(report: Report, where: str, price, rules: dict, old_prices: bool
 
 def check_models(report: Report, schema: dict, known_makers: set[str], old_prices: bool) -> None:
     """Every row of every models.yaml: its fields, words, dates and links, and that its id is the only one."""
-    rules, kinds = schema["model"], fixed_words("component_kinds")
-    slugs = {page_slug(path) for path in wiki_pages("components")}
+    rules = schema["model"]
+    slugs = {page_slug(path) for section in SHELVES for path in wiki_pages(section)}
     seen: dict[str, str] = {}
+    picks: dict[tuple, str] = {}  # which lab tool has a level of its kind
     for path in model_files():
+        section = path.parent.parent.name
+        also = rules["also"].get(section) or {"fields": [], "optional": []}
+        fields, optional = rules["fields"] + also["fields"], rules["optional"] + also["optional"]
         try:
             rows = load_yaml(path)
         except (yaml.YAMLError, ValueError) as exc:
@@ -249,14 +259,14 @@ def check_models(report: Report, schema: dict, known_makers: set[str], old_price
         for number, row in enumerate(rows, 1):
             ident = row.get("id")
             where = f"{rel(path)} [{ident or number}]"
-            for field in rules["fields"]:
+            for field in fields:
                 if field not in row:
                     report.error(where, "E020", f"'{field}' is missing; leave it empty when it is unknown")
-                elif field in rules["required"] and is_empty(row[field]):
+                elif field in rules["required"] + also["fields"] and is_empty(row[field]):
                     report.error(where, "E020", f"'{field}' is empty")
             for field in row:
-                if field not in rules["fields"] + rules["optional"]:
-                    report.error(where, "E020", f"unknown field '{field}'; allowed: {', '.join(rules['fields'] + rules['optional'])}")
+                if field not in fields + optional:
+                    report.error(where, "E020", f"unknown field '{field}'; allowed: {', '.join(fields + optional)}")
             if ident in seen:
                 report.error(where, "E020", f"the id is also in {seen[ident]}")
             seen[ident] = rel(path)
@@ -265,9 +275,11 @@ def check_models(report: Report, schema: dict, known_makers: set[str], old_price
                 report.error(where, "E019", f"maker '{maker}' is not in {MAKERS}")
             if not KEBAB.fullmatch(str(ident)) or (not is_empty(maker) and not str(ident).startswith(f"{maker}-")):
                 report.error(where, "E020", "the id must be <maker>-<model> in kebab-case")
-            check_enum(report, where, "kind", kind, list(kinds))
-            if dig(kinds, kind, "folder") not in (None, path.parent.name):
-                report.error(where, "E005", f"kind '{kind}' belongs in folder '{kinds[kind]['folder']}/'")
+            check_enum(report, where, "kind", kind, list(fixed_words(SHELVES[section].kinds)))
+            if dig(kinds(), kind, "folder") not in (None, path.parent.name):
+                report.error(where, "E005", f"kind '{kind}' belongs in folder '{kinds()[kind]['folder']}/'")
+            if section == "lab-tools":
+                check_pick(report, where, row, picks, rules)
             check_enum(report, where, "figures_from", row.get("figures_from"), list(fixed_words("figures_from")))
             check_specs(report, where, row.get("specs"))
             check_list(report, where, "interfaces", row.get("interfaces"), None)
@@ -279,6 +291,58 @@ def check_models(report: Report, schema: dict, known_makers: set[str], old_price
                 report.error(where, "E020", f"page '{row['page']}' does not exist")
 
 
+def check_pick(report: Report, where: str, row: dict, picks: dict[tuple, str], rules: dict) -> None:
+    """What only a lab tool has: its level, which no other pick of its kind has, the piece of the tool that it is, and when to take it."""
+    level, kind, piece = row.get("level"), row.get("kind"), row.get("piece")
+    pieces = dig(kinds(), kind, "pieces") or {}
+    check_enum(report, where, "level", level, list(fixed_words("pick_levels")))
+    if pieces and piece not in pieces:
+        report.error(where, "E025", f"'piece' is '{piece}'; '{kind}' needs one of: {', '.join(pieces)}")
+    elif piece is not None and not pieces:
+        report.error(where, "E025", f"'{kind}' has no pieces, so 'piece' does not belong here")
+    if (kind, piece, level) in picks:
+        report.error(where, "E025", f"'{picks[kind, piece, level]}' is already the pick '{level}' of '{piece or kind}'")
+    picks[kind, piece, level] = str(row.get("id"))
+    if len(str(row.get("when") or "")) > rules["when_letters"]:
+        report.error(where, "E025", f"'when' has {len(row['when'])} letters; at most {rules['when_letters']}")
+
+
+def check_sets(report: Report, schema: dict) -> None:
+    """Every set names kinds of lab tools and components that exist, and only a set that has all of its tools has a page."""
+    rules = schema["tool_set"]
+    try:
+        sets = tool_sets()
+    except (OSError, yaml.YAMLError, ValueError) as exc:
+        report.error(SETS, "E026", "the file does not read: " + str(exc).splitlines()[0])
+        return
+    components = {row.get("id") for folder, row in readable_rows() if folder.parent.name == "components"}
+    known = {"tool": set(fixed_words("tool_kinds")), "component": components}
+    seen = set()
+    for number, entry in enumerate(sets, 1):
+        where = f"{SETS} [{entry.get('id') or number}]"
+        for field in rules["required"]:
+            if is_empty(entry.get(field)):
+                report.error(where, "E026", f"'{field}' is empty")
+        for field in entry:
+            if field not in rules["required"] + rules["optional"]:
+                report.error(where, "E026", f"unknown field '{field}'; allowed: {', '.join(rules['required'] + rules['optional'])}")
+        if not KEBAB.fullmatch(str(entry.get("id"))) or entry.get("id") in seen:
+            report.error(where, "E026", "the id must be kebab-case and the only one")
+        seen.add(entry.get("id"))
+        for line in entry.get("tools") or []:
+            named = [key for key in rules["tool"]["one_of"] if key in line]
+            if len(named) != 1 or set(line) != {*named, *rules["tool"]["required"]} or is_empty(line.get("why")):
+                report.error(where, "E026", f"a line of 'tools' needs one of {', '.join(rules['tool']['one_of'])}, and 'why': {line}")
+            elif line[named[0]] not in known[named[0]]:
+                report.error(where, "E026", f"{named[0]} '{line[named[0]]}' does not exist")
+    if any(where.startswith(SETS) and level == "error" for level, where, _, _ in report.items):
+        return
+    ready = {one.ident for one in build_index.ready_sets()}
+    for path in sorted((ROOT / SETS).with_suffix("").glob("*/")):
+        if path.name not in ready:
+            report.error(rel(path), "E026", "no set with all of its tools has this name: take the folder away, or complete the set")
+
+
 def readable_rows() -> list[tuple[Path, dict]]:
     """The rows, or none when a file does not read: check_models has reported that."""
     try:
@@ -287,20 +351,21 @@ def readable_rows() -> list[tuple[Path, dict]]:
         return []
 
 
-def check_component(report: Report, where: str, path: Path, data: dict, schema: dict) -> None:
-    """A component's page is in the folder of its kinds. Its figures and prices stand in models.yaml, and nowhere on the page by hand."""
-    folder, folders, kinds = path.parent.name, fixed_words("component_folders"), fixed_words("component_kinds")
-    if folder not in folders:
-        report.error(where, "E005", f"components go in one of: {', '.join(folders)}")
+def check_row_page(report: Report, where: str, path: Path, data: dict, schema: dict) -> None:
+    """The page of a component or a lab tool is in the folder of its kinds. Its figures and prices stand in models.yaml, and nowhere on the page
+    by hand."""
+    folder, section = path.parent.name, path.parent.parent.name
+    if dig(folders(), folder, "section") != section:
+        report.error(where, "E005", f"its page goes in one of: {', '.join(fixed_words(next(shelf.folders for shelf in SHELVES.values() if shelf.page == data['type'])))}")
         return
     for kind in as_list(data.get("kind")):
-        if kind in kinds and folder != kinds[kind]["folder"]:
-            report.error(where, "E005", f"kind '{kind}' belongs in folder '{kinds[kind]['folder']}/', not in '{folder}/'")
-    for field in schema["types"]["part"]["in_rows"]:
+        if kind in kinds() and folder != kinds()[kind]["folder"]:
+            report.error(where, "E005", f"kind '{kind}' belongs in folder '{kinds()[kind]['folder']}/', not in '{folder}/'")
+    for field in schema["types"][data["type"]]["in_rows"]:
         if field in data:
             report.error(where, "E002", f"'{field}' stands in models.yaml now, not on the page: see docs/frontmatter.md")
     rows = [row for _, row in readable_rows() if row.get("page") == page_slug(path)]
-    here = {row.get("kind") for row in rows if dig(kinds, row.get("kind"), "folder") == folder}
+    here = {row.get("kind") for row in rows if dig(kinds(), row.get("kind"), "folder") == folder}
     if not here:
         report.error(where, "E020", f"no model in {rel(path.parent)}/models.yaml names this page")
     elif here != set(as_list(data.get("kind"))):
@@ -364,8 +429,8 @@ def check_pages(report: Report, schema: dict) -> None:
 
             if kind == "robot":
                 check_difficulty(report, where, data.get("build"))
-            if kind == "part":
-                check_component(report, where, path, data, schema)
+            if kind in ROW_PAGES:
+                check_row_page(report, where, path, data, schema)
             if section == "software":
                 folder = path.parent.name
                 if folder not in software_folders:
@@ -524,9 +589,9 @@ def check_credit(report: Report, where: str, key: str, entry, entries: dict, fil
 def check_tiles(report: Report, entries: dict) -> None:
     """The robots and models that stand for a type or a folder are pages and rows of that type or folder."""
     robots = {f"robots/{page_slug(path)}": (load_frontmatter(path)[0] or {}).get("types") for path in wiki_pages("robots")}
-    rows = {f"components/{row.get('id')}": [folder.name] for folder, row in readable_rows()}
+    rows = {f"{folder.parent.name}/{row.get('id')}": [folder.name] for folder, row in readable_rows()}
     tiles = load_yaml(ROOT / TILES)
-    for words, known in (("robot_types", robots), ("component_folders", rows)):
+    for words, known in (("robot_types", robots), *((shelf.folders, rows) for shelf in SHELVES.values())):
         for word, key in tiles[words].items():
             if word not in fixed_words(words):
                 report.error(TILES, "E022", f"'{word}' is not in {words} of tools/words.yaml")
@@ -787,9 +852,8 @@ def check_ai_test(report: Report) -> None:
 
 
 def check_search_test(report: Report) -> None:
-    """The pages that the test of the website's search expects exist, with their type of robot or their kind of component."""
+    """The pages that the test of the website's search expects exist, with their type of robot or their kind of component or lab tool."""
     path = "tools/site/search-test.yaml"
-    kinds = fixed_words("component_kinds")
     for question in load_yaml(ROOT / path):
         where = f"{path} [{question.get('ask')}]"
         if not isinstance(question.get("ask"), str) or not question.get("pages"):
@@ -798,7 +862,7 @@ def check_search_test(report: Report) -> None:
         for page in question["pages"]:
             file, _, choice = page.partition("?")
             folder = Path(file).parent.name
-            allowed = {f"type={word}" for word in fixed_words("robot_types")} if folder == "robots" else {f"kind={kind}" for kind in kinds if kinds[kind]["folder"] == folder}
+            allowed = {f"type={word}" for word in fixed_words("robot_types")} if folder == "robots" else {f"kind={kind}" for kind, about in kinds().items() if about["folder"] == folder}
             if not (ROOT / file).is_file():
                 report.error(where, "E023", f"page '{file}' does not exist")
             elif choice and choice not in allowed:
@@ -842,6 +906,7 @@ def main() -> int:
     registry = check_registry(report, schema)
     check_toolbox(report, schema, registry)
     check_models(report, schema, check_makers(report, schema), args.old_prices)
+    check_sets(report, schema)
     check_pages(report, schema)
     check_source_notes(report, schema, registry)
     check_skills(report, schema, registry)

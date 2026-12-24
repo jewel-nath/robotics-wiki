@@ -1,7 +1,7 @@
 ---
 name: wiki-lookup
 description: >-
-  Look up robots, components, software and ways to build with AI in the Robotics Wiki that comes with this skill: open robots to copy
+  Look up robots, components, bench tools, software and ways to build with AI in the Robotics Wiki that comes with this skill: open robots to copy
   (cost, arms, drive, files), which arm, motor, lidar, camera, computer, battery, simulator, SLAM system or policy to choose, and every way
   to make circuit boards, 3D models, drawings and simulations with AI. Use when somebody plans, compares, buys or builds a
   robot, or asks which robot, part or tool is better, before searching the web.
@@ -21,7 +21,7 @@ number and the date when each was checked.
 
 1. **Open `../../AGENTS.md`.** The table "Find an answer" says which list to open for which question.
 2. **Open that list,** such as `../../wiki/robots/README.md`, or for a motor `../../wiki/components/motors/README.md`: each folder of
-   components has a list of its own. Its table often holds the answer already.
+   components has a list of its own, and so has each folder of tools for the bench, `../../wiki/lab-tools/README.md`. Its table often holds the answer already.
 3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.
 4. **Answer with the page's name, its `evidence` and its date.** `built` means that somebody built or ran it, `researched` that it was
    read in the repository, the documents or the paper, and `vendor-claim` that only the maker says so. Link a page on the

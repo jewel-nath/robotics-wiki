@@ -82,6 +82,10 @@ p, li { text-wrap: pretty; }
   .bar:has(nav a:nth-child(9)) .search span { min-width: 0; }
   .bar:has(nav a:nth-child(9)) kbd { display: none; }
 }
+@media (min-width: 73.75em) and (max-width: 79.99em) { /* 1280 px: here the magnifier alone, so that the names keep their distance */
+  .bar:has(nav a:nth-child(9)) nav a { padding-inline: clamp(8px, calc((100vw - 1180px) / 20 + 8px), 12px); }
+  .bar:has(nav a:nth-child(9)) .search span { display: none; }
+}
 
 @media (max-width: 73.74em) {
   .js { --bar: max(60px, 2.7rem); }

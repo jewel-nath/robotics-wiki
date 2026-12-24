@@ -7,6 +7,7 @@ import functools
 import os
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 
@@ -14,15 +15,30 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PICTURES = ROOT / "pictures"
-WIKI_SECTIONS = ("robots", "components", "software", "robot-learning", "concepts", "guides", "build-with-ai", "applications")
+WIKI_SECTIONS = ("robots", "components", "lab-tools", "software", "robot-learning", "concepts", "guides", "build-with-ai", "applications")
 SKIP_DIRS = {".git", "vendor", "node_modules", ".venv", "__pycache__", "site"}
 KEBAB = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 INDEX_START = "<!-- index:start -->"
 INDEX_END = "<!-- index:end -->"
 MODELS_START = "<!-- models:start -->"
 MODELS_END = "<!-- models:end -->"
-MODEL_SECTIONS = ("components",)  # the wiki sections whose folders hold a models.yaml
 _FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+
+
+@dataclass(frozen=True)
+class Shelf:
+    """A section of the wiki whose folders hold a models.yaml: the names of its two lists in tools/words.yaml, and the type of its pages."""
+
+    folders: str
+    kinds: str
+    page: str
+
+
+SHELVES = {
+    "components": Shelf("component_folders", "component_kinds", "part"),
+    "lab-tools": Shelf("tool_folders", "tool_kinds", "lab-tool"),
+}
+ROW_PAGES = tuple(shelf.page for shelf in SHELVES.values())  # the types of page whose figures stand in rows
 
 
 def utf8_output() -> None:
@@ -57,19 +73,42 @@ def fixed_words(name: str) -> dict[str, dict]:
 
 
 @functools.cache
+def folders() -> dict[str, dict]:
+    """The folders of every section with rows: folder -> its words and its `section`. No name stands in two sections."""
+    return {word: about | {"section": section} for section, shelf in SHELVES.items() for word, about in fixed_words(shelf.folders).items()}
+
+
+@functools.cache
+def kinds() -> dict[str, dict]:
+    """The kinds of every row, component or lab tool: kind -> its words, its `folder` among them. No kind stands in two sections."""
+    return {word: about for shelf in SHELVES.values() for word, about in fixed_words(shelf.kinds).items()}
+
+
+def section_of(row: dict) -> str:
+    """The section of the wiki that a row belongs to: components or lab-tools."""
+    return folders()[kinds()[row["kind"]]["folder"]]["section"]
+
+
+@functools.cache
 def makers() -> dict[str, dict]:
     """The companies of sources/makers.yaml: id -> its `name`, website, shop and country."""
     return load_yaml(ROOT / "sources" / "makers.yaml")
 
 
 def model_files() -> list[Path]:
-    return [path for section in MODEL_SECTIONS for path in sorted((ROOT / "wiki" / section).glob("*/models.yaml"))]
+    return [path for section in SHELVES for path in sorted((ROOT / "wiki" / section).glob("*/models.yaml"))]
 
 
 @functools.cache
 def model_rows() -> list[tuple[Path, dict]]:
     """Every model of every models.yaml, with the folder it stands in, in the order of the files."""
     return [(path.parent, row) for path in model_files() for row in load_yaml(path) or []]
+
+
+@functools.cache
+def tool_sets() -> list[dict]:
+    """The sets of lab tools in wiki/lab-tools/sets.yaml, those that still wait for a tool too."""
+    return load_yaml(ROOT / "wiki" / "lab-tools" / "sets.yaml") or []
 
 
 @functools.cache

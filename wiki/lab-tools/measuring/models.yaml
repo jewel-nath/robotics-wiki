@@ -1,0 +1,256 @@
+# The tools that measure, feed and debug a circuit: one row for each pick. docs/frontmatter.md explains the fields; tools/words.yaml holds the
+# kinds, the levels and the keys of `specs`. After a change run tools/build_index.py: it writes these rows into the pages and into this
+# folder's README.md. A USB adapter for CAN or RS485 ends up in the robot as often as on the bench: it is in components/communication/.
+
+# ---- multimeters ----
+
+- id: artech-a875
+  maker: artech
+  model: A875 Smart Digital Multimeter
+  kind: multimeter
+  level: budget
+  does: Finds by itself whether it sees voltage, resistance or a closed joint, and has a probe for temperature
+  when: you work on batteries, USB and small boards, and never open anything that is plugged into the wall
+  specs: {display_counts: 6000, max_voltage_v: 600, rated_current_a: 10, mass_g: 200, size_mm: "141 x 77 x 35"}
+  interfaces: []
+  price: {usd: 27.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/artech-smart-digital-multimeter-a875.html", at: distributor}
+  docs: "https://cdn.sparkfun.com/assets/a/f/6/3/f/A875_E-Catalgoue.pdf"
+  checked: 2026-12-25
+  page: multimeter
+  note: CAT II 600 V, says its data sheet. Its 10 A socket has no fuse. The shop sells it without its two AAA batteries
+
+- id: brymen-bm235
+  maker: brymen
+  model: BM235, EEVblog edition
+  kind: multimeter
+  level: good
+  does: A small, tough meter for electronics, tested to the safety standard and with a fuse behind both current sockets
+  when: you want one meter for many years, or you will now and then measure in a mains device
+  specs: {display_counts: 6000, max_voltage_v: 1000, rated_current_a: 10, mass_g: 334, size_mm: "161 x 80 x 50"}
+  interfaces: []
+  price: {usd: 125, as_of: 2026-12-25, url: "https://eevblog.store/products/eevblog-bm235-multimeter", at: distributor}
+  docs: "http://www.eevblog.com/files/BM235-Manual-EEVblog.pdf"
+  checked: 2026-12-25
+  page: multimeter
+  note: CAT II 1000 V, CAT III 600 V, CAT IV 300 V, says its manual. Ships from Australia
+
+- id: fluke-87v
+  maker: fluke
+  model: 87V
+  kind: multimeter
+  level: pro
+  does: The meter of many workshops, for motors and drives too, with a lifetime warranty
+  when: you measure in cabinets and at motor drives as a trained person, or many people share the meter
+  specs: {display_counts: 6000, max_voltage_v: 1000, rated_current_a: 10, mass_g: 624, size_mm: "201 x 98 x 52"}
+  interfaces: []
+  price: {usd: 579.99, as_of: 2026-12-25, url: "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v", at: maker}
+  docs: "https://www.fluke.com/en-us/product/electrical-testing/digital-multimeters/fluke-87v"
+  checked: 2026-12-25
+  page: multimeter
+  note: CAT III 1000 V, CAT IV 600 V. Shows up to 19,999 in its fine mode. Mass and size with its holster
+
+# ---- USB-C power meters ----
+
+- id: adafruit-usb-c-power-meter-6272
+  maker: adafruit
+  model: USB C Power Monitor (6272)
+  kind: usb-power-meter
+  level: budget
+  does: Shows what a board draws from USB-C, and counts the energy over time
+  when: you want to know whether the charger gives enough, and what the robot draws
+  specs: {max_voltage_v: 50, rated_current_a: 6, size_mm: "43 x 25 x 10"}
+  interfaces: [usb-c]
+  price: {usd: 22.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/6272", at: maker}
+  docs: "https://cdn-shop.adafruit.com/product-files/6272/P6272+C21820-001_datasheet.pdf"
+  checked: 2026-12-25
+  page:
+  note: Works from 4.5 V. Its screen stays dark until a device asks the charger for power
+
+- id: fnirsi-fnb58
+  maker: fnirsi
+  model: FNB58, without Bluetooth
+  kind: usb-power-meter
+  level: good
+  does: Also asks a charger for a higher voltage, tests cables, and draws the current as a curve
+  when: a board resets and you suspect the charger or the cable
+  specs: {max_voltage_v: 28, rated_current_a: 7}
+  interfaces: [usb-c, usb-a, micro-usb]
+  price: {usd: 53.99, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/fnb58", at: maker}
+  docs: "https://www.fnirsi.com/products/fnb58"
+  checked: 2026-12-25
+  page:
+  note: Works from 4 V. A higher voltage that it asks for stays on the cable, so take a board that needs 5 V off first
+
+# ---- DC power supplies ----
+
+- id: fnirsi-dps-150-plus
+  maker: fnirsi
+  model: DPS-150 Plus, with a US or EU charger
+  kind: dc-power-supply
+  level: budget
+  does: A small supply that makes its output from a USB-C charger or another DC source
+  when: you try boards, servos and small motors, and the table is small
+  specs: {power_w: 150, voltage_v: "5-30", output_v: "0-30", channels: 1, rated_current_a: 5, mass_g: 178, size_mm: "106 x 76 x 28"}
+  interfaces: [usb-c]
+  price: {usd: 89.99, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/dps-150", at: maker}
+  docs: "https://www.fnirsi.com/products/dps-150"
+  checked: 2026-12-25
+  page: dc-power-supply
+  note: It only steps down, so from a 20 V charger the output stays below 20 V. The maker says 32 V in its table and 30 V in its warning for the highest input. The version without a charger costs less
+
+- id: siglent-spd3303x-e
+  maker: siglent
+  model: SPD3303X-E
+  kind: dc-power-supply
+  level: good
+  does: Two supplies that you set one by one, and a third for 2.5, 3.3 or 5 V, in one mains instrument
+  when: you feed a motor and its controller at once, or let a program set the voltage
+  specs: {output_v: "0-32", channels: 3, rated_current_a: 3.2}
+  interfaces: []
+  price: {usd: 459, as_of: 2026-12-25, url: "https://siglentna.com/product/spd3303x-e/", at: maker}
+  docs: "https://siglentna.com/product/spd3303x-e/"
+  checked: 2026-12-25
+  page: dc-power-supply
+  note: 3.2 A is little for a robot's drive motors. The voltage is that of the two main outputs
+
+# ---- oscilloscopes ----
+
+- id: fnirsi-2c53t
+  maker: fnirsi
+  model: 2C53T
+  kind: oscilloscope
+  level: budget
+  does: A handheld scope with a multimeter and a signal generator in it, on its own battery
+  when: you look at PWM, servo and serial signals and at noise on a supply
+  specs: {bandwidth_mhz: 50, sample_rate_msps: 250, display_counts: 19999, channels: 2, mass_g: 300, size_mm: "167 x 89 x 35"}
+  interfaces: [usb-c]
+  price: {usd: 103.24, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/2c53t", at: maker}
+  docs: "https://www.fnirsi.com/products/2c53t"
+  checked: 2026-12-25
+  page: oscilloscope-logic-analyser
+  note: Keeps only 1,000 points of a signal. CAT III 1000 V is printed at its meter sockets, but the maker's page names no test and no category for the scope inputs, so keep it off the mains
+
+- id: siglent-sds804x-hd
+  maker: siglent
+  model: SDS804X HD
+  kind: oscilloscope
+  level: good
+  does: A bench scope with four inputs and fine steps, which reads serial buses and answers programs over the network
+  when: you debug motor drivers, power stages and boards of your own
+  specs: {bandwidth_mhz: 70, sample_rate_msps: 2000, adc_bits: 12, channels: 4}
+  interfaces: [usb, ethernet]
+  price: {usd: 461, as_of: 2026-12-25, url: "https://siglentna.com/product/sds804x-hd/", at: maker}
+  docs: "https://siglentna.com/digital-oscilloscopes/sds800x-hd-digital-storage-oscilloscope/"
+  checked: 2026-12-25
+  page: oscilloscope-logic-analyser
+  note: Out of stock on that day; the shop expected it about 2027-02-15. The SDS802X HD has two inputs and costs less
+
+# ---- logic analysers ----
+
+- id: sparkfun-usb-logic-analyzer-18627
+  maker: sparkfun
+  model: USB Logic Analyzer, 24 MHz, 8 channels
+  kind: logic-analyser
+  level: budget
+  does: Records eight signals into a computer, where the free program PulseView reads them
+  when: an I2C sensor or a serial line does not answer
+  specs: {sample_rate_msps: 24, max_voltage_v: 5.25, channels: 8}
+  interfaces: [usb-c]
+  price: {usd: 26.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/usb-logic-analyzer-24mhz-8-channel.html", at: maker}
+  docs: "https://www.sparkfun.com/usb-logic-analyzer-24mhz-8-channel.html"
+  checked: 2026-12-25
+  page: oscilloscope-logic-analyser
+  note: A signal counts as high from 2.0 V, so not for 1.8 V parts. More than 5.25 V can destroy it
+
+- id: dreamsourcelab-dslogic-plus
+  maker: dreamsourcelab
+  model: DSLogic Plus
+  kind: logic-analyser
+  level: good
+  does: Sixteen inputs with shielded wires, a threshold you can set, and memory of its own for fast signals
+  when: you record SPI displays, encoders and several buses at once
+  specs: {sample_rate_msps: 400, max_voltage_v: 30, channels: 16, size_mm: "79 x 74 x 9"}
+  interfaces: [usb]
+  price: {usd: 149, as_of: 2026-12-25, url: "https://www.dreamsourcelab.com/product/dslogic-series/", at: maker}
+  docs: "https://www.dreamsourcelab.com/doc/DSLogic_Plus_Datasheet.pdf"
+  checked: 2026-12-25
+  page: oscilloscope-logic-analyser
+  note: 400 million on 4 inputs, 100 million on all 16. Up to 30 V only with its own wires. The price was a lowered one on that day
+
+- id: saleae-logic-8
+  maker: saleae
+  model: Logic 8
+  kind: logic-analyser
+  level: pro
+  does: Records digital and analogue signals for as long as you like, and streams them to a computer without a pause
+  when: you hunt rare faults every week, or a script has to read the results
+  specs: {sample_rate_msps: 100, adc_bits: 10, channels: 8}
+  interfaces: [usb]
+  price: {usd: 499, as_of: 2026-12-25, url: "https://www.saleae.com/products/logic-8", at: maker}
+  docs: "https://www.saleae.com/products/logic-8"
+  checked: 2026-12-25
+  page: oscilloscope-logic-analyser
+  note: Analogue signals with up to 10 million samples a second. More than 25 protocols are built in
+
+# ---- USB-to-UART adapters and debuggers ----
+
+- id: adafruit-cp2102n-friend-5335
+  maker: adafruit
+  model: CP2102N Friend (5335)
+  kind: usb-uart-adapter
+  level: budget
+  does: A tiny board that turns USB-C into a serial port with the six pins of an FTDI cable
+  when: a board without USB needs a program, or its messages must reach the computer
+  specs: {bit_rate_mbps: "up to 3", logic_v: 3.3}
+  interfaces: [usb-c, uart]
+  price: {usd: 5.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/5335", at: maker}
+  docs: "https://www.adafruit.com/product/5335"
+  checked: 2026-12-25
+  page: debugger-usb-uart
+  note: Its signal pins bear 5 V. Its power pin gives 5 V
+
+- id: adafruit-ftdi-usb-c-cable-4364
+  maker: adafruit
+  model: FTDI Serial Cable, USB-C, 5 V power, 3.3 V logic (4364)
+  kind: usb-uart-adapter
+  level: good
+  does: The same as a finished cable of one metre with an FTDI chip in its plug
+  when: it is used every day, and nothing bare should lie on the table
+  specs: {logic_v: 3.3}
+  interfaces: [usb-c, uart]
+  price: {usd: 19.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/4364", at: maker}
+  docs: "https://www.adafruit.com/product/4364"
+  checked: 2026-12-25
+  page: debugger-usb-uart
+  note: The red wire gives 5 V, up to 0.5 A. A sister cable gives 3 V there
+
+- id: raspberry-pi-debug-probe
+  maker: raspberry-pi
+  model: Debug Probe
+  kind: debugger
+  level: budget
+  does: Loads and stops programs on the Pico and other Arm chips over SWD, and is a USB-to-UART adapter too
+  when: you work with a Pico or an STM32
+  specs: {logic_v: 3.3, size_mm: "32 x 22"}
+  interfaces: [usb, swd, uart]
+  price: {usd: 12, as_of: 2026-12-25, url: "https://www.adafruit.com/product/5699", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/debug/raspberry-pi-debug-probe-product-brief.pdf"
+  checked: 2026-12-25
+  page: debugger-usb-uart
+  note: Works with OpenOCD and every tool that speaks CMSIS-DAP. SWD only, no JTAG. Three cables are with it
+
+- id: segger-j-link-edu-mini
+  maker: segger
+  model: J-Link EDU Mini
+  kind: debugger
+  level: good
+  does: A fast probe for SWD and JTAG that most development programs know
+  when: you learn or build for yourself, and need many breakpoints or JTAG
+  specs: {}
+  interfaces: [usb-c, swd, jtag]
+  price: {usd: 75.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3571", at: distributor}
+  docs: "https://www.adafruit.com/product/3571"
+  checked: 2026-12-25
+  page: debugger-usb-uart
+  figures_from: seller
+  note: Its licence forbids work that earns money. No USB cable is with it

@@ -116,7 +116,7 @@ Which one, and when it must step up as well as down: [Voltage converters](../com
 
 A motor that slows the robot is a generator. The voltage rises until something takes the energy. A full battery, or a BMS that has just cut off,
 takes none, and then the drivers fail. So stop charging early (step 3), fit the brake resistor that the driver's maker asks for, and never put a
-diode or a bench supply that cannot take current between motors and battery.
+diode or a [bench supply](../lab-tools/measuring/dc-power-supply.md) that cannot take current between motors and battery.
 
 ## 8. The emergency stop
 

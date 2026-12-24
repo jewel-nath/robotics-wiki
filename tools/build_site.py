@@ -39,8 +39,8 @@ from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 import site_pictures
-from build_index import FIGURES, PRICES, folder_kinds, headline, in_a_line, job_name, model_users, short_name, spec_value, specs_line, strings_in, tool_name, toolbox, toolbox_tools, tried_skill, tried_version
-from common import KEBAB, ROOT, SKIP_DIRS, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, page_slug, read_text, rel, strip_frontmatter, utf8_output, write_text
+from build_index import FIGURES, PRICES, SUMS, ToolSet, folder_kinds, headline, in_a_line, job_name, level_text, model_users, piece_name, ready_sets, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, tried_skill, tried_version
+from common import KEBAB, ROOT, ROW_PAGES, SHELVES, SKIP_DIRS, as_list, cost_words, dig, dollars, fixed_words, folders, heading_slug, is_empty, kinds, load_frontmatter, load_yaml, makers, model_rows, page_slug, read_text, rel, section_of, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -60,6 +60,7 @@ AGENTS = {"claude": "Claude Code", "codex": "Codex"}  # the first word of a line
 SECTIONS = [
     ("wiki/robots", "Robots", True),
     ("wiki/components", "Components", True),
+    ("wiki/lab-tools", "Lab Tools", True),
     ("wiki/build-with-ai", "Build with AI", True),
     ("wiki/software", "Software", True),
     ("wiki/robot-learning", "Robot Learning", True),
@@ -215,8 +216,10 @@ def about_page(readme: Page) -> Page:
 
 
 def is_alone(page: Page, pages: dict[str, Page]) -> bool:
-    """A list with no page under its folder: its section stays out of the site until the first one is written."""
-    return page.path != TOOLBOX and not any(path != page.path and path.startswith(posixpath.join(page.folder, "")) for path in pages)
+    """A list with no page under its folder: its section stays out of the site until the first one is written. A list made from rows stands
+    alone too."""
+    made = {TOOLBOX, *(f"wiki/{about['section']}/{folder}/README.md" for folder, about in folders().items() if folder_kinds(folder)), *(rel(set_page(one)) for one in ready_sets())}
+    return page.path not in made and not any(path != page.path and path.startswith(posixpath.join(page.folder, "")) for path in pages)
 
 
 # ---- links ----
@@ -255,15 +258,15 @@ def html_link(page: Page, target: str, pages: dict[str, Page]) -> str:
 
 
 def filter_of_heading(file: str, anchor: str) -> str:
-    """What the filter of a list shows for a heading of its Markdown: a kind of component, or a job of the AI toolbox. Or ""."""
+    """What the filter of a list shows for a heading of its Markdown: a kind of component or lab tool, or a job of the AI toolbox. Or ""."""
     if file == TOOLBOX:
         return next((f"job={job}" for job, about in fixed_words("toolbox_jobs").items() if heading_slug(about["name"]) == anchor), "")
-    match = re.fullmatch(r"wiki/components/([\w-]+)/README\.md", file)
+    match = re.fullmatch(rf"wiki/(?:{'|'.join(SHELVES)})/([\w-]+)/README\.md", file)
     return next((f"kind={kind}" for kind in folder_kinds(match[1]) if heading_slug(kind_name(kind)) == anchor), "") if match else ""
 
 
 def kind_name(kind: str) -> str:
-    return fixed_words("component_kinds")[kind]["name"]
+    return kinds()[kind]["name"]
 
 
 def relative(source: str, target: str) -> str:
@@ -553,7 +556,7 @@ def facts(page: Page) -> str:
     kind = data.get("type")
     if kind in ("ai-steps", "ai-tests"):  # they stand on the first page of the job
         return ""
-    if kind == "part":
+    if kind in ROW_PAGES:
         rows += part_facts(page)
     elif kind == "tool":
         rows += tool_facts(data)
@@ -658,13 +661,15 @@ def inside(section: str, pages: dict[str, Page]) -> list[tuple[str, str, str, st
     if section == "wiki/robots":
         sizes = {word: sum(word in (page.data.get("types") or []) for page in own) for word in fixed_words("robot_types")}
         return [(f"{address}?type={word}", about["name"], str(sizes[word]), tile("robot_types", word)) for word, about in fixed_words("robot_types").items() if sizes[word]]
-    if section == "wiki/components":
-        sizes = {word: sum(map(len, folder_kinds(word).values())) for word in fixed_words("component_folders")}
-        return [
-            (f"{section}/{word}/index.html", about["name"], counted(sizes[word], "model"), tile("component_folders", word))
-            for word, about in fixed_words("component_folders").items()
+    if shelf := SHELVES.get(section.removeprefix("wiki/")):
+        sizes = {word: sum(map(len, folder_kinds(word).values())) for word in fixed_words(shelf.folders)}
+        listed = [
+            (f"{section}/{word}/index.html", about["name"], counted(sizes[word], "model"), tile(shelf.folders, word))
+            for word, about in fixed_words(shelf.folders).items()
             if sizes[word]
         ]
+        sets = ready_sets() if section == "wiki/lab-tools" else []
+        return [(address_of_set(one), one.name, f"from {dollars(lowest_sum(one))}", site_pictures.show(picture_key(one.lines[0].rows[0]), "", root="", copy="small")) for one in sets] + listed
     if section == "wiki/build-with-ai":
         jobs = [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way"), "") for page in job_pages(pages)]
         return [*jobs, (pages[TOOLBOX].address, pages[TOOLBOX].title, counted(len(toolbox_tools()), "tool"), "")]
@@ -688,7 +693,7 @@ def panel(pages: dict[str, Page]) -> str:
         if not in_bar or f"{folder}/README.md" not in pages:
             continue
         holds, find = about[folder]
-        tiles = folder in ("wiki/robots", "wiki/components")
+        tiles = folder == "wiki/robots" or folder.removeprefix("wiki/") in SHELVES
         links = "".join(
             f'<li><a href="{esc(address)}">{picture}<b>{esc(title)}</b>{f" <span>{esc(number)}</span>" if number else ""}</a></li>\n'
             for address, title, number, picture in inside(folder, pages)
@@ -702,14 +707,14 @@ def panel(pages: dict[str, Page]) -> str:
 
 
 def picture_of(page: Page) -> str:
-    """The name of the page's picture in pictures/credits.yaml, or "" when it has none. A component's page takes that of its first model,
-    and a job of Build with AI, until it has its own, the one that tiles.yaml names."""
+    """The name of the page's picture in pictures/credits.yaml, or "" when it has none. The page of a component or a lab tool takes
+    that of its first model, and a job of Build with AI, until it has its own, the one that tiles.yaml names."""
     slug, kind = page_slug(ROOT / page.path), page.data.get("type")
     names = {"robot": [f"robots/{slug}"], "tool": [f"programs/{slug}"]}.get(kind, [])
     if kind in JOB_PAGES:
         job = posixpath.basename(page.folder)
         names = [f"sections/{job}", site_pictures.stands_for("jobs", job)]
-    if kind == "part":
+    if kind in ROW_PAGES:
         names = [picture_key(row) for _, row in models_of(page)]
     return next((name for name in names if site_pictures.find(name)), "")
 
@@ -970,7 +975,7 @@ def licence_line(licence) -> str:
 
 
 def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "", stage: tuple[str, str] = ("", ""), tabs: str = "") -> str:
-    """The page of a robot or a component: its head with the picture and the ways to its maker, the facts, the text, and what to look at next.
+    """The page of a robot, a component or a lab tool: its head with the picture and the ways to its maker, the facts, the text, and what to look at next.
     `kind` is the type or the folder whose outline stands there when there is no picture, `lead` stands in place of the summary, and
     `stage` is what site_pictures.stage gives for a page with a 3D model."""
     title, end, text = body.partition("</h1>")
@@ -1027,7 +1032,7 @@ def row_of_cards(title: str, cards: list[str], ident: str = "", folded: str = ""
     return f'<section class="alike"{f' id="{ident}"' if ident else ""}><h2>{esc(title)}</h2>\n<ul class="cards">\n{"\n".join(first)}\n</ul>{rest}</section>'
 
 
-# ---- components ----
+# ---- components and lab tools: everything made from rows ----
 
 
 def models_of(page: Page) -> list[tuple[str, dict]]:
@@ -1037,11 +1042,11 @@ def models_of(page: Page) -> list[tuple[str, dict]]:
 
 
 def picture_key(row: dict) -> str:
-    return f"components/{row['id']}"
+    return f"{section_of(row)}/{row['id']}"
 
 
 def head_model(page: Page) -> tuple[str, dict]:
-    """The model that the head of a component's page shows, with its folder: the first one with a picture, or else the first one."""
+    """The model that the head of a component's or a lab tool's page shows, with its folder: the first one with a picture, or else the first one."""
     models = models_of(page)
     return next((model for model in models if site_pictures.find(picture_key(model[1]))), models[0])
 
@@ -1076,7 +1081,7 @@ def usd_of(row: dict) -> float | None:
 
 @functools.cache
 def products() -> list[Product]:
-    """The cards of all components. Models share one when they have the same picture (`same_as` in credits.yaml), page, maker and kind."""
+    """The cards of all components and lab tools. Models share one when they have the same picture (`same_as` in credits.yaml), page, maker and kind."""
     found: dict[tuple, Product] = {}
     for folder, row in model_rows():
         picture = site_pictures.find(picture_key(row))
@@ -1115,23 +1120,28 @@ def maker_name(row: dict) -> str:
 def way_to(row: dict, page: Page, pages: dict[str, Page]) -> str:
     """The address of a model: its page, and there its row in the table when the head shows another model. Without a page it is where its
     figures were read."""
-    target = next((other for other in pages.values() if other.data.get("type") == "part" and page_slug(ROOT / other.path) == row.get("page")), None)
+    target = next((other for other in pages.values() if other.data.get("type") in ROW_PAGES and page_slug(ROOT / other.path) == row.get("page")), None)
     if not target:
         return row["docs"]
     return relative(page.address, target.address) + ("" if head_model(target)[1]["id"] == row["id"] else f"#{row['id']}")
 
 
-def component_card(product: Product, page: Page, pages: dict[str, Page], in_sight: bool = False, in_list: bool = True) -> str:
+def component_card(product: Product, page: Page, pages: dict[str, Page], in_sight: bool = False, in_list: bool = True, label: str = "", why: str = "") -> str:
+    """A model, or several versions of one. A lab tool says its level above its name and when to take it. In a set the `label` names the tool
+    that the model is a pick for, and `why` says what the set needs it for."""
     row, price = product.rows[0], product.price
     address = way_to(row, page, pages)
     versions = f"{len(product.rows)} versions, " if len(product.rows) > 1 else ""
     cost = f"{versions}{'from ' if versions else ''}<b>{dollars(price['usd'])}</b> <span class='whole'>on {price['as_of']}</span>{', marketplace' if on_marketplace(price) else ''}" if price else f"{versions}no price yet"
     leaves = f'\n<p class="leaves">No page here yet: leads to {esc(host(address))}</p>' if not row.get("page") else ""
+    label = label or (esc(level_text(row)) if row.get("level") else "")
+    level = f'<p class="level">{label}</p>\n' if label else ""
+    when = f'\n<p class="when"><b>Take it when</b> {esc(row["when"])}</p>' if row.get("when") and not why else ""
     return (
         f'<li class="card"{f' id="{row["id"]}"' if in_list else ""}>{site_pictures.show(picture_key(row), product.folder, root_of(page), first=in_sight)}'
-        f'<div class="say"><h3><a href="{esc(address)}"{' rel="noopener"' if leaves else ""}>{esc(product.name)}</a></h3>\n'
+        f'<div class="say">{level}<h3><a href="{esc(address)}"{' rel="noopener"' if leaves else ""}>{esc(product.name)}</a></h3>\n'
         f'<p class="price">{cost}</p>\n'
-        f'<p class="about">{esc(row["does"])}</p>{leaves}\n'
+        f'<p class="about">{esc(why or row["does"])}</p>{when}{leaves}\n'
         f'<p class="by"><span>By {outside(maker_site(row), maker_name(row))}</span></p></div></li>'
     )
 
@@ -1142,7 +1152,7 @@ def robots_with(row: dict) -> int:
 
 
 def component_row(row: dict, folder: str, page: Page, pages: dict[str, Page]) -> str:
-    """A model in the table of its folder."""
+    """A model in the table of its folder. Where a component says how many robots use it, a lab tool says when to take it."""
     price, robots, address = row.get("price"), robots_with(row), way_to(row, page, pages)
     name = f'<a href="{esc(address)}"{"" if row.get("page") else ' rel="noopener"'}>{esc(row["model"])}</a>' + ("" if row.get("page") else small(f"leads to {host(address)}"))
     cost = f'{outside(price["url"], dollars(price["usd"]))}{small(f"{price['as_of']}, {host(price['url'])}{', marketplace' if on_marketplace(price) else ''}")}' if price else "—"
@@ -1152,10 +1162,14 @@ def component_row(row: dict, folder: str, page: Page, pages: dict[str, Page]) ->
         outside(maker_site(row), maker_name(row)),
         esc(sentence_case(specs_line(row.get("specs") or {}))) or "—",
         cost,
-        f'<a href="{esc(address.partition("#")[0])}#used-by">{robots}</a>' if robots else "—",
+        level_cell(row) if row.get("level") else f'<a href="{esc(address.partition("#")[0])}#used-by">{robots}</a>' if robots else "—",
         outside(row["docs"], str(row["checked"])) + small(giver and f"{giver} figures"),
     ]
     return "<tr>" + "".join(f"<td>{one}</td>" for one in cells) + "</tr>"
+
+
+def level_cell(row: dict) -> str:
+    return f"<b>{esc(level_text(row))}</b>{small(sentence_case(row['when']))}"
 
 
 def thumb(row: dict, folder: str, page: Page) -> str:
@@ -1167,7 +1181,7 @@ def price_then_name(usd: float | None, name: str) -> tuple:
 
 
 def component_folder(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
-    """The list of a folder of components: every card and row is written into the page, and components.js only hides and sorts."""
+    """The list of a folder of components or lab tools: every card and row is written into the page, and components.js only hides and sorts."""
     folder = posixpath.basename(page.folder)
     cards = sorted((product for product in products() if product.folder == folder), key=lambda product: price_then_name(product.usd, product.name))
     card_of = {row["id"]: product.rows[0]["id"] for product in cards for row in product.rows}
@@ -1176,13 +1190,15 @@ def component_folder(page: Page, body: str, pages: dict[str, Page], versions: di
     prices = [usd for row in rows if (usd := usd_of(row)) is not None]
     title, _, text = body.partition("</h1>")
     lead, *notes = re.findall(r"<p>.*?</p>", text.partition("<h2")[0], re.S)[:-1]  # the last one explains the tables of the Markdown
-    notes += [
-        f"<p>{esc(FIGURES)} {esc(PRICES)}</p>",
+    of_tools = page.section[0] == "wiki/lab-tools"
+    levels = {word: about["name"] for word, about in fixed_words("pick_levels").items() if any(row.get("level") == word for row in rows)}
+    notes += [f"<p>{esc(FIGURES)} {esc(PRICES)}</p>"]
+    notes += ["<p>" + " ".join(f"<b>{esc(fixed_words('pick_levels')[word]['name'])}</b> is {esc(fixed_words('pick_levels')[word]['about'])}." for word in levels) + "</p>"] if of_tools else [
         "<p>Versions of one model that look the same share a card, with the lowest of their prices. The number of robots is that of the whole family on a component’s page.</p>",
     ]
-    kinds = folder_kinds(folder)
+    here = folder_kinds(folder)
     entries = [
-        {"card": card_of[row["id"]], "name": row["model"], "kind": row["kind"], "maker": row.get("maker") or "", "usd": usd_of(row), "robots": robots_with(row)}
+        {"card": card_of[row["id"]], "name": row["model"], "kind": row["kind"], "level": row.get("level") or "", "maker": row.get("maker") or "", "usd": usd_of(row), "robots": robots_with(row)}
         for row in rows
     ]
     return template("components.html").substitute(
@@ -1191,10 +1207,13 @@ def component_folder(page: Page, body: str, pages: dict[str, Page], versions: di
         lead=lead.removeprefix("<p>").removesuffix("</p>"),
         numbers=f"{counted(len(rows), 'model')} from {counted(len(names), 'maker')}" + (f", {dollars(min(prices))} to {dollars(max(prices))}" if prices else ""),
         models=len(rows),
-        kinds="\n".join(f'<button type="button" data-choice="{kind}" aria-pressed="false">{esc(kind_name(kind))} <b>{len(here)}</b></button>' for kind, here in kinds.items()),
+        kinds="\n".join(f'<button type="button" data-choice="{kind}" aria-pressed="false">{esc(kind_name(kind))} <b>{len(found)}</b></button>' for kind, found in here.items()),
         steps=PRICE_STEPS,
         low=min(prices, default=1),
         high=max(prices, default=2),
+        level=f'<label>Level <select name="level"><option value="">any</option>{options(levels)}</select></label>' if of_tools else "",
+        used="" if of_tools else '<option value="used">most used</option>',
+        last='<th style="--room:13em">Take it when</th>' if of_tools else "<th>Robots</th>",
         makers=options(dict(sorted(names.items(), key=lambda item: item[1].lower()))),
         cards="\n".join(component_card(product, page, pages, in_sight=place < 8) for place, product in enumerate(cards)),
         rows="\n".join(component_row(row, folder, page, pages) for row in rows),
@@ -1204,30 +1223,100 @@ def component_folder(page: Page, body: str, pages: dict[str, Page], versions: di
     )
 
 
-def component_folders(page: Page, body: str) -> str:
-    """The page Components: a tile for each folder. The names of the kinds keep the anchors of the old list of all models."""
+def folder_tiles(page: Page, words: str) -> str:
+    """A tile for each folder of a section with rows. The names of the kinds keep the anchors of the old list of all models."""
     tiles = []
-    for folder, about in fixed_words("component_folders").items():
-        kinds = folder_kinds(folder)
-        if not kinds:
+    for folder, about in fixed_words(words).items():
+        here = folder_kinds(folder)
+        if not here:
             continue
-        links = ", ".join(f'<a id="{heading_slug(kind_name(kind))}" href="{folder}/index.html?kind={kind}">{esc(kind_name(kind))}</a>' for kind in kinds)
-        picture = site_pictures.show(site_pictures.stands_for("component_folders", folder), folder, root_of(page), copy="medium", first=True)
+        links = ", ".join(f'<a id="{heading_slug(kind_name(kind))}" href="{folder}/index.html?kind={kind}">{esc(kind_name(kind))}</a>' for kind in here)
+        picture = site_pictures.show(site_pictures.stands_for(words, folder), folder, root_of(page), copy="medium", first=True)
         tiles.append(
             f'<li id="{heading_slug(about["name"])}">{picture}<h2><a href="{folder}/index.html">{esc(about["name"])}</a></h2>\n'
-            f"<p>{esc(sentence_case(about['about']))}</p>\n<p><b>{counted(sum(map(len, kinds.values())), 'model')}</b></p>\n<p>{links}</p></li>"
+            f"<p>{esc(sentence_case(about['about']))}</p>\n<p><b>{counted(sum(map(len, here.values())), 'model')}</b></p>\n<p>{links}</p></li>"
         )
+    return f'<ul class="folders">\n{"\n".join(tiles)}\n</ul>\n'
+
+
+def shelf_page(page: Page, body: str) -> str:
+    """The page Components, or Lab Tools with its sets first: tiles in place of the tables of the Markdown, then its text."""
     title, _, text = body.partition("</h1>")
     lead, _, rest = text.partition("</p>")
-    rest = rest.partition("</table></div>")[2]
+    words = SHELVES[posixpath.basename(page.folder)].folders
+    tiles = folder_tiles(page, words)
+    made = 1  # tables that the script wrote into the Markdown: the tiles say the same
+    if page.section[0] == "wiki/lab-tools" and ready_sets():
+        made = 2
+        tiles = f'<h2 class="over" id="sets">Sets for a job</h2>\n{set_tiles(page)}<h2 class="over" id="all-tools">All tools</h2>\n{tiles}'
+    rest = rest.split("</table></div>", made)[-1]
     return (
-        f'<header class="top">{title}</h1><p class="lead">{lead.partition("<p>")[2]}</p></header>\n<ul class="folders">\n{"\n".join(tiles)}\n</ul>\n'
+        f'<header class="top">{title}</h1><p class="lead">{lead.partition("<p>")[2]}</p></header>\n{tiles}'
         f'<div class="read wide"><div class="text">{rest}</div></div>'
     )
 
 
+# ---- sets of lab tools ----
+
+
+def address_of_set(one: ToolSet) -> str:
+    return rel(set_page(one)).replace("README.md", "index.html")
+
+
+def lowest_sum(one: ToolSet) -> float:
+    return min(sum_of(one.at(level)).usd for level in fixed_words("pick_levels"))
+
+
+def set_tiles(page: Page) -> str:
+    """Each set as a wide tile with the pictures of its tools side by side."""
+    tiles = []
+    for one in ready_sets():
+        shown = "".join(site_pictures.show(picture_key(line.rows[0]), kinds()[line.rows[0]["kind"]]["folder"], root_of(page), copy="small", first=True) for line in one.lines)
+        sums = " · ".join(f"{about['name']} <b>{dollars(sum_of(one.at(level)).usd)}</b>" for level, about in fixed_words("pick_levels").items())
+        tiles.append(
+            f'<li id="{one.ident}"><div class="together">{shown}</div><h2><a href="{relative(page.address, address_of_set(one))}">{esc(one.name)}</a></h2>\n'
+            f"<p>{esc(one.about)}</p>\n<p>{counted(len(one.lines), 'tool')}: {esc(', '.join(line.name for line in one.lines))}</p>\n<p>{sums}</p></li>"
+        )
+    return f'<ul class="folders sets">\n{"\n".join(tiles)}\n</ul>\n'
+
+
+def set_view(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """A set: its tools at each level, with the sum. Three round buttons show one level at a time, without a script; at first it is the
+    cheapest one."""
+    one = next(one for one in ready_sets() if rel(set_page(one)) == page.path)
+    title, end, text = body.partition("</h1>")
+    lead, text = first_paragraph(text)
+    levels = fixed_words("pick_levels")
+    buttons = "".join(
+        f'<label><input type="radio" name="level" id="level-{level}"{" checked" if place == 0 else ""}>{esc(about["name"])} <b>{dollars(sum_of(one.at(level)).usd)}</b></label>'
+        for place, (level, about) in enumerate(levels.items())
+    )
+    parts = []
+    for level, about in levels.items():
+        total = sum_of(one.at(level))
+        cards = [
+            component_card(Product(kinds()[row["kind"]]["folder"], [row]), page, pages, in_sight=level == next(iter(levels)) and place < 4, in_list=False, label=f"{esc(line.name)}{f': {esc(piece.lower())}' if (piece := piece_name(row)) else ''}", why=line.why)
+            for place, line in enumerate(one.lines)
+            for row in line.at(level)
+        ]
+        missing = f" {counted(total.without, 'tool')} without a price not counted." if total.without else ""
+        parts.append(
+            f'<section class="at-level" data-level="{level}" aria-label="{esc(about["name"])}">\n<p class="sum"><b>{dollars(total.usd)}</b> for {counted(len(cards), "thing")}, prices read <span class="whole">{total.days}</span>.{missing} '
+            f'{esc(sentence_case(about["about"]))}.</p>\n<ul class="cards">\n{"\n".join(cards)}\n</ul></section>'
+        )
+    besides = f"<p><b>Not in the sum:</b> {esc(one.not_in_sum)}.</p>" if one.not_in_sum else ""
+    rest = text.partition("</table></div>")[2]
+    for _ in range(2 if one.not_in_sum else 1):  # the lines under the table stand here in a place of their own
+        rest = first_paragraph(rest)[1]
+    return (
+        f'<div class="set"><header class="top">{crumbs(page, pages)}{title}{end}<p class="lead">{lead}</p>\n'
+        f'<fieldset class="levels"><legend>How good shall it be?</legend>{buttons}</fieldset></header>\n{"\n".join(parts)}</div>\n'
+        f'<div class="read wide"><div class="text"><h2 id="the-sum">The sum</h2>{besides}<p>{esc(SUMS)}</p>{rest}</div></div>'
+    )
+
+
 def true_size(row: dict) -> str:
-    """The component drawn to scale beside a bank card. Two or three sides are shown as length and width, a round one as its circle."""
+    """The component or tool drawn to scale beside a bank card. Two or three sides are shown as length and width, a round one as its circle."""
     size = str(dig(row, "specs", "size_mm") or "")
     sides = [float(number) for number in re.findall(r"\d+(?:\.\d+)?", size)]
     if not sides:
@@ -1276,7 +1365,7 @@ def with_thumbs(text: str, page: Page) -> str:
 
 
 def similar_products(page: Page) -> list[Product]:
-    """Up to four components of the same kind with the nearest price, or else of the same folder. Each page is named once before one comes twice."""
+    """Up to four components or lab tools of the same kind with the nearest price, or else of the same folder. Each page is named once before one comes twice."""
     slug, usd = page_slug(ROOT / page.path), usd_of(head_model(page)[1])
 
     def distance(product: Product) -> tuple:
@@ -1295,7 +1384,8 @@ def similar_products(page: Page) -> list[Product]:
 
 
 def component_page(page: Page, body: str, pages: dict[str, Page]) -> str:
-    """A component's page: the picture and the true size of its first model, all models in a table, the robots that use it, and others of its kind."""
+    """The page of a component or a lab tool: the picture and the true size of its first model, all models in a table, the robots that use it, and
+    others of its kind."""
     models = [row for _, row in models_of(page)]
     folder, row = head_model(page)
     names = list(dict.fromkeys(maker_name(one) for one in models if one.get("maker")))
@@ -1312,8 +1402,7 @@ def component_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     way = relative(page.address, "wiki/robots/index.html").removesuffix("index.html")
     cards = [robot_card(robot, root_of(page), in_list=False, way=way) for robot in robots]
     others = similar_products(page)
-    kinds = as_list(page.data.get("kind"))
-    title = "Others of the same kind" if others and others[0].rows[0]["kind"] in kinds else f"Other {fixed_words('component_folders')[folder]['name'].lower()}"
+    title = "Others of the same kind" if others and others[0].rows[0]["kind"] in as_list(page.data.get("kind")) else f"Others in {folders()[folder]['name']}" if row.get("level") else f"Other {folders()[folder]['name'].lower()}"
     ends = row_of_cards(f"{counted(len(robots), 'robot')} that use{'s' if len(robots) == 1 else ''} it", cards, "used-by", f"Show {len(robots) - ROBOTS_SHOWN} more") if robots else ""
     ends += row_of_cards(title, [component_card(product, page, pages, in_list=False) for product in others]) if others else ""
     return thing_page(page, with_thumbs(body, page), pages, picture_key(row), folder, by, buttons, [], credit, ends, "Is this your product?", true_size(row))
@@ -1458,7 +1547,7 @@ def option_of(option: str, pages: dict[str, Page]) -> Option | None:
     if page and page.data["type"] == "robot":
         price, kind = robot_price(page)
         return Option(page, robot_name(page), f"<b>{esc(price)}</b> {esc(kind)}" if price else "no public price", f"robots/{option}", page.data["types"][0])
-    if page and page.data["type"] == "part":
+    if page and page.data["type"] in ROW_PAGES:
         models = [row for _, row in models_of(page)]
         main = [row for row in models if row["kind"] == as_list(page.data["kind"])[0]]  # without the parts that belong to it
         named = [row for row in main if row["model"].startswith(page.title)]  # a Pi Zero is no Raspberry Pi 5
@@ -1474,7 +1563,7 @@ def option_of(option: str, pages: dict[str, Page]) -> Option | None:
 
 
 def by_slug(slug: str, pages: dict[str, Page]) -> Page | None:
-    return next((page for path, page in pages.items() if page.data.get("type") in ("robot", "part", "tool") and page_slug(ROOT / path) == slug), None)
+    return next((page for path, page in pages.items() if page.data.get("type") in ("robot", "tool", *ROW_PAGES) and page_slug(ROOT / path) == slug), None)
 
 
 def options_compared(page: Page, pages: dict[str, Page]) -> str:
@@ -1884,7 +1973,7 @@ def home(page: Page, pages: dict[str, Page], version: str) -> str:
 
 def row_words(row: dict) -> str:
     """What somebody may type to find a model: its maker, its name and its kind."""
-    return f"{dig(makers(), row.get('maker'), 'name') or ''} {row['model']} {fixed_words('component_kinds')[row['kind']]['name']}".strip()
+    return f"{dig(makers(), row.get('maker'), 'name') or ''} {row['model']} {kinds()[row['kind']]['name']} {piece_name(row)}".strip()
 
 
 @dataclass
@@ -1919,7 +2008,7 @@ def price_range(rows: list[dict]) -> str:
 
 
 def found_lists(pages: dict[str, Page]) -> list[Found]:
-    """The lists: each section, each type of robot, and each folder and kind of components. The sections of the bar come first, because the
+    """The lists: each section, each type of robot, each folder and kind of components and lab tools, and each set of tools. The sections of the bar come first, because the
     window shows them before somebody types."""
     about = {folder: (holds, find) for folder, holds, find in SECTION_ROW.findall(pages["README.md"].body)}
     found = [
@@ -1932,17 +2021,20 @@ def found_lists(pages: dict[str, Page]) -> list[Found]:
         word, meaning = types[name]
         picture = found_picture(site_pictures.stands_for("robot_types", word), word)
         found.append(Found(address, name, "Robots", sentence_case(meaning), word, picture, counted(int(number), "robot")))
-    folders = {words["name"]: (word, words["about"]) for word, words in fixed_words("component_folders").items()}
-    for address, name, number, _ in inside("wiki/components", pages):
-        folder, meaning = folders[name]
-        picture = found_picture(site_pictures.stands_for("component_folders", folder), folder)
-        found.append(Found(address, name, "Components", sentence_case(meaning), folder, picture, number))
-        for kind, words in fixed_words("component_kinds").items():
-            rows = [f"components/{row['id']}" for _, row in model_rows() if row["kind"] == kind]
-            if words["folder"] == folder and rows:
-                picture = found_picture(next(filter(site_pictures.find, rows), ""), folder)
-                place = f"wiki/components/{folder}/index.html?kind={kind}"
-                found.append(Found(place, words["name"], "Components", sentence_case(words["about"]), kind, picture, counted(len(rows), "model")))
+    for one in ready_sets():
+        words = " ".join(["set", "kit", "what do i need", *(line.name for line in one.lines)])
+        found.append(Found(address_of_set(one), one.name, "Lab Tools", one.about, words, found_picture(picture_key(one.lines[0].rows[0]), ""), f"from {dollars(lowest_sum(one))}"))
+    for folder, about in folders().items():
+        here = folder_kinds(folder)
+        if not here:
+            continue
+        section, words = pages[f"wiki/{about['section']}/README.md"].section[1], SHELVES[about["section"]].folders
+        address = f"wiki/{about['section']}/{folder}/index.html"
+        picture = found_picture(site_pictures.stands_for(words, folder), folder)
+        found.append(Found(address, about["name"], section, sentence_case(about["about"]), folder, picture, counted(sum(map(len, here.values())), "model")))
+        for kind, rows in here.items():
+            picture = found_picture(next(filter(site_pictures.find, map(picture_key, rows)), ""), folder)
+            found.append(Found(f"{address}?kind={kind}", kind_name(kind), section, sentence_case(kinds()[kind]["about"]), kind, picture, counted(len(rows), "model")))
     toolbox_words = "mcp server skill set plugin ai app agent tools"
     found.append(Found(pages[TOOLBOX].address, pages[TOOLBOX].title, "Build with AI", pages[TOOLBOX].summary, toolbox_words, section_picture("wiki/build-with-ai"), counted(len(toolbox_tools()), "tool")))
     return found
@@ -1974,7 +2066,7 @@ def found_page(page: Page, common: set[str]) -> Found:
         usd = dig(data, "cost", "usd")
         picture = found_picture(own, data["types"][0])
         number = "" if is_empty(usd) else dollars(round(usd))
-    elif data.get("type") == "part":
+    elif data.get("type") in ROW_PAGES:
         rows = [row for _, row in models_of(page)]
         words += map(row_words, rows)
         picture, number = found_picture(own, posixpath.basename(page.folder)), price_range(rows)
@@ -2128,18 +2220,21 @@ def build() -> tuple[dict[str, Page], list[str]]:
             text = whole_page(page, home(page, pages, versions["home.js"]), pages, versions, "Robotics Wiki: the open wiki for building robots with AI", "home.css")
         else:
             body = bodies[page.address]
-            is_folder = page.is_list and posixpath.dirname(page.folder) == "wiki/components"
+            above, folder = posixpath.split(page.folder)
+            is_folder = page.is_list and dig(folders(), folder, "section") == above.removeprefix("wiki/")
             if page.path == "wiki/robots/README.md":
                 main = robots_page(page, body, pages, versions)
             elif is_folder:
                 main = component_folder(page, body, pages, versions)
             elif page.path == TOOLBOX:
                 main = toolbox_page(page, body, pages, versions)
-            elif page.path == "wiki/components/README.md":
-                main = component_folders(page, body)
+            elif page.is_list and above == "wiki" and folder in SHELVES:
+                main = shelf_page(page, body)
+            elif page.is_list and above == "wiki/lab-tools/sets":
+                main = set_view(page, body, pages)
             elif page.data.get("type") == "robot":
                 main = robot_page(page, body, pages, versions)
-            elif page.data.get("type") == "part":
+            elif page.data.get("type") in ROW_PAGES:
                 main = component_page(page, body, pages)
             elif page.data.get("type") == "guide":
                 main = guide_page(page, body, pages)

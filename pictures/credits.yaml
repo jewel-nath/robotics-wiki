@@ -73,6 +73,8 @@ components/pjrc-teensy-4-1: {how: maker, by: SparkFun, from: "https://www.sparkf
 components/pololu-37d-30-1-encoder: {how: maker, by: Pololu, from: "https://www.pololu.com/product/4752", file: "https://a.pololu-files.com/picture/0J10463.1200x627.jpg", made: 2026-12-24}
 components/pololu-drv8833: {how: maker, by: Pololu, from: "https://www.pololu.com/product/2130", file: "https://a.pololu-files.com/picture/0J3864.1200x627.jpg", made: 2026-12-24}
 components/pololu-hpcb-12v-100-1: {how: maker, by: Pololu, from: "https://www.pololu.com/product/3041", file: "https://a.pololu-files.com/picture/0J6410.1200.jpg", made: 2026-12-24, note: "One picture for all gear ratios of the series"}
+components/raspberry-pi-5-16gb: {same_as: components/raspberry-pi-5-8gb}
+components/raspberry-pi-5-4gb: {same_as: components/raspberry-pi-5-8gb}
 components/raspberry-pi-5-8gb: {how: maker, by: PiShop.us, from: "https://www.pishop.us/product/raspberry-pi-5-8gb/", file: "https://cdn11.bigcommerce.com/s-2fbyfnm8ev/products/2203/images/10339/RPi5-8GB__16699.1756650290.386.513.jpg?c=2", made: 2026-12-24}
 components/realsense-d405: {how: maker, by: RealSense, from: "https://www.realsenseai.com/products/d405-series/", file: "https://www.realsenseai.com/wp-content/uploads/2022/04/D405v2-scaled.png", made: 2026-12-24}
 components/rev-robotics-maxswerve-3in: {how: maker, by: REV Robotics, from: "https://www.revrobotics.com/rev-21-3005/", file: "https://cdn11.bigcommerce.com/s-t3eo8vwp22/images/stencil/1500x1500/products/767/3070/REV-21-3005-Swerve-Hero-FINAL__82364.1743488934.png?c=2", made: 2026-12-24, note: "With a NEO and a NEO 550, which are sold separately"}

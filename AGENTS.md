@@ -10,7 +10,8 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | a robot to copy or compare: arms, cost, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
 | to choose or size: an arm, base, motor, lidar, computer, battery, board, server, voice, licence, simulator, SLAM, policy | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
 | to make a circuit board, 3D model, drawing or simulation with AI | [wiki/build-with-ai/README.md](wiki/build-with-ai/README.md) |
-| one component, program, library, policy, model or dataset | the lists of [components](wiki/components/README.md), [software](wiki/software/README.md) and [robot learning](wiki/robot-learning/README.md) |
+| a component: its models with figures, price and the robots that use it | the list of its folder: [microcontrollers](wiki/components/microcontrollers/README.md), [computers](wiki/components/computers/README.md), [motors](wiki/components/motors/README.md), [motor drivers](wiki/components/motor-drivers/README.md), [sensors](wiki/components/sensors/README.md). [All kinds](wiki/components/README.md) |
+| one program, library, policy, model or dataset | the lists of [software](wiki/software/README.md) and [robot learning](wiki/robot-learning/README.md) |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
 | to connect an agent to FreeCAD or KiCad | [mcp/README.md](mcp/README.md) |
 | an idea: problems, products and gaps in farming, health, industry, schools and more | [wiki/applications/README.md](wiki/applications/README.md) |

@@ -5,7 +5,7 @@
 # ///
 """Write the wiki's generated sections.
 
-Generated: the tables in README.md, in each wiki section's README and in skills/README.md, the table of models on each component's
+Generated: the tables in README.md, in each wiki section's README, in the README of each folder of components and in skills/README.md, the table of models on each component's
 page (from the models.yaml files), the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
 The text between the markers and the whole of NOTICE are overwritten, so edit the pages, the rows and the registry, never the output.
 
@@ -16,14 +16,18 @@ The text between the markers and the whole of NOTICE are overwritten, so edit th
 from __future__ import annotations
 
 import argparse
+import functools
 import os
 import re
 import sys
 import textwrap
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
 from common import (
+    INDEX_END,
+    INDEX_START,
     MODELS_END,
     MODELS_START,
     ROOT,
@@ -33,6 +37,7 @@ from common import (
     dig,
     dollars,
     fixed_words,
+    heading_slug,
     load_frontmatter,
     load_yaml,
     makers,
@@ -283,12 +288,34 @@ def models_table(rows: list[dict]) -> str:
     return "\n\n".join([f"{FIGURES} {PRICES}", *blocks])
 
 
-def component_users() -> dict[str, list[tuple[str, Path]]]:
-    """What a robot's `stack` names, a page's slug or a model's id -> the robots."""
-    users: dict[str, list[tuple[str, Path]]] = {}
+@dataclass
+class Users:
+    """The robots that use a model."""
+
+    own: list[tuple[str, Path]]  # those that name the model itself: name and page
+    family: list[tuple[str, Path]]  # those that name its page, which stands for a whole family
+    first: dict | None  # the model at which the lists name the robots of the family
+
+
+@functools.cache
+def model_users() -> dict[str, Users]:
+    """The robots of each model, by its id. A robot's `stack` names a page's slug or a model's id. The robots of a page belong to the models
+    of its main kind from the maker of the first one, because a robot's page names the family and not the model."""
+    named: dict[str, list[tuple[str, Path]]] = {}
     for path, d in pages("robots"):
         for slug in strings_in(d.get("stack")):
-            users.setdefault(slug, []).append((short_name(path, d), path))
+            named.setdefault(slug, []).append((short_name(path, d), path))
+    main_kinds = {page_slug(path): as_list(d.get("kind"))[0] for path, d in pages("components")}
+    first: dict[str, dict] = {}
+    users = {}
+    for _, row in model_rows():
+        slug = row.get("page")
+        own = named.get(row["id"], []) if row["id"] != slug else []
+        if main_kinds.get(slug) == row["kind"] and slug in named:
+            first.setdefault(slug, row)
+            users[row["id"]] = Users(own, named[slug] if row.get("maker") == first[slug].get("maker") else [], first[slug])
+        else:
+            users[row["id"]] = Users(own, [], None)
     return users
 
 
@@ -296,45 +323,54 @@ def robots_line(robots: list[tuple[str, Path]], base: Path) -> str:
     return ", ".join(f"[{cell(name)}]({href(robot, base)})" for name, robot in sorted(set(robots))) or "—"
 
 
+def folder_kinds(folder: str) -> dict[str, list[dict]]:
+    """The models of a folder of components by their kind, in the order of tools/words.yaml. A kind without a model stays out."""
+    rows = [row for path, row in model_rows() if path.name == folder]
+    return {kind: here for kind in fixed_words("component_kinds") if (here := [row for row in rows if row["kind"] == kind])}
+
+
 def components_index() -> str:
-    """Every model by folder and kind. A page's robots stand at the first model of its main kind, because a robot's page names the
-    family and not the model."""
+    """The folders of components, each with its kinds and numbers."""
     base = ROOT / "wiki" / "components"
-    users = component_users()
-    by_slug = {page_slug(path): (path, d) for path, d in pages("components")}
-    kinds = fixed_words("component_kinds")
-    groups: dict[str, list[dict]] = {}
-    for _, row in model_rows():
-        groups.setdefault(row["kind"], []).append(row)
-    named: dict[str, dict] = {}  # a page whose robots are in the list already -> the model they stand at
+    rows = []
+    for folder, about in fixed_words("component_folders").items():
+        kinds = folder_kinds(folder)
+        if kinds:
+            links = [f"[{name}]({folder}/README.md#{heading_slug(name)}) {len(models)}" for kind, models in kinds.items() for name in [fixed_words("component_kinds")[kind]["name"]]]
+            written = sum(path.parent == base / folder for path, _ in pages("components"))
+            rows.append([f"[{about['name']}]({folder}/README.md)", about["about"], ", ".join(links), str(sum(map(len, kinds.values()))), str(written)])
+    return table(["Folder", "About", "Kinds, with their number of models", "Models", "Pages"], rows)
+
+
+def models_index(folder: str) -> str:
+    """Every model of one folder, by kind. The robots of a family stand at its first model."""
+    base = ROOT / "wiki" / "components" / folder
+    by_slug = {page_slug(path): path for path, _ in pages("components")}
 
     def used_in(row: dict) -> str:
-        slug = row.get("page")
-        robots = list(users.get(row["id"], [])) if row["id"] != slug else []
-        if slug in by_slug and as_list(by_slug[slug][1].get("kind"))[0] == row["kind"] and users.get(slug):
-            if slug in named and not robots:
-                return cell(f"see {named[slug]['model']}") if row.get("maker") == named[slug].get("maker") else "—"
-            robots += [] if slug in named else users[slug]
-            named.setdefault(slug, row)
-        return robots_line(robots, base)
+        users = model_users()[row["id"]]
+        if users.first is None or users.first is row:
+            return robots_line(users.own + users.family, base)
+        if users.own:
+            return robots_line(users.own, base)
+        return cell(f"see {users.first['model']}") if users.family else "—"
 
     def line(row: dict) -> list[str]:
         page = by_slug.get(row.get("page"))
-        name = f"[{cell(row['model'])}]({href(page[0], base)})" if page else cell(row["model"])
+        name = f"[{cell(row['model'])}]({href(page, base)})" if page else cell(row["model"])
         specs, bus, price = cell(specs_line(row.get("specs") or {})), buses(row.get("interfaces")), price_text(row.get("price"))
-        return [name, maker_name(row), cell(row["does"]), specs, bus, price, read_cell(row), used_in(row)]
+        return [name, maker_name(row), cell(row["does"]), specs, bus, price, read_cell(row), cell(row.get("note")), used_in(row)]
 
-    headers = ["Model", "Maker", "What it does", "Main figures", "Bus or plug", "Price", "Read", "Used in"]
-    blocks = [
-        f"{FIGURES} {PRICES} \"Used in\" counts a page's whole family and stands at its first model. A model without a link has no page of its own."
-    ]
-    for folder, about in fixed_words("component_folders").items():
-        here = [kind for kind in groups if kinds[kind]["folder"] == folder]
-        if here:
-            blocks.append(f"## {about['name']}")
-            for kind in sorted(here, key=list(kinds).index):
-                blocks.append(f"### {kinds[kind]['name']}\n\n{table(headers, [line(row) for row in groups[kind]])}")
-    return "\n\n".join(blocks)
+    headers = ["Model", "Maker", "What it does", "Main figures", "Bus or plug", "Price", "Read", "Note", "Used in"]
+    note = f"{FIGURES} {PRICES} \"Used in\" counts a page's whole family and stands at its first model. A model without a link has no page of its own."
+    names = fixed_words("component_kinds")
+    return "\n\n".join([note, *(f"## {names[kind]['name']}\n\n{table(headers, list(map(line, rows)))}" for kind, rows in folder_kinds(folder).items())])
+
+
+def new_list(folder: str) -> str:
+    """The list of a folder that gets its first model. The line under the title is then kept by hand."""
+    about = fixed_words("component_folders")[folder]
+    return f"# {about['name']}\n\nThey {about['about']}.\n\n{INDEX_START}\n{INDEX_END}\n"
 
 
 def licence_text(data: dict) -> str:
@@ -601,6 +637,13 @@ def render_all() -> dict[Path, str]:
         if text is None:
             raise SystemExit(f"{relpath}: the index markers are missing")
         rendered[path] = text
+    for folder in fixed_words("component_folders"):
+        path = ROOT / "wiki" / "components" / folder / "README.md"
+        if folder_kinds(folder):
+            text = replace_index(read_text(path) if path.exists() else new_list(folder), models_index(folder))
+            if text is None:
+                raise SystemExit(f"{rel(path)}: the index markers are missing")
+            rendered[path] = text
     rendered[ROOT / "NOTICE"] = notice()
     for path, _ in pages("components"):
         named = [(folder, row) for folder, row in model_rows() if row.get("page") == page_slug(path)]

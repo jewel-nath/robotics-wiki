@@ -5,7 +5,7 @@ $title
 </header>
 <form class="filters" aria-label="Filter the robots">
 <div class="types" role="group" aria-label="Type">
-<button type="button" data-type="" aria-pressed="true">All <b>$robots</b></button>
+<button type="button" data-choice="" aria-pressed="true">All <b>$robots</b></button>
 $types
 </div>
 <button type="button" class="unfold" aria-expanded="false" aria-controls="knobs">Filters</button>
@@ -40,4 +40,4 @@ $rest
 <div class="tray" role="region" aria-label="Robots to compare" hidden><p role="status"></p><button type="button" class="do">Compare</button><button type="button" class="drop">Clear</button></div>
 <dialog class="compare" aria-labelledby="side-by-side"><header><h2 id="side-by-side">Side by side</h2><button type="button" class="close">Close</button></header><div class="sides"></div></dialog>
 <script type="application/json" id="robot-data">$data</script>
-<script src="${root}robots.js?$script" defer></script>
+$scripts

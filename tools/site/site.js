@@ -1,5 +1,6 @@
 // Every page works without this script. It adds the panel under the bar, the search window, the sources on hover, the mark in the contents, the copy buttons
-// and the bars behind prices. The front page and the list of robots have a script of their own, home.js and robots.js, and so has what the search finds, search.js.
+// and the bars behind prices. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
+// filters have listing.js, with robots.js or components.js.
 const root = document.body.dataset.root;
 
 function make(tag, properties = {}, ...children) {
@@ -389,12 +390,12 @@ const dollars = (amount) => "$" + amount.toLocaleString("en-US");
 
 // ---- from a card to its page, and back ----
 
-/** The picture of the clicked card has the same name as the one in the head of the robot's page, so style.css lets it move there. */
+/** The picture of the clicked card has the same name as the one in the head of the page, so style.css lets it move there. */
 function travel() {
   const head = document.querySelector(".show .shot > *");
   const card = (address) => {
     const file = address?.match(/([\w-]+\.html)(?:[?#]|$)/)?.[1];
-    return file && document.querySelector(`.card:has(h3 a[href="${file}"]) .shot > *`);
+    return file && document.querySelector(`.card:has(h3 a:is([href="${file}"], [href$="/${file}"])) .shot > *`);
   };
   let named; // the picture of a card that has the name now
   const name = (picture) => {
@@ -405,7 +406,9 @@ function travel() {
   };
   addEventListener("pageswap", ({ viewTransition, activation }) => {
     const back = head && activation?.navigationType === "traverse"; // not by a click on a card
-    name(viewTransition && !back ? card(activation?.entry?.url) : null);
+    const address = activation?.entry?.url;
+    const deeper = address?.includes("#"); // to a model further down on its page, whose picture is not the one in the head
+    name(viewTransition && !back && !deeper ? card(address) : null);
   });
   addEventListener("pagereveal", ({ viewTransition }) => {
     name(null); // the browser may have kept the page as it was left

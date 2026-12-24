@@ -9,6 +9,7 @@ Compare **$ARGUMENTS** using the wiki.
    question asks (for example, robot arms with a cost under 300 USD). `tags` hold topics from
    `tools/words.yaml`, `keywords` every other word. Components are compared from the rows of
    `wiki/components/<folder>/models.yaml`: one row for each model, with the same keys.
+   `wiki/components/<folder>/README.md` shows them as tables, with the robots that use each.
 2. **Read the frontmatter first.** Open the page bodies only for what the frontmatter does not
    hold.
 3. **Build one table:** a row per page; columns for what the question asks, plus cost with its

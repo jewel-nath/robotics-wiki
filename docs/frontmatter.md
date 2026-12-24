@@ -77,7 +77,7 @@ The lint checks the numbers, the links, the dates and that every citation has it
 
 **The maker, the figures, the buses and the price are not in the header.** They stand in the rows of `models.yaml`, described below.
 
-The list of components names the robots that use each part, read from the robot pages' `stack`, so a
+The list of each folder names the robots that use each part, read from the robot pages' `stack`, so a
 part page does not list them itself. A page lives in the folder of `wiki/components/` that its `kind` names in
 `tools/words.yaml`; the folders, their shown names and their order are there too.
 
@@ -120,8 +120,10 @@ Every row has all fields but the last two of this table. What is unknown stays e
 | `note` | conditions of a figure in a few words, such as "at 12 V", or what the price is for |
 
 - **Do not edit the tables by hand.** `tools/build_index.py` writes the rows into
-  [the list of components](../wiki/components/README.md) and, between `<!-- models:start -->` and `<!-- models:end -->`, into the page
+  the list of their folder, `wiki/components/<folder>/README.md`, and, between `<!-- models:start -->` and `<!-- models:end -->`, into the page
   that a row names. The markers stand under the page's introduction.
+- **[wiki/components/README.md](../wiki/components/README.md) names the folders** and their kinds. The list of a new folder is made with its
+  first model; the line under its title is then written by hand.
 - **A price stands only in its row.** On the page say it in words: "cheaper", "about a third of the price". The lint refuses an amount
   in dollars there. Guides and robot pages keep the dated prices of their own sums.
 - **The picture comes with the row.** Whoever writes or checks a row has the product's page open and takes its picture in the same visit:

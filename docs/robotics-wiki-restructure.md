@@ -276,7 +276,7 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | A robot without `build.difficulty` cannot be built from what is published: it is only sold finished, or key files are missing. 49 of 103 are such robots |
 | 2026-12-24 | A component's header loses maker, model, figures and price to its rows in `models.yaml`. The page shows them in a table that the script writes. The guides keep the dated prices of their own sums |
 | 2026-12-24 | The figures of a row are the maker's own; `figures_from` names anybody else. What a row's `docs` or `url` links to was opened, never guessed |
-| 2026-12-24 | The list of all models is 48 KB with 109 models. Before step 7 adds more, each folder gets a list of its own, which the website needs too (W7) |
+| 2026-12-24 | The list of all models is 48 KB with 109 models. So each folder has a list of its own since step W7 of the website, and the list of components names only the folders |
 | 2026-12-24 | After step 3 the restructure waits for the website's new look, steps W0 to W9 of its [plan](robotics-wiki-website-redesign.md). Step 4 comes after W9 |
 
 ## Appendix A: robots whose type changes

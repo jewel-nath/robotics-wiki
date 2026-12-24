@@ -20,7 +20,8 @@ number and the date when each was checked.
 ## Steps
 
 1. **Open `../../AGENTS.md`.** The table "Find an answer" says which list to open for which question.
-2. **Open that list,** such as `../../wiki/robots/README.md`. Its table often holds the answer already.
+2. **Open that list,** such as `../../wiki/robots/README.md`, or for a motor `../../wiki/components/motors/README.md`: each folder of
+   components has a list of its own. Its table often holds the answer already.
 3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.
 4. **Answer with the page's name, its `evidence` and its date.** `built` means that somebody built or ran it, `researched` that it was
    read in the repository, the documents or the paper, and `vendor-claim` that only the maker says so. Link a page on the

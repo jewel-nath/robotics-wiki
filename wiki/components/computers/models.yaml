@@ -1,5 +1,5 @@
 # The computers, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds and the keys of `specs`.
-# After a change run tools/build_index.py: it writes these rows into the pages and into wiki/components/README.md.
+# After a change run tools/build_index.py: it writes these rows into the pages and into this folder's README.md.
 
 # ---- NVIDIA, and boxes with its modules ----
 

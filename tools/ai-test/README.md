@@ -54,6 +54,10 @@ Two runs each, with four sessions side by side.
 | 2026-12-24 | the same, four runs | GPT-6 Luna, medium effort | 17, 18, 17, 17 | 18, 18, 19, 19 | 35, 45, 26, 23 |
 | 2026-12-24 | after the fix that these runs asked for | GPT-6 Luna, medium effort | 20, 19 | 20, 19 | 24, 30 |
 | 2026-12-24 | `aa428bc` again, at the same time, to compare | GPT-6 Luna, medium effort | 19, 18 | 20, 18 | 35, 23 |
+| 2026-12-24 | each folder of components has a list of its own | Claude Haiku 5.5 | 18, 20 | 18, 20 | 28, 25 |
+| 2026-12-24 | the same | GPT-6 Luna, medium effort | 17, 19 | 18, 19 | 40, 40 |
+| 2026-12-24 | those lists show the note of a model too | Claude Haiku 5.5 | 20, 19 | 20, 18 | 36, 42 |
+| 2026-12-24 | the same | GPT-6 Luna, medium effort | 17, 20 | 18, 20 | 34, 38 |
 
 **What this shows.** Both companies' small models find nearly everything in this wiki, and did so before the changes too. Claude's gets 18 to 20
 of 20. The other moves between 16 and 20 on the same day, so two runs are too few to call a small difference an

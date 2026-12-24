@@ -128,9 +128,15 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   peak_torque_nm: {name: Peak torque, unit: N·m, about: "the most it may give for a moment while it turns"}
   rated_speed_rpm: {name: Rated speed, unit: rpm, about: "at the rated torque"}
   no_load_speed_rpm: {name: No-load speed, unit: rpm, about: "with nothing to move; a servo's seconds for 60° are turned into rpm"}
-  voltage_v: {name: Supply, unit: V, about: "the voltage it runs on; for a driver that of the motor supply"}
+  battery_v: {name: Voltage, unit: V, about: "of a battery most of the time; full it is higher, empty lower"}
+  capacity_ah: {name: Capacity, unit: Ah, about: "of a battery"}
+  energy_wh: {name: Energy, unit: Wh, about: "in a full battery, as its maker says"}
+  cells: {name: Cells in a row, unit: "", about: "how many cells in series a BMS watches"}
+  voltage_v: {name: Supply, unit: V, about: "the voltage it runs on; for a driver that of the motor supply, for a converter its input"}
+  output_v: {name: Output, unit: V, about: "what a converter gives"}
+  max_voltage_v: {name: Voltage limit, unit: V, about: "the highest direct voltage that a fuse, contact or connector is made for"}
   channels: {name: Channels, unit: "", about: "how many motors or servos it drives"}
-  rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, or what a driver gives on each channel"}
+  rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, what a driver gives on each channel, or what a battery, converter, fuse or contact can give or carry"}
   peak_current_a: {name: Peak current, unit: A, about: "for a moment"}
   stall_current_a: {name: Stall current, unit: A, about: "what a motor takes with the shaft blocked"}
   speed_constant_rpm_per_v: {name: Speed constant, unit: rpm/V, about: "how much faster a brushless motor turns with each volt"}

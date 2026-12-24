@@ -41,8 +41,8 @@ looks cheaper than it is: memory, SSD and system come on top.
 
 ## Using it
 
-- **Look at the power plug first.** The NUCs take 19 V from an outside brick [2][3], so a converter that gives a steady 19 V feeds them from
-  a battery. **The Beelink EQ14 has its supply inside and takes only the wall's 100 to 240 V** [4]: on a battery robot it needs an inverter, or somebody
+- **Look at the power plug first.** The NUCs take 19 V from an outside brick [2][3], so a [converter](../power/voltage-converter.md) that gives a
+  steady 19 V feeds them from a battery. **The Beelink EQ14 has its supply inside and takes only the wall's 100 to 240 V** [4]: on a battery robot it needs an inverter, or somebody
   who opens it.
 - **Size the converter for the brick, not for the average.** The brick of the NUC 14 Essential gives 65 W, that of the NUC 15 Pro 90 to 120 W
   [2][3].

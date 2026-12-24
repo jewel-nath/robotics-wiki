@@ -40,7 +40,7 @@ and STS3215 servos, parts that many low-cost robots share.
 | Arms | reach over 40 cm (authors' claim); 838 g each, measured | [2][4][5] |
 | Height | 1.20 m; mass not published | [2] |
 | Computer, camera | Jetson Orin Nano Super 8 GB, JetPack 6; RealSense D435 | [1] |
-| Power | Anker SOLIX C300 DC, 288 Wh, 2.8 kg | [1][4] |
+| Power | [Anker SOLIX C300 DC](../components/power/battery.md), 288 Wh, 2.8 kg | [1][4] |
 | Runtime | projected from charge readings, never run down: about 17 h holding loads, 13 to 16 h running SmolVLA | [1] |
 
 ## How it works

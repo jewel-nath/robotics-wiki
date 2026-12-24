@@ -306,6 +306,10 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | A camera's `fov_deg` holds width x height only. Many makers give the angle from corner to corner: that stands in the note, with the word. `resolution_px` is for plain cameras too. The kind of shutter stands in `does` or the note |
 | 2026-12-24 | A Compute Module is a `single-board-computer`, with "needs a carrier board" in its note. One row for each module, named after its version, not for all of a maker's 32 |
 | 2026-12-24 | A robot's `stack` names the row where its maker names the model, and the page where only the kind is known, such as `usb-camera` for a camera without a name |
+| 2026-12-24 | Research batch 2: six new keys in `spec_keys`: `battery_v`, `capacity_ah`, `energy_wh` and `cells` for batteries and BMS, `output_v` for converters, `max_voltage_v` for fuses, contacts and plugs. `voltage_v` of a converter is its input. The energy of a battery stands in its row only when its maker names it |
+| 2026-12-24 | `power/` has no kind for a charger and none for a power monitor. The rules for charging stand on the page of the batteries, and monitors such as the INA219 belong to `current-sensor` in `sensors/`, batch 5. A box that shares out fused branches is a `fuse`; a battery board that feeds a Raspberry Pi is a `converter` |
+| 2026-12-24 | A robot's `stack` has no field for power, and none was added: "Used in" stays empty for this folder. The pages name the robots in "Seen in", and ten robot pages link back in their text |
+| 2026-12-24 | A maker's row that covers several versions of one board, such as LLT's BMS, has the lowest price and says so in its note. A price that only a copy by somebody else has is left empty |
 
 ## Appendix A: robots whose type changes
 

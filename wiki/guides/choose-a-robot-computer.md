@@ -54,7 +54,8 @@ slow may live on a PC:** training, large policies, map building, the user interf
 - **Price lists from early 2026.** A Raspberry Pi 5 with 16 GB cost $120 in January 2025 and costs $385 now; an Orin Nano kit went from $249
   to $399 on 22 July 2026. Sources are on the parts' pages.
 - **Buying the computer first.** Run your software on a PC, look at the memory and the load it uses, then choose.
-- **The robot reboots when it lifts something.** The computer shares a supply with the motors. Give it its own converter:
+- **The robot reboots when it lifts something.** The computer shares a supply with the motors. Give it its own
+  [converter](../components/power/voltage-converter.md):
   [Size the power and the emergency stop](size-the-power-and-the-emergency-stop.md).
 - **WiFi through a metal body.** Put the antenna outside.
 

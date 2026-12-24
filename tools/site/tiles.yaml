@@ -18,6 +18,7 @@ component_folders:
   motors: components/feetech-sts3215-12v
   motor-drivers: components/odrive-s1
   sensors: components/slamtec-rplidar-a1m8
+  power: components/bioenno-blf-2420as
 
 # The robots on the picture that a chat shows for a link to a page without a picture of its own, from left to right.
 link_picture: [turtlebot3, so-101, lekiwi, xlerobot, upkie, mabel]

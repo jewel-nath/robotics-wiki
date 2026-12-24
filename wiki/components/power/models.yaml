@@ -1,0 +1,621 @@
+# The parts that store, change, share and cut the electricity, one row for each model. docs/frontmatter.md explains the fields;
+# tools/words.yaml holds the kinds and the keys of `specs`. After a change run tools/build_index.py: it writes these rows into the pages and
+# into this folder's README.md.
+
+# ---- batteries ready to use, from small to large ----
+
+- id: adafruit-lipo-2000mah-2011
+  maker: adafruit
+  model: Lithium ion battery 3.7 V 2000 mAh (2011)
+  kind: battery
+  does: A flat pouch for a gadget or a desk pet, with its protection board on it
+  specs: {battery_v: 3.7, capacity_ah: 2, mass_g: 34, size_mm: "60 x 36 x 7"}
+  interfaces: [jst-ph]
+  price: {usd: 12.5, as_of: 2026-12-24, url: "https://www.adafruit.com/product/2011", at: maker}
+  docs: "https://www.adafruit.com/product/2011"
+  checked: 2026-12-24
+  page: battery
+  note: Out of stock on 2026-12-24. Adafruit suggests charging with 100 to 500 mA
+
+- id: robotis-lb-012
+  maker: robotis
+  model: LB-012
+  kind: battery
+  does: The 3-cell lithium polymer pack of the TurtleBot3, with protection inside
+  specs: {battery_v: 11.1, capacity_ah: 1.8, rated_current_a: 9, mass_g: 106, size_mm: "88 x 35 x 26"}
+  interfaces: []
+  price: {usd: 68.54, as_of: 2026-12-24, url: "https://robotis.us/products/lipo-battery-11-1v-1800mah-lb-012", at: maker}
+  docs: "https://robotis.us/products/lipo-battery-11-1v-1800mah-lb-012"
+  checked: 2026-12-24
+  page: battery
+  note: Rated 5C, which is 9 A (computed). ROBOTIS sells its charger LBC-010 for it
+
+- id: gens-ace-3s-5300mah-hardcase
+  maker: gens-ace
+  model: 3S 5300 mAh 60C hardcase, EC5 (GEA53003S60E5)
+  kind: battery
+  does: A model-car pack in a hard case, for a fast robot car
+  specs: {battery_v: 11.1, capacity_ah: 5.3}
+  interfaces: [ec5]
+  price: {usd: 72.09, as_of: 2026-12-24, url: "https://www.horizonhobby.com/product/11.1v-5300mah-3s-60c-hardcase-lipo-battery-ec5/GEA53003S60E5.html", at: distributor}
+  docs: "https://www.horizonhobby.com/product/11.1v-5300mah-3s-60c-hardcase-lipo-battery-ec5/GEA53003S60E5.html"
+  figures_from: seller
+  checked: 2026-12-24
+  page: battery
+  note: The seller's page names no protection inside, so treat it as a pack without one
+
+- id: talentcell-yb1206000
+  maker: talentcell
+  model: YB1206000
+  kind: battery
+  does: A ready 12 V lithium-ion pack with switch, protection and charger, for small loads
+  specs: {battery_v: 11.1, capacity_ah: 6, rated_current_a: 3, mass_g: 370}
+  interfaces: [barrel-plug]
+  price:
+  docs: "https://talentcell.com/lithium-ion-battery/12v/yb1206000.html"
+  checked: 2026-12-24
+  page: battery
+  note: Gives 12.6 V full and 9 V empty. Its maker names no price and sends buyers to Amazon
+
+- id: gobilda-12v-nimh-3000mah
+  maker: gobilda
+  model: 12V NiMH nested battery, 3000 mAh (3100-0012-0020)
+  kind: battery
+  does: "Ten nickel cells with a fuse in the lead: no lithium, for school and contest robots"
+  specs: {battery_v: 12, capacity_ah: 3, mass_g: 597}
+  interfaces: [xt30]
+  price: {usd: 64.99, as_of: 2026-12-24, url: "https://www.gobilda.com/12v-nimh-nested-battery-3000mah-mh-fc-xt30-connector/", at: maker}
+  docs: "https://www.gobilda.com/12v-nimh-nested-battery-3000mah-mh-fc-xt30-connector/"
+  checked: 2026-12-24
+  page: battery
+  note: 20 A mini blade fuse in its lead. Needs a charger for NiMH
+
+- id: bioenno-blf-1220as
+  maker: bioenno
+  model: BLF-1220AS
+  kind: battery
+  does: A 4-cell LiFePO4 pack in a hard case, for a 12 V robot of middle size
+  specs: {battery_v: 12, capacity_ah: 20, rated_current_a: 30, peak_current_a: 40, mass_g: 2600, size_mm: "182 x 77 x 171"}
+  interfaces: [powerpole]
+  price: {usd: 204.99, as_of: 2026-12-24, url: "https://www.bioennopower.com/products/12v-20ah-lfp-battery-abs-blf-1220as", at: maker}
+  docs: "https://www.bioennopower.com/products/12v-20ah-lfp-battery-abs-blf-1220as"
+  checked: 2026-12-24
+  page: battery
+  note: Protection inside. The peak is for 5 s
+
+- id: bioenno-blf-2420as
+  maker: bioenno
+  model: BLF-2420AS
+  kind: battery
+  does: An 8-cell LiFePO4 pack in a hard case, for a robot with a 24 V base and arms
+  specs: {battery_v: 24, capacity_ah: 20, rated_current_a: 20, peak_current_a: 40, mass_g: 5300, size_mm: "224 x 120 x 176"}
+  interfaces: [screw-terminal]
+  price: {usd: 359.99, as_of: 2026-12-24, url: "https://www.bioennopower.com/products/copy-of-24v-20ah-lfp-battery-pvc-blf-2420as", at: maker}
+  docs: "https://www.bioennopower.com/products/copy-of-24v-20ah-lfp-battery-pvc-blf-2420as"
+  checked: 2026-12-24
+  page: battery
+  note: Protection inside. The peak is for 5 s. The price is without a charger
+
+- id: litime-24v-100ah
+  maker: litime
+  model: 24V 100Ah
+  kind: battery
+  does: A large LiFePO4 box of the class that heavy indoor robots carry
+  specs: {battery_v: 24, capacity_ah: 100, energy_wh: 2560, rated_current_a: 100, mass_g: 20800, size_mm: "532 x 207 x 216"}
+  interfaces: [screw-terminal]
+  price: {usd: 519.99, as_of: 2026-12-24, url: "https://www.litime.com/products/litime-24v-100ah-lifepo4-lithium-battery", at: maker}
+  docs: "https://www.litime.com/products/litime-24v-100ah-lifepo4-lithium-battery"
+  checked: 2026-12-24
+  page: battery
+  note: Its maker says that it is not for loads with a high current at the start, such as engines. Mass and size are turned from pounds and inches
+
+- id: ryobi-pbp005
+  maker: ryobi
+  model: 18V ONE+ 4Ah (PBP005)
+  kind: battery
+  does: "A power-tool battery: protection, gauge and charger come with the system"
+  specs: {battery_v: 18, capacity_ah: 4}
+  interfaces: [tool-rail]
+  price: {usd: 99, as_of: 2026-12-24, url: "https://www.ryobitools.com/products/33287195121", at: maker}
+  docs: "https://www.ryobitools.com/products/33287195121"
+  checked: 2026-12-24
+  page: battery
+  note: Its maker names no highest current. Upkie runs on a pack of this kind
+
+- id: cuktech-15-se
+  maker: cuktech
+  model: 15 Power Bank SE, 20000 mAh (PB200)
+  kind: battery
+  does: "The power bank of the 5 V LeKiwi: feeds a Pi and small servos over USB"
+  specs: {battery_v: 14.4, energy_wh: 72}
+  interfaces: [usb-c, usb]
+  price:
+  docs: "https://cuktech.com/collections/frontpage/products/cuktech-15se-power-bank-20000mah-85w-max"
+  checked: 2026-12-24
+  page: battery
+  note: By USB-C it gives 5 V 3 A and up to 20 V 3.25 A, and more only in a quick mode of its own. Its maker names no price
+
+- id: anker-solix-c300-dc
+  maker: anker
+  model: SOLIX C300 DC
+  kind: battery
+  does: A small power station with 12 V and USB-C outlets, as XLeRobot carries it
+  specs: {energy_wh: 288, mass_g: 2800, size_mm: "124 x 119 x 201"}
+  interfaces: [usb-c, usb, car-socket]
+  price:
+  docs: "https://www.ankersolix.com/products/c300-dc"
+  checked: 2026-12-24
+  page: battery
+  note: 300 W for all outlets together. Sold out at its maker on 2026-12-24. LiFePO4 cells. Mass and size are turned from pounds and inches
+
+# ---- bare cells, for people who build packs ----
+
+- id: molicel-inr18650-p28a
+  maker: molicel
+  model: INR-18650-P28A
+  kind: battery
+  does: A lithium-ion cell for small packs that must give much current
+  specs: {battery_v: 3.6, capacity_ah: 2.8, rated_current_a: 35, mass_g: 46, size_mm: "Ø18.6 x 65.2"}
+  interfaces: []
+  price: {usd: 7.7, as_of: 2026-12-24, url: "https://www.batteryjunction.com/products/molicel-inr18650-p28a", at: distributor}
+  docs: "https://www.molicel.com/product/inr-18650-p28a/"
+  checked: 2026-12-24
+  page: battery
+  note: A bare cell without protection. The shop named a wait until 4 January
+
+- id: murata-us18650vtc6
+  maker: murata
+  model: VTC6
+  kind: battery
+  does: The lithium-ion cell that MicroBan's parts list suggests
+  specs: {battery_v: "3.6-3.7", capacity_ah: 3, rated_current_a: 15}
+  interfaces: []
+  price: {usd: 13.14, as_of: 2026-12-24, url: "https://www.batteryjunction.com/products/sony-vtc6-18650-3000-flat", at: distributor}
+  docs: "https://www.batteryjunction.com/products/sony-vtc6-18650-3000-flat"
+  figures_from: seller
+  checked: 2026-12-24
+  page: battery
+  note: A bare cell without protection
+
+- id: molicel-inr21700-p45b
+  maker: molicel
+  model: INR-21700-P45B
+  kind: battery
+  does: A larger lithium-ion cell, for packs of a walking robot or an arm
+  specs: {battery_v: 3.6, capacity_ah: 4.5, rated_current_a: 45, mass_g: 69, size_mm: "Ø21.6 x 70.2"}
+  interfaces: []
+  price: {usd: 8.75, as_of: 2026-12-24, url: "https://www.batteryjunction.com/products/molicel-inr21700-p45b", at: distributor}
+  docs: "https://www.molicel.com/product/inr-21700-p45b/"
+  checked: 2026-12-24
+  page: battery
+  note: A bare cell without protection. The shop named a wait until 15 February
+
+# ---- protection boards for packs that you build or have built ----
+
+- id: llt-2s-20a
+  maker: llt
+  model: 2S PCM, type C, 20 A
+  kind: bms
+  does: A small protection board for two 18650 or 21700 cells in a row
+  specs: {cells: 2, rated_current_a: 20, size_mm: "60 x 24 x 3.5"}
+  interfaces: []
+  price: {usd: 13.7, as_of: 2026-12-24, url: "https://www.lithiumbatterypcb.com/product/2s-li-ion-or-lifepo4-battery-pcm-or-bms-for-8-4v-or-7-3v-battery/", at: maker}
+  docs: "https://www.lithiumbatterypcb.com/product/2s-li-ion-or-lifepo4-battery-pcm-or-bms-for-8-4v-or-7-3v-battery/"
+  checked: 2026-12-24
+  page: bms
+  note: Sold in tens; the price is the lowest of its versions (8, 13 and 20 A). Li-ion and LiFePO4 are two versions. The page says both that it balances and that it does not
+
+- id: llt-3s-20a
+  maker: llt
+  model: 3S 12.6 V BMS, 20 A
+  kind: bms
+  does: A protection board for a 3-cell lithium-ion pack, the usual 12 V of a small robot
+  specs: {cells: 3, rated_current_a: 20, peak_current_a: 50, size_mm: "45 x 47 x 3.5"}
+  interfaces: []
+  price: {usd: 24.2, as_of: 2026-12-24, url: "https://www.lithiumbatterypcb.com/product/3s-12-6v-ncm-lithium-battery-bms-15a-20a-same-port-protection-board-for-emergency-light-energy-storage-trolley-speaker-insect-killer-lamp/", at: maker}
+  docs: "https://www.lithiumbatterypcb.com/product/3s-12-6v-ncm-lithium-battery-bms-15a-20a-same-port-protection-board-for-emergency-light-energy-storage-trolley-speaker-insect-killer-lamp/"
+  checked: 2026-12-24
+  page: bms
+  note: Sold in tens; the price is the lower one of its 15 A and 20 A versions. Cuts off at 4.25 V and 2.7 V a cell. Its page names no balancing
+
+- id: llt-4s-8s-100a
+  maker: llt
+  model: 4S, 7S or 8S BMS, 50 to 150 A
+  kind: bms
+  does: A plain protection board for a 12 V or 24 V pack of large cells
+  specs: {cells: "4-8", rated_current_a: "50-150", size_mm: "140 x 85 x 10"}
+  interfaces: []
+  price: {usd: 26.9, as_of: 2026-12-24, url: "https://www.lithiumbatterypcb.com/product/4s-12v-7s-8s-24v-lifepo4-bms-with-50a-100a-150a-constant-current/", at: maker}
+  docs: "https://www.lithiumbatterypcb.com/product/4s-12v-7s-8s-24v-lifepo4-bms-with-50a-100a-150a-constant-current/"
+  checked: 2026-12-24
+  page: bms
+  note: "One version for each number of cells and each current: order the right one. The price is the lowest. The size is that of 7S and 8S"
+
+- id: llt-smart-7s-16s
+  maker: llt
+  model: Smart BMS 7S to 16S, 30 to 100 A
+  kind: bms
+  does: Protects a 24 V to 48 V pack and tells the robot its state over a wire
+  specs: {cells: "7-16", rated_current_a: "30-100", size_mm: "108 x 65 x 12"}
+  interfaces: [uart, rs485, bluetooth]
+  price: {usd: 32.6, as_of: 2026-12-24, url: "https://www.lithiumbatterypcb.com/product/24v-36v-48v-60v-li-ion-battery-smart-bluetooth-bms-with-30a-60a-80a-100a-constant-current/", at: maker}
+  docs: "https://www.lithiumbatterypcb.com/product/24v-36v-48v-60v-li-ion-battery-smart-bluetooth-bms-with-30a-60a-80a-100a-constant-current/"
+  checked: 2026-12-24
+  page: bms
+  note: One version for each number of cells, chemistry and current. The price is the lowest
+
+- id: overkill-solar-pathfinder-bms
+  maker: overkill-solar
+  model: Pathfinder BMS
+  kind: bms
+  does: For 3 to 16 cells, set in the field, with a screen and Wi-Fi
+  specs: {cells: "3-16", rated_current_a: 170}
+  interfaces: [usb, wifi, bluetooth]
+  price: {usd: 239.99, as_of: 2026-12-24, url: "https://overkillsolar.com/product/pathfinder-bms/", at: maker}
+  docs: "https://overkillsolar.com/product/pathfinder-bms/"
+  checked: 2026-12-24
+  page: bms
+  note: "Up to 64 V: 16 cells of LiFePO4 or 14 of Li-ion. Balances with 1 A"
+
+# ---- voltage converters: to 5 V, to 12 V, to 19 V, then those that can be set ----
+
+- id: pololu-d36v50f5
+  maker: pololu
+  model: D36V50F5 (4091)
+  kind: converter
+  does: Steps a 2- to 10-cell pack down to 5 V for a Raspberry Pi or small servos
+  specs: {voltage_v: "5.5-50", output_v: 5, rated_current_a: 5.5, size_mm: "25.4 x 25.4 x 9.5"}
+  interfaces: []
+  price: {usd: 44.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/4091", at: maker}
+  docs: "https://www.pololu.com/product/4091"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: 3.5 to 8 A, by the input voltage. Pololu rations its stock and takes back orders
+
+- id: pololu-d42v110f5
+  maker: pololu
+  model: D42V110F5 (5671)
+  kind: converter
+  does: Steps a pack down to 5 V for a Pi 5 with everything on its USB, or for a row of servos
+  specs: {voltage_v: "5-60", output_v: 5, rated_current_a: 11, size_mm: "31.8 x 43.2 x 9"}
+  interfaces: []
+  price: {usd: 69.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/5671", at: maker}
+  docs: "https://www.pololu.com/product/5671"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: 8 to 15 A, by the input voltage. Pololu rations its stock and takes back orders
+
+- id: pololu-s13v30f5
+  maker: pololu
+  model: S13V30F5 (4082)
+  kind: converter
+  does: Holds 5 V from 1 to 5 lithium cells, also when the pack falls below 5 V
+  specs: {voltage_v: "2.8-22", output_v: 5, rated_current_a: 3, size_mm: "22.9 x 22.9 x 9.7"}
+  interfaces: []
+  price: {usd: 17.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/4082", at: maker}
+  docs: "https://www.pololu.com/product/4082"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: 2 to 4 A, by the input voltage. Pololu rations its stock and takes back orders
+
+- id: adafruit-ubec-1385
+  maker: adafruit
+  model: UBEC 5V 3A (1385)
+  kind: converter
+  does: A cheap 5 V supply on two wires for a microcontroller and small servos
+  specs: {voltage_v: "6-16", output_v: 5, rated_current_a: 3, peak_current_a: 5}
+  interfaces: []
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/1385", at: maker}
+  docs: "https://www.adafruit.com/product/1385"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: In the shop's own test it fell to 4.7 V at 3 A from 9 V
+
+- id: dfrobot-dfr0205
+  maker: dfrobot
+  model: DC-DC power module 25W (DFR0205)
+  kind: converter
+  does: A buck converter with screw terminals and a switch for 5 V, for a first robot
+  specs: {voltage_v: "3.6-25", output_v: "3.3-25", rated_current_a: 5, size_mm: "51.4 x 46.5 x 22"}
+  interfaces: [screw-terminal]
+  price: {usd: 8.5, as_of: 2026-12-24, url: "https://www.dfrobot.com/product-752.html", at: maker}
+  docs: "https://www.dfrobot.com/product-752.html"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: 5 A at 5 V. It only steps down
+
+- id: waveshare-ups-hat-e
+  maker: waveshare
+  model: UPS HAT (E)
+  kind: converter
+  does: "Sits under a Raspberry Pi with four 21700 cells: charges them and gives 5 V without a break"
+  specs: {output_v: 5, rated_current_a: 6, size_mm: "56 x 88"}
+  interfaces: [usb-c, usb, i2c]
+  price: {usd: 32.99, as_of: 2026-12-24, url: "https://www.waveshare.com/ups-hat-e.htm", at: maker}
+  docs: "https://www.waveshare.com/ups-hat-e.htm"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: The cells are not in the box. Tells the Pi over I2C how full they are
+
+- id: hobbywing-ubec-10a
+  maker: hobbywing
+  model: UBEC 10A-Car (2-6S)
+  kind: converter
+  does: Feeds strong hobby servos from a 2- to 6-cell pack
+  specs: {output_v: "6-8.4", rated_current_a: 10, peak_current_a: 15, mass_g: 34}
+  interfaces: []
+  price: {usd: 24.99, as_of: 2026-12-24, url: "https://www.hobbywingdirect.com/products/ubec-10a", at: maker}
+  docs: "https://www.hobbywingdirect.com/products/ubec-10a"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: Gives 6.0, 7.4 or 8.4 V and never 5 V, so it is not for a Pi
+
+- id: pololu-d24v22f12
+  maker: pololu
+  model: D24V22F12 (2855)
+  kind: converter
+  does: The small 12 V supply on the control board of the JPL rover
+  specs: {voltage_v: "up to 36", output_v: 12, rated_current_a: 2.2, size_mm: "17.8 x 17.8 x 8"}
+  interfaces: []
+  price: {usd: 27.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/2855", at: maker}
+  docs: "https://www.pololu.com/product/2855"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: Its input must stay above 12 V by a margin that grows with the load. Pololu rations its stock and takes back orders
+
+- id: pololu-d36v50f12
+  maker: pololu
+  model: D36V50F12 (4095)
+  kind: converter
+  does: Steps a lithium-ion pack of 5 to 10 cells down to 12 V for Dynamixel or Feetech servos
+  specs: {voltage_v: "13.3-50", output_v: 12, rated_current_a: 4.5, size_mm: "25.4 x 25.4 x 9.5"}
+  interfaces: []
+  price: {usd: 44.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/4095", at: maker}
+  docs: "https://www.pololu.com/product/4095"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: 2.3 to 6.5 A, by the input voltage. ToddlerBot uses two. Pololu rations its stock and takes back orders
+
+- id: mini-box-dcdc-usb
+  maker: mini-box
+  model: DCDC-USB
+  kind: converter
+  does: "Steps up and down: a steady 12 V or 19 V for a small PC from any pack of 2 to 8 cells"
+  specs: {voltage_v: "6-34", output_v: "5-24", rated_current_a: 10}
+  interfaces: [usb]
+  price: {usd: 69, as_of: 2026-12-24, url: "https://www.mini-box.com/DCDC-USB", at: maker}
+  docs: "https://www.mini-box.com/DCDC-USB"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: 100 W at most, so about 5 A at 19 V (computed). Set by jumpers, or over USB in steps of 0.25 V; 19 V needs USB
+
+- id: mini-box-dcdc-usb-200
+  maker: mini-box
+  model: DCDC-USB-200
+  kind: converter
+  does: The stronger one, for a mini PC with a 90 to 120 W brick
+  specs: {voltage_v: "6-34", output_v: "5-24", rated_current_a: 15, size_mm: "160 x 45 x 23"}
+  interfaces: [usb]
+  price: {usd: 89, as_of: 2026-12-24, url: "https://www.mini-box.com/DCDC-USB-200", at: maker}
+  docs: "https://www.mini-box.com/DCDC-USB-200"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: 160 W at most, so about 8 A at 19 V (computed). Set like the DCDC-USB
+
+- id: powerstream-2419-5
+  maker: powerstream
+  model: PST-DC/2419-5
+  kind: converter
+  does: A closed box that makes 19 V from a 24 V battery
+  specs: {voltage_v: "18-30", output_v: 19, rated_current_a: 5, mass_g: 1500, size_mm: "300 x 88 x 42"}
+  interfaces: []
+  price: {usd: 159.25, as_of: 2026-12-24, url: "https://www.powerstream.com/dc24-19.htm", at: maker}
+  docs: "https://www.powerstream.com/dc24-19.htm"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: Cuts off when the input is too low or too high
+
+- id: pololu-u3v70a
+  maker: pololu
+  model: U3V70A (2890)
+  kind: converter
+  does: Lifts 1 to 4 lithium cells to a voltage that you set with a screw
+  specs: {voltage_v: "2.9-20", output_v: "4.5-20", size_mm: "40.6 x 15.2 x 5.5", mass_g: 3.9}
+  interfaces: []
+  price: {usd: 29.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/2890", at: maker}
+  docs: "https://www.pololu.com/product/2890"
+  checked: 2026-12-24
+  page: voltage-converter
+  note: "It only steps up: the input must stay below the output. It takes 6 to 7 A from the pack for long, and the output has less. Pololu rations its stock and takes back orders"
+
+# ---- fuses, their holders and boxes that share the power ----
+
+- id: littelfuse-0287015
+  maker: littelfuse
+  model: ATOF 15 A (0287015.PXCN)
+  kind: fuse
+  does: The blade fuse of every car, for one branch of the robot
+  specs: {max_voltage_v: 32, rated_current_a: 15}
+  interfaces: [ato-blade]
+  price: {usd: 0.45, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/littelfuse-inc/0287015-PXCN/2519816", at: distributor}
+  docs: "https://www.digikey.com/en/products/detail/littelfuse-inc/0287015-PXCN/2519816"
+  figures_from: seller
+  checked: 2026-12-24
+  page: fuse
+  note: The same series goes from 2 to 30 A and more
+
+- id: littelfuse-fhac0002zxj
+  maker: littelfuse
+  model: FHAC0002ZXJ
+  kind: fuse
+  does: A holder with a cap for one blade fuse, spliced into the battery lead
+  specs: {max_voltage_v: 32, rated_current_a: 30}
+  interfaces: [ato-blade]
+  price: {usd: 12.58, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/littelfuse-commercial-vehicle-products/FHAC0002ZXJ/2004063", at: distributor}
+  docs: "https://www.digikey.com/en/products/detail/littelfuse-commercial-vehicle-products/FHAC0002ZXJ/2004063"
+  figures_from: seller
+  checked: 2026-12-24
+  page: fuse
+
+- id: blue-sea-5025
+  maker: blue-sea
+  model: ST Blade fuse block (5025)
+  kind: fuse
+  does: Six fused branches with a common minus and a cover, for a 12 V or 24 V robot
+  specs: {max_voltage_v: 32, rated_current_a: 100, channels: 6, mass_g: 250}
+  interfaces: [ato-blade, screw-terminal]
+  price: {usd: 59.99, as_of: 2026-12-24, url: "https://www.tackledirect.com/blue-sea-5025-st-blade-fuse-block-6-circuits.html", at: distributor}
+  docs: "https://www.bluesea.com/products/5025/ST_Blade_ATO_Fuse_Block_-_6_Circuits"
+  checked: 2026-12-24
+  page: fuse
+  note: 100 A for the block and 30 A for each branch. The fuses are not in the box
+
+- id: powerwerx-pd-5f
+  maker: powerwerx
+  model: PD-5F
+  kind: fuse
+  does: "One fused input and four fused outputs with Powerpole plugs: nothing to screw"
+  specs: {rated_current_a: 40, channels: 4, size_mm: "94 x 60 x 33"}
+  interfaces: [powerpole, ato-blade]
+  price: {usd: 49.99, as_of: 2026-12-24, url: "https://powerwerx.com/pd-5f-powerpole-fused-distribution-block", at: maker}
+  docs: "https://powerwerx.com/pd-5f-powerpole-fused-distribution-block"
+  checked: 2026-12-24
+  page: fuse
+  note: "Comes with fuses: 40 A at the input, 25, 10, 5 and 1 A at the outputs"
+
+- id: blue-sea-5178
+  maker: blue-sea
+  model: MRBF terminal fuse 60 A (5178)
+  kind: fuse
+  does: A main fuse that can break the short circuit of a large battery
+  specs: {max_voltage_v: 58, rated_current_a: 60, mass_g: 30}
+  interfaces: [m8-stud]
+  price: {usd: 19.15, as_of: 2026-12-24, url: "https://www.zoro.com/blue-sea-systems-blue-sea-60a-fuse-terminal-5178/i/G210919762/", at: distributor}
+  docs: "https://www.bluesea.com/products/5178/MRBF_Terminal_Fuse_-_60A"
+  checked: 2026-12-24
+  page: fuse
+  note: Breaks 10,000 A at 14 V, 5,000 A at 32 V and 2,000 A at 58 V. The series goes from 30 to 300 A. Needs a holder such as the 5191
+
+- id: blue-sea-5191
+  maker: blue-sea
+  model: MRBF terminal fuse block (5191)
+  kind: fuse
+  does: Holds that main fuse right on the pole of the battery
+  specs: {max_voltage_v: 58, rated_current_a: 300, mass_g: 70}
+  interfaces: [m8-stud]
+  price: {usd: 32.99, as_of: 2026-12-24, url: "https://marineengineparts.com/blue-sea-systems-5191-mrbf-terminal-fuse-block-30-to-300a/", at: distributor}
+  docs: "https://www.bluesea.com/products/5191"
+  checked: 2026-12-24
+  page: fuse
+  note: The fuse is not in the box. Sits on a 3/8 inch stud
+
+# ---- emergency stops: the buttons, then what they switch ----
+
+- id: automationdirect-gcx3131
+  maker: automationdirect
+  model: GCX3131
+  kind: emergency-stop
+  does: A red 40 mm mushroom button that locks when pressed and turns to let go
+  specs: {}
+  interfaces: [screw-terminal]
+  price: {usd: 12, as_of: 2026-12-24, url: "https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/emergency_stop_pushbuttons/gcx3131", at: maker}
+  docs: "https://cdn.automationdirect.com/static/specs/cutsheet/gcx3131_cutsheet.pdf"
+  checked: 2026-12-24
+  page: emergency-stop
+  note: One normally closed contact, 22 mm hole, IP65. More contact blocks can be added
+
+- id: schneider-xb4bs8442
+  maker: schneider
+  model: Harmony XB4BS8442
+  kind: emergency-stop
+  does: The metal button of a large maker, for a robot that others will use
+  specs: {max_voltage_v: 125, rated_current_a: 0.55}
+  interfaces: [screw-terminal]
+  price: {usd: 91.51, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/schneider-electric/XB4BS8442/17177727", at: distributor}
+  docs: "https://www.digikey.com/en/products/detail/schneider-electric/XB4BS8442/17177727"
+  figures_from: seller
+  checked: 2026-12-24
+  page: emergency-stop
+  note: One normally closed contact, 22 mm hole, IP66 and more. 0.55 A is at 125 V DC
+
+- id: albright-sw80
+  maker: albright
+  model: SW80
+  kind: emergency-stop
+  does: "A contactor for direct current: the button holds its coil, it cuts the motors"
+  specs: {max_voltage_v: 48, rated_current_a: 100}
+  interfaces: [m8-stud]
+  price:
+  docs: "https://www.albrightinternational.com/products/sw80/"
+  checked: 2026-12-24
+  page: emergency-stop
+  note: Breaks 600 A at 48 V. The coil is ordered for 6 to 240 V. The version with blowouts goes to 96 V. In USD only copies by others were found
+
+- id: te-connectivity-v23134-j1053-d642
+  maker: te-connectivity
+  model: V23134-J1053-D642 (1-1393304-1)
+  kind: emergency-stop
+  does: A truck relay with a 24 V coil, for the motors of a small 24 V robot
+  specs: {max_voltage_v: 24, rated_current_a: 70}
+  interfaces: [faston]
+  price: {usd: 12.09, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/te-connectivity-potter-brumfield-relays/1-1393304-1/5338685", at: distributor}
+  docs: "https://www.digikey.com/en/products/detail/te-connectivity-potter-brumfield-relays/1-1393304-1/5338685"
+  figures_from: seller
+  checked: 2026-12-24
+  page: emergency-stop
+  note: 24 V is the nominal voltage of its contact. The coil takes 1.8 W and closes at 14.4 V
+
+# ---- plugs and wire ----
+
+- id: gobilda-xt30-pack
+  maker: gobilda
+  model: XT30 connectors, 5 pairs (3803-0102-0005)
+  kind: connector-wire
+  does: "The small plug of light robots: cannot be put in the wrong way round"
+  specs: {rated_current_a: 30, peak_current_a: 65}
+  interfaces: [xt30]
+  price: {usd: 4.99, as_of: 2026-12-24, url: "https://www.gobilda.com/xt30-connector-pack-fh-mc-x-5-mh-fc-x-5/", at: maker}
+  docs: "https://www.gobilda.com/xt30-connector-pack-fh-mc-x-5-mh-fc-x-5/"
+  checked: 2026-12-24
+  page: power-connector
+  note: The shop's figures. Its solder cups take wire up to 16 AWG, which carries less than 30 A
+
+- id: amass-xt60
+  maker: amass
+  model: XT60
+  kind: connector-wire
+  does: The usual plug of a robot battery up to about 35 A
+  specs: {max_voltage_v: 80, rated_current_a: 35}
+  interfaces: [xt60]
+  price: {usd: 2.5, as_of: 2026-12-24, url: "https://www.sparkfun.com/xt60-connectors-male-female-pair.html", at: distributor}
+  docs: "https://www.china-amass.net/uploads/57.XT60-F-SPEC-2025V0.pdf"
+  checked: 2026-12-24
+  page: power-connector
+  note: 35 A with 12 AWG wire. Its maker counts 100 matings. The price is for one pair
+
+- id: anderson-pp45
+  maker: anderson
+  model: Powerpole PP45, 10 sets
+  kind: connector-wire
+  does: Two halves of the same shape that crimp on and are pulled apart by hand
+  specs: {rated_current_a: 45}
+  interfaces: [powerpole]
+  price: {usd: 19.99, as_of: 2026-12-24, url: "https://powerwerx.com/anderson-powerpole-connectors-45amp-unassembled", at: distributor}
+  docs: "https://powerwerx.com/anderson-powerpole-connectors-45amp-unassembled"
+  figures_from: seller
+  checked: 2026-12-24
+  page: power-connector
+  note: For 10 AWG wire. 10 sets make 5 pairs. The 15 A and 30 A contacts fit the same housing
+
+- id: gobilda-12awg-silicone-wire
+  maker: gobilda
+  model: 12AWG silicone wire, 3 m
+  kind: connector-wire
+  does: Soft wire for the battery and motor leads
+  specs: {}
+  interfaces: []
+  price: {usd: 18.99, as_of: 2026-12-24, url: "https://www.gobilda.com/12awg-premium-silicone-jacket-wire-3m-length/", at: maker}
+  docs: "https://www.gobilda.com/12awg-premium-silicone-jacket-wire-3m-length/"
+  checked: 2026-12-24
+  page: power-connector
+  note: Its maker names no highest current

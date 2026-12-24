@@ -46,7 +46,8 @@ from 300 Wh (computed).
 | Power station | computers in a lab robot | easy; its 230 V output wastes energy; motors that brake confuse it |
 | Lead-acid | ballast that also gives power | [TidyBot++](../robots/tidybot.md) uses one so |
 
-Always with a **BMS**, the board that watches every cell and switches off in time. Its rating in amps must be above your peak.
+**Which one to buy:** [Batteries](../components/power/battery.md), with the rules for charging, storing and flying. Always with a
+**[BMS](../components/power/bms.md)**, the board that watches every cell and switches off in time. Its rating in amps must be above your peak.
 
 **Charge LiFePO4 above +5 °C only** [1]. A battery from a cold car goes indoors first.
 
@@ -81,6 +82,7 @@ the battery has room for step 7.
 - **One main fuse right at the battery's plus pole.** Everything before it can burn.
 - **One fuse for each branch:** left arm, right arm, base, lift, computer. A blown one tells you where the fault is.
 - **Size:** about 1.25 times the branch's normal current, and never more than its wire can carry. A bigger fuse is not a repair.
+- **Which fuse and which box:** [Fuses and fuse boxes](../components/power/fuse.md).
 - **Read the voltage printed on it.** It must be above your full battery, for DC. Glass fuses for the mains are no good for a battery.
 
 ## 5. Wires
@@ -98,9 +100,11 @@ the battery has room for step 7.
 | 4 AWG, 21.1 mm² | 135 A | 0.03 V |
 
 The last column is computed. **Use half of the first figure** in a bundle, in a cable chain or inside a closed body. Take silicone wire where
-it bends, and crimp the lugs: solder breaks where a wire moves.
+it bends, and crimp the lugs: solder breaks where a wire moves. The plugs: [Power plugs and wire](../components/power/power-connector.md).
 
 ## 6. One converter for each kind of load
+
+Which one, and when it must step up as well as down: [Voltage converters](../components/power/voltage-converter.md).
 
 - **Computer:** its own converter from the battery, never from the servos' supply.
 - **Servos:** their own converter or battery. One team watched a shared supply fall from 12.2 V to 0.3 V when an arm and the head moved
@@ -126,7 +130,7 @@ A big red button, within reach, that needs **no software** to work. Machine safe
 
 Stopping and leaving the power on (category 2) is no emergency stop [3].
 
-**How to build it:**
+**How to build it,** with the parts from [Emergency stop parts](../components/power/emergency-stop.md):
 
 1. **Wire the button on its normally closed contact,** so that a press, a broken wire and a loose plug all stop the robot.
 2. **Let it hold a contactor closed** that carries the motors' current. The button itself carries only the coil. An Albright SW80 carries 100 A

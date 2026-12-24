@@ -40,7 +40,7 @@ it publishes its measurements and failures: worth reading before you put an arm 
 | Arm, gripper | SO-101 with five 12 V ST3215 servos; NormaCore parallel gripper widened to 90 mm; 768 g together, weighed by the maker | [2][9] |
 | Mass | About 4.2 kg for the September prototype (maker's figure); the current build has not been weighed | [12] |
 | Sensors | RPLIDAR C1; RealSense D455 or Orbbec Gemini 2 in the nose; USB camera in the hand; motor encoders | [2] |
-| Battery | 3S4P Li-ion with BMS and a 15 A fuse. The maker's own pack: 20 Ah and 219 Wh from the cell ratings, 910 g weighed | [2][10] |
+| Battery | 3S4P Li-ion with [BMS](../components/power/bms.md) and a 15 A [fuse](../components/power/fuse.md). The maker's own pack: 20 Ah and 219 Wh from the cell ratings, 910 g weighed | [2][10] |
 | Runtime | Not measured; 1.5 to 2 h is a planning estimate | [10] |
 
 ## How it works

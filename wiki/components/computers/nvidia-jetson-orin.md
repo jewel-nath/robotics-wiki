@@ -49,7 +49,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 - **Turn networks into TensorRT** before you judge the speed: [TensorRT](../../robot-learning/frameworks/tensorrt.md) and
   [jetson-containers](../../software/ros2/jetson-containers.md).
 - **From a robot battery:** Seeed's reComputer Robotics J4012 takes a robot battery directly and has two network ports [3]. The Super J4012 is a box with the same module [2]. A bare kit wants its
-  own converter.
+  own [converter](../power/voltage-converter.md).
 
 ## Traps
 

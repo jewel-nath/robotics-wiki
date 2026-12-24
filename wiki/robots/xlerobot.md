@@ -53,7 +53,7 @@ Driving forward, the omni base gains 1/cos 30°.
 | Weight | about 12 kg (maker's claim) | 0.3 | [3][5] |
 | Work area | 0.5 to 1.25 m above the floor, 0.36 m beyond the cart's edge (maker) | 0.3 | [3] |
 | Cart | 349 x 451 x 772 mm, steel; carries 18.1 kg in all, 5.9 kg a shelf (IKEA) | all | [14] |
-| Power station | Anker SOLIX C300 DC: 288 Wh, 300 W, 2.80 kg (Anker) | 0.3, 0.4 servo | [4][15] |
+| Power station | [Anker SOLIX C300 DC](../components/power/battery.md): 288 Wh, 300 W, 2.80 kg (Anker) | 0.3, 0.4 servo | [4][15] |
 | Runtime | 8 h of hard use; 10 h or 12 h of normal use, the page gives both (claims) | 0.3 | [3] |
 | Computer | a laptop or PC does the work; a Raspberry Pi 5 is an optional WiFi relay | all | [3] |
 

@@ -37,7 +37,7 @@ It gives you a walking humanoid with a trained RL policy and a full sim-to-real 
 | Actuators | 19x Dynamixel XL330-M288-T, 0.52 N·m stall at 5 V, 18 g each (ROBOTIS figures) | 2, 11 |
 | Mass | Not published. The link masses in the repo's MJCF model sum to about 0.82 kg; this is a CAD figure, not a weighed robot | 8 |
 | Compute | Raspberry Pi Zero 2 W | 1 |
-| Power | 2x 18650 Li-ion cells in series (2S, 8.4 V full) with a BMS, charged over USB-C | 2, 4 |
+| Power | 2x 18650 Li-ion cells in series (2S, 8.4 V full) with a [BMS](../components/power/bms.md), charged over USB-C | 2, 4 |
 | Control loop | 50 Hz | 6 |
 | Bus | Dynamixel Protocol 2.0 at 1 Mbps | 4 |
 | Runtime, speed | Not published | — |

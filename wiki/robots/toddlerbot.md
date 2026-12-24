@@ -63,7 +63,7 @@ minutes of printing and 14 minutes of assembly in their test [3].
 A custom board (TTLPowerBoardV8) combines power distribution and servo communication. It gives the
 Jetson eight USB channels to the servo chains and removes the need for a U2D2 adapter [2, 8]. You
 order it assembled from JLCPCB with the Gerber, BOM and placement files in the docs [8]. Two Pololu
-12 V step-down regulators, XT30 connectors and a rocker switch complete the power path [6]. The
+[12 V step-down regulators](../components/power/voltage-converter.md), XT30 connectors and a rocker switch complete the power path [6]. The
 servos keep their stock firmware. Since 2.0, a C++ driver with Python bindings runs the Dynamixel
 loop at 200 Hz [2].
 

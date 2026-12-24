@@ -44,7 +44,7 @@ Two models are sold: Burger (small tower) and Waffle Pi (wide flat base). The fr
 | Mass (with computer, battery, sensors) | Burger 1 kg; Waffle Pi 1.8 kg | 2 |
 | Runtime | Burger about 2.5 h; Waffle Pi about 2 h; charging about 2.5 h (maker's estimate) | 2 |
 | Obstacles | Climbs thresholds of 10 mm or less | 2 |
-| Battery | LiPo 11.1 V, 1800 mAh (19.98 Wh) | 2 |
+| Battery | [LiPo](../components/power/battery.md) 11.1 V, 1800 mAh (19.98 Wh) | 2 |
 | Wheel servos | Burger XL430-W250; Waffle Pi XM430-W210 | 2 |
 | Controller | OpenCR1.0: 32-bit Cortex-M7 at 216 MHz, 3-axis gyro and accelerometer, 3 TTL and 3 RS485 DYNAMIXEL ports | 2 |
 | Computer | Raspberry Pi 4 (standard since September 2021) | 2 |

@@ -40,7 +40,7 @@ API drives both simulation and the real robot; the catch is that its actuators a
 | Top ground speed | Not measured; the wheel limit is chosen to keep it near 20 km/h | 7 |
 | Wheels | RC 1:8 rubber tyres, 112 mm outer diameter by default, 17 mm hex drive | 3 |
 | Compute | Raspberry Pi 4 Model B with mjbots pi3hat and power dist board | 3 |
-| Battery | RYOBI 18 V compatible power-tool battery | 3 |
+| Battery | RYOBI 18 V compatible [power-tool battery](../components/power/battery.md) | 3 |
 | Mass | Not published. The URDF sums to about 5.3 kg, without screws and cables | 12, 7 |
 | Print time | 60+ hours (maker's claim) | 13 |
 

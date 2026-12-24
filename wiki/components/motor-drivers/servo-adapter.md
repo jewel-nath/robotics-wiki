@@ -72,7 +72,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 - **The barrel plug fits and is the wrong one.** Waveshare's jack is 5.5 x 2.1 mm, the plug of a Jetson Orin Nano kit 5.5 x 2.5 mm [10].
 - **Do not mix ST and SC servos** on one board, says Waveshare [11].
 - **OpenRB-150:** all servo plugs together give 3 A, and the USB port only 0.5 A [4]. Its pins bear 3.3 V, no more.
-- **No emergency stop.** An adapter only passes power on. Put the switch in front of it:
+- **No emergency stop.** An adapter only passes power on. Put the [switch](../power/emergency-stop.md) in front of it:
   [Size the power and the emergency stop](../../guides/size-the-power-and-the-emergency-stop.md).
 
 ## Alternatives

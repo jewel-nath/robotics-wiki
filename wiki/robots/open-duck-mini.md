@@ -38,7 +38,7 @@ For a builder it is the cheapest complete open pipeline we know for a walking RL
 | Antenna servos | 2 × 9 g hobby servos | 2 |
 | Compute | Raspberry Pi Zero 2W | 1, 2 |
 | Sensors | BNO055 IMU, four SS-10 foot contact switches | 2, 5 |
-| Battery | Two 18650 cells (2S) with a BMS, USB-C charging, 5 V regulator for the Pi | 2 |
+| Battery | Two 18650 cells (2S) with a [BMS](../components/power/bms.md), USB-C charging, 5 V regulator for the Pi | 2 |
 | Mass | Not published. The training model (MJCF) sums to about 2.1 kg, with part masses taken from the slicer | 7, 9 |
 | Speed, runtime | Not published | — |
 | BOM cost | EUR 398.10 (main list), EUR 432.34 with the expression package | 2 |

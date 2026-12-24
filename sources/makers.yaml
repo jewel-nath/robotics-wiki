@@ -16,6 +16,34 @@ adafruit:
   country:
   last_checked: 2026-12-24
 
+albright:
+  name: Albright International
+  website: "https://www.albrightinternational.com/"
+  shop:
+  country:
+  last_checked: 2026-12-24
+
+amass:
+  name: Amass
+  website: "https://www.china-amass.net/"
+  shop:
+  country: China
+  last_checked: 2026-12-24
+
+anderson:
+  name: Anderson Power
+  website:
+  shop:
+  country:
+  last_checked:
+
+anker:
+  name: Anker
+  website: "https://www.anker.com/"
+  shop: "https://www.ankersolix.com/"
+  country:
+  last_checked: 2026-12-24
+
 arducam:
   name: Arducam
   website: "https://www.arducam.com/"
@@ -37,10 +65,31 @@ asus:
   country:
   last_checked: 2026-12-24
 
+automationdirect:
+  name: AutomationDirect
+  website: "https://www.automationdirect.com/"
+  shop: "https://www.automationdirect.com/"
+  country:
+  last_checked: 2026-12-24
+
 beelink:
   name: Beelink
   website: "https://www.bee-link.com/"
   shop: "https://www.bee-link.com/"
+  country:
+  last_checked: 2026-12-24
+
+bioenno:
+  name: Bioenno Power
+  website: "https://www.bioennopower.com/"
+  shop: "https://www.bioennopower.com/"
+  country: United States
+  last_checked: 2026-12-24
+
+blue-sea:
+  name: Blue Sea Systems
+  website: "https://www.bluesea.com/"
+  shop:
   country:
   last_checked: 2026-12-24
 
@@ -50,6 +99,13 @@ ceva:
   shop:
   country: United States  # en.wikipedia.org/wiki/Ceva_(semiconductor_company), 2026-12-24
   last_checked:  # the site could not be opened on 2026-12-24
+
+cuktech:
+  name: CUKTECH
+  website: "https://cuktech.com/"
+  shop:
+  country:
+  last_checked: 2026-12-24
 
 damiao:
   name: Damiao
@@ -77,6 +133,27 @@ feetech:
   website: "https://www.feetechrc.com/"
   shop:
   country: China
+  last_checked: 2026-12-24
+
+gens-ace:
+  name: Gens ace
+  website:
+  shop:
+  country:
+  last_checked:
+
+gobilda:
+  name: goBILDA
+  website: "https://www.gobilda.com/"
+  shop: "https://www.gobilda.com/"
+  country:
+  last_checked: 2026-12-24
+
+hobbywing:
+  name: Hobbywing
+  website: "https://www.hobbywing.com/"
+  shop: "https://www.hobbywingdirect.com/"
+  country:
   last_checked: 2026-12-24
 
 infineon:
@@ -107,11 +184,32 @@ ldrobot:
   country:
   last_checked:
 
+litime:
+  name: LiTime
+  website: "https://www.litime.com/"
+  shop: "https://www.litime.com/"
+  country:
+  last_checked: 2026-12-24
+
+littelfuse:
+  name: Littelfuse
+  website:
+  shop:
+  country:
+  last_checked:
+
 livox:
   name: Livox
   website: "https://www.livoxtech.com/"
   shop:
   country:
+  last_checked: 2026-12-24
+
+llt:
+  name: LLT Electronic
+  website: "https://www.lithiumbatterypcb.com/"
+  shop: "https://www.lithiumbatterypcb.com/"
+  country: China
   last_checked: 2026-12-24
 
 logitech:
@@ -135,6 +233,27 @@ makerspet:
   country: United States
   last_checked: 2026-12-24
 
+mini-box:
+  name: Mini-Box
+  website: "https://www.mini-box.com/"
+  shop: "https://www.mini-box.com/"
+  country:
+  last_checked: 2026-12-24
+
+molicel:
+  name: Molicel
+  website: "https://www.molicel.com/"
+  shop:
+  country: Taiwan
+  last_checked: 2026-12-24
+
+murata:
+  name: Murata
+  website:
+  shop:
+  country:
+  last_checked:
+
 nvidia:
   name: NVIDIA
   website: "https://www.nvidia.com/"
@@ -156,6 +275,13 @@ orbbec:
   country: China
   last_checked: 2026-12-24
 
+overkill-solar:
+  name: Overkill Solar
+  website: "https://overkillsolar.com/"
+  shop: "https://overkillsolar.com/"
+  country: United States
+  last_checked: 2026-12-24
+
 pjrc:
   name: PJRC
   website: "https://www.pjrc.com/"
@@ -169,6 +295,20 @@ pololu:
   shop: "https://www.pololu.com/"
   country:
   last_checked: 2026-12-23
+
+powerstream:
+  name: PowerStream
+  website: "https://www.powerstream.com/"
+  shop: "https://www.powerstream.com/"
+  country:
+  last_checked: 2026-12-24
+
+powerwerx:
+  name: Powerwerx
+  website: "https://powerwerx.com/"
+  shop: "https://powerwerx.com/"
+  country:
+  last_checked: 2026-12-24
 
 raspberry-pi:
   name: Raspberry Pi
@@ -198,6 +338,20 @@ robotis:
   country: South Korea
   last_checked: 2026-12-24
 
+ryobi:
+  name: RYOBI
+  website: "https://www.ryobitools.com/"
+  shop: "https://www.ryobitools.com/"
+  country:
+  last_checked: 2026-12-24
+
+schneider:
+  name: Schneider Electric
+  website:
+  shop:
+  country:
+  last_checked:
+
 seeed-studio:
   name: Seeed Studio
   website: "https://www.seeedstudio.com/"
@@ -225,6 +379,20 @@ stmicroelectronics:
   shop:
   country: Switzerland  # en.wikipedia.org/wiki/STMicroelectronics, 2026-12-24
   last_checked:  # the site did not answer on 2026-12-24
+
+talentcell:
+  name: TalentCell
+  website: "https://talentcell.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-24
+
+te-connectivity:
+  name: TE Connectivity
+  website: "https://www.te.com/"
+  shop:
+  country:
+  last_checked: 2026-12-24
 
 texas-instruments:
   name: Texas Instruments

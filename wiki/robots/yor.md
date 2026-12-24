@@ -93,7 +93,7 @@ controllers to set up.
 
 - **Frame:** the guide gives no bolt torques and no overall size. Test all four swerve modules before you
   close the frame: taking one out later is "difficult and time-consuming" [3].
-- **Power:** the e-stop is on its normally closed contact and cuts the main rail. The swerve controllers
+- **Power:** the [e-stop](../components/power/emergency-stop.md) is on its normally closed contact and cuts the main rail. The swerve controllers
   get eight 10 A fuses, the Orin and the gripper adapter two 5 A fuses [3].
 - **Motor controllers:** drive motors take CAN IDs 1 to 4, steering motors 5 to 8. Set each up over USB-C
   with REV's tool, on firmware 25.X.X, with two 120 Ω terminators on the bus [3].

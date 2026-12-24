@@ -65,7 +65,7 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 ## Using it
 
 - **System:** Ubuntu 24.04 for ROS 2 Jazzy without tricks. Raspberry Pi OS needs [Docker](../../software/ros2/docker.md) for ROS 2.
-- **Power from a battery:** a converter that holds 5.1 V at 5 A. Most do not tell the Pi that they can give 5 A, and then it cuts its USB
+- **Power from a battery:** a [converter](../power/voltage-converter.md) that holds 5.1 V at 5 A. Most do not tell the Pi that they can give 5 A, and then it cuts its USB
   ports to 0.6 A. Set `usb_max_current_enable=1` in its boot file when you are sure of the converter.
 - **Cooling:** fit the fan. Inside a closed body it slows down without one.
 - **Camera:** [Raspberry Pi cameras](../sensors/raspberry-pi-camera.md) on the flat cable, or [USB cameras](../sensors/usb-camera.md).

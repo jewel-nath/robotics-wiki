@@ -63,7 +63,7 @@ The Onshape model shows where each part goes; it omits many screws to stay light
 The control board is two stacked PCBs, version 2.0.3: a motor board with a brain board mounted on
 top. The motor board takes battery power through XT30 connectors and a fuse [3]. Together the boards
 carry three RoboClaw 2x7A motor controllers (two drive motors each), a PCA9685 PWM driver for the four
-steering servos, an INA260 power monitor, Pololu 5 V and 12 V regulators, LM358 buffers for the
+steering servos, an INA260 power monitor, Pololu [5 V and 12 V regulators](../components/power/voltage-converter.md), LM358 buffers for the
 encoder signals and an LED bar display; the Raspberry Pi connects by ribbon cable [2][3]. The parts
 are through-hole and soldered by hand. The KiCad project, schematic PDF, Gerbers and BOM files are in
 the repository [3].

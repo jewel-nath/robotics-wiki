@@ -20,7 +20,7 @@
 - {ask: raspberry pi, pages: [wiki/components/computers/raspberry-pi.md]}
 - {ask: jetson, pages: [wiki/components/computers/nvidia-jetson-orin.md]}
 - {ask: gripper, pages: ["wiki/robots/README.md?type=hand-gripper"]}
-- {ask: battery, pages: [wiki/guides/size-the-power-and-the-emergency-stop.md]}
+- {ask: battery, pages: [wiki/components/power/battery.md, "wiki/components/power/README.md?kind=battery", wiki/guides/size-the-power-and-the-emergency-stop.md]}
 - {ask: slam, pages: [wiki/guides/choose-a-slam-system.md]}
 - {ask: mujoco, pages: [wiki/software/simulation/mujoco.md]}
 - {ask: drone, pages: ["wiki/robots/README.md?type=drone"]}

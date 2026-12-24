@@ -18,12 +18,12 @@ talks to servos, cameras and lidar on board, while a PC with a graphics card doe
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Memory (GB) | Cores | Clock (MHz) | Supply (V) | Bus or plug | Price | Read |
-|---|---|---|---|---|---|---|---|
-| Raspberry Pi 5, 4 GB | 4 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$110](https://www.pishop.us/product/raspberry-pi-5-4gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) |
-| Raspberry Pi 5, 8 GB | 8 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$175](https://www.pishop.us/product/raspberry-pi-5-8gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) |
-| Raspberry Pi 5, 16 GB | 16 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$385](https://www.pishop.us/product/raspberry-pi-5-16gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) |
-| Raspberry Pi Zero 2 W | — | — | — | — | Wi-Fi | [$17.25](https://www.pishop.us/product/raspberry-pi-zero-2-w/), 2026-12-23 | [2026-12-23](https://www.pishop.us/product/raspberry-pi-zero-2-w/) |
+| Model | Memory (GB) | Cores | Clock (MHz) | Supply (V) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|
+| Raspberry Pi 5, 4 GB | 4 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$110](https://www.pishop.us/product/raspberry-pi-5-4gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
+| Raspberry Pi 5, 8 GB | 8 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$175](https://www.pishop.us/product/raspberry-pi-5-8gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
+| Raspberry Pi 5, 16 GB | 16 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$385](https://www.pishop.us/product/raspberry-pi-5-16gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
+| Raspberry Pi Zero 2 W | — | — | — | — | Wi-Fi | [$17.25](https://www.pishop.us/product/raspberry-pi-zero-2-w/), 2026-12-23 | [2026-12-23](https://www.pishop.us/product/raspberry-pi-zero-2-w/) | Out of stock at this shop on 2026-12-24 |
 <!-- models:end -->
 
 ## Specs

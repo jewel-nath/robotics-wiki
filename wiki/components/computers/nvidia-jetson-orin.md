@@ -18,14 +18,14 @@ itself. If a cable or good WiFi to a PC will do, a PC with a graphics card is st
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Maker | Memory (GB) | AI speed (TOPS) | Cores | Power (W) | Supply (V) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Jetson Orin Nano Super kit | NVIDIA | 8 | 67 | 6 | 7-25 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$399](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | This price holds since the rise of 22 July 2026; older parts lists give a much lower one |
-| Jetson Orin NX 16 GB module | NVIDIA | 16 | 157 | 8 | 10-40 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$999](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | — |
-| reComputer Super J4012 | Seeed Studio | 16 | — | — | — | — | — | [$1,449](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html), 2026-12-23 | [2026-12-23](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html) | — |
-| reComputer Robotics J4012 | Seeed Studio | 16 | — | — | — | 19-54 | ethernet | [$1,599](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html), 2026-12-23 | [2026-12-23](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | Two network ports |
-| Jetson AGX Orin 64 GB kit | NVIDIA | 64 | 275 | 12 | 15-60 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$3,499](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | — |
-| Jetson AGX Thor kit | NVIDIA | 128 | — | 14 | 40-130 | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$5,499](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/) | NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins |
+| Model | Maker | Memory (GB) | AI speed (TOPS) | Cores | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Jetson Orin Nano Super kit | NVIDIA | 8 | 67 | 6 | 7-25 | — | — | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$399](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | This price holds since the rise of 22 July 2026; older parts lists give a much lower one |
+| Jetson Orin NX 16 GB module | NVIDIA | 16 | 157 | 8 | 10-40 | — | — | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$999](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | — |
+| reComputer Super J4012 | Seeed Studio | 16 | — | — | — | 12-19 | 1,110 | 130 × 120 × 66 | USB, ethernet | [$1,449](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html), 2026-12-23 | [2026-12-23](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html) | — |
+| reComputer Robotics J4012 | Seeed Studio | 16 | — | — | — | 19-54 | — | — | ethernet | [$1,599](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html), 2026-12-23 | [2026-12-23](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html) | Two network ports |
+| Jetson AGX Orin 64 GB kit | NVIDIA | 64 | 275 | 12 | 15-60 | — | — | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$3,499](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | — |
+| Jetson AGX Thor kit | NVIDIA | 128 | — | 14 | 40-130 | — | — | — | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$5,499](https://developer.nvidia.com/embedded/faq), 2026-12-23 | [2026-12-23](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/) | NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins |
 <!-- models:end -->
 
 ## Which one

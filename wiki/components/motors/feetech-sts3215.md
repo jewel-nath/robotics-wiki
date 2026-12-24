@@ -29,9 +29,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **Servo adapter**
 
-| Model | Maker | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|
-| Serial bus servo driver board | Waveshare | TTL bus | [$10.60](https://github.com/TheRobotStudio/SO-ARM100), 2026-12-24, marketplace | [2026-12-24](https://github.com/TheRobotStudio/SO-ARM100), a user's figures | The price is the one in the SO-101's parts list |
+| Model | Maker | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|
+| Serial bus servo driver board | Waveshare | 9-12.6 | 42 × 33 | USB, UART, TTL bus | [$4.99](https://www.waveshare.com/bus-servo-adapter-a.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/bus-servo-adapter-a.htm) | Waveshare's name for it is Bus Servo Adapter (A). Its supply must match the servos |
 <!-- models:end -->
 
 ## Specs

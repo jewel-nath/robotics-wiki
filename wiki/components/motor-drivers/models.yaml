@@ -137,11 +137,10 @@
   model: Serial bus servo driver board
   kind: servo-adapter
   does: Links a PC or a microcontroller to a bus of Feetech servos
-  specs: {}
-  interfaces: [ttl-bus]
-  price: {usd: 10.6, as_of: 2026-12-24, url: "https://github.com/TheRobotStudio/SO-ARM100", at: marketplace}
-  docs: "https://github.com/TheRobotStudio/SO-ARM100"
-  figures_from: user
+  specs: {voltage_v: "9-12.6", size_mm: "42 x 33"}
+  interfaces: [usb, uart, ttl-bus]
+  price: {usd: 4.99, as_of: 2026-12-24, url: "https://www.waveshare.com/bus-servo-adapter-a.htm", at: maker}
+  docs: "https://www.waveshare.com/bus-servo-adapter-a.htm"
   checked: 2026-12-24
   page: feetech-sts3215
-  note: The price is the one in the SO-101's parts list
+  note: Waveshare's name for it is Bus Servo Adapter (A). Its supply must match the servos

@@ -246,8 +246,8 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | 2026-12-24, `f6b99af` |
 | 7 | **Components,** in the batches below | each folder has rows and at least one page | done 2026-12-25: batches 1, 2, 3 and 5, `570b28f`, `801726d`, `0b48c76`, `1346580`, `1f51d8b` |
 | 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | done 2026-12-25: 40 tools in 92 picks and all five sets, `4c5915a` and `ebefd41` |
-| 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | running: the 17 robots 2026-12-25, `7f11f2c` |
-| E | **Education, papers and what an AI agent needs:** the eight steps of [their own plan](robotics-wiki-education-and-papers.md), asked for by the owner on 2026-12-25. After step 9, before step 10 | its steps E1 to E8 are done | open |
+| 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | done 2026-12-25: 17 robots `7f11f2c`; 12 design programs, firmware and robot software `a88c8ad` |
+| E | **Education, papers and what an AI agent needs:** the eight steps of [their own plan](robotics-wiki-education-and-papers.md), asked for by the owner on 2026-12-25. After step 9, before step 10 | its steps E1 to E8 are done | running since 2026-12-25 |
 | 10 | **`docs/plan.md`,** 761 lines of history: a short roadmap and a list of decisions | a new helper reads it in two minutes | open |
 
 The website's new look can be built after step 2, because its filters need the fixed lists.
@@ -263,7 +263,7 @@ The website's new look can be built after step 2, because its filters need the f
 | 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | done 2026-12-25, `1346580` (sensors), `1f51d8b` (the rest) |
 | 6 | Lab tools: the first 40, then the rest | | done 2026-12-25: 40 tools in 92 picks and all five sets, `4c5915a` and `ebefd41` |
 | 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types | done 2026-12-25, `7f11f2c` |
-| 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page | open |
+| 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page | done 2026-12-25, `a88c8ad` |
 
 The wiki's rules hold for all of it: a source and a date for every number, a maker's claim marked as one, our own words, and nothing private.
 

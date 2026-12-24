@@ -290,7 +290,7 @@ One per research source in [sources/](../sources/), such as an awesome list.
 | `url` | upstream URL (the GitHub repo, not a mirror) |
 | `commit` | the commit read |
 | `read_on` | date |
-| `counts` | `{entries, pages, waiting, index_only, deferred, rejected}`: entries triaged; pages written; pages earned but not written yet; index rows; entries left to a later phase; rejected |
+| `counts` | `{entries, pages, waiting, index_only, deferred, rejected}`: entries triaged; pages written; pages earned but not written yet; index rows; entries left to a later phase; rejected. In a note since 2026-12-25 `pages` counts entries that a page or skill has already, and `waiting` those in [sources/candidates/](../sources/README.md#candidates) |
 
 ## Skills
 

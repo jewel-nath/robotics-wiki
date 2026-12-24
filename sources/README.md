@@ -10,6 +10,7 @@ sources/
 ├── makers.yaml            ← each company that makes components, once; fields in docs/frontmatter.md
 ├── README.md              ← this page; the summary below is generated
 ├── <source>.md            ← one triage note per research source (template: templates/source.md)
+├── candidates/            ← papers, courses and models that wait for a row or a page, and those refused
 ├── benchmarks/<id>/       ← a fixed test per adopted source, with results per version
 └── reports/<date>.md      ← output of each check
 ```
@@ -38,6 +39,21 @@ sources/
 | `notice` | For `distilled` and `copied` sources: who made it and what we took, for `NOTICE` |
 
 Commit ids are quoted (`commit: "0272906"`), so YAML never reads one as a number.
+
+## Candidates
+
+What a list gave us and nobody has written up yet waits in one plain file for each kind:
+
+| File | Waits for | A row or page goes to |
+|---|---|---|
+| [papers.yaml](candidates/papers.yaml) | papers whose idea a builder can use, by topic. It also says which robots of the wiki have a paper of their own | `wiki/papers/` |
+| [education.yaml](candidates/education.yaml) | courses, books, videos, tutorials and competitions, by stage | `wiki/education/` |
+| [robot-learning.yaml](candidates/robot-learning.yaml) | models, frameworks, datasets, benchmarks, ways to test a policy, and tools for robot models | `wiki/robot-learning/`, `wiki/software/` |
+
+- **Written:** delete the entry. **Not good enough after all:** move it to `refused` with the reason and the date.
+- **Before you read a list again,** look here and in the note of that list: what is refused stays out unless something changed.
+- **Every `why` is a hint** from an abstract, a README or a list, not a checked fact. Open the source before you write.
+- `tools/lint.py` checks the fields and words, and names an entry that stands there twice or has its row already.
 
 ## The AI toolbox
 
@@ -136,7 +152,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 ## Summary
 
 <!-- index:start -->
-### In use (37)
+### In use (43)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
@@ -154,9 +170,14 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [three-js](https://github.com/mrdoob/three.js) | tool | docs | copied | MIT | r188 | 2026-12-24 | Draws the robots of the website that a reader can turn and move, one file with only the parts it needs. |
 | [awesome-canbus](https://github.com/iDoka/awesome-canbus) | research-source | firmware | referenced | CC0-1.0 | — | 2026-11-26 | CAN bus tools, DBC tools, protocol libraries and USB-CAN, MCU, SBC and FPGA hardware, written for car reverse engineering; for robots its S… |
 | [awesome-embedded-software](https://github.com/iDoka/awesome-embedded-software) | research-source | firmware | referenced | CC0-1.0 | — | 2026-11-26 | Microcontroller firmware libraries - RTOSes, storage, protocols, DSP, crypto, GUI, USB and CAN stacks, bootloaders and compilers; it leaves… |
+| [ahundt-awesome-robotics](https://github.com/ahundt/awesome-robotics) | research-source | learning | referenced | CC-BY-4.0 | — | 2026-12-25 | Libraries and papers of about 2013 to 2020, looked at quickly and nearly all left out. |
+| [awesome-humanoid-robot-learning](https://github.com/YanjieZe/awesome-humanoid-robot-learning) | research-source | learning | referenced | MIT | — | 2026-12-25 | Papers on humanoids. |
 | [awesome-robot-learning](https://github.com/RayYoh/Awesome-Robot-Learning) | research-source | learning | referenced | MIT | — | 2026-11-18 | Robot learning resources, mainly for manipulation - surveys, policies, benchmarks and datasets. |
 | [awesome-robotics-datasets](https://github.com/mint-lab/awesome-robotics-datasets) | research-source | learning | referenced | none | — | 2026-11-18 | Robotics datasets, mostly navigation, driving and SLAM. |
 | [awesome-robotics-foundation-models](https://github.com/robotics-survey/Awesome-Robotics-Foundation-Models) | research-source | learning | referenced | MIT | — | 2026-11-18 | Papers on foundation models in robotics, the list behind the survey "Foundation Models in Robotics" (2023). |
+| [keon-awesome-physical-ai](https://github.com/keon/awesome-physical-ai) | research-source | learning | referenced | CC0-1.0 | — | 2026-12-25 | Papers on VLA models and world models, with their code. |
+| [natnew-awesome-physical-ai](https://github.com/natnew/awesome-physical-ai) | research-source | learning | referenced | MIT | — | 2026-12-25 | Simulators, data, tests, models, safety, courses and books for physical AI. |
+| [robotics-coursework](https://github.com/mithi/robotics-coursework) | research-source | learning | referenced | Unlicense | — | 2026-12-25 | Courses, videos, books and builders' sites, strong on motion, arms and driving. |
 | [awesome-robotics-manipulation](https://github.com/BaiShuanghao/Awesome-Robotics-Manipulation) | research-source | manip | referenced | MIT | — | 2026-11-18 | Robot manipulation papers with code and project links, grouped by method. |
 | [awesome-mobile-robotics](https://github.com/mathiasmantelli/awesome-mobile-robotics) | research-source | nav | referenced | none | — | 2026-11-18 | Mobile robotics courses, books, software, papers and datasets. |
 | [awesome-kicad](https://github.com/joanbono/awesome-kicad) | research-source | pcb | referenced | GPL-3.0 | — | 2026-11-26 | KiCad add-ons, libraries, tools and tutorials; also published as a third-party KiCad PCM repository. |
@@ -173,6 +194,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [awesome-social-robots](https://github.com/jcarolinares/awesome-social-robots) | research-source | robots | referenced | GPL-3.0 | — | 2026-11-17 | Open and closed social and companion robots, virtual pets, and learning material. |
 | [awesome-robotic-tooling](https://github.com/Ly0n/awesome-robotic-tooling) | research-source | ros2 | referenced | CC0-1.0 | — | 2026-11-18 | Development tooling for robotics in C++ and Python, with ROS, simulation, perception, autonomous driving and operations sections. |
 | [robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | skill | ros2 | distilled | Apache-2.0 | — | 2026-12-24 | The commit the old skills were adapted from was never recorded; this baseline is the upstream head at registration. |
+| [awesome-urdf](https://github.com/gbionics/awesome-urdf) | research-source | sim | referenced | CC0-1.0 | — | 2026-12-25 | Libraries and tools for URDF, and the tags that simulators add to it. |
 | [mujoco](https://github.com/google-deepmind/mujoco) | tool | sim | installed | Apache-2.0 | 4.0.1 | 2026-12-23 | The simulator behind skills/sim-mujoco. |
 | [mujoco-menagerie](https://github.com/google-deepmind/mujoco_menagerie) | research-source | sim | referenced | Apache-2.0 | — | 2026-11-26 | DeepMind's curated MJCF robot models (73 in its gallery). |
 | [awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | research-source | video | referenced | CC0-1.0 | — | 2026-11-19 | A catalogue of 526 agent video skills, regenerated every 8 hours by its maintainer's Agent Skills Hub, so partly self-promotion. |
@@ -302,9 +324,11 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 
 | Source | Read on | Entries | Pages | Waiting | Index only | Deferred | Rejected |
 |---|---|---|---|---|---|---|---|
+| [Awesome Robotics (ahundt)](ahundt-awesome-robotics.md) | 2026-12-25 | 120 | 11 | 1 | 0 | 0 | 108 |
 | [Awesome CAN Bus](awesome-canbus.md) | 2026-11-26 | 255 | 3 | 0 | 56 | 0 | 196 |
 | [awesome-claude-video-skills](awesome-claude-video-skills.md) | 2026-11-19 | 526 | 0 | 0 | 64 | 7 | 455 |
 | [Awesome Embedded Resources for Developers](awesome-embedded-software.md) | 2026-11-26 | 268 | 3 | 0 | 141 | 0 | 124 |
+| [Awesome Humanoid Robot Learning](awesome-humanoid-robot-learning.md) | 2026-12-25 | 174 | 4 | 18 | 0 | 0 | 152 |
 | [Awesome Kicad](awesome-kicad.md) | 2026-11-26 | 87 | 0 | 11 | 46 | 0 | 30 |
 | [Awesome Mobile Robotics](awesome-mobile-robotics.md) | 2026-11-18 | 533 | 23 | 0 | 441 | 0 | 69 |
 | [Awesome Robot Descriptions](awesome-robot-descriptions.md) | 2026-11-17 | 161 | 54 | 0 | 54 | 0 | 4 |
@@ -319,9 +343,13 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [Awesome Robotics](awesome-robotics.md) | 2026-11-18 | 147 | 7 | 0 | 107 | 0 | 33 |
 | [awesome-ros-mobile-robot](awesome-ros-mobile-robot.md) | 2026-11-17 | 191 | 30 | 4 | 128 | 0 | 29 |
 | [Awesome Social Robots](awesome-social-robots.md) | 2026-11-17 | 92 | 11 | 0 | 45 | 0 | 36 |
+| [Awesome URDF](awesome-urdf.md) | 2026-12-25 | 26 | 4 | 7 | 0 | 0 | 15 |
 | [Cool Code CAD](cool-code-cad.md) | 2026-11-26 | 205 | 0 | 4 | 86 | 0 | 115 |
 | [FreeCAD Addon Index](freecad-addons-index.md) | 2026-11-26 | 182 | 0 | 5 | 88 | 0 | 89 |
+| [Awesome Physical AI (keon)](keon-awesome-physical-ai.md) | 2026-12-25 | 465 | 30 | 43 | 0 | 0 | 392 |
 | [Official KiCad Addon Metadata Repository](kicad-pcm-index.md) | 2026-11-26 | 133 | 0 | 3 | 98 | 0 | 32 |
 | [A list of resources, projects and products useful for robot electronics](list-of-robot-electronics.md) | 2026-11-26 | 66 | 1 | 4 | 39 | 0 | 22 |
 | [MuJoCo Menagerie](mujoco-menagerie.md) | 2026-11-26 | 74 | 0 | 1 | 73 | 0 | 0 |
+| [Awesome Physical AI (natnew)](natnew-awesome-physical-ai.md) | 2026-12-25 | 407 | 94 | 83 | 0 | 0 | 230 |
+| [Robotics Coursework](robotics-coursework.md) | 2026-12-25 | 126 | 3 | 24 | 0 | 0 | 99 |
 <!-- index:end -->

@@ -274,6 +274,12 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **The lint checks `idea`:** one sentence with a limit on its length, and without words that say nothing, such as "novel", "state-of-the-art" or "framework for" |
 | 2026-12-25 | **The example on a concept's page is a test:** the page names the call of its calculator and the result, and a script runs it, so that page and calculator cannot drift apart |
 | 2026-12-25 | **Faults are rows too** (symptom, likely causes, the check for each, the page), and the guide "Find a fault" is made from them. An agent can then search for a symptom |
+| 2026-12-25 | **E1: candidates wait in `sources/candidates/`,** one file each for papers, education and robot learning, with the parts `waiting` and `refused`. A folder of its own, because these files empty as rows are written, while the notes in `sources/` stay. The lint knows them, so an entry cannot stand twice, use an unknown topic or stay after its row is written |
+| 2026-12-25 | **E1: 180 papers wait for at most 120 rows,** so step E4 can still choose. Each topic has three marked to read first. Of the start list in section 7, what stays out stands under `refused` with the paper that shows the idea better |
+| 2026-12-25 | **E1: a paper on a whole robot gets no row for the robot alone.** The robot has its page. Only an idea that another robot can borrow counts, such as a printed gearbox or three separate power rails |
+| 2026-12-25 | **E1: an arXiv number from a list is never trusted.** Two of the lists have 18 links that open another paper. Title, author and year come from arXiv itself |
+| 2026-12-25 | **E1: the first stages got sources from our own search.** The lists have almost nothing for `computer`, `electronics` and `mechanics`. They are marked `search`, and step E3 judges them like the others |
+| 2026-12-25 | **E1: only three parts of the list on humanoids were read,** and the list on manipulation only by topic, as section 2 says. Their notes name what was not read |
 
 ## 11. What waits for the owner
 

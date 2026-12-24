@@ -4,7 +4,7 @@
 # dependencies = ["pyyaml>=6"]
 # ///
 """Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the sets of lab tools, the
-pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
+lists of candidates, the pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
@@ -735,6 +735,65 @@ def check_source_notes(report: Report, schema: dict, registry: dict[str, dict]) 
         check_date(report, where, "read_on", data.get("read_on"))
 
 
+def check_candidates(report: Report, schema: dict, registry: dict[str, dict]) -> None:
+    """What waits for a row or a page in sources/candidates/: known fields and words, nothing twice, nothing that has its row already."""
+    rules = schema["candidates"]
+    done = {
+        "id": "\n".join(read_text(path) for path in (ROOT / "wiki" / "papers").glob("*.yaml")),
+        "url": "\n".join(read_text(path) for path in (ROOT / "wiki" / "education").glob("*.yaml")),
+        "repo": "",
+    }
+    origins = {"wiki", "plan", "search", *registry}
+    for path in sorted((ROOT / "sources" / "candidates").glob("*.yaml")):
+        where, rule = rel(path), rules["files"].get(path.name)
+        if not rule:
+            report.error(where, "E027", "no rule for this file in tools/schema.yaml, 'candidates'")
+            continue
+        try:
+            data = load_yaml(path) or {}
+        except yaml.YAMLError as exc:
+            report.error(where, "E027", "the file does not read: " + str(exc).splitlines()[0])
+            continue
+        seen: set[str] = set()
+        for row in data.get("waiting") or []:
+            name = f"{where} ({row.get('id')})"
+            key = str(row.get(rule["key"]) or "")
+            for field in rule["required"]:
+                if is_empty(row.get(field)):
+                    report.error(name, "E027", f"'{field}' is empty")
+            for field in row:
+                if field not in rule["required"] + rule["optional"]:
+                    report.error(name, "E027", f"unknown field '{field}'")
+            for field, words in rule["words"].items():
+                check_enum(report, name, field, row.get(field), words)
+            for origin in as_list(row.get("from")):
+                if origin not in origins:
+                    report.error(name, "E027", f"'from' names '{origin}', which is not in {REGISTRY}, nor wiki, plan or search")
+            if len(str(row.get("why") or "")) > rules["why_letters"]:
+                report.error(name, "E027", f"'why' has {len(row['why'])} letters; at most {rules['why_letters']}")
+            for page in row.get("pages") or []:
+                if not (ROOT / "wiki" / f"{page}.md").exists() and not (ROOT / "wiki" / page / "README.md").exists():
+                    report.error(name, "E027", f"page 'wiki/{page}' does not exist")
+            for file in row.get("named_in") or []:
+                if not (ROOT / file).exists():
+                    report.error(name, "E027", f"'{file}' does not exist")
+            if key in seen:
+                report.error(name, "E027", f"'{key}' stands here twice")
+            elif key and re.search(re.escape(key) + r"(?![\w.-])", done[rule["key"]]):
+                report.error(name, "E027", f"'{key}' has its row in the wiki: delete it here")
+            seen.add(key)
+        for row in data.get("refused") or []:
+            name = f"{where} ({row.get('id') or row.get('name')})"
+            if is_empty(row.get("why")) and is_empty(row.get("better")):
+                report.error(name, "E027", "'why' or 'better' must give the reason")
+            if check_date(report, name, "date", row.get("date")) is None:
+                report.error(name, "E027", "'date' is empty")
+            key = str(row.get(rule["key"]) or "")
+            if key and key in seen:
+                report.error(name, "E027", f"'{key}' waits and is refused, or stands here twice")
+            seen.add(key)
+
+
 def check_skills(report: Report, schema: dict, registry: dict[str, dict]) -> None:
     rules = schema["skill"]
     prefixes = tuple(prefix + "-" for prefix in rules["prefixes"])
@@ -909,6 +968,7 @@ def main() -> int:
     check_sets(report, schema)
     check_pages(report, schema)
     check_source_notes(report, schema, registry)
+    check_candidates(report, schema, registry)
     check_skills(report, schema, registry)
     open_pictures = check_pictures(report, schema, registry)
     check_links(report)

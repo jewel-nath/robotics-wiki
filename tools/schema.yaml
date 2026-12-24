@@ -101,6 +101,31 @@ stale_days:
 source_note:
   required: [type, name, registry, url, commit, read_on]
 
+# What waits for a row or a page, in sources/candidates/: `waiting` takes these fields, `refused` needs a reason and a date.
+# `key` finds the same thing twice; `words` are the only values of a field.
+candidates:
+  why_letters: 150  # at most
+  files:
+    papers.yaml:
+      key: id
+      required: [id, name, topic, title, by, year, why, from]
+      optional: [first, code, pages]
+      words:
+        topic: [mechanics, hands, touch, data-collection, policies, world-models, walking, sim-to-real, manipulation, navigation, language, safety, people]
+    education.yaml:
+      key: url
+      required: [id, name, by, kind, stage, url, why, from]
+      optional: [opened]
+      words:
+        kind: [course, book, videos, tutorial, interactive, competition]
+        stage: [computer, electronics, mechanics, motion, robot-software, simulation, driving, arms, robot-learning]
+    robot-learning.yaml:
+      key: repo
+      required: [id, kind, repo, last_commit, why, from]
+      optional: [license, named_in]
+      words:
+        kind: [framework, model, dataset, benchmark, evaluation, robot-model-tool]
+
 # One model in a models.yaml. Its `kind`, `level`, `specs`, `figures_from` and `price.at` take their words from tools/words.yaml.
 model:
   fields: [id, maker, model, kind, does, specs, interfaces, price, docs, checked, page]  # every row has them all; unknown is empty

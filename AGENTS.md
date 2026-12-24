@@ -64,6 +64,7 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | How to do a design job with AI: the ways compared, the steps, the tests | `wiki/build-with-ai/<job>/`: `README.md`, `steps.md`, `tests.md` | `templates/ai-design.md`, `ai-steps.md`, `ai-tests.md` |
 | Products, gaps and project ideas in one area | `wiki/applications/<area>.md` | `templates/application.md` |
 | What came out of reading a list or a repository | `sources/<id>.md` and a registry entry | `templates/source.md` |
+| A paper, course, model or framework that earned a row or a page which is not written yet | `sources/candidates/`; delete it there once it is written | [Candidates](sources/README.md#candidates) |
 | Any skill, tool, MCP server or file taken from outside | an entry in `sources/registry.yaml` **first**, then its place. One for an AI agent has a `toolbox` block, which makes its row in the AI toolbox, and a picture in `pictures/programs/` | [Toolbox](sources/README.md#the-ai-toolbox) |
 | How to do a task | `skills/<prefix>-<name>/SKILL.md` | `templates/skill/SKILL.md` |
 | An MCP server's setup | `mcp/<server>.md` and `.mcp.example.json` | |

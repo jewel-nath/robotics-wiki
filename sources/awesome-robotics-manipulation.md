@@ -51,6 +51,9 @@ X-Embodiment, DROID) and the simulators and benchmarks (robosuite, ManiSkill, Is
   2023 TidyBot paper is counted under Mobile Manipulation and is on the same Atlas page as TidyBot++.
 - **Nothing deferred:** the MPC and control work is papers, already in section rows, and the list
   names no Phase 5 tools or parts.
+- **Searched by topic on 2026-12-25,** at commit `8002a18` (2026-12-16) with about 3,860 titles: hands, touch, data without a robot,
+  hardware, safety, people, how to test a policy, and programs written by language models. It was not read from top to bottom. What came
+  out waits in [papers.yaml](candidates/papers.yaml). It has very little on hardware: four titles on hands and grippers matched.
 - **Nothing dead** among the checked repos, and nothing suspicious: no agent instruction files and
   no prompt-like text, only an invitation to send papers by pull request or email.
 

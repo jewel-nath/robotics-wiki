@@ -32,7 +32,7 @@ counts: {entries: , pages: , waiting: , index_only: , deferred: , rejected: }
 
 ## Index only
 
-<!-- Tier C: useful to know, not worth a page. -->
+<!-- Tier C: useful to know, not worth a page. Papers do not go here: they wait in sources/candidates/papers.yaml or stay out. -->
 
 | Entry | What it is | Last commit | Licence |
 |---|---|---|---|

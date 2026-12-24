@@ -457,6 +457,7 @@ sources:
     history:
       - {date: 2026-11-18, event: ingested, note: Phase 4 software and learning}
       - {date: 2026-11-18, event: rebaselined, note: upstream state recorded as the new baseline}
+      - {date: 2026-12-25, event: checked, note: "searched by topic at commit 8002a18, step E1 of docs/robotics-wiki-education-and-papers.md"}
 
   - id: awesome-robotics-libraries
     url: https://github.com/jslee02/awesome-robotics-libraries
@@ -508,6 +509,7 @@ sources:
     history:
       - {date: 2026-11-18, event: ingested, note: Phase 4 software and learning}
       - {date: 2026-11-18, event: rebaselined, note: upstream state recorded as the new baseline}
+      - {date: 2026-12-25, event: checked, note: "its papers read one by one, step E1 of docs/robotics-wiki-education-and-papers.md"}
 
   - id: awesome-robotics-3d
     url: https://github.com/zubair-irshad/Awesome-Robotics-3D
@@ -559,6 +561,104 @@ sources:
     history:
       - {date: 2026-11-18, event: ingested, note: Phase 4 software and learning}
       - {date: 2026-11-18, event: rebaselined, note: upstream state recorded as the new baseline}
+
+  # ---- education and papers: lists read on 2026-12-25 ----
+
+  - id: keon-awesome-physical-ai
+    url: https://github.com/keon/awesome-physical-ai
+    kind: research-source
+    area: learning
+    relation: referenced
+    status: in-use
+    license: CC0-1.0
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-25, commit: "a6f62d1", commit_date: 2026-06-24, release: , stars: 477, archived: false}
+    used_in: [sources/keon-awesome-physical-ai.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "Papers on VLA models and world models, with their code. Five of its arXiv links open another paper, so check each number."
+    history:
+      - {date: 2026-12-25, event: ingested, note: "step E1 of docs/robotics-wiki-education-and-papers.md"}
+
+  - id: natnew-awesome-physical-ai
+    url: https://github.com/natnew/awesome-physical-ai
+    kind: research-source
+    area: learning
+    relation: referenced
+    status: in-use
+    license: MIT
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-25, commit: "c0e2f1b", commit_date: 2026-12-19, release: , stars: 209, archived: false}
+    used_in: [sources/natnew-awesome-physical-ai.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "Simulators, data, tests, models, safety, courses and books for physical AI. 13 of its arXiv links open another paper than the text says."
+    history:
+      - {date: 2026-12-25, event: ingested, note: "step E1 of docs/robotics-wiki-education-and-papers.md"}
+
+  - id: awesome-urdf
+    url: https://github.com/gbionics/awesome-urdf
+    kind: research-source
+    area: sim
+    relation: referenced
+    status: in-use
+    license: CC0-1.0
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-25, commit: "00464cb", commit_date: 2026-08-05, release: , stars: 170, archived: false}
+    used_in: [sources/awesome-urdf.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "Libraries and tools for URDF, and the tags that simulators add to it. The licence stands in the README, there is no licence file."
+    history:
+      - {date: 2026-12-25, event: ingested, note: "step E1 of docs/robotics-wiki-education-and-papers.md"}
+
+  - id: ahundt-awesome-robotics
+    url: https://github.com/ahundt/awesome-robotics
+    kind: research-source
+    area: learning
+    relation: referenced
+    status: in-use
+    license: CC-BY-4.0
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-25, commit: "816a0c2", commit_date: 2023-03-19, release: , stars: 1546, archived: false}
+    used_in: [sources/ahundt-awesome-robotics.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "Libraries and papers of about 2013 to 2020, looked at quickly and nearly all left out."
+    history:
+      - {date: 2026-12-25, event: ingested, note: "step E1 of docs/robotics-wiki-education-and-papers.md"}
+
+  - id: robotics-coursework
+    url: https://github.com/mithi/robotics-coursework
+    kind: research-source
+    area: learning
+    relation: referenced
+    status: in-use
+    license: Unlicense
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-25, commit: "170b70d", commit_date: 2026-08-31, release: , stars: 5445, archived: false}
+    used_in: [sources/robotics-coursework.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "Courses, videos, books and builders' sites, strong on motion, arms and driving."
+    history:
+      - {date: 2026-12-25, event: ingested, note: "step E1 of docs/robotics-wiki-education-and-papers.md"}
+
+  - id: awesome-humanoid-robot-learning
+    url: https://github.com/YanjieZe/awesome-humanoid-robot-learning
+    kind: research-source
+    area: learning
+    relation: referenced
+    status: in-use
+    license: MIT
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-25, commit: "f879c1c", commit_date: 2026-12-24, release: , stars: 2943, archived: false}
+    used_in: [sources/awesome-humanoid-robot-learning.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "Papers on humanoids. Only its parts Hardware Design, Teleoperation and Sim-to-Real were read."
+    history:
+      - {date: 2026-12-25, event: ingested, note: "step E1 of docs/robotics-wiki-education-and-papers.md"}
 
   # ---- gaps: lists read in Phase 5 (baselines read from the repo pages, not the API) ----
 

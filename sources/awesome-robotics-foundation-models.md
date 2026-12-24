@@ -44,6 +44,15 @@ benchmarks.
   LSC's paper link are empty, and L3MVN's "Project" link is its arXiv page. Nothing suspicious and
   no prompt-like text.
 
+- **Read again for its papers on 2026-12-25,** at the same commit: a script took out its 109 arXiv papers, and every title was read. Nine
+  wait or are named in [papers.yaml](candidates/papers.yaml): SayCan, VoxPoser, Code as Policies, ProgPrompt, ChatGPT for Robotics,
+  CodeBotler, LLM+P, Inner Monologue and FoundationPose. The others stay out:
+  - **Agents in Minecraft or simulated homes,** and rewards from language models without a robot.
+  - **General AI and perception** (CLIP, NeRF, segmentation, 3D recognition): newer models have pages.
+  - **Robot policies before 2024** (CLIPort, PerAct, BeT, VIOLA, MVP): Diffusion Policy, ACT and the VLA models replaced them.
+  - **Scene maps with words** (CLIP-Fields, NLMap, USA-Net): VLMaps and ConceptGraphs show the idea.
+  - **Models of traffic,** and video models without a robot.
+
 ## Pages made
 
 | Entry | Page | Tier |

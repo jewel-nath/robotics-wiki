@@ -25,9 +25,19 @@ they say.
 
    Variants of one design share one page; reuse the slugs already used in other triage notes.
 
-   A section that holds only papers is one "Index only" row with its paper count. A paper that
-   ships a model, policy, dataset, benchmark, tool or code repo a builder would use is still
-   triaged on its own.
+   **A paper whose idea a builder can use gets a row,** also without code. Ask of each one: would a builder or an agent do something
+   better because of it? A section of papers is never settled by its count alone:
+   - Let a script take out the arXiv numbers, and leave out those that `wiki/`, `skills/` or `sources/candidates/` name already. Then
+     ask `https://export.arxiv.org/api/query?id_list=...&max_results=100` for title, authors, year and abstract, 100 papers a call and
+     three seconds between calls. Check each title against the list: links in lists often open another paper.
+   - Read the titles, then the abstracts of the likely ones. What earns a row waits in
+     [sources/candidates/papers.yaml](../../sources/candidates/papers.yaml) until its row in `wiki/papers/` is written. An abstract that
+     was read and is not good enough goes under `refused` there, with its reason or the better paper.
+   - What stays out by its title gets one reason for its section or group in the triage note.
+   - What a paper ships (model, policy, dataset, benchmark, tool) is triaged on its own.
+
+   Courses, books and videos wait in `sources/candidates/education.yaml`, and models, frameworks, datasets, benchmarks and tools for
+   robot models that have no page yet in `sources/candidates/robot-learning.yaml`. The head of each file says what its fields mean.
 
    Check whether a page already exists before planning a new one. For a long list, split the
    triage by section across subagents; each returns rows in the triage table's format. If more
@@ -36,7 +46,7 @@ they say.
 4. **Write the pages** from the templates, in your own words, with `evidence`, `last_verified` and one
    numbered, dated list of sources at the end. Link other people's files; never copy them. Update an existing page instead
    of making a second one. Move each written page's row from "Waiting for a page" to "Pages made"
-   in every triage note that names it. A component is a row in its
+   in every triage note that names it, and delete the entry of a written row or page in `sources/candidates/`. A component is a row in its
    folder's `models.yaml`, and gets a page only where there is more to say (`docs/frontmatter.md`, "Models"). It takes its
    `kind` and the keys of its `specs` from `tools/words.yaml` and its `maker` from `sources/makers.yaml`: add a new company
    there first. `tags` and a robot's `use_cases` take only words from

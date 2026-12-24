@@ -697,6 +697,8 @@ All dated 2026-11-12.
 - **2026-11-18: paper sections are triaged by section.** A section that holds only papers is one
   index row with its paper count. Entries with a model, policy, dataset, benchmark, tool or code
   repo are still triaged one by one.
+  Changed on 2026-12-25: a paper whose idea a builder can use gets a row of its own
+  ([education and papers](robotics-wiki-education-and-papers.md), step E1).
 - **2026-11-18: re-filed skills default to ROS 2 Jazzy** (LTS to May 2029) and note where Lyrical
   (the May 2026 LTS) differs.
 - **2026-11-18: the architecture and safety skills join Phase 4's operations batch.**

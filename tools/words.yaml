@@ -104,7 +104,7 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   min_range_m: {name: Nearest, unit: m, about: "nothing nearer is seen"}
   fov_deg: {name: View, unit: °, sides: true, about: "width x height; for a depth camera that of the depth"}
   screen_in: {name: Screen, unit: in, about: "its diagonal"}
-  resolution_px: {name: Pixels, unit: "", sides: true, about: "width x height of the depth picture or of a screen"}
+  resolution_px: {name: Pixels, unit: "", sides: true, about: "width x height of the picture, of the depth picture or of a screen"}
   points_per_s: {name: Points a second, unit: "", about: "how many distances a lidar measures"}
   rate_hz: {name: Rate, unit: Hz, about: "pictures, turns or readings a second"}
   angle_step_deg: {name: Angle step, unit: °, about: "between two points of a lidar"}

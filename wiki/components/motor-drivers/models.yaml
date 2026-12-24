@@ -125,12 +125,12 @@
   model: U2D2
   kind: servo-adapter
   does: Links a PC to a bus of Dynamixel servos; it does not feed them
-  specs: {}
-  interfaces: [usb, ttl-bus, rs485]
-  price: {usd: 36.92, as_of: 2026-12-23, url: "https://robotis.us/products/u2d2", at: maker}
+  specs: {mass_g: 9, size_mm: "48 x 18 x 14.9"}
+  interfaces: [usb, uart, ttl-bus, rs485]
+  price: {usd: 36.92, as_of: 2026-12-24, url: "https://robotis.us/products/u2d2", at: maker}
   docs: "https://docs.robotis.com/docs/parts/interface/u2d2/"
-  checked: 2026-12-23
-  page: robotis-dynamixel-x
+  checked: 2026-12-24
+  page: servo-adapter
 
 - id: waveshare-bus-servo-driver-board
   maker: waveshare
@@ -142,5 +142,86 @@
   price: {usd: 4.99, as_of: 2026-12-24, url: "https://www.waveshare.com/bus-servo-adapter-a.htm", at: maker}
   docs: "https://www.waveshare.com/bus-servo-adapter-a.htm"
   checked: 2026-12-24
-  page: feetech-sts3215
+  page: servo-adapter
   note: Waveshare's name for it is Bus Servo Adapter (A). Its supply must match the servos
+
+- id: robotis-u2d2-power-hub
+  maker: robotis
+  model: U2D2 Power Hub Board
+  kind: servo-adapter
+  does: Brings the power to a bus of Dynamixel servos, which the U2D2 does not
+  specs: {voltage_v: "3.5-24", rated_current_a: 10, size_mm: "48 x 57"}
+  interfaces: [ttl-bus, rs485]
+  price: {usd: 21.85, as_of: 2026-12-24, url: "https://robotis.us/products/u2d2-power-hub-board-set", at: maker}
+  docs: "https://docs.robotis.com/docs/parts/interface/u2d2_power_hub/"
+  checked: 2026-12-24
+  page: servo-adapter
+  note: The U2D2 itself is not in the set. 10 A at most for the whole board
+
+- id: feetech-fe-urt-1
+  maker: feetech
+  model: FE-URT-1
+  kind: servo-adapter
+  does: Feetech's own adapter, for its TTL servos and its RS485 ones
+  specs: {}
+  interfaces: [usb, uart, ttl-bus, rs485]
+  price: {usd: 10, as_of: 2026-12-24, url: "https://www.seeedstudio.com/Feetech-FE-URT-1-p-6705.html", at: distributor}
+  docs: "https://files.seeedstudio.com/Bazaar/product_pdf/100036057.pdf"
+  figures_from: seller
+  checked: 2026-12-24
+  page: servo-adapter
+  note: Up to 1 Mbaud
+
+- id: feetech-fe-urt-2
+  maker: feetech
+  model: FE-URT-2 (FE-URT2-C001)
+  kind: servo-adapter
+  does: The newer one, with USB-C and screw terminals for the servos' supply
+  specs: {}
+  interfaces: [usb, uart, ttl-bus, rs485]
+  price: {usd: 14.76, as_of: 2026-12-24, url: "https://www.robotshop.com/products/feetech-fe-urt-2-usb-to-ttl-485-bus-programmer", at: distributor}
+  docs: "https://openelab.io/products/feetech-fe-urt2-debug-board"
+  figures_from: seller
+  checked: 2026-12-24
+  page: servo-adapter
+  note: Up to 1 Mbaud. Out of stock at this shop on 2026-12-24. The price has the US customs duty in it
+
+- id: seeed-studio-bus-servo-driver-board
+  maker: seeed-studio
+  model: Bus Servo Driver Board for XIAO
+  kind: servo-adapter
+  does: Links a PC, or a XIAO board plugged into it, to a bus of Feetech servos
+  specs: {voltage_v: "5-12", mass_g: 15, size_mm: "42 x 25"}
+  interfaces: [usb, uart, ttl-bus]
+  price: {usd: 5.9, as_of: 2026-12-24, url: "https://www.seeedstudio.com/Bus-Servo-Driver-Board-for-XIAO-p-6413.html", at: maker}
+  docs: "https://www.seeedstudio.com/Bus-Servo-Driver-Board-for-XIAO-p-6413.html"
+  checked: 2026-12-24
+  page: servo-adapter
+  note: Its supply must match the servos
+
+- id: waveshare-servo-driver-with-esp32
+  maker: waveshare
+  model: Servo Driver with ESP32
+  kind: servo-adapter
+  does: A classic ESP32 that drives Feetech servos by itself, with Wi-Fi and a small screen
+  specs: {voltage_v: "6-12", size_mm: "65 x 30"}
+  interfaces: [usb, ttl-bus, wifi, bluetooth]
+  price: {usd: 15.99, as_of: 2026-12-24, url: "https://www.waveshare.com/servo-driver-with-esp32.htm", at: maker}
+  docs: "https://www.waveshare.com/servo-driver-with-esp32.htm"
+  checked: 2026-12-24
+  page: servo-adapter
+  note: Its supply must match the servos
+
+- id: xevelabs-usb2ax
+  maker: xevelabs
+  model: USB2AX v3.2a
+  kind: servo-adapter
+  does: The stick on some older robots, for Dynamixel AX servos and the three-wire MX ones
+  specs: {size_mm: "36 x 16"}
+  interfaces: [usb, ttl-bus]
+  price:
+  docs: "https://files.seeedstudio.com/Bazaar/product_pdf/105990016.pdf"
+  figures_from: seller
+  checked: 2026-12-24
+  page: servo-adapter
+  note: Its maker's site was empty on 2026-12-24. 1 Mbaud, no RS485, and it does not feed the servos

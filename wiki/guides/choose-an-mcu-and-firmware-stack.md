@@ -20,12 +20,12 @@ and [fw-serial-can](../../skills/fw-serial-can/SKILL.md); the board pages are li
 
 ## Short answer
 
-- **Smart servos or CAN drives: no MCU.** A USB adapter puts the bus on the computer and a
+- **Smart servos or CAN drives: no MCU.** A [USB adapter](../components/motor-drivers/servo-adapter.md) puts the bus on the computer and a
   [ros2_control](../software/manipulation/ros2-control.md) hardware interface drives it: a Waveshare adapter on
   [SO-101](../robots/so-101.md), a USB-to-CAN adapter on [AgileX PiPER](../robots/agilex-piper.md).
 - **A small base or servo robot that should be a ROS 2 node:** an ESP32-S3 on ESP-IDF with
   [micro-ROS](../software/firmware/micro-ros.md) on Jazzy, over USB serial or Wi-Fi UDP [1][4]. Wired and
-  cheaper: a Pico or classic ESP32 with micro_ros_platformio [5], as
+  cheaper: a Pico or [classic ESP32](../components/microcontrollers/espressif-esp32.md) with micro_ros_platformio [5], as
   [linorobot2](../software/navigation/linorobot2.md) does.
 - **Fast loops, many encoders, CAN joints** (legged robots, arms on your own motor drivers): a
   Teensy 4.1 or an STM32 Nucleo, with a framed serial or CAN link into ros2_control.

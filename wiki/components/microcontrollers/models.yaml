@@ -44,17 +44,94 @@
   page: espressif-esp32-s3
   note: Three of the 36 pins serve the memory. It can be fed 3.3 V instead
 
+- id: espressif-esp32-devkitc-32e
+  maker: espressif
+  model: ESP32-DevKitC-32E (DevKitC V4)
+  kind: board
+  does: Espressif's own board for the classic ESP32, with 38 pins
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, flash_kb: 4096, logic_v: 3.3, voltage_v: 5, size_mm: "54.3 x 27.94"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 10, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32E/12091810", at: distributor}
+  docs: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+  checked: 2026-12-24
+  page: espressif-esp32
+  note: Micro-USB. The length counts the antenna, which stands 6 mm over the edge. It can be fed 3.3 V instead
+
 - id: espressif-esp32
   maker: espressif
   model: ESP32
   kind: chip
   does: The classic ESP32, for Bluetooth Classic, wired Ethernet or firmware written for it
-  specs: {cores: 2, clock_mhz: 240, sram_kb: 520}
-  interfaces: [uart, can, ethernet, wifi, bluetooth]
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, gpio: 34, logic_v: 3.3, voltage_v: "3.0-3.6"}
+  interfaces: [uart, i2c, spi, can, ethernet, wifi, bluetooth]
   price:
   docs: "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
-  checked: 2026-11-27
-  page: espressif-esp32-s3
+  checked: 2026-12-24
+  page: espressif-esp32
+  note: Six of the pins can only read. The first versions of the chip are not recommended for new designs
+
+- id: espressif-esp32-wroom-32e-n4
+  maker: espressif
+  model: ESP32-WROOM-32E-N4
+  kind: chip
+  does: The classic ESP32 as a module with its antenna, to solder on a board of your own
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, flash_kb: 4096, gpio: 26, logic_v: 3.3, voltage_v: "3.0-3.6", size_mm: "18 x 25.5 x 3.1"}
+  interfaces: [uart, i2c, spi, can, ethernet, wifi, bluetooth, sdio]
+  price: {usd: 4.99, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-WROOM-32E-N4/11613125", at: distributor}
+  docs: "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf"
+  checked: 2026-12-24
+  page: espressif-esp32
+
+- id: makerspet-esp32e-30-pin
+  maker: makerspet
+  model: ESP32E 30-pin board (DEV-32E-30P)
+  kind: board
+  does: The common 30-pin board, for robots whose carrier board has two rows of 15 holes
+  specs: {logic_v: 3.3, voltage_v: 5, mass_g: 8.7, size_mm: "47.4 x 28 x 13"}
+  interfaces: [usb, wifi, bluetooth]
+  price: {usd: 9, as_of: 2026-12-24, url: "https://makerspet.com/product/esp32e-30-pin-development-board/", at: maker}
+  docs: "https://makerspet.com/product/esp32e-30-pin-development-board/"
+  checked: 2026-12-24
+  page: espressif-esp32
+  note: Takes the place of the DOIT ESP32 DevKit V1, which many sellers copy. Micro-USB
+
+- id: adafruit-esp32-feather-v2-5400
+  maker: adafruit
+  model: ESP32 Feather V2 (5400)
+  kind: board
+  does: The classic ESP32 with USB-C, a plug and charger for a small lithium battery, and more memory
+  specs: {cores: 2, clock_mhz: 240, flash_kb: 8192, psram_mb: 2, logic_v: 3.3, mass_g: 6, size_mm: "52.3 x 22.8 x 7.2"}
+  interfaces: [uart, i2c, spi, usb, wifi, bluetooth]
+  price: {usd: 19.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/5400", at: maker}
+  docs: "https://www.adafruit.com/product/5400"
+  checked: 2026-12-24
+  page: espressif-esp32
+
+- id: espressif-esp32-c3-devkitm-1
+  maker: espressif
+  model: ESP32-C3-DevKitM-1
+  kind: board
+  does: "The cheap newer line: one core, Bluetooth LE only, enough for a sensor or a remote control"
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 400, flash_kb: 4096, logic_v: 3.3, voltage_v: 5}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/5337", at: distributor}
+  docs: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html"
+  checked: 2026-12-24
+  page: espressif-esp32
+  note: Micro-USB. The figures of the chip are from its data sheet
+
+- id: espressif-esp32-c6-devkitc-1-n8
+  maker: espressif
+  model: ESP32-C6-DevKitC-1-N8
+  kind: board
+  does: One core with Wi-Fi 6, Zigbee and Thread, for sensors in a house
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 512, flash_kb: 8192, logic_v: 3.3, voltage_v: 5}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/5672", at: distributor}
+  docs: "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"
+  checked: 2026-12-24
+  page: espressif-esp32
+  note: USB-C. The figures of the chip are from its data sheet. Out of stock at this shop on 2026-12-24
 
 # ---- PJRC ----
 
@@ -103,11 +180,11 @@
   model: Pico W
   kind: board
   does: The Pico with Wi-Fi and Bluetooth
-  specs: {}
+  specs: {cores: 2, clock_mhz: 133, sram_kb: 264, flash_kb: 2048, gpio: 26, logic_v: 3.3, voltage_v: "1.8-5.5", size_mm: "51 x 21 x 1"}
   interfaces: [uart, i2c, spi, usb, wifi, bluetooth]
-  price: {usd: 6, as_of: 2026-11-27, url: "https://www.raspberrypi.com/products/raspberry-pi-pico/", at: maker}
-  docs: "https://www.raspberrypi.com/products/raspberry-pi-pico/"
-  checked: 2026-11-27
+  price: {usd: 6, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-pico-w/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf"
+  checked: 2026-12-24
   page: raspberry-pi-rp2040
 
 - id: raspberry-pi-pico-2
@@ -115,13 +192,25 @@
   model: Pico 2
   kind: board
   does: The successor of the Pico, with the RP2350 chip
-  specs: {}
-  interfaces: []
-  price: {usd: 5, as_of: 2026-11-27, url: "https://www.raspberrypi.com/products/raspberry-pi-pico/", at: maker}
-  docs: "https://www.raspberrypi.com/products/raspberry-pi-pico/"
-  checked: 2026-11-27
+  specs: {cores: 2, clock_mhz: 150, sram_kb: 520, flash_kb: 4096, gpio: 26, logic_v: 3.3, voltage_v: "1.8-5.5", size_mm: "51 x 21 x 1"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 5, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-pico-2/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf"
+  checked: 2026-12-24
   page: raspberry-pi-rp2040
-  note: The price is the lowest of its versions
+
+- id: raspberry-pi-pico-2-w
+  maker: raspberry-pi
+  model: Pico 2 W
+  kind: board
+  does: The Pico 2 with Wi-Fi and Bluetooth
+  specs: {cores: 2, clock_mhz: 150, sram_kb: 520, flash_kb: 4096, gpio: 26, logic_v: 3.3, voltage_v: "1.8-5.5", size_mm: "51 x 21 x 1"}
+  interfaces: [uart, i2c, spi, usb, wifi, bluetooth]
+  price: {usd: 7, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-pico-2-w/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf"
+  checked: 2026-12-24
+  page: raspberry-pi-rp2040
+  note: Out of stock at this shop on 2026-12-24
 
 # ---- ROBOTIS ----
 
@@ -136,6 +225,19 @@
   docs: "https://docs.robotis.com/docs/parts/controller/opencr10/"
   checked: 2026-11-27
   page: robotis-opencr
+
+- id: robotis-openrb-150
+  maker: robotis
+  model: OpenRB-150
+  kind: robot-controller
+  does: A small Arduino board with four plugs for Dynamixel servos, which can also stand between them and a PC
+  specs: {cores: 1, clock_mhz: 48, sram_kb: 32, flash_kb: 256, gpio: 24, logic_v: 3.3, voltage_v: "3.7-12.6", size_mm: "66 x 25"}
+  interfaces: [uart, i2c, spi, usb, ttl-bus]
+  price: {usd: 28.64, as_of: 2026-12-24, url: "https://robotis.us/products/openrb-150", at: maker}
+  docs: "https://docs.robotis.com/docs/parts/controller/openrb-150/"
+  checked: 2026-12-24
+  page: servo-adapter
+  note: 3 A for all servo plugs together. RS485 servos need another board, 24 V ones a supply of their own
 
 # ---- STMicroelectronics ----
 
@@ -216,3 +318,16 @@
   checked: 2026-12-24
   page: waveshare-esp32-s3-touch-lcd-1-54
   note: The price is the lowest of its versions
+
+- id: waveshare-general-driver-for-robots
+  maker: waveshare
+  model: General Driver for Robots
+  kind: robot-controller
+  does: "One board for a small rover: a classic ESP32 with drivers for two motors, a bus for Feetech servos and a motion sensor"
+  specs: {axes: 9, voltage_v: "7-13", size_mm: "65 x 65"}
+  interfaces: [usb, uart, i2c, ttl-bus, wifi, bluetooth]
+  price: {usd: 27.99, as_of: 2026-12-24, url: "https://www.waveshare.com/general-driver-for-robots.htm", at: maker}
+  docs: "https://www.waveshare.com/general-driver-for-robots.htm"
+  checked: 2026-12-24
+  page: espressif-esp32
+  note: Two motors with encoders, or four in two pairs without

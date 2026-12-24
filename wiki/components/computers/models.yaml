@@ -8,7 +8,7 @@
   model: Jetson Orin Nano Super kit
   kind: gpu-module
   does: "The cheapest computer here that runs CUDA: one depth or detector network, or a small policy"
-  specs: {ram_gb: 8, ai_tops: 67, cores: 6, power_w: "7-25"}
+  specs: {ram_gb: 8, ai_tops: 67, cores: 6, power_w: "7-25", size_mm: "100 x 79 x 21"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
   price: {usd: 399, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
@@ -21,12 +21,64 @@
   model: Jetson Orin NX 16 GB module
   kind: gpu-module
   does: The same work with SLAM and Nav2 beside it; needs a carrier board
-  specs: {ram_gb: 16, ai_tops: 157, cores: 8, power_w: "10-40"}
+  specs: {ram_gb: 16, ai_tops: 157, cores: 8, power_w: "10-40", size_mm: "69.6 x 45"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
   price: {usd: 999, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
   checked: 2026-12-23
   page: nvidia-jetson-orin
+
+- id: nvidia-jetson-orin-nano-8gb
+  maker: nvidia
+  model: Jetson Orin Nano 8 GB module
+  kind: gpu-module
+  does: The module of the Super kit, for a product on a carrier board of your own
+  specs: {ram_gb: 8, ai_tops: 67, cores: 6, clock_mhz: 1700, power_w: "7-25", size_mm: "69.6 x 45"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 399, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-24
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more. Needs a carrier board and a cooler
+
+- id: nvidia-jetson-orin-nx-8gb
+  maker: nvidia
+  model: Jetson Orin NX 8 GB module
+  kind: gpu-module
+  does: Faster than the Orin Nano and with a video encoder, but with the same memory
+  specs: {ram_gb: 8, ai_tops: 117, cores: 6, clock_mhz: 2000, power_w: "10-40", size_mm: "69.6 x 45"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 649, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-24
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more. Needs a carrier board and a cooler
+
+- id: nvidia-jetson-agx-orin-32gb
+  maker: nvidia
+  model: Jetson AGX Orin 32 GB module
+  kind: gpu-module
+  does: The computer in some finished humanoids
+  specs: {ram_gb: 32, ai_tops: 241, cores: 8, clock_mhz: 2200, power_w: "15-60", size_mm: "100 x 87"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 1799, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-24
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more. Needs a carrier board and a cooler. A second table on the same page says 200 TOPS
+
+- id: nvidia-jetson-t4000
+  maker: nvidia
+  model: Jetson T4000 module
+  kind: gpu-module
+  does: The smaller Thor, for large policies in a robot with less room for heat
+  specs: {ram_gb: 64, cores: 12, clock_mhz: 2600, power_w: "40-70", size_mm: "100 x 87"}
+  interfaces: [usb, ethernet, csi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 2999, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+  checked: 2026-12-24
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more. NVIDIA gives 1,200 TFLOPS, counted another way than the TOPS of the Orins
 
 - id: seeed-studio-recomputer-super-j4012
   maker: seeed-studio
@@ -58,7 +110,7 @@
   model: Jetson AGX Orin 64 GB kit
   kind: gpu-module
   does: For small vision-language policies on the robot
-  specs: {ram_gb: 64, ai_tops: 275, cores: 12, power_w: "15-60"}
+  specs: {ram_gb: 64, ai_tops: 275, cores: 12, power_w: "15-60", size_mm: "110 x 110 x 71.65"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
   price: {usd: 3499, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
@@ -70,7 +122,7 @@
   model: Jetson AGX Thor kit
   kind: gpu-module
   does: For large policies and humanoids
-  specs: {ram_gb: 128, cores: 14, power_w: "40-130"}
+  specs: {ram_gb: 128, cores: 14, power_w: "40-130", size_mm: "243.19 x 112.4 x 56.88"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
   price: {usd: 5499, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
@@ -121,10 +173,142 @@
   model: Raspberry Pi Zero 2 W
   kind: single-board-computer
   does: A small Linux computer with Wi-Fi, for robots of a hand's size
-  specs: {}
-  interfaces: [wifi]
-  price: {usd: 17.25, as_of: 2026-12-23, url: "https://www.pishop.us/product/raspberry-pi-zero-2-w/", at: distributor}
-  docs: "https://www.pishop.us/product/raspberry-pi-zero-2-w/"
-  checked: 2026-12-23
+  specs: {ram_gb: 0.5, cores: 4, clock_mhz: 1000, voltage_v: 5, size_mm: "65 x 30"}
+  interfaces: [usb, wifi, bluetooth, csi, gpio]
+  price: {usd: 17.25, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-zero-2-w/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf"
+  checked: 2026-12-24
   page: raspberry-pi
   note: Out of stock at this shop on 2026-12-24
+
+- id: raspberry-pi-4-4gb
+  maker: raspberry-pi
+  model: Raspberry Pi 4 Model B, 4 GB
+  kind: single-board-computer
+  does: The computer of many finished robots; today only for a robot whose software asks for it
+  specs: {ram_gb: 4, cores: 4, clock_mhz: 1800, voltage_v: 5}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, uart, i2c, spi, gpio]
+  price: {usd: 100, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-4-model-b-4gb/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf"
+  checked: 2026-12-24
+  page: raspberry-pi
+
+- id: raspberry-pi-cm4-4gb-16gb-wifi
+  maker: raspberry-pi
+  model: Compute Module 4, 4 GB, with 16 GB flash and Wi-Fi (CM4104016)
+  kind: single-board-computer
+  does: The Raspberry Pi 4 as a small module, for a circuit board of your own
+  specs: {ram_gb: 4, cores: 4, clock_mhz: 1500, voltage_v: 5, size_mm: "55 x 40"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, pcie, gpio]
+  price: {usd: 120, as_of: 2026-12-24, url: "https://datasheets.raspberrypi.com/cm4/cm4-product-brief.pdf", at: maker}
+  docs: "https://datasheets.raspberrypi.com/cm4/cm4-product-brief.pdf"
+  checked: 2026-12-24
+  page: raspberry-pi
+  note: Needs a carrier board. The price is the maker's list price of July 2026
+
+- id: raspberry-pi-cm5-4gb-32gb-wifi
+  maker: raspberry-pi
+  model: Compute Module 5, 4 GB, with 32 GB flash and Wi-Fi (CM5104032)
+  kind: single-board-computer
+  does: The Raspberry Pi 5 as a small module, for a circuit board of your own
+  specs: {ram_gb: 4, cores: 4, clock_mhz: 2400, voltage_v: 5, size_mm: "55 x 40 x 4.7"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 140, as_of: 2026-12-24, url: "https://datasheets.raspberrypi.com/cm5/cm5-product-brief.pdf", at: maker}
+  docs: "https://datasheets.raspberrypi.com/cm5/cm5-product-brief.pdf"
+  checked: 2026-12-24
+  page: raspberry-pi
+  note: Needs a carrier board. The price is the maker's list price of November 2026
+
+- id: raspberry-pi-ai-hat-plus-13t
+  maker: raspberry-pi
+  model: AI HAT+, 13 TOPS
+  kind: ai-accelerator
+  does: Finds objects and poses in a camera's picture for a Raspberry Pi 5, with a Hailo-8L chip
+  specs: {ai_tops: 13}
+  interfaces: [pcie]
+  price: {usd: 76.95, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-ai-hat-13-tops/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf"
+  checked: 2026-12-24
+  page: raspberry-pi
+  note: Only for the Raspberry Pi 5, whose one PCIe port it takes
+
+- id: raspberry-pi-ai-hat-plus-26t
+  maker: raspberry-pi
+  model: AI HAT+, 26 TOPS
+  kind: ai-accelerator
+  does: The same with the faster Hailo-8, for larger networks or several at once
+  specs: {ai_tops: 26}
+  interfaces: [pcie]
+  price: {usd: 119.95, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-ai-hat-26-tops/", at: distributor}
+  docs: "https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf"
+  checked: 2026-12-24
+  page: raspberry-pi
+  note: Only for the Raspberry Pi 5, whose one PCIe port it takes. Out of stock at this shop on 2026-12-24
+
+# ---- mini PCs ----
+
+- id: asus-nuc-14-essential
+  maker: asus
+  model: NUC 14 Essential kit (NUC14MNK-B)
+  kind: mini-pc
+  does: A small quiet PC for motor control, a lidar and Nav2, with a plug for 19 V
+  specs: {ram_gb: "up to 16", voltage_v: 19, mass_g: 470, size_mm: "135 x 115 x 36"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price: {usd: 320, as_of: 2026-12-24, url: "https://www.asus.com/us/displays-desktops/nucs/nuc-kits/asus-nuc-14-essential/", at: maker}
+  docs: "https://www.asus.com/us/displays-desktops/nucs/nuc-kits/asus-nuc-14-essential/techspec/"
+  checked: 2026-12-24
+  page: mini-pc
+  note: Sold with an Intel N97, N150, N250 or Core 3 N355, without memory and SSD. Out of stock at the maker's shop on 2026-12-24
+
+- id: asus-nuc-15-pro
+  maker: asus
+  model: NUC 15 Pro
+  kind: mini-pc
+  does: A strong PC of a hand's size, for a depth camera, MoveIt and logging at once
+  specs: {ram_gb: "up to 96", voltage_v: 19, mass_g: 510, size_mm: "117 x 112 x 36.8"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price: {usd: 429, as_of: 2026-12-24, url: "https://www.asus.com/us/displays-desktops/nucs/nuc-kits/asus-nuc-15-pro/techspec/", at: maker}
+  docs: "https://www.asus.com/us/displays-desktops/nucs/nuc-kits/asus-nuc-15-pro/techspec/"
+  checked: 2026-12-24
+  page: mini-pc
+  note: The price is the lowest of its versions; the kits come without memory and SSD. Mass and size are those of the flat case. The maker's shop had it out of stock on 2026-12-24
+
+- id: beelink-eq14
+  maker: beelink
+  model: EQ14, Intel N150, 16 GB
+  kind: mini-pc
+  does: A cheap complete PC with two network ports, for a robot that stands beside a wall socket
+  specs: {ram_gb: 16, cores: 4, clock_mhz: 3600, mass_g: 490, size_mm: "126 x 126 x 39"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price: {usd: 359, as_of: 2026-12-24, url: "https://www.bee-link.com/products/beelink-eq14-n150", at: maker}
+  docs: "https://www.bee-link.com/products/beelink-eq14-n150"
+  checked: 2026-12-24
+  page: mini-pc
+  note: Its power supply is inside and takes 100-240 V from the wall. With a 500 GB SSD
+
+- id: beelink-mini-s12-pro
+  maker: beelink
+  model: Mini S12 Pro, Intel N100
+  kind: mini-pc
+  does: The small PC that runs the motors of TidyBot++
+  specs: {power_w: "8-32", mass_g: 335, size_mm: "115 x 102 x 39.1"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price:
+  docs: "https://www.notebookcheck.net/Intel-N100-performance-debut-Beelink-Mini-S12-Pro-mini-PC-review.758950.0.html"
+  figures_from: press
+  checked: 2026-12-24
+  page: mini-pc
+  note: No longer in the maker's shop on 2026-12-24. The power is what a test site measured, at rest and at the most
+
+- id: intel-nuc8i3beh
+  maker: intel
+  model: NUC8i3BEH
+  kind: mini-pc
+  does: The computer inside LoCoBot, from 2018
+  specs: {ram_gb: "up to 32", cores: 2, clock_mhz: 3600, size_mm: "117 x 112 x 51"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price:
+  docs: "https://cdn.shopify.com/s/files/1/1913/0443/files/nuc8i3bek-nuc8i3beh-product-brief.pdf"
+  checked: 2026-12-24
+  page: mini-pc
+  note: An old model that Intel's site no longer shows. ASUS makes the NUC now

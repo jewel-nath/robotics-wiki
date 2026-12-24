@@ -3,11 +3,11 @@ type: part
 name: Raspberry Pi 5
 summary: The small Linux computer inside most open robots, four 2.4 GHz cores with 1 to 16 GB of memory, much dearer since the price rises of 2026; enough for ROS 2, Nav2 and as the link between a robot and a stronger PC, not for running large learned policies.
 tags: [ros2, raspberry-pi]
-keywords: [raspberry-pi-5, raspberry-pi-4, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, nav2, lerobot, usb-power]
-kind: single-board-computer
-alternatives: [nvidia-jetson-orin]
+keywords: [raspberry-pi-5, raspberry-pi-4, compute-module-4, compute-module-5, cm4, cm5, ai-hat, hailo, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, nav2, lerobot, usb-power]
+kind: [single-board-computer, ai-accelerator]
+alternatives: [nvidia-jetson-orin, mini-pc]
 evidence: researched
-last_verified: 2026-12-23
+last_verified: 2026-12-24
 ---
 
 # Raspberry Pi 5
@@ -18,12 +18,24 @@ talks to servos, cameras and lidar on board, while a PC with a graphics card doe
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Memory (GB) | Cores | Clock (MHz) | Supply (V) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|
-| Raspberry Pi 5, 4 GB | 4 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$110](https://www.pishop.us/product/raspberry-pi-5-4gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
-| Raspberry Pi 5, 8 GB | 8 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$175](https://www.pishop.us/product/raspberry-pi-5-8gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
-| Raspberry Pi 5, 16 GB | 16 | 4 | 2,400 | 5 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$385](https://www.pishop.us/product/raspberry-pi-5-16gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
-| Raspberry Pi Zero 2 W | — | — | — | — | Wi-Fi | [$17.25](https://www.pishop.us/product/raspberry-pi-zero-2-w/), 2026-12-23 | [2026-12-23](https://www.pishop.us/product/raspberry-pi-zero-2-w/) | Out of stock at this shop on 2026-12-24 |
+**Single-board computer**
+
+| Model | Memory (GB) | Cores | Clock (MHz) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Raspberry Pi 5, 4 GB | 4 | 4 | 2,400 | 5 | — | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$110](https://www.pishop.us/product/raspberry-pi-5-4gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
+| Raspberry Pi 5, 8 GB | 8 | 4 | 2,400 | 5 | — | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$175](https://www.pishop.us/product/raspberry-pi-5-8gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
+| Raspberry Pi 5, 16 GB | 16 | 4 | 2,400 | 5 | — | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$385](https://www.pishop.us/product/raspberry-pi-5-16gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
+| Raspberry Pi Zero 2 W | 0.5 | 4 | 1,000 | 5 | 65 × 30 | USB, Wi-Fi, bluetooth, CSI, GPIO | [$17.25](https://www.pishop.us/product/raspberry-pi-zero-2-w/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf) | Out of stock at this shop on 2026-12-24 |
+| Raspberry Pi 4 Model B, 4 GB | 4 | 4 | 1,800 | 5 | — | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, UART, I2C, SPI, GPIO | [$100](https://www.pishop.us/product/raspberry-pi-4-model-b-4gb/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf) | — |
+| Compute Module 4, 4 GB, with 16 GB flash and Wi-Fi (CM4104016) | 4 | 4 | 1,500 | 5 | 55 × 40 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, GPIO | [$120](https://datasheets.raspberrypi.com/cm4/cm4-product-brief.pdf), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/cm4/cm4-product-brief.pdf) | Needs a carrier board. The price is the maker's list price of July 2026 |
+| Compute Module 5, 4 GB, with 32 GB flash and Wi-Fi (CM5104032) | 4 | 4 | 2,400 | 5 | 55 × 40 × 4.7 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$140](https://datasheets.raspberrypi.com/cm5/cm5-product-brief.pdf), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/cm5/cm5-product-brief.pdf) | Needs a carrier board. The price is the maker's list price of November 2026 |
+
+**AI accelerator**
+
+| Model | AI speed (TOPS) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|
+| AI HAT+, 13 TOPS | 13 | PCIE | [$76.95](https://www.pishop.us/product/raspberry-pi-ai-hat-13-tops/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf) | Only for the Raspberry Pi 5, whose one PCIe port it takes |
+| AI HAT+, 26 TOPS | 26 | PCIE | [$119.95](https://www.pishop.us/product/raspberry-pi-ai-hat-26-tops/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf) | Only for the Raspberry Pi 5, whose one PCIe port it takes. Out of stock at this shop on 2026-12-24 |
 <!-- models:end -->
 
 ## Specs
@@ -44,6 +56,10 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 
 - **4 GB** is enough for servos, cameras and a link to a PC, as in [LeKiwi](../../robots/lekiwi.md).
 - **8 GB** is enough for ROS 2 with a lidar, SLAM and Nav2.
+- **The Raspberry Pi 4** costs little less than the 5 with the same memory. Take it only for a robot whose software or board asks for it, such
+  as [TurtleBot 4](../../robots/turtlebot.md) or [Upkie](../../robots/upkie.md). It is made until at least January 2034 [10].
+- **A Compute Module** is for a circuit board of your own: it has no plugs, only two connectors below. [Reachy Mini](../../robots/reachy-mini.md) has a
+  CM4 inside.
 - **16 GB** is seldom worth it: a [Jetson Orin Nano Super](nvidia-jetson-orin.md) costs about the same.
 
 ## Using it
@@ -52,19 +68,20 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 - **Power from a battery:** a converter that holds 5.1 V at 5 A. Most do not tell the Pi that they can give 5 A, and then it cuts its USB
   ports to 0.6 A. Set `usb_max_current_enable=1` in its boot file when you are sure of the converter.
 - **Cooling:** fit the fan. Inside a closed body it slows down without one.
+- **Camera:** [Raspberry Pi cameras](../sensors/raspberry-pi-camera.md) on the flat cable, or [USB cameras](../sensors/usb-camera.md).
 - **Storage:** a small SSD on the PCIe port or USB. Memory cards wear out when a robot logs data.
 
 ## Traps
 
 - **Cameras and a lidar vanish when a motor starts.** It is nearly always the supply. Give the Pi its own converter, not the servos' rail.
 - **Two depth cameras are too many** for its USB power and processor. One works.
-- **No graphics card.** A ZED camera, Isaac ROS and most learned policies want NVIDIA. Run the policy on a PC over the network.
+- **No graphics card.** The AI HAT+ runs networks made for its Hailo chip, such as finding objects or poses [11], not a CUDA program. A ZED camera, Isaac ROS and most learned policies want NVIDIA. Run the policy on a PC over the network.
 - **Do not cut its power while it writes.** Shut down first, or make the file system read-only.
 
 ## Alternatives
 
 - [NVIDIA Jetson Orin](nvidia-jetson-orin.md): when a network must run on board.
-- **A mini PC** with an Intel or AMD chip: three to five times as fast, and it eats 19 V and 15 to 60 W.
+- **A [mini PC](mini-pc.md)** with an Intel or AMD chip: three to five times as fast, and it eats 19 V and 15 to 60 W.
 - **No computer on board:** an [ESP32-S3](../microcontrollers/espressif-esp32-s3.md) with micro-ROS, and a PC that thinks.
 - Compared in [Choose a robot computer](../../guides/choose-a-robot-computer.md).
 
@@ -79,3 +96,5 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 7. [PiShop.us: Raspberry Pi 5, 16 GB](https://www.pishop.us/product/raspberry-pi-5-16gb/), accessed 2026-12-23
 8. [Adafruit: Raspberry Pi 5, 16 GB](https://www.adafruit.com/product/6125), accessed 2026-12-23
 9. [TechRadar: the 16 GB Pi 5 costs three times its launch price](https://www.techradar.com/pro/raspberry-pi-5-price-hike-means-the-16gb-model-now-costs-three-times-what-it-did-at-launch-and-of-course-the-global-ram-shortage-is-to-blame), accessed 2026-12-23
+10. [Raspberry Pi 4 Model B product brief](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf), accessed 2026-12-24
+11. [Raspberry Pi AI HAT+ product brief](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf), accessed 2026-12-24

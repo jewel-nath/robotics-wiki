@@ -16,11 +16,32 @@ adafruit:
   country:
   last_checked: 2026-12-24
 
+arducam:
+  name: Arducam
+  website: "https://www.arducam.com/"
+  shop: "https://www.arducam.com/"
+  country:
+  last_checked:  # the site asked for a check against robots on 2026-12-24
+
 arduino:
   name: Arduino
   website: "https://www.arduino.cc/"
   shop: "https://store.arduino.cc/"
   country: Italy
+  last_checked: 2026-12-24
+
+asus:
+  name: ASUS
+  website: "https://www.asus.com/"
+  shop: "https://www.asus.com/us/"
+  country:
+  last_checked: 2026-12-24
+
+beelink:
+  name: Beelink
+  website: "https://www.bee-link.com/"
+  shop: "https://www.bee-link.com/"
+  country:
   last_checked: 2026-12-24
 
 ceva:
@@ -65,6 +86,20 @@ infineon:
   country: Germany  # en.wikipedia.org/wiki/Infineon_Technologies, 2026-12-24
   last_checked: 2026-12-24
 
+innomaker:
+  name: InnoMaker
+  website: "https://www.inno-maker.com/"
+  shop: "https://www.inno-maker.com/"
+  country:
+  last_checked: 2026-12-24
+
+intel:
+  name: Intel
+  website: "https://www.intel.com/"
+  shop:
+  country:
+  last_checked: 2026-12-24
+
 ldrobot:
   name: LDROBOT
   website:
@@ -79,11 +114,25 @@ livox:
   country:
   last_checked: 2026-12-24
 
+logitech:
+  name: Logitech
+  website: "https://www.logitech.com/"
+  shop: "https://www.logitech.com/en-us/shop"
+  country:
+  last_checked: 2026-12-24
+
 luxonis:
   name: Luxonis
   website: "https://www.luxonis.com/"
   shop: "https://shop.luxonis.com/"
   country:
+  last_checked: 2026-12-24
+
+makerspet:
+  name: Maker's Pet
+  website: "https://makerspet.com/"
+  shop: "https://makerspet.com/store/"
+  country: United States
   last_checked: 2026-12-24
 
 nvidia:
@@ -211,6 +260,13 @@ waveshare:
   shop: "https://www.waveshare.com/"
   country: China
   last_checked: 2026-12-24
+
+xevelabs:
+  name: Xevelabs
+  website:
+  shop:
+  country:
+  last_checked:  # its site was empty on 2026-12-24
 
 zltech:
   name: ZLTECH (Shenzhen ZhongLing)

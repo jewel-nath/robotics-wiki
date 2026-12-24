@@ -13,7 +13,7 @@ year: 2018
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot", docs: "https://docs.petoi.com", cad: "https://github.com/PetoiCamp/NonCodeFiles/tree/master/stl", paper: , site: "https://www.petoi.com", shop: "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled"}
 specs: {dof: 9, payload_kg: , reach_mm: , mass_kg: , size_mm: "190 x 153 x 107", speed_mps: , runtime_h: 1}
-stack: {actuators: [pwm-servo, "9 Petoi digital PWM servos (P1L plastic-gear Lite or P1S alloy-gear), coreless motors, 8.4 V max"], mcu: "BiBoard: ESP32-WROOM-32D, 12 PWM servo channels, Wi-Fi and Bluetooth", compute: "optional Raspberry Pi on the board socket", sensors: ["6-axis IMU (MPU6050 or ICM42670)"], sim_models: ["URDF and Gazebo for Bittle and Nybble (ROS 1, Petoi ros_opencat)"], ros2: none}
+stack: {actuators: [pwm-servo, "9 Petoi digital PWM servos (P1L plastic-gear Lite or P1S alloy-gear), coreless motors, 8.4 V max"], mcu: [espressif-esp32, "BiBoard: ESP32-WROOM-32D, 12 PWM servo channels, Wi-Fi and Bluetooth"], compute: "optional Raspberry Pi on the board socket", sensors: ["6-axis IMU (MPU6050 or ICM42670)"], sim_models: ["URDF and Gazebo for Bittle and Nybble (ROS 1, Petoi ros_opencat)"], ros2: none}
 cost: {type: kit, usd: 319, as_of: 2026-11-18, source: "https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-11-18, stars: 552, active: true}

@@ -5,11 +5,11 @@ What ends up in the robot. Each folder has a list of its models with their figur
 <!-- index:start -->
 | Folder | About | Kinds, with their number of models | Models | Pages |
 |---|---|---|---|---|
-| [Microcontrollers](microcontrollers/README.md) | small chips and boards that run one program and drive pins | [Microcontroller chip](microcontrollers/README.md#microcontroller-chip) 3, [Microcontroller board](microcontrollers/README.md#microcontroller-board) 7, [Board with a screen](microcontrollers/README.md#board-with-a-screen) 5, [Robot controller](microcontrollers/README.md#robot-controller) 1 | 16 | 7 |
-| [Computers](computers/README.md) | run Linux, cameras, maps and AI models | [Single-board computer](computers/README.md#single-board-computer) 4, [GPU module](computers/README.md#gpu-module) 6 | 10 | 2 |
+| [Microcontrollers](microcontrollers/README.md) | small chips and boards that run one program and drive pins | [Microcontroller chip](microcontrollers/README.md#microcontroller-chip) 4, [Microcontroller board](microcontrollers/README.md#microcontroller-board) 13, [Board with a screen](microcontrollers/README.md#board-with-a-screen) 5, [Robot controller](microcontrollers/README.md#robot-controller) 3 | 25 | 8 |
+| [Computers](computers/README.md) | run Linux, cameras, maps and AI models | [Single-board computer](computers/README.md#single-board-computer) 7, [GPU module](computers/README.md#gpu-module) 10, [Mini PC](computers/README.md#mini-pc) 5, [AI accelerator](computers/README.md#ai-accelerator) 2 | 24 | 3 |
 | [Motors](motors/README.md) | turn or push something | [Bus servo](motors/README.md#bus-servo) 9, [PWM servo](motors/README.md#pwm-servo) 6, [Gear motor](motors/README.md#gear-motor) 5, [Hub motor](motors/README.md#hub-motor) 10, [Joint motor](motors/README.md#joint-motor) 4, [BLDC motor](motors/README.md#bldc-motor) 2, [Swerve module](motors/README.md#swerve-module) 1 | 37 | 9 |
-| [Motor drivers](motor-drivers/README.md) | stand between the brain and the motors | [DC motor driver](motor-drivers/README.md#dc-motor-driver) 3, [BLDC motor driver](motor-drivers/README.md#bldc-motor-driver) 5, [Servo adapter](motor-drivers/README.md#servo-adapter) 3 | 11 | 3 |
-| [Sensors](sensors/README.md) | measure the robot or the world around it | [Depth camera](sensors/README.md#depth-camera) 16, [2D lidar](sensors/README.md#2d-lidar) 8, [3D lidar](sensors/README.md#3d-lidar) 5, [IMU](sensors/README.md#imu) 6 | 35 | 8 |
+| [Motor drivers](motor-drivers/README.md) | stand between the brain and the motors | [DC motor driver](motor-drivers/README.md#dc-motor-driver) 3, [BLDC motor driver](motor-drivers/README.md#bldc-motor-driver) 5, [Servo adapter](motor-drivers/README.md#servo-adapter) 9 | 17 | 4 |
+| [Sensors](sensors/README.md) | measure the robot or the world around it | [Camera](sensors/README.md#camera) 16, [Depth camera](sensors/README.md#depth-camera) 16, [2D lidar](sensors/README.md#2d-lidar) 8, [3D lidar](sensors/README.md#3d-lidar) 5, [IMU](sensors/README.md#imu) 6 | 51 | 10 |
 <!-- index:end -->
 
 ## Not sure which kind you need?

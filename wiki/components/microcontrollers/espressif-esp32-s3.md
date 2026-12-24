@@ -5,7 +5,7 @@ summary: Espressif's dual-core 240 MHz microcontroller with 2.4 GHz Wi-Fi, Bluet
 tags: [micro-ros, can-bus, esp32, iot, arduino]
 keywords: [esp32-s3, espressif, wifi, bluetooth-le, twai, can, usb, psram, devkitc-1, esp-idf]
 kind: [chip, board]
-alternatives: [raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
+alternatives: [espressif-esp32, raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
 evidence: researched
 last_verified: 2026-11-27
 ---
@@ -23,7 +23,6 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Cores | Clock (MHz) | Memory (KB) | Pins | Logic (V) | Supply (V) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | ESP32-S3 | 2 | 240 | 512 | 45 | 3.3 | 3.0-3.6 | UART, I2C, SPI, CAN, USB, Wi-Fi, bluetooth, SDIO | — | [2026-11-27](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf) | Some variants have flash or PSRAM in the package |
-| ESP32 | 2 | 240 | 520 | — | — | — | UART, CAN, ethernet, Wi-Fi, bluetooth | — | [2026-11-27](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) | — |
 
 **Microcontroller board**
 
@@ -60,13 +59,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 ## Classic ESP32
 
-The original ESP32 (Xtensa LX6) has no USB peripheral, so its boards use
-a USB-UART bridge. It adds Bluetooth Classic (4.2 BR/EDR), an Ethernet MAC, 8 pulse counters and 16
-LED PWM channels against the S3's 4 and 8; both have one TWAI [1][4]. It is still the better buy for
-Bluetooth Classic, wired Ethernet (the [ODRI Solo](../../robots/odri-solo.md) master board), more
-than four hardware encoders, or firmware written for it, such as OpenCat on Petoi's BiBoard. Some
-older variants are not recommended for new designs [4]; the micro-ROS component also lists the newer
-ESP32-C6 and ESP32-P4 [8].
+The first ESP32 is still the better buy for Bluetooth Classic, wired Ethernet, more than four hardware encoders, or firmware written for
+it: [Classic ESP32](espressif-esp32.md) has the comparison, its boards and its traps. It has 16 LED PWM channels against the S3's 8; both have
+one TWAI [1][4]. The micro-ROS component also lists the newer ESP32-C6 and ESP32-P4 [8].
 
 ## Traps
 
@@ -87,6 +82,7 @@ ESP32-S3 modules; of the common ESP32 modules only the ESP32-C3-WROOM-02 may go 
 
 ## Alternatives
 
+- [Classic ESP32](espressif-esp32.md): Bluetooth Classic, Ethernet, eight pulse counters.
 - [Raspberry Pi RP2040](raspberry-pi-rp2040.md): cheaper, no radio; PIO for many servos.
 - [Teensy 4.1](pjrc-teensy-4-1.md): far faster; three CAN, Ethernet, four quadrature decoders.
 - [STM32 Nucleo-F446RE](st-nucleo-f446re.md): the STM32Cube and Zephyr route, with CAN; no radio.

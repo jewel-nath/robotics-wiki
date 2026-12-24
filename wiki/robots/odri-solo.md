@@ -13,7 +13,7 @@ year: 2019
 license: {hardware: BSD-3-Clause, software: BSD-3-Clause, docs: BSD-3-Clause}
 links: {repo: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware", docs: "https://github.com/open-dynamic-robot-initiative/open-dynamic-robot-initiative.github.io/wiki", cad: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/tree/master/mechanics/quadruped_robot_12dof_v1", paper: "https://arxiv.org/abs/1910.00093", site: "https://open-dynamic-robot-initiative.github.io/"}
 specs: {dof: 12, payload_kg: , reach_mm: , mass_kg: 2.5, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "12 ODRI actuator modules: T-Motor Antigravity 4004 300 kV brushless motor, two-stage 9:1 timing-belt reduction, 2.5 N·m at 12 A", mcu: "ODRI master board (ESP32) and six BLMC µDriver dual-motor boards", compute: "external real-time PC over Ethernet or Wi-Fi", sensors: ["optical encoder per motor (Broadcom AEDT-9810)", "IMU (MicroStrain 3DM-CX5-25)"], sim_models: ["URDF/Xacro and PyBullet wrappers (robot_properties_solo: Solo-8, Solo-12)"], ros2: community}
+stack: {actuators: "12 ODRI actuator modules: T-Motor Antigravity 4004 300 kV brushless motor, two-stage 9:1 timing-belt reduction, 2.5 N·m at 12 A", mcu: [espressif-esp32, "ODRI master board (ESP32) and six BLMC µDriver dual-motor boards"], compute: "external real-time PC over Ethernet or Wi-Fi", sensors: ["optical encoder per motor (Broadcom AEDT-9810)", "IMU (MicroStrain 3DM-CX5-25)"], sim_models: ["URDF/Xacro and PyBullet wrappers (robot_properties_solo: Solo-8, Solo-12)"], ros2: community}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 4, hours: , print_hours: }
 maturity: {last_commit: 2022-09-06, stars: 1531, active: false}

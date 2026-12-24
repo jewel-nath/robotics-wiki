@@ -3,7 +3,7 @@ type: part
 name: Raspberry Pi RP2040
 summary: Raspberry Pi's dual Cortex-M0+ microcontroller with 264 KB SRAM and eight PIO state machines, sold on the Raspberry Pi Pico; a cheap, well-documented servo and sensor co-processor for a Linux computer, with no FPU, CAN or radio (the Pico W adds the radio).
 tags: [micro-ros, arduino]
-keywords: [rp2040, raspberry-pi-pico, pico-w, pio, cortex-m0plus, pico-sdk, micropython, arduino-pico, servo-2040, rp2350]
+keywords: [rp2040, raspberry-pi-pico, pico-w, pico-2, pico-2-w, pio, cortex-m0plus, pico-sdk, micropython, arduino-pico, servo-2040, rp2350]
 kind: [chip, board]
 alternatives: [espressif-esp32-s3, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
 evidence: researched
@@ -29,8 +29,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Pico | 2 | 133 | 264 | 2,048 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB | [$4](https://www.adafruit.com/product/4864), 2026-11-27 | [2026-11-27](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf) | — |
-| Pico W | — | — | — | — | — | — | — | — | UART, I2C, SPI, USB, Wi-Fi, bluetooth | [$6](https://www.raspberrypi.com/products/raspberry-pi-pico/), 2026-11-27 | [2026-11-27](https://www.raspberrypi.com/products/raspberry-pi-pico/) | — |
-| Pico 2 | — | — | — | — | — | — | — | — | — | [$5](https://www.raspberrypi.com/products/raspberry-pi-pico/), 2026-11-27 | [2026-11-27](https://www.raspberrypi.com/products/raspberry-pi-pico/) | The price is the lowest of its versions |
+| Pico W | 2 | 133 | 264 | 2,048 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB, Wi-Fi, bluetooth | [$6](https://www.pishop.us/product/raspberry-pi-pico-w/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf) | — |
+| Pico 2 | 2 | 150 | 520 | 4,096 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB | [$5](https://www.pishop.us/product/raspberry-pi-pico-2/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) | — |
+| Pico 2 W | 2 | 150 | 520 | 4,096 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB, Wi-Fi, bluetooth | [$7](https://www.pishop.us/product/raspberry-pi-pico-2-w/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf) | Out of stock at this shop on 2026-12-24 |
 <!-- models:end -->
 
 ## Specs
@@ -64,7 +65,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
   UF2 file to the drive that appears; a 3-pin SWD port serves debugging [2].
 - **Power:** feed VSYS from a 5 V regulator or one Li-ion cell; add a second source through another
   Schottky diode so neither back-powers the other [2]. In USB host mode, put 5 V on VBUS [2].
-- **Successor:** the Pico 2 uses the RP2350 [3], which arduino-pico runs on its Arm or
+- **Successor:** the Pico 2 uses the RP2350 [3], with nearly twice the memory, 150 MHz and 12 PIO state machines [9]; the Pico 2 W adds the radio. arduino-pico runs on its Arm or
   RISC-V cores [5]; the micro-ROS site lists only the RP2040 [6].
 
 ## Traps
@@ -98,3 +99,4 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 6. [micro-ROS: Supported Hardware](https://micro.vulcanexus.org/docs/overview/hardware/), accessed 2026-11-27
 7. [micro_ros_setup README, kilted and jazzy branches](https://github.com/micro-ROS/micro_ros_setup), accessed 2026-11-27
 8. [micro_ros_raspberrypi_pico_sdk README, kilted branch](https://github.com/micro-ROS/micro_ros_raspberrypi_pico_sdk), accessed 2026-11-27
+9. [Raspberry Pi Pico 2 Datasheet](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf), accessed 2026-12-24

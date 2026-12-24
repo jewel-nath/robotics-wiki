@@ -1,0 +1,97 @@
+---
+type: part
+name: Servo adapters
+summary: "The boards between a computer and a bus of smart servos: Waveshare's and Feetech's for STS3215 arms such as the SO-101, ROBOTIS's U2D2 with its power hub for Dynamixel, and boards with a microcontroller of their own; which fits which servo, how the power gets in, and the faults that look like a dead servo."
+tags: [lerobot, so-101, esp32, arduino, leader-follower]
+keywords: [servo-adapter, bus-servo, serial-bus, ttl, half-duplex, rs485, bus-servo-adapter-a, feetech, sts3215, fe-urt-1, fe-urt-2, dynamixel, u2d2, u2d2-power-hub, usb2ax, usb2dynamixel, openrb-150, xiao, pca9685, pwm, latency-timer, usb-serial]
+kind: servo-adapter
+alternatives: [robotis-opencr, espressif-esp32]
+evidence: researched
+last_verified: 2026-12-24
+---
+
+# Servo adapters
+
+Smart servos share one data wire that both sides speak on in turn. A computer cannot do that by itself: an adapter on USB does it. No
+firmware is needed. The program on the computer moves the arm, as [LeRobot](../../robot-learning/frameworks/lerobot.md) does.
+
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Servo adapter**
+
+| Model | Maker | Supply (V) | Rated current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| U2D2 | ROBOTIS | — | — | 9 | 48 × 18 × 14.9 | USB, UART, TTL bus, RS485 | [$36.92](https://robotis.us/products/u2d2), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/parts/interface/u2d2/) | — |
+| Serial bus servo driver board | Waveshare | 9-12.6 | — | — | 42 × 33 | USB, UART, TTL bus | [$4.99](https://www.waveshare.com/bus-servo-adapter-a.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/bus-servo-adapter-a.htm) | Waveshare's name for it is Bus Servo Adapter (A). Its supply must match the servos |
+| U2D2 Power Hub Board | ROBOTIS | 3.5-24 | 10 | — | 48 × 57 | TTL bus, RS485 | [$21.85](https://robotis.us/products/u2d2-power-hub-board-set), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/parts/interface/u2d2_power_hub/) | The U2D2 itself is not in the set. 10 A at most for the whole board |
+| FE-URT-1 | Feetech | — | — | — | — | USB, UART, TTL bus, RS485 | [$10](https://www.seeedstudio.com/Feetech-FE-URT-1-p-6705.html), 2026-12-24 | [2026-12-24](https://files.seeedstudio.com/Bazaar/product_pdf/100036057.pdf), a seller's figures | Up to 1 Mbaud |
+| FE-URT-2 (FE-URT2-C001) | Feetech | — | — | — | — | USB, UART, TTL bus, RS485 | [$14.76](https://www.robotshop.com/products/feetech-fe-urt-2-usb-to-ttl-485-bus-programmer), 2026-12-24 | [2026-12-24](https://openelab.io/products/feetech-fe-urt2-debug-board), a seller's figures | Up to 1 Mbaud. Out of stock at this shop on 2026-12-24. The price has the US customs duty in it |
+| Bus Servo Driver Board for XIAO | Seeed Studio | 5-12 | — | 15 | 42 × 25 | USB, UART, TTL bus | [$5.90](https://www.seeedstudio.com/Bus-Servo-Driver-Board-for-XIAO-p-6413.html), 2026-12-24 | [2026-12-24](https://www.seeedstudio.com/Bus-Servo-Driver-Board-for-XIAO-p-6413.html) | Its supply must match the servos |
+| Servo Driver with ESP32 | Waveshare | 6-12 | — | — | 65 × 30 | USB, TTL bus, Wi-Fi, bluetooth | [$15.99](https://www.waveshare.com/servo-driver-with-esp32.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/servo-driver-with-esp32.htm) | Its supply must match the servos |
+| USB2AX v3.2a | Xevelabs | — | — | — | 36 × 16 | USB, TTL bus | — | [2026-12-24](https://files.seeedstudio.com/Bazaar/product_pdf/105990016.pdf), a seller's figures | Its maker's site was empty on 2026-12-24. 1 Mbaud, no RS485, and it does not feed the servos |
+
+**Robot controller**
+
+| Model | Maker | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| OpenRB-150 | ROBOTIS | 1 | 48 | 32 | 256 | 24 | 3.3 | 3.7-12.6 | 66 × 25 | UART, I2C, SPI, USB, TTL bus | [$28.64](https://robotis.us/products/openrb-150), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/parts/controller/openrb-150/) | 3 A for all servo plugs together. RS485 servos need another board, 24 V ones a supply of their own |
+<!-- models:end -->
+
+## Which one
+
+| Your servos | Take | Why |
+|---|---|---|
+| Feetech STS or SCS, 5 to 12 V, moved by a computer | **Waveshare Bus Servo Adapter (A)**, one for each arm | the usual one: [SO-101](../../robots/so-101.md), [LeKiwi](../../robots/lekiwi.md), [XLeRobot](../../robots/xlerobot.md) and more use it |
+| Feetech with four wires (SMS, RS485), or both kinds | FE-URT-2 | it has a plug for each kind [1] |
+| Feetech, moved by a small board without a computer | Waveshare Servo Driver with ESP32, or Seeed's board with a XIAO | the program runs on the board itself |
+| Dynamixel with three or four wires | U2D2 with its power hub | TTL and RS485, up to 6 Mbaud [2] |
+| Small Dynamixel XL330 or XL430 | the Waveshare board works too | [Koch v1.1](../../robots/koch-v1-1.md) uses one for each arm. Its designer found the U2D2 dear and slow to answer [3] |
+| Dynamixel on a robot without a computer | OpenRB-150 | an Arduino board with four servo plugs, for up to 12.6 V [4] |
+| Hobby servos with a pulse wire | the PCA9685 board | that is another kind of servo: see [PWM servo](../motors/pwm-servo.md) |
+
+## Using it
+
+- **The power goes in at the adapter, and the servos get it unchanged.** So it must fit the servos: 12 V into a chain of 7.4 V servos is
+  too much. Waveshare's board says 9 to 12.6 V, and its documents add that 5 to 8.4 V works too [5].
+- **The U2D2 feeds nothing** [2]. Its power hub does: 3.5 to 24 V, 10 A at most, and only one of its three power plugs at a time [6].
+- **Waveshare's jumpers:** both on `B` for USB, on `A` for the pins of a Raspberry Pi or a microcontroller [7][8].
+- **On those pins** connect RX to RX and TX to TX, not crossed as usual [7].
+- **Count the current.** 253 servos may share the wire, but no plug feeds them all. Six stalled STS3215 ask for 16 A (computed from the
+  servo's page). Feed a long chain at more than one place.
+- **Faster answers:** set the USB serial port's `latency_timer` to 1 ms. ROBOTIS asks for it [2] and ALOHA's authors do it in a udev rule [9].
+
+## Traps
+
+- **No servo answers.** Look in this order: is the servo supply on, are the jumpers on `B`, do all servos have the same speed, does each
+  have its own number? New servos all come with the same one, so set them one by one.
+- **The arm vanishes behind a USB hub.** [XLeRobot-Pro](../../robots/xlerobot-pro.md) did not find its two adapters through a hub that also
+  carried the camera, and ALOHA's authors forbid a hub for the arms [9]. Use the computer's own sockets.
+- **Left and right arm change places** after a restart, because `ttyACM0` goes to the first one found. Name each adapter by its serial
+  number in a udev rule, as ALOHA does [9].
+- **The barrel plug fits and is the wrong one.** Waveshare's jack is 5.5 x 2.1 mm, the plug of a Jetson Orin Nano kit 5.5 x 2.5 mm [10].
+- **Do not mix ST and SC servos** on one board, says Waveshare [11].
+- **OpenRB-150:** all servo plugs together give 3 A, and the USB port only 0.5 A [4]. Its pins bear 3.3 V, no more.
+- **No emergency stop.** An adapter only passes power on. Put the switch in front of it:
+  [Size the power and the emergency stop](../../guides/size-the-power-and-the-emergency-stop.md).
+
+## Alternatives
+
+- [ROBOTIS OpenCR](../microcontrollers/robotis-opencr.md): Dynamixel plugs, a motion sensor and a stronger chip on one board.
+- [Classic ESP32](../microcontrollers/espressif-esp32.md): Waveshare's General Driver has a servo bus and drivers for two wheels.
+- **A board of your own:** [ToddlerBot](../../robots/toddlerbot.md) and [Aero Hand Open](../../robots/aero-hand-open.md) publish theirs.
+- The servos themselves: [Feetech STS3215](../motors/feetech-sts3215.md), [Dynamixel X](../motors/robotis-dynamixel-x.md).
+
+## Sources
+
+1. [OpenELAB: Feetech FE-URT2-C001](https://openelab.io/products/feetech-fe-urt2-debug-board), accessed 2026-12-24
+2. [ROBOTIS Docs: U2D2](https://docs.robotis.com/docs/parts/interface/u2d2/), accessed 2026-12-24
+3. [Low-cost robot arm README, by Alexander Koch](https://github.com/AlexanderKoch-Koch/low_cost_robot), accessed 2026-12-24
+4. [ROBOTIS Docs: OpenRB-150](https://docs.robotis.com/docs/parts/controller/openrb-150/), accessed 2026-12-24
+5. [Waveshare docs: Bus Servo Adapter (A)](https://docs.waveshare.com/Bus_Servo_Adapter_A), accessed 2026-12-24
+6. [ROBOTIS Docs: U2D2 Power Hub](https://docs.robotis.com/docs/parts/interface/u2d2_power_hub/), accessed 2026-12-24
+7. [Waveshare docs: wiring of the Bus Servo Adapter (A)](https://docs.waveshare.com/Bus_Servo_Adapter_A/Product-Wiring-Example), accessed 2026-12-24
+8. [LeRobot docs: SO-101](https://github.com/huggingface/lerobot/blob/main/docs/source/so101.mdx), accessed 2026-12-24
+9. [ALOHA README: USB ports, hubs and names](https://github.com/tonyzhaozh/aloha), accessed 2026-12-24
+10. [Haller hardware inventory](https://github.com/oscardvs/haller_ws/blob/main/docs/hardware_inventory.md), accessed 2026-12-24
+11. [Waveshare: Bus Servo Adapter (A), shop page](https://www.waveshare.com/bus-servo-adapter-a.htm), accessed 2026-12-24

@@ -19,19 +19,11 @@ kilogram, and the wheels of light robots.
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-**Bus servo**
-
-| Model | Maker | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| STS3215, 12 V (ST-3215-C018) | Feetech | 0.98 | 2.94 | 45 | 4-14 | 2.7 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$16.99](https://www.waveshare.com/st3215-servo.htm), 2026-12-24 | [2026-12-24](https://www.feetechrc.com/525603.html) | The shop's lowest price for the STS3215; it depends on the version |
-| STS3215, 7.4 V | Feetech | — | 1.91 | 52 | 4-7.4 | 2.5 | 4,096 | — | — | TTL bus | [$13.89](https://github.com/TheRobotStudio/SO-ARM100), 2026-12-24, marketplace | [2026-12-24](https://www.waveshare.com/st3215-servo.htm), a seller's figures | The price is the one in the SO-101's parts list |
-| STS3250 (ST-3250-C001) | Feetech | 1.57 | 4.9 | 75 | 6-12 | 4.2 | 4,096 | 74.5 | 45.22 × 24.72 × 35 | TTL bus | — | [2026-12-24](https://www.feetechrc.com/562636.html) | 0.133 s for 60° |
-
-**Servo adapter**
-
-| Model | Maker | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|
-| Serial bus servo driver board | Waveshare | 9-12.6 | 42 × 33 | USB, UART, TTL bus | [$4.99](https://www.waveshare.com/bus-servo-adapter-a.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/bus-servo-adapter-a.htm) | Waveshare's name for it is Bus Servo Adapter (A). Its supply must match the servos |
+| Model | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| STS3215, 12 V (ST-3215-C018) | 0.98 | 2.94 | 45 | 4-14 | 2.7 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$16.99](https://www.waveshare.com/st3215-servo.htm), 2026-12-24 | [2026-12-24](https://www.feetechrc.com/525603.html) | The shop's lowest price for the STS3215; it depends on the version |
+| STS3215, 7.4 V | — | 1.91 | 52 | 4-7.4 | 2.5 | 4,096 | — | — | TTL bus | [$13.89](https://github.com/TheRobotStudio/SO-ARM100), 2026-12-24, marketplace | [2026-12-24](https://www.waveshare.com/st3215-servo.htm), a seller's figures | The price is the one in the SO-101's parts list |
+| STS3250 (ST-3250-C001) | 1.57 | 4.9 | 75 | 6-12 | 4.2 | 4,096 | 74.5 | 45.22 × 24.72 × 35 | TTL bus | — | [2026-12-24](https://www.feetechrc.com/562636.html) | 0.133 s for 60° |
 <!-- models:end -->
 
 ## Specs
@@ -50,7 +42,8 @@ The no-load speed of the 12 V one is Waveshare's figure [2]. What the STS3215 co
 
 ## Using it
 
-- **Wiring:** one half-duplex serial wire, power and ground, from servo to servo. A PC needs a small bus adapter [3].
+- **Wiring:** one half-duplex serial wire, power and ground, from servo to servo. A PC needs a small bus adapter [3]:
+  [Servo adapters](../motor-drivers/servo-adapter.md) says which, and what to do when no servo answers.
 - **Give each servo its own number first.** They all leave the factory as ID 1, so connect one at a time while you set it [5].
 - **Modes:** a position within one turn (0 to 4095, middle 2047), steps over many turns, and continuous speed for a wheel [1][5].
 - **Gears for a leader arm:** the 7.4 V version comes with 1/345, 1/191 and 1/147 gears. The SO-101's leader mixes them, so that a

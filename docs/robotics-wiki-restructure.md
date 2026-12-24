@@ -302,6 +302,10 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | What is right for every job, such as the four words for proof, stands once, on the page of Build with AI |
 | 2026-12-24 | A line with a `#` in `tools/moved.yaml` is a heading that went to another page. The website leads its old address there with a script; without one the visitor stays on the first page of the job, with the row of links. GitHub cannot do it |
 | 2026-12-24 | `care` in a `toolbox` block, at most 90 letters: only for what moves real hardware, writes to a chip, puts voltage on a board, or trains on a design on its free plan. 26 tools have one, each taken from `notes` or from what the tool does |
+| 2026-12-24 | Research batch 1: an adapter that has a program of its own (OpenRB-150, Waveshare's General Driver) is a `robot-controller`, like OpenCR. What only passes the servo bus on, and what drives servos and nothing else, is a `servo-adapter`. All rows of servo adapters stand on one page, those of the U2D2 and of Waveshare's board too |
+| 2026-12-24 | A camera's `fov_deg` holds width x height only. Many makers give the angle from corner to corner: that stands in the note, with the word. `resolution_px` is for plain cameras too. The kind of shutter stands in `does` or the note |
+| 2026-12-24 | A Compute Module is a `single-board-computer`, with "needs a carrier board" in its note. One row for each module, named after its version, not for all of a maker's 32 |
+| 2026-12-24 | A robot's `stack` names the row where its maker names the model, and the page where only the kind is known, such as `usb-camera` for a camera without a name |
 
 ## Appendix A: robots whose type changes
 

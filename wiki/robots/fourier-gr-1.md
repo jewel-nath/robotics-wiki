@@ -13,7 +13,7 @@ year: 2023
 license: {hardware: , software: GPL-3.0-only AND MIT, docs: }
 links: {repo: "https://github.com/FFTAI/Wiki-GRx-Models", docs: "https://support-old.fftai.com/en/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/", cad: , paper: , site: "https://www.fftai.com/products-gr1"}
 specs: {arms: 2, dof: 44, payload_kg: 3, reach_mm: , mass_kg: 52, size_mm: "1650 x 524 x 325", speed_mps: 1.39, runtime_h: 0.75}
-stack: {actuators: "32 Fourier Smart Actuators (FSA), up to 230 N·m (maker's claim); Fourier 6-DoF dexterous hands or jaw grippers", mcu: , compute: "Intel i7-13700H mini PC (ASUS), Ubuntu 20.04 with ROS 2", sensors: [realsense-d400, "Intel RealSense depth camera", "IMU"], sim_models: ["URDF (Wiki-GRx-Models: GR1T1 and GR1T2, with or without Fourier hands; GR-2; GR-3)", "MJCF (robosuite GR1 with Fourier hands)"], ros2: }
+stack: {actuators: "32 Fourier Smart Actuators (FSA), up to 230 N·m (maker's claim); Fourier 6-DoF dexterous hands or jaw grippers", mcu: , compute: [mini-pc, "Intel i7-13700H mini PC (ASUS), Ubuntu 20.04 with ROS 2"], sensors: [realsense-d400, "Intel RealSense depth camera", "IMU"], sim_models: ["URDF (Wiki-GRx-Models: GR1T1 and GR1T2, with or without Fourier hands; GR-2; GR-3)", "MJCF (robosuite GR1 with Fourier hands)"], ros2: }
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2025-11-13, stars: 44, active: false}

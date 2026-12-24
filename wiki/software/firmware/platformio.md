@@ -45,6 +45,7 @@ framework = arduino                 ; or espidf, or "arduino, espidf" [6]
 
 ## How an agent works with it
 
+- The ways compared, and a safe first power-on: [Write firmware with AI](../../build-with-ai/firmware/README.md).
 - `pio run -t upload -p /dev/ttyUSB0` builds and flashes; `pio device monitor` shows the log [1].
 - ESP-IDF: `pio run -t menuconfig`; the generated `sdkconfig.<env>` is a build artifact, so commit
   `sdkconfig.defaults` and ignore `sdkconfig.*` [5][6]. Partitions: `board_build.partitions` [5].

@@ -136,6 +136,7 @@ The rest of the README becomes a page of its own, **About and use** (`about.html
 | A set | its tools, each with its picture, at three levels: budget, good, pro. A level changes every pick and the total. Without a script: the budget level |
 | Build with AI | each job as a wide tile with a picture of a real result and its short answer, then the toolbox: a table with small pictures and filters for job, price and proof |
 | Guides, Software, Robot Learning, Skills, Applications | name and one line in two columns, grouped as in their README, with a small picture where there is one. From 20 entries on, a field that filters by a word |
+| A program's page | with a picture in `pictures/programs/`: head as on a component's page. Without one: a page of text |
 | Any page of text | head with path, title, summary, how sure and checked; the text as on a robot's page |
 | Not found | "This page is not here", the search, and the outline of a robot |
 

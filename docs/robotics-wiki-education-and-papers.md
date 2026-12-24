@@ -277,4 +277,7 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 
 ## 11. What waits for the owner
 
-Nothing yet.
+| What | Why it needs you |
+|---|---|
+| Read [Autodesk's page on Fusion for personal use](https://www.autodesk.com/products/fusion-360/personal) in your browser and compare it with [our page](../wiki/software/design/fusion.md) | Autodesk refused our script, so the terms there are second hand: income under $1,000 a year, 10 editable documents, new plans in January 2027 |
+| Look up the price and mass of [OpenExo](../wiki/robots/openexo.md) in its [preprint](https://www.biorxiv.org/content/10.1101/2024.10.02.616295v1) | read once; the second reading was refused |

@@ -17,6 +17,7 @@ Which board runs the motors, encoders and sensors under a ROS 2 computer, on whi
 how does it reach ROS 2? For builders of a small base, an arm, a legged robot or a drone. Skills:
 [fw-mcu](../../skills/fw-mcu/SKILL.md), [fw-rtos-micro-ros](../../skills/fw-rtos-micro-ros/SKILL.md)
 and [fw-serial-can](../../skills/fw-serial-can/SKILL.md); the board pages are linked in the table.
+With an AI agent: [write firmware with AI](../build-with-ai/firmware/README.md).
 
 ## Short answer
 

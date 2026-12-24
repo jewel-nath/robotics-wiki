@@ -7,7 +7,7 @@ keywords: [pcb, circuit, schematic, easyeda, altium, mcp, claude-code, codex, co
 job: circuit-board
 answer: An AI agent working in KiCad, from a brief with numbers in it, with a person approving the placement and someone else checking the result. EasyEDA Pro is the shorter road to an assembled board.
 ways: 8
-tools: 31
+tools: 32
 evidence: researched
 last_verified: 2026-12-23
 ---
@@ -63,7 +63,7 @@ Measured, made, checked and claimed are [the four words of these pages](../READM
 One AI made the same amplifier in both [7]. In KiCad the ground copper stayed as zones that refill after an edit. In EasyEDA Pro it
 arrived as 28 fixed shapes, because the board was imported from a file, and it must be made again after each change. The EasyEDA copy
 also used about 1.5 times as many tokens. EasyEDA was the easier place to find parts and to order. **So: KiCad for a board that will
-change, EasyEDA Pro for a board to order soon.**
+change, EasyEDA Pro for a board to order soon.** Licence, files and traps of each: [KiCad](../../software/design/kicad.md), [EasyEDA](../../software/design/easyeda.md).
 
 ## The tools
 
@@ -83,6 +83,7 @@ It works by tool calls or by scripts: [which is better](steps.md#tool-calls-or-s
 | [kicad-pcb-workflow](../ai-toolbox/README.md#kicad-pcb-workflow) | KiCad | two layers only; its scripts edit KiCad's files directly [13] |
 | [Backplane](../ai-toolbox/README.md#backplane) 0.17 | KiCad and FreeCAD, in its own app | keeps history and comments. It saves a KiCad format that stable KiCad 10 [cannot open](https://github.com/BackplaneWorks/Backplane/issues/2411) |
 | [EasyEDA API skill](../ai-toolbox/README.md#easyeda-api-skill) 1.1 | EasyEDA Pro | the editor's interface has no autorouter, and parts can lose their data without a warning [8] |
+| [EasyEDA CLI skill](../ai-toolbox/README.md#easyeda-cli-skill) | EasyEDA Pro, desktop only | by EasyEDA, which now recommends this way for AI ([source](../../software/design/easyeda.md#how-an-agent-works-with-it), 2026-12-25). No test of it was found |
 | [easyeda-agent](../ai-toolbox/README.md#easyeda-agent) 1.27 | EasyEDA Pro | its showcase gives the time, the help and the faults of five boards; none was made [11] |
 | [eda-agent](../ai-toolbox/README.md#eda-agent) 0.8 | Altium; KiCad and EasyEDA Pro too | experimental: some calls can crash Altium's script engine [9] |
 

@@ -66,7 +66,8 @@ Lines without a source number are the wiki's own advice, or follow from the figu
    particles go into the room: one more reason to let the printer stand where nobody sits.
 4. **Print the test piece first.** The SO-101 has a small gauge that shows whether a servo will fit [4].
 
-How to draw parts that print well: the skill [cad-design-for-printing](../../../skills/cad-design-for-printing/SKILL.md).
+How to draw parts that print well: the skill [cad-design-for-printing](../../../skills/cad-design-for-printing/SKILL.md). Which program makes the layers, and what a
+Bambu Lab printer asks of it: [slicers](../../software/design/slicers.md).
 
 ## Traps
 

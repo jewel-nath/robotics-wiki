@@ -253,7 +253,7 @@ to do the job with an AI agent, compared, and which is better for whom.
 
 | Field | Values |
 |---|---|
-| `job` | `circuit-board`, `3d-model`, `2d-drawing`, `simulation`, `firmware` |
+| `job` | `circuit-board`, `3d-model`, `2d-drawing`, `simulation`, `firmware`, `robot-software` |
 | `answer` | the best way today, in one line, with its condition |
 | `ways` | how many ways the page compares |
 | `tools` | how many tools it names |

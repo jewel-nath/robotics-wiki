@@ -67,3 +67,16 @@
 - {ask: internal resistance, pages: [wiki/lab-tools/testing/battery-tester.md, "wiki/lab-tools/testing/README.md?kind=cell-resistance-tester"]}
 - {ask: build a battery pack, pages: [wiki/lab-tools/sets/build-a-battery-pack/README.md]}
 - {ask: crimping tool, pages: ["wiki/lab-tools/wiring/README.md?kind=crimping-tool"]}
+
+# design programs, firmware and robot software
+- {ask: freecad, pages: [wiki/software/design/freecad.md]}
+- {ask: kicad, pages: [wiki/software/design/kicad.md]}
+- {ask: fusion 360, pages: [wiki/software/design/fusion.md]}
+- {ask: onshape free plan, pages: [wiki/software/design/onshape.md]}
+- {ask: easyeda, pages: [wiki/software/design/easyeda.md]}
+- {ask: slicer, pages: [wiki/software/design/slicers.md]}
+- {ask: bambu studio, pages: [wiki/software/design/slicers.md]}
+- {ask: solidworks urdf, pages: [wiki/software/design/solidworks.md]}
+- {ask: cad to urdf, pages: [wiki/software/design/onshape-to-robot.md, wiki/software/design/robotcad.md]}
+- {ask: write firmware with ai, pages: [wiki/build-with-ai/firmware/README.md]}
+- {ask: ros 2 with ai, pages: [wiki/build-with-ai/robot-software/README.md]}

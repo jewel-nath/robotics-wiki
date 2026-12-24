@@ -99,7 +99,8 @@ robot model, TF frames, sensor data and markers in 3D.
 
 ## How an agent works with it
 
-Recipes are in the [ros2-core](../../../skills/ros2-core/SKILL.md) skill. Ground rules:
+Recipes are in the [ros2-core](../../../skills/ros2-core/SKILL.md) skill, and the ways to work compared in
+[Write robot software with AI](../../build-with-ai/robot-software/README.md). Ground rules:
 
 - Agent shells often start fresh: prefix commands with `source /opt/ros/jazzy/setup.bash &&`, plus
   `source install/setup.bash &&` inside a workspace.

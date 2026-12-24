@@ -51,4 +51,6 @@ sections:
   wiki/applications: robots/mabel
 
 # A job of Build with AI shows pictures/sections/<job>.webp, a real result. Name here what stands for a new job until it has one.
-jobs: {}
+jobs:
+  firmware: components/espressif-esp32-s3-devkitc-1-n32r16v
+  robot-software: robots/turtlebot3

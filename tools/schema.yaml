@@ -65,7 +65,7 @@ types:
     file: README.md  # the three pages of a job stand in its folder, all of them
     required: [job, answer]
     enums:
-      job: &ai_jobs [circuit-board, 3d-model, 2d-drawing, simulation, firmware]
+      job: &ai_jobs [circuit-board, 3d-model, 2d-drawing, simulation, firmware, robot-software]
   ai-steps:
     file: steps.md
     required: [job]

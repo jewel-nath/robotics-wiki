@@ -86,8 +86,8 @@ does (see [ros2_control](../manipulation/ros2-control.md)). In a launch file, wr
 `ParameterValue(Command(['xacro ', path]), value_type=str)` [5].
 
 **Inertia from CAD.** Export from the CAD model, not by hand. Common exporters:
-[onshape-to-robot](https://github.com/Rhoban/onshape-to-robot), the
-[SolidWorks exporter](https://github.com/ros/solidworks_urdf_exporter),
+[onshape-to-robot](../design/onshape-to-robot.md), [RobotCAD](../design/robotcad.md) for FreeCAD, those for
+[SolidWorks](../design/solidworks.md#files-for-a-robot),
 [fusion2urdf-ros2](https://github.com/dheena2k2/fusion2urdf-ros2),
 [FreeCAD CROSS](https://github.com/galou/freecad.cross) and [Phobos](https://github.com/dfki-ric/phobos)
 for Blender. Check what you get: mass in kg, tensor in kg·m² about the centre of mass, axes

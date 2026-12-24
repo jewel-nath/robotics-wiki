@@ -189,7 +189,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [hyperframes](https://github.com/heygen-com/hyperframes) | app | video | installed | Apache-2.0 | — | 2026-12-24 | Trial as the renderer for video-cad-exploded. |
 | [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | — | 2026-12-24 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
 
-### Watching (82)
+### Watching (84)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
@@ -243,6 +243,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [drcy](https://allspice.io/drcy) | app | pcb | referenced | proprietary | — | 2026-12-24 | Part of AllSpice, a hosted service for hardware teams; prices only on request. |
 | [easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent) | skill | pcb | referenced | MIT | — | 2026-12-24 | Its documents are in Chinese, with an English README. |
 | [easyeda-api-skill](https://github.com/easyeda/easyeda-api-skill) | skill | pcb | referenced | none | — | 2026-12-24 | No licence found in its repository or its package file, so nothing of it may be copied. |
+| [easyeda-cli-skill](https://github.com/easyeda/easyeda-cli-skill) | skill | pcb | referenced | Apache-2.0 | — | 2026-12-25 | Needs the desktop program of EasyEDA Pro, 4.1.70 or newer; the version in the browser has no command line. |
 | [eda-agent](https://github.com/salitronic/eda-agent) | mcp | pcb | referenced | Apache-2.0 | — | 2026-12-24 | Its maker calls it experimental: some of its about 650 tools can crash Altium's script engine, so work on a copy. |
 | [flux](https://www.flux.ai/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Your design is on its servers. |
 | [heypcb-mcp](https://github.com/HeyPCB/heypcb-mcp) | mcp | pcb | referenced | MIT | — | 2026-12-24 | The checks run on your computer without an account. |
@@ -256,6 +257,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [sheetsdata-mcp](https://github.com/octoco-ltd/sheetsdata-mcp) | mcp | pcb | referenced | MIT | — | 2026-12-24 | A hosted service; only its connectors are open. |
 | [traceformer](https://traceformer.io/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Your schematic goes to its servers; it says that it does not train on it. |
 | [bagel](https://github.com/Extelligence-ai/bagel) | mcp | ros2 | referenced | Apache-2.0 | — | 2026-12-24 | It reads recordings on your computer and stays out of the robot's control loop. |
+| [openrua](https://github.com/terminalworld/OpenRUA) | app | ros2 | referenced | Apache-2.0 | — | 2026-12-25 | By the authors of the paper of the same name (arXiv 2610.02459). |
 | [robium](https://github.com/robium-ai/robium) | skill | ros2 | referenced | MIT | — | 2026-12-24 | Its setup makes a workspace with git checkouts and connects itself to the agents it finds. |
 | [ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) | mcp | ros2 | referenced | Apache-2.0 | — | 2026-12-24 | It moves a real robot in the same way as a simulated one, so check which one is connected, and keep a hand on the emergency stop. |
 | [ros2-agent-kit](https://github.com/fujitatomoya/ros2-agent-kit) | skill | ros2 | referenced | Apache-2.0 | — | 2026-12-24 | A personal project of a ROS 2 maintainer, not an official one, and one month old when read. |

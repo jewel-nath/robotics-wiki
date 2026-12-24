@@ -101,15 +101,17 @@ made smaller. Their entries there name the owner and the source. These are
 the licences of those repositories; a logo stays its owner's mark.
 
 - AGPL-3.0: programs/copperpour, programs/kicad-mcp-pro, programs/kiln
-- Apache-2.0: programs/bagel, programs/cli-anything, programs/dimos,
-  programs/eda-agent, programs/hyperframes, programs/isaac-sim-skills,
-  programs/openai-community-plugins, programs/openpe, programs/pcbl,
-  programs/robotics-agent-skills, programs/robotics-antigravity-plugin,
-  programs/ros-mcp-server, programs/ros2-agent-kit,
-  programs/ros2-engineering-skills, programs/solidcraft,
-  programs/unitree-go2-mcp-server
+- Apache-2.0: programs/bagel, programs/build123d, programs/cadquery,
+  programs/cli-anything, programs/dimos, programs/eda-agent,
+  programs/hyperframes, programs/isaac-sim-skills,
+  programs/openai-community-plugins, programs/openpe, programs/openrua,
+  programs/pcbl, programs/robotics-agent-skills,
+  programs/robotics-antigravity-plugin, programs/ros-mcp-server,
+  programs/ros2-agent-kit, programs/ros2-engineering-skills,
+  programs/solidcraft, programs/unitree-go2-mcp-server
 - BSD-3-Clause: programs/isaac-lab-skills
 - GPL-3.0: programs/cadam, programs/mcp-for-blender
+- LGPL-2.1: programs/freecad, programs/robotcad
 - MIT: programs/agent-screenplay, programs/architecture-diagram,
   programs/awesome-copilot, programs/backplane, programs/benchtop-mcp,
   programs/diagram-design, programs/earshot, programs/easyeda-agent,
@@ -117,10 +119,10 @@ the licences of those repositories; a logo stays its owner's mark.
   programs/heypcb-mcp, programs/huashu-motion, programs/jlink-mcp,
   programs/kicad-happy, programs/kicad-mcp-server,
   programs/kicad-pcb-workflow, programs/make-blender-education-video-skill,
-  programs/makemyclip-editor, programs/manim-skill, programs/openharness,
-  programs/platformio-mcp, programs/rigol-mcp, programs/robium,
-  programs/sheetsdata-mcp, programs/siglent-sds-mcp, programs/text-to-cad,
-  programs/video-use
+  programs/makemyclip-editor, programs/manim-skill,
+  programs/onshape-to-robot, programs/openharness, programs/platformio-mcp,
+  programs/rigol-mcp, programs/robium, programs/sheetsdata-mcp,
+  programs/siglent-sds-mcp, programs/text-to-cad, programs/video-use
 - MPL-2.0: programs/ros2-mcp
 
 Every outside source is recorded in sources/registry.yaml, and every picture

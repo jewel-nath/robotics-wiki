@@ -54,7 +54,7 @@ Measured, made, checked and claimed are [the four words of these pages](../READM
 | I need camera pictures, or thousands of robots at once | [Isaac Sim](../../software/simulation/isaac-sim.md) | made for both; needs a strong NVIDIA card |
 | Is my circuit quiet, stable and inside its limits? | ngspice by script, with parts that vary | it is how the measured board was checked [1] |
 | Will the bracket hold? | `cad step solve` and a sum by hand ([skill](../../../skills/cad-drawings-and-checks/SKILL.md)) | a first answer in seconds |
-| Does my firmware start, connect and react? | Wokwi | ESP32 and other boards without hardware |
+| Does my firmware start, connect and react? | Wokwi, or Renode for other chips ([compared](../firmware/README.md#the-tools)) | ESP32 and other boards without hardware |
 | Heat, air, vibration, impact, fatigue | a person who knows the field | none of the checks here covers them |
 
 More on the choice of a robot simulator: [Choose a robot simulator](../../guides/choose-a-simulator.md).

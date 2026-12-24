@@ -21,7 +21,7 @@ sources:
     toolbox: {name: Robotics Agent Skills, job: [ros2, simulation, robot-learning], does: "28 skills for robot code: ROS 1 and 2, sensors, start-up, tests, learning; a harness finds faults of a program in simulation", works_with: [ROS 2, MuJoCo, LeRobot, Claude Code, Codex], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-12, commit: "f9bc546", commit_date: 2026-08-12, release: , stars: 401, archived: false}
-    used_in: [skills/ros2-core, skills/ros2-web-bridge, skills/ops-docker-ci, skills/perception-camera, skills/perception-lidar, skills/arch-safety, skills/arch-robot-architecture, skills/ops-bringup]
+    used_in: [skills/ros2-core, skills/ros2-web-bridge, skills/ops-docker-ci, skills/perception-camera, skills/perception-lidar, skills/arch-safety, skills/arch-robot-architecture, skills/ops-bringup, wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: The commit the old skills were adapted from was never recorded; this baseline is the upstream head at registration.
@@ -73,7 +73,7 @@ sources:
     pinned: {version: 0.1.28, commit: }
     package: {pypi: freecad-mcp}
     baseline: {as_of: 2026-12-23, commit: "987dfb4", commit_date: 2026-12-14, release: , stars: 3839, archived: false}
-    used_in: [skills/cad-freecad-mcp, mcp/freecad.md, .mcp.example.json]
+    used_in: [skills/cad-freecad-mcp, mcp/freecad.md, .mcp.example.json, wiki/software/design/freecad.md]
     benchmark:
     install: uvx freecad-mcp@0.1.28, plus the FreeCADMCP addon 0.1.28 in FreeCAD's Mod folder
     last_checked: 2026-12-24
@@ -115,7 +115,7 @@ sources:
     pinned: {version: 0.11.16, commit: "1dba9d3"}
     package: {pypi: cad}
     baseline: {as_of: 2026-12-23, commit: "505e299", commit_date: 2026-12-21, release: v0.11.30, stars: 29274, archived: false}
-    used_in: [skills/cad-drawings-and-checks, wiki/build-with-ai/2d-drawing/README.md, wiki/build-with-ai/3d-cad/README.md, wiki/build-with-ai/simulation/README.md]
+    used_in: [skills/cad-drawings-and-checks, wiki/build-with-ai/2d-drawing/README.md, wiki/build-with-ai/3d-cad/README.md, wiki/build-with-ai/simulation/README.md, wiki/software/design/build123d.md]
     benchmark:
     install: uv tool install cad==0.11.16, then turn its telemetry and automatic updates off
     last_checked: 2026-12-24
@@ -216,7 +216,7 @@ sources:
     toolbox: {name: Copperpour, job: [pcb, parts], does: "Lets an agent draw schematics, place and route the open board, run ERC and DRC, find JLCPCB parts and write factory files", works_with: [KiCad 10, any MCP client], price: free, proof: checked}
     pinned: {version: 0.21.1, commit: }
     baseline: {as_of: 2026-12-23, commit: "a4ce0d3", commit_date: 2026-12-23, release: v0.21.1, stars: 80, archived: false}
-    used_in: [skills/pcb-kicad-mcp, mcp/copperpour.md, .mcp.example.json, wiki/build-with-ai/pcb-design/README.md]
+    used_in: [skills/pcb-kicad-mcp, mcp/copperpour.md, .mcp.example.json, wiki/build-with-ai/pcb-design/README.md, wiki/software/design/kicad.md]
     benchmark:
     install: one program from its release archive; see mcp/copperpour.md
     last_checked: 2026-12-24
@@ -1194,7 +1194,7 @@ sources:
     pinned: {version: , commit: }
     package: {pypi: build123d-mcp}
     baseline: {as_of: 2026-12-24, commit: "7d2d84d", commit_date: 2026-12-23, release: 0.3.94, stars: 212, archived: false}
-    used_in: [wiki/build-with-ai/3d-cad/README.md]
+    used_in: [wiki/build-with-ai/3d-cad/README.md, wiki/software/design/build123d.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Runs the agent's Python on your computer. Its setup starts the newest version each time (`@latest`), so pin one. Its maker reports 100 % valid parts on CADGenBench, up from 88 % (June 2026)."
@@ -1230,7 +1230,7 @@ sources:
     toolbox: {name: "Autodesk's Fusion MCP servers", job: [cad], does: "Three servers by Autodesk: one models in the Fusion you have open, one reads project data, one runs Fusion in the cloud", works_with: [Autodesk Fusion, any MCP client], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
-    used_in: [wiki/build-with-ai/3d-cad/README.md]
+    used_in: [wiki/build-with-ai/3d-cad/README.md, wiki/software/design/fusion.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "The cloud servers need an Autodesk account and see your project data; the one that runs Fusion in the cloud needs a Fusion licence and is a public beta. Fusion costs $680 a year; personal use is free with limits (2026-12-24). The pages do not say if the personal version has the server."
@@ -1266,7 +1266,7 @@ sources:
     toolbox: {name: "Onshape FeatureScript MCP", job: [cad], does: "Lets an agent write, test and repair custom features for Onshape in its own language, FeatureScript", works_with: [Onshape, Claude, ChatGPT, Gemini], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
-    used_in: [wiki/build-with-ai/3d-cad/README.md]
+    used_in: [wiki/build-with-ai/3d-cad/README.md, wiki/software/design/onshape.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "From Onshape Labs, an early-access programme. Your models are in Onshape's cloud. Onshape has a free plan for personal projects; paid plans start at $1,500 a year for each user (2026-12-24)."
@@ -1356,7 +1356,7 @@ sources:
     toolbox: {name: "SolidWorks AI companions", job: [cad, simulation], does: "AURA answers questions; LEO builds assemblies, adds features to STEP files, starts simulations and repairs errors", works_with: [SolidWorks], price: paid, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
-    used_in: [wiki/build-with-ai/3d-cad/README.md, wiki/build-with-ai/2d-drawing/README.md]
+    used_in: [wiki/build-with-ai/3d-cad/README.md, wiki/build-with-ai/2d-drawing/README.md, wiki/software/design/solidworks.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Comes with a SolidWorks Design subscription; its use is counted in tokens, and more can be bought. Only its maker's claims were found."
@@ -1511,6 +1511,24 @@ sources:
     notes: "No licence found in its repository or its package file, so nothing of it may be copied. It runs the agent's code inside the open editor."
     history:
       - {date: 2026-12-24, event: registered, note: read for the AI toolbox}
+
+
+  - id: easyeda-cli-skill
+    url: https://github.com/easyeda/easyeda-cli-skill
+    kind: skill
+    area: pcb
+    relation: referenced
+    status: watching
+    license: Apache-2.0
+    toolbox: {name: "EasyEDA CLI skill", job: [pcb], does: "By EasyEDA itself: an agent draws in the desktop program from the command line, and writes Gerber, parts list and STEP", works_with: [EasyEDA Pro, Claude Code], price: free, proof: claimed}
+    pinned: {version: , commit: }
+    baseline: {as_of: 2026-12-25, commit: "0bbcd31", commit_date: 2026-12-09, release: , stars: 141, archived: false}
+    used_in: [wiki/software/design/easyeda.md, wiki/build-with-ai/pcb-design/README.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "Needs the desktop program of EasyEDA Pro, 4.1.70 or newer; the version in the browser has no command line. EasyEDA's own documents recommend it for AI over the bridge of its older skill. Its access to a board's data is still called alpha."
+    history:
+      - {date: 2026-12-25, event: registered, note: found while writing the page of EasyEDA}
 
 
   - id: easyeda-agent
@@ -1761,7 +1779,7 @@ sources:
     toolbox: {name: "Wokwi's MCP server", job: [simulation, firmware], does: "By Wokwi: an agent starts your firmware on a simulated board, reads its serial output, and presses the buttons", works_with: [Wokwi, ESP32, Arduino, Raspberry Pi Pico, any MCP client], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "ef93c18", commit_date: 2026-12-19, release: v0.29.1, stars: 79, archived: false}
-    used_in: [wiki/build-with-ai/simulation/README.md]
+    used_in: [wiki/build-with-ai/simulation/README.md, wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Its maker calls it experimental. It needs a token from Wokwi's site. Free for open projects; on that plan projects are public (2026-12-24). Wokwi also has skills for agents, wokwi/skills."
@@ -1818,7 +1836,7 @@ sources:
     pinned: {version: , commit: }
     package: {pypi: ros-mcp}
     baseline: {as_of: 2026-12-24, commit: "476591a", commit_date: 2026-09-23, release: 3.1.2, stars: 1609, archived: false}
-    used_in: [wiki/build-with-ai/simulation/README.md]
+    used_in: [wiki/build-with-ai/simulation/README.md, wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "It moves a real robot in the same way as a simulated one, so check which one is connected, and keep a hand on the emergency stop."
@@ -1836,7 +1854,7 @@ sources:
     toolbox: {name: "ROS2 MCP", job: [ros2, real-robots], does: "Lets an agent read, publish and call on a ROS 2 robot without rosbridge, and see maps and point clouds as pictures", works_with: [ROS 2 Jazzy, ROS 2 Humble, Docker, any MCP client], price: free, proof: claimed, care: "It can move a real robot. ROS2_MCP_READONLY=1 takes away the tools that act."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "4f287b0", commit_date: 2026-10-14, release: 2610, stars: 102, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "It can move a real robot. Start it with ROS2_MCP_READONLY=1, which takes away the tools that act. The image in Docker's own catalogue is older and does not have that mode."
@@ -1854,7 +1872,7 @@ sources:
     toolbox: {name: "ROS 2 Engineering Skills", job: [ros2], does: "Teaches an agent to look at the running system before it changes ROS 2 code, and finds launch and package mistakes", works_with: [ROS 2, Claude Code, Codex], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "94ff52c", commit_date: 2026-12-19, release: v1.12.1, stars: 269, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "As a Claude Code plugin it adds hooks that run by themselves at each session; read hooks/hooks.json first. Its examples are illustrations, not measured results, as its README says."
@@ -1872,12 +1890,31 @@ sources:
     toolbox: {job: [ros2], does: "Skills and checks by a ROS 2 maintainer: build packages, repair builds, and send changes that keep the project's rules", works_with: [ROS 2, Claude Code, Codex, Gemini CLI], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "9e219a2", commit_date: 2026-12-20, release: v0.4.2, stars: 29, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "A personal project of a ROS 2 maintainer, not an official one, and one month old when read. Its hooks run by themselves and can stop a commit or a command; read them first."
     history:
       - {date: 2026-12-24, event: registered, note: read for the AI toolbox}
+
+
+  - id: openrua
+    url: https://github.com/terminalworld/OpenRUA
+    kind: app
+    area: ros2
+    relation: referenced
+    status: watching
+    license: Apache-2.0
+    toolbox: {name: OpenRUA, job: [real-robots, ros2, simulation], does: "Gives a coding agent a terminal on a ROS 2 robot, real or simulated: it looks, writes its own programs, runs them and tries again", works_with: [ROS 2, MoveIt 2, Claude Code, Codex], price: free, proof: claimed, care: "It writes and runs programs that move a real arm: a hand on the emergency stop."}
+    pinned: {version: , commit: }
+    package: {pypi: openrua}
+    baseline: {as_of: 2026-12-25, commit: "be7eb6b", commit_date: 2026-12-17, release: v0.33.3, stars: 234, archived: false}
+    used_in: [wiki/build-with-ai/robot-software/README.md, wiki/build-with-ai/robot-software/tests.md]
+    benchmark:
+    last_checked: 2026-12-25
+    notes: "By the authors of the paper of the same name (arXiv 2610.02459). It runs on Linux and in Docker, and the coding agent costs money. Its makers report 23 of 30 tasks done on a real Franka arm. Not run here."
+    history:
+      - {date: 2026-12-25, event: registered, note: found while writing the page on robot software}
 
 
   - id: bagel
@@ -1891,7 +1928,7 @@ sources:
     pinned: {version: , commit: }
     package: {pypi: bagel-mcp}
     baseline: {as_of: 2026-12-24, commit: "b5b4440", commit_date: 2026-12-21, release: 2.5.21, stars: 415, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "It reads recordings on your computer and stays out of the robot's control loop. The first start downloads about 1 GB. Live robots need its Docker images."
@@ -1910,7 +1947,7 @@ sources:
     pinned: {version: , commit: }
     package: {npm: robium-ai}
     baseline: {as_of: 2026-12-24, commit: "ce94495", commit_date: 2026-10-07, release: 0.13.0, stars: 113, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Its setup makes a workspace with git checkouts and connects itself to the agents it finds. One example calls Gemini, which can cost money. The licences of the models it downloads differ; one has none, as its README says."
@@ -1928,7 +1965,7 @@ sources:
     toolbox: {name: "Nav2 MCP Server", job: [ros2, real-robots], does: "Lets an agent send a Nav2 robot to a place, through waypoints or to its dock, watch the way and cancel it", works_with: [Nav2, ROS 2, any MCP client], price: free, proof: claimed, care: "It moves a real robot; try it in simulation first."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "7cf6321", commit_date: 2026-05-22, release: , stars: 89, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "QUIET: no change since 2026-05-22, and no release. It moves a real robot; try it in simulation first."
@@ -1948,7 +1985,7 @@ sources:
     toolbox: {name: "DimOS", job: [real-robots, simulation], does: "A robot system for agents: maps, navigation, grasping and memory as tools, for dogs, humanoids, arms and drones", works_with: [Unitree Go2 and G1, xArm, AgileX Piper, MuJoCo, any MCP client], price: free-paid-parts, proof: claimed, care: "It moves real robots; begin with its recorded or simulated run."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "6529b9e", commit_date: 2026-12-24, release: v0.0.16.post1, stars: 4892, archived: false}
-    used_in: [wiki/robots/moss.md]
+    used_in: [wiki/robots/moss.md, wiki/build-with-ai/robot-software/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "It moves real robots; begin with its recorded or simulated run. Its installer is a script from the web. Since the last package on PyPI, new versions come only as a checkout or an AppImage. Remote control over the internet needs a key of its service."
@@ -2097,7 +2134,7 @@ sources:
     toolbox: {name: "Espressif's documentation server", job: [firmware], does: "By Espressif: an agent searches the current documents of the ESP32 family and gets the text with its address", works_with: [ESP-IDF, Arduino-ESP32, any MCP client], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Hosted by Espressif, so your questions go there. Sign-in with GitHub or WeChat; 40 questions an hour and 200 a day (2026-12-24). It only reads documents."
@@ -2115,7 +2152,7 @@ sources:
     toolbox: {name: "The server inside ESP-IDF", job: [firmware], does: "By Espressif: an agent sets the chip, builds the project, flashes it to the board and looks up the serial ports", works_with: [ESP-IDF 6, ESP32 family, Claude Code, Cursor], price: free, proof: claimed, care: "It writes to the board you connected."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "b30ad8b", commit_date: 2026-12-23, release: v6.1.1, stars: 19824, archived: false}
-    used_in: [wiki/software/firmware/esp-idf.md]
+    used_in: [wiki/software/firmware/esp-idf.md, wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Part of ESP-IDF since version 6.0; switch on the feature `mcp` when you install it. Runs on your computer without an account. It writes to the board you connected."
@@ -2134,7 +2171,7 @@ sources:
     pinned: {version: , commit: }
     package: {npm: platformio-mcp}
     baseline: {as_of: 2026-12-24, commit: "297fcb0", commit_date: 2026-11-07, release: 3.1.0, stars: 58, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "It writes to real boards; risky steps wait for a person's approval. Its product name is now PIO Agent, its package still platformio-mcp."
@@ -2152,7 +2189,7 @@ sources:
     toolbox: {name: "Embedded Debugger MCP", job: [firmware], does: "Lets an agent stop a chip, read its memory, set breakpoints, flash it, read its log and explain a crash", works_with: [ST-Link, J-Link, OpenOCD, STM32, ESP32-S3, any MCP client], price: free, proof: claimed, care: "A stopped chip no longer controls its motors: cut the motor power first."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "b6d4d8b", commit_date: 2026-12-08, release: v0.4.0, stars: 231, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "A stopped chip no longer controls its motors, so cut the motor power first. Erasing the chip is off until you allow it in its settings. You build it from source with Rust."
@@ -2170,7 +2207,7 @@ sources:
     toolbox: {job: [firmware], does: "Lets an agent build an STM32CubeIDE project, flash it, talk to the board over serial and read its memory", works_with: [STM32CubeIDE, ST-Link, OpenOCD, Claude Code], price: free, proof: claimed, care: "It flashes a real board, and gives the agent your probe and serial ports with no sandbox."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "17fa980", commit_date: 2026-10-27, release: , stars: 27, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "For macOS and Linux. Made for one person's way of working, as its maker says. It gives the agent your compiler, probe and serial ports, with no sandbox."
@@ -2189,7 +2226,7 @@ sources:
     pinned: {version: , commit: }
     package: {npm: jlink-mcp}
     baseline: {as_of: 2026-12-24, commit: "ad0c023", commit_date: 2026-10-26, release: 0.8.0, stars: 58, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Needs SEGGER's own software and an ARM Cortex-M chip. It can write the chip's flash, and a stopped chip no longer controls its motors. Its support for OpenOCD and Black Magic Probe is in beta."
@@ -2207,7 +2244,7 @@ sources:
     toolbox: {name: "Embedded AI Harness", job: [firmware], does: "Leads an agent from an idea to tested firmware: a written spec first, then code, flash and tests on a real ESP32", works_with: [ESP32, Claude Code], price: free, proof: claimed, care: "It flashes real boards by itself, and its test bench has no password."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "db6a093", commit_date: 2026-10-09, release: v1.0.1, stars: 311, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "The agent flashes and tests real boards by itself, through a test bench that you build from a Raspberry Pi. The bench has no password, so keep it in a network you trust, as its README says."
@@ -2226,7 +2263,7 @@ sources:
     pinned: {version: , commit: }
     package: {npm: arduino-mcp-server}
     baseline: {as_of: 2026-12-24, commit: "c020098", commit_date: 2026-08-22, release: 0.2.8, stars: 27, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "By volunteers, not by Arduino. Its check of pins and batteries is a table of rules, no measurement. The package on npm is from 2026-03-08; later changes are only in the repository."
@@ -2244,7 +2281,7 @@ sources:
     toolbox: {job: [firmware], does: "Gives an agent a serial port: it keeps what a board sends, waits for a text, answers, and catches the board's start", works_with: [USB serial adapters, Arduino, STM32, ESP32, any MCP client], price: free, proof: claimed, care: "It can write to any serial port: a motor controller there obeys it too."}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "0b1dacc", commit_date: 2026-12-24, release: v0.9.4, stars: 24, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "It can write to any serial port, so a motor controller there obeys it too; its list of allowed ports limits that."
@@ -2262,7 +2299,7 @@ sources:
     toolbox: {name: "Nordic MCP", job: [firmware], does: "By Nordic: gives an agent the documents of its nRF chips, and steps to set up, build, flash and test a project", works_with: [nRF Connect SDK, Zephyr, VS Code, Claude Code, Cursor], price: not-stated, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Hosted by Nordic, so your questions go there. It needs a myNordic account. No price is named on its pages (2026-12-24). With an nRF Cloud account it can also read data of your devices."
@@ -2282,7 +2319,7 @@ sources:
     toolbox: {name: "Saleae's Logic 2 MCP server", job: [test-instruments, firmware], does: "By Saleae, inside its program Logic 2: an agent starts a recording, decodes I2C, SPI or UART, and saves the data", works_with: ["Saleae Logic 8, Pro 8 and Pro 16", Claude Code, Codex, any MCP client], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: , commit_date: , release: , stars: , archived: }
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "Its maker calls it experimental. No price of its own, but of use only with a Saleae analyser; the Logic MSO is not supported yet. Runs on your computer."
@@ -2356,7 +2393,7 @@ sources:
     toolbox: {name: "sigrok MCP Server", job: [test-instruments, firmware], does: "Lets an agent record with a cheap logic analyser and decode I2C, SPI, UART, CAN and over 100 other protocols", works_with: [sigrok, logic analysers, Docker, any MCP client], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-24, commit: "71a652d", commit_date: 2026-05-20, release: v0.2.0, stars: 19, archived: false}
-    used_in: []
+    used_in: [wiki/build-with-ai/firmware/README.md]
     benchmark:
     last_checked: 2026-12-24
     notes: "The last change of its main branch is from 2026-05-20. In Docker it reaches a USB analyser only with `--privileged`, which gives it wide rights; the program without Docker does not need that. Some analysers need a firmware file."

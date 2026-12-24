@@ -1,12 +1,23 @@
 # Software
 
-The programs and platforms you design, simulate, program and build in, and the libraries, frameworks and ROS 2 packages to build a
+The programs and platforms you design, simulate, program and build in, from [FreeCAD](design/freecad.md) and [KiCad](design/kicad.md) to a
+[slicer](design/slicers.md), and the libraries, frameworks and ROS 2 packages to build a
 robot's software on: navigation, SLAM, motion planning, perception, control and firmware. To choose between them, start with the
 [guides](../guides/README.md). `first-class` tools also have skills and a tested set-up here; `documented` ones have their page only.
 
 <!-- index:start -->
 | Name | Kind | Area | Support | Licence | Tested | Agent access | Verified |
 |---|---|---|---|---|---|---|---|
+| [Autodesk Fusion (Fusion 360)](design/fusion.md) | tool | cad | documented | proprietary | — | mcp | 2026-12-25 |
+| [build123d](design/build123d.md) | library | cad | documented | Apache-2.0 | — | script | 2026-12-25 |
+| [CadQuery](design/cadquery.md) | library | cad | documented | Apache-2.0 | — | script | 2026-12-25 |
+| [FreeCAD](design/freecad.md) | tool | cad | first-class | LGPL-2.1-or-later | 26.3.0 | script | 2026-12-25 |
+| [Onshape](design/onshape.md) | tool | cad | documented | proprietary | — | mcp | 2026-12-25 |
+| [onshape-to-robot](design/onshape-to-robot.md) | tool | cad | documented | MIT | — | cli | 2026-12-25 |
+| [OpenSCAD](design/openscad.md) | tool | cad | documented | GPL-2.0 | — | cli | 2026-12-25 |
+| [RobotCAD](design/robotcad.md) | tool | cad | documented | LGPL-2.1 | — | mcp | 2026-12-25 |
+| [Slicers: OrcaSlicer, PrusaSlicer, Bambu Studio](design/slicers.md) | tool | cad | documented | AGPL-3.0 | — | cli | 2026-12-25 |
+| [SolidWorks](design/solidworks.md) | tool | cad | documented | proprietary | — | api | 2026-12-25 |
 | [ros2_control](manipulation/ros2-control.md) | framework | control | — | Apache-2.0 | — | script | 2026-11-18 |
 | [Arduino](firmware/arduino.md) | framework | firmware | — | LGPL-2.1-or-later | — | cli | 2026-11-27 |
 | [ArduPilot](firmware/ardupilot.md) | framework | firmware | — | GPL-3.0-or-later | — | cli | 2026-11-27 |
@@ -35,6 +46,8 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [Nav2](navigation/nav2.md) | framework | nav | — | Apache-2.0 AND BSD-3-Clause AND LGPL-2.1-or-later AND MIT | — | cli | 2026-11-24 |
 | [Open-RMF](navigation/open-rmf.md) | framework | nav | — | Apache-2.0 | — | script | 2026-11-25 |
 | [PythonRobotics](navigation/pythonrobotics.md) | library | nav | — | MIT | — | script | 2026-11-24 |
+| [EasyEDA](design/easyeda.md) | tool | pcb | documented | proprietary | — | cli | 2026-12-25 |
+| [KiCad](design/kicad.md) | tool | pcb | first-class | GPL-3.0-or-later | 10.0.8 | cli | 2026-12-25 |
 | [AprilTag](perception/apriltag.md) | library | perception | — | BSD-2-Clause | — | cli | 2026-11-23 |
 | [Cartographer](perception/cartographer.md) | library | perception | — | Apache-2.0 | — | cli | 2026-11-23 |
 | [CloudCompare](perception/cloudcompare.md) | tool | perception | documented | GPL-2.0-or-later | — | cli | 2026-11-23 |

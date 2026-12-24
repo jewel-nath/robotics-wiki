@@ -23,7 +23,8 @@ caliper to a part that fits, is in [the steps](steps.md), and what was really ma
 - **Best for robot parts: an AI agent that writes the CAD as a script.** All sizes stand in one file, a change rebuilds everything, and a
   program can check the result. Take **FreeCAD** for a whole robot, and **build123d** or **OpenSCAD** for a single part.
 - **You already work in Fusion, Onshape or SolidWorks:** stay there. Fusion and Onshape have their own link for an AI agent, and
-  SolidWorks has AI built in.
+  SolidWorks has AI built in. The limits of their cheap plans: [Fusion](../../software/design/fusion.md#price-and-terms), [Onshape](../../software/design/onshape.md#price-and-terms),
+  [SolidWorks](../../software/design/solidworks.md#price-and-terms).
 - **You want a first shape and install nothing:** a text-to-CAD service such as Zoo or Claude 3D Builds.
 - **Mesh generators such as Meshy are for figures and covers,** not for parts that must fit [5].
 - **Give sizes, not photos.** In the clearest test, a hook modelled from photos looked nothing like the real one, and the one from
@@ -86,10 +87,10 @@ ways above, and versions are the newest found on 2026-12-23.
 
 | Tool | Know before you start |
 |---|---|
-| [FreeCAD](https://github.com/FreeCAD/FreeCAD) 26.3 (LGPL-2.1-or-later) | runs scripts without a window. The wiki has tested recipes for [parts](../../../skills/cad-freecad-scripting/SKILL.md) and [whole robots](../../../skills/cad-freecad-parametric/SKILL.md) |
-| [build123d](https://github.com/gumyr/build123d) (Apache-2.0) | real CAD solids from short Python |
-| [CadQuery](https://github.com/CadQuery/cadquery) 2.8.0 (Apache-2.0) | its older relative; most research tests use it |
-| [OpenSCAD](https://github.com/openscad/openscad) (GPL-2.0) | the last stable release is from 2021, so the hook was made with a daily build [3] |
+| [FreeCAD](../../software/design/freecad.md) 26.3 (LGPL-2.1-or-later) | runs scripts without a window. The wiki has tested recipes for [parts](../../../skills/cad-freecad-scripting/SKILL.md) and [whole robots](../../../skills/cad-freecad-parametric/SKILL.md) |
+| [build123d](../../software/design/build123d.md) (Apache-2.0) | real CAD solids from short Python |
+| [CadQuery](../../software/design/cadquery.md) 2.8.0 (Apache-2.0) | its older relative; most research tests use it |
+| [OpenSCAD](../../software/design/openscad.md) (GPL-2.0) | the last stable release is from 2021, so the hook was made with a daily build [3]; the next one is a [release candidate](../../software/design/openscad.md#setup) (2026-12-25) |
 | [text-to-cad](../ai-toolbox/README.md#text-to-cad) 0.11.30 | writes build123d, shows the part, and checks it for printing and cutting. Its installer adds itself to every agent it finds and turns on automatic updates, and it reports usage counts until you turn that off [6] |
 | [build123d-mcp](../ai-toolbox/README.md#build123d-mcp) 0.3.93 | builds in small steps and measures each. Its maker reports valid parts going from 88 to 100 % on a public test [7] |
 

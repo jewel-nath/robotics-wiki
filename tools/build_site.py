@@ -1708,6 +1708,12 @@ def job_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     return thing_page(page, body, pages, picture, "", "", [], [esc(page.summary)], site_pictures.credit_line(picture), row_of_cards("The other jobs", cards), "Is something wrong or missing?", lead=page.data["answer"], tabs=job_tabs(page))
 
 
+def tool_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+    """The page of a program that has a picture: it stands in the head, with whose it is. One without a picture stays a page of text."""
+    picture = picture_of(page)
+    return thing_page(page, body, pages, picture, "", "", [], [], site_pictures.credit_line(picture), "", "Is something wrong or missing?")
+
+
 # ---- the AI toolbox ----
 
 
@@ -2237,6 +2243,8 @@ def build() -> tuple[dict[str, Page], list[str]]:
                 main = robot_page(page, body, pages, versions)
             elif page.data.get("type") in ROW_PAGES:
                 main = component_page(page, body, pages)
+            elif page.data.get("type") == "tool" and picture_of(page):
+                main = tool_page(page, body, pages)
             elif page.data.get("type") == "guide":
                 main = guide_page(page, body, pages)
             elif page.data.get("type") in JOB_PAGES:

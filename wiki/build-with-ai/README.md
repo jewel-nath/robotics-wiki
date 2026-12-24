@@ -8,14 +8,15 @@ the steps with the faults to look for, and what was really built and measured.
 |---|---|---|---|---|---|---|
 | [2D Drawing](2d-drawing/README.md) | Never let an AI draw sizes from its head. For a part, let an agent write a script that draws from the 3D model; for a laser, export the flat shape from the same model; for a diagram, let it write text such as Mermaid or a draw.io file. Then look at the result. | [steps](2d-drawing/steps.md), [tests](2d-drawing/tests.md) | 8 | 13 | built | 2026-12-23 |
 | [3D CAD](3d-cad/README.md) | An AI agent that writes the part as a script from sizes you measured, in FreeCAD for a whole robot or in build123d or OpenSCAD for a single part, and a small test print before the real one. Mesh generators are for looks only. | [steps](3d-cad/steps.md), [tests](3d-cad/tests.md) | 8 | 18 | researched | 2026-12-23 |
-| [PCB Design](pcb-design/README.md) | An AI agent working in KiCad, from a brief with numbers in it, with a person approving the placement and someone else checking the result. EasyEDA Pro is the shorter road to an assembled board. | [steps](pcb-design/steps.md), [tests](pcb-design/tests.md) | 8 | 31 | researched | 2026-12-23 |
+| [Firmware](firmware/README.md) | An AI agent on the command line that builds, flashes and reads the board by itself, with the datasheet and a short page of rules by somebody who knows the chip. The motors have no power until the signals are measured, and a person holds the switch for the first motion. | [steps](firmware/steps.md), [tests](firmware/tests.md) | 8 | 19 | researched | 2026-12-25 |
+| [PCB Design](pcb-design/README.md) | An AI agent working in KiCad, from a brief with numbers in it, with a person approving the placement and someone else checking the result. EasyEDA Pro is the shorter road to an assembled board. | [steps](pcb-design/steps.md), [tests](pcb-design/tests.md) | 8 | 32 | researched | 2026-12-23 |
+| [Robot Software](robot-software/README.md) | An AI agent in your ROS 2 workspace with a terminal, which builds, starts the nodes and tests that messages arrive, first in a simulation. On the robot it looks first and moves later, slowly, with a person at the emergency stop. | [steps](robot-software/steps.md), [tests](robot-software/tests.md) | 9 | 17 | researched | 2026-12-25 |
 | [Simulation](simulation/README.md) | An agent that writes the simulation as a script from the numbers in your CAD or schematic, with the limits written down before the run, a sum by hand beside it, and a second agent that tests it. Then build it and measure. | [steps](simulation/steps.md), [tests](simulation/tests.md) | 8 | 14 | built | 2026-12-23 |
 <!-- index:end -->
 
 **The tools for these jobs** and for others, such as ROS 2, robot learning and films, are in one list: the [AI toolbox](ai-toolbox/README.md).
 
-**Next:** firmware. Until that page is written, start with [Choose an MCU and firmware stack](../guides/choose-an-mcu-and-firmware-stack.md)
-and the [tools for firmware and debugging](ai-toolbox/README.md#firmware-and-debugging).
+**The programs for drawings, parts and circuit boards,** with the limits of their free plans: [FreeCAD, KiCad, Fusion, Onshape, EasyEDA and others](../software/README.md).
 For the AI companies' own plugins for hardware, see [Choose AI tools for robot hardware](../guides/choose-ai-tools-for-robot-hardware.md).
 
 ## How to read a page

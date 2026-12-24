@@ -91,9 +91,10 @@ until no more fit. The last words of the printed line say how far off the worst 
   of its own. Name the one that should have the slider in `joints`. A linkage closed by `equality/connect` stands still under the sliders.
 - **A robot of parts from several makers** needs all their licences: `licence: MIT AND BSD-3-Clause`, and a list of files in `licence_file`.
 
-## The four jobs of Build with AI
+## The jobs of Build with AI
 
-Each shows a real result, `pictures/sections/<job>.webp`. Make it again so, look at it, copy it there and set `made` and `commit` in `credits.yaml`:
+Firmware and robot software have no result of their own to show yet: `jobs` in [tiles.yaml](../site/tiles.yaml) names a board and a robot that stand for them. Each of
+the others shows a real result, `pictures/sections/<job>.webp`. Make it again so, look at it, copy it there and set `made` and `commit` in `credits.yaml`:
 
 - **simulation:** `uv run tools/pictures/simulate.py vendor/pictures/simulation.webp`. It prints what the grip carries, which must be the
   block's weight.

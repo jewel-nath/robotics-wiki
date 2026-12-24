@@ -81,6 +81,9 @@ calls into an open window are good for looking, and for finishing by hand.
 
 The numbers are those of the ways above. Versions are the newest found on 2026-12-23.
 
+MCP servers, skill sets, plugins and AI apps for this job, with price, licence, proof and the date of the last check, are in the
+[AI toolbox](../ai-toolbox/README.md#cad-and-drawings).
+
 ### 1. For an agent that writes scripts
 
 | Tool | Licence | Know before you start |

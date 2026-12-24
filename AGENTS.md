@@ -10,6 +10,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | a robot to copy or compare: arms, cost, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
 | to choose or size: an arm, base, motor, lidar, computer, battery, board, server, voice, licence, simulator, SLAM, policy | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
 | to make a circuit board, 3D model, drawing or simulation with AI | [wiki/build-with-ai/README.md](wiki/build-with-ai/README.md) |
+| an MCP server, skill set, plugin or AI app for a job: price, licence, proof, last check | [wiki/build-with-ai/ai-toolbox/README.md](wiki/build-with-ai/ai-toolbox/README.md) |
 | a component: its models with figures, price and the robots that use it | the list of its folder: [microcontrollers](wiki/components/microcontrollers/README.md), [computers](wiki/components/computers/README.md), [motors](wiki/components/motors/README.md), [motor drivers](wiki/components/motor-drivers/README.md), [sensors](wiki/components/sensors/README.md). [All kinds](wiki/components/README.md) |
 | one program, library, policy, model or dataset | the lists of [software](wiki/software/README.md) and [robot learning](wiki/robot-learning/README.md) |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
@@ -26,7 +27,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 
 ## Before use
 
-Before you work with an MCP server, a skill set or an AI app from this wiki, check that one source:
+Before you work with an MCP server, a skill set, a plugin or an AI app from this wiki, check that one source:
 
 ```bash
 uv run tools/check_sources.py --before-use ID
@@ -60,7 +61,7 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | How to do a design job with AI: every way, compared | `wiki/build-with-ai/<job>/README.md` | `templates/ai-design.md` |
 | Products, gaps and project ideas in one area | `wiki/applications/<area>.md` | `templates/application.md` |
 | What came out of reading a list or a repository | `sources/<id>.md` and a registry entry | `templates/source.md` |
-| Any skill, tool, MCP server or file taken from outside | an entry in `sources/registry.yaml` **first**, then its place | |
+| Any skill, tool, MCP server or file taken from outside | an entry in `sources/registry.yaml` **first**, then its place. One for an AI agent has a `toolbox` block, which makes its row in the AI toolbox, and a picture in `pictures/programs/` | [Toolbox](sources/README.md#the-ai-toolbox) |
 | How to do a task | `skills/<prefix>-<name>/SKILL.md` | `templates/skill/SKILL.md` |
 | An MCP server's setup | `mcp/<server>.md` and `.mcp.example.json` | |
 | Work for one robot | that project's own repository | `templates/project/` |

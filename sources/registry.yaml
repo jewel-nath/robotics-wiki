@@ -18,11 +18,12 @@ sources:
     relation: distilled
     status: in-use
     license: Apache-2.0
+    toolbox: {name: Robotics Agent Skills, job: [ros2, simulation, robot-learning], does: "28 skills for robot code: ROS 1 and 2, sensors, start-up, tests, learning; a harness finds faults of a program in simulation", works_with: [ROS 2, MuJoCo, LeRobot, Claude Code, Codex], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-12, commit: "f9bc546", commit_date: 2026-08-12, release: , stars: 401, archived: false}
     used_in: [skills/ros2-core, skills/ros2-web-bridge, skills/ops-docker-ci, skills/perception-camera, skills/perception-lidar, skills/arch-safety, skills/arch-robot-architecture, skills/ops-bringup]
     benchmark:
-    last_checked: 2026-11-17
+    last_checked: 2026-12-24
     notes: The commit the old skills were adapted from was never recorded; this baseline is the upstream head at registration.
     notice: >
       By arpitg1304 and its contributors. Parts of skills/ros2-core, ros2-web-bridge and
@@ -68,13 +69,14 @@ sources:
     relation: installed
     status: in-use
     license: MIT
+    toolbox: {name: FreeCAD MCP, job: [cad], does: "Lets an agent build and change a model in the open FreeCAD, look at it, run Python scripts and start a strength check", works_with: [FreeCAD, any MCP client], price: free, proof: checked}
     pinned: {version: 0.1.28, commit: }
     package: {pypi: freecad-mcp}
     baseline: {as_of: 2026-12-23, commit: "987dfb4", commit_date: 2026-12-14, release: , stars: 3839, archived: false}
     used_in: [skills/cad-freecad-mcp, mcp/freecad.md, .mcp.example.json]
     benchmark:
     install: uvx freecad-mcp@0.1.28, plus the FreeCADMCP addon 0.1.28 in FreeCAD's Mod folder
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. 0.1.34 is the newest tag. The headless build was run on FreeCAD 26.3.0; the live window was not.
     history:
       - {date: 2026-11-03, event: adopted, note: in OrbiBot, pinned at 0.1.28}
@@ -104,18 +106,19 @@ sources:
 
   - id: text-to-cad
     url: https://github.com/earthtojake/text-to-cad
-    kind: ai-app
+    kind: app
     area: cad
     relation: installed
     status: in-use
     license: MIT
+    toolbox: {job: [cad, pcb, simulation, 3d-printing], does: "Lets an agent write parts as Python, and draws them, checks if they can be made and hold a load; boards and robot models too", works_with: [build123d, KiCad, Claude Code, Codex], price: free, proof: checked}
     pinned: {version: 0.11.16, commit: "1dba9d3"}
     package: {pypi: cad}
     baseline: {as_of: 2026-12-23, commit: "505e299", commit_date: 2026-12-21, release: v0.11.30, stars: 29274, archived: false}
     used_in: [skills/cad-drawings-and-checks, wiki/build-with-ai/2d-drawing/README.md, wiki/build-with-ai/3d-cad/README.md, wiki/build-with-ai/simulation/README.md]
     benchmark:
     install: uv tool install cad==0.11.16, then turn its telemetry and automatic updates off
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: Used for drawings, manufacturing checks and stress checks, never as a modeller. Its own installer and agent plugin are not used, because they add themselves to every agent on the computer. The known cases in skills/cad-drawings-and-checks are its test.
     history:
       - {date: 2026-11-23, event: adopted, note: "0.11.16, in a private build, after a trial on two real parts"}
@@ -146,11 +149,12 @@ sources:
     relation: distilled
     status: in-use
     license: MIT
+    toolbox: {name: Awesome GitHub Copilot, job: [cad, 3d-printing], does: "A large collection of add-ons for coding agents. For robots: a skill for FreeCAD scripts and one for parts to print", works_with: [GitHub Copilot, FreeCAD], price: free, proof: claimed}
     pinned: {version: , commit: "61fa1fa"}
     baseline: {as_of: 2026-12-23, commit: "72b50b3", commit_date: 2026-12-23, release: , stars: 42377, archived: false}
     used_in: [skills/cad-freecad-scripting]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: "Only its freecad-scripts skill was used: the Part, Sketcher, mesh and FEM calls. Its GUI examples are for PySide2."
     notice: >
       By GitHub and its contributors, MIT. skills/cad-freecad-scripting draws on its freecad-scripts skill,
@@ -161,16 +165,17 @@ sources:
 
   - id: openharness
     url: https://github.com/autonomous-ai/openharness
-    kind: skill
+    kind: app
     area: cad
     relation: distilled
     status: in-use
     license: MIT
+    toolbox: {name: Harness, job: [cad, pcb, simulation, 3d-printing], does: "Runs many coding agents side by side; its store adds instructions and viewers for FreeCAD, KiCad, MuJoCo and a slicer", works_with: [Claude Code, Codex, FreeCAD, KiCad, MuJoCo], price: free, proof: claimed}
     pinned: {version: , commit: "438a858"}
     baseline: {as_of: 2026-12-23, commit: "7f0db10", commit_date: 2026-12-23, release: , stars: 1607, archived: false}
     used_in: [skills/cad-design-checks, skills/cad-freecad-scripting, skills/cad-freecad-parametric/scripts/cad_checks.py]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: "Only its FreeCAD skill was used: which checks a shape needs and how a bore is probed."
     notice: >
       By autonomous-ai and its contributors, MIT. The kinds of check in skills/cad-design-checks and its
@@ -187,11 +192,12 @@ sources:
     relation: distilled
     status: in-use
     license: Apache-2.0
+    toolbox: {name: CLI-Anything, job: [cad, pictures], does: "Gives desktop programs a command line that an agent can use, with a ready skill for each: FreeCAD, Blender, draw.io, 3MF files", works_with: [FreeCAD, Blender, draw.io, Claude Code], price: free, proof: claimed}
     pinned: {version: , commit: "34f5195"}
     baseline: {as_of: 2026-12-23, commit: "34f5195", commit_date: 2026-09-22, release: , stars: 75456, archived: false}
     used_in: [skills/cad-freecad-scripting]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: Only its FreeCAD skill was used, as a checklist of features and export formats.
     notice: >
       By HKUDS and its contributors, Apache-2.0. Its FreeCAD skill served as a checklist of features for
@@ -207,6 +213,7 @@ sources:
     relation: installed
     status: in-use
     license: AGPL-3.0
+    toolbox: {name: Copperpour, job: [pcb, parts], does: "Lets an agent draw schematics, place and route the open board, run ERC and DRC, find JLCPCB parts and write factory files", works_with: [KiCad 10, any MCP client], price: free, proof: checked}
     pinned: {version: 0.21.1, commit: }
     baseline: {as_of: 2026-12-23, commit: "a4ce0d3", commit_date: 2026-12-23, release: v0.21.1, stars: 80, archived: false}
     used_in: [skills/pcb-kicad-mcp, mcp/copperpour.md, .mcp.example.json, wiki/build-with-ai/pcb-design/README.md]
@@ -244,12 +251,13 @@ sources:
     relation: installed
     status: in-use
     license: MIT
+    toolbox: {job: [pcb, parts], does: "Reviews a KiCad design before the order: supply voltages, filters, EMC risks; also finds parts, prices and datasheets", works_with: [KiCad, Claude Code, Codex, GitHub Copilot], price: free, proof: checked}
     pinned: {version: 3.0.2, commit: "6b9767e"}
     baseline: {as_of: 2026-12-23, commit: "84dd153", commit_date: 2026-12-20, release: v3.0.3, stars: 2137, archived: false}
     used_in: [skills/pcb-design-review, wiki/build-with-ai/pcb-design/README.md]
     benchmark:
     install: git clone; nothing to install
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: Read-only analyzers for KiCad files. 3.0.2 was run on two private boards and agreed with KiCad's netlists.
     history:
       - {date: 2026-11-03, event: adopted, note: "2.3.2, then 3.0.2, in private builds"}
@@ -298,11 +306,12 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {job: [cad], does: "Draws block, state, layer and exploded diagrams as one web page or SVG, and checks their geometry and contrast", works_with: [Claude Code, Codex, Cursor, draw.io], price: free, proof: checked}
     pinned: {version: 2.6.153, commit: "f2496ac"}
     baseline: {as_of: 2026-12-23, commit: "aadb033", commit_date: 2026-12-22, release: , stars: 83714, archived: false}
     used_in: [skills/diagram-figures]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: An agent skill for static figures with geometry and accessibility checks. Set up at 2.6.153 (f2496ac) in a private build, in its own colours; its checks pass a sample and fail broken copies of it (run again 2026-12-24). No figure is kept with it yet.
     history:
       - {date: 2026-12-23, event: registered, note: "named by skills/diagram-figures"}
@@ -316,11 +325,12 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {name: Interactive Architecture Diagrams, job: [cad], does: "Makes a page that plays a system's data flow step by step, to click through; can be exported to Mermaid and draw.io", works_with: [Claude Code, Gemini CLI, GitHub Copilot], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "7ae6a5e", commit_date: 2026-12-03, release: , stars: 205, archived: false}
     used_in: [skills/diagram-figures]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: An agent skill for pages that show a data flow step by step. Read at 1.5.0, not used yet.
     history:
       - {date: 2026-12-23, event: registered, note: "named by skills/diagram-figures"}
@@ -687,11 +697,12 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {job: [pcb], does: "Eight skills and about 40 scripts that lead an agent from the brief to Gerbers, with 72 mistakes made on a real robot board", works_with: [KiCad 10, Claude Code, Codex], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "7d457cc", commit_date: 2026-11-28, release: , stars: 127, archived: false}
     used_in: [wiki/build-with-ai/pcb-design/README.md]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controller. Read in full, not run. Its scripts edit KiCad files directly, and its current check reads only the outer copper layers. A candidate source for `pcb-kicad`.
     history:
       - {date: 2026-12-23, event: registered, note: read for the AI PCB design guide}
@@ -699,16 +710,17 @@ sources:
 
   - id: pcbl
     url: https://github.com/dberget/pcbl
-    kind: ai-app
+    kind: app
     area: pcb
     relation: referenced
     status: watching
     license: Apache-2.0
+    toolbox: {name: PCBL, job: [pcb], does: "A small language for circuit boards: the agent writes text, a compiler places and routes it, and a separate program checks it", works_with: [KiCad files, Linux], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "5425a3d", commit_date: 2026-12-22, release: , stars: 1, archived: false}
     used_in: [wiki/build-with-ai/pcb-design/README.md]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: A small language for circuit boards, made for AI agents, with a checker proved in Rattle. Two days old when read, x86-64 Linux only, no board manufactured. Read, not run. Look again when it has partial pours and copper keep-outs.
     history:
       - {date: 2026-12-23, event: registered, note: read for the AI PCB design guide}
@@ -716,16 +728,17 @@ sources:
 
   - id: openpe
     url: https://github.com/Open-Power-Electronics/OpenPE
-    kind: ai-app
+    kind: app
     area: pcb
     relation: referenced
     status: watching
     license: Apache-2.0
+    toolbox: {name: OpenPE, job: [pcb, simulation], does: "A desktop program for power electronics where you and an agent edit the schematic and the board, and simulate the circuit", works_with: [KiCad 10 files, Codex, Claude Code], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "90c4539", commit_date: 2026-12-22, release: , stars: 282, archived: false}
     used_in: [wiki/build-with-ai/pcb-design/README.md]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. A pre-release (0.3.0) with an unsigned Windows installer. Documents read, not run. Look again at a stable release.
     history:
       - {date: 2026-12-23, event: registered, note: added to the AI PCB design guide}
@@ -733,16 +746,17 @@ sources:
 
   - id: robotics-antigravity-plugin
     url: https://github.com/google-deepmind/robotics-antigravity-plugin
-    kind: skill
+    kind: plugin
     area: sim
     relation: referenced
     status: watching
     license: Apache-2.0
+    toolbox: {name: "Google DeepMind's robotics plugins", job: [simulation, real-robots, cad, robot-learning], does: "Five plugins to build MuJoCo scenes, train and test controllers, start a real arm such as the SO-101, and design printed parts", works_with: [Antigravity, MuJoCo, SO-101], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "d4a1de7", commit_date: 2026-12-18, release: , stars: 618, archived: false}
     used_in: [wiki/guides/choose-ai-tools-for-robot-hardware.md, skills/sim-mujoco]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. Two of its MuJoCo scripts, mujoco-showcase-shot and mujoco-audit, were run on two robots of private builds (3dde338, 2026-11-22); the rest was read. A candidate source for the arm start-up steps.
     history:
       - {date: 2026-12-23, event: registered, note: read for the AI hardware tools guide}
@@ -750,16 +764,17 @@ sources:
 
   - id: openai-community-plugins
     url: https://github.com/openai/community-plugins
-    kind: skill
+    kind: plugin
     area: cad
     relation: referenced
     status: watching
     license: Apache-2.0
+    toolbox: {name: "OpenAI's community plugins", job: [cad, pcb, simulation], does: "Plugins for Codex, among them Physical Engineering: parts in Python, fit checks, KiCad boards, and which results a change affects", works_with: [Codex, KiCad, Autodesk Fusion, Siemens NX], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-12-23, commit: "a90599f", commit_date: 2026-12-19, release: , stars: 78, archived: false}
     used_in: [wiki/guides/choose-ai-tools-for-robot-hardware.md]
     benchmark:
-    last_checked: 2026-12-23
+    last_checked: 2026-12-24
     notes: Codex plugins; of use here are Physical Engineering (a preview, tested on macOS), PCBA Engineering, Autodesk Fusion and Siemens NX. Read in part, not run. Its idea to keep is linking each result to the hashes of its inputs.
     history:
       - {date: 2026-12-23, event: registered, note: read for the AI hardware tools guide}
@@ -789,18 +804,19 @@ sources:
 
   - id: explainroo
     url: https://github.com/vincentsch/explainroo
-    kind: ai-app
+    kind: app
     area: video
     relation: installed
     status: planned
     license: MIT
+    toolbox: {job: [pictures], does: "Turns a script by the agent into a narrated explainer film with drawings; voice, timing and pictures are made on your computer", works_with: [Claude Code, Codex], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     package: {npm: explainroo}
     baseline: {as_of: 2026-11-12, commit: "733b194", commit_date: 2026-11-10, release: v0.6.0, stars: 1246, archived: false}
     used_in: []
     benchmark: {path: benchmarks/pid-60s/, status: planned}
     install: /plugin marketplace add vincentsch/explainroo, then /plugin install explainroo@explainroo; npx --yes explainroo doctor --fetch (~400 MB models)
-    last_checked: 2026-11-17
+    last_checked: 2026-12-24
     notes: Core video tool for narrated explainers and tutorials. Node 20.11+, ffmpeg, Chrome. Tests run on Windows. Adds an explainroo.com corner mark unless "watermark" is false.
     history:
       - {date: 2026-11-12, event: planned, note: core; video track V1 pilot}
@@ -812,46 +828,49 @@ sources:
     relation: installed
     status: planned
     license: MIT
+    toolbox: {job: [pictures], does: Teaches an agent to plan a short film in numbers and write it as code; two scripts check the plan and the finished film, works_with: [Claude Code], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-12, commit: "02d1912", commit_date: 2026-11-07, release: , stars: 457, archived: false}
     used_in: []
     benchmark: {path: benchmarks/pid-60s/, status: planned}
     install: copy its video-director/ folder into the user's Claude skills; Python with numpy and Pillow, ffmpeg
-    last_checked: 2026-11-17
+    last_checked: 2026-12-24
     notes: Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer.
     history:
       - {date: 2026-11-12, event: planned, note: core; video track V1 pilot}
 
   - id: huashu-motion
     url: https://github.com/alchaincyf/huashu-motion
-    kind: ai-app
+    kind: app
     area: video
     relation: installed
     status: planned
     license: MIT
+    toolbox: {job: [pictures], does: "The agent makes a product film with music from your words, and you click on a frame and write what to change", works_with: [Claude Code, Codex, macOS], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-12, commit: "0272906", commit_date: 2026-11-10, release: v0.4.0, stars: 2661, archived: false}
     used_in: []
     benchmark:
     install: npx skills add alchaincyf/huashu-motion; om doctor
-    last_checked: 2026-11-17
+    last_checked: 2026-12-24
     notes: Trial for promo and 3D showcase films. Node 22+, Chrome, ffmpeg. Tested on macOS only. Bundles GSAP under the GSAP licence; ends films with a "Made with huashu-motion" mark unless turned off.
     history:
       - {date: 2026-11-12, event: planned, note: trial; video track V2}
 
   - id: earshot
     url: https://github.com/Leonxlnx/earshot
-    kind: ai-app
+    kind: app
     area: video
     relation: installed
     status: planned
     license: MIT
+    toolbox: {job: [pictures], does: "Makes sound effects for films from an agent's words, and listens to a sound file and describes what is in it", works_with: [Claude Code, any MCP client, Python], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-12, commit: "4ac3d2a", commit_date: 2026-11-06, release: v0.4.1, stars: 4576, archived: false}
     used_in: []
     benchmark:
     install: uv tool install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"; earshot doctor --fetch (~1.1 GB models)
-    last_checked: 2026-11-17
+    last_checked: 2026-12-24
     notes: Later, for sound checks and code-made sound effects; has an MCP server. Check that torch installs on this machine's Python before adopting.
     history:
       - {date: 2026-11-12, event: planned, note: later; video track V5}
@@ -909,18 +928,19 @@ sources:
 
   - id: hyperframes
     url: https://github.com/heygen-com/hyperframes
-    kind: ai-app
+    kind: app
     area: video
     relation: installed
     status: planned
     license: Apache-2.0
+    toolbox: {name: HyperFrames, job: [pictures], does: "Renders a web page with moving text, pictures or 3D models to an MP4, frame by frame; the agent writes the page", works_with: [Claude Code, Codex, Cursor, Three.js], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     package: {npm: hyperframes}
     baseline: {as_of: 2026-11-19, commit: "def770e", commit_date: 2026-11-19, release: 0.9.70, stars: 86800, archived: false}
     used_in: []
     benchmark:
     install: claude plugin marketplace add heygen-com/hyperframes, then claude plugin install hyperframes@hyperframes; npx hyperframes telemetry disable
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Trial as the renderer for video-cad-exploded. Renders HTML with GSAP and Three.js to MP4 frame by frame, so a FreeCAD GLB can be stepped deterministically; Windows render CI. Node 22+, ffmpeg, Chrome. Pre-1.0 and changes daily. PostHog telemetry is on by default. Its Pro skills need HeyGen's paid models; the core is free and local. Overlaps huashu-motion, so the trial compares the two on one GLB.
     history:
       - {date: 2026-11-19, event: planned, note: trial against huashu-motion for exploded views}
@@ -932,12 +952,13 @@ sources:
     relation: installed
     status: planned
     license: MIT
+    toolbox: {name: Watch (claude-video), job: [pictures], does: "Lets an agent look at a video, from a link or a file: single frames with their time, and what is said as text", works_with: [Claude Code, Codex], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-19, commit: "03ceb42", commit_date: 2026-09-25, release: v0.3.2, stars: 21300, archived: false}
     used_in: []
     benchmark:
     install: /plugin marketplace add bradautomates/claude-video, then /plugin install watch@claude-video; run it with --engine local and no Gemini key
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Later, so an agent can watch a video, for a visual check of our renders and for reading robot demo videos as sources. Frames from ffmpeg, captions or local WhisperX for the transcript; CI on Windows. With a Gemini key set it uploads the video to Google, and its setup asks for API keys in chat; keep to the local engine.
     history:
       - {date: 2026-11-19, event: planned, note: later; visual QA and video sources}
@@ -949,12 +970,13 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {job: [pictures], does: "Lets Claude watch a video: it picks the frames for your question and gets the speech as text, on your computer or in the cloud", works_with: [Claude Code], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     package: {npm: claude-video-vision}
     baseline: {as_of: 2026-11-19, commit: "4a4f990", commit_date: 2026-10-06, release: v1.4.0, stars: 1500, archived: false}
     used_in: []
     benchmark:
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Same job as claude-video (an agent watches a video), as an MCP server. Needs Node 24 (this machine has 22); the server starts as npx claude-video-vision@latest, so it cannot be pinned; CI on Ubuntu and macOS only.
     history:
       - {date: 2026-11-19, event: watching, note: claude-video preferred}
@@ -966,11 +988,12 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {job: [pictures], does: "Cuts your own footage by its words: takes out pauses and slips, adds subtitles and evens the colours, then checks each cut", works_with: [Claude Code, Codex, ElevenLabs], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-19, commit: "43cfc56", commit_date: 2026-10-08, release: , stars: 31300, archived: false}
     used_in: []
     benchmark:
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Edits real footage from word-level transcripts, with an edit list and a filmstrip-and-waveform check at each cut. Transcription needs an ElevenLabs key, with no local path; Windows untested; unpinned npx at render time; its bundled manim-video skill names no source. Its ffmpeg rules are worth taking into our own footage skill. Revisit if it gains local transcription.
     history:
       - {date: 2026-11-19, event: watching, note: ideas only until it transcribes locally}
@@ -982,11 +1005,12 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {job: [pictures], does: "Teaches an agent to animate formulas, graphs, processes and turning 3D axes with Manim, and to look at drafts first", works_with: [Manim, Claude Code, Codex], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-19, commit: "f8479fa", commit_date: 2026-10-30, release: , stars: 19, archived: false}
     used_in: []
     benchmark:
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: The lead for kinematics clips (frames, transforms, 3D orbits) in video-control-explainer, which explainroo cannot draw. A small project; Manim Community Edition (MIT) is the real tool and pins through uv. Typst avoids a TeX install.
     history:
       - {date: 2026-11-19, event: watching, note: from awesome-claude-video-skills}
@@ -998,11 +1022,12 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {job: [pictures], does: "Fifteen commands, each for one style of short upright film, among them a device that comes apart with every part labelled", works_with: [Claude Code, macOS, Linux], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-19, commit: "86f7010", commit_date: 2026-11-17, release: , stars: 937, archived: false}
     used_in: []
     benchmark:
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Its /breakdown skill is a labelled 3D exploded view (parts lift apart, leader lines to numbered labels) rendered through HyperFrames, a pattern for video-cad-exploded. Parts are primitives, not a loaded GLB; vertical video only; macOS and Linux only; bundled fonts are OFL. Adapting it would make this a copied entry with an upstream.md.
     history:
       - {date: 2026-11-19, event: watching, note: from awesome-claude-video-skills}
@@ -1014,45 +1039,48 @@ sources:
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {name: Make Blender Education Video, job: [pictures], does: "Leads an agent through a film in Blender about how a machine works: facts with sources, one approved frame, then the film", works_with: [Blender, Claude Code, Codex], price: free, proof: claimed}
     pinned: {version: , commit: }
     baseline: {as_of: 2026-11-19, commit: "8fcc209", commit_date: 2026-07-24, release: , stars: 72, archived: false}
     used_in: []
     benchmark:
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Mechanism explainers rendered in Blender, with a claim ledger for facts and one approved frame before the full render. The Blender path if Three.js exploded views look too plain. English Kokoro voice only; heavy 4K renders; Windows not stated; activity has slowed.
     history:
       - {date: 2026-11-19, event: watching, note: from awesome-claude-video-skills}
 
   - id: agent-screenplay
     url: https://github.com/gmpetrov/agent-screenplay
-    kind: ai-app
+    kind: app
     area: video
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {name: Screenplay, job: [pictures], does: "Films a website or a desktop program from a short list of steps, and adds zooms, pointers, captions and a voice", works_with: [Claude Code, Codex, Cursor], price: free-paid-parts, proof: claimed}
     pinned: {version: , commit: }
     package: {npm: agent-screenplay}
     baseline: {as_of: 2026-11-19, commit: "b1a5da3", commit_date: 2026-11-12, release: 0.1.7, stars: 128, archived: false}
     used_in: []
     benchmark:
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Scripted screen recordings from a JSON scenario, with zooms, callouts and captions, so a tutorial can be re-recorded when a ROS 2 distro changes. Records browsers and Windows desktop apps; needs X11 on Linux, not Wayland. Its init edits agent configs, so add the MCP server by hand. Overlaps explainroo record.
     history:
       - {date: 2026-11-19, event: watching, note: from awesome-claude-video-skills}
 
   - id: makemyclip-editor
     url: https://github.com/MakeMyClip/editor
-    kind: ai-app
+    kind: app
     area: video
     relation: referenced
     status: watching
     license: MIT
+    toolbox: {name: MakeMyClip Editor, job: [pictures], does: "Cleans up a recording on your computer: cuts pauses and repeated takes, adds captions, and hands over to a video editor", works_with: [Claude Code, any MCP client, DaVinci Resolve], price: free, proof: claimed}
     pinned: {version: , commit: }
     package: {npm: "@makemyclip/editor"}
     baseline: {as_of: 2026-11-19, commit: "e090b42", commit_date: 2026-11-15, release: v0.5.0, stars: 18, archived: false}
     used_in: []
     benchmark:
-    last_checked: 2026-11-19
+    last_checked: 2026-12-24
     notes: Local footage clean-up (silences, retakes, transcript cuts, captions, loudness) with FCPXML export for the free DaVinci Resolve; no telemetry or account. Needs Node 24 (this machine has 22); CI on Ubuntu only. Compare with explainroo cut when builder footage needs it.
     history:
       - {date: 2026-11-19, event: watching, note: from awesome-claude-video-skills}
@@ -1123,7 +1151,7 @@ sources:
 
   - id: claude-code-video-toolkit
     url: https://github.com/digitalsamba/claude-code-video-toolkit
-    kind: ai-app
+    kind: app
     area: video
     relation: referenced
     status: rejected

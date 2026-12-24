@@ -279,11 +279,18 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | The list of all models is 48 KB with 109 models. So each folder has a list of its own since step W7 of the website, and the list of components names only the folders |
 | 2026-12-24 | After step 3 the restructure waits for the website's new look, steps W0 to W9 of its [plan](robotics-wiki-website-redesign.md). Step 4 comes after W9 |
 | 2026-12-24 | The days after which a source is due stand once, as `check_days` in `tools/schema.yaml`. A robot is due 180 days after its `last_verified` |
-| 2026-12-24 | The registry has a new kind, `ai-app`: a program made for an AI agent to work with, or with an agent inside. It is due after 7 days, a plain `tool` after 30. Ten entries got it, text-to-cad among them |
+| 2026-12-24 | The registry has a new kind, now called `app`: a program made for an AI agent to work with, or with an agent inside. It is due after 7 days, a plain `tool` after 30. Ten entries got it, text-to-cad among them |
 | 2026-12-24 | A `package` in the registry names what people install from PyPI or npm. Its version then counts as the newest, also when the tool has releases on GitHub; the release notes still come from there |
 | 2026-12-24 | `--changed` compares with the baseline, not with the pin: a version we stay on by choice is no news every week. `--before-use` compares with the pin |
 | 2026-12-24 | `--changed` and `--before-use` end with 0 for nothing new, 1 for something to read, 2 for a wrong command and 3 when something was not checked. Sources outside GitHub (KiCad, its package index, Blender) are named as not checked each time |
 | 2026-12-24 | The rule before use stands in `AGENTS.md`, the lookup skill and the skills that drive an MCP server, a skill set or an AI app. The robot model script that `sim-mujoco` names has it beside its link |
+| 2026-12-24 | The kind that step 4 had called ai-app is `app`, and `plugin` is new. Both are due after 7 days. `plugin` is for what its maker gives out as plugins for one agent (Google DeepMind's, OpenAI's). OpenHarness was a `skill` because only its FreeCAD skill was used; it is an app |
+| 2026-12-24 | Every live registry entry of the kinds `skill`, `mcp`, `plugin` and `app` has a `toolbox` block, and the lint asks for it. Rejected and retired ones stay out of the page |
+| 2026-12-24 | `price` has three words: `free`, `free-paid-parts` and `paid`. It is that of the tool alone, without the AI agent |
+| 2026-12-24 | `proof` in the toolbox is about what was tried here: more than `claimed` needs a skill in `used_in` that says what was run. For Google DeepMind's plugins it is `claimed`, because only two of their scripts were run |
+| 2026-12-24 | A `toolbox` block may have a `name`, because an id such as `robotics-antigravity-plugin` tells a reader little. `works_with` holds plain names and is not checked against a list |
+| 2026-12-24 | A tool with several jobs stands in the table of each. On the website it has one card, which each of its jobs shows |
+| 2026-12-24 | The picture of a program is 960 x 600 and shown whole, with see-through edges. The credit names the licence of the repository it is from, and `NOTICE` lists them |
 
 ## Appendix A: robots whose type changes
 

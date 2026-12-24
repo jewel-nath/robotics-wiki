@@ -7,6 +7,7 @@
 
   uv run tools/pictures/prepare.py vendor/pictures/motors vendor/pictures/motors-done
   uv run tools/pictures/prepare.py vendor/pictures/makers vendor/pictures/makers-done --robots
+  uv run tools/pictures/prepare.py vendor/pictures/programs vendor/pictures/programs-done --programs
 
 Every picture in the first folder becomes <name>.webp in the second, 600 x 600, and sheet.webp there shows them all on the site's tile. Look at
 the sheet before you copy a picture to pictures/components/ and write its entry in pictures/credits.yaml. With --robots the pictures are
@@ -21,6 +22,9 @@ tile. Each picture gets one of three words:
 
 SMALL means that the product has fewer than 400 pixels, which looks soft.
 
+With --programs the pictures show programs at work, or their logos, for pictures/programs/: 960 x 600. Their ground stays as it is. A picture of
+nearly that shape is cut to it a little (word `cut`), and another one stands whole in the middle, with see-through edges (word `whole`).
+
 A maker's logo, name or web address at the edge of a photo stays: never cut it off. Only a name across the product is a reason to take another photo.
 """
 
@@ -31,11 +35,13 @@ from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 MARGIN = 0.07  # air round the product, as a share of its longer side
 SMALL = 400
 PRODUCT, ROBOT = (600, 50), (720, 60)  # pixels and the most KB of tools/schema.yaml, which the lint reads
+PROGRAM = ((960, 600), 80)
+CUT_AT_MOST = 0.07  # of the width or the height of a program's picture
 LIT, FLOOR = (246, 249, 252), (215, 224, 234)  # --lit and --floor of the site
 
 
@@ -125,6 +131,22 @@ def prepare(source: Path, target: Path, size: int) -> Prepared:
     return Prepared(target.stem, word, longest, target.stat().st_size / 1024)
 
 
+def prepare_program(source: Path, target: Path) -> Prepared:
+    (width, height), most_kb = PROGRAM
+    image = Image.open(source).convert("RGBA")
+    longest = max(image.size)
+    ratio = image.width / image.height / (width / height)
+    word = "cut" if 1 - CUT_AT_MOST <= min(ratio, 1 / ratio) else "whole"
+    made = ImageOps.fit(image, (width, height), Image.LANCZOS) if word == "cut" else ImageOps.pad(image, (width, height), Image.LANCZOS, color=(0, 0, 0, 0))
+    if made.getextrema()[3][0] == 255:
+        made = made.convert("RGB")
+    for quality in (84, 76, 68, 60, 50):
+        made.save(target, "WEBP", quality=quality, method=6)
+        if target.stat().st_size <= most_kb * 1024:
+            break
+    return Prepared(target.stem, word, longest, target.stat().st_size / 1024)
+
+
 def write_sheet(rows: list[Prepared], folder: Path) -> None:
     across, tile, gap, line = 6, 230, 14, 26
     sheet = Image.new("RGB", (across * (tile + gap) + gap, -(-len(rows) // across) * (tile + line + gap) + gap), "white")
@@ -133,8 +155,14 @@ def write_sheet(rows: list[Prepared], folder: Path) -> None:
     studio = np.broadcast_to(np.array(LIT) * (1 - down) + np.array(FLOOR) * down, (tile, tile, 3))
     for number, row in enumerate(rows):
         x, y = gap + number % across * (tile + gap), gap + number // across * (tile + line + gap)
-        pixels = np.asarray(Image.open(folder / f"{row.name}.webp").convert("RGB").resize((tile, tile), Image.LANCZOS)).astype(np.float32)
-        sheet.paste(Image.fromarray((pixels if row.word == "scene" else pixels * studio / 255).astype(np.uint8)), (x, y))
+        image = Image.open(folder / f"{row.name}.webp")
+        if image.width != image.height:
+            image = ImageOps.contain(image.convert("RGBA"), (tile, tile), Image.LANCZOS)
+            sheet.paste(Image.fromarray(studio.astype(np.uint8)), (x, y))
+            sheet.paste(image, (x, y + (tile - image.height) // 2), image)
+        else:
+            pixels = np.asarray(image.convert("RGB").resize((tile, tile), Image.LANCZOS)).astype(np.float32)
+            sheet.paste(Image.fromarray((pixels if row.word == "scene" else pixels * studio / 255).astype(np.uint8)), (x, y))
         draw.text((x + 2, y + tile + 4), f"{row.name[:21]} {row.word}{' SMALL' if row.pixels < SMALL else ''}", fill="#142031", font=font)
     sheet.save(folder / "sheet.webp", "WEBP", quality=85)
 
@@ -143,13 +171,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("originals", type=Path, help="the folder with the makers' pictures, each named after the id of its row")
     parser.add_argument("made", type=Path, help="the folder to write to; it is made when it is not there")
-    parser.add_argument("--robots", action="store_true", help="the pictures show robots, which are larger")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--robots", action="store_true", help="the pictures show robots, which are larger")
+    group.add_argument("--programs", action="store_true", help="the pictures show programs at work, or their logos")
     args = parser.parse_args()
-    size, most_kb = ROBOT if args.robots else PRODUCT
+    size, most_kb = ROBOT if args.robots else PROGRAM if args.programs else PRODUCT
 
     args.made.mkdir(parents=True, exist_ok=True)
     sources = [path for path in sorted(args.originals.iterdir()) if path.is_file() and path.name != "sheet.webp"]
-    rows = [prepare(path, args.made / f"{path.stem}.webp", size) for path in sources]
+    rows = [
+        prepare_program(path, args.made / f"{path.stem}.webp") if args.programs else prepare(path, args.made / f"{path.stem}.webp", size) for path in sources
+    ]
     for row in rows:
         small, heavy = " SMALL" if row.pixels < SMALL else "", f" more than {most_kb} KB" if row.kilobytes > most_kb else ""
         print(f"{row.name:44} {row.word:6} product {row.pixels:4} px {row.kilobytes:5.1f} KB{small}{heavy}")

@@ -33,12 +33,13 @@ import textwrap
 import urllib.parse
 from collections import Counter
 from dataclasses import dataclass, field
+from typing import Callable
 
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
 import site_pictures
-from build_index import FIGURES, PRICES, folder_kinds, headline, job_name, model_users, short_name, spec_value, specs_line, strings_in
+from build_index import FIGURES, PRICES, folder_kinds, headline, in_a_line, job_name, model_users, short_name, spec_value, specs_line, strings_in, tool_name, toolbox, toolbox_tools, tried_skill, tried_version
 from common import KEBAB, ROOT, SKIP_DIRS, as_list, cost_words, dig, dollars, fixed_words, heading_slug, is_empty, load_frontmatter, load_yaml, makers, model_rows, page_slug, read_text, rel, strip_frontmatter, utf8_output, write_text
 
 SITE = ROOT / "site"
@@ -50,6 +51,7 @@ WIDE = 1440  # pixels: the screen on which the robots of the front page stand in
 FONT = "fonts/mona-sans.woff2"
 THREE = "three/three.js"
 ABOUT = "about.html"
+TOOLBOX = "wiki/build-with-ai/ai-toolbox/README.md"  # made from the source registry, so it has no pages under it
 FIRST_BUDGET = 1000  # in US dollars, where the slider of the front page stands at first
 AGENTS = {"claude": "Claude Code", "codex": "Codex"}  # the first word of a line that installs the plugin: whose line it is
 
@@ -73,6 +75,7 @@ EVIDENCE = {
     "researched": ("Researched", "read in its repository, documents or paper"),
     "vendor-claim": ("Maker's word", "only the maker says so"),
 }
+PROOF_MARKS = {"measured": "built", "made": "built", "checked": "researched", "claimed": "vendor-claim"}  # the mark of EVIDENCE for each word of `proof`
 OPENNESS = {"full": "Fully open", "partial": "Partly open", "software-only": "Only the software", "closed-reference": "Closed"}
 SYSTEMS = {"linux": "Linux", "windows": "Windows", "macos": "macOS"}
 LONG_TITLE = 24  # letters; a longer name of a robot is set smaller
@@ -212,7 +215,7 @@ def about_page(readme: Page) -> Page:
 
 def is_alone(page: Page, pages: dict[str, Page]) -> bool:
     """A list with no page under its folder: its section stays out of the site until the first one is written."""
-    return not any(path != page.path and path.startswith(posixpath.join(page.folder, "")) for path in pages)
+    return page.path != TOOLBOX and not any(path != page.path and path.startswith(posixpath.join(page.folder, "")) for path in pages)
 
 
 # ---- links ----
@@ -245,15 +248,17 @@ def html_link(page: Page, target: str, pages: dict[str, Page]) -> str:
     kind, file, anchor = found
     if file == "README.md" and anchor:  # its headings stand on the page About and use
         file = ABOUT
-    if kind == "page" and anchor and (word := kind_of_heading(file, anchor[1:])):  # the site has one table with a filter, and no heading for each kind
-        anchor = f"?kind={word}"
+    if kind == "page" and anchor and (choice := filter_of_heading(file, anchor[1:])):  # the site has one table with a filter, and no heading for each kind
+        anchor = f"?{choice}"
     return relative(page.address, pages[file].address) + anchor if kind == "page" else on_github(file, anchor)
 
 
-def kind_of_heading(file: str, anchor: str) -> str:
-    """The kind of component whose heading this is in the list of a folder, or ""."""
+def filter_of_heading(file: str, anchor: str) -> str:
+    """What the filter of a list shows for a heading of its Markdown: a kind of component, or a job of the AI toolbox. Or ""."""
+    if file == TOOLBOX:
+        return next((f"job={job}" for job, about in fixed_words("toolbox_jobs").items() if heading_slug(about["name"]) == anchor), "")
     match = re.fullmatch(r"wiki/components/([\w-]+)/README\.md", file)
-    return next((kind for kind in folder_kinds(match[1]) if heading_slug(kind_name(kind)) == anchor), "") if match else ""
+    return next((f"kind={kind}" for kind in folder_kinds(match[1]) if heading_slug(kind_name(kind)) == anchor), "") if match else ""
 
 
 def kind_name(kind: str) -> str:
@@ -658,7 +663,8 @@ def inside(section: str, pages: dict[str, Page]) -> list[tuple[str, str, str, st
             if sizes[word]
         ]
     if section == "wiki/build-with-ai":
-        return [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way"), "") for page in own]
+        jobs = [(page.address, job_name(ROOT / page.path), counted(page.data["ways"], "way"), "") for page in own if page.path != TOOLBOX]
+        return [*jobs, (pages[TOOLBOX].address, pages[TOOLBOX].title, counted(len(toolbox_tools()), "tool"), "")]
     if section == "wiki/applications":
         return [(page.address, page.title, counted(dig(page.data, "counts", "ideas"), "idea"), "") for page in own]
     found = groups(section, pages)
@@ -1569,9 +1575,12 @@ def jobs_page(page: Page, body: str, pages: dict[str, Page]) -> str:
         )
     title, end, text = body.partition("</h1>")
     lead, text = first_paragraph(text)
+    text = TABLE.sub("", text, count=1)
+    way, rest = first_paragraph(text)
+    text = rest if relative(page.address, pages[TOOLBOX].address) in way else text  # toolbox_way says the same
     return (
-        f'<header class="top">{title}{end}<p class="lead">{lead}</p></header>\n<ul class="folders jobs">\n{"\n".join(tiles)}\n</ul>\n'
-        f'<div class="read wide"><div class="text">{TABLE.sub("", text, count=1)}</div></div>'
+        f'<header class="top">{title}{end}<p class="lead">{lead}</p></header>\n<ul class="folders jobs">\n{"\n".join(tiles)}\n</ul>\n{toolbox_way(page, pages)}'
+        f'<div class="read wide"><div class="text">{text}</div></div>'
     )
 
 
@@ -1585,6 +1594,102 @@ def job_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     ]
     picture = picture_of(page)
     return thing_page(page, body, pages, picture, "", "", [], [esc(page.summary)], site_pictures.credit_line(picture), row_of_cards("The other jobs", cards), "Is something wrong or missing?", lead=page.data["answer"])
+
+
+# ---- the AI toolbox ----
+
+
+def tool_key(tool: dict) -> str:
+    return f"programs/{tool['id']}"
+
+
+def tool_proof(tool: dict, page: Page, pages: dict[str, Page]) -> str:
+    """The word with its mark, and for a tool that was tried here a link to the skill that says how."""
+    proof, skill = tool["toolbox"]["proof"], tried_skill(tool)
+    name = fixed_words("proofs")[proof]["name"]
+    word = f'<a href="{relative(page.address, pages[f"{skill}/SKILL.md"].address)}">{name}</a>' if skill else name
+    return f'<span class="whole"><span class="sure {PROOF_MARKS[proof]}"></span>{word}</span>'
+
+
+def tool_card(tool: dict, page: Page, pages: dict[str, Page], in_sight: bool) -> str:
+    row, version = tool["toolbox"], tried_version(tool)
+    return (
+        f'<li class="card" id="{tool["id"]}">{site_pictures.show(tool_key(tool), "mcp", root_of(page), first=in_sight)}'
+        f'<div class="say"><h3>{outside(tool["url"], tool_name(tool))}</h3>\n'
+        f'<p class="price"><b>{fixed_words("toolbox_prices")[row["price"]]["name"]}</b> {fixed_words("ai_kinds")[tool["kind"]]["name"]}</p>\n'
+        f'<p class="about">{esc(row["does"])}</p>\n'
+        f'<p class="proof">{tool_proof(tool, page, pages)}{f" with {esc(version)}" if version else ""}</p>\n'
+        f'<p class="by"><span>{esc(tool["license"])}, looked at on <span class="whole">{tool["last_checked"]}</span></span></p></div></li>'
+    )
+
+
+def tool_row(tool: dict, page: Page, pages: dict[str, Page]) -> str:
+    row, name = tool["toolbox"], tool_name(tool)
+    picture = site_pictures.show(tool_key(tool), "mcp", root_of(page), copy="small")
+    cells = [
+        f'<span class="model">{picture}<span>{outside(tool["url"], name)}{small(tool["id"] if name != tool["id"] else "")}</span></span>',
+        fixed_words("ai_kinds")[tool["kind"]]["name"],
+        esc(row["does"]),
+        esc(", ".join(fixed_words("toolbox_jobs")[job]["name"] for job in row["job"])),
+        esc(", ".join(row["works_with"])),
+        fixed_words("toolbox_prices")[row["price"]]["name"],
+        esc(tool["license"]),
+        tool_proof(tool, page, pages),
+        f'<span class="whole">{tool["last_checked"]}</span>',
+        esc(tried_version(tool)) or "—",
+    ]
+    return "<tr>" + "".join(f"<td>{one}</td>" for one in cells) + "</tr>"
+
+
+def toolbox_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
+    """The AI toolbox: every card and row is written into the page, and toolbox.js only hides and sorts."""
+    tools = sorted(toolbox_tools(), key=lambda tool: (list(fixed_words("proofs")).index(tool["toolbox"]["proof"]), tool_name(tool).lower()))
+    title, _, text = body.partition("</h1>")
+    lead, text = first_paragraph(text)
+    text = text.partition(f"<p><strong>{len(tools)} tools.</strong>")[0]  # from here on it is the tables of the Markdown
+    empty = [about["name"] for job, about in fixed_words("toolbox_jobs").items() if not toolbox()[job]]
+    tried = sum(bool(tried_skill(tool)) for tool in tools)
+
+    def chosen(words: str, of: Callable[[dict], str]) -> str:
+        """The choices of one filter: only the words that a tool has."""
+        return options({word: about["name"] for word, about in fixed_words(words).items() if any(of(tool) == word for tool in tools)})
+
+    return template("toolbox.html").substitute(
+        crumbs=crumbs(page, pages),
+        title=f"{title}</h1>",
+        lead=lead,
+        numbers=f"{counted(len(tools), 'tool')}, {tried} of them tried here." + (f" None yet for: {', '.join(map(in_a_line, empty))}." if empty else ""),
+        tools=len(tools),
+        jobs="\n".join(
+            f'<button type="button" data-choice="{job}" aria-pressed="false">{esc(fixed_words("toolbox_jobs")[job]["name"])} <b>{len(here)}</b></button>'
+            for job, here in toolbox().items()
+            if here
+        ),
+        kinds=chosen("ai_kinds", lambda tool: tool["kind"]),
+        prices=chosen("toolbox_prices", lambda tool: tool["toolbox"]["price"]),
+        proofs=chosen("proofs", lambda tool: tool["toolbox"]["proof"]),
+        cards="\n".join(tool_card(tool, page, pages, in_sight=place < 8) for place, tool in enumerate(tools)),
+        rows="\n".join(tool_row(tool, page, pages) for tool in tools),
+        rest=text,
+        data=embedded(
+            [
+                {"id": tool["id"], "name": tool_name(tool), "jobs": tool["toolbox"]["job"], "kind": tool["kind"], "price": tool["toolbox"]["price"], "proof": tool["toolbox"]["proof"]}
+                for tool in tools
+            ]
+        ),
+        scripts=list_scripts(root_of(page), "toolbox.js", versions),
+    )
+
+
+def toolbox_way(page: Page, pages: dict[str, Page]) -> str:
+    """The way from Build with AI to the toolbox: some of its pictures, and a link for each job."""
+    address = relative(page.address, pages[TOOLBOX].address)
+    links = "".join(f'<a href="{address}?job={job}">{esc(fixed_words("toolbox_jobs")[job]["name"])} <b>{len(here)}</b></a>' for job, here in toolbox().items() if here)
+    return (
+        f'<section class="to-toolbox"><h2><a href="{address}">{pages[TOOLBOX].title}</a></h2>\n'
+        f"<p>{len(toolbox_tools())} MCP servers, skill sets, plugins and AI apps, with price, licence and proof. Pick a job:</p>\n"
+        f'<nav class="jump" aria-label="Jobs of the toolbox">{links}</nav></section>\n'
+    )
 
 
 # ---- the front page ----
@@ -1809,7 +1914,25 @@ def found_lists(pages: dict[str, Page]) -> list[Found]:
                 picture = found_picture(next(filter(site_pictures.find, rows), ""), folder)
                 place = f"wiki/components/{folder}/index.html?kind={kind}"
                 found.append(Found(place, words["name"], "Components", sentence_case(words["about"]), kind, picture, counted(len(rows), "model")))
+    toolbox_words = "mcp server skill set plugin ai app agent tools"
+    found.append(Found(pages[TOOLBOX].address, pages[TOOLBOX].title, "Build with AI", pages[TOOLBOX].summary, toolbox_words, section_picture("wiki/build-with-ai"), counted(len(toolbox_tools()), "tool")))
     return found
+
+
+def found_tools(pages: dict[str, Page]) -> list[Found]:
+    """The tools of the AI toolbox: the search leads to their card."""
+    return [
+        Found(
+            f"{pages[TOOLBOX].address}#{tool['id']}",
+            tool_name(tool),
+            "Build with AI",
+            tool["toolbox"]["does"],
+            " ".join([tool["id"], fixed_words("ai_kinds")[tool["kind"]]["name"], *(fixed_words("toolbox_jobs")[job]["name"] for job in tool["toolbox"]["job"])]),
+            found_picture(tool_key(tool), "mcp"),
+            fixed_words("ai_kinds")[tool["kind"]]["name"],
+        )
+        for tool in toolbox_tools()
+    ]
 
 
 def found_page(page: Page, common: set[str]) -> Found:
@@ -1828,8 +1951,10 @@ def found_page(page: Page, common: set[str]) -> Found:
         picture, number = found_picture(own, posixpath.basename(page.folder)), price_range(rows)
     else:
         picture = found_picture(own, page.section[0]) if own else section_picture(page.section[0])
-    about = textwrap.shorten(page.summary, ABOUT_FOUND, placeholder=" …")
-    return Found(page.address, page.title, page.section[1] or "Start", about, " ".join(dict.fromkeys(words)), picture, number)
+    about, title = textwrap.shorten(page.summary, ABOUT_FOUND, placeholder=" …"), page.title
+    if data.get("type") == "ai-design":  # its name in the bar, so that "pcb" finds the job before the tools with pcb in their name
+        words, title = [page.title, *words], job_name(ROOT / page.path)
+    return Found(page.address, title, page.section[1] or "Start", about, " ".join(dict.fromkeys(words)), picture, number)
 
 
 def found_models(pages: dict[str, Page]) -> list[Found]:
@@ -1856,7 +1981,7 @@ def search_data(pages: dict[str, Page]) -> str:
     lists = found_lists(pages)
     listed = {one.address for one in lists}
     order = [name for _, name, _ in SECTIONS]  # of two results that fit alike, the one whose section stands first in the bar comes first
-    others = [found_page(page, common) for page in pages.values() if page.address not in listed] + found_models(pages)
+    others = [found_page(page, common) for page in pages.values() if page.address not in listed] + found_models(pages) + found_tools(pages)
     found = lists + sorted(others, key=lambda one: order.index(one.section) if one.section in order else len(order))
     sections = list(dict.fromkeys(one.section for one in found))
     pictures = list(dict.fromkeys(one.picture for one in found))
@@ -1944,7 +2069,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
         shutil.rmtree(SITE)
     pages = load_pages()
     versions = {FONT: version((LOOK / FONT).read_bytes()), site_pictures.GENERAL: site_pictures.write_pictures(SITE)}
-    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "search.js", "list.css", "listing.js", "robots.js", "components.js", "names.js", "home.css", "home.js", "arm.js", THREE)}
+    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "search.js", "list.css", "listing.js", "robots.js", "components.js", "toolbox.js", "names.js", "home.css", "home.js", "arm.js", THREE)}
     looks["panel.html"] = panel(pages)
     md = markdown()
     bodies = {page.address: render(md, page, pages) for page in pages.values() if page.address != "index.html"}  # it also finds the headings
@@ -1960,6 +2085,8 @@ def build() -> tuple[dict[str, Page], list[str]]:
                 main = robots_page(page, body, pages, versions)
             elif is_folder:
                 main = component_folder(page, body, pages, versions)
+            elif page.path == TOOLBOX:
+                main = toolbox_page(page, body, pages, versions)
             elif page.path == "wiki/components/README.md":
                 main = component_folders(page, body)
             elif page.data.get("type") == "robot":

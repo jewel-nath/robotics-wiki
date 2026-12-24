@@ -151,6 +151,36 @@ price_at:  # `price.at` of a model: where the price was read
   distributor: {name: Distributor, about: "a shop that sells many makers and ships worldwide"}
   marketplace: {name: Marketplace, about: "many sellers under one roof, such as AliExpress or Amazon; the lists mark it"}
 
+ai_kinds:  # `kind` of an entry of the source registry that belongs into the AI toolbox
+  mcp: {name: MCP server, about: "gives an agent tools to call inside another program"}
+  skill: {name: Skill set, about: "written steps, often with scripts, that an agent reads and follows"}
+  plugin: {name: Plugin, about: "skills, commands or servers in one package for one agent, or several such packages"}
+  app: {name: AI app, about: "a program made for an agent to work with, or with an agent inside"}
+
+toolbox_jobs:  # `job` in the block `toolbox` of a registry entry: one or more, the main one first
+  cad: {name: CAD and drawings, about: "models of parts, sheets for a workshop, and diagrams"}
+  pcb: {name: PCB design, about: "schematics and circuit boards"}
+  firmware: {name: Firmware and debugging, about: "programs for microcontrollers"}
+  ros2: {name: ROS 2, about: "write, inspect and test ROS 2 software"}
+  simulation: {name: Simulation, about: "robots, parts and circuits, tried in a computer first"}
+  real-robots: {name: Driving real robots, about: "an agent that moves a robot, or helps to start one"}
+  robot-learning: {name: Robot learning, about: "record data, train and test policies"}
+  3d-printing: {name: 3D printing, about: "slice, check and print"}
+  test-instruments: {name: Test instruments, about: "oscilloscopes, logic analysers and meters"}
+  parts: {name: Parts and datasheets, about: "find parts, prices and data"}
+  pictures: {name: Pictures and films, about: "show and explain a robot"}
+
+toolbox_prices:  # `price` there: of the tool alone. The AI agent that uses it may cost money too
+  free: {name: Free, about: "nothing in it costs money"}
+  free-paid-parts: {name: Free with paid parts, about: "the tool is free, but some of its functions use a service or a plan that can cost money"}
+  paid: {name: Paid, about: "of no use without paying"}
+
+proofs:  # `proof` there, and the words of the pages in wiki/build-with-ai/: how far a result was proved, the strongest first
+  measured: {name: Measured, about: "somebody built it and measured it"}
+  made: {name: Made, about: "it was built, and it worked"}
+  checked: {name: Checked, about: "it passed the software's own checks only"}
+  claimed: {name: Claimed, about: "only the maker says so"}
+
 build_difficulty:  # `build.difficulty` of a robot: the hardest thing the build asks for sets the number
   1: {name: Very easy, about: "a kit with the robot's parts in it: hand tools, screws and plugs; no printing, no soldering"}
   2: {name: Easy, about: "print, cut or order the parts from files and screw in bought servos and boards; at most a few solder joints, no machining; often up to about 17 joints"}

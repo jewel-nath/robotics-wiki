@@ -20,11 +20,12 @@ sources/
 |---|---|
 | `id` | Short kebab-case name, used by skills and wiki pages to refer to it |
 | `url` | Upstream repo or site (never a mirror) |
-| `kind` | `skill`, `mcp`, `ai-app` (made for an AI agent to work with, or with an agent inside), `tool` (any other program or library), `research-source`, `dataset`, `model`. It decides how often the source is checked |
+| `kind` | `skill`, `mcp`, `plugin` (skills, commands or servers in one package for one agent), `app` (made for an AI agent to work with, or with an agent inside), `tool` (any other program or library), `research-source`, `dataset`, `model`. It decides how often the source is checked |
 | `area` | As for tools in [docs/frontmatter.md](../docs/frontmatter.md), plus `robots` for sources that feed the Robot Atlas |
 | `relation` | How we use it — see below |
 | `status` | `planned`, `trial`, `in-use`, `watching`, `rejected`, `retired` |
 | `license` | SPDX id, as upstream states it |
+| `toolbox` | Only for `skill`, `mcp`, `plugin` and `app`, and there always, except when rejected or retired: its row in the [AI toolbox](#the-ai-toolbox) |
 | `pinned` | `{version, commit}` we use or took from; empty until adopted |
 | `package` | `{pypi: <name>}` or `{npm: <name>}`, when people install it from there. Its version then counts as the newest one, not the release on GitHub. Open the package's page first: another project may have the same name |
 | `baseline` | `{as_of, commit, commit_date, release, stars, archived}` read when last recorded |
@@ -37,6 +38,28 @@ sources/
 | `notice` | For `distilled` and `copied` sources: who made it and what we took, for `NOTICE` |
 
 Commit ids are quoted (`commit: "0272906"`), so YAML never reads one as a number.
+
+## The AI toolbox
+
+The block `toolbox` makes an entry's row in [the AI toolbox](../wiki/build-with-ai/ai-toolbox/README.md):
+
+```yaml
+    toolbox: {name: FreeCAD MCP, job: [cad], does: "Lets an agent build and change a model in the open FreeCAD", works_with: [FreeCAD], price: free, proof: checked}
+```
+
+| Field | Values |
+|---|---|
+| `job` | one or more words from `toolbox_jobs` in [tools/words.yaml](../tools/words.yaml), the main one first |
+| `does` | what it does, in our own words, 60 to 140 letters |
+| `works_with` | the programs and agents it works with, as readers write them |
+| `price` | `free`, `free-paid-parts` or `paid`: of the tool alone, without the AI agent |
+| `proof` | `measured`, `made` or `checked` only for what was tried here and stands in a skill that `used_in` names. All else is `claimed` |
+| `name` | only when readers know it by another name than its `id` |
+
+**The picture comes with the row:** `pictures/programs/<id>.webp`, one still picture of the program at work from its own repository or
+documents, otherwise its logo, otherwise `how: none` with the reason in [credits.yaml](../pictures/credits.yaml). No people, no private
+data, and no other product's mark as its main subject.
+[prepare.py](../tools/pictures/prepare.py) with `--programs` makes the size.
 
 ## How each relation is updated
 
@@ -116,14 +139,14 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
-| [awesome-copilot](https://github.com/github/awesome-copilot) | skill | cad | distilled | MIT | 61fa1fa | 2026-12-23 | Only its freecad-scripts skill was used: the Part, Sketcher, mesh and FEM calls. |
-| [cli-anything](https://github.com/HKUDS/CLI-Anything) | skill | cad | distilled | Apache-2.0 | 34f5195 | 2026-12-23 | Only its FreeCAD skill was used, as a checklist of features and export formats. |
+| [awesome-copilot](https://github.com/github/awesome-copilot) | skill | cad | distilled | MIT | 61fa1fa | 2026-12-24 | Only its freecad-scripts skill was used: the Part, Sketcher, mesh and FEM calls. |
+| [cli-anything](https://github.com/HKUDS/CLI-Anything) | skill | cad | distilled | Apache-2.0 | 34f5195 | 2026-12-24 | Only its FreeCAD skill was used, as a checklist of features and export formats. |
 | [cool-code-cad](https://github.com/kylegrover/cool-code-cad) | research-source | cad | referenced | CC0-1.0 | — | 2026-11-26 | A field guide to code CAD (B-rep, CSG, SDF), kernels, CAM, slicers, G-code tools and CNC firmware; one maintainer, its data in data.js. |
 | [freecad](https://github.com/FreeCAD/FreeCAD) | tool | cad | installed | LGPL-2.1 | 26.3.0 | 2026-12-23 | The CAD tool behind the cad- skills. |
 | [freecad-addons-index](https://github.com/FreeCAD/Addons) | research-source | cad | referenced | CC0-1.0 | — | 2026-11-26 | The Addon Manager index for FreeCAD 1.0 and later (Data/Index.json, 182 addons); data CC0-1.0, code LGPL-2.1. |
-| [freecad-mcp](https://github.com/neka-nat/freecad-mcp) | mcp | cad | installed | MIT | 0.1.28 | 2026-12-23 | No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. |
-| [openharness](https://github.com/autonomous-ai/openharness) | skill | cad | distilled | MIT | 438a858 | 2026-12-23 | Only its FreeCAD skill was used: which checks a shape needs and how a bore is probed. |
-| [text-to-cad](https://github.com/earthtojake/text-to-cad) | ai-app | cad | installed | MIT | 0.11.16 | 2026-12-23 | Used for drawings, manufacturing checks and stress checks, never as a modeller. |
+| [freecad-mcp](https://github.com/neka-nat/freecad-mcp) | mcp | cad | installed | MIT | 0.1.28 | 2026-12-24 | No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. |
+| [openharness](https://github.com/autonomous-ai/openharness) | app | cad | distilled | MIT | 438a858 | 2026-12-24 | Only its FreeCAD skill was used: which checks a shape needs and how a bore is probed. |
+| [text-to-cad](https://github.com/earthtojake/text-to-cad) | app | cad | installed | MIT | 0.11.16 | 2026-12-24 | Used for drawings, manufacturing checks and stress checks, never as a modeller. |
 | [awesome-robotics-libraries](https://github.com/jslee02/awesome-robotics-libraries) | research-source | control | referenced | CC0-1.0 | — | 2026-11-18 | Robotics libraries and software - simulators, dynamics, kinematics, motion planning, optimisation, SLAM and vision. |
 | [awesome-robotics](https://github.com/kiloreux/awesome-robotics) | research-source | docs | referenced | custom | — | 2026-11-18 | General robotics list - courses, books, software, competitions and companies. |
 | [mona-sans](https://github.com/github/mona-sans) | tool | docs | copied | OFL-1.1 | v2.0.27 | 2026-12-24 | The font of the website, one variable file cut down to the letters and signs of the pages. |
@@ -139,7 +162,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [copperpour](https://github.com/Copperpour/Copperpour) | mcp | pcb | installed | AGPL-3.0 | 0.21.1 | 2026-12-24 | Open fork of Konnect, beta. |
 | [jlcsearch](https://github.com/tscircuit/jlcsearch) | tool | pcb | referenced | MIT | — | 2026-12-23 | A free, unofficial web service over JLCPCB's catalogue. |
 | [kicad](https://gitlab.com/kicad/code/kicad) | tool | pcb | installed | GPL-3.0-or-later | 10.0.8 | 2026-12-23 | Baseline read from its GitHub mirror, KiCad/kicad-source-mirror. |
-| [kicad-happy](https://github.com/aklofas/kicad-happy) | skill | pcb | installed | MIT | 3.0.2 | 2026-12-23 | Read-only analyzers for KiCad files. |
+| [kicad-happy](https://github.com/aklofas/kicad-happy) | skill | pcb | installed | MIT | 3.0.2 | 2026-12-24 | Read-only analyzers for KiCad files. |
 | [kicad-pcm-index](https://gitlab.com/kicad/addons/metadata) | research-source | pcb | referenced | GPL-3.0 | — | 2026-11-26 | Metadata of KiCad's official Plugin and Content Manager - 150 packages (115 plugins, 17 libraries, 18 colour themes). |
 | [list-of-robot-electronics](https://github.com/cajt/list_of_robot_electronics) | research-source | pcb | referenced | BSD-2-Clause | — | 2026-11-26 | Open robot electronics - motor drivers, actuators, BMS, FPGA, bus systems and sensors - plus open robot projects; mostly hardware from 2011… |
 | [awesome-robotics-3d](https://github.com/zubair-irshad/Awesome-Robotics-3D) | research-source | perception | referenced | none | — | 2026-11-18 | Papers on 3D vision for robotics - policies, representations, pretraining and simulation. |
@@ -148,7 +171,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [awesome-ros-mobile-robot](https://github.com/shannon112/awesome-ros-mobile-robot) | research-source | robots | referenced | CC0-1.0 | — | 2026-11-17 | ROS mobile robot resources; CC0 stated in its README only. |
 | [awesome-social-robots](https://github.com/jcarolinares/awesome-social-robots) | research-source | robots | referenced | GPL-3.0 | — | 2026-11-17 | Open and closed social and companion robots, virtual pets, and learning material. |
 | [awesome-robotic-tooling](https://github.com/Ly0n/awesome-robotic-tooling) | research-source | ros2 | referenced | CC0-1.0 | — | 2026-11-18 | Development tooling for robotics in C++ and Python, with ROS, simulation, perception, autonomous driving and operations sections. |
-| [robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | skill | ros2 | distilled | Apache-2.0 | — | 2026-11-17 | The commit the old skills were adapted from was never recorded; this baseline is the upstream head at registration. |
+| [robotics-agent-skills](https://github.com/arpitg1304/robotics-agent-skills) | skill | ros2 | distilled | Apache-2.0 | — | 2026-12-24 | The commit the old skills were adapted from was never recorded; this baseline is the upstream head at registration. |
 | [mujoco](https://github.com/google-deepmind/mujoco) | tool | sim | installed | Apache-2.0 | 4.0.1 | 2026-12-23 | The simulator behind skills/sim-mujoco. |
 | [mujoco-menagerie](https://github.com/google-deepmind/mujoco_menagerie) | research-source | sim | referenced | Apache-2.0 | — | 2026-11-26 | DeepMind's curated MJCF robot models (73 in its gallery). |
 | [awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | research-source | video | referenced | CC0-1.0 | — | 2026-11-19 | A catalogue of 526 agent video skills, regenerated every 8 hours by its maintainer's Agent Skills Hub, so partly self-promotion. |
@@ -158,37 +181,37 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
-| [claude-video](https://github.com/bradautomates/claude-video) | skill | video | installed | MIT | — | 2026-11-19 | Later, so an agent can watch a video, for a visual check of our renders and for reading robot demo videos as sources. |
-| [earshot](https://github.com/Leonxlnx/earshot) | ai-app | video | installed | MIT | — | 2026-11-17 | Later, for sound checks and code-made sound effects; has an MCP server. |
-| [explainroo](https://github.com/vincentsch/explainroo) | ai-app | video | installed | MIT | — | 2026-11-17 | Core video tool for narrated explainers and tutorials. |
-| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | ai-app | video | installed | MIT | — | 2026-11-17 | Trial for promo and 3D showcase films. |
-| [hyperframes](https://github.com/heygen-com/hyperframes) | ai-app | video | installed | Apache-2.0 | — | 2026-11-19 | Trial as the renderer for video-cad-exploded. |
-| [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | — | 2026-11-17 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
+| [claude-video](https://github.com/bradautomates/claude-video) | skill | video | installed | MIT | — | 2026-12-24 | Later, so an agent can watch a video, for a visual check of our renders and for reading robot demo videos as sources. |
+| [earshot](https://github.com/Leonxlnx/earshot) | app | video | installed | MIT | — | 2026-12-24 | Later, for sound checks and code-made sound effects; has an MCP server. |
+| [explainroo](https://github.com/vincentsch/explainroo) | app | video | installed | MIT | — | 2026-12-24 | Core video tool for narrated explainers and tutorials. |
+| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | app | video | installed | MIT | — | 2026-12-24 | Trial for promo and 3D showcase films. |
+| [hyperframes](https://github.com/heygen-com/hyperframes) | app | video | installed | Apache-2.0 | — | 2026-12-24 | Trial as the renderer for video-cad-exploded. |
+| [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | — | 2026-12-24 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
 
 ### Watching (14)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
-| [openai-community-plugins](https://github.com/openai/community-plugins) | skill | cad | referenced | Apache-2.0 | — | 2026-12-23 | Codex plugins; of use here are Physical Engineering (a preview, tested on macOS), PCBA Engineering, Autodesk Fusion and Siemens NX. |
-| [architecture-diagram](https://github.com/konraddzbik/architecture-diagram-skill) | skill | docs | referenced | MIT | — | 2026-12-23 | An agent skill for pages that show a data flow step by step. |
-| [diagram-design](https://github.com/cathrynlavery/diagram-design) | skill | docs | referenced | MIT | 2.6.153 | 2026-12-23 | An agent skill for static figures with geometry and accessibility checks. |
-| [kicad-pcb-workflow](https://github.com/hminhphi/kicad-pcb-workflow) | skill | pcb | referenced | MIT | — | 2026-12-23 | Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controll… |
-| [openpe](https://github.com/Open-Power-Electronics/OpenPE) | ai-app | pcb | referenced | Apache-2.0 | — | 2026-12-23 | Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. |
-| [pcbl](https://github.com/dberget/pcbl) | ai-app | pcb | referenced | Apache-2.0 | — | 2026-12-23 | A small language for circuit boards, made for AI agents, with a checker proved in Rattle. |
-| [robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin) | skill | sim | referenced | Apache-2.0 | — | 2026-12-23 | Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. |
-| [agent-screenplay](https://github.com/gmpetrov/agent-screenplay) | ai-app | video | referenced | MIT | — | 2026-11-19 | Scripted screen recordings from a JSON scenario, with zooms, callouts and captions, so a tutorial can be re-recorded when a ROS 2 distro ch… |
-| [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | skill | video | referenced | MIT | — | 2026-11-19 | Its /breakdown skill is a labelled 3D exploded view (parts lift apart, leader lines to numbered labels) rendered through HyperFrames, a pat… |
-| [claude-video-vision](https://github.com/jordanrendric/claude-video-vision) | mcp | video | referenced | MIT | — | 2026-11-19 | Same job as claude-video (an agent watches a video), as an MCP server. |
-| [make-blender-education-video-skill](https://github.com/sunxiayi/make-blender-education-video-skill) | skill | video | referenced | MIT | — | 2026-11-19 | Mechanism explainers rendered in Blender, with a claim ledger for facts and one approved frame before the full render. |
-| [makemyclip-editor](https://github.com/MakeMyClip/editor) | ai-app | video | referenced | MIT | — | 2026-11-19 | Local footage clean-up (silences, retakes, transcript cuts, captions, loudness) with FCPXML export for the free DaVinci Resolve; no telemet… |
-| [manim-skill](https://github.com/awesome-skills/manim-skill) | skill | video | referenced | MIT | — | 2026-11-19 | The lead for kinematics clips (frames, transforms, 3D orbits) in video-control-explainer, which explainroo cannot draw. |
-| [video-use](https://github.com/browser-use/video-use) | skill | video | referenced | MIT | — | 2026-11-19 | Edits real footage from word-level transcripts, with an edit list and a filmstrip-and-waveform check at each cut. |
+| [openai-community-plugins](https://github.com/openai/community-plugins) | plugin | cad | referenced | Apache-2.0 | — | 2026-12-24 | Codex plugins; of use here are Physical Engineering (a preview, tested on macOS), PCBA Engineering, Autodesk Fusion and Siemens NX. |
+| [architecture-diagram](https://github.com/konraddzbik/architecture-diagram-skill) | skill | docs | referenced | MIT | — | 2026-12-24 | An agent skill for pages that show a data flow step by step. |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | skill | docs | referenced | MIT | 2.6.153 | 2026-12-24 | An agent skill for static figures with geometry and accessibility checks. |
+| [kicad-pcb-workflow](https://github.com/hminhphi/kicad-pcb-workflow) | skill | pcb | referenced | MIT | — | 2026-12-24 | Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controll… |
+| [openpe](https://github.com/Open-Power-Electronics/OpenPE) | app | pcb | referenced | Apache-2.0 | — | 2026-12-24 | Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. |
+| [pcbl](https://github.com/dberget/pcbl) | app | pcb | referenced | Apache-2.0 | — | 2026-12-24 | A small language for circuit boards, made for AI agents, with a checker proved in Rattle. |
+| [robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin) | plugin | sim | referenced | Apache-2.0 | — | 2026-12-24 | Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. |
+| [agent-screenplay](https://github.com/gmpetrov/agent-screenplay) | app | video | referenced | MIT | — | 2026-12-24 | Scripted screen recordings from a JSON scenario, with zooms, callouts and captions, so a tutorial can be re-recorded when a ROS 2 distro ch… |
+| [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | skill | video | referenced | MIT | — | 2026-12-24 | Its /breakdown skill is a labelled 3D exploded view (parts lift apart, leader lines to numbered labels) rendered through HyperFrames, a pat… |
+| [claude-video-vision](https://github.com/jordanrendric/claude-video-vision) | mcp | video | referenced | MIT | — | 2026-12-24 | Same job as claude-video (an agent watches a video), as an MCP server. |
+| [make-blender-education-video-skill](https://github.com/sunxiayi/make-blender-education-video-skill) | skill | video | referenced | MIT | — | 2026-12-24 | Mechanism explainers rendered in Blender, with a claim ledger for facts and one approved frame before the full render. |
+| [makemyclip-editor](https://github.com/MakeMyClip/editor) | app | video | referenced | MIT | — | 2026-12-24 | Local footage clean-up (silences, retakes, transcript cuts, captions, loudness) with FCPXML export for the free DaVinci Resolve; no telemet… |
+| [manim-skill](https://github.com/awesome-skills/manim-skill) | skill | video | referenced | MIT | — | 2026-12-24 | The lead for kinematics clips (frames, transforms, 3D orbits) in video-control-explainer, which explainroo cannot draw. |
+| [video-use](https://github.com/browser-use/video-use) | skill | video | referenced | MIT | — | 2026-12-24 | Edits real footage from word-level transcripts, with an edit list and a filmstrip-and-waveform check at each cut. |
 
 ### Rejected (8)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
-| [claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) | ai-app | video | referenced | MIT | — | 2026-11-19 | A workspace you clone and work inside, from script to MP4, built on Remotion with voices and models on paid cloud GPUs (Modal, RunPod, Elev… |
+| [claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) | app | video | referenced | MIT | — | 2026-11-19 | A workspace you clone and work inside, from script to MP4, built on Remotion with voices and models on paid cloud GPUs (Modal, RunPod, Elev… |
 | [claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | skill | video | referenced | MIT | — | 2026-11-19 | Ten motion-design rules for Remotion films and a render-stills-and-look loop. |
 | [fal-skills](https://github.com/fal-ai-community/skills) | skill | video | referenced | MIT | — | 2026-11-19 | Thirty-six skills for generating images, video, audio and 3D on fal.ai's paid hosted models; no local path; the genmedia CLI installs by cu… |
 | [reanimate](https://github.com/NiazMorshed2007/reanimate) | skill | video | referenced | MIT | — | 2026-11-17 | Clones web UI animations into code; it does not make videos. |

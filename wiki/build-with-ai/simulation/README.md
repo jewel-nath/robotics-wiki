@@ -64,6 +64,9 @@ More on the choice of a robot simulator: [Choose a robot simulator](../../guides
 
 The numbers are those of the ways above. Versions are the newest found on 2026-12-23.
 
+MCP servers, skill sets, plugins and AI apps for this job, with price, licence, proof and the date of the last check, are in the
+[AI toolbox](../ai-toolbox/README.md#simulation).
+
 ### 1. For an agent that writes scripts
 
 | Tool | For | Licence | Know before you start |

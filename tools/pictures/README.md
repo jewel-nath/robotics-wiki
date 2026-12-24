@@ -11,7 +11,7 @@ Scripts for the pictures in [pictures/](../../pictures/credits.yaml). They run b
 | [load_model.py](load_model.py) | Loads MJCF, URDF (its meshes may be DAE), xacro or STEP, poses it, and gives what is seen of it: the triangles by colour, or part by part |
 | [blender_studio.py](blender_studio.py) | The studio in Blender: lights, the two cameras, the floor that only shows the shadow |
 | [blender_lighten.py](blender_lighten.py) | Takes triangles away in Blender, in steps, and measures how far each step is from the full shape |
-| [prepare.py](prepare.py) | Makes product pictures of many makers look alike |
+| [prepare.py](prepare.py) | Makes product pictures of many makers look alike, and with `--programs` gives those of programs their size |
 | [simulate.py](simulate.py) | Lets the SO-101 pick up a block in MuJoCo, for the picture of Simulation |
 | [draw_part.py](draw_part.py) | Draws the sheet of a printed part, for the picture of 2D drawings |
 | [finish_section.py](finish_section.py) | Makes that sheet, or a render of a circuit board, ready for `pictures/sections/` |

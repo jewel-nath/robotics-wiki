@@ -73,6 +73,9 @@ Send all three for a bent part. The open robot MABEL shows why. Its CAD drew one
 
 The numbers are those of the ways above. Versions are the newest found on 2026-12-23.
 
+MCP servers, skill sets, plugins and AI apps for this job, with price, licence, proof and the date of the last check, are in the
+[AI toolbox](../ai-toolbox/README.md#cad-and-drawings).
+
 ### 1. A script that draws from the model
 
 | Tool | Licence | Know before you start |

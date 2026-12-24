@@ -1,0 +1,47 @@
+<div class="listing toolbox">
+<header class="top">
+$crumbs
+$title
+<p class="lead">$lead</p>
+<p class="numbers">$numbers</p>
+</header>
+<form class="filters" aria-label="Filter the tools">
+<div class="types" role="group" aria-label="Job">
+<button type="button" data-choice="" aria-pressed="true">All <b>$tools</b></button>
+$jobs
+</div>
+<button type="button" class="unfold" aria-expanded="false" aria-controls="knobs">Filters</button>
+<div class="knobs" id="knobs">
+<label>What it is <select name="kind"><option value="">any</option>$kinds</select></label>
+<label>Price <select name="price"><option value="">any</option>$prices</select></label>
+<label>Proof <select name="proof"><option value="">any</option>$proofs</select></label>
+</div>
+<div class="found">
+<p role="status">$tools of $tools tools</p>
+<button type="button" class="clear" hidden>Clear the filters</button>
+<label class="sort">Sort by <select name="sort"><option value="proof">proof</option><option value="name">name</option></select></label>
+<div class="views" role="group" aria-label="Show as"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="table" aria-pressed="false">Table</button></div>
+</div>
+</form>
+<p class="to-table"><a href="#table">The same tools in one table</a></p>
+<h2 class="unseen">All tools</h2>
+<div class="none" hidden><p>No tool fits. Take a filter off.</p><button type="button" class="do clear">Take all filters off</button></div>
+<ul class="cards">
+$cards
+</ul>
+<section class="in-table wide" id="table" aria-label="All tools in one table">
+<div class="table"><table>
+<thead>
+<tr><th>Tool</th><th>What it is</th><th style="--room:17em">What it does</th><th>Jobs</th><th>Works with</th><th>Price</th><th>Licence</th><th>Proof</th><th>Last check</th><th>Tested here</th></tr>
+</thead>
+<tbody>
+$rows
+</tbody>
+</table></div>
+</section>
+</div>
+<div class="read wide"><div class="text">
+$rest
+</div></div>
+<script type="application/json" id="tool-data">$data</script>
+$scripts

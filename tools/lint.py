@@ -432,7 +432,7 @@ def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> s
     for key in sorted(key for key in files if key.startswith("3d/")):
         check_model(report, key, entries.get(key), rules["models"])
     check_tiles(report, entries)
-    return missing_pictures(entries, names)
+    return missing_pictures(entries, names | {"programs": {ident for ident, entry in registry.items() if entry.get("toolbox")}})
 
 
 def check_model(report: Report, key: str, entry, rules: dict) -> None:
@@ -527,7 +527,7 @@ def check_tiles(report: Report, entries: dict) -> None:
 
 def missing_pictures(entries: dict, names: dict[str, set[str] | None]) -> str:
     counts = []
-    for folder, thing in (("robots", "robots"), ("components", "components"), ("lab-tools", "lab tools")):
+    for folder, thing in (("robots", "robots"), ("components", "components"), ("lab-tools", "lab tools"), ("programs", "tools of the AI toolbox")):
         without = sum(f"{folder}/{name}" not in entries for name in names[folder])
         if without:
             counts.append(f"{without} of {len(names[folder])} {thing}")
@@ -597,6 +597,41 @@ def check_registry(report: Report, schema: dict) -> dict[str, dict]:
         if adapted and entry.get("status") not in ("rejected", "retired") and is_empty(entry.get("notice")):
             report.error(where, "E009", "distilled and copied sources need a 'notice' for NOTICE")
     return found
+
+
+def check_toolbox(report: Report, schema: dict, registry: dict[str, dict]) -> None:
+    """Every live entry for an AI agent has its row in the toolbox, with fixed words, and no other entry has one."""
+    rules = schema["registry"]["toolbox"]
+    kinds = list(fixed_words(rules["kinds"]))
+    low, high = rules["does_letters"]
+    for ident, entry in registry.items():
+        where, row = f"{REGISTRY} [{ident}]", entry.get("toolbox")
+        if entry.get("kind") not in kinds:
+            if row is not None:
+                report.error(where, "E024", f"'toolbox' is only for the kinds {', '.join(kinds)}")
+            continue
+        if row is None and entry.get("status") in ("rejected", "retired"):
+            continue
+        if not isinstance(row, dict):
+            report.error(where, "E024", "'toolbox' is missing: its row in the AI toolbox, see sources/README.md")
+            continue
+        for field in rules["required"]:
+            if is_empty(row.get(field)):
+                report.error(where, "E024", f"'toolbox.{field}' is empty")
+        for field in row:
+            if field not in rules["required"] + rules["optional"]:
+                report.error(where, "E024", f"unknown field 'toolbox.{field}'; allowed: {', '.join(rules['required'] + rules['optional'])}")
+        for field in rules["lists"]:
+            check_list(report, where, f"toolbox.{field}", row.get(field), None)
+        for field, words in rules["enums"].items():
+            check_enum(report, where, f"toolbox.{field}", row.get(field), list(fixed_words(words)))
+        does = str(row.get("does") or "")
+        if does and not low <= len(does) <= high:
+            report.error(where, "E024", f"'toolbox.does' has {len(does)} letters; it needs {low} to {high}")
+        if row.get("proof") not in (None, "claimed") and not any(str(path).startswith("skills/") for path in entry.get("used_in") or []):
+            report.error(where, "E024", f"'{row['proof']}' needs a skill in 'used_in' that says what was tried here; otherwise it is 'claimed'")
+        if not re.match(r"https?://", str(entry.get("url"))):
+            report.error(where, "E024", "'url' must be a link")
 
 
 def check_source_notes(report: Report, schema: dict, registry: dict[str, dict]) -> None:
@@ -789,6 +824,7 @@ def main() -> int:
     schema = load_yaml(ROOT / "tools" / "schema.yaml")
     report = Report()
     registry = check_registry(report, schema)
+    check_toolbox(report, schema, registry)
     check_models(report, schema, check_makers(report, schema), args.old_prices)
     check_pages(report, schema)
     check_source_notes(report, schema, registry)

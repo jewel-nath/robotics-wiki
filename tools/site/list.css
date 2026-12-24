@@ -1,4 +1,4 @@
-/* The lists: the robots, the folders of components, each folder, the jobs of Build with AI, and the names of text pages. Loaded after style.css, whose cards and buttons they use. */
+/* The lists: the robots, the folders of components, each folder, the jobs of Build with AI, the AI toolbox, and the names of text pages. Loaded after style.css, whose cards and buttons they use. */
 
 /* ---- filters ---- */
 
@@ -78,6 +78,19 @@ input[type="checkbox"] { width: 19px; height: 19px; margin: 0; accent-color: var
 .jobs p:first-of-type { color: var(--ink); font-size: 1.0625rem; }
 .jobs p:last-child { color: var(--muted); }
 
+.to-toolbox { padding: 40px var(--side) 6px; }
+.to-toolbox p { margin: 6px 0 16px; }
+.to-toolbox .jump { padding: 0; background: none; }
+.to-toolbox .jump a { background: var(--tint); }
+.to-toolbox .jump a:hover { background: var(--floor); }
+
+/* ---- the AI toolbox ---- */
+
+.toolbox .about { -webkit-line-clamp: 5; } /* 140 letters */
+.proof { margin-top: 8px; font-size: .95rem; }
+.proof a { position: relative; color: var(--press); font-weight: 560; } /* above the link of the whole card */
+.card:target { border-radius: var(--round); outline: 3px solid var(--accent); outline-offset: 6px; }
+
 /* ---- names: the lists of text pages ---- */
 
 .jump { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--side) 18px; background: var(--wall); }
@@ -127,6 +140,7 @@ html:has(.tray:not([hidden])) body { padding-bottom: 90px; }
 .compare tr:last-child > * { border: 0; }
 
 @media (max-width: 47.5em) {
+  .toolbox .card .about { display: block; } /* the name of a tool alone says little */
   .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: var(--side); }
   .jump a:focus-visible { outline-offset: -3px; }
   .lines, .jobs { grid-template-columns: minmax(0, 1fr); }

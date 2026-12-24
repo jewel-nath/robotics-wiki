@@ -12,6 +12,8 @@ really shown, which is better for whom, the steps to follow, and the faults to l
 | [Simulation](simulation/README.md) | An agent that writes the simulation as a script from the numbers in your CAD or schematic, with the limits written down before the run, a sum by hand beside it, and a second agent that tests it. Then build it and measure. | 8 | 14 | built | 2026-12-23 |
 <!-- index:end -->
 
+**The tools for these jobs** and for others, such as ROS 2, robot learning and films, are in one list: the [AI toolbox](ai-toolbox/README.md).
+
 **Next:** firmware. Until that page is written, start with [Choose an MCU and firmware stack](../guides/choose-an-mcu-and-firmware-stack.md).
 For the AI companies' own plugins for hardware, see [Choose AI tools for robot hardware](../guides/choose-ai-tools-for-robot-hardware.md).
 

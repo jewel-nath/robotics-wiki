@@ -1,9 +1,10 @@
 // A list with filters: the state of its form, the address, the order, and the table as a second view. The builder writes every card and row
-// into the page, and robots.js or components.js says what fits. Runs after site.js, whose dollars() it uses.
+// into the page, and robots.js, components.js or toolbox.js says what fits. Runs after site.js, whose dollars() it uses.
 
 /**
  * things   what the list holds, in the order of the page, each with its `card` and its table `row`. Several may share a card
- * start    the name of each filter and its value when it is off. `max`, `sort` and `view` are known here; `group` is the one with buttons
+ * start    the name of each filter and its value when it is off. `max`, `sort` and `view` are known here; `group` is the one with buttons.
+ *          A list without a slider for the price has no `max`
  * fits     (thing, state) => whether it passes the filters
  * orders   the choices of `sort`: name => how to compare two things
  * noun     what one of the things is called
@@ -42,7 +43,7 @@ function listing({ things, start, group, fits, orders, noun, old = () => ({}), m
       if (value && [...form.elements[name].options].some((option) => option.value === value)) state[name] = value;
     }
     const max = Number(query.get("max"));
-    state.max = max > 0 && Number.isFinite(max) ? max : null;
+    if (slider) state.max = max > 0 && Number.isFinite(max) ? max : null;
     for (const name of ticks) state[name] = query.get(name) === "1";
     if (query.get("view") === "table") state.view = "table";
   }
@@ -61,9 +62,9 @@ function listing({ things, start, group, fits, orders, noun, old = () => ({}), m
 
   // ---- filters and order ----
 
-  const low = Math.log(slider.dataset.low);
-  const high = Math.log(slider.dataset.high);
-  const END = Number(slider.max); // "any price"; the dearest thing stands one step before
+  const low = Math.log(slider?.dataset.low);
+  const high = Math.log(slider?.dataset.high);
+  const END = Number(slider?.max); // "any price"; the dearest thing stands one step before
   const worth = (step) => (step >= END ? null : Math.max(slider.dataset.low, tidy(Math.exp(low + ((high - low) * step) / (END - 1)))));
   const stepOf = (usd) => (usd === null ? END : Math.min(END - 1, Math.max(0, Math.round(((Math.log(usd) - low) / (high - low)) * (END - 1)))));
 
@@ -83,16 +84,20 @@ function listing({ things, start, group, fits, orders, noun, old = () => ({}), m
     for (const head of list.querySelectorAll("[aria-sort]")) head.removeAttribute("aria-sort");
   }
 
-  function draw() {
-    const chosen = state[group].split(",");
-    for (const button of choices) button.setAttribute("aria-pressed", chosen.includes(button.dataset.choice));
-    for (const name of selects) form.elements[name].value = state[name];
-    for (const name of ticks) form.elements[name].checked = state[name];
+  function drawSlider() {
     const budget = state.max === null ? "any price" : dollars(state.max);
     if (worth(slider.value) !== state.max) slider.value = stepOf(state.max);
     slider.style.setProperty("--at", `${(100 * slider.value) / END}%`);
     slider.setAttribute("aria-valuetext", budget);
     form.querySelector("output").textContent = budget;
+  }
+
+  function draw() {
+    const chosen = state[group].split(",");
+    for (const button of choices) button.setAttribute("aria-pressed", chosen.includes(button.dataset.choice));
+    for (const name of selects) form.elements[name].value = state[name];
+    for (const name of ticks) form.elements[name].checked = state[name];
+    if (slider) drawSlider();
 
     const fit = things.filter((thing) => fits(thing, state));
     const shown = new Set(fit.flatMap((thing) => [thing.card, thing.row]));

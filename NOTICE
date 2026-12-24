@@ -96,6 +96,22 @@ their own. Their entries there name the maker and the source.
 - MIT AND BSD-3-Clause AND BSD-2-Clause: robots/tidybot, line-up/tidybot,
   3d/tidybot
 
+The pictures of programs come from the programs' own repositories, cut or
+made smaller. Their entries there name the owner and the source. These are
+the licences of those repositories; a logo stays its owner's mark.
+
+- AGPL-3.0: programs/copperpour
+- Apache-2.0: programs/cli-anything, programs/hyperframes,
+  programs/openai-community-plugins, programs/openpe, programs/pcbl,
+  programs/robotics-agent-skills, programs/robotics-antigravity-plugin
+- MIT: programs/agent-screenplay, programs/architecture-diagram,
+  programs/awesome-copilot, programs/diagram-design, programs/earshot,
+  programs/explainroo, programs/freecad-mcp, programs/huashu-motion,
+  programs/kicad-happy, programs/kicad-pcb-workflow,
+  programs/make-blender-education-video-skill, programs/makemyclip-editor,
+  programs/manim-skill, programs/openharness, programs/text-to-cad,
+  programs/video-use
+
 Every outside source is recorded in sources/registry.yaml, and every picture
 in pictures/credits.yaml. This file is generated from both by
 tools/build_index.py: edit them, not this file.

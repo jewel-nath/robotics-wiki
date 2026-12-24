@@ -6,7 +6,7 @@
 """Write the wiki's generated sections.
 
 Generated: the tables in README.md, in each wiki section's README, in the README of each folder of components and in skills/README.md, the table of models on each component's
-page (from the models.yaml files), the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
+page (from the models.yaml files), the AI toolbox and the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
 The text between the markers and the whole of NOTICE are overwritten, so edit the pages, the rows and the registry, never the output.
 
   uv run tools/build_index.py           write whatever changed
@@ -434,6 +434,58 @@ def ai_design_index() -> str:
     return table(["Job", "Best answer today", "Ways", "Tools", "Evidence", "Verified"], rows)
 
 
+@functools.cache
+def toolbox() -> dict[str, list[dict]]:
+    """The entries of the AI toolbox for each job, in the order of tools/words.yaml. An entry with several jobs stands at each. Those with the
+    strongest proof come first, then by name."""
+    live = [entry for entry in registry().get("sources") or [] if entry.get("toolbox") and entry.get("status") not in ("rejected", "retired")]
+    live.sort(key=lambda entry: (list(fixed_words("proofs")).index(entry["toolbox"]["proof"]), tool_name(entry).lower()))
+    return {job: [entry for entry in live if job in entry["toolbox"]["job"]] for job in fixed_words("toolbox_jobs")}
+
+
+def toolbox_tools() -> list[dict]:
+    """Every tool of the toolbox once."""
+    return list({entry["id"]: entry for entries in toolbox().values() for entry in entries}.values())
+
+
+def tool_name(entry: dict) -> str:
+    return entry["toolbox"].get("name") or entry["id"]
+
+
+def tried_skill(entry: dict) -> str:
+    """The skill of this wiki that says what was tried with the tool, for one with more than the maker's word."""
+    return "" if entry["toolbox"]["proof"] == "claimed" else next(path for path in entry["used_in"] if path.startswith("skills/"))
+
+
+def tried_version(entry: dict) -> str:
+    return "" if entry["toolbox"]["proof"] == "claimed" else str(dig(entry, "pinned", "version") or dig(entry, "pinned", "commit") or "")
+
+
+def toolbox_index() -> str:
+    base = ROOT / "wiki" / "build-with-ai" / "ai-toolbox"
+
+    def line(entry: dict) -> list[str]:
+        row, skill = entry["toolbox"], tried_skill(entry)
+        name, proof = tool_name(entry), fixed_words("proofs")[row["proof"]]["name"]
+        return [
+            f"[{cell(name)}]({entry['url']})" + (f" `{entry['id']}`" if name != entry["id"] else ""),
+            fixed_words("ai_kinds")[entry["kind"]]["name"],
+            cell(row["does"]),
+            cell(row["works_with"]),
+            fixed_words("toolbox_prices")[row["price"]]["name"],
+            cell(entry["license"]),
+            f"[{proof}]({href(ROOT / skill / 'SKILL.md', base)})" if skill else proof,
+            cell(entry["last_checked"]),
+            cell(tried_version(entry)),
+        ]
+
+    headers = ["Tool", "What it is", "What it does", "Works with", "Price", "Licence", "Proof", "Last check", "Tested here"]
+    blocks = [f"**{len(toolbox_tools())} tools.** One that does several jobs stands at each of them."]
+    for job, entries in toolbox().items():
+        blocks.append(f"## {fixed_words('toolbox_jobs')[job]['name']}\n\n{table(headers, list(map(line, entries)), empty='_No tool here yet._')}")
+    return "\n\n".join(blocks)
+
+
 def applications_index() -> str:
     base = ROOT / "wiki" / "applications"
     rows = [
@@ -486,7 +538,7 @@ def front_page() -> str:
     playbooks = len([path for path in (ROOT / "playbooks").glob("*.md") if path.name != "README.md"])
     rows = [  # link, how many pages, their name, what you find
         ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
-        ("[Build with AI](wiki/build-with-ai/README.md)", count["build-with-ai"], "jobs", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for"),
+        ("[Build with AI](wiki/build-with-ai/README.md)", count["build-with-ai"], f"jobs, {len(toolbox_tools())} AI tools", "every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps"),
         ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"),
         ("[Components](wiki/components/README.md)", count["components"], f"pages, {len(model_rows())} models", "motors, drivers, lidars, cameras, computers and microcontrollers: figures, traps, today's price, and the robots that use each"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
@@ -567,6 +619,13 @@ def wrap(text: str, first: str, rest: str) -> list[str]:
     )
 
 
+def terms_list(text: str, terms: dict[str, list[str]]) -> list[str]:
+    lines = [*wrap(text, "", ""), ""]
+    for licence, keys in sorted(terms.items()):
+        lines += wrap(f"{licence}: {', '.join(keys)}", "- ", "  ")
+    return [*lines, ""]
+
+
 def picture_notice() -> list[str]:
     """Which pictures are not under this repository's licence."""
     text = (
@@ -581,17 +640,23 @@ def picture_notice() -> list[str]:
         )
         lines += [*wrap(text, "", ""), ""]
     terms: dict[str, list[str]] = {}
+    programs: dict[str, list[str]] = {}
     for key, entry in picture_credits().items():
-        if entry.get("licence") and entry["licence"] != "Apache-2.0":
+        if key.startswith("programs/") and entry.get("licence"):
+            programs.setdefault(entry["licence"], []).append(key)
+        elif entry.get("licence") and entry["licence"] != "Apache-2.0":
             terms.setdefault(entry["licence"], []).append(key)
     if terms:
         text = (
             "These pictures and 3D models are made from open 3D models with terms of their own. Their entries there name the maker and the source."
         )
-        lines += [*wrap(text, "", ""), ""]
-        for licence, keys in sorted(terms.items()):
-            lines += wrap(f"{licence}: {', '.join(keys)}", "- ", "  ")
-        lines.append("")
+        lines += terms_list(text, terms)
+    if programs:
+        text = (
+            "The pictures of programs come from the programs' own repositories, cut or made smaller. Their entries there name the owner and the "
+            "source. These are the licences of those repositories; a logo stays its owner's mark."
+        )
+        lines += terms_list(text, programs)
     return lines
 
 
@@ -630,6 +695,7 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "wiki/concepts/README.md": concepts_index,
     "wiki/guides/README.md": guides_index,
     "wiki/build-with-ai/README.md": ai_design_index,
+    "wiki/build-with-ai/ai-toolbox/README.md": toolbox_index,
     "wiki/applications/README.md": applications_index,
     "skills/README.md": skills_index,
     "sources/README.md": sources_summary,

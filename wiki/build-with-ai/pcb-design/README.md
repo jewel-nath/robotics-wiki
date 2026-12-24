@@ -81,6 +81,9 @@ to find parts and to order. **So: KiCad for a board that will change, EasyEDA Pr
 The numbers are those of the ways above; way 7, plain chat, needs no tool. Versions are the newest found on
 2026-12-23.
 
+MCP servers, skill sets, plugins and AI apps for this job, with price, licence, proof and the date of the last check, are in the
+[AI toolbox](../ai-toolbox/README.md#pcb-design), and those that find parts [there too](../ai-toolbox/README.md#parts-and-datasheets).
+
 ### 1. For an agent in an editor
 
 | Tool | Editor | Licence | Know before you start |

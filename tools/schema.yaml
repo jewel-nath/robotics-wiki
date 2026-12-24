@@ -102,7 +102,8 @@ maker:
 check_days:
   mcp: 7
   skill: 7
-  ai-app: 7
+  plugin: 7
+  app: 7
   tool: 30
   model: 90
   dataset: 90
@@ -113,13 +114,21 @@ registry:
   package: [pypi, npm]  # the sites that an entry's `package` may name
   required: [id, url, kind, area, relation, status, license, last_checked, history]
   enums:
-    kind: [skill, mcp, ai-app, tool, research-source, dataset, model]
+    kind: [skill, mcp, plugin, app, tool, research-source, dataset, model]
     # The page areas, plus `robots` for sources that feed the Robot Atlas.
     area: [cad, pcb, sim, ros2, firmware, perception, nav, manip, control, learning, video, docs, robots]
     relation: [installed, distilled, copied, referenced]
     status: [planned, trial, in-use, watching, rejected, retired]
   # Entries in trial or in use that were not checked for this many days get a warning.
   stale_check_days: 45
+  # The block `toolbox` of an entry: its row in wiki/build-with-ai/ai-toolbox/. Every live entry of these kinds has one, and no other entry.
+  toolbox:
+    kinds: ai_kinds
+    required: [job, does, works_with, price, proof]
+    optional: [name]  # what readers call it, when that is not its id
+    lists: [job, works_with]
+    does_letters: [60, 140]
+    enums: {job: toolbox_jobs, price: toolbox_prices, proof: proofs}
 
 skill:
   required: [name, description]

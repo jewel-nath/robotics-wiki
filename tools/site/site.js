@@ -16,7 +16,7 @@ function sections() {
   const menu = bar.querySelector(".menu");
   const links = [...bar.querySelectorAll("nav a")];
   const rest = document.querySelectorAll(".skip, main, footer");
-  const narrow = matchMedia("(max-width: 1179.98px)"); // as in style.css
+  const narrow = matchMedia("(max-width: 73.74em)"); // as in style.css
   const hint = make("p", { id: "panel-hint", className: "hint", textContent: "Arrow down goes in, Esc closes." });
   const panel = make("div", { id: "panel", className: "panel", hidden: true });
   bar.append(panel);
@@ -286,7 +286,7 @@ function contents() {
   const summary = box.querySelector("summary");
   const links = [...box.querySelectorAll("a")];
   const heads = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
-  const beside = matchMedia("(min-width: 1180px)"); // as in style.css
+  const beside = matchMedia("(min-width: 73.75em)"); // as in style.css
   let now;
   let asked;
 

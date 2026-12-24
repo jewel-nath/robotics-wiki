@@ -197,7 +197,7 @@ def stage_credit(name: str, root: str, picture_credit: str, maker: str) -> str:
 def smaller(picture: Picture, size: int) -> bytes:
     image = Image.open(io.BytesIO(picture.content))
     image.thumbnail((size, size), Image.LANCZOS)
-    return encoded(image, "WEBP", quality=82, method=6)
+    return encoded(image, "WEBP", quality=82, method=6, alpha_quality=80)  # a see-through one gets a sixth lighter, and no eye sees it
 
 
 def link_picture(picture: Picture) -> bytes:

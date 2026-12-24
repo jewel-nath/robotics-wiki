@@ -25,7 +25,10 @@ export default async function stage(show, files) {
     return answer[kind]();
   };
   const [K, about, content] = await Promise.all([import(files.three), get(files.joints, "json"), get(files.model, "arrayBuffer")]);
+  const breath = () => new Promise((done) => setTimeout(done)); // between two heavy steps the page answers a tap
+  await breath();
   const { scene: robot } = await new K.GLTFLoader().parseAsync(content, "");
+  await breath();
 
   const shot = show.querySelector(".shot");
   const { radius } = about;
@@ -35,7 +38,9 @@ export default async function stage(show, files) {
   paint.toneMapping = K.NeutralToneMapping;
   paint.shadowMap.enabled = true;
   paint.shadowMap.type = K.VSMShadowMap;
+  await breath();
   const scene = studio(K, paint, middle, radius);
+  await breath();
   scene.add(robot);
   robot.traverse((part) => (part.castShadow = part.receiveShadow = Boolean(part.isMesh)));
   const eye = new K.PerspectiveCamera(30, 1, radius / 20, radius * 40);
@@ -244,6 +249,7 @@ export default async function stage(show, files) {
     files.failed();
   });
   await paint.compileAsync(scene, eye);
+  await breath();
   shot.append(canvas);
   for (const joint of joints) {
     tell(joint, joint.start);

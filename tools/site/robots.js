@@ -73,11 +73,28 @@
     keepPicked();
   });
   tray.querySelector(".drop").addEventListener("click", () => {
-    const last = byId.get([...picked].at(-1));
+    const ticked = last();
     picked.clear();
     drawTray();
     keepPicked();
-    last.pick.focus({ preventScroll: true });
+    ticked.focus({ preventScroll: true });
+  });
+
+  // The tray stands after all cards in the page. For the keyboard it comes right after the box that was ticked last, and leads back there.
+  const last = () => byId.get([...picked].at(-1))?.pick;
+  const inTray = () => [...tray.querySelectorAll("button:enabled")];
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || !picked.size) return;
+    const from = event.target;
+    let to;
+    if (from === last() && !event.shiftKey) to = inTray()[0];
+    else if (from === inTray().at(event.shiftKey ? 0 : -1)) {
+      const stops = [...cards.querySelectorAll("a, input")].filter((stop) => stop.checkVisibility());
+      to = event.shiftKey ? last() : stops[stops.indexOf(last()) + 1];
+    }
+    if (!to?.checkVisibility()) return;
+    event.preventDefault();
+    to.focus();
   });
 
   function drawWindow() {

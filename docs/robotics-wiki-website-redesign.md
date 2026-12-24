@@ -395,24 +395,28 @@ PC.
 | 2026-12-24 | Where a page is about several versions, the line under the picture names the one that is shown (`shows` in `credits.yaml`). The 3D model of TidyBot is that of 2023: there is none of the open base of TidyBot++ in MuJoCo Menagerie |
 | 2026-12-24 | Not every open model is made by the maker of the robot: the line under the picture then says "an open model by" and the name |
 | 2026-12-24 | The render of the Crazyflie's open model takes the place of our drawing, on the front page too |
+| 2026-12-24 | The widths at which the page changes are in em, 73.75em for 1180 px: who sets larger letters in the browser gets the layout for a narrow screen |
+| 2026-12-24 | The small copies of see-through pictures keep their shadow at `alpha_quality=80`, at most 2 of 255 steps off. With it, and counted as GitHub Pages sends it, the front page weighs 458 KB before scrolling. The 597 KB above were counted without compression |
+| 2026-12-24 | When a ninth section comes, the bar moves closer together below 1440 px and leaves out the sign "/", so that it fits from 1180 px on |
+| 2026-12-24 | The front page keeps its amount for whoever opens a robot and comes back |
 
 ## 10. Checks
 
 | Check | Must be | Found |
 |---|---|---|
-| Lint, and links inside the site | 0 errors, 0 broken | |
-| Next to the mockup, at 1440, 960 and 375 px: front page, list, SO-101 | the same look; what differs is in this plan | |
-| Nothing wider than the screen at 375 px, on one page of each kind | true | |
-| Keyboard alone: bar, panel, search, filters, compare, slider, 3D sliders | all reached, the ring is seen, Esc closes | |
-| Script switched off: front page, list, a robot, a component folder, a set | all content is there | |
-| "Reduce motion" on | nothing moves by itself | |
-| Zoom 200% | nothing is cut off or covered | |
-| Lighthouse for phones: front page, list, SO-101, a guide, a component folder | performance 90, accessibility 95, best practices 95, SEO 95 or more | |
-| The budgets of section 7 | kept | |
-| Old addresses: every line of `tools/moved.yaml`, `?max=1000&build=1` | lead to the right page | |
-| Search: so101, dog, desk pet, lidar, esp32, kicad, ddsm115, humanoid, nav2, cheap arm | the right page is among the first three | |
-| Firefox and Safari's engine | the same content; motion may be missing | |
-| Each picture | shows the robot, component, tool or program that its page or row names, and its link works | |
+| Lint, and links inside the site | 0 errors, 0 broken | 2026-12-24: 0 errors, 0 warnings; 481 pages, 0 broken links |
+| Next to the mockup, at 1440, 960 and 375 px: front page, list, SO-101 | the same look; what differs is in this plan | 2026-12-24: the same look, side by side at the three widths. What differs is in this plan or comes from the wiki's own words and numbers |
+| Nothing wider than the screen at 375 px, on one page of each kind | true | 2026-12-24: true on 20 pages at 375 px, and at 320 px. At 320 px the button "Menu" ran into the margin: fixed |
+| Keyboard alone: bar, panel, search, filters, compare, slider, 3D sliders | all reached, the ring is seen, Esc closes | 2026-12-24: all reached with real key presses, in an order that makes sense; Esc closes, and the focus goes back to its button. The search field shows its caret instead of a ring. The button "Compare" came only after all 103 cards: fixed, it now follows the ticked box |
+| Script switched off: front page, list, a robot, a component folder, a set | all content is there | 2026-12-24: all content is there on 20 pages, at 1440 and 375 px, with no control that does nothing. The line-up starts at its cheap end. There is no set yet |
+| "Reduce motion" on | nothing moves by itself | 2026-12-24: true: two pictures taken 1.5 s apart are the same on five pages, two with a 3D stage |
+| Zoom 200% | nothing is cut off or covered | 2026-12-24: nothing is cut off on 20 pages. Letters of 200% in the browser's settings pushed the bar out of the screen: fixed, and tried from 360 to 1440 px. High-contrast colours hid slider tracks and what is chosen: fixed |
+| Lighthouse for phones: front page, list, SO-101, a guide, a component folder | performance 90, accessibility 95, best practices 95, SEO 95 or more | 2026-12-24: accessibility, best practices and SEO 100 on all five, after two fixes: the search button had no name on a phone, and the source chips in tables were too small for a finger. **No performance score:** the Lighthouse at hand does not give one. Measured instead in Chromium, with the network and processor of its slow phone (1.5 Mbit/s, 4 times slower) and files compressed as on GitHub Pages, the middle of 3 to 5 runs: largest picture or text after 1.9 to 2.1 s, blocked for 3 to 151 ms, CLS at most 0.02. By Lighthouse's formula without its speed index that is 96 to 98, a computed figure |
+| The budgets of section 7 | kept | 2026-12-24: front page before scrolling 458 KB on a computer and 405 KB on a phone, compressed as on GitHub Pages; `style.css` 35 KB, `site.js` 21 KB; largest picture or text 2.4 s at the slowest run; CLS 0.02; `pictures/` 7.6 MB; font 66 KB; heaviest 3D model 598 KB |
+| Old addresses: every line of `tools/moved.yaml`, `?max=1000&build=1` | lead to the right page | 2026-12-24: all 144 lines lead to their page, in a browser; `?max=1000&build=1` shows 25 of 103 robots with both filters on |
+| Search: so101, dog, desk pet, lidar, esp32, kicad, ddsm115, humanoid, nav2, cheap arm | the right page is among the first three | 2026-12-24: all ten, and 30 of 30 in `search_test.py` |
+| Firefox and Safari's engine | the same content; motion may be missing | left out on 2026-12-24 by the owner's decision; the owner checks it later |
+| Each picture | shows the robot, component, tool or program that its page or row names, and its link works | 2026-12-24: all 92 looked at beside their names: each shows what it names. 205 of 212 links open. Seven could not be checked, because the sites refuse: two at RobotShop, three at Unitree, two papers at IEEE |
 
 ## 11. Not now
 

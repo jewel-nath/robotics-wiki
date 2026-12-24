@@ -63,6 +63,18 @@
   };
   const stop = () => (run = cancelAnimationFrame(run));
 
+  /** The amount stays with this entry of the history, for whoever opens a robot and comes back. */
+  let wait; // until the slider rests: a browser refuses hundreds of changes in a few seconds
+  function save() {
+    if (wait) history.replaceState({ ...history.state, budget }, "");
+    wait = clearTimeout(wait);
+  }
+  function keep() {
+    clearTimeout(wait);
+    wait = setTimeout(save, 250);
+  }
+  document.addEventListener("click", save, true); // before a link leads away
+
   function shine() {
     let start;
     const step = (now) => {
@@ -79,6 +91,7 @@
   slider.addEventListener("input", () => {
     stop();
     show();
+    keep();
   });
   slider.addEventListener("keydown", (event) => {
     const way = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
@@ -90,10 +103,12 @@
     while (next > 0 && next < END && worth(next / END) === budget);
     slider.value = next; // one press is the next amount, not one of ten thousand steps
     show();
+    keep();
   });
 
   measure();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) stand(first);
+  const kept = history.state?.budget;
+  if (kept || matchMedia("(prefers-reduced-motion: reduce)").matches) stand(kept ?? first);
   else {
     slider.value = 0;
     show();

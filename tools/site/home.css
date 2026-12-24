@@ -3,18 +3,18 @@
 /* ---- the line-up: the wall, the floor, and lines at so many metres ---- */
 
 /* --s is a metre in pixels, --ground the height of the floor, --edge the space beside the row. build_site.py knows --s, --edge and the width of a robot's place too. */
-.stage { --s: clamp(170px, 16.5vw, 292px); --ground: 116px; --edge: clamp(10px, 2.2vw, 40px); padding-top: clamp(26px, 3.6vw, 52px); background: radial-gradient(90% 70% at 30% 0, var(--page), transparent 70%), linear-gradient(var(--lit), var(--wall) 78%); overflow: hidden; }
+.stage { --s: clamp(170px, 16.5vw, 292px); --ground: max(116px, 5rem); --edge: clamp(10px, 2.2vw, 40px); padding-top: clamp(26px, 3.6vw, 52px); background: radial-gradient(90% 70% at 30% 0, var(--page), transparent 70%), linear-gradient(var(--lit), var(--wall) 78%); overflow: hidden; }
 .ask { position: relative; z-index: 2; width: fit-content; max-width: 860px; padding: 0 var(--side); }
 .ask p { max-width: 58ch; margin-top: 16px; color: var(--muted); font-size: 1.12rem; }
 .ask b { display: inline-block; border-bottom: .085em solid var(--accent); font-weight: inherit; line-height: .98; }
 .keep { display: block; white-space: nowrap; } /* the heading keeps its lines while the number changes */
 .floor { position: relative; margin-top: calc(var(--s) * -.34); overflow: auto hidden; scrollbar-width: none; }
-.room { position: relative; overflow-x: clip; width: 100%; min-width: max-content; height: calc(var(--s) * 1.62 + var(--ground)); }
+.room { position: relative; overflow-x: clip; width: 100%; min-width: max-content; height: calc(max(var(--s) * 1.62, var(--s) * 1.5 + 1.25rem) + var(--ground)); }
 .room::before { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--ground) + 26px); background: linear-gradient(#cdd8e4, var(--floor) 40%, #e3eaf2); }
 .metres i { position: absolute; inset: auto 0 calc(var(--ground) + var(--m) * var(--s)); border-bottom: 1px solid rgb(20 32 49 / .09); color: var(--muted); font: 500 .84rem/1.9 var(--text); text-align: right; }
 .metres span { position: sticky; right: 14px; display: inline-block; margin-right: 14px; } /* in sight while the row moves */
 .row { position: relative; display: flex; justify-content: space-between; height: 100%; padding: 0 var(--edge); list-style: none; }
-.bot { position: relative; flex: none; width: max(92px, calc(var(--wide) * var(--s) + 14px)); }
+.bot { position: relative; flex: none; width: max(92px, 5.4rem, calc(var(--wide) * var(--s) + 14px)); }
 .bot a { position: absolute; inset: auto 0 54px; height: calc(var(--ground) - 54px + max(40px, var(--tall) * var(--s))); text-decoration: none; }
 .bot img { position: absolute; left: 50%; bottom: calc(var(--ground) - 54px - var(--up) * var(--s)); width: calc(var(--w) * var(--s)); max-width: none; height: auto; translate: calc(-50% - var(--off) * var(--s)); transform-origin: 50% 88%; filter: brightness(0) opacity(.12); transition: filter .4s, scale .35s cubic-bezier(.2, 1.5, .4, 1); pointer-events: none; }
 .bot.in img { filter: none; }
@@ -104,13 +104,13 @@ html:not(.js) .room::after { content: ""; position: absolute; left: 0; bottom: 3
 .shell .code button:hover { background: var(--press); }
 .agent + *, footer { border-top: 0; }
 
-@media (max-width: 1179.98px) {
+@media (max-width: 73.74em) {
   .ask p { max-width: 44ch; }
   .kinds ul, .shelf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof, .agent { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 760px) {
-  .stage { --s: 178px; --ground: 112px; }
+@media (max-width: 47.5em) {
+  .stage { --s: 178px; --ground: max(112px, 5rem); }
   .keep-too { display: block; }
   .ask p { font-size: 1.05rem; }
   .floor { margin-top: 20px; }
@@ -124,7 +124,8 @@ html:not(.js) .room::after { content: ""; position: absolute; left: 0; bottom: 3
   .proof ul { gap: 26px; }
   .proof li { padding-left: 18px; }
 }
-@media (max-width: 420px) { .shelf ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 19.9em) { .keep { white-space: normal; } } /* larger letters on a phone */
+@media (max-width: 26.25em) { .shelf ul { grid-template-columns: minmax(0, 1fr); } }
 
 @media print {
   .floor, .money { display: none; }

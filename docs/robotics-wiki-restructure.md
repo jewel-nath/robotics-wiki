@@ -242,7 +242,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 2 | **Headers:** `types` for the robots; fixed lists for types, kinds, makers, uses and tags | the lint refuses a word that is on no list, and no robot is `other` | 2026-12-24, `b8100f3`, `1f15249`, `d7d2e37` and `475c9b2` |
 | 3 | **Rows:** `models.yaml`, `makers.yaml` and the lists made from them; the figures of the 29 pages move into rows | each price stands in one place | 2026-12-24, `bd73a1f` and `9dbc710` |
 | 4 | **Checks:** the four additions to the script, and the rule before use | one source is checked in seconds, and a weekly check prints only what changed | 2026-12-24, `3294f98` |
-| 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | open |
+| 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | 2026-12-24, `a874ae2` and `a7a8ee5` |
 | 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | open |
 | 7 | **Components,** in the batches below | each folder has rows and at least one page | open |
 | 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | open |
@@ -258,7 +258,7 @@ The website's new look can be built after step 2, because its filters need the f
 | 1 | USB and Pi cameras, servo adapters, mini PCs, the classic ESP32, the Raspberry Pi and Jetson families | robots in the wiki use them, and they have no page or only one: cameras in 15 robots, adapters in 11, mini PCs in 9, the classic ESP32 in 8 | open |
 | 2 | Power: batteries, BMS, converters, fuses, emergency stops | every robot needs them, and there is no page | open |
 | 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example | open |
-| 4 | The AI toolbox: read each entry at its source | changes fastest | open |
+| 4 | The AI toolbox: read each entry at its source | changes fastest | 2026-12-24, `a7a8ee5`: 96 tools |
 | 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | open |
 | 6 | Lab tools: the first 40, then the rest | | open |
 | 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types | open |

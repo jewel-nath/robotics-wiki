@@ -10,7 +10,7 @@ openness: full
 maker: Chestnut Robotics (formerly TetherIA)
 year: 2025
 license: {hardware: CC-BY-NC-SA-4.0, software: Apache-2.0, docs: CC-BY-NC-SA-4.0}
-links: {repo: "https://github.com/Chestnut-Robotics/aero-hand-open", docs: "https://docs.tetheria.ai/", cad: "https://cad.onshape.com/documents/afc7e0ca7eb6d412ec8771f8/w/bc4d7e45e17e23d622d2bad2/e/c711982b7882da925263fb55", paper: "https://arxiv.org/abs/2608.28578", site: "https://chestnut.bot"}
+links: {repo: "https://github.com/Chestnut-Robotics/aero-hand-open", docs: "https://docs.tetheria.ai/", cad: "https://cad.onshape.com/documents/afc7e0ca7eb6d412ec8771f8/w/bc4d7e45e17e23d622d2bad2/e/c711982b7882da925263fb55", paper: "https://arxiv.org/abs/2608.28578", site: "https://chestnut.bot", shop: "https://shop.tetheria.ai/"}
 specs: {dof: 7, payload_kg: , reach_mm: , mass_kg: 0.374, size_mm: "198 x 95 x 53.5", speed_mps: , runtime_h: }
 stack: {actuators: "7 x Feetech HLS3606M serial-bus servos pulling Kevlar/Vectran tendons", mcu: [espressif-esp32-s3, "Seeed XIAO ESP32-S3 on a custom KiCad carrier board"], compute: "host PC over USB-C", sensors: ["servo encoders (7)"], sim_models: ["MJCF (MuJoCo Menagerie, tetheria_aero_hand_open)", "MJCF (chestnut-robotics/aero-open-sim)", "MJCF (MuJoCo Playground, aero_hand environments)", "URDF (repo, ros2/src/aero_hand_open_description)"], ros2: official}
 cost: {type: bom, usd: 316.48, as_of: 2026-11-17, source: "https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/hardware/Assembly/BOM.csv"}
@@ -101,9 +101,10 @@ off by about 31 to 33% [2].
 
 The servos are two thirds of the cost; the ESP32-S3 board is $7.99 and the rest is springs, cable,
 bearings, pins, screws, silicone and PLA [3]. The BOM total leaves out the custom carrier board
-(fabricate it from the Gerbers, or hand-wire the optional proto board) [3][10]. On 2026-11-17 the
-maker's shop said the Aero Hand Open is no longer sold, while the company site said it remains
-available on request; no current price for an assembled hand was found [16][17].
+(fabricate it from the Gerbers, or hand-wire the optional proto board) [3][10]. The
+maker's shop sells it again: on 2026-12-24 a basic kit cost $457, a complete kit $529 and an assembled
+hand $720 [16]. On 2026-11-17 the same shop had said that it is no longer sold.
+The company's site now shows a newer Aero Hand with 18 degrees of freedom and touch sensing [17].
 
 ## Building it
 
@@ -145,8 +146,7 @@ Hands bought from the maker may go into commercial products [5]. GitHub shows no
 - **Limits:** non-commercial design licence [5]; the paper lists only the motor encoders as
   sensors, so there is no touch sensing [2];
   coupled tendons limit independent joint control; thumb model error of about 30% [2]; tendons
-  need upkeep [1]; spec figures disagree between sources; buying an assembled hand is unclear
-  [16][17].
+  need upkeep [1]; spec figures disagree between sources.
 
 ## What to reuse
 
@@ -182,6 +182,6 @@ Hands bought from the maker may go into commercial products [5]. GitHub shows no
 13. [Aero Hand Open simulation and RL README](https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/sim_rl/README.md), accessed 2026-11-17
 14. [Aero Hand Open carrier board BOM (right hand)](https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/hardware/PCB/Aero_hand_open_right/Aero-Hand-Open-Right-BOM.csv), accessed 2026-11-17
 15. [Aero Hand Open mount adapters](https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/hardware/CAD/mount_adapters/readme.md), accessed 2026-11-17
-16. [Chestnut Robotics shop](https://shop.tetheria.ai/), accessed 2026-11-17
-17. [Chestnut Robotics website](https://chestnut.bot), accessed 2026-11-17
+16. [Chestnut Robotics shop](https://shop.tetheria.ai/), accessed 2026-12-24
+17. [Chestnut Robotics website](https://chestnut.bot), accessed 2026-12-24
 18. [Manus ROS 2 package README (in the Aero Hand repo)](https://github.com/Chestnut-Robotics/aero-hand-open/blob/main/ros2/src/manus_glove_pkg/README.md), accessed 2026-11-17

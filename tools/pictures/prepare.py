@@ -6,9 +6,11 @@
 """Make the product pictures of many makers look as if one studio had taken them.
 
   uv run tools/pictures/prepare.py vendor/pictures/motors vendor/pictures/motors-done
+  uv run tools/pictures/prepare.py vendor/pictures/makers vendor/pictures/makers-done --robots
 
 Every picture in the first folder becomes <name>.webp in the second, 600 x 600, and sheet.webp there shows them all on the site's tile. Look at
-the sheet before you copy a picture to pictures/components/ and write its entry in pictures/credits.yaml.
+the sheet before you copy a picture to pictures/components/ and write its entry in pictures/credits.yaml. With --robots the pictures are
+720 x 720, for pictures/robots/.
 
 The wall behind the product becomes white, and the product stands in the middle of a square. On the site the white takes the colour of the
 tile. Each picture gets one of three words:
@@ -31,10 +33,9 @@ from typing import NamedTuple
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-SIZE = 600
 MARGIN = 0.07  # air round the product, as a share of its longer side
 SMALL = 400
-MOST_KB = 50  # tools/schema.yaml, which the lint reads
+PRODUCT, ROBOT = (600, 50), (720, 60)  # pixels and the most KB of tools/schema.yaml, which the lint reads
 LIT, FLOOR = (246, 249, 252), (215, 224, 234)  # --lit and --floor of the site
 
 
@@ -105,7 +106,7 @@ def square(pixels: np.ndarray) -> tuple[np.ndarray, int]:
     return made, max(height, width)
 
 
-def prepare(source: Path, target: Path) -> Prepared:
+def prepare(source: Path, target: Path, size: int) -> Prepared:
     pixels = load(source)
     wall, fits, rough = find_wall(pixels)
     if fits > 0.7 and float(np.median(wall.min(2))) > 185:
@@ -119,7 +120,7 @@ def prepare(source: Path, target: Path) -> Prepared:
         longest = min(height, width)
         top, left = (height - longest) // 2, (width - longest) // 2
         word, pixels = "scene", pixels[top : top + longest, left : left + longest]
-    image = Image.fromarray(pixels.astype(np.uint8)).resize((SIZE, SIZE), Image.LANCZOS)
+    image = Image.fromarray(pixels.astype(np.uint8)).resize((size, size), Image.LANCZOS)
     image.save(target, "WEBP", quality=80, method=6)
     return Prepared(target.stem, word, longest, target.stat().st_size / 1024)
 
@@ -142,13 +143,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("originals", type=Path, help="the folder with the makers' pictures, each named after the id of its row")
     parser.add_argument("made", type=Path, help="the folder to write to; it is made when it is not there")
+    parser.add_argument("--robots", action="store_true", help="the pictures show robots, which are larger")
     args = parser.parse_args()
+    size, most_kb = ROBOT if args.robots else PRODUCT
 
     args.made.mkdir(parents=True, exist_ok=True)
     sources = [path for path in sorted(args.originals.iterdir()) if path.is_file() and path.name != "sheet.webp"]
-    rows = [prepare(path, args.made / f"{path.stem}.webp") for path in sources]
+    rows = [prepare(path, args.made / f"{path.stem}.webp", size) for path in sources]
     for row in rows:
-        small, heavy = " SMALL" if row.pixels < SMALL else "", f" more than {MOST_KB} KB" if row.kilobytes > MOST_KB else ""
+        small, heavy = " SMALL" if row.pixels < SMALL else "", f" more than {most_kb} KB" if row.kilobytes > most_kb else ""
         print(f"{row.name:44} {row.word:6} product {row.pixels:4} px {row.kilobytes:5.1f} KB{small}{heavy}")
     write_sheet(rows, args.made)
 

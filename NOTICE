@@ -61,8 +61,9 @@ their own. Their entries there name the maker and the source.
   line-up/robonine-parallel-gripper
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
 - MIT: robots/crazyflie, robots/fastbot, robots/leap-hand,
-  line-up/crazyflie, line-up/fastbot, line-up/leap-hand, 3d/crazyflie,
-  3d/leap-hand
+  robots/petoi-nybble-bittle, robots/umi-gripper, line-up/crazyflie,
+  line-up/fastbot, line-up/leap-hand, line-up/petoi-nybble-bittle,
+  line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
 - MIT AND BSD-3-Clause AND BSD-2-Clause: robots/tidybot, line-up/tidybot,
   3d/tidybot
 

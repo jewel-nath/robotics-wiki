@@ -75,7 +75,8 @@ many Bittle parts, the wooden Nybble and the Nybble Q, without a licence file [6
 
 Petoi's shop lists the Bittle X V2 at $319 as a construction kit with Lite servos, $339
 pre-assembled, $379 and $399 with alloy servos, and $449–$469 with the arm, on 2026-11-18 [1].
-The Nybble Q starts at $435 [8]. No BOM is published.
+The Nybble Q starts at $435 [8]. On 2026-12-24 both were on sale at 25%
+off: the cheapest Bittle X V2 cost $238.99 and the Nybble Q $325.99 [1][8]. No BOM is published.
 
 ## What is open
 
@@ -101,12 +102,12 @@ The Nybble Q starts at $435 [8]. No BOM is published.
 
 ## Sources
 
-1. [Petoi shop: Bittle X V2 (variants and prices)](https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled), accessed 2026-11-18
+1. [Petoi shop: Bittle X V2 (variants and prices)](https://www.petoi.com/products/petoi-robot-dog-bittle-x-voice-controlled), accessed 2026-11-18 and 2026-12-24
 2. [Petoi Bittle X technical specifications](https://www.petoi.com/pages/robot-dog-bittle-x-technical-specifications), accessed 2026-11-18
 3. [OpenCatESP32 README and licence](https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot), accessed 2026-11-18
 4. [OpenCat (NyBoard) README and licence](https://github.com/PetoiCamp/OpenCat), accessed 2026-11-18
 5. [Petoi docs, BiBoard V0](https://docs.petoi.com/biboard/biboard-v0), accessed 2026-11-18
 6. [Petoi NonCodeFiles, printable parts](https://github.com/PetoiCamp/NonCodeFiles/tree/master/stl), accessed 2026-11-18
 7. [ros_opencat (ROS 1) README and models](https://github.com/PetoiCamp/ros_opencat), accessed 2026-11-18
-8. [Petoi shop: Nybble Q](https://www.petoi.com/products/petoi-nybble-q-robot-cat), accessed 2026-11-18
+8. [Petoi shop: Nybble Q](https://www.petoi.com/products/petoi-nybble-q-robot-cat), accessed 2026-11-18 and 2026-12-24
 9. [Petoi blog: Bittle raised $567K on Kickstarter (2020)](https://www.petoi.com/blogs/blog/petoi-bittle-the-palm-sized-trick-playing-robot-dog-successfully-raised-567k-on-kickstarter), accessed 2026-11-18

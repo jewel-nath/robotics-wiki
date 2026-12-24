@@ -4,7 +4,7 @@
 # commit        the commit, in full: a server gives a single commit only by its full name
 # folders       the only folders or files that are fetched, from the top of the repository
 # file          the model
-# format        mjcf (MuJoCo), urdf, or step (CAD: a whole assembly in one file)
+# format        mjcf (MuJoCo), urdf (also when the file is a .xacro), or step (CAD: a whole assembly in one file)
 # licence       the terms of the model, as SPDX writes them. With AND between them when its parts have different ones
 # licence_file  where they stand, or a list with a file for each; the script stops when a file does not say them
 # by            the maker, as readers see it
@@ -29,6 +29,27 @@
 #               turns slowly as a whole
 # groups        the geom groups that are drawn: [1, 2] when nothing is said. Collision shapes are mostly in 0 and 3
 # packages      URDF only: package name: its folder, when the folder has another name
+# arguments     .xacro only: name: value, for the arguments (xacro:arg) that should not have their default
+
+aero-hand-open:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [tetheria_aero_hand_open]
+  file: tetheria_aero_hand_open/right_hand.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: tetheria_aero_hand_open/LICENSE
+  by: TetherIA
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/tetheria_aero_hand_open
+  shows: Right hand
+  note: "The palm is one part in the model, so its grey pad is not seen"
+  # the mount belongs to a robot arm, not to the hand
+  leave_out: [tetheria_mount]
+  front: +z
+  up: +x
+  pose: {right_index_mcp_flex: 0.12, right_index_pip: 0.15, right_index_dip: 0.1, right_middle_mcp_flex: 0.1, right_middle_pip: 0.13, right_middle_dip: 0.1, right_ring_mcp_flex: 0.12, right_ring_pip: 0.15, right_ring_dip: 0.1, right_pinky_mcp_flex: 0.14, right_pinky_pip: 0.17, right_pinky_dip: 0.1}
+  # white plastic with pads of grey silicone, as in the maker's shop
+  colours: {"*_tip_link": "#85888c", white: "#c4c8cc"}
 
 crazyflie:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -114,6 +135,21 @@ leap-hand:
   up: +x
   pose: {if_mcp: 0.3, if_pip: 0.35, if_dip: 0.3, mf_mcp: 0.2, mf_pip: 0.3, mf_dip: 0.25, rf_mcp: 0.3, rf_pip: 0.35, rf_dip: 0.3, th_cmc: 0.6, th_axl: 0.3, th_mcp: 0.3, th_ipl: 0.3}
 
+petoi-nybble-bittle:
+  repo: https://github.com/PetoiCamp/ros_opencat
+  commit: 85962928970ee47f38d53cad56f8e304863a87f5
+  folders: [LICENSE, petoi_ROS_model_docs/bittle_ros/bittle_description]
+  file: petoi_ROS_model_docs/bittle_ros/bittle_description/urdf/bittle.xacro
+  format: urdf
+  licence: MIT
+  licence_file: LICENSE
+  by: Petoi
+  shows: Bittle, the version with the NyBoard
+  note: "The model is all grey: the colours are those of the Bittle X V2 in Petoi's shop"
+  # it stands as in the photos of Petoi: the model lies flat
+  pose: {shrfs_joint: -0.7, shrft_joint: 2.0, shlfs_joint: -0.7, shlft_joint: 2.0, shrrs_joint: 0.7, shrrt_joint: 2.0, shlrs_joint: 0.7, shlrt_joint: 2.0}
+  colours: {"th_*": "#f7b500", "head__1": "#f7b500", "base_link": "#f7b500", "[a-l]_1": "#f7b500", "[a-l]__1": "#f7b500", "screw*": "#a8a8a8 metal", "*": "#26272b"}
+
 robonine-parallel-gripper:
   repo: https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper
   commit: 42b4e72ffc3777820dc9d307787ade6a4e7b5bab
@@ -127,6 +163,19 @@ robonine-parallel-gripper:
   front: +z
   up: +y
   colours: {"RB9.01.*": printed, "Rod *": "#c8d2d8 metal", "*screw*": "#908880 metal", "*nut*": "#908880 metal"}
+
+sesame:
+  repo: https://github.com/dorianborian/sesame-robot
+  commit: fe4a1aaaece3d3d619778a61038ee0b0be49d536
+  folders: [hardware/cad/Sesame-ESP32-v122.step, LICENSE]
+  file: hardware/cad/Sesame-ESP32-v122.step
+  format: step
+  licence: Apache-2.0
+  licence_file: LICENSE
+  by: Dorian Todd
+  front: -x
+  up: +y
+  colours: {COMPOUND_1: printed, Bottom-Cover: printed, "foot-joint-??": printed, "femur-joint-??": printed, "femurjoint-??": printed}
 
 so-101:
   repo: https://github.com/google-deepmind/mujoco_menagerie
@@ -173,6 +222,21 @@ tidybot:
   # the base is light grey in the films of its makers, not dark
   colours: {gray: "#b4b8b6", dark_gray: "#a7abaa"}
   keyframe: home
+
+umi-gripper:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [umi_gripper]
+  file: umi_gripper/umi_gripper.xml
+  format: mjcf
+  licence: MIT
+  licence_file: umi_gripper/LICENSE
+  by: Omar Rayyan
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/umi_gripper
+  note: "A simplified model. The printed tags on its fingers are not drawn"
+  front: +y
+  # white burns out in our light: this grey looks white
+  colours: {"*_mirror": "#c8d2d8 metal", white: "#c4c8cc", orange: "#e8561c", light_gray: "#a8a8a8 metal"}
 
 unitree-g1:
   repo: https://github.com/google-deepmind/mujoco_menagerie

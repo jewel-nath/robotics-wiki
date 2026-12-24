@@ -118,7 +118,9 @@ rate of 1 GBP = 1.3191 USD for 2026-11-17 [11].
 | Base kit plus internal printed parts and FDM skin parts, no eyes | 216.73 | 285.89 | kit | [9] |
 | Base kit plus realistic eyes, internal printed parts and FDM skin parts | 252.36 | 332.89 | kit | [9] |
 
-The kit page says the base kit is all you need if you own a 3D printer [9]. Parts are
+NMRobotics now sells it assembled and tested too: £270 plus a skin, eyes, inner parts and a power
+adapter that you must choose, so from £384.02 or about $490 (computed from [17] with the rate of
+2026-12-23, 1 GBP = 1.2762 USD [11]). The kit page says the base kit is all you need if you own a 3D printer [9]. Parts are
 also sold one by one, for example the CogNog board from £42.83 and a realistic eyeball at £39.15
 [10]. A 5 V, 3 A USB supply is needed and is not in the list above [2].
 
@@ -223,3 +225,4 @@ STEP files in the repo, but none are there [2].
 14. [Coglet issue tracker](https://github.com/will-cogley/Coglet/issues), accessed 2026-11-17
 15. [NMWorkbench local backend repository](https://github.com/will-cogley/NMWorkbench), accessed 2026-11-17
 16. [CogletESP README (XiaoZhi AI chatbot firmware)](https://github.com/will-cogley/Coglet/blob/main/CogletESP/README.md), accessed 2026-11-17
+17. [NMRobotics: Coglet Complete Assembly](https://nmrobots.com/products/pre-assembled-coglet-1), accessed 2026-12-24

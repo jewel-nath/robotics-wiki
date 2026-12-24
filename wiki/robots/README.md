@@ -41,7 +41,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [OpenBot](openbot.md) | Mobile Robots | — | 2 | — | $50 in parts (2021-03-10) | 2 (Easy) | full | A | researched | 2026-11-17 |
 | [ROSMO](rosmo.md) | Mobile Robots | — | 4 | — | $80 in parts (2026-12-14) | 2 (Easy) | full | B | researched | 2026-12-14 |
 | [Makerspet Mini, Loki, Fido and Snoopy](makerspet.md) | Mobile Robots | — | 2 | — | $150 as a kit (2026-12-14) | 1 (Very easy) | partial | B | researched | 2026-12-14 |
-| [Yahboom MicroROS V2 and ESP32 MicroROS car](yahboom-microros-cars.md) | Mobile Robots | — | 2 | — | $189 as a kit (2026-12-14) | 1 (Very easy) | closed-reference | B | researched | 2026-12-14 |
+| [Yahboom MicroROS V2 and ESP32 MicroROS car](yahboom-microros-cars.md) | Mobile Robots | — | 2 | — | $159 as a kit (2026-12-24) | 1 (Very easy) | closed-reference | B | researched | 2026-12-14 |
 | [TurtleBot3](turtlebot3.md) | Mobile Robots | — | 2 | 15 | $783.50 as a kit (2026-11-17) | 1 (Very easy) | partial | A | researched | 2026-11-17 |
 | [JPL Open Source Rover](jpl-open-source-rover.md) | Mobile Robots | — | 10 | — | $1,421.18 in parts (2026-11-17) | 3 (Medium) | full | A | researched | 2026-11-17 |
 | [TurtleBot (1, 2 and 4)](turtlebot.md) | Mobile Robots | — | 2 | 9 | $2,708 to buy (2026-11-18) | — | partial | B | researched | 2026-11-18 |
@@ -109,8 +109,8 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | [Bitcraze Crazyflie 2.x](crazyflie.md) | Drones | — | 4 | 0.015 | $262.20 to buy (2026-11-18) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
 | [Stack-chan](stack-chan.md) | Companions & Desk Pets | — | 2 | — | $99 to buy (2026-11-17) | 3 (Medium) | full | A | researched | 2026-11-17 |
 | [Coglet](coglet.md) | Companions & Desk Pets | — | 9 | — | $189.38 as a kit (2026-11-17) | 3 (Medium) | partial | A | researched | 2026-11-17 |
+| [Vector (Anki, Digital Dream Labs)](anki-vector.md) | Companions & Desk Pets, Mobile Robots | — | 4 | — | $249.99 to buy (2026-12-24) | — | software-only | B | researched | 2026-11-18 |
 | [Blossom](blossom.md) | Companions & Desk Pets | — | 5 | — | $250 in parts (2019-05-21) | 2 (Easy) | full | B | researched | 2026-11-18 |
-| [Vector (Anki, Digital Dream Labs)](anki-vector.md) | Companions & Desk Pets, Mobile Robots | — | 4 | — | $265.98 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
 | [Reachy Mini](reachy-mini.md) | Companions & Desk Pets | — | 9 | — | $499 to buy (2026-11-18) | 1 (Very easy) | partial | B | researched | 2026-11-18 |
 | [Jibo](jibo.md) | Companions & Desk Pets | — | 3 | — | $899 to buy (2017-10-25) | — | closed-reference | B | researched | 2026-11-18 |
 | [Pepper](pepper.md) | Companions & Desk Pets, Humanoids | 2 | 20 | — | $32,000 to buy (2026-11-18) | — | software-only | B | researched | 2026-11-18 |
@@ -128,7 +128,7 @@ and each type starts with the cheapest. A robot can have two types; the main one
 | Robot Dogs | four legs | 10 | [Sesame](sesame.md), [Petoi Nybble and Bittle](petoi-nybble-bittle.md), [Stanford Pupper v3](pupper-v3.md), [Stanford Doggo](stanford-doggo.md), [Boston Dynamics Spot](boston-dynamics-spot.md), [ANYmal B, C, D and X](anymal.md), [MIT Mini Cheetah](mini-cheetah.md), [ODRI Solo-8, Solo-12 and Bolt](odri-solo.md), [Unitree A1, Aliengo and Laikago](unitree-a1.md), [Unitree Go1 and Go2](unitree-go2.md) | — |
 | Other Walkers | two or six legs, not human-like | 4 | [Open Duck Mini v2](open-duck-mini.md), [Agility Robotics Cassie](cassie.md), [Upkie](upkie.md) | [ODRI Solo-8, Solo-12 and Bolt](odri-solo.md) |
 | Drones | flies | 1 | [Bitcraze Crazyflie 2.x](crazyflie.md) | — |
-| Companions & Desk Pets | made to talk, react or keep somebody company | 9 | [Stack-chan](stack-chan.md), [Coglet](coglet.md), [Blossom](blossom.md), [Vector](anki-vector.md), [Reachy Mini](reachy-mini.md), [Jibo](jibo.md), [Pepper](pepper.md), [ElectronBot](electronbot.md) | [Sesame](sesame.md) |
+| Companions & Desk Pets | made to talk, react or keep somebody company | 9 | [Stack-chan](stack-chan.md), [Coglet](coglet.md), [Vector](anki-vector.md), [Blossom](blossom.md), [Reachy Mini](reachy-mini.md), [Jibo](jibo.md), [Pepper](pepper.md), [ElectronBot](electronbot.md) | [Sesame](sesame.md) |
 
 ## By how they move
 

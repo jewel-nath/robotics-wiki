@@ -1,6 +1,7 @@
 """Load a robot's model, pose it, and give what a viewer sees of it: metres, front +x, up +z, on the floor.
 
-render_robots.py takes its triangles by colour, make_3d.py its parts and joints. MuJoCo reads MJCF and URDF, cascadio reads STEP.
+render_robots.py takes its triangles by colour, make_3d.py its parts and joints. MuJoCo reads MJCF and URDF, xacro turns a .xacro into a URDF, and
+cascadio reads STEP.
 """
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ import re
 import tempfile
 from fnmatch import fnmatchcase
 from pathlib import Path
-from typing import Iterator, NamedTuple
+from typing import Callable, Iterator, NamedTuple
 
 import mujoco
 import numpy as np
@@ -117,7 +118,7 @@ def look(colours: dict[str, str], part: Part) -> Look:
 def compile_model(model: dict, file: Path) -> mujoco.MjModel:
     with tempfile.TemporaryDirectory() as scratch:
         if model["format"] == "urdf":
-            file = readable_urdf(file, model.get("packages", {}), Path(scratch))
+            file = readable_urdf(file, model, Path(scratch))
         spec = mujoco.MjSpec.from_file(str(file))
         lighten_heavy_meshes(spec, file.parent, Path(scratch))
         return spec.compile()
@@ -139,20 +140,21 @@ def mujoco_parts(model: dict, compiled: mujoco.MjModel, data: mujoco.MjData) -> 
         yield Part(names, tuple(float(channel) for channel in colour[:3]), shape, points, triangles, *place, int(compiled.geom_bodyid[geom]))
 
 
-def readable_urdf(file: Path, packages: dict[str, str], scratch: Path) -> Path:
+def readable_urdf(file: Path, model: dict, scratch: Path) -> Path:
     """A copy with real paths in place of package://, which MuJoCo does not know, and with the visual shapes kept, which it drops."""
-    text = file.read_text(encoding="utf-8", errors="replace")
+    file = file.resolve()  # xacro reads a relative path from the folder of the file that names it
     top = next(folder for folder in file.parents if (folder / ".git").exists())
 
-    def folder_of(match: re.Match) -> str:
-        name = match[1]
+    def folder_of(name: str) -> str:
+        packages = model.get("packages", {})
         found = [top / packages[name]] if name in packages else [top] if (top / "package.xml").is_file() and not (top / name).exists() else sorted(top.rglob(name))
         folder = next((path for path in found if path.is_dir()), None)
         if folder is None:
-            raise RuntimeError(f"no folder for package://{name}: name it in `packages`")
-        return folder.as_posix() + "/"
+            raise RuntimeError(f"no folder for the package {name}: name it in `packages`")
+        return folder.as_posix()
 
-    text = re.sub(r"package://([^/\"]+)/", folder_of, text)
+    text = expanded(file, folder_of, model.get("arguments", {})) if file.suffix == ".xacro" else file.read_text(encoding="utf-8", errors="replace")
+    text = re.sub(r"package://([^/\"]+)/", lambda match: folder_of(match[1]) + "/", text)
     text = re.sub(r'filename="(?:file://)?(?![A-Za-z]:|/)([^"]+)"', lambda match: f'filename="{(file.parent / match[1]).resolve().as_posix()}"', text)
     # strippath: keep the folders. The rest lets a model load whose masses are missing or odd
     settings = 'strippath="false" discardvisual="false" fusestatic="false" balanceinertia="true" boundmass="0.001" boundinertia="0.000001"'
@@ -161,6 +163,19 @@ def readable_urdf(file: Path, packages: dict[str, str], scratch: Path) -> Path:
     copy = scratch / "robot.urdf"
     copy.write_text(text, encoding="utf-8")
     return copy
+
+
+def expanded(file: Path, folder_of: Callable[[str], str], arguments: dict[str, str]) -> str:
+    """The URDF that a .xacro describes. xacro works out sums, but runs no code of the repository."""
+    import xacro
+    from xacro import substitution_args
+
+    # $(find package) asks an installed ROS: answer it from the repository
+    substitution_args._eval_find = substitution_args._eval_dict["find"] = folder_of
+    try:
+        return xacro.process_file(str(file), mappings={name: str(value) for name, value in arguments.items()}).toxml()
+    except (xacro.XacroException, substitution_args.SubstitutionException) as problem:
+        raise RuntimeError(f"{file.name}: {problem}") from problem
 
 
 def lighten_heavy_meshes(spec: mujoco.MjSpec, folder: Path, scratch: Path) -> None:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["cascadio>=0.0.17", "fast-simplification>=0.1.9", "mujoco>=3.3", "networkx>=3", "numpy>=2", "pillow>=11", "pyyaml>=6", "trimesh>=4.6"]
+# dependencies = ["cascadio>=0.0.17", "fast-simplification>=0.1.9", "mujoco>=3.3", "networkx>=3", "numpy>=2", "pillow>=11", "pyyaml>=6", "trimesh>=4.6", "xacro>=2.2"]
 # ///
 """Make the 3D model that a robot's page shows, from its open model, as tools/pictures/models.yaml describes it.
 

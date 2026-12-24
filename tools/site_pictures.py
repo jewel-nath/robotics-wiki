@@ -144,8 +144,9 @@ def credit_line(key: str, kind: str = "kind", maker: str = "") -> str:
         shows, whose, licence = open_model(entry, maker)
         return f"{shows}{link(f'Drawn from {whose}')} ({licence})"
     owner = html.escape(str(entry.get("by") or ""))
+    shows = f"{html.escape(entry['shows'])}. " if entry.get("shows") else ""
     return {
-        "maker": lambda: f"Picture: {link(owner)}",
+        "maker": lambda: f"{shows}Picture: {link(owner)}",
         "logo": lambda: f"Logo: {link(owner)}",
         "screenshot": lambda: link("Our own screenshot"),
         "drawn": lambda: link("Our own drawing, simplified"),

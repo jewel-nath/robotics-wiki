@@ -11,10 +11,10 @@ openness: closed-reference
 maker: Yahboom
 year:
 license: {hardware: , software: BUSL-1.1, docs: }
-links: {repo: "https://github.com/YahboomTechnology/MicroROS-V2-Robot-Car", docs: "https://www.yahboom.net/study/MicroROS-V2", cad: , paper: , site: }
-specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
+links: {repo: "https://github.com/YahboomTechnology/MicroROS-V2-Robot-Car", docs: "https://www.yahboom.net/study/MicroROS-V2", cad: , paper: , site: , shop: "https://www.yahboom.store/products/microros-v2"}
+specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: "189 x 195 x 163", speed_mps: , runtime_h: }
 stack: {actuators: [dc-gear-motor, "2 x MD520Z30 gear motors, 12 V, 1:30, with encoders"], mcu: [espressif-esp32-s3, "ESP32-S3-WROOM-1U-N4R2 on Yahboom's YB-EET01-V2.0 board"], compute: "none on the robot; a PC runs ROS 2 Humble", sensors: ["YDLIDAR T-mini Plus 2D lidar", "QMI8658B IMU", "wheel encoders", "separate ESP32-S3 WiFi camera"], sim_models: ["URDF in the ROS 2 code; no Gazebo model found"], ros2: official}
-cost: {type: kit, usd: 189, as_of: 2026-12-14, source: "RobotShop, MicroROS V2 basic kit page"}
+cost: {type: kit, usd: 159, as_of: 2026-12-24, source: "https://www.yahboom.store/products/microros-v2"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-11, stars: 3, active: true}
 use_cases: [education, navigation, teleop]
@@ -34,6 +34,7 @@ round that in opposite ways. They are commercial products: read [What is open](#
 | Item | MicroROS V2 (variant in frontmatter) | ESP32 car | Source |
 |---|---|---|---|
 | Drive | Two driven wheels and a ball caster; DOF counts the two wheels | Four wheels, skid steer | [1][3] |
+| Size | 188.7 x 195.4 x 163 mm (maker's drawing) | Not stated | [9] |
 | Board | YB-EET01-V2.0, ESP32-S3-WROOM-1U-N4R2 | YB-EET01-V1.0, same module | [1][4] |
 | Firmware | ESP-IDF 5.1.2, v1.1.0, built 2026-07-30 | ESP-IDF 5.1.2, v2.0.0, 2024-04-03 | [1][4] |
 | Motors | MD520Z30, 12 V, 1:30; 1320 counts per wheel turn | 310 motor, 1:20; 1040 counts per wheel turn | [2][3][7] |
@@ -84,10 +85,11 @@ gmapping, slam_toolbox or Cartographer, and drives with [Nav2](../software/navig
 
 | Item | Price (USD) | Type | Date | Source |
 |---|---|---|---|---|
+| MicroROS V2 in Yahboom's shop: basic, standard, superior kit | 159; 179; 199 | kit | 2026-12-24 | [9] |
 | MicroROS V2, basic kit | 189.00 | kit | 2026-12-14 | RobotShop |
 | ESP32 car, Standard; Vision version | 229.00; 259.00 | retail | 2026-12-14 | RobotShop [8] |
 
-Each has its own RobotShop page ([8] is the Standard car's), read through a summarising tool; check it.
+Each RobotShop price has its own page there ([8] is the Standard car's), read through a summarising tool; check it.
 
 ## What is open
 
@@ -140,3 +142,4 @@ A plain reading, not legal advice:
 6. [Micro-XRCE-DDS-Client, ros2 branch: CMakeLists.txt and write_access.c](https://github.com/eProsima/Micro-XRCE-DDS-Client), accessed 2026-12-14
 7. [Yahboom 520-Motor repository: motor parameters](https://github.com/YahboomTechnology/520-Motor), accessed 2026-11-04
 8. [RobotShop: Yahboom ESP32 MicroROS Robot Car, Standard](https://www.robotshop.com/products/yahboom-yahboom-esp32-microros-robot-car-virtual-machine-controller-standard-version), accessed 2026-12-14
+9. [Yahboom's shop: MicroROS V2, with prices and a drawing of its size](https://www.yahboom.store/products/microros-v2), accessed 2026-12-24

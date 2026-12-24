@@ -11,10 +11,10 @@ openness: software-only
 maker: Anki (2018–2019); Digital Dream Labs since 2019
 year: 2018
 license: {hardware: , software: Apache-2.0 AND MIT, docs: }
-links: {repo: "https://github.com/kercre123/wire-pod", docs: "https://github.com/anki/vector-python-sdk", cad: , paper: , site: , shop: "https://www.robotshop.com/products/vector-20-ai-robot-companion"}
+links: {repo: "https://github.com/kercre123/wire-pod", docs: "https://github.com/anki/vector-python-sdk", cad: , paper: , site: , shop: "https://anki.bot/products/vector-robot"}
 specs: {dof: 4, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: 1}
 stack: {actuators: "4 motors: left and right treads, head tilt, lift", mcu: , compute: "Qualcomm APQ8009 quad-core on board; speech and knowledge through a cloud or self-hosted server over Wi-Fi", sensors: ["HD camera (1280 x 720 on Vector 1.0, 2 MP on 2.0)", "time-of-flight distance sensor", "four cliff sensors", "four microphones", "touch sensor", "accelerometer and gyroscope"], sim_models: ["Webots worlds and controllers (digital-dream-labs/vector, Webots R2018a/R2020a, DDL licence)"], ros2: community}
-cost: {type: retail, usd: 265.98, as_of: 2026-11-18, source: "https://www.robotshop.com/products/vector-20-ai-robot-companion"}
+cost: {type: retail, usd: 249.99, as_of: 2026-12-24, source: "https://anki.bot/products/vector-robot"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-17, stars: 849, active: true}
 use_cases: [hri, education, hobby]
@@ -70,6 +70,7 @@ No URDF or MJCF exists. vector_ros2 wraps the SDK for ROS 2 Crystal on Ubuntu 18
 
 | Item | Price | Type | Date | Source |
 |---|---|---|---|---|
+| Vector 2.0 in the maker's own shop, in stock; voice commands need a paid subscription after 28 free days | USD 249.99 | retail | 2026-12-24 | [10] |
 | Vector 2.0 at RobotShop, in stock | USD 265.98 | retail | 2026-11-18 | [7] |
 | DDL subscription for "Hey Vector" voice and ChatGPT; basic use needs none | USD 9.99 a month or 99.99 a year; one month free | — | 2026-11-18 | [7] |
 | Vector 2.0 at launch, plus a subscription | USD 399.99 | retail | 2022-12-29 | [3] |
@@ -110,3 +111,4 @@ No URDF or MJCF exists. vector_ros2 wraps the SDK for ROS 2 Crystal on Ubuntu 18
 7. [RobotShop: Vector 2.0 AI Robot Companion (Black)](https://www.robotshop.com/products/vector-20-ai-robot-companion), accessed 2026-11-18
 8. [Digital Dream Labs Vector robot source repository and LICENSE](https://github.com/digital-dream-labs/vector), accessed 2026-11-18
 9. [vector_ros2 community ROS 2 driver](https://github.com/CtfChan/vector_ros2), accessed 2026-11-18
+10. [ANKI shop: Vector 2.0](https://anki.bot/products/vector-robot), accessed 2026-12-24

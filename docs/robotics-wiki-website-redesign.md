@@ -476,10 +476,13 @@ moves a robot to another row when its model is only a part of the robot.
 
 | Way | Robots |
 |---|---|
-| Render the model in the robot's own repository, or one its page names (48) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, autorally, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, f1tenth, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, makerspet, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, ruka, sesame, so-arm-102, stack-chan, trifinger, turtlebot, turtlebot3, upkie, xlerobot, xlerobot-pro, yor |
-| Render its CAD files (5) | blossom, electronbot, openbot, rosmo, stanford-doggo |
-| Render, and keep the model's non-commercial terms in the credit (8) | aharobot, coglet, fetch, inmoov, microban, moss, nanosaur, reachy-mini |
-| Take the maker's picture (7) | anki-vector, cmu-pixel, jibo, mobile-aloha, nao, pepper, yahboom-microros-cars |
+| Render the model in the robot's own repository, or one its page names (47) | agibot-x1, agility-digit, alohamini, am-arm200, angellm-thor, autorally, baxter, bcn3d-moveo, berkeley-humanoid-lite, boston-dynamics-atlas, clearpath-robots, f1tenth, fastbot, fourier-gr-1, haller, icub, jpl-open-source-rover, kayra, kuka-youbot, lekiwi, locobot, mabel, mini-cheetah, nori-a3, odri-solo, ohho-omnibot, open-duck-mini, openamrobot, openmanipulator-x, petoi-nybble-bittle, poppy-humanoid, pr2, pupper-v3, reachy, robonine-parallel-gripper, robotis-ai-worker, ruka, sesame, so-arm-102, stack-chan, trifinger, turtlebot, turtlebot3, upkie, xlerobot, xlerobot-pro, yor |
+| Render its CAD files (3) | electronbot, openbot, stanford-doggo |
+| Render, and keep the model's non-commercial terms in the credit (7) | aharobot, fetch, inmoov, microban, moss, nanosaur, reachy-mini |
+| Take the maker's picture (11) | anki-vector, blossom, cmu-pixel, coglet, jibo, makerspet, mobile-aloha, nao, pepper, rosmo, yahboom-microros-cars |
+
+Looked at on 2026-12-24 and moved to the maker's picture: the files of blossom are clips and flat plates, those of rosmo only the circuit board,
+the model of coglet has no eyes, and that of makerspet is cylinders and a dome.
 
 The models of agibot-x1 and kayra have only the legs, so these two probably need the maker's picture. The meshes of NAO and Pepper are CC BY-NC-ND,
 which allows no pictures made from them.

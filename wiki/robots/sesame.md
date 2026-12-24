@@ -12,7 +12,7 @@ maker: Dorian Todd
 year: 2026
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: https://github.com/dorianborian/sesame-robot, docs: https://github.com/dorianborian/sesame-robot/tree/main/docs, cad: https://github.com/dorianborian/sesame-robot/tree/main/hardware/cad, paper: , site: https://www.doriantodd.com/sesame}
-specs: {dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
+specs: {dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: "135 x 131 x 92", speed_mps: , runtime_h: }
 stack: {actuators: [pwm-servo, "8x MG90S 180-degree metal-gear micro servos (PWM)"], mcu: [espressif-esp32-s3, "ESP32-S2 (Lolin S2 Mini) or ESP32-S3 (Sesame Distro Board V3.1)"], compute: , sensors: [], sim_models: ["URDF (Sesame Simulator, one-for-all)", "MJCF (lukehollis/sesame-ml)", "URDF (lukehollis/sesame-ml)"], ros2: none}
 cost: {type: bom, usd: 60, as_of: 2026-11-17, source: https://github.com/dorianborian/sesame-robot}
 build: {difficulty: 3, hours: , print_hours: }
@@ -39,7 +39,8 @@ cheap, well-documented, Apache-licensed platform for gaits, expressive faces and
 | Sensors | None in the stock build | 2 |
 | Power | Needs 5 V at 3 A on the servo rail; USB-C PD when tethered, or a battery through a 5 V buck converter. The recommended pack is a Bambu Lab 14500 7.4 V 800 mAh Li-ion | 2 |
 | Printed parts | 11 (internal frame, top and bottom covers, eight leg joints) | 3, 6 |
-| Mass, size, speed, runtime | Not published | — |
+| Size | 135 x 131 x 92 mm standing, length x width x height, measured in the maker's CAD file; no size is published | 7 |
+| Mass, speed, runtime | Not published | — |
 | Cost | USD 50 to 60 in parts (maker's claim; the BOM has no prices) | 1 |
 
 ## How it works
@@ -114,7 +115,7 @@ maker's estimate from the README, not a summed BOM (type `bom`, as of 2026-11-17
 | PLA | 11 parts | | 6 |
 
 **Kits:** pre-flashed Sesame Build Kits sell through Full Contact Engineering in production rounds.
-On 2026-11-17 round 2 was sold out and no kit price was shown [9, 10]. Ready-made V3 boards are
+On 2026-12-24 round 2 was still sold out and no kit price was shown [9, 10]. Ready-made V3 boards are
 listed at the same shop when in stock [5].
 
 ## Building it
@@ -172,7 +173,7 @@ selling kits are allowed with attribution [1].
 - Two DoF per leg and hobby servos give a limited range of motion [11].
 - Power is the weak spot: brownouts on battery, a legacy board that only works on USB, and a V3
   board that needed a fix [3, 5].
-- No published mass, size, speed or runtime.
+- No published mass, speed or runtime.
 - Kits come in batches and sell out [10].
 
 ## What to reuse
@@ -197,10 +198,10 @@ selling kits are allowed with attribution [1].
 4. [Sesame wiring guide](https://github.com/dorianborian/sesame-robot/blob/main/docs/wiring-guide/README.md), accessed 2026-11-17
 5. [Sesame Distro Board (PCB) README](https://github.com/dorianborian/sesame-robot/blob/main/hardware/pcb/README.md), accessed 2026-11-17
 6. [Sesame 3D printing guide](https://github.com/dorianborian/sesame-robot/blob/main/hardware/printing/README.md), accessed 2026-11-17
-7. [Sesame CAD files README](https://github.com/dorianborian/sesame-robot/blob/main/hardware/cad/README.md), accessed 2026-11-17
+7. [Sesame CAD files README](https://github.com/dorianborian/sesame-robot/blob/main/hardware/cad/README.md), accessed 2026-11-17; the assembly `Sesame-ESP32-v122.step` measured 2026-12-24
 8. [Sesame firmware README](https://github.com/dorianborian/sesame-robot/blob/main/firmware/README.md), accessed 2026-11-17
 9. [Sesame project page on doriantodd.com](https://www.doriantodd.com/sesame), accessed 2026-11-17
-10. [Sesame build kit page](https://www.doriantodd.com/sesame/kit), accessed 2026-11-17
+10. [Sesame build kit page](https://www.doriantodd.com/sesame/kit), accessed 2026-12-24
 11. [Hackaday, Building A Little Quadruped Robot (2026-01-24)](https://hackaday.com/2026/01/24/building-a-little-quadruped-robot), accessed 2026-11-17
 12. [Circuit Digest, Sesame Robot open-source quadruped (2026-01-19)](https://circuitdigest.com/news/sesame-robot-open-source-quadruped-for-every-maker), accessed 2026-11-17
 13. [Sesame Studio repository](https://github.com/dorianborian/sesame-studio), accessed 2026-11-17

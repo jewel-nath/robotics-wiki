@@ -8,7 +8,7 @@ Scripts for the pictures in [pictures/](../../pictures/credits.yaml). They run b
 | [make_3d.py](make_3d.py) | The one command for the 3D model that a robot's page shows |
 | [models.yaml](models.yaml) | For each robot: the repository and commit, the file, the licence, the pose and the colours. Its top explains the fields |
 | [fetch_model.py](fetch_model.py) | Fetches only the folders needed into `vendor/models/<page>/`, and stops when the licence file does not say the licence |
-| [load_model.py](load_model.py) | Loads MJCF, URDF or STEP, poses it, and gives what is seen of it: the triangles by colour, or part by part |
+| [load_model.py](load_model.py) | Loads MJCF, URDF, xacro or STEP, poses it, and gives what is seen of it: the triangles by colour, or part by part |
 | [blender_studio.py](blender_studio.py) | The studio in Blender: lights, the two cameras, the floor that only shows the shadow |
 | [blender_lighten.py](blender_lighten.py) | Takes triangles away in Blender, in steps, and measures how far each step is from the full shape |
 | [prepare.py](prepare.py) | Makes product pictures of many makers look alike |
@@ -37,6 +37,17 @@ You need [uv](https://docs.astral.sh/uv/), git and [Blender](https://www.blender
 
 Blender needs 10 to 12 seconds a robot for both pictures, with 64 samples on a processor alone (measured on 2026-12-24 with four robots).
 Fetching and loading take 5 to 20 seconds the first time.
+
+## A robot without a whole open model
+
+Take the maker's picture, from the maker's own page. Save it as `vendor/pictures/makers/<page>.jpg` and make it ready, 720 x 720 on white:
+
+```bash
+uv run tools/pictures/prepare.py vendor/pictures/makers vendor/pictures/makers-done --robots
+```
+
+Look at `sheet.webp` there, copy the picture to `pictures/robots/` and write its entry in `credits.yaml`. A picture with a scene in it needs its robot
+cut out first. It gets no line-up picture, because its scale is not known.
 
 ## A robot's 3D model
 
@@ -90,4 +101,6 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **Bare metal needs the word `metal`.** Without it, silver looks like grey plastic.
 - **CAD often has +y up.** Set `front` and `up`.
 
-Not handled yet: DAE meshes in a URDF, xacro files, and pictures laid on a mesh as its colour.
+- **A `.xacro` is a URDF for the script:** write `format: urdf`. It finds `$(find package)` in the repository; `arguments` sets a `xacro:arg`.
+
+Not handled yet: DAE meshes in a URDF, and pictures laid on a mesh as its colour.

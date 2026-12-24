@@ -245,7 +245,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 5 | **AI toolbox** from the registry | one page lists every tool by job, with licence, date and proof | 2026-12-24, `a874ae2` and `a7a8ee5` |
 | 6 | **Build with AI:** four long pages become folders of short ones | every page answers one question | 2026-12-24, `f6b99af` |
 | 7 | **Components,** in the batches below | each folder has rows and at least one page | done 2026-12-25: batches 1, 2, 3 and 5, `570b28f`, `801726d`, `0b48c76`, `1346580`, `1f51d8b` |
-| 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | open |
+| 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | running: the section, 16 tools and one set 2026-12-25, `4c5915a` |
 | 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | open |
 | 10 | **`docs/plan.md`,** 761 lines of history: a short roadmap and a list of decisions | a new helper reads it in two minutes | open |
 
@@ -260,7 +260,7 @@ The website's new look can be built after step 2, because its filters need the f
 | 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example | done 2026-12-24, `0b48c76` |
 | 4 | The AI toolbox: read each entry at its source | changes fastest | 2026-12-24, `a7a8ee5`: 96 tools |
 | 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | done 2026-12-25, `1346580` (sensors), `1f51d8b` (the rest) |
-| 6 | Lab tools: the first 40, then the rest | | open |
+| 6 | Lab tools: the first 40, then the rest | | running: the section, 16 tools and one set 2026-12-25, `4c5915a` |
 | 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types | open |
 | 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page | open |
 

@@ -570,6 +570,10 @@ def check_registry(report: Report, schema: dict) -> dict[str, dict]:
             if not is_empty(commit) and not isinstance(commit, str):
                 report.error(where, "E009", f"{block}.commit must be quoted, or YAML reads it as a number")
 
+        package = entry.get("package")
+        if package is not None and not (isinstance(package, dict) and len(package) == 1 and set(package) <= set(rules["package"]) and all(package.values())):
+            report.error(where, "E009", f"'package' must be one site ({' or '.join(rules['package'])}) and one name")
+
         checked = check_date(report, where, "last_checked", entry.get("last_checked"))
         if checked and entry.get("status") in ("trial", "in-use"):
             limit = rules["stale_check_days"]

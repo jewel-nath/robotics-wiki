@@ -14,6 +14,9 @@ metadata:
 
 ## When to use
 
+<!-- Drives an MCP server, a skill set or an AI app from the registry? Then "## Before use" comes here: copy it from
+     skills/pcb-kicad-mcp/SKILL.md, with the id and the link to its releases. -->
+
 ## Quick start
 
 <!-- The shortest path to a working result. -->

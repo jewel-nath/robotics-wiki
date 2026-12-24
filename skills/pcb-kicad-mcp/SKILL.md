@@ -23,6 +23,18 @@ tracks, 616 vias and 47 zones, keep-outs included. Install: [mcp/copperpour.md](
 - Any edit of a KiCad file by an agent. **Never edit a `.kicad_*` file as text.**
 - A tool says success and the board says otherwise.
 
+## Before use
+
+Check that one source, in the wiki's folder, two levels above this skill's own:
+
+```bash
+uv run tools/check_sources.py --before-use copperpour
+```
+
+Nothing new: go on. A newer version: read its release notes, say what changed, and stay on the version tested here until somebody has
+tried the new one. No network: say that it was not checked.
+Without the wiki's folder, compare [its releases](https://github.com/Copperpour/Copperpour/releases) with the version above.
+
 ## Quick start
 
 1. `check-kicad.py` ends with `ready` ([health check](../../mcp/copperpour.md#health-check)).

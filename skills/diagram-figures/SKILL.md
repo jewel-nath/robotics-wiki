@@ -33,6 +33,23 @@ diagram-design was set up here in a robot's own colours, and its checks were run
 yet. architecture-diagram was only read. A third, coleam00's excalidraw skill, was turned down: it has no licence and does not check its own
 geometry.
 
+## Before use
+
+Check the one you take, in the wiki's folder, two levels above this skill's own:
+
+```bash
+uv run tools/check_sources.py --before-use diagram-design
+```
+
+```bash
+uv run tools/check_sources.py --before-use architecture-diagram
+```
+
+Nothing new: go on. A newer version: read its release notes, say what changed, and stay on the version tested here until somebody has
+tried the new one. No network: say that it was not checked.
+Without the wiki's folder, look at [diagram-design's commits](https://github.com/cathrynlavery/diagram-design/commits) since 2.6.153 (`f2496ac`), the
+version tested here, or at [architecture-diagram's releases](https://github.com/konraddzbik/architecture-diagram-skill/releases): none was tested here.
+
 ## Set up diagram-design
 
 In Claude Code, from your project's folder ([other agents](https://github.com/cathrynlavery/diagram-design#install)):

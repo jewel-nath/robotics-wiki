@@ -69,6 +69,7 @@ sources:
     status: in-use
     license: MIT
     pinned: {version: 0.1.28, commit: }
+    package: {pypi: freecad-mcp}
     baseline: {as_of: 2026-12-23, commit: "987dfb4", commit_date: 2026-12-14, release: , stars: 3839, archived: false}
     used_in: [skills/cad-freecad-mcp, mcp/freecad.md, .mcp.example.json]
     benchmark:
@@ -103,12 +104,13 @@ sources:
 
   - id: text-to-cad
     url: https://github.com/earthtojake/text-to-cad
-    kind: tool
+    kind: ai-app
     area: cad
     relation: installed
     status: in-use
     license: MIT
     pinned: {version: 0.11.16, commit: "1dba9d3"}
+    package: {pypi: cad}
     baseline: {as_of: 2026-12-23, commit: "505e299", commit_date: 2026-12-21, release: v0.11.30, stars: 29274, archived: false}
     used_in: [skills/cad-drawings-and-checks, wiki/build-with-ai/2d-drawing/README.md, wiki/build-with-ai/3d-cad/README.md, wiki/build-with-ai/simulation/README.md]
     benchmark:
@@ -278,6 +280,7 @@ sources:
     status: in-use
     license: Apache-2.0
     pinned: {version: 4.0.1, commit: }
+    package: {pypi: mujoco}
     baseline: {as_of: 2026-12-23, commit: "f81249d", commit_date: 2026-12-23, release: 4.2.0, stars: 19201, archived: false}
     used_in: [skills/sim-mujoco, wiki/software/simulation/mujoco.md]
     benchmark:
@@ -295,7 +298,7 @@ sources:
     relation: referenced
     status: watching
     license: MIT
-    pinned: {version: , commit: }
+    pinned: {version: 2.6.153, commit: "f2496ac"}
     baseline: {as_of: 2026-12-23, commit: "aadb033", commit_date: 2026-12-22, release: , stars: 83714, archived: false}
     used_in: [skills/diagram-figures]
     benchmark:
@@ -304,6 +307,7 @@ sources:
     history:
       - {date: 2026-12-23, event: registered, note: "named by skills/diagram-figures"}
       - {date: 2026-12-24, event: tried, note: "its set-up and its checks written into skills/diagram-figures"}
+      - {date: 2026-12-24, event: updated, note: "the version that was set up here, from the notes, recorded as pinned"}
 
   - id: architecture-diagram
     url: https://github.com/konraddzbik/architecture-diagram-skill
@@ -695,7 +699,7 @@ sources:
 
   - id: pcbl
     url: https://github.com/dberget/pcbl
-    kind: tool
+    kind: ai-app
     area: pcb
     relation: referenced
     status: watching
@@ -712,7 +716,7 @@ sources:
 
   - id: openpe
     url: https://github.com/Open-Power-Electronics/OpenPE
-    kind: tool
+    kind: ai-app
     area: pcb
     relation: referenced
     status: watching
@@ -785,12 +789,13 @@ sources:
 
   - id: explainroo
     url: https://github.com/vincentsch/explainroo
-    kind: tool
+    kind: ai-app
     area: video
     relation: installed
     status: planned
     license: MIT
     pinned: {version: , commit: }
+    package: {npm: explainroo}
     baseline: {as_of: 2026-11-12, commit: "733b194", commit_date: 2026-11-10, release: v0.6.0, stars: 1246, archived: false}
     used_in: []
     benchmark: {path: benchmarks/pid-60s/, status: planned}
@@ -819,7 +824,7 @@ sources:
 
   - id: huashu-motion
     url: https://github.com/alchaincyf/huashu-motion
-    kind: tool
+    kind: ai-app
     area: video
     relation: installed
     status: planned
@@ -836,7 +841,7 @@ sources:
 
   - id: earshot
     url: https://github.com/Leonxlnx/earshot
-    kind: tool
+    kind: ai-app
     area: video
     relation: installed
     status: planned
@@ -904,13 +909,14 @@ sources:
 
   - id: hyperframes
     url: https://github.com/heygen-com/hyperframes
-    kind: tool
+    kind: ai-app
     area: video
     relation: installed
     status: planned
     license: Apache-2.0
     pinned: {version: , commit: }
-    baseline: {as_of: 2026-11-19, commit: "def770e", commit_date: 2026-11-19, release: "0.9.70 (npm)", stars: 86800, archived: false}
+    package: {npm: hyperframes}
+    baseline: {as_of: 2026-11-19, commit: "def770e", commit_date: 2026-11-19, release: 0.9.70, stars: 86800, archived: false}
     used_in: []
     benchmark:
     install: claude plugin marketplace add heygen-com/hyperframes, then claude plugin install hyperframes@hyperframes; npx hyperframes telemetry disable
@@ -944,6 +950,7 @@ sources:
     status: watching
     license: MIT
     pinned: {version: , commit: }
+    package: {npm: claude-video-vision}
     baseline: {as_of: 2026-11-19, commit: "4a4f990", commit_date: 2026-10-06, release: v1.4.0, stars: 1500, archived: false}
     used_in: []
     benchmark:
@@ -1018,13 +1025,14 @@ sources:
 
   - id: agent-screenplay
     url: https://github.com/gmpetrov/agent-screenplay
-    kind: tool
+    kind: ai-app
     area: video
     relation: referenced
     status: watching
     license: MIT
     pinned: {version: , commit: }
-    baseline: {as_of: 2026-11-19, commit: "b1a5da3", commit_date: 2026-11-12, release: "0.1.7 (npm)", stars: 128, archived: false}
+    package: {npm: agent-screenplay}
+    baseline: {as_of: 2026-11-19, commit: "b1a5da3", commit_date: 2026-11-12, release: 0.1.7, stars: 128, archived: false}
     used_in: []
     benchmark:
     last_checked: 2026-11-19
@@ -1034,12 +1042,13 @@ sources:
 
   - id: makemyclip-editor
     url: https://github.com/MakeMyClip/editor
-    kind: tool
+    kind: ai-app
     area: video
     relation: referenced
     status: watching
     license: MIT
     pinned: {version: , commit: }
+    package: {npm: "@makemyclip/editor"}
     baseline: {as_of: 2026-11-19, commit: "e090b42", commit_date: 2026-11-15, release: v0.5.0, stars: 18, archived: false}
     used_in: []
     benchmark:
@@ -1114,7 +1123,7 @@ sources:
 
   - id: claude-code-video-toolkit
     url: https://github.com/digitalsamba/claude-code-video-toolkit
-    kind: tool
+    kind: ai-app
     area: video
     relation: referenced
     status: rejected

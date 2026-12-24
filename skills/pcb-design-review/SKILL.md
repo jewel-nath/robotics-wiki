@@ -23,6 +23,18 @@ nothing to install.
 - Step 9 of the [freeze gate](../pcb-freeze-gate/SKILL.md), beside a reviewer who did not draw the board.
 - After a change, to see whether a new finding appears.
 
+## Before use
+
+Check that one source, in the wiki's folder, two levels above this skill's own:
+
+```bash
+uv run tools/check_sources.py --before-use kicad-happy
+```
+
+Nothing new: go on. A newer version: read its release notes, say what changed, and stay on the version tested here until somebody has
+tried the new one. No network: say that it was not checked.
+Without the wiki's folder, compare [its releases](https://github.com/aklofas/kicad-happy/releases) with the version above.
+
 ## Quick start
 
 ```bash

@@ -30,6 +30,19 @@ number and the date when each was checked.
 5. **Look prices and versions up again** at the maker's page before anybody buys: they are as old as `last_verified`.
 6. **Not in the wiki? Say so,** and only then search the web.
 
+## Before use
+
+Before you work with an MCP server, a skill set or an AI app from this wiki, check that one source, in the wiki's folder (`../../`):
+
+```bash
+uv run tools/check_sources.py --before-use ID
+```
+
+Nothing new: go on. A newer version: read its release notes, say what changed, and stay on the version tested here until somebody has
+tried the new one. No network: say that it was not checked.
+The ID is its name in `../../sources/README.md`; a wrong one gets the nearest names. The script cannot run? Compare the release page that the
+wiki links to with the version tested here.
+
 ## Traps
 
 - **Do not answer from memory** when the wiki has a page. Prices, versions and licences change, and the page has the date.

@@ -26,6 +26,18 @@ does not model. Change a part in its own source, export it again, then draw and 
 - Before printing a part, bending one from sheet, or sending a DXF to a laser cutter.
 - You want a first answer to "will it hold?" before making it.
 
+## Before use
+
+Check that one source, in the wiki's folder, two levels above this skill's own:
+
+```bash
+uv run tools/check_sources.py --before-use text-to-cad
+```
+
+Nothing new: go on. A newer version: read its release notes, say what changed, and stay on the version tested here until somebody has
+tried the new one. No network: say that it was not checked.
+Without the wiki's folder, compare [its releases](https://github.com/earthtojake/text-to-cad/releases) with the version above.
+
 ## Quick start
 
 Install it pinned, and by hand. Its own installer adds a plugin to every AI agent it finds and turns on automatic updates.

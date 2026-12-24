@@ -147,6 +147,30 @@ def page_slug(path: Path) -> str:
     return path.parent.name if path.name == "README.md" else path.stem
 
 
+def needs_quotes(text: str) -> bool:
+    """Would YAML read this text as a number, such as the release "26.10", or not at all, such as "@scope/name"?"""
+    try:
+        value = yaml.safe_load(f"{{text: {text}}}")["text"]
+    except (yaml.YAMLError, ValueError, KeyError):
+        return True
+    return isinstance(value, (int, float)) or isinstance(value, str) and value != text
+
+
+def flow(mapping: dict) -> str:
+    """A one-line YAML mapping in the registry's style, with quotes around commits and where a text needs them."""
+    parts = []
+    for key, value in mapping.items():
+        if value is None or value == "":
+            parts.append(f"{key}: ")
+        elif isinstance(value, bool):
+            parts.append(f"{key}: {'true' if value else 'false'}")
+        elif key == "commit" or isinstance(value, str) and needs_quotes(value):
+            parts.append(f'{key}: "{value}"')
+        else:
+            parts.append(f"{key}: {value}")
+    return "{" + ", ".join(parts) + "}"
+
+
 def as_date(value) -> dt.date | None:
     if isinstance(value, dt.datetime):
         return value.date()

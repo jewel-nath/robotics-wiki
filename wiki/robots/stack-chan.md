@@ -165,7 +165,8 @@ M5StackChan instead is a difficulty-1 path.
 | Browser tools and simulator | Web app | `web/`, hosted on GitHub Pages | Apache-2.0 |
 | Docs | Markdown, English and Japanese | repo | Apache-2.0 |
 | M5StackChan factory firmware, remote, app, server | C++, Dart, Go source | `m5stack/StackChan` | MIT |
-| M5StackChan body case and PCB | Not found in either repo | — | — |
+| M5StackChan body: base, main body, servo parts, light guides | STL, ten files; no STEP | `m5stack/M5_Hardware`, `Products/K151_StackChan/Structures/` | MIT [19] |
+| M5StackChan circuit board | Not found in `m5stack/StackChan` or `m5stack/M5_Hardware` [9][19] | — | — |
 | URDF | xacro, STL meshes | `Ar-Ray-code/rostack-chan` | Apache-2.0 |
 
 The README puts every resource under Apache-2.0 [1]. Stack-chan holds OSHWA certification
@@ -186,7 +187,8 @@ JP000017 from 2022-09-15, whose record lists the hardware licence as "Other" [12
 - Two degrees of freedom; most of the expression is on the screen.
 - DIY documentation lags: no BOM total, no board ordering guide, and case v1.0 fits only the
   more costly Dynamixel XL330 [3][4].
-- M5StackChan, now the standard target, has open firmware but no published case or PCB files [9].
+- M5StackChan, now the standard target, has open firmware and its body as STL files, but no published circuit board and no
+  STEP files of the body [9][19].
 - Much of the community material and some design docs are only in Japanese.
 - No official URDF or MJCF; the ROS 2 package is old and community-run [14].
 
@@ -229,3 +231,4 @@ JP000017 from 2022-09-15, whose record lists the hardware licence as "Other" [12
 16. [Elektor: controlling M5Stack StackChan with ESP32 examples](https://www.elektormagazine.com/articles/m5stack-stackchan-esp32-control), accessed 2026-11-17
 17. [Stack-chan issue tracker](https://github.com/stack-chan/stack-chan/issues), accessed 2026-11-17
 18. [M5Stack store listing for M5StackChan K151](https://shop.m5stack.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot), accessed 2026-11-17
+19. [M5Stack hardware repository, StackChan structures at commit 474c5e4](https://github.com/m5stack/M5_Hardware/tree/474c5e498428eec6858982a409cc14f008bc7fd8/Products/K151_StackChan/Structures), with its [MIT licence](https://github.com/m5stack/M5_Hardware/blob/474c5e498428eec6858982a409cc14f008bc7fd8/LICENSE), accessed 2026-12-24

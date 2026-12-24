@@ -97,10 +97,23 @@ maker:
   required: [name]
   fields: [name, website, shop, country, last_checked]
 
+# After so many days tools/check_sources.py --due looks at a source again: one line for each `kind` of the registry,
+# and one for the robot pages. docs/robotics-wiki-restructure.md, section 8, says why.
+check_days:
+  mcp: 7
+  skill: 7
+  ai-app: 7
+  tool: 30
+  model: 90
+  dataset: 90
+  research-source: 90
+  robot: 180  # since the page's last_verified
+
 registry:
+  package: [pypi, npm]  # the sites that an entry's `package` may name
   required: [id, url, kind, area, relation, status, license, last_checked, history]
   enums:
-    kind: [skill, mcp, tool, research-source, dataset, model]
+    kind: [skill, mcp, ai-app, tool, research-source, dataset, model]
     # The page areas, plus `robots` for sources that feed the Robot Atlas.
     area: [cad, pcb, sim, ros2, firmware, perception, nav, manip, control, learning, video, docs, robots]
     relation: [installed, distilled, copied, referenced]

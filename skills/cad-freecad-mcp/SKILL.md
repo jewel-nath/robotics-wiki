@@ -25,6 +25,18 @@ For [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) 0.1.28. Inst
 - **Not for the design itself.** What should stay goes into a build script
   ([cad-freecad-parametric](../cad-freecad-parametric/SKILL.md)); an edit in the window is never the record.
 
+## Before use
+
+Check that one source, in the wiki's folder, two levels above this skill's own:
+
+```bash
+uv run tools/check_sources.py --before-use freecad-mcp
+```
+
+Nothing new: go on. A newer version: read its release notes, say what changed, and stay on the version tested here until somebody has
+tried the new one. No network: say that it was not checked.
+Without the wiki's folder, compare [its versions](https://pypi.org/project/freecad-mcp/#history) with the one above.
+
 ## Quick start
 
 1. FreeCAD is open and its RPC server is started (toolbar *FreeCAD MCP*).

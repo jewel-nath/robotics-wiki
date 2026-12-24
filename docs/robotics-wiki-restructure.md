@@ -278,6 +278,12 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | The figures of a row are the maker's own; `figures_from` names anybody else. What a row's `docs` or `url` links to was opened, never guessed |
 | 2026-12-24 | The list of all models is 48 KB with 109 models. So each folder has a list of its own since step W7 of the website, and the list of components names only the folders |
 | 2026-12-24 | After step 3 the restructure waits for the website's new look, steps W0 to W9 of its [plan](robotics-wiki-website-redesign.md). Step 4 comes after W9 |
+| 2026-12-24 | The days after which a source is due stand once, as `check_days` in `tools/schema.yaml`. A robot is due 180 days after its `last_verified` |
+| 2026-12-24 | The registry has a new kind, `ai-app`: a program made for an AI agent to work with, or with an agent inside. It is due after 7 days, a plain `tool` after 30. Ten entries got it, text-to-cad among them |
+| 2026-12-24 | A `package` in the registry names what people install from PyPI or npm. Its version then counts as the newest, also when the tool has releases on GitHub; the release notes still come from there |
+| 2026-12-24 | `--changed` compares with the baseline, not with the pin: a version we stay on by choice is no news every week. `--before-use` compares with the pin |
+| 2026-12-24 | `--changed` and `--before-use` end with 0 for nothing new, 1 for something to read, 2 for a wrong command and 3 when something was not checked. Sources outside GitHub (KiCad, its package index, Blender) are named as not checked each time |
+| 2026-12-24 | The rule before use stands in `AGENTS.md`, the lookup skill and the skills that drive an MCP server, a skill set or an AI app. The robot model script that `sim-mujoco` names has it beside its link |
 
 ## Appendix A: robots whose type changes
 

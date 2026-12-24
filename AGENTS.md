@@ -24,6 +24,19 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 4. **Name the page and its source.** `[3]` in the text is entry 3 of the list at the end of the page.
 5. **Not in the wiki? Say so.** Never fill a gap with a guess.
 
+## Before use
+
+Before you work with an MCP server, a skill set or an AI app from this wiki, check that one source:
+
+```bash
+uv run tools/check_sources.py --before-use ID
+```
+
+Nothing new: go on. A newer version: read its release notes, say what changed, and stay on the version tested here until somebody has
+tried the new one. No network: say that it was not checked.
+The ID is its name in [sources/README.md](sources/README.md). The script cannot run? Compare the release page that the wiki links to with the
+version tested here. Plain programs and libraries wait for the weekly check.
+
 ## Work on a robot
 
 Each robot is a git repository of its own: inside the wiki (`projects/<name>/`), around it, or beside it.

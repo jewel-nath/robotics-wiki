@@ -353,8 +353,8 @@ of W7 whose content comes from a later step of the restructure waits for that st
 | W1 | **The frame of every page:** font, colours, bar and panel, phone menu, foot; pages of text with tables, code, source chips, contents, facts | no page is dark green, and each can be read and left without a script | 2026-12-24, `5a020e3`, `a837250` and `2f78fab` |
 | W2 | **Pictures, the base:** folder, credits, their lint, small copies and link pictures; the pictures of [Appendix C](#appendix-c-the-pictures-of-the-mockup); outlines for the rest. **Then product pictures:** the script, and the 37 motors as the first folder | the lint refuses a picture without a credit, and each motor has a picture, a `same_as` or a `none` | 2026-12-24, `03c571b`, `18e3fde` and `709a8bd` |
 | W3 | **List of robots:** cards, filters, address, table, compare | all robots are in the page without a script, and old addresses still filter | 2026-12-24, `1809b8d` |
-| W4 | **A robot's page:** head, buttons, facts, sources, similar robots; the field `links.shop` in schema, template and `docs/frontmatter.md` | ten pages of different kinds looked at, long names and empty fields among them | 2026-12-24, the commit after `1809b8d` |
-| W5 | **Front page,** and About and use | the row fits at 1440 px and moves on a phone; every sentence of the README is on the site | open |
+| W4 | **A robot's page:** head, buttons, facts, sources, similar robots; the field `links.shop` in schema, template and `docs/frontmatter.md` | ten pages of different kinds looked at, long names and empty fields among them | 2026-12-24, `01b1ea3` |
+| W5 | **Front page,** and About and use | the row fits at 1440 px and moves on a phone; every sentence of the README is on the site | 2026-12-24, the commit after `01b1ea3` |
 | W6 | **Search window** | the ten questions of section 10 find their page | open |
 | W7 | **The other sections:** one component folder (the motors with their pictures), one component, one guide, one skill and one job as examples, shown to the owner; then all of them | the owner said yes to the examples | open |
 | W8 | **3D stage:** the SO-101, then the other nine | each is under 600 KB, turns on a phone, and the page works without it | open |
@@ -377,6 +377,8 @@ PC.
 | 2026-12-24 | In the list, "to build" means that the robot has a `build.difficulty`, or that its cost is that of a kit or of parts. "Build at most" shows that level and every easier one |
 | 2026-12-24 | The outline of a type is the grey silhouette of its best known robot that has a picture, as in the mockup. A drawn shape stands in where there is none |
 | 2026-12-24 | "Where to buy" was filled for 16 robots whose price came from their shop's page. W10 fills the others. The links and the full licence stand under the buttons, not in the strip of facts |
+| 2026-12-24 | On the front page the slider is as wide as the screen and the row moves under it, because in the mockup it moves away under the finger. It goes from $30 to $400,000, so that its right end holds all robots with a price |
+| 2026-12-24 | Before scrolling the front page weighs 597 of its 600 KB. Whoever adds a robot to `line-up.yaml` checks the weight again |
 | 2026-12-24 | To look at again in W10: the Go2's silver-grey was set from memory, because Unitree's site refuses this address. Better photos are wanted for `adafruit-n20-encoder-4638`, `adafruit-standard-servo-1142`, `towerpro-sg92r` and `waveshare-ddsm115` |
 
 ## 10. Checks

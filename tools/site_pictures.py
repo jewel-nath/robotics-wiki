@@ -24,7 +24,8 @@ from common import PICTURES, ROOT, load_yaml, picture_credits, read_text, webp_h
 
 LOOK = ROOT / "tools" / "site"
 CACHE = ROOT / ".cache" / "pictures"
-SMALL = 240  # pixels on the longer side
+COPIES = {"small": 240, "medium": 480}  # pixels on the longer side
+IN_ROW = 0.75  # of the size in pictures/line-up/: on the front page still two pixels for each one of a screen of 1440 px
 LINK_SIZE = (1200, 630)
 GENERAL = "general"  # the link picture of a page without a picture of its own
 STUDIO = ((0, (246, 249, 252)), (0.62, (230, 236, 243)), (1, (215, 224, 234)))  # --lit, --wall and --floor of style.css
@@ -72,6 +73,12 @@ def stands_for(words: str, word: str) -> str:
     return tiles()[words].get(word, "")
 
 
+@functools.cache
+def measures() -> dict[str, dict]:
+    """The scale and the size of each robot in pictures/line-up/."""
+    return json.loads(read_text(PICTURES / "line-up" / "measures.json"))
+
+
 # ---- HTML ----
 
 
@@ -81,7 +88,7 @@ def outlines() -> dict[str, str]:
     return {name: f'<svg class="outline" viewBox="{box}" aria-hidden="true">{shape}</svg>' for name, box, shape in shapes}
 
 
-def show(key: str, kind: str, root: str, alt: str = "", small: bool = False, first: bool = False, main: bool = False) -> str:
+def show(key: str, kind: str, root: str, alt: str = "", copy: str = "", first: bool = False, main: bool = False) -> str:
     """The HTML of a picture on its tile.
 
     key     its name in credits.yaml, for example robots/so-101 or components/pololu-drv8833
@@ -89,15 +96,15 @@ def show(key: str, kind: str, root: str, alt: str = "", small: bool = False, fir
             robot that stands for it, or else the shape in outlines.svg
     root    the way from the page to the top of the site
     alt     what the picture shows; empty where the name stands beside it
-    small   the copy of 240 px, for tiles, tables and the search
+    copy    "small" for menus, tables and the search, "medium" for the tiles of the front page, or else the picture itself
     first   the picture is in sight when the page opens, so it is not loaded late
     main    the page's largest picture, which the browser fetches before the others
     """
     own = find(key)
     picture = own or silhouette(kind)
     if picture:
-        scale = min(1, SMALL / max(picture.width, picture.height)) if small else 1
-        address = f"{root}pictures/{'small/' if small else ''}{picture.key}.webp?{picture.version}"
+        scale = min(1, COPIES[copy] / max(picture.width, picture.height)) if copy else 1
+        address = f"{root}pictures/{f'{copy}/' if copy else ''}{picture.key}.webp?{picture.version}"
         look = ' class="outline"' if not own else ' class="on-white"' if picture.on_white else ""
         when = ' fetchpriority="high"' if main else "" if first else ' loading="lazy"'
         shown = f'<img{look} src="{address}" width="{round(picture.width * scale)}" height="{round(picture.height * scale)}" alt="{html.escape(alt)}"{when}>'
@@ -136,9 +143,9 @@ def credit_line(key: str, kind: str = "kind") -> str:
 # ---- files ----
 
 
-def small_copy(picture: Picture) -> bytes:
+def smaller(picture: Picture, size: int) -> bytes:
     image = Image.open(io.BytesIO(picture.content))
-    image.thumbnail((SMALL, SMALL), Image.LANCZOS)
+    image.thumbnail((size, size), Image.LANCZOS)
     return encoded(image, "WEBP", quality=82, method=6)
 
 
@@ -190,17 +197,19 @@ def encoded(image: Image.Image, kind: str, **options) -> bytes:
 
 
 def write_pictures(site: Path) -> str:
-    """Put every picture into the site, with its small copy and its link picture. Returns the version of the general link picture."""
+    """Put every picture into the site, with its smaller copies and its link picture. Returns the version of the general link picture."""
     recipe = hashlib.sha256(Path(__file__).read_bytes()).digest()
     keys = sorted(path.relative_to(PICTURES).as_posix().removesuffix(".webp") for path in PICTURES.rglob("*.webp"))
     pictures = [picture for key in keys if (picture := find(key))]
-    measures = json.loads(read_text(PICTURES / "line-up" / "measures.json"))
-    row = [(picture, measures[name]) for name in tiles()["link_picture"] if (picture := find(f"line-up/{name}"))]
+    row = [(picture, measures()[name]) for name in tiles()["link_picture"] if (picture := find(f"line-up/{name}"))]
 
     jobs: list[tuple[str, bytes, Callable[[], bytes]]] = []  # where it goes, what it is made from, how it is made
     for picture in pictures:
-        if not picture.key.startswith("line-up/"):
-            jobs.append((f"small/{picture.key}.webp", picture.content, functools.partial(small_copy, picture)))
+        if picture.key.startswith("line-up/"):
+            size = round(IN_ROW * max(picture.width, picture.height))
+            jobs.append((f"medium/{picture.key}.webp", picture.content, functools.partial(smaller, picture, size)))
+        else:
+            jobs += [(f"{name}/{picture.key}.webp", picture.content, functools.partial(smaller, picture, size)) for name, size in COPIES.items()]
             jobs.append((f"links/{picture.key}.jpg", picture.content, functools.partial(link_picture, picture)))
     source = b"".join(picture.content for picture, _ in row) + json.dumps([measure for _, measure in row]).encode()
     jobs.append((f"links/{GENERAL}.jpg", source, functools.partial(general_link_picture, row)))
@@ -214,7 +223,7 @@ def write_pictures(site: Path) -> str:
             fresh = kept.with_suffix(".new")  # a build that is stopped half-way leaves no broken file under the final name
             fresh.write_bytes(create())
             fresh.replace(kept)
-        copy(kept, site / "pictures" / name)
+        place(kept, site / "pictures" / name)
         return kept
 
     with ThreadPoolExecutor() as pool:
@@ -222,10 +231,10 @@ def write_pictures(site: Path) -> str:
     for old in set(CACHE.iterdir()) - used:
         old.unlink()
     for picture in pictures:
-        copy(PICTURES / f"{picture.key}.webp", site / "pictures" / f"{picture.key}.webp")
+        place(PICTURES / f"{picture.key}.webp", site / "pictures" / f"{picture.key}.webp")
     return hashlib.sha256((site / "pictures" / "links" / f"{GENERAL}.jpg").read_bytes()).hexdigest()[:8]
 
 
-def copy(source: Path, target: Path) -> None:
+def place(source: Path, target: Path) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)

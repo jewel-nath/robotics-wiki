@@ -9,7 +9,7 @@
   uv run tools/build_site.py --serve    build it, and show it at http://localhost:8765
 
 Every page keeps its place: wiki/robots/so-101.md becomes wiki/robots/so-101.html, with the plain Markdown beside it for AI
-agents. The pages are the README, wiki/, playbooks/, skills/ and mcp/; a link to any other file goes to GitHub. A section without a
+agents. The pages are the README, as the front page and as about.html, wiki/, playbooks/, skills/ and mcp/; a link to any other file goes to GitHub. A section without a
 page stays out. Each old address in tools/moved.yaml leads to the page's new one. The look is in tools/site/, and site_pictures.py
 brings the pictures of pictures/.
 """
@@ -45,8 +45,11 @@ LOOK = ROOT / "tools" / "site"
 SITE_URL = "https://jewel-nath.github.io/robotics-wiki/"
 REPO_URL = "https://github.com/jewel-nath/robotics-wiki"
 PORT = 8765
+WIDE = 1440  # pixels: the screen on which the robots of the front page stand in one row
 FONT = "fonts/mona-sans.woff2"
-FIRST_BUDGET = 1000  # in US dollars, where the board on the front page starts; home.html says it too
+ABOUT = "about.html"
+FIRST_BUDGET = 1000  # in US dollars, where the slider of the front page stands at first
+AGENTS = {"claude": "Claude Code", "codex": "Codex"}  # the first word of a line that installs the plugin: whose line it is
 
 # The sections of the site: their folder, their name, and whether they stand in the bar at the top. The foot lists all of them.
 SECTIONS = [
@@ -84,7 +87,6 @@ MOVES = {
     "flying": "rotors",
 }
 LINK_NAMES = {"repo": "code", "docs": "documents", "cad": "CAD", "paper": "paper", "site": "site"}
-NUMBER = {1: "one", 2: "two"}
 PRICE_STEPS = 200  # of the slider over the list of robots; the last one is "any price"
 # the words of `?category=` before the robots had types: old addresses of the list still work
 OLD_CATEGORIES = {
@@ -119,6 +121,7 @@ class Page:
     data: dict
     body: str
     headings: list[tuple[int, str, str]] = field(default_factory=list)  # level, id, text
+    place: str = ""  # where the HTML goes, when its file does not say it
 
     @property
     def folder(self) -> str:
@@ -133,7 +136,7 @@ class Page:
     def address(self) -> str:
         """Where the HTML goes: a README or a SKILL.md is the front page of its folder."""
         name = posixpath.basename(self.path)
-        return posixpath.join(self.folder, "index.html" if name in ("README.md", "SKILL.md") else name[:-3] + ".html")
+        return self.place or posixpath.join(self.folder, "index.html" if name in ("README.md", "SKILL.md") else name[:-3] + ".html")
 
     @property
     def section(self) -> tuple[str, str]:
@@ -175,7 +178,21 @@ def load_pages() -> dict[str, Page]:
         data, _ = load_frontmatter(file)
         body = re.sub(r"<!--.*?-->\n?", "", strip_frontmatter(read_text(file)), flags=re.S)
         pages[rel(file)] = Page(rel(file), data or {}, body)
-    return {path: page for path, page in pages.items() if not (page.is_list and is_alone(page, pages))}
+    pages = {path: page for path, page in pages.items() if not (page.is_list and is_alone(page, pages))}
+    readme = pages["README.md"]
+    robots = len(robot_pages(pages))
+    readme.data = {
+        "name": "Robotics Wiki",
+        "summary": f"The open wiki for building robots with AI: {robots} robots, what each one costs, how it works and what to copy from it, with a source behind every number.",
+    }
+    return {"README.md": readme, ABOUT: about_page(readme)} | pages
+
+
+def about_page(readme: Page) -> Page:
+    """The whole README as a page of its own, without its name and its badges, because the front page shows only parts of it."""
+    text = re.sub(r"^(?:# |\[!\[).*\n+", "", readme.body, flags=re.M)
+    summary = "What the wiki holds, how to install it for your AI agent, how to use it, and how to give something back."
+    return Page(readme.path, {"name": "About and use", "summary": summary}, f"# About and use\n\n{text}", place=ABOUT)
 
 
 def is_alone(page: Page, pages: dict[str, Page]) -> bool:
@@ -206,6 +223,8 @@ def html_link(page: Page, target: str, pages: dict[str, Page]) -> str:
     if not found:
         return target
     kind, file, anchor = found
+    if file == "README.md" and anchor:  # its headings stand on the page About and use
+        file = ABOUT
     return relative(page.address, pages[file].address) + anchor if kind == "page" else on_github(file, anchor)
 
 
@@ -409,10 +428,6 @@ def moves_words(data: dict) -> str:
     return ", ".join(MOVES[drive] for drive in data.get("drive") or [])
 
 
-def arms_words(arms) -> str:
-    return "" if is_empty(arms) else f"{NUMBER.get(arms, arms)} arm{'s' if arms != 1 else ''}"
-
-
 def licence_parts(licence) -> dict[str, str]:
     return {what: str(value) for what, value in licence.items() if not is_empty(value)} if isinstance(licence, dict) else {"": str(licence or "")}
 
@@ -614,7 +629,7 @@ def inside(section: str, pages: dict[str, Page]) -> list[tuple[str, str, str, st
 
 
 def tile(words: str, word: str) -> str:
-    return site_pictures.show(site_pictures.stands_for(words, word), word, root="", small=True)
+    return site_pictures.show(site_pictures.stands_for(words, word), word, root="", copy="small")
 
 
 def panel(pages: dict[str, Page]) -> str:
@@ -656,17 +671,21 @@ def link_image(page: Page, versions: dict[str, str]) -> dict[str, str]:
 
 
 def structured_data(page: Page, image: str) -> str:
+    licence = {"license": "https://www.apache.org/licenses/LICENSE-2.0"}
+    site = {"@type": "WebSite", "name": "Robotics Wiki", "url": SITE_URL}
+    if page.address == "index.html":
+        return embedded({"@context": "https://schema.org", **site, "description": page.summary, "image": image, "inLanguage": "en", **licence, "sameAs": REPO_URL})
     data = {"@context": "https://schema.org", "@type": "TechArticle", "headline": page.title, "description": page.summary, "url": SITE_URL + page.address, "image": image}
     if page.data.get("type") == "robot":
         about = {"@type": "ProductModel", "name": page.title, "manufacturer": page.data.get("maker")}
         data["about"] = {key: value for key, value in about.items() if value}
     if page.checked:
         data["dateModified"] = page.checked
-    data |= {"license": "https://www.apache.org/licenses/LICENSE-2.0", "isPartOf": {"@type": "WebSite", "name": "Robotics Wiki", "url": SITE_URL}}
-    return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return embedded(data | licence | {"isPartOf": site})
 
 
-def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str, str], title: str) -> str:
+def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str, str], title: str, own_style: str = "") -> str:
+    """The frame round a page. `own_style` is a style sheet of tools/site/ that only this page needs."""
     root = relative(page.address, "index.html").removesuffix("index.html")
     copy = esc(posixpath.basename(page.path))
     chat = link_image(page, versions)
@@ -675,11 +694,13 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
         title=esc(title),
         description=esc(textwrap.shorten(page.summary, 300, placeholder=" …")),
         address=SITE_URL + page.address.removesuffix("index.html"),
+        kind="website" if page.address == "index.html" else "article",
         alternate=f'<link rel="alternate" type="text/markdown" href="{copy}" title="This page as Markdown">' if in_wiki else "",
         **chat,
         root=root,
         font=versions[FONT],
         style=versions["style.css"],
+        own_style=f'<link rel="stylesheet" href="{root}{own_style}?{versions[own_style]}">' if own_style else "",
         script=versions["site.js"],
         panel=versions["panel.html"],
         data=structured_data(page, chat["image"]),
@@ -815,7 +836,7 @@ def robots_page(page: Page, body: str, pages: dict[str, Page], version: str) -> 
     drives = {drive for robot in entries for drive in robot["drive"]}
 
     def type_button(word: str, name: str) -> str:
-        picture = site_pictures.show(site_pictures.stands_for("robot_types", word), word, root, small=True, first=True)
+        picture = site_pictures.show(site_pictures.stands_for("robot_types", word), word, root, copy="small", first=True)
         return f'<button type="button" data-type="{word}" data-was="{old_words.get(word, "")}" aria-pressed="false">{picture}{esc(name)} <b>{sizes[word]}</b></button>'
 
     def options(names: dict) -> str:
@@ -915,28 +936,162 @@ def robot_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     )
 
 
-def home(page: Page, body: str, pages: dict[str, Page]) -> str:
-    """The front page: the board with every robot somebody can build, then the README."""
-    robots = robot_pages(pages)
-    board = []
-    for robot in robots:
-        cost = robot.data.get("cost") or {}
-        if cost.get("type") in ("bom", "kit") and not is_empty(cost.get("usd")):
-            about = ", ".join(filter(None, (arms_words(dig(robot.data, "specs", "arms")), moves_words(robot.data))))
-            board.append({"name": robot_name(robot), "url": robot.address, "usd": float(cost["usd"]), "cost": cost_words(cost), "about": about})
-    board.sort(key=lambda robot: robot["usd"])
-    # what the board shows before anybody moves it, so that the page is whole without the script and does not jump
-    within = [robot for robot in board if robot["usd"] <= FIRST_BUDGET]
-    picks = "".join(
-        f'<li><a href="{esc(robot["url"])}">{esc(robot["name"])}</a><span>{esc(", ".join(filter(None, (robot["cost"], robot["about"]))))}</span></li>'
-        for robot in reversed(within[-6:])
+# ---- the front page ----
+
+
+@dataclass
+class Standing:
+    """A robot of the line-up on the front page."""
+
+    page: Page
+    name: str
+    usd: float
+    picture: site_pictures.Picture
+    measure: dict  # its entry in pictures/line-up/measures.json
+
+    @property
+    def room(self) -> tuple[float, int, int]:
+        """How wide its place is: so many metres and so many pixels, but at least so many pixels, for its name."""
+        return self.measure["width_m"], 14, 92
+
+
+def line_up(pages: dict[str, Page]) -> list[Standing]:
+    """The robots that tools/site/line-up.yaml names, the cheapest first. One without a price or a picture stays out."""
+    row = []
+    for slug, short in load_yaml(LOOK / "line-up.yaml")["robots"].items():
+        page = pages.get(f"wiki/robots/{slug}.md")
+        usd, picture, measure = dig(page.data, "cost", "usd") if page else None, site_pictures.find(f"line-up/{slug}"), site_pictures.measures().get(slug)
+        if is_empty(usd) or not picture or not measure:
+            print(f"line-up.yaml: {slug} stays out, because it has no {'page' if not page else 'price' if is_empty(usd) else 'picture in pictures/line-up/'}")
+        else:
+            row.append(Standing(page, short or robot_name(page), usd, picture, measure))
+    row.sort(key=lambda robot: robot.usd)
+    scale, side = 0.165 * WIDE, 0.022 * WIDE  # --s and --edge of home.css at this width
+    wide = 2 * side + sum(max(least, metres * scale + extra) for metres, extra, least in (robot.room for robot in row))
+    if wide > WIDE:
+        print(f"line-up.yaml: the row is {wide:.0f} px wide on a screen of {WIDE} px: take a robot out")
+    return row
+
+
+def place_in_row(row: list[Standing], usd: float) -> str:
+    """Where an amount stands in the row, as a length in CSS that holds at every width of the screen. home.js measures the same: the price
+    grows by equal ratios from the middle of one robot to the middle of the next."""
+    after = next((index for index, robot in enumerate(row) if robot.usd > usd), len(row))
+    if after in (0, len(row)):
+        return "0px" if after == 0 else "100%"
+    low, high = row[after - 1].usd, row[after].usd
+    at = after - 1 + math.log(usd / low) / math.log(high / low)  # 8.1 is a tenth of the way from the ninth robot to the tenth
+    share = at / (len(row) - 1)  # of what is left between the robots
+    terms = [f"var(--edge) + (100% - 2 * var(--edge)) * {share:.4f}"]
+    for index, robot in enumerate(row):
+        metres, extra, least = robot.room
+        before = min(1, max(0, (at - index + 1) / 2)) if abs(at - index) < 1 else float(index < at)  # how much of its place lies before
+        terms.append(f"{before - share:.4f} * max({least}px, {metres} * var(--s) + {extra}px)")
+    return f"calc({' + '.join(terms)})"
+
+
+def standing(robot: Standing) -> str:
+    slug, measure, picture = page_slug(ROOT / robot.page.path), robot.measure, robot.picture
+    scale = measure["pixels_per_metre"]
+    size = {"w": picture.width / scale, "up": (picture.height - measure["y"]) / scale, "off": (measure["x"] - picture.width / 2) / scale}
+    size |= {"wide": measure["width_m"], "tall": measure["height_m"]}
+    return (
+        f'<li class="bot{" in" if robot.usd <= FIRST_BUDGET else ""}" style="{";".join(f"--{name}:{value:.4g}" for name, value in size.items())}">'
+        f'<a href="{robot.page.address}"><img src="pictures/medium/line-up/{slug}.webp?{picture.version}" width="{picture.width}" height="{picture.height}" alt="" draggable="false">'
+        f'<span class="tag"><b>{esc(robot.name)}</b> <span>{dollars(round(robot.usd))}</span></span></a></li>'
     )
-    return template("home.html").substitute(robots=len(robots), within=len(within), picks=picks, board=embedded(board), readme=body)
 
 
-def readme_body(page: Page) -> str:
-    """The README without its name, its motto and its badges, which the top of the front page replaces."""
-    return page.body.partition("\n## ")[1] + page.body.partition("\n## ")[2]
+def kinds_of_robot(pages: dict[str, Page]) -> str:
+    about = {words["name"]: words["about"] for words in fixed_words("robot_types").values()}
+    return "\n".join(
+        f'<li><a href="{address}">{picture}<b>{esc(name)}</b><span>{esc(sentence_case(about[name]))}</span><i>{number}</i></a></li>'
+        for address, name, number, picture in inside("wiki/robots", pages)
+    )
+
+
+def section_tiles(pages: dict[str, Page]) -> str:
+    """The sections other than the robots, with what the README says of them."""
+    about = {folder: (holds, find) for folder, holds, find in SECTION_ROW.findall(pages["README.md"].body)}
+    pictures = site_pictures.tiles()["sections"]
+    return "\n".join(
+        f'<li><a href="{folder}/index.html">{site_pictures.show(pictures.get(folder, ""), folder, root="", copy="medium")}<b>{name}</b>'
+        f"<span>{esc(sentence_case(in_short(plain(about[folder][1]))))}</span><i>{esc(about[folder][0])}</i></a></li>"
+        for folder, name, _ in SECTIONS
+        if folder in about and folder != "wiki/robots" and f"{folder}/README.md" in pages
+    )
+
+
+def sentence_case(text: str) -> str:
+    return text[0].upper() + text[1:]
+
+
+def passage(page: Page, words: str) -> str:
+    """The one sentence or row of a table on the page that holds these words. A row is told as "its first cell: its second", or as the
+    one cell with the words."""
+    found = []
+    for block in re.split(r"\n\s*\n|\n(?=[|#>-])", page.body.partition("\n## Sources\n")[0]):
+        if words not in " ".join(block.split()):
+            continue
+        if block.startswith("|"):
+            cells = [cell.strip() for cell in block.strip("| \n").split(" | ")]
+            found.append(": ".join(cells[:2]) if words in cells[0] else next(cell for cell in cells if words in cell))
+        else:
+            found += [part for part in re.split(r"(?<=[.\]])\s+(?=[A-Z])", " ".join(block.split())) if words in part]
+    if len(found) != 1:
+        raise SystemExit(f"tools/site/examples.yaml: {len(found)} passages of {page.path} hold the words '{words}', not one")
+    return sentence_case(plain(CITATION.sub("", found[0])).rstrip("."))
+
+
+def sure_examples(pages: dict[str, Page]) -> str:
+    """One real passage for each of the three marks, from a page that carries the mark."""
+    made = []
+    chosen = load_yaml(LOOK / "examples.yaml")
+    for word, (name, meaning) in EVIDENCE.items():
+        page = pages[chosen[word]["page"]]
+        if (page.data.get("evidence") or dig(page.data, "metadata", "evidence")) != word:
+            raise SystemExit(f"tools/site/examples.yaml: {page.path} is not marked '{word}'")
+        title = plain(re.search(r"^# (.+)$", page.body, re.M).group(1))
+        made.append(
+            f'<li><b><span class="sure {word}"></span>{name}</b><p>“{esc(passage(page, chosen[word]["find"]))}”</p>'
+            f'<p class="from">{sentence_case(meaning)}: <a href="{page.address}">{esc(title)}</a>, <span class="whole">checked on {page.checked}</span></p></li>'
+        )
+    return "\n".join(made)
+
+
+def install_lines(readme: str) -> str:
+    """The lines of the README that install the plugin, for each agent."""
+    lines = [line for block in re.findall(r"^```bash\n(.*?)^```", readme, re.S | re.M) for line in block.splitlines()]
+    parts = []
+    for word, name in AGENTS.items():
+        own = "".join(f"<pre><code>{esc(line)}</code></pre>" for line in lines if line.startswith(f"{word} "))
+        if not own:
+            raise SystemExit(f"README.md: no line installs the plugin in {name}")
+        parts.append(f'<section id="in-{word}"><h3>{name}</h3>{own}</section>')
+    return "\n".join(parts)
+
+
+def home(page: Page, pages: dict[str, Page], version: str) -> str:
+    """The front page. Each number on it comes from the headers and the texts of the pages."""
+    row = line_up(pages)
+    prices = sorted(usd for robot in robot_pages(pages) if not is_empty(usd := dig(robot.data, "cost", "usd")))
+    questions = re.findall(r'^- "(.+)"$', page.body, re.M)
+    return template("home.html").substitute(
+        budget=f"{FIRST_BUDGET:,}",
+        max=FIRST_BUDGET,
+        summary=esc(page.summary),
+        at=place_in_row(row, FIRST_BUDGET),
+        row="\n".join(map(standing, row)),
+        within=sum(usd <= FIRST_BUDGET for usd in prices),
+        priced=len(prices),
+        kinds=kinds_of_robot(pages),
+        sections=section_tiles(pages),
+        sure=sure_examples(pages),
+        questions="".join(f"<li>{esc(plain(question))}</li>" for question in questions[:3]),
+        install=install_lines(page.body),
+        data=embedded({"first": FIRST_BUDGET, "row": [robot.usd for robot in row], "prices": prices}),
+        script=version,
+    )
 
 
 # ---- the search, the map of the site and the check ----
@@ -1049,14 +1204,13 @@ def build() -> tuple[dict[str, Page], list[str]]:
         shutil.rmtree(SITE)
     pages = load_pages()
     versions = {FONT: version((LOOK / FONT).read_bytes()), site_pictures.GENERAL: site_pictures.write_pictures(SITE)}
-    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "robots.js")}
+    looks = {name: read_text(LOOK / name).replace(FONT, f"{FONT}?{versions[FONT]}") for name in ("style.css", "site.js", "robots.js", "home.css", "home.js")}
     looks["panel.html"] = panel(pages)
     versions |= {name: version(text.encode()) for name, text in looks.items()}
     md = markdown()
     for page in pages.values():
-        if page.path == "README.md":
-            page.body = readme_body(page)
-            text = whole_page(page, home(page, render(md, page, pages), pages), pages, versions, "Robotics Wiki: the open wiki for building robots with AI")
+        if page.address == "index.html":
+            text = whole_page(page, home(page, pages, versions["home.js"]), pages, versions, "Robotics Wiki: the open wiki for building robots with AI", "home.css")
         else:
             body = render(md, page, pages)
             if page.path == "wiki/robots/README.md":

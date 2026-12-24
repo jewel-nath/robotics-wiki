@@ -1,0 +1,6 @@
+# The three examples under "Every number says how sure it is" on the front page. `page` carries the mark. `find` are words that stand in
+# one sentence or in one row of a table there: the builder shows that text, so that no number is typed here.
+
+built: {page: skills/video-blender/SKILL.md, find: "triangles to"}
+researched: {page: wiki/robots/xlerobot.md, find: "The big items are"}
+vendor-claim: {page: wiki/robots/unitree-go2.md, find: "Joint torque"}

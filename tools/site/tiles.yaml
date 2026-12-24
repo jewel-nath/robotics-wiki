@@ -21,3 +21,13 @@ component_folders:
 
 # The robots on the picture that a chat shows for a link to a page without a picture of its own, from left to right.
 link_picture: [turtlebot3, so-101, lekiwi, xlerobot, upkie, mabel]
+
+# The picture of each section on the front page. One that is not here shows its outline.
+sections:
+  wiki/components: components/feetech-sts3215-12v
+  wiki/build-with-ai: sections/board
+  wiki/software: robots/fastbot
+  wiki/robot-learning: robots/lekiwi
+  wiki/guides: sections/lidar
+  skills: sections/printer
+  wiki/applications: robots/mabel

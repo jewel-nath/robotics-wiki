@@ -1,5 +1,5 @@
 // Every page works without this script. It adds the panel under the bar, the search, the sources on hover, the mark in the contents, the copy buttons
-// and the board on the front page. The list of robots has a script of its own, robots.js.
+// and the bars behind prices. The front page and the list of robots have a script of their own, home.js and robots.js.
 const root = document.body.dataset.root;
 
 function make(tag, properties = {}, ...children) {
@@ -420,134 +420,7 @@ function sortable(table) {
   });
 }
 
-// ---- the board on the front page ----
-
-const LOWEST = Math.log10(40);
-const HIGHEST = Math.log10(40000);
-const THUMB = 28; // the slider's handle in style.css; the scale starts and ends at its centre
-const svg = (tag, attributes = {}) => {
-  const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-  return element;
-};
 const dollars = (amount) => "$" + amount.toLocaleString("en-US");
-const round = (amount) => {
-  const step = 10 ** (Math.floor(Math.log10(amount)) - 1);
-  return Math.round(amount / step) * step;
-};
-
-function board() {
-  const data = document.querySelector(".board script");
-  if (!data) return;
-  const robots = JSON.parse(data.textContent);
-  const plot = document.querySelector(".plot");
-  const slider = document.querySelector("#money");
-  const tip = make("div", { className: "tip", hidden: true });
-  let pads = [];
-  let limit;
-
-  const point = (pad) => {
-    for (const other of pads) other.link.classList.toggle("hot", other === pad);
-    tip.hidden = !pad;
-    if (!pad) return;
-    tip.replaceChildren(make("strong", { textContent: pad.robot.cost }), pad.robot.name, make("br"), pad.robot.about);
-    const half = tip.offsetWidth / 2;
-    tip.style.left = `${Math.min(Math.max(pad.x, half), plot.clientWidth - half)}px`;
-    tip.style.top = `${pad.y}px`;
-  };
-
-  const draw = () => {
-    const width = plot.clientWidth;
-    const radius = width > 700 ? 9 : 6.5;
-    const place = (usd) => THUMB / 2 + ((Math.log10(usd) - LOWEST) / (HIGHEST - LOWEST)) * (width - THUMB);
-    const ends = []; // the last pad of each row
-    pads = robots.map((robot) => {
-      const x = place(robot.usd);
-      let row = ends.findIndex((end) => x - end >= 2 * radius + 4);
-      if (row < 0) row = ends.length;
-      ends[row] = x;
-      return { robot, x, row };
-    });
-    const base = ends.length * (2 * radius + 4) + 20;
-    const ticks = width > 700 ? [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000] : [50, 200, 1000, 5000, 20000];
-    const picture = svg("svg", { height: base + 46, role: "group", "aria-label": `${robots.length} robots by what they cost to build` });
-    picture.append(svg("line", { class: "axis", x1: THUMB / 2, x2: width - THUMB / 2, y1: base, y2: base }));
-    for (const tick of ticks) {
-      const text = svg("text", { x: place(tick), y: base + 40, "text-anchor": "middle" });
-      text.textContent = dollars(tick);
-      picture.append(text);
-    }
-    limit = svg("line", { class: "limit", y1: 0, y2: base });
-    picture.append(limit);
-    for (const pad of pads) {
-      pad.y = base - radius - 18 - pad.row * (2 * radius + 4);
-      pad.link = svg("a", { href: root + pad.robot.url, tabindex: "-1", "aria-label": `${pad.robot.name}, ${pad.robot.cost}` });
-      pad.link.append(svg("circle", { cx: pad.x, cy: pad.y, r: radius }));
-      pad.link.addEventListener("focus", () => point(pad));
-      pad.link.addEventListener("blur", () => point(null));
-      picture.append(pad.link);
-    }
-    pads[0].link.setAttribute("tabindex", "0");
-    const nearest = (event) => {
-      const frame = picture.getBoundingClientRect();
-      const far = (pad) => Math.hypot(pad.x - (event.clientX - frame.left), pad.y - (event.clientY - frame.top));
-      const pad = pads.reduce((a, b) => (far(a) < far(b) ? a : b));
-      return far(pad) < 26 ? pad : null;
-    };
-    picture.addEventListener("pointermove", (event) => {
-      const pad = nearest(event);
-      point(pad);
-      picture.style.cursor = pad ? "pointer" : "";
-    });
-    picture.addEventListener("pointerleave", () => point(null));
-    picture.addEventListener("click", (event) => {
-      const pad = nearest(event);
-      if (pad && !event.target.closest("a")) location.href = root + pad.robot.url;
-    });
-    picture.addEventListener("keydown", (event) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const now = pads.findIndex((pad) => pad.link === document.activeElement);
-      const next = pads[(now + step + pads.length) % pads.length];
-      pads[now]?.link.setAttribute("tabindex", "-1");
-      next.link.setAttribute("tabindex", "0");
-      next.link.focus();
-    });
-    plot.replaceChildren(picture, tip);
-    spend();
-  };
-
-  const spend = () => {
-    const budget = round(10 ** slider.value);
-    const within = pads.filter((pad) => pad.robot.usd <= budget);
-    for (const pad of pads) pad.link.classList.toggle("in", pad.robot.usd <= budget);
-    const x = THUMB / 2 + ((slider.value - LOWEST) / (HIGHEST - LOWEST)) * (plot.clientWidth - THUMB);
-    limit.setAttribute("x1", x);
-    limit.setAttribute("x2", x);
-    document.querySelector("#budget").textContent = dollars(budget);
-    slider.setAttribute("aria-valuetext", dollars(budget));
-    const count = within.length === 1 ? "1 robot" : `${within.length} robots`;
-    document.querySelector(".count").textContent = within.length ? `${count} in the wiki can be built for this. ${within.length > 6 ? "The six closest to your budget:" : ""}` : "No robot in the wiki can be built for so little yet.";
-    document.querySelector(".picks").replaceChildren(
-      ...within.slice(-6).reverse().map(({ robot }) =>
-        make("li", {}, make("a", { href: root + robot.url, textContent: robot.name }), make("span", { textContent: [robot.cost, robot.about].filter(Boolean).join(", ") })),
-      ),
-    );
-    const all = document.querySelector(".board .all");
-    all.href = `${root}wiki/robots/index.html?` + new URLSearchParams({ max: budget, build: 1 });
-    all.textContent = within.length > 6 ? `All ${count} in one table` : "The table of all robots";
-  };
-
-  slider.addEventListener("input", spend);
-  let last = plot.clientWidth;
-  new ResizeObserver(() => {
-    if (plot.clientWidth === last) return;
-    last = plot.clientWidth;
-    draw();
-  }).observe(plot);
-  draw();
-}
 
 // ---- from a card to its page, and back ----
 
@@ -588,7 +461,4 @@ contents();
 copyButtons();
 sideways();
 growBars();
-if (!document.querySelector(".board")) {
-  for (const table of document.querySelectorAll(".wide table")) if (table.rows.length > 6) sortable(table); // the lists
-}
-board();
+for (const table of document.querySelectorAll(".wide table")) if (table.rows.length > 6) sortable(table); // the lists

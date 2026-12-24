@@ -1,16 +1,35 @@
-<section class="board" aria-labelledby="ask">
-<div class="inside">
-<h1 id="ask">What can you build for <output id="budget" for="money">$$1,000</output>?</h1>
-<p class="about">The open wiki for building robots with AI. It covers $robots robots: what each one costs, how it works and what to copy from it, with a source behind every number.</p>
-<div class="scale">
-<div class="plot"></div>
-<input id="money" type="range" min="1.602" max="4.602" step="0.002" value="3" aria-label="Your budget in US dollars">
-</div>
-<noscript><style>.scale { display: none; }</style></noscript>
-<p class="count" aria-live="polite">$within robots in the wiki can be built for this. The six closest to your budget:</p>
-<ul class="picks">$picks</ul>
-<p><a class="all" href="wiki/robots/index.html?max=1000&amp;build=1">All $within robots in one table</a></p>
-</div>
-<script type="application/json">$board</script>
+<section class="stage" aria-labelledby="ask">
+<div class="ask"><h1 id="ask">What robot can <span class="keep">you get for <span class="keep-too"><b>$$$budget</b>?</span></span></h1>
+<p>$summary</p></div>
+<div class="floor"><div class="room" style="--at:$at">
+<div class="metres" aria-hidden="true"><i style="--m:1.5"><span>1.5 m</span></i><i style="--m:1"><span>1 m</span></i><i style="--m:.5"><span>0.5 m</span></i></div>
+<div class="edge"></div>
+<ul class="row" aria-label="Robots by price, the cheapest first">
+$row
+</ul>
+</div></div>
+<input class="money" type="range" min="0" max="10000" value="0" autocomplete="off" aria-label="Your budget in US dollars">
+<p class="within"><span>$within of the $priced robots with a public price cost this or less.</span> <a href="wiki/robots/index.html?max=$max">See them all</a></p>
+<script type="application/json">$data</script>
 </section>
-<div class="read wide"><div class="text">$readme</div></div>
+<section class="kinds"><h2>Or start from the kind of robot</h2>
+<ul>
+$kinds
+</ul></section>
+<section class="shelf"><h2>Then find the parts, the tools and the steps</h2>
+<ul>
+$sections
+</ul></section>
+<section class="proof"><div><h2>Every number says how sure it is</h2>
+<p>A price, a torque or a weight is worth nothing without its source. So each page names its sources and the day it was checked, and carries one of three marks.</p></div>
+<ul>
+$sure
+</ul></section>
+<section class="agent" id="use-it"><div><h2>Your AI agent can read it too</h2>
+<p>Install the wiki as a plugin, then ask as you would ask a colleague.</p>
+<ul>$questions</ul>
+<p><a href="about.html">About the wiki and how to use it</a></p></div>
+<div class="shell">
+$install
+</div></section>
+<script src="home.js?$script" defer></script>

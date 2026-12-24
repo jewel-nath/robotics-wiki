@@ -1,0 +1,15 @@
+# The 8 to 14 robots that stand on the floor of the front page: the name of the page, and a short label where the robot's own name is long.
+# Each needs a price on its page and a picture in pictures/line-up/, or it stays out. The builder sorts them by price.
+
+robots:
+  openbot:
+  robonine-parallel-gripper: Robonine gripper
+  stack-chan:
+  so-101:
+  crazyflie: Crazyflie 2.x
+  so-arm-102:
+  lekiwi:
+  xlerobot:
+  turtlebot3:
+  mabel:
+  unitree-g1:

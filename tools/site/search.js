@@ -2,6 +2,7 @@
 // with search.json when it does so for the first time. search_test.py runs prepare() and find() without a browser.
 
 const SHOWN = 9;
+const CARD = 0.7; // a card in a list, such as a tool of the AI toolbox, counts less than a page of its own
 
 // ---- what fits ----
 
@@ -58,7 +59,7 @@ export function find({ entries, related }, question) {
   const found = entries.map(({ page, ends }, at) => ({
     page,
     hits: each.filter((list) => list[at]).length,
-    sum: each.reduce((sum, list, word) => sum + weights[word] * list[at], words.length > 1 && ends.includes(joined) ? 30 : 0),
+    sum: (page.url.includes("#") ? CARD : 1) * each.reduce((sum, list, word) => sum + weights[word] * list[at], words.length > 1 && ends.includes(joined) ? 30 : 0),
   }));
   const most = Math.max(1, ...found.map(({ hits }) => hits));
   return found

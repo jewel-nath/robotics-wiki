@@ -122,6 +122,8 @@ function listing({ things, start, group, fits, orders, noun, old = () => ({}), m
     const seen = (place) => place.width && place.bottom > 0 && place.top < innerHeight;
     const before = new Map(things.map(({ card }) => [card, card.getBoundingClientRect()]));
     draw();
+    // a click during the last move: end that one, or the new places are measured on cards that are still under way
+    for (const card of before.keys()) for (const animation of card.getAnimations()) animation.cancel();
     for (const [card, from] of before) {
       const to = card.getBoundingClientRect();
       const [x, y] = [from.left - to.left, from.top - to.top];

@@ -286,11 +286,16 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | The rule before use stands in `AGENTS.md`, the lookup skill and the skills that drive an MCP server, a skill set or an AI app. The robot model script that `sim-mujoco` names has it beside its link |
 | 2026-12-24 | The kind that step 4 had called ai-app is `app`, and `plugin` is new. Both are due after 7 days. `plugin` is for what its maker gives out as plugins for one agent (Google DeepMind's, OpenAI's). OpenHarness was a `skill` because only its FreeCAD skill was used; it is an app |
 | 2026-12-24 | Every live registry entry of the kinds `skill`, `mcp`, `plugin` and `app` has a `toolbox` block, and the lint asks for it. Rejected and retired ones stay out of the page |
-| 2026-12-24 | `price` has three words: `free`, `free-paid-parts` and `paid`. It is that of the tool alone, without the AI agent |
+| 2026-12-24 | `price` had three words at first: `free`, `free-paid-parts` and `paid`. It is that of the tool alone, without the AI agent |
 | 2026-12-24 | `proof` in the toolbox is about what was tried here: more than `claimed` needs a skill in `used_in` that says what was run. For Google DeepMind's plugins it is `claimed`, because only two of their scripts were run |
 | 2026-12-24 | A `toolbox` block may have a `name`, because an id such as `robotics-antigravity-plugin` tells a reader little. `works_with` holds plain names and is not checked against a list |
 | 2026-12-24 | A tool with several jobs stands in the table of each. On the website it has one card, which each of its jobs shows |
 | 2026-12-24 | The picture of a program is 960 x 600 and shown whole, with see-through edges. The credit names the licence of the repository it is from, and `NOTICE` lists them |
+| 2026-12-24 | A service that places, routes or reviews with AI, and an AI feature with a name of its own in a CAD program, is an `app` in the toolbox. Plain programs, board languages without an agent and research papers stay out |
+| 2026-12-24 | `license` of a closed tool is `proprietary`, and `none` when an open repository has no licence. A closed tool's page is its `url`, so the script names it as not checked, and a person opens it |
+| 2026-12-24 | A tool that lives inside a larger repository (ESP-IDF, Isaac Sim, Isaac Lab) has that repository as its `url`, so the script sees new releases and licences |
+| 2026-12-24 | A maker's own server comes before a volunteer's for the same thing: Saleae's, Keysight's and Espressif's took the place of three from Appendix B |
+| 2026-12-24 | No price on the maker's pages and no fee named in its guide: `not-stated`, a fourth word for `price`, because unknown is not free (Keysight, Nordic) |
 
 ## Appendix A: robots whose type changes
 
@@ -343,6 +348,10 @@ already: ros-mcp-server and isaac-sim-mcp on the simulation page, the server ins
 [saleae-logic2-mcp](https://github.com/hsoffar/saleae-logic2-mcp) (2026-03-09), [scope-mcp](https://github.com/Netlist-Studio/scope-mcp)
 (2026-02-23), [robot_MCP](https://github.com/IliaLarchenko/robot_MCP) for the SO-101 (2025-08-12). **Without a licence:**
 [esp-mcp](https://github.com/horw/esp-mcp) and [arduino-mcp](https://github.com/niradler/arduino-mcp), both quiet for a year.
+
+**What became of it** (2026-12-24, each read at its source): all of the table is in the toolbox. Of those below it, only unitree-go2-mcp-server is,
+marked as quiet. Left out: saleae-logic2-mcp and scope-mcp, because Saleae and Keysight now have servers of their own; robot_MCP, because LeRobot
+changed since its last update; esp-mcp and arduino-mcp, because they have no licence and others do the same.
 
 ## Appendix C: the bench tools
 

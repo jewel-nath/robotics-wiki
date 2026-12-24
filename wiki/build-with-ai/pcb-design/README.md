@@ -112,9 +112,9 @@ MCP servers, skill sets, plugins and AI apps for this job, with price, licence, 
 
 | Tool | Price | Your files |
 |---|---|---|
-| [Flux](https://www.flux.ai/pricing) | paid after a 7-day trial; you need a plan to edit private projects, export or use the AI | imports KiCad; no way back to KiCad was found |
-| [HeyPCB](https://heypcb.ai/pricing) | free plan, then $18, $54 or $180 a month | imports KiCad, Altium, EAGLE and EasyEDA. Its [local checks](https://github.com/HeyPCB/heypcb-mcp) are open (MIT) and need no account |
-| [Cuprio](https://cuprio.dev/) | beta; first board free with your own AI | imports KiCad, Altium and EAGLE; exports a KiCad project |
+| [Flux](https://www.flux.ai/pricing) | from $100 a month after a 7-day trial (2026-12-24); you need a plan to edit private projects, export or use the AI | imports KiCad; no way back to KiCad was found |
+| [HeyPCB](https://heypcb.ai/pricing) | free plan, then $18, $54 or $180 a month when you pay by the year (2026-12-24) | imports KiCad, Altium, EAGLE and EasyEDA. Its [local checks](https://github.com/HeyPCB/heypcb-mcp) are open (MIT) and need no account |
+| [Cuprio](https://cuprio.dev/) | first board free with your own AI, one more $12; from $19 a board with Cuprio's AI (2026-12-24) | imports KiCad, Altium and EAGLE; exports a KiCad project |
 
 Ask before you upload: who owns the design, is it used for training, and what comes back.
 
@@ -122,7 +122,7 @@ Ask before you upload: who owns the design, is it used for training, and what co
 
 | Tool | Price | What it does |
 |---|---|---|
-| [Quilter](https://www.quilter.ai/pricing) | free for personal, academic and small-team use; else by the number of open pins | places and routes. Takes and returns KiCad, Altium, Allegro and Xpedition files, and routes around what you have drawn |
+| [Quilter](https://www.quilter.ai/pricing) | free for personal, academic and small-team use, but then [your boards help to train its engine](https://www.quilter.ai/free-ai-pcb-design) (2026-12-24); else by the number of open pins | places and routes. Takes and returns KiCad, Altium, Allegro and Xpedition files, and routes around what you have drawn |
 | [DeepPCB](https://deeppcb.com/pricing) | 30 minutes free, then $30 an hour | routes a board that is already placed; has a KiCad plugin |
 | [Freerouting](https://github.com/freerouting/freerouting) 2.6.0 | free, GPL-3.0 | a classic autorouter without AI, used in three of the tests below. It does not plan power [18] |
 

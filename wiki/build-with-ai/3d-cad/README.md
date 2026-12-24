@@ -103,13 +103,13 @@ MCP servers, skill sets, plugins and AI apps for this job, with price, licence, 
 | [Fusion MCP servers](https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm) | Autodesk Fusion | from Autodesk: one drives the open program, one reads project data, and [a third](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionComputeMcp/files/ADSKMCP_FusionComputeMcp_autodesk_fusion_compute_mcp_html.html) runs Fusion in Autodesk's cloud |
 | [FeatureScript MCP](https://www.onshape.com/en/features/featurescript-mcp) | Onshape | from Onshape's early-access programme: the AI writes custom features as code, with Claude, ChatGPT or Gemini [14] |
 | [SolidCraft](https://github.com/tangency-labs/solidcraft) 0.70 | itself | an open CAD program with an agent link built in, MIT or Apache-2.0. Only begun in October 2026, with new versions every few days |
-| [Adam](https://adam.new/) | Fusion, Inventor, Onshape, SolidWorks and others | a commercial agent that works in the program you have; only its maker's claims were found |
+| [Adam](https://adam.new/) | Fusion, Inventor, Onshape, SolidWorks and others | a commercial agent that works in the program you have, with an MCP server for your own agent; a small free plan, then [$40 or $200 a month](https://adam.new/pricing) (2026-12-24). Only its maker's claims were found |
 
 ### 3. Text-to-CAD services
 
 | Tool | Price | What you get |
 |---|---|---|
-| [Zoo Design Studio](https://zoo.dev/pricing) with its agent Zookeeper | free with a monthly allowance; the first paid plan was $20 a month at its launch [16] | an editable model, written in Zoo's own open language; reads and writes STEP |
+| [Zoo Design Studio](https://zoo.dev/pricing) with its agent Zookeeper [16] | free with 20 minutes of the agent a month, but then Zoo may train on your data; from $20 a month you can refuse (2026-12-24) | an editable model, written in Zoo's own open language; reads and writes STEP |
 | [Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds) | in Claude's Pro, Max and Ultra plans; beta | parts, a physics scene, an early stress estimate, print files and steps. STEP comes without its feature history [17] |
 
 ### 4. Built into a big CAD program
@@ -204,7 +204,7 @@ The wiki's skills cover these steps: [FreeCAD by script](../../../skills/cad-fre
 | Tool | Why |
 |---|---|
 | Other FreeCAD servers | compared in the [set-up guide](../../../mcp/freecad.md#others-looked-at) |
-| CADAM | an open text-to-CAD app from Adam's makers (GPL-3.0); not read yet |
+| [CADAM](https://github.com/Adam-CAD/CADAM) | an open text-to-CAD page from Adam's makers (GPL-3.0). It writes OpenSCAD and gives meshes and DXF, no STEP. Read on 2026-12-24, not tried |
 | Leo AI, Backflip | named in other lists; not read |
 
 For the AI companies' own plugins for hardware work, see

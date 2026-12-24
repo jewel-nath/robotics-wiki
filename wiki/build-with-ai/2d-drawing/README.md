@@ -111,8 +111,8 @@ published other AutoCAD servers; none was tried here.
 | [Mermaid](https://github.com/mermaid-js/mermaid) | MIT | flow, sequence and state diagrams inside Markdown |
 | [D2](https://github.com/terrastruct/d2) | MPL-2.0 | larger block diagrams from text |
 | [WireViz](https://github.com/wireviz/WireViz) 0.4 | GPL-3.0 | cables and harnesses from a short text file |
-| [draw.io's server and plugin](https://www.drawio.com/docs/manual/generate/drawio-mcp-server/) | see its page | made by draw.io: diagrams inside Claude or ChatGPT, or `.drawio` files from Claude Code and Codex. The hosted one needs no account and says it stores nothing [5] |
-| Excalidraw servers | several, by volunteers | hand-drawn looks; not compared here |
+| [draw.io's server and plugin](https://www.drawio.com/docs/manual/generate/drawio-mcp-server/) | [AGPL-3.0](https://github.com/jgraph/drawio-mcp) | made by draw.io: diagrams inside Claude or ChatGPT, or `.drawio` files from Claude Code and Codex. The hosted one needs no account and says it stores nothing [5] |
+| Excalidraw servers | several | hand-drawn looks. [Excalidraw's own](https://github.com/excalidraw/excalidraw-mcp) has no licence file and no change since March 2026; [mcp_excalidraw](https://github.com/yctimlin/mcp_excalidraw), by a volunteer (MIT), is kept up (2026-12-24). Not compared here |
 
 ## What tests show
 

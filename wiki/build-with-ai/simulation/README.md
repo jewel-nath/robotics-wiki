@@ -65,7 +65,7 @@ More on the choice of a robot simulator: [Choose a robot simulator](../../guides
 The numbers are those of the ways above. Versions are the newest found on 2026-12-23.
 
 MCP servers, skill sets, plugins and AI apps for this job, with price, licence, proof and the date of the last check, are in the
-[AI toolbox](../ai-toolbox/README.md#simulation).
+[AI toolbox](../ai-toolbox/README.md#simulation), and those that [move a real robot](../ai-toolbox/README.md#driving-real-robots) or [train one](../ai-toolbox/README.md#robot-learning) there too.
 
 ### 1. For an agent that writes scripts
 
@@ -81,8 +81,8 @@ MCP servers, skill sets, plugins and AI apps for this job, with price, licence, 
 | Tool | Simulator | Know before you start |
 |---|---|---|
 | [ROS-MCP-Server](https://github.com/robotmcp/ros-mcp-server) 3.1 | anything that speaks ROS, Gazebo among them | Apache-2.0. It reads and drives a **real** robot in the same way, so check which one is connected [13] |
-| [NVIDIA's Isaac Sim server](https://docs.isaacsim.omniverse.nvidia.com/6.3.0/development_tools/isaac_sim_mcp.html) | Isaac Sim | made by NVIDIA. It helps the agent find the right documents and examples; it does not drive the simulator [12] |
-| [isaac-sim-mcp](https://github.com/omni-mcp/isaac-sim-mcp) 0.3 | Isaac Sim | by volunteers; this one does drive it |
+| [NVIDIA's Isaac Sim server](https://docs.isaacsim.omniverse.nvidia.com/6.3.0/development_tools/isaac_sim_mcp.html) | Isaac Sim | made by NVIDIA. It helps the agent find the right documents and examples; it does not drive the simulator [12]. You build it with Docker, and it needs [an NVIDIA key](https://github.com/NVIDIA-Omniverse/kit-usd-agents/blob/main/source/mcp/isaacsim_mcp/README.md) (2026-12-24) |
+| [isaac-sim-mcp](https://github.com/omni-mcp/isaac-sim-mcp) 0.3 | Isaac Sim | MIT, by volunteers; this one does drive it. Its README is written for Isaac Sim 4.2, and 6.3 is the newest (2026-12-24) |
 | [Wokwi's server](https://docs.wokwi.com/wokwi-ci/mcp-support) | Wokwi | made by Wokwi, "experimental"; needs a token from its site [14] |
 | SPICE servers | ngspice, LTspice | several, by single authors; none was tried here |
 

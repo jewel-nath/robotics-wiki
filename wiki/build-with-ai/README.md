@@ -14,7 +14,8 @@ really shown, which is better for whom, the steps to follow, and the faults to l
 
 **The tools for these jobs** and for others, such as ROS 2, robot learning and films, are in one list: the [AI toolbox](ai-toolbox/README.md).
 
-**Next:** firmware. Until that page is written, start with [Choose an MCU and firmware stack](../guides/choose-an-mcu-and-firmware-stack.md).
+**Next:** firmware. Until that page is written, start with [Choose an MCU and firmware stack](../guides/choose-an-mcu-and-firmware-stack.md)
+and the [tools for firmware and debugging](ai-toolbox/README.md#firmware-and-debugging).
 For the AI companies' own plugins for hardware, see [Choose AI tools for robot hardware](../guides/choose-ai-tools-for-robot-hardware.md).
 
 ## How to read a page

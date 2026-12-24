@@ -174,6 +174,7 @@ toolbox_prices:  # `price` there: of the tool alone. The AI agent that uses it m
   free: {name: Free, about: "nothing in it costs money"}
   free-paid-parts: {name: Free with paid parts, about: "the tool is free, but some of its functions use a service or a plan that can cost money"}
   paid: {name: Paid, about: "of no use without paying"}
+  not-stated: {name: Price not stated, about: "its maker names no price on the pages that were read"}
 
 proofs:  # `proof` there, and the words of the pages in wiki/build-with-ai/: how far a result was proved, the strongest first
   measured: {name: Measured, about: "somebody built it and measured it"}

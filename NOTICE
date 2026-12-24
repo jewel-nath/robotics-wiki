@@ -100,17 +100,28 @@ The pictures of programs come from the programs' own repositories, cut or
 made smaller. Their entries there name the owner and the source. These are
 the licences of those repositories; a logo stays its owner's mark.
 
-- AGPL-3.0: programs/copperpour
-- Apache-2.0: programs/cli-anything, programs/hyperframes,
+- AGPL-3.0: programs/copperpour, programs/kicad-mcp-pro, programs/kiln
+- Apache-2.0: programs/bagel, programs/cli-anything, programs/dimos,
+  programs/eda-agent, programs/hyperframes, programs/isaac-sim-skills,
   programs/openai-community-plugins, programs/openpe, programs/pcbl,
-  programs/robotics-agent-skills, programs/robotics-antigravity-plugin
+  programs/robotics-agent-skills, programs/robotics-antigravity-plugin,
+  programs/ros-mcp-server, programs/ros2-agent-kit,
+  programs/ros2-engineering-skills, programs/solidcraft,
+  programs/unitree-go2-mcp-server
+- BSD-3-Clause: programs/isaac-lab-skills
+- GPL-3.0: programs/cadam, programs/mcp-for-blender
 - MIT: programs/agent-screenplay, programs/architecture-diagram,
-  programs/awesome-copilot, programs/diagram-design, programs/earshot,
-  programs/explainroo, programs/freecad-mcp, programs/huashu-motion,
-  programs/kicad-happy, programs/kicad-pcb-workflow,
-  programs/make-blender-education-video-skill, programs/makemyclip-editor,
-  programs/manim-skill, programs/openharness, programs/text-to-cad,
+  programs/awesome-copilot, programs/backplane, programs/benchtop-mcp,
+  programs/diagram-design, programs/earshot, programs/easyeda-agent,
+  programs/embedded-debugger-mcp, programs/explainroo, programs/freecad-mcp,
+  programs/heypcb-mcp, programs/huashu-motion, programs/jlink-mcp,
+  programs/kicad-happy, programs/kicad-mcp-server,
+  programs/kicad-pcb-workflow, programs/make-blender-education-video-skill,
+  programs/makemyclip-editor, programs/manim-skill, programs/openharness,
+  programs/platformio-mcp, programs/rigol-mcp, programs/robium,
+  programs/sheetsdata-mcp, programs/siglent-sds-mcp, programs/text-to-cad,
   programs/video-use
+- MPL-2.0: programs/ros2-mcp
 
 Every outside source is recorded in sources/registry.yaml, and every picture
 in pictures/credits.yaml. This file is generated from both by

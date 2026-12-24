@@ -188,16 +188,83 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [hyperframes](https://github.com/heygen-com/hyperframes) | app | video | installed | Apache-2.0 | — | 2026-12-24 | Trial as the renderer for video-cad-exploded. |
 | [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | — | 2026-12-24 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
 
-### Watching (14)
+### Watching (82)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
+| [adam](https://adam.new/) | app | cad | referenced | proprietary | — | 2026-12-24 | Keeps your files and task history on its servers, and says that it does not train on them. |
+| [autocad-mcp](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-AutoCADCivil3DMcp/files/ADSKMCP_AutoCADCivil3DMcp_autodesk_autocad_civil_3d_mcp_html.html) | mcp | cad | referenced | proprietary | — | 2026-12-24 | Works only inside Autodesk Assistant, not with another agent. |
+| [build123d-mcp](https://github.com/pzfreo/build123d-mcp) | mcp | cad | referenced | Apache-2.0 | — | 2026-12-24 | Runs the agent's Python on your computer. |
+| [cadam](https://github.com/Adam-CAD/CADAM) | app | cad | referenced | GPL-3.0 | — | 2026-12-24 | By the makers of Adam. |
+| [claude-3d-builds](https://claude.com/resources/articles/claude-3d-builds) | app | cad | referenced | proprietary | — | 2026-12-24 | In beta since 2026-12-21, part of Claude's Pro, Max and Ultra plans. |
+| [fusion-mcp](https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm) | mcp | cad | referenced | proprietary | — | 2026-12-24 | The cloud servers need an Autodesk account and see your project data; the one that runs Fusion in the cloud needs a Fusion licence and is a… |
+| [kiln](https://github.com/codeofaxel/Kiln) | mcp | cad | referenced | AGPL-3.0 | — | 2026-12-24 | It starts a real, hot printer. |
+| [mcp-3d-printer-server](https://github.com/DMontgomery40/mcp-3D-printer-server) | mcp | cad | referenced | GPL-2.0 | — | 2026-12-24 | It starts a real, hot printer: look at the bed first, and do not leave it alone. |
+| [meshy](https://www.meshy.ai/) | app | cad | referenced | proprietary | — | 2026-12-24 | Your pictures go to its servers. |
+| [onshape-featurescript-mcp](https://www.onshape.com/en/features/featurescript-mcp) | mcp | cad | referenced | proprietary | — | 2026-12-24 | From Onshape Labs, an early-access programme. |
 | [openai-community-plugins](https://github.com/openai/community-plugins) | plugin | cad | referenced | Apache-2.0 | — | 2026-12-24 | Codex plugins; of use here are Physical Engineering (a preview, tested on macOS), PCBA Engineering, Autodesk Fusion and Siemens NX. |
+| [solidcraft](https://github.com/tangency-labs/solidcraft) | app | cad | referenced | Apache-2.0 | — | 2026-12-24 | MIT or Apache-2.0, at your choice; the name and the logo have a licence of their own. |
+| [solidworks-ai-companions](https://www.solidworks.com/product/solidworks-design/ai-virtual-companions) | app | cad | referenced | proprietary | — | 2026-12-24 | Comes with a SolidWorks Design subscription; its use is counted in tokens, and more can be bought. |
+| [tripo](https://www.tripo3d.ai/) | app | cad | referenced | proprietary | — | 2026-12-24 | Your pictures go to its servers. |
+| [zoo-zookeeper](https://zoo.dev/zookeeper) | app | cad | referenced | proprietary | — | 2026-12-24 | On the free plan Zoo may train on your data, with no way to refuse; from $20 a month you can switch that off. |
+| [dimos](https://github.com/dimensionalOS/dimos) | app | control | referenced | Apache-2.0 | — | 2026-12-24 | It moves real robots; begin with its recorded or simulated run. |
+| [mavlinkmcp](https://github.com/ion-g-ion/MAVLinkMCP) | mcp | control | referenced | MIT | — | 2026-12-24 | It can start a real drone. |
+| [reachy-mini-mcp](https://github.com/jackccrawford/reachy-mini-mcp) | mcp | control | referenced | MIT | — | 2026-12-24 | What the robot hears goes to Deepgram, a service that needs a key; its voice comes from there or from xAI. |
+| [stackchan-mcp](https://github.com/kisaragi-mochi/stackchan-mcp) | mcp | control | referenced | MIT | — | 2026-12-24 | You replace the robot's factory firmware with its own. |
+| [unitree-go2-mcp-server](https://github.com/lpigeon/unitree-go2-mcp-server) | mcp | control | referenced | Apache-2.0 | — | 2026-12-24 | QUIET: no change since 2026-06-10. |
 | [architecture-diagram](https://github.com/konraddzbik/architecture-diagram-skill) | skill | docs | referenced | MIT | — | 2026-12-24 | An agent skill for pages that show a data flow step by step. |
 | [diagram-design](https://github.com/cathrynlavery/diagram-design) | skill | docs | referenced | MIT | 2.6.153 | 2026-12-24 | An agent skill for static figures with geometry and accessibility checks. |
+| [drawio-mcp](https://github.com/jgraph/drawio-mcp) | mcp | docs | referenced | AGPL-3.0 | — | 2026-12-24 | With the hosted server the diagram goes to mcp.draw.io, which needs no account and says it stores nothing. |
+| [mcp-excalidraw](https://github.com/yctimlin/mcp_excalidraw) | mcp | docs | referenced | MIT | — | 2026-12-24 | By a volunteer. |
+| [arduino-mcp-server](https://github.com/hardware-mcp/arduino-mcp-server) | mcp | firmware | referenced | MIT | — | 2026-12-24 | By volunteers, not by Arduino. |
+| [embedded-ai-harness](https://github.com/SensorsIot/Embedded-AI-Harness) | skill | firmware | referenced | MIT | — | 2026-12-24 | The agent flashes and tests real boards by itself, through a test bench that you build from a Raspberry Pi. |
+| [embedded-debugger-mcp](https://github.com/Adancurusul/embedded-debugger-mcp) | mcp | firmware | referenced | MIT | — | 2026-12-24 | A stopped chip no longer controls its motors, so cut the motor power first. |
+| [esp-idf-mcp](https://github.com/espressif/esp-idf) | mcp | firmware | referenced | Apache-2.0 | — | 2026-12-24 | Part of ESP-IDF since version 6.0; switch on the feature `mcp` when you install it. |
+| [espressif-docs-mcp](https://mcp.espressif.com/) | mcp | firmware | referenced | proprietary | — | 2026-12-24 | Hosted by Espressif, so your questions go there. |
+| [jlink-mcp](https://github.com/Klievan/jlink-mcp) | mcp | firmware | referenced | MIT | — | 2026-12-24 | Needs SEGGER's own software and an ARM Cortex-M chip. |
+| [keysight-mcp](https://helpfiles.keysight.com/kmsic/English/keysight_mcp_for_instrument_control/Content/overview.html) | mcp | firmware | referenced | proprietary | — | 2026-12-24 | For Windows and Linux; on Linux only over the network. |
+| [nordic-mcp](https://docs.nordicsemi.com/r/bundle/nordic-mcp/page/index.html) | mcp | firmware | referenced | proprietary | — | 2026-12-24 | Hosted by Nordic, so your questions go there. |
+| [platformio-mcp](https://github.com/jl-codes/platformio-mcp) | mcp | firmware | referenced | MIT | — | 2026-12-24 | It writes to real boards; risky steps wait for a person's approval. |
+| [rigol-mcp](https://github.com/erebusnz/rigol-mcp) | mcp | firmware | referenced | MIT | — | 2026-12-24 | By a volunteer, not by Rigol. |
+| [saleae-mcp](https://docs.saleae.com/mcp/guides/getting-started) | mcp | firmware | referenced | proprietary | — | 2026-12-24 | Its maker calls it experimental. |
+| [serial-mcp](https://github.com/qarnet/serial-mcp) | mcp | firmware | referenced | MIT | — | 2026-12-24 | It can write to any serial port, so a motor controller there obeys it too; its list of allowed ports limits that. |
+| [siglent-sds-mcp](https://github.com/MagnusJohansson/siglent-sds-mcp) | mcp | firmware | referenced | MIT | — | 2026-12-24 | By a volunteer. |
+| [sigrok-mcp-server](https://github.com/KenosInc/sigrok-mcp-server) | mcp | firmware | referenced | MIT | — | 2026-12-24 | The last change of its main branch is from 2026-05-20. |
+| [stm32-mcp](https://github.com/shieldyguy/stm32-mcp) | mcp | firmware | referenced | MIT | — | 2026-12-24 | For macOS and Linux. |
+| [wokwi-mcp](https://github.com/wokwi/wokwi-cli) | mcp | firmware | referenced | MIT | — | 2026-12-24 | Its maker calls it experimental. |
+| [isaac-lab-skills](https://github.com/isaac-sim/IsaacLab) | skill | learning | referenced | BSD-3-Clause | — | 2026-12-24 | In the folder skills/ of Isaac Lab; its documents say not to copy them elsewhere. |
+| [lerobot-mcp](https://github.com/noah-wardlow/lerobot-mcp) | mcp | learning | referenced | Apache-2.0 | — | 2026-12-24 | A small project by one person, checked by its maker with LeRobot 0.6.1; LeRobot is at 0.7.1. |
+| [nvidia-skills](https://github.com/NVIDIA/skills) | skill | learning | referenced | Apache-2.0 | — | 2026-12-24 | Most of it is not about robots, so install single skills by name. |
+| [nav2-mcp-server](https://github.com/ajtudela/nav2_mcp_server) | mcp | nav | referenced | Apache-2.0 | — | 2026-12-24 | QUIET: no change since 2026-05-22, and no release. |
+| [backplane](https://github.com/BackplaneWorks/Backplane) | app | pcb | referenced | MIT | — | 2026-12-24 | Brings its own build of KiCad, and saves a format that stable KiCad 10 cannot open. |
+| [cuprio](https://cuprio.dev/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Your design is on its servers. |
+| [deeppcb](https://deeppcb.com/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Your board goes to its servers. |
+| [drcy](https://allspice.io/drcy) | app | pcb | referenced | proprietary | — | 2026-12-24 | Part of AllSpice, a hosted service for hardware teams; prices only on request. |
+| [easyeda-agent](https://github.com/zhoushoujianwork/easyeda-agent) | skill | pcb | referenced | MIT | — | 2026-12-24 | Its documents are in Chinese, with an English README. |
+| [easyeda-api-skill](https://github.com/easyeda/easyeda-api-skill) | skill | pcb | referenced | none | — | 2026-12-24 | No licence found in its repository or its package file, so nothing of it may be copied. |
+| [eda-agent](https://github.com/salitronic/eda-agent) | mcp | pcb | referenced | Apache-2.0 | — | 2026-12-24 | Its maker calls it experimental: some of its about 650 tools can crash Altium's script engine, so work on a copy. |
+| [flux](https://www.flux.ai/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Your design is on its servers. |
+| [heypcb-mcp](https://github.com/HeyPCB/heypcb-mcp) | mcp | pcb | referenced | MIT | — | 2026-12-24 | The checks run on your computer without an account. |
+| [jitx](https://www.jitx.com/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Runs on your computer. |
+| [kicad-mcp-pro](https://github.com/oaslananka/kicad-mcp-pro) | mcp | pcb | referenced | AGPL-3.0 | — | 2026-12-24 | Its maker calls its signal, power and heat checks first estimates, no sign-off. |
+| [kicad-mcp-server](https://github.com/mixelpixx/KiCAD-MCP-Server) | mcp | pcb | referenced | MIT | — | 2026-12-24 | It can write from the start. |
 | [kicad-pcb-workflow](https://github.com/hminhphi/kicad-pcb-workflow) | skill | pcb | referenced | MIT | — | 2026-12-24 | Eight agent skills and about 40 scripts for a KiCad board from spec to Gerbers, with 72 recorded mistakes from one two-layer robot controll… |
 | [openpe](https://github.com/Open-Power-Electronics/OpenPE) | app | pcb | referenced | Apache-2.0 | — | 2026-12-24 | Open desktop workbench for power electronics on KiCad 10 files, with an agent, voltage drop, board heat, EMC screening and simulation. |
 | [pcbl](https://github.com/dberget/pcbl) | app | pcb | referenced | Apache-2.0 | — | 2026-12-24 | A small language for circuit boards, made for AI agents, with a checker proved in Rattle. |
+| [quilter](https://www.quilter.ai/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Free for personal and academic use, and for firms with fewer than 10 people and under $50,000 of sales a year. |
+| [sheetsdata-mcp](https://github.com/octoco-ltd/sheetsdata-mcp) | mcp | pcb | referenced | MIT | — | 2026-12-24 | A hosted service; only its connectors are open. |
+| [traceformer](https://traceformer.io/) | app | pcb | referenced | proprietary | — | 2026-12-24 | Your schematic goes to its servers; it says that it does not train on it. |
+| [bagel](https://github.com/Extelligence-ai/bagel) | mcp | ros2 | referenced | Apache-2.0 | — | 2026-12-24 | It reads recordings on your computer and stays out of the robot's control loop. |
+| [robium](https://github.com/robium-ai/robium) | skill | ros2 | referenced | MIT | — | 2026-12-24 | Its setup makes a workspace with git checkouts and connects itself to the agents it finds. |
+| [ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) | mcp | ros2 | referenced | Apache-2.0 | — | 2026-12-24 | It moves a real robot in the same way as a simulated one, so check which one is connected, and keep a hand on the emergency stop. |
+| [ros2-agent-kit](https://github.com/fujitatomoya/ros2-agent-kit) | skill | ros2 | referenced | Apache-2.0 | — | 2026-12-24 | A personal project of a ROS 2 maintainer, not an official one, and one month old when read. |
+| [ros2-engineering-skills](https://github.com/dbwls99706/ros2-engineering-skills) | skill | ros2 | referenced | Apache-2.0 | — | 2026-12-24 | As a Claude Code plugin it adds hooks that run by themselves at each session; read hooks/hooks.json first. |
+| [ros2-mcp](https://github.com/wise-vision/ros2_mcp) | mcp | ros2 | referenced | MPL-2.0 | — | 2026-12-24 | It can move a real robot. |
+| [benchtop-mcp](https://github.com/4kwang17/benchtop-mcp) | mcp | sim | referenced | MIT | — | 2026-12-24 | One week old when read, by one person, without a release. |
+| [isaac-sim-docs-mcp](https://github.com/NVIDIA-Omniverse/kit-usd-agents) | mcp | sim | referenced | Apache-2.0 | — | 2026-12-24 | In the folder source/mcp/isaacsim_mcp. |
+| [isaac-sim-mcp](https://github.com/omni-mcp/isaac-sim-mcp) | mcp | sim | referenced | MIT | — | 2026-12-24 | By volunteers. |
+| [isaac-sim-skills](https://github.com/isaac-sim/IsaacSim) | skill | sim | referenced | Apache-2.0 | — | 2026-12-24 | Comes with Isaac Sim in its folder skills/. |
+| [mujoco-agent](https://github.com/agent-next/mujoco-agent) | mcp | sim | referenced | MIT | — | 2026-12-24 | Once called mujoco-mcp. |
 | [robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin) | plugin | sim | referenced | Apache-2.0 | — | 2026-12-24 | Google DeepMind's five robotics plugins for the Antigravity agent, 28 skills for MuJoCo, robot arms and printed hardware. |
 | [agent-screenplay](https://github.com/gmpetrov/agent-screenplay) | app | video | referenced | MIT | — | 2026-12-24 | Scripted screen recordings from a JSON scenario, with zooms, callouts and captions, so a tutorial can be re-recorded when a ROS 2 distro ch… |
 | [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | skill | video | referenced | MIT | — | 2026-12-24 | Its /breakdown skill is a labelled 3D exploded view (parts lift apart, leader lines to numbered labels) rendered through HyperFrames, a pat… |
@@ -205,6 +272,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [make-blender-education-video-skill](https://github.com/sunxiayi/make-blender-education-video-skill) | skill | video | referenced | MIT | — | 2026-12-24 | Mechanism explainers rendered in Blender, with a claim ledger for facts and one approved frame before the full render. |
 | [makemyclip-editor](https://github.com/MakeMyClip/editor) | app | video | referenced | MIT | — | 2026-12-24 | Local footage clean-up (silences, retakes, transcript cuts, captions, loudness) with FCPXML export for the free DaVinci Resolve; no telemet… |
 | [manim-skill](https://github.com/awesome-skills/manim-skill) | skill | video | referenced | MIT | — | 2026-12-24 | The lead for kinematics clips (frames, transforms, 3D orbits) in video-control-explainer, which explainroo cannot draw. |
+| [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) | mcp | video | referenced | GPL-3.0 | — | 2026-12-24 | Once called blender-mcp. |
 | [video-use](https://github.com/browser-use/video-use) | skill | video | referenced | MIT | — | 2026-12-24 | Edits real footage from word-level transcripts, with an edit list and a filmstrip-and-waveform check at each cut. |
 
 ### Rejected (8)

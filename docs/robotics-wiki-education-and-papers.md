@@ -188,7 +188,7 @@ Nothing is published before the owner says so.
 
 | # | Step | At most | Done when | State |
 |---|---|---|---|---|
-| E1 | **Read the lists** of section 2, and change the rule in `/ingest`: a paper whose idea a builder can use gets a row | 6 lists | every entry has its place, or its reason to stay out, in `sources/` | open |
+| E1 | **Read the lists** of section 2, and change the rule in `/ingest`: a paper whose idea a builder can use gets a row | 6 lists | every entry has its place, or its reason to stay out, in `sources/` | done 2026-12-25, `568fa6c`: 180 papers, 66 courses and books, 56 models and tools wait |
 | E2 | **Fields, words and one sample of each kind:** a stage with its courses, a topic with three papers, a concept with its calculator, and the new bar | 4 samples | each passes the checks and was looked at on a desktop and a phone screen. Nobody is asked; the work goes on | open |
 | E3 | **Education** | 9 stages, 60 rows, 4 ways | a beginner finds the first course and the first build within a minute | open |
 | E4 | **Papers,** those of the wiki's own robots first | 120 rows, 12 in a topic | every topic has its papers to read first, and each robot's page names its own | open |

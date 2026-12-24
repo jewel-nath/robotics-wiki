@@ -391,6 +391,10 @@ PC.
 | 2026-12-24 | Only models under Apache-2.0, MIT, BSD, CC BY 4.0 or CERN-OHL-P are put into the repository (`tools/schema.yaml`). Another licence is read and added first |
 | 2026-12-24 | The 3D files are not compressed: no decoder is needed, and at 600 KB the SO-101 looks like the full model |
 | 2026-12-24 | The sliders of the joints have the darker track of the site's other sliders, for contrast |
+| 2026-12-24 | Before triangles are taken away from a 3D model, those that nobody can see go: the inside of motors and housings. The LEAP Hand needs that to look right under 600 KB |
+| 2026-12-24 | Where a page is about several versions, the line under the picture names the one that is shown (`shows` in `credits.yaml`). The 3D model of TidyBot is that of 2023: there is none of the open base of TidyBot++ in MuJoCo Menagerie |
+| 2026-12-24 | Not every open model is made by the maker of the robot: the line under the picture then says "an open model by" and the name |
+| 2026-12-24 | The render of the Crazyflie's open model takes the place of our drawing, on the front page too |
 
 ## 10. Checks
 

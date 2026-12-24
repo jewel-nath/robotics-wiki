@@ -119,7 +119,7 @@ project:
 
 # The pictures of pictures/ and their entries in pictures/credits.yaml.
 picture:
-  fields: [how, by, from, file, commit, licence, made, note]
+  fields: [how, by, from, file, commit, licence, made, shows, note]
   how:  # what an entry of each kind needs
     model: [by, from, licence, made]
     maker: [by, from, made]

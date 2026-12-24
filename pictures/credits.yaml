@@ -13,13 +13,18 @@
 # commit   the version of the model
 # licence  the terms of the model. NOTICE names every one that is not Apache-2.0
 # made     the day the picture was made, or the day somebody looked for one
+# shows    which one it is, where a page is about several versions: the line under the picture says it
 # note     what else is worth knowing
 # same_as  the picture of a model that looks the same. It stands alone in its entry
 
 # ---- robots, and the same robots at one scale for the line-up ----
 
-robots/crazyflie: {how: drawn, made: 2026-12-24}
+robots/crazyflie: {how: model, by: whoenig, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "Crazyflie 2"}
 robots/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/legalaspro/fastbot", commit: a9e9f64, licence: MIT, made: 2026-12-24}
+robots/franka-panda: {how: model, by: Franka Emika, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24, shows: "Panda"}
+robots/interbotix-x-series-arms: {how: model, by: Trossen Robotics, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_vx300s", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24, shows: "ViperX 300 S"}
+robots/koch-v1-1: {how: model, by: s1lent4gnt, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/low_cost_robot_arm", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24}
+robots/leap-hand: {how: model, by: Ananye Agarwal, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "The first version, right hand"}
 robots/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 robots/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
 robots/openbot: {how: drawn, made: 2026-12-24}
@@ -27,14 +32,19 @@ robots/robonine-parallel-gripper: {how: model, by: Robonine, from: "https://gith
 robots/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
 robots/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24}
 robots/stack-chan: {how: drawn, made: 2026-12-24}
+robots/tidybot: {how: model, by: Jimmy Wu and colleagues, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/stanford_tidybot", commit: 0b8773a, licence: MIT AND BSD-3-Clause AND BSD-2-Clause, made: 2026-12-24, shows: "The TidyBot of 2023", note: "Under MIT the base, copyright Stanford Interactive Perception and Robot Learning Lab; BSD-3-Clause the Kinova Gen3 arm; BSD-2-Clause the Robotiq 2F-85 gripper. The base of TidyBot++ (2024) looks different"}
 robots/turtlebot3: {how: drawn, made: 2026-12-24}
 robots/unitree-g1: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
 robots/unitree-go2: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
 robots/upkie: {how: drawn, made: 2026-12-24}
 robots/xlerobot: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 
-line-up/crazyflie: {how: drawn, made: 2026-12-24}
+line-up/crazyflie: {how: model, by: whoenig, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "Crazyflie 2"}
 line-up/fastbot: {how: model, by: Dmitri Manajev, from: "https://github.com/legalaspro/fastbot", commit: a9e9f64, licence: MIT, made: 2026-12-24}
+line-up/franka-panda: {how: model, by: Franka Emika, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24, shows: "Panda"}
+line-up/interbotix-x-series-arms: {how: model, by: Trossen Robotics, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_vx300s", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24, shows: "ViperX 300 S"}
+line-up/koch-v1-1: {how: model, by: s1lent4gnt, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/low_cost_robot_arm", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24}
+line-up/leap-hand: {how: model, by: Ananye Agarwal, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "The first version, right hand"}
 line-up/lekiwi: {how: drawn, made: 2026-12-24, note: "Its arm is the SO-101's real one, from robotstudio_so101 in MuJoCo Menagerie at 370c439, Apache-2.0"}
 line-up/mabel: {how: model, by: the MABEL team, from: "https://github.com/robotmabel/open_mabel", commit: 2f9229f, licence: CERN-OHL-S-2.0 AND CC-BY-4.0, made: 2026-12-24, note: "mabel_full.xml: the arms are under CERN-OHL-S-2.0, the hands under CC BY 4.0"}
 line-up/openbot: {how: drawn, made: 2026-12-24}
@@ -42,6 +52,7 @@ line-up/robonine-parallel-gripper: {how: model, by: Robonine, from: "https://git
 line-up/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
 line-up/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24}
 line-up/stack-chan: {how: drawn, made: 2026-12-24}
+line-up/tidybot: {how: model, by: Jimmy Wu and colleagues, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/stanford_tidybot", commit: 0b8773a, licence: MIT AND BSD-3-Clause AND BSD-2-Clause, made: 2026-12-24, shows: "The TidyBot of 2023", note: "Under MIT the base, copyright Stanford Interactive Perception and Robot Learning Lab; BSD-3-Clause the Kinova Gen3 arm; BSD-2-Clause the Robotiq 2F-85 gripper. The base of TidyBot++ (2024) looks different"}
 line-up/turtlebot3: {how: drawn, made: 2026-12-24}
 line-up/unitree-g1: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
 line-up/unitree-go2: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
@@ -113,4 +124,13 @@ sections/printer: {how: drawn, made: 2026-12-24}
 
 # ---- 3D models for the pages of robots: <page>.glb, its joints in <page>.json, its licence in <page>.txt ----
 
+3d/crazyflie: {how: model, by: whoenig, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "Crazyflie 2"}
+3d/franka-panda: {how: model, by: Franka Emika, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24, shows: "Panda"}
+3d/interbotix-x-series-arms: {how: model, by: Trossen Robotics, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_vx300s", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24, shows: "ViperX 300 S"}
+3d/koch-v1-1: {how: model, by: s1lent4gnt, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/low_cost_robot_arm", commit: 0b8773a, licence: Apache-2.0, made: 2026-12-24}
+3d/leap-hand: {how: model, by: Ananye Agarwal, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand", commit: 0b8773a, licence: MIT, made: 2026-12-24, shows: "The first version, right hand"}
 3d/so-101: {how: model, by: The Robot Studio, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101", commit: 370c439, licence: Apache-2.0, made: 2026-12-24}
+3d/so-arm-102: {how: model, by: Robonine, from: "https://github.com/roboninecom/SO-ARM102", commit: c5acaa5, licence: CC-BY-4.0, made: 2026-12-24, note: "Copyright (c) 2026 Robonine. Everything in its folder simulation/ is under CC BY 4.0, says LICENSING.md there"}
+3d/tidybot: {how: model, by: Jimmy Wu and colleagues, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/stanford_tidybot", commit: 0b8773a, licence: MIT AND BSD-3-Clause AND BSD-2-Clause, made: 2026-12-24, shows: "The TidyBot of 2023", note: "Under MIT the base, copyright Stanford Interactive Perception and Robot Learning Lab; BSD-3-Clause the Kinova Gen3 arm; BSD-2-Clause the Robotiq 2F-85 gripper. The base of TidyBot++ (2024) looks different"}
+3d/unitree-g1: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24}
+3d/unitree-go2: {how: model, by: Unitree, from: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", commit: 0b8773a, licence: BSD-3-Clause, made: 2026-12-24, shows: "Go2"}

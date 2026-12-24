@@ -54,7 +54,8 @@ The robot's page then shows the model in place of the picture, from the same sid
 
    Without `joints` each joint gets a slider with its name from the model. A robot with more than eight joints then gets none: it can only
    be turned, and it turns slowly by itself.
-4. Make it. This takes about ten seconds a robot:
+4. Make it. This takes from ten seconds to three minutes a robot, the longest for one with
+   many small parts:
 
    ```bash
    uv run tools/pictures/make_3d.py so-101
@@ -65,13 +66,16 @@ The robot's page then shows the model in place of the picture, from the same sid
    to both ends. Does the right part move, and the right way?
 6. Run the lint.
 
-The weight stays under 600 KB for `.glb` and `.json` together: the shape that is the furthest from its full form gets more triangles first,
+The weight stays under 600 KB for `.glb` and `.json` together. First the triangles go that nobody can see, such as the inside of a motor. Then
+the shape that is the furthest from its full form gets more triangles first,
 until no more fit. The last words of the printed line say how far off the worst shape is, for 99 of 100 of its vertices. The SO-101 keeps
-35,802 of 323,108 triangles and is at most 0.06 mm off.
+36,066 of 323,108 triangles and is at most 0.05 mm off.
 
 - **A hole with four corners may be the maker's own.** The small holes of the SO-101 are like that in the full model too.
 - **A shape that stands in several places is in the file once.** So five equal motors weigh as much as one.
-- **A joint that follows another one** (an `equality` in the model) does not follow here. Leave it out of `joints`, and it stands still.
+- **A joint that the model couples to another one** (`equality/joint`), such as the second finger of a gripper, moves with it and gets no slider
+  of its own. Name the one that should have the slider in `joints`. A linkage closed by `equality/connect` stands still.
+- **A robot of parts from several makers** needs all their licences: `licence: MIT AND BSD-3-Clause`, and a list of files in `licence_file`.
 
 ## Traps
 
@@ -81,7 +85,7 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **A name that fits no part or no joint stops the script,** and it prints the names there are. That is the quickest way to learn them.
 - **MuJoCo does not know `package://`, and drops the visual shapes of a URDF.** The script gives it a changed copy.
 - **MuJoCo refuses an STL with more than 200,000 triangles.** The script lightens such a file first, with its vertices joined.
-- **Coupled joints do not follow:** a finger that a model couples to another by an equation stays at 0. Give each its value in `pose`.
+- **Coupled joints follow** when `pose` names only one of them. When it names both, both stand as they are told.
 - **A bluish grey turns lilac in our light,** which is a little blue itself. Give the maker's real grey in `colours`.
 - **Bare metal needs the word `metal`.** Without it, silver looks like grey plastic.
 - **CAD often has +y up.** Set `front` and `up`.

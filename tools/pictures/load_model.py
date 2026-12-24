@@ -15,6 +15,7 @@ from typing import Iterator, NamedTuple
 import mujoco
 import numpy as np
 import trimesh
+from numpy.polynomial import Polynomial
 
 PRINTED = "#ff660f"
 DARKEST = 0.2  # black loses its shape in the picture
@@ -182,8 +183,12 @@ def posed(model: dict, file: Path) -> tuple[mujoco.MjModel, mujoco.MjData]:
         if number < 0:
             raise RuntimeError(f"the model has no keyframe '{keyframe}'")
         mujoco.mj_resetDataKeyframe(compiled, data, number)
-    for joint, value in model.get("pose", {}).items():
-        data.qpos[compiled.jnt_qposadr[joint_number(compiled, joint)]] = value
+    given = {joint_number(compiled, joint): value for joint, value in model.get("pose", {}).items()}
+    for joint, value in given.items():
+        data.qpos[compiled.jnt_qposadr[joint]] = value
+    for follower, (leader, curve) in couplings(compiled, set(given)).items():
+        if follower not in given:
+            data.qpos[compiled.jnt_qposadr[follower]] = curve(data.qpos[compiled.jnt_qposadr[leader]])
     mujoco.mj_forward(compiled, data)
     return compiled, data
 
@@ -194,6 +199,32 @@ def joint_number(compiled: mujoco.MjModel, joint: str) -> int:
         known = [mujoco.mj_id2name(compiled, mujoco.mjtObj.mjOBJ_JOINT, each) or "?" for each in range(compiled.njnt)]
         raise RuntimeError(f"no joint is called '{joint}'. There are: {', '.join(known)}")
     return number
+
+
+def couplings(compiled: mujoco.MjModel, leaders: set[int]) -> dict[int, tuple[int, Polynomial]]:
+    """The joints that follow another one, such as the second finger of a gripper: follower -> its leader, and its value from the leader's.
+    `leaders` are joints that somebody moves: a coupling is turned round when it would make one of them follow."""
+    found: dict[int, tuple[int, Polynomial]] = {}
+    for number in range(compiled.neq):
+        follower, leader = int(compiled.eq_obj1id[number]), int(compiled.eq_obj2id[number])
+        if compiled.eq_type[number] != mujoco.mjtEq.mjEQ_JOINT or not compiled.eq_active0[number] or leader < 0:
+            continue
+        rest = compiled.qpos0[compiled.jnt_qposadr[[follower, leader]]]
+        curve = (Polynomial(compiled.eq_data[number][:5])(Polynomial([-rest[1], 1])) + rest[0]).trim()
+        if follower in leaders and leader not in leaders:
+            if curve.degree() != 1:
+                raise RuntimeError(f"the coupling of {mujoco.mj_id2name(compiled, mujoco.mjtObj.mjOBJ_JOINT, follower)} cannot be turned round: name its leader")
+            start, slope = curve.coef
+            follower, leader, curve = leader, follower, Polynomial([-start / slope, 1 / slope])
+        found.setdefault(follower, (leader, curve))
+    for follower in found:  # a leader may follow a third joint
+        for _ in found:
+            leader, curve = found[follower]
+            if leader not in found or found[leader][0] == follower:
+                break
+            above, first = found[leader]
+            found[follower] = above, curve(first)
+    return found
 
 
 def mesh_of(compiled: mujoco.MjModel, mesh: int) -> tuple[np.ndarray, np.ndarray]:

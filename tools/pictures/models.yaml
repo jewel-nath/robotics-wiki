@@ -5,14 +5,16 @@
 # folders       the only folders or files that are fetched, from the top of the repository
 # file          the model
 # format        mjcf (MuJoCo), urdf, or step (CAD: a whole assembly in one file)
-# licence       the terms of the model, as SPDX writes them
-# licence_file  where they stand; the script stops when the file does not say them
+# licence       the terms of the model, as SPDX writes them. With AND between them when its parts have different ones
+# licence_file  where they stand, or a list with a file for each; the script stops when a file does not say them
 # by            the maker, as readers see it
 # from          the page a reader is led to, when it is not the repository itself
+# shows         for credits.yaml: which one it is, where the page is about several versions
 # note          for credits.yaml: what else is worth knowing
 #
 # keyframe      a pose that the model brings along
-# pose          joint: value, in radians or metres. It is laid over the keyframe. Other joints stay at 0
+# pose          joint: value, in radians or metres. It is laid over the keyframe. A joint that the model
+#               couples to another one, such as the second finger of a gripper, follows it. Other joints stay at 0
 # front, up     where the robot's front and top look in the model, when not +x and +z. A walker's feet stay as the pose sets them
 #
 # colours       part: colour. The part is the name of a material, mesh, geom, body or CAD part, and * stands for any letters. The first
@@ -21,11 +23,96 @@
 #               becomes dark grey. Colours given here stay as they are
 # leave_out     parts that are not drawn, named the same way
 # joints        joint: the name on its slider, at most eight, in the order of the sliders. Without this line all joints have one, or none
-#               when there are more than eight. A joint that is not named stands still
+#               when there are more than eight. A joint that is not named stands still, or follows the one that the model
+#               couples it to
 # sway          joint: how far it moves to each side, in radians or metres, until somebody touches the robot. Without it the robot
 #               turns slowly as a whole
 # groups        the geom groups that are drawn: [1, 2] when nothing is said. Collision shapes are mostly in 0 and 3
 # packages      URDF only: package name: its folder, when the folder has another name
+
+crazyflie:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [bitcraze_crazyflie_2]
+  file: bitcraze_crazyflie_2/cf2.xml
+  format: mjcf
+  licence: MIT
+  licence_file: bitcraze_crazyflie_2/LICENSE
+  by: whoenig
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2
+  shows: Crazyflie 2
+  # black in the photos of Bitcraze
+  colours: {propeller_plastic: "#2a2c30"}
+
+franka-panda:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [franka_emika_panda]
+  file: franka_emika_panda/panda.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: franka_emika_panda/LICENSE
+  by: Franka Emika
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda
+  shows: Panda
+  # white burns out in our light: this grey looks white
+  colours: {white: "#c4c8cc", off_white: "#c4c8cc"}
+  keyframe: home
+  pose: {finger_joint1: 0.025}
+  joints: {joint1: Base, joint2: Shoulder, joint3: Upper arm, joint4: Elbow, joint5: Forearm, joint6: Wrist, joint7: Hand, finger_joint1: Gripper}
+  sway: {joint1: 0.3, joint4: 0.18, joint6: 0.22, finger_joint1: 0.014}
+
+interbotix-x-series-arms:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [trossen_vx300s]
+  file: trossen_vx300s/vx300s.xml
+  format: mjcf
+  licence: BSD-3-Clause
+  licence_file: trossen_vx300s/LICENSE
+  by: Trossen Robotics
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_vx300s
+  shows: ViperX 300 S
+  keyframe: home
+  pose: {left_finger: 0.04}
+  # the model has a picture of black plastic here
+  colours: {black: "#26272a"}
+  joints: {waist: Turn, shoulder: Shoulder, elbow: Elbow, forearm_roll: Forearm, wrist_angle: Wrist, wrist_rotate: Roll, left_finger: Gripper}
+  sway: {waist: 0.32, elbow: 0.14, wrist_angle: 0.22, left_finger: 0.015}
+
+koch-v1-1:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [low_cost_robot_arm]
+  file: low_cost_robot_arm/low_cost_robot_arm.xml
+  format: mjcf
+  licence: Apache-2.0
+  licence_file: low_cost_robot_arm/LICENSE
+  by: s1lent4gnt
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/low_cost_robot_arm
+  front: -x
+  pose: {pitch: 0.25, elbow: 0.4, wrist_pitch: -0.6, gripper: -0.6}
+  colours: {black: "#1a1a1a", white: printed}
+  joints: {base_rotation: Turn, pitch: Shoulder, elbow: Elbow, wrist_pitch: Wrist, wrist_roll: Roll, gripper: Gripper}
+  sway: {base_rotation: 0.32, elbow: 0.14, wrist_pitch: 0.22, gripper: 0.35}
+
+leap-hand:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [leap_hand]
+  file: leap_hand/right_hand.xml
+  format: mjcf
+  licence: MIT
+  licence_file: leap_hand/LICENSE
+  by: Ananye Agarwal
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand
+  shows: The first version, right hand
+  # the tips of the fingers are drawn only as a collision shape
+  groups: [0, 1]
+  leave_out: ["*_collision*"]
+  front: +z
+  up: +x
+  pose: {if_mcp: 0.3, if_pip: 0.35, if_dip: 0.3, mf_mcp: 0.2, mf_pip: 0.3, mf_dip: 0.25, rf_mcp: 0.3, rf_pip: 0.35, rf_dip: 0.3, th_cmc: 0.6, th_axl: 0.3, th_mcp: 0.3, th_ipl: 0.3}
 
 robonine-parallel-gripper:
   repo: https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper
@@ -56,6 +143,37 @@ so-101:
   sway: {shoulder_pan: 0.32, elbow_flex: 0.14, wrist_flex: 0.22, gripper: 0.35}
   colours: {"sts3215*": "#1a1a1a", "*": printed}
 
+so-arm-102:
+  repo: https://github.com/roboninecom/SO-ARM102
+  commit: c5acaa513d1543d25c241ab6d157e25309b7f916
+  folders: [simulation/mjcf, simulation/urdf/meshes, DOCS-LICENSE.txt]
+  file: simulation/mjcf/so_arm_102.xml
+  format: mjcf
+  licence: CC-BY-4.0
+  licence_file: DOCS-LICENSE.txt
+  by: Robonine
+  note: "Copyright (c) 2026 Robonine. Everything in its folder simulation/ is under CC BY 4.0, says LICENSING.md there"
+  pose: {jaw_left: 0.0}
+  colours: {"jaw_*": printed, "*": "#26272b"}
+  joints: {shoulder_pan: Turn, shoulder_lift: Shoulder, elbow_flex: Elbow, wrist_flex: Wrist, wrist_roll: Roll, jaw_left: Gripper}
+  sway: {shoulder_pan: 0.32, elbow_flex: 0.14, wrist_flex: 0.22}
+
+tidybot:
+  repo: https://github.com/google-deepmind/mujoco_menagerie
+  commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
+  folders: [stanford_tidybot, kinova_gen3/LICENSE, robotiq_2f85/LICENSE]
+  file: stanford_tidybot/tidybot.xml
+  format: mjcf
+  licence: MIT AND BSD-3-Clause AND BSD-2-Clause
+  licence_file: [stanford_tidybot/LICENSE, kinova_gen3/LICENSE, robotiq_2f85/LICENSE]
+  by: Jimmy Wu and colleagues
+  from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/stanford_tidybot
+  shows: The TidyBot of 2023
+  note: "Under MIT the base, copyright Stanford Interactive Perception and Robot Learning Lab; BSD-3-Clause the Kinova Gen3 arm; BSD-2-Clause the Robotiq 2F-85 gripper. The base of TidyBot++ (2024) looks different"
+  # the base is light grey in the films of its makers, not dark
+  colours: {gray: "#b4b8b6", dark_gray: "#a7abaa"}
+  keyframe: home
+
 unitree-g1:
   repo: https://github.com/google-deepmind/mujoco_menagerie
   commit: 0b8773ab17a2472e819ac366cd9f73d4df352435
@@ -81,6 +199,7 @@ unitree-go2:
   licence_file: unitree_go2/LICENSE
   by: Unitree
   from: https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2
+  shows: Go2
   keyframe: home
   # the model's own grey turns lilac in our light; the real one is silver-grey
   colours: {gray: "#a4a9b0", metal: "#c4c8cc metal", white: "#f4f6f8"}

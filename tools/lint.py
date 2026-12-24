@@ -455,7 +455,7 @@ def check_model(report: Report, key: str, entry, rules: dict) -> None:
         report.error(rel(about), "E022", "the file does not say `middle`, `radius` and `joints`: make it with tools/pictures/make_3d.py")
     if not isinstance(entry, dict):
         report.error(rel(glb), "E022", f"the 3D model has no entry in {CREDITS}")
-    elif entry.get("how") != "model" or entry.get("licence") not in rules["licences"]:
+    elif entry.get("how") != "model" or not set(str(entry.get("licence")).split(" AND ")) <= set(rules["licences"]):
         report.error(f"{CREDITS} [{key}]", "E022", f"'how' must be 'model', and 'licence' one that lets it be passed on: {', '.join(rules['licences'])}")
     elif not re.search(rf"^Licence +{re.escape(entry['licence'])}$", read_text(terms), re.M):
         report.error(rel(terms), "E022", f"the file does not say 'Licence  {entry['licence']}', as {CREDITS} does")

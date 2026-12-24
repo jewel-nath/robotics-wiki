@@ -151,7 +151,7 @@ A page does not name its picture: the picture has the page's name. The files are
 front page, with its measures in `line-up/measures.json`.
 
 - **Each picture has an entry in [pictures/credits.yaml](../pictures/credits.yaml)** under the same name. The top of that file explains the
-  fields. The line under the picture and the lines in `NOTICE` are made from it.
+  fields. `shows` names the version, where a page is about several. The line under the picture and the lines in `NOTICE` are made from it.
 - **Models that look the same share one picture:** `{same_as: components/<id>}`.
 - **No picture can be had:** `{how: none, note: "where somebody looked", made: <date>}`. The site then shows the outline of its kind.
 - **The lint checks** names, credits, sizes and weights; the limits are in [tools/schema.yaml](../tools/schema.yaml). It also counts the robots

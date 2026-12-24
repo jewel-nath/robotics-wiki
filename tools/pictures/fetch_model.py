@@ -56,15 +56,25 @@ def fetch(model: dict, folder: Path) -> Path:
 
 
 def check_licence(model: dict, folder: Path) -> None:
-    file = folder / model["licence_file"]
-    if not file.is_file():
-        raise RuntimeError(f"the licence file {model['licence_file']} is not there")
-    words = LICENCE_WORDS.get(model["licence"])
-    if words is None:
-        raise RuntimeError(f"read {file}, then add the words of {model['licence']} to LICENCE_WORDS")
-    text = " ".join(file.read_text(encoding="utf-8", errors="replace").lower().split())
-    if missing := [word for word in words if word not in text]:
-        raise RuntimeError(f"{model['licence_file']} does not say {model['licence']}: no \"{missing[0]}\" in it")
+    for licence, name in licences(model).items():
+        file = folder / name
+        if not file.is_file():
+            raise RuntimeError(f"the licence file {name} is not there")
+        words = LICENCE_WORDS.get(licence)
+        if words is None:
+            raise RuntimeError(f"read {file}, then add the words of {licence} to LICENCE_WORDS")
+        text = " ".join(file.read_text(encoding="utf-8", errors="replace").lower().split())
+        if missing := [word for word in words if word not in text]:
+            raise RuntimeError(f"{name} does not say {licence}: no \"{missing[0]}\" in it")
+
+
+def licences(model: dict) -> dict[str, str]:
+    """Each licence of the model and the file with its text. A robot of parts from several makers has several, joined by AND."""
+    names = model["licence"].split(" AND ")
+    files = model["licence_file"] if isinstance(model["licence_file"], list) else [model["licence_file"]]
+    if len(names) != len(files):
+        raise RuntimeError("`licence_file` needs one file for each licence, in the same order")
+    return dict(zip(names, files))
 
 
 def remove_read_only(function, path, _error) -> None:

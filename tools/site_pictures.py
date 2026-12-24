@@ -119,8 +119,18 @@ def silhouette(kind: str) -> Picture | None:
     return picture if picture and picture.see_through else None
 
 
-def credit_line(key: str, kind: str = "kind") -> str:
-    """Whose picture it is, with a link to where it is from. `kind` is what a page calls the group whose outline stands there instead."""
+def open_model(entry: dict, maker: str) -> tuple[str, str, str]:
+    """Which one an open model shows, whose model it is, and its licence, in words. `maker` is the maker of the robot on the page: somebody else
+    may have made the model."""
+    by = str(entry["by"])
+    whose = "the maker’s open model" if not maker or by.lower() in maker.lower() else f"an open model by {by}"
+    shows = f"{entry['shows']}. " if entry.get("shows") else ""
+    return html.escape(shows), html.escape(whose), html.escape(" and ".join(str(entry["licence"]).replace(" AND ", ", ").rsplit(", ", 1)))
+
+
+def credit_line(key: str, kind: str = "kind", maker: str = "") -> str:
+    """Whose picture it is, with a link to where it is from. `kind` is what a page calls the group whose outline stands there instead, and
+    `maker` is the maker on the page."""
     picture = find(key)
     if not picture:
         return f"No picture yet: this outline shows its {kind}"
@@ -130,9 +140,11 @@ def credit_line(key: str, kind: str = "kind") -> str:
         # without noreferrer: a maker may see that a visitor comes from here
         return f'<a href="{html.escape(entry["from"])}" rel="noopener">{text}</a>' if entry.get("from") else text
 
+    if entry["how"] == "model":
+        shows, whose, licence = open_model(entry, maker)
+        return f"{shows}{link(f'Drawn from {whose}')} ({licence})"
     owner = html.escape(str(entry.get("by") or ""))
     return {
-        "model": lambda: f"{link('Drawn from the maker’s open model')} ({html.escape(str(entry.get('licence')))})",
         "maker": lambda: f"Picture: {link(owner)}",
         "logo": lambda: f"Logo: {link(owner)}",
         "screenshot": lambda: link("Our own screenshot"),
@@ -167,15 +179,16 @@ def stage(name: str, scripts: dict[str, str]) -> tuple[str, str]:
     return f' data-stage="{html.escape(json.dumps(files))}"', f'<div class="joints">{sliders}</div>' if sliders else ""
 
 
-def stage_credit(name: str, root: str, picture_credit: str) -> str:
+def stage_credit(name: str, root: str, picture_credit: str, maker: str) -> str:
     """The line under the stage: how to move the robot, and whose model it is, with its licence. Where the picture has another source, its line
     stays."""
     entry, own = picture_credits()[f"3d/{name}"], picture_credits().get(f"robots/{name}") or {}
-    maker = f'<a href="{html.escape(entry["from"])}" rel="noopener">the maker’s open model</a>'
-    licence = f'<a href="{root}pictures/3d/{name}.txt">{html.escape(entry["licence"])}</a>'
+    shows, whose, terms = open_model(entry, maker)
+    model_link = f'<a href="{html.escape(entry["from"])}" rel="noopener">{whose}</a>'
+    licence = f'<a href="{root}pictures/3d/{name}.txt">{terms}</a>'
     how = "Drag to turn it, or move a joint." if model(name)["joints"] else "Drag to turn it."
     same = own.get("how") == "model" and own.get("from") == entry["from"]
-    return f'<span class="how">{how} </span>' + (f"From {maker} ({licence})" if same else f"{picture_credit}. In 3D: from {maker} ({licence})")
+    return f'<span class="how">{how} </span>' + (f"{shows}From {model_link} ({licence})" if same else f"{picture_credit}. In 3D: from {model_link} ({licence})")
 
 
 # ---- files ----

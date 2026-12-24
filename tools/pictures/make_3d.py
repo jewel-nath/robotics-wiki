@@ -34,9 +34,10 @@ import mujoco
 import numpy as np
 import trimesh
 import yaml
+from numpy.polynomial import Polynomial
 
-from fetch_model import fetch
-from load_model import Look, Part, Robot, ends_of, joint_number, load_robot
+from fetch_model import fetch, licences
+from load_model import Look, Part, Robot, couplings, ends_of, joint_number, load_robot
 from render_robots import HERE, MODELS, PICTURES, ROOT, add_credit, credit, run_blender
 
 MOST_JOINTS = 8  # a robot with more can only be turned
@@ -59,30 +60,50 @@ def shown_joints(model: dict, robot: Robot) -> dict[int, str]:
         if len(chosen) > MOST_JOINTS:
             raise RuntimeError(f"`joints` names {len(chosen)} joints; at most {MOST_JOINTS}")
         return chosen
-    numbers = [number for number in range(compiled.njnt) if compiled.jnt_type[number] in (HINGE, SLIDE)]
+    following = couplings(compiled, set())
+    numbers = [number for number in range(compiled.njnt) if compiled.jnt_type[number] in (HINGE, SLIDE) and number not in following]
     names = {number: mujoco.mj_id2name(compiled, mujoco.mjtObj.mjOBJ_JOINT, number) or f"joint {number + 1}" for number in numbers}
     return {} if len(names) > MOST_JOINTS else {number: re.sub(r"[_\W]+", " ", name).strip().capitalize() for number, name in names.items()}
 
 
-def joint_entry(model: dict, robot: Robot, number: int, shown: str, node: str) -> dict:
-    """What the page needs to move a joint, in whole degrees or millimetres. Axis and place are those of the start pose, seen from the part."""
+def followers(compiled: mujoco.MjModel | None, joints: dict[int, str]) -> dict[int, tuple[int, Polynomial]]:
+    """The joints that move with one that has a slider."""
+    return {} if compiled is None else {one: found for one, found in couplings(compiled, set(joints)).items() if found[0] in joints and one not in joints}
+
+
+def unit_of(kind: int) -> float:
+    """The page counts in degrees and millimetres."""
+    return 180 / math.pi if kind == HINGE else 1000
+
+
+def movement(robot: Robot, number: int, nodes: dict[int, str]) -> dict:
+    """What moves, and how. Axis and place are those of the start pose, seen from the part."""
     compiled, data = robot.compiled, robot.data
-    body, kind = compiled.jnt_bodyid[number], compiled.jnt_type[number]
+    body = int(compiled.jnt_bodyid[number])
+    turned = data.xmat[body].reshape(3, 3)
+    return {
+        "node": nodes[body],
+        "kind": "hinge" if compiled.jnt_type[number] == HINGE else "slide",
+        "axis": rounded(data.xaxis[number] @ turned),
+        "at": rounded((data.xanchor[number] - data.xpos[body]) @ turned),
+    }
+
+
+def joint_entry(model: dict, robot: Robot, number: int, shown: str, nodes: dict[int, str], following: dict[int, tuple[int, Polynomial]]) -> dict:
+    """What the page needs for a slider, in whole degrees or millimetres."""
+    compiled, data = robot.compiled, robot.data
+    kind = compiled.jnt_type[number]
     if kind not in (HINGE, SLIDE):
         raise RuntimeError(f"the joint '{shown}' neither turns nor slides")
     if kind == SLIDE and not compiled.jnt_limited[number]:
         raise RuntimeError(f"the joint '{shown}' slides without a limit")
-    unit = 180 / math.pi if kind == HINGE else 1000
+    unit = unit_of(kind)
     low, high = compiled.jnt_range[number] * unit if compiled.jnt_limited[number] else (-180, 180)
     start = data.qpos[compiled.jnt_qposadr[number]] * unit
-    turned = data.xmat[body].reshape(3, 3)
     name = mujoco.mj_id2name(compiled, mujoco.mjtObj.mjOBJ_JOINT, number)
     entry = {
         "name": shown,
-        "node": node,
-        "kind": "hinge" if kind == HINGE else "slide",
-        "axis": rounded(data.xaxis[number] @ turned),
-        "at": rounded((data.xanchor[number] - data.xpos[body]) @ turned),
+        **movement(robot, number, nodes),
         "range": [math.ceil(low - 0.01), math.floor(high + 0.01)],
         "start": round(start, 2),
     }
@@ -90,6 +111,11 @@ def joint_entry(model: dict, robot: Robot, number: int, shown: str, node: str) -
         entry["sway"] = round(sway * unit, 1)
         if not low <= start - sway * unit <= start + sway * unit <= high:
             raise RuntimeError(f"`sway` moves '{name}' past its limit")
+    if with_it := [(one, curve) for one, (leader, curve) in following.items() if leader == number]:
+        # `curve`: the numbers a, b, c of a + b x + c x x, with x the value on the slider
+        entry["with"] = [
+            {**movement(robot, one, nodes), "curve": rounded((unit_of(compiled.jnt_type[one]) * curve(Polynomial([0, 1 / unit]))).coef, 8)} for one, curve in with_it
+        ]
     return entry
 
 
@@ -127,13 +153,29 @@ class Version(NamedTuple):
         return 12 * len(self.places) + self.triangles.size * (2 if len(self.places) <= 65535 else 4)
 
 
-def versions(blender: str, shapes: dict[str, Shape]) -> dict[str, list[Version]]:
-    """Each shape with fewer and fewer triangles, the full one first."""
+def carrier(robot: Robot, body: int, movers: set[int]) -> int:
+    """The body that moves this one: itself, the nearest one above it with a joint of its own, or the ground."""
+    while body and body not in movers:
+        body = robot.compiled.body_parentid[body]
+    return int(body)
+
+
+def moving_bodies(robot: Robot, joints: dict[int, str]) -> set[int]:
+    return {int(robot.compiled.jnt_bodyid[number]) for number in [*joints, *followers(robot.compiled, joints)]}
+
+
+def versions(blender: str, robot: Robot, shapes: dict[str, Shape], movers: set[int]) -> dict[str, list[Version]]:
+    """Each shape that can be seen, without what is hidden inside, with fewer and fewer triangles."""
     with tempfile.TemporaryDirectory() as scratch:
         full, light = Path(scratch) / "full.npz", Path(scratch) / "light.npz"
         arrays = {}
         for number, shape in enumerate(shapes.values()):
             arrays |= {f"{number}|points": shape.points, f"{number}|triangles": shape.triangles}
+        numbers = {key: number for number, key in enumerate(shapes)}
+        for one, (_, part) in enumerate(robot.parts):
+            shape, place = shapes[part.shape], np.eye(4)
+            place[:3, :3], place[:3, 3] = part.turn * shape.half, part.turn @ shape.middle + part.shift
+            arrays |= {f"part|{one}|shape": np.array(numbers[part.shape]), f"part|{one}|carrier": np.array(carrier(robot, part.body, movers)), f"part|{one}|place": place}
         np.savez(full, **arrays)
         run_blender(blender, "blender_lighten.py", str(full), str(light))
         found: dict[str, list[Version]] = {}
@@ -144,7 +186,7 @@ def versions(blender: str, shapes: dict[str, Shape]) -> dict[str, list[Version]]
                     Version(*in_file(made[f"{number}|{step}|points"], made[f"{number}|{step}|triangles"]), float(made[f"{number}|{step}|off"]) * shape.half)
                     for step in range(steps)
                 ]
-        return found
+        return {key: steps for key, steps in found.items() if steps}
 
 
 def chosen(found: dict[str, list[Version]], room: int) -> dict[str, Version]:
@@ -211,10 +253,11 @@ def corner_normals(triangles: np.ndarray, across: np.ndarray) -> np.ndarray:
 
 
 def material(look: Look) -> dict:
-    """The surface that blender_studio.py gives the same colour."""
+    """The surface that blender_studio.py gives the same colour. It is drawn from both sides: behind a deep hole, whose bottom was taken away as
+    hardly seen, stands then the inside of the part and not the page."""
     linear = [channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in look.colour]
     rough = 0.32 if look.metal else 0.42 if min(look.colour) > 0.75 else 0.5
-    return {"pbrMetallicRoughness": {"baseColorFactor": [*rounded(linear, 4), 1], "metallicFactor": 0.75 if look.metal else 0, "roughnessFactor": rough}}
+    return {"doubleSided": True, "pbrMetallicRoughness": {"baseColorFactor": [*rounded(linear, 4), 1], "metallicFactor": 0.75 if look.metal else 0, "roughnessFactor": rough}}
 
 
 class Glb:
@@ -278,63 +321,61 @@ def write_glb(name: str, model: dict, robot: Robot, shapes: dict[str, Shape], li
     frames = {0: (top, np.eye(3), np.zeros(3))}  # body that moves by itself: its node, and where it is
     names: dict[int, str] = {}
 
-    def carrier(body: int) -> int:
-        """The body that moves this one: itself, the nearest one above it with a joint of its own, or the ground."""
-        while body and body not in frames:
-            body = compiled.body_parentid[body]
-        return int(body)
-
     def place(body: int, turn: np.ndarray, shift: np.ndarray, **more) -> int:
         node, base, origin = frames[body]
         return glb.node(node, base.T @ turn, (shift - origin) @ base, **more)
 
-    for body in sorted({int(compiled.jnt_bodyid[number]) for number in joints}):  # MuJoCo counts a body after the one that carries it
+    for body in sorted(moving_bodies(robot, joints)):  # MuJoCo counts a body after the one that carries it
         turn, shift = data.xmat[body].reshape(3, 3), data.xpos[body]
         called = re.sub(r"\W+", "_", mujoco.mj_id2name(compiled, mujoco.mjtObj.mjOBJ_BODY, body) or "body")
         names[body] = f"{called}-{body}"
-        frames[body] = (place(carrier(body), turn, shift, name=names[body]), turn, shift)
+        frames[body] = (place(carrier(robot, body, set(frames)), turn, shift, name=names[body]), turn, shift)
 
     arrays = {key: glb.mesh(version) for key, version in light.items()}
     meshes: dict[tuple[str, Look], int] = {}
     for look, part in robot.parts:
+        if part.shape not in light:  # it is hidden inside
+            continue
         shape, key = shapes[part.shape], (part.shape, look)
         if key not in meshes:
             meshes[key] = glb.add("meshes", {"primitives": [arrays[part.shape] | {"material": looks.index(look)}]})
-        place(carrier(part.body), part.turn, part.turn @ shape.middle + part.shift, mesh=meshes[key], scale=[round(shape.half, 7)] * 3)
-    return glb.content(), names, sum(len(light[part.shape].triangles) for _, part in robot.parts)
+        place(carrier(robot, part.body, set(frames)), part.turn, part.turn @ shape.middle + part.shift, mesh=meshes[key], scale=[round(shape.half, 7)] * 3)
+    return glb.content(), names, sum(len(light[part.shape].triangles) for _, part in robot.parts if part.shape in light)
 
 
 def write_json(model: dict, robot: Robot, joints: dict[int, str], nodes: dict[int, str]) -> bytes:
     """The joints, and the ball round the robot at which the camera looks. blender_studio.py puts its camera by the same one."""
     ends = np.array([end for _, part in robot.parts for end in ends_of(part.placed @ robot.turn.T + robot.shift)])
     low, high = ends.min(0), ends.max(0)
+    following = followers(robot.compiled, joints)
     about = {
         "middle": rounded(UPRIGHT @ ((low + high) / 2), 4),
         "radius": round(float(np.linalg.norm(high - low)) / 2, 4),
-        "joints": [joint_entry(model, robot, number, shown, nodes[int(robot.compiled.jnt_bodyid[number])]) for number, shown in joints.items()],
+        "joints": [joint_entry(model, robot, number, shown, nodes, following) for number, shown in joints.items()],
     }
     return (json.dumps(about, ensure_ascii=False) + "\n").encode()
 
 
-def terms(name: str, model: dict, licence: str) -> str:
+def terms(name: str, model: dict, texts: list[str]) -> str:
     source = model.get("from", model["repo"])
+    extra = "".join(f"{word:8} {model[field]}\n" for word, field in (("Shows", "shows"), ("Note", "note")) if model.get(field))
     return f"""{name}.glb and {name}.json: a 3D model of a robot, changed by the Robotics Wiki
 
 By       {model["by"]}
 From     {source}
          {model["file"]} at commit {model["commit"]}
 Licence  {model["licence"]}
-Changed  Fewer triangles, colours and a pose of our own, only the parts that are seen, and limits of the joints in whole degrees or
+{extra}Changed  Fewer triangles, colours and a pose of our own, only the parts that are seen, and limits of the joints in whole degrees or
          millimetres. Take the original for anything but looking at it.
 
 The text of the licence, as it stands beside the original:
 
-{licence}"""
+{(chr(10) + "-" * 100 + chr(10) * 2).join(texts)}"""
 
 
 def make(name: str, model: dict, rules: dict, blender: str) -> dict[str, bytes]:
-    if model["licence"] not in rules["licences"]:
-        raise RuntimeError(f"may the model be passed on under {model['licence']}? Read its terms; if so, add it to `models` in tools/schema.yaml")
+    if unknown := [licence for licence in licences(model) if licence not in rules["licences"]]:
+        raise RuntimeError(f"may the model be passed on under {', '.join(unknown)}? Read its terms; if so, add it to `models` in tools/schema.yaml")
     robot = load_robot(model, fetch(model, MODELS / name))
     joints = shown_joints(model, robot)
     if unknown := [joint for joint in model.get("sway", {}) if joint_number(robot.compiled, joint) not in joints]:
@@ -345,7 +386,7 @@ def make(name: str, model: dict, rules: dict, blender: str) -> dict[str, bytes]:
             shapes[part.shape] = Shape(part)
     all_triangles = sum(len(shape.triangles) for shape in shapes.values())
 
-    found, room = versions(blender, shapes), rules["max_kb"] * 1000
+    found, room = versions(blender, robot, shapes, moving_bodies(robot, joints)), rules["max_kb"] * 1000
     glb, nodes, _ = write_glb(name, model, robot, shapes, {key: steps[-1] for key, steps in found.items()}, joints)
     about = write_json(model, robot, joints, nodes)
     frame = len(glb) + len(about) - sum(steps[-1].weight for steps in found.values())  # what the file holds beside the triangles
@@ -353,11 +394,12 @@ def make(name: str, model: dict, rules: dict, blender: str) -> dict[str, bytes]:
     glb, nodes, drawn = write_glb(name, model, robot, shapes, light, joints)
     kept, off = sum(len(version.triangles) for version in light.values()), max(version.off for version in light.values())
     print(
-        f"{name:32} {len(glb) / 1000:.0f} + {len(about) / 1000:.1f} KB, {len(joints)} joints, {kept:,} of {all_triangles:,} triangles, "
+        f"{name:32} {len(glb) / 1000:.0f} + {len(about) / 1000:.1f} KB, {len(joints)} joints, {kept:,} of {all_triangles:,} triangles "
+        f"({sum(len(steps[0].triangles) for steps in found.values()):,} can be seen), "
         f"{drawn:,} drawn, at most {off * 1000:.2f} mm off"
     )
-    licence = (MODELS / name / model["licence_file"]).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-    return {"glb": glb, "json": about, "txt": terms(name, model, licence).encode()}
+    texts = [(MODELS / name / file).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n") for file in licences(model).values()]
+    return {"glb": glb, "json": about, "txt": terms(name, model, texts).encode()}
 
 
 def main() -> None:

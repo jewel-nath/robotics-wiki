@@ -52,13 +52,19 @@ fewer triangles, other colours and a pose of our own. Beside each stands
 These pictures and 3D models are made from open 3D models with terms of
 their own. Their entries there name the maker and the source.
 
-- BSD-3-Clause: robots/unitree-g1, robots/unitree-go2, line-up/unitree-g1,
-  line-up/unitree-go2
-- CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102
+- BSD-3-Clause: robots/interbotix-x-series-arms, robots/unitree-g1,
+  robots/unitree-go2, line-up/interbotix-x-series-arms, line-up/unitree-g1,
+  line-up/unitree-go2, 3d/interbotix-x-series-arms, 3d/unitree-g1,
+  3d/unitree-go2
+- CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
 - CERN-OHL-P-2.0: robots/robonine-parallel-gripper,
   line-up/robonine-parallel-gripper
 - CERN-OHL-S-2.0 AND CC-BY-4.0: robots/mabel, line-up/mabel
-- MIT: robots/fastbot, line-up/fastbot
+- MIT: robots/crazyflie, robots/fastbot, robots/leap-hand,
+  line-up/crazyflie, line-up/fastbot, line-up/leap-hand, 3d/crazyflie,
+  3d/leap-hand
+- MIT AND BSD-3-Clause AND BSD-2-Clause: robots/tidybot, line-up/tidybot,
+  3d/tidybot
 
 Every outside source is recorded in sources/registry.yaml, and every picture
 in pictures/credits.yaml. This file is generated from both by

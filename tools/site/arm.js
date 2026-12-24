@@ -43,15 +43,21 @@ export default async function stage(show, files) {
   // ---- the joints ----
 
   const sliders = [...show.querySelectorAll(".joints input")];
-  const joints = about.joints.map((joint, index) => {
-    const unit = joint.kind === "hinge" ? DEGREE : 0.001; // the file has degrees and millimetres
-    return { ...joint, unit, axis: new K.Vector3(...joint.axis), at: new K.Vector3(...joint.at), now: joint.start, goal: joint.start, slider: sliders[index] };
-  });
-  const bodies = new Map(); // what moves, with its place and turn in the start pose and the joints that move it
+  const joints = about.joints.map((joint, index) => ({ ...joint, now: joint.start, goal: joint.start, slider: sliders[index] }));
+  const bodies = new Map(); // what moves, with its place and turn in the start pose and what moves it
+  const moves = ({ node: name, kind, axis, at }, way) => {
+    const node = robot.getObjectByName(name);
+    if (!bodies.has(node)) bodies.set(node, { place: node.position.clone(), turn: node.quaternion.clone(), moves: [] });
+    const unit = kind === "hinge" ? DEGREE : 0.001; // the file has degrees and millimetres
+    bodies.get(node).moves.push({ kind, axis: new K.Vector3(...axis), at: new K.Vector3(...at), way: () => way() * unit });
+  };
   for (const joint of joints) {
-    const node = robot.getObjectByName(joint.node);
-    if (!bodies.has(node)) bodies.set(node, { place: node.position.clone(), turn: node.quaternion.clone(), joints: [] });
-    bodies.get(node).joints.push(joint);
+    moves(joint, () => joint.now - joint.start);
+    // what is coupled to it, such as the other finger of a gripper
+    for (const other of joint.with ?? []) {
+      const value = (x) => other.curve.reduceRight((sum, part) => sum * x + part, 0);
+      moves(other, () => value(joint.now) - value(joint.start));
+    }
   }
   const turn = new K.Quaternion();
   const step = new K.Vector3();
@@ -60,12 +66,11 @@ export default async function stage(show, files) {
     for (const [node, start] of bodies) {
       node.position.copy(start.place);
       node.quaternion.copy(start.turn);
-      for (const { kind, axis, at, now, start: from, unit } of start.joints) {
-        const way = (now - from) * unit;
-        if (kind === "slide") node.position.add(step.copy(axis).multiplyScalar(way).applyQuaternion(node.quaternion));
+      for (const { kind, axis, at, way } of start.moves) {
+        if (kind === "slide") node.position.add(step.copy(axis).multiplyScalar(way()).applyQuaternion(node.quaternion));
         else {
           node.position.add(step.copy(at).applyQuaternion(node.quaternion));
-          node.quaternion.multiply(turn.setFromAxisAngle(axis, way));
+          node.quaternion.multiply(turn.setFromAxisAngle(axis, way()));
           node.position.sub(step.copy(at).applyQuaternion(node.quaternion));
         }
       }

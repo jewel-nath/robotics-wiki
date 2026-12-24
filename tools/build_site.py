@@ -996,9 +996,9 @@ def robot_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str
     slug = page_slug(ROOT / page.path)
     picture = f"robots/{slug}"
     ends = row_of_cards("Look at these too", [robot_card(other, root, in_list=False) for other in neighbours(page, pages)])
-    credit = site_pictures.credit_line(picture, "type")
+    credit = site_pictures.credit_line(picture, "type", str(data.get("maker") or ""))
     if site_pictures.model(slug):
-        credit = site_pictures.stage_credit(slug, root, credit)
+        credit = site_pictures.stage_credit(slug, root, credit, str(data.get("maker") or ""))
     stage = site_pictures.stage(slug, {"script": f"arm.js?{versions['arm.js']}", "three": f"{THREE}?{versions[THREE]}"})
     ways = [links, licence_line(data.get("license"))]
     return thing_page(page, body, pages, picture, data["types"][0], by, buttons, ways, credit, ends, "Is this your robot?", stage=stage)

@@ -91,3 +91,36 @@
   checked: 2026-12-25
   page: heat-gun
   note: Only the black pieces of 6.5 and 9.5 mm come with glue too
+
+# ---- crimping tools ----
+
+- id: adafruit-ratcheting-crimper-1213
+  maker: adafruit
+  model: Ratcheting crimper, 28 to 18 AWG (1213)
+  kind: crimping-tool
+  level: budget
+  does: Presses open contacts onto a wire, and lets go only when the force was enough
+  when: you make a few cables with 2.54 mm plugs
+  specs: {}
+  interfaces: []
+  price: {usd: 10, as_of: 2026-12-25, url: "https://www.adafruit.com/product/1213", at: maker}
+  docs: "https://www.adafruit.com/product/1213"
+  checked: 2026-12-25
+  page:
+  note: A clearance price; the page also names a usual price three times as high. For wires of 0.1 to 1.0 mm²
+
+- id: engineer-pa-09
+  maker: engineer
+  model: PA-09
+  kind: crimping-tool
+  level: good
+  does: Small jaws of 1.0 to 1.9 mm for the tiny contacts of sensor plugs, such as JST
+  when: you also make plugs with 1 to 2 mm between the pins
+  specs: {}
+  interfaces: []
+  price: {usd: 49.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/350", at: distributor}
+  docs: "https://www.adafruit.com/product/350"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: "For 32 to 20 AWG. Without a ratchet: your hand must feel when it is enough."

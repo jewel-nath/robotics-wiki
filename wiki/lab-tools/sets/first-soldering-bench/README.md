@@ -19,7 +19,7 @@ Everything to solder a first kit and the wires of a small robot, and to check th
 
 A sum is added up from the prices of its picks, without shipping and tax, each read on its day. Where a tool has no pick of a level, the nearest cheaper one counts, or else the next dearer one.
 
-**Not in the sum:** For the Pinecil a USB-C charger with 65 W and an iron stand; a mat that bears heat; and for the first try a kit to practise on.
+**Not in the sum:** For the Pinecil a USB-C charger with 65 W and an iron stand; a mat that bears heat, such as iFixit's in the list of ESD mats; and for the first try a kit to practise on.
 <!-- index:end -->
 
 ## Before you buy

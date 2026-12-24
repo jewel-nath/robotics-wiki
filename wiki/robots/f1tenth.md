@@ -143,7 +143,7 @@ VESC and the Jetson, then odometry calibration; the docs rate it intermediate to
 
 - Time: the docs estimate 10 to 15 hours overall, about 1.5 hours for the hardware and 1 hour for the
   VESC [3][4][8].
-- Tools: an M5 hex key, the hex keys that come with the Traxxas, and a T3 Torx driver [5].
+- Tools: an M5 [hex key](../lab-tools/hand-tools/README.md#metric-hex-keys), the hex keys that come with the Traxxas, and a T3 Torx driver [5].
 - The deck needs a laser cutter or a service such as Ponoko; the antenna mount is printed [5][6].
 - Build videos exist for each stage [3][4].
 

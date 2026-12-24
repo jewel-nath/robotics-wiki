@@ -1,0 +1,36 @@
+# What puts small parts on a board: one row for each pick. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds, the levels
+# and the keys of `specs`. After a change run tools/build_index.py.
+
+# ---- solder paste ----
+
+- id: ic-breakout-maker-paste
+  maker: ic-breakout
+  model: Maker Paste, low temperature, 10 g
+  kind: solder-paste
+  level: budget
+  does: Melts at 140 °C already, so plate, board and parts stay cooler
+  when: you solder small boards that stay cool and are not shaken
+  specs: {temperature_c: 140}
+  interfaces: []
+  price: {usd: 9.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/3217", at: distributor}
+  docs: "https://www.adafruit.com/product/3217"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: "42 % tin, 57 % bismuth, 1 % silver. Keep it in a fridge once it is open. Not for a joint that gets warm, such as at a motor driver"
+
+- id: chip-quik-smd291snl50t3
+  maker: chip-quik
+  model: SMD291SNL50T3, SAC305, 50 g
+  kind: solder-paste
+  level: good
+  does: "The usual lead-free paste: tin with 3 % silver and 0.5 % copper"
+  when: the board goes into a robot, with its heat and its knocks
+  specs: {}
+  interfaces: []
+  price: {usd: 20.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/solder-paste-50g-lead-free.html", at: distributor}
+  docs: "https://www.sparkfun.com/solder-paste-50g-lead-free.html"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: Needs much more heat than the paste with bismuth. The jar holds 50 g and is not full

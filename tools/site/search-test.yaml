@@ -43,3 +43,13 @@
 - {ask: bench power supply, pages: [wiki/lab-tools/measuring/dc-power-supply.md, "wiki/lab-tools/measuring/README.md?kind=dc-power-supply"]}
 - {ask: safety glasses, pages: [wiki/lab-tools/safety/safety-glasses.md, "wiki/lab-tools/safety/README.md?kind=safety-glasses"]}
 - {ask: what tools do i need to solder, pages: [wiki/lab-tools/sets/first-soldering-bench/README.md, wiki/lab-tools/soldering/soldering-station.md]}
+- {ask: battery charger, pages: [wiki/lab-tools/measuring/battery-charger.md, "wiki/lab-tools/measuring/README.md?kind=battery-charger"]}
+- {ask: spot welder, pages: [wiki/lab-tools/measuring/battery-spot-welder.md, "wiki/lab-tools/measuring/README.md?kind=battery-spot-welder"]}
+- {ask: lipo bag, pages: [wiki/lab-tools/safety/lipo-bag-extinguisher.md, "wiki/lab-tools/safety/README.md?kind=lipo-bag"]}
+- {ask: fire extinguisher, pages: [wiki/lab-tools/safety/lipo-bag-extinguisher.md, "wiki/lab-tools/safety/README.md?kind=lithium-extinguisher"]}
+- {ask: 3d printer, pages: [wiki/lab-tools/3d-printing/fdm-printer.md, "wiki/lab-tools/3d-printing/README.md?kind=fdm-printer"]}
+- {ask: hot plate, pages: [wiki/lab-tools/soldering/hot-air-hot-plate.md, "wiki/lab-tools/soldering/README.md?kind=hot-plate"]}
+- {ask: thermal camera, pages: [wiki/lab-tools/testing/thermal-camera.md, "wiki/lab-tools/testing/README.md?kind=thermal-camera"]}
+- {ask: internal resistance, pages: [wiki/lab-tools/testing/battery-tester.md, "wiki/lab-tools/testing/README.md?kind=cell-resistance-tester"]}
+- {ask: build a battery pack, pages: [wiki/lab-tools/sets/build-a-battery-pack/README.md]}
+- {ask: crimping tool, pages: ["wiki/lab-tools/wiring/README.md?kind=crimping-tool"]}

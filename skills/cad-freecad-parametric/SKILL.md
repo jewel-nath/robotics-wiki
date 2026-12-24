@@ -47,7 +47,7 @@ PYTHONDONTWRITEBYTECODE=1 "<FreeCAD>/bin/freecadcmd.exe" <robot>/mechanical/buil
 1. **One home for every number.** Frame, wheels, track, heights and hole sizes live in `params.py`; a part module
    imports them and never repeats one. In one build a slot was 18 mm in one file and 12 mm in another until a
    review caught it.
-2. **Say what each number is** beside it: known (from a datasheet or a caliper), assumed, or to be decided. Keep
+2. **Say what each number is** beside it: known (from a datasheet or a [caliper](../../wiki/lab-tools/hand-tools/README.md#caliper)), assumed, or to be decided. Keep
    vendor ratings apart from your own decisions.
 3. **Put the standard tables there too:** clearance and tap sizes, inserts, washers, so a hole and its bolt cannot
    disagree.

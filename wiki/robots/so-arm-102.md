@@ -115,7 +115,7 @@ no soldering; the effort is in printing carbon-fibre filament and careful assemb
   PETG-CF, leader in PLA+ [4]. The three supplied Bambu Studio projects take 15.5 h, 14 h and 23 h
   on a Bambu Lab A1 with a 0.4 mm nozzle, so about 52.5 h in total [4]. Parts fit a 180 x 180 mm
   bed; the supplied plates need 256 x 256 mm [4]. Gripper gears and racks print at 100% infill [4].
-- **Tools:** 1.5 mm and 2 mm hex keys and a PH1 screwdriver; a removable threadlocker suited to
+- **Tools:** 1.5 mm and 2 mm [hex keys](../lab-tools/hand-tools/README.md#metric-hex-keys) and a PH1 [screwdriver](../lab-tools/hand-tools/README.md#precision-screwdrivers); a removable threadlocker suited to
   plastic is advised [3][5].
 - **Assembly:** an A5 booklet (v0.9 on 2026-12-18 [14]) and a step list; build the arm body twice, then the
   gripper, follower and leader ends [1][5]. The kit page puts assembly at one or two evenings [9].

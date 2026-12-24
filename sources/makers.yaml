@@ -51,6 +51,13 @@ ams-osram:
   country:
   last_checked: 2026-12-24
 
+analog-devices:
+  name: Analog Devices
+  website:
+  shop:
+  country:
+  last_checked:
+
 anderson:
   name: Anderson Power
   website:
@@ -93,12 +100,33 @@ asus:
   country:
   last_checked: 2026-12-24
 
+atten:
+  name: ATTEN
+  website:
+  shop:
+  country:
+  last_checked:
+
 automationdirect:
   name: AutomationDirect
   website: "https://www.automationdirect.com/"
   shop: "https://www.automationdirect.com/"
   country:
   last_checked: 2026-12-24
+
+bambu-lab:
+  name: Bambu Lab
+  website: "https://bambulab.com/"
+  shop: "https://us.store.bambulab.com/"
+  country:
+  last_checked: 2026-12-25
+
+bat-safe:
+  name: BAT-SAFE
+  website: "https://www.bat-safe.com/"
+  shop: "https://www.bat-safe.com/"
+  country:
+  last_checked: 2026-12-25
 
 beelink:
   name: Beelink
@@ -198,6 +226,20 @@ dreamsourcelab:
   country:
   last_checked: 2026-12-25
 
+e-firex:
+  name: E-FireX
+  website:
+  shop:
+  country:
+  last_checked:
+
+engineer:
+  name: Engineer
+  website:
+  shop:
+  country:
+  last_checked:
+
 espressif:
   name: Espressif
   website: "https://www.espressif.com/"
@@ -232,6 +274,13 @@ fnirsi:
   shop: "https://www.fnirsi.com/"
   country:
   last_checked: 2026-12-25
+
+fpvelite:
+  name: FPVELITE
+  website:
+  shop:
+  country:
+  last_checked:
 
 gelsight:
   name: GelSight
@@ -282,6 +331,20 @@ hokuyo:
   country:
   last_checked: 2026-12-24
 
+hota:
+  name: HOTA
+  website:
+  shop:
+  country:
+  last_checked:
+
+ic-breakout:
+  name: IC Breakout
+  website:
+  shop:
+  country:
+  last_checked:
+
 ifixit:
   name: iFixit
   website: "https://www.ifixit.com/"
@@ -309,6 +372,13 @@ intel:
   shop:
   country:
   last_checked: 2026-12-24
+
+junsi:
+  name: Junsi
+  website:
+  shop:
+  country:
+  last_checked:
 
 kb3d:
   name: KB3D
@@ -408,6 +478,13 @@ mini-box:
   country:
   last_checked: 2026-12-24
 
+mitutoyo:
+  name: Mitutoyo
+  website:
+  shop:
+  country:
+  last_checked:
+
 mjbots:
   name: mjbots
   website: "https://mjbots.com/"
@@ -506,6 +583,13 @@ pololu:
   country:
   last_checked: 2026-12-24
 
+polymaker:
+  name: Polymaker
+  website: "https://shop.polymaker.com/"
+  shop: "https://shop.polymaker.com/"
+  country:
+  last_checked: 2026-12-25
+
 powerstream:
   name: PowerStream
   website: "https://www.powerstream.com/"
@@ -520,6 +604,13 @@ powerwerx:
   country:
   last_checked: 2026-12-24
 
+progressiverc:
+  name: ProgressiveRC
+  website: "https://www.progressiverc.com/"
+  shop: "https://www.progressiverc.com/"
+  country:
+  last_checked: 2026-12-25
+
 proskit:
   name: Pro'sKit
   website:
@@ -533,6 +624,20 @@ pyramex:
   shop:
   country:
   last_checked: 2026-12-25
+
+qidi:
+  name: QIDI
+  website: "https://us.qidi3d.com/"
+  shop: "https://us.qidi3d.com/"
+  country:
+  last_checked: 2026-12-25
+
+quick:
+  name: Quick
+  website:
+  shop:
+  country:
+  last_checked:
 
 radiomaster:
   name: RadioMaster
@@ -554,6 +659,13 @@ realsense:
   shop: "https://store.realsenseai.com/"
   country: United States  # en.wikipedia.org/wiki/RealSense, 2026-12-24
   last_checked: 2026-12-24
+
+reed:
+  name: REED Instruments
+  website:
+  shop:
+  country:
+  last_checked:
 
 rev-robotics:
   name: REV Robotics
@@ -589,6 +701,13 @@ robotis:
   shop: "https://shop-global.robotis.com/"
   country: South Korea
   last_checked: 2026-12-24
+
+rockler:
+  name: Rockler
+  website: "https://www.rockler.com/"
+  shop: "https://www.rockler.com/"
+  country:
+  last_checked: 2026-12-25
 
 ruthex:
   name: ruthex
@@ -744,6 +863,34 @@ texas-instruments:
   country: United States
   last_checked: 2026-12-24
 
+thermal-master:
+  name: Thermal Master
+  website: "https://thermalmaster.com/"
+  shop: "https://thermalmaster.com/"
+  country: Hong Kong
+  last_checked: 2026-12-25
+
+tomlov:
+  name: TOMLOV
+  website: "https://tomlov.com/"
+  shop: "https://tomlov.com/"
+  country:
+  last_checked: 2026-12-25
+
+toolkitrc:
+  name: ToolkitRC
+  website: "https://www.toolkitrc.com/"
+  shop:
+  country:
+  last_checked: 2026-12-25
+
+topdon:
+  name: TOPDON
+  website: "https://www.topdon.us/"
+  shop: "https://www.topdon.us/"
+  country:
+  last_checked: 2026-12-25
+
 toshiba:
   name: Toshiba
   website: "https://www.global.toshiba/ww/top.html"
@@ -779,6 +926,13 @@ waveshare:
   country: China
   last_checked: 2026-12-24
 
+wera:
+  name: Wera
+  website:
+  shop:
+  country:
+  last_checked:
+
 witmotion:
   name: WitMotion
   website:
@@ -800,6 +954,13 @@ xevelabs:
   country:
   last_checked:  # its site was empty on 2026-12-24
 
+xtar:
+  name: XTAR
+  website: "https://www.xtar.cc/"
+  shop:
+  country:
+  last_checked: 2026-12-25
+
 yahboom:
   name: Yahboom
   website: "https://www.yahboom.net/"
@@ -813,6 +974,13 @@ ydlidar:
   shop:
   country:
   last_checked: 2026-12-24
+
+zketech:
+  name: ZKETECH
+  website:
+  shop:
+  country:
+  last_checked:
 
 zltech:
   name: ZLTECH (Shenzhen ZhongLing)

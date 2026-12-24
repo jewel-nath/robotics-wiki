@@ -37,4 +37,32 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|
 | [FA-400, 120 V](fume-extractor.md) | Budget | Hakko | A fan with a carbon mat that pulls the smoke away from your face | you solder now and then, beside an open window | power 19 W, supply 120 V | — | [$82.99](https://www.ifixit.com/products/smoke-absorber-hakko-fa-400), 2026-12-25 | [2026-12-25](https://www.hakko.com/english/products/hakko_fa400_spec.html) | Most of the smoke goes through such a mat and back into the room. This shop sends it within the USA only; Hakko lists versions for 100 to 240 V |
 | [FA-430](fume-extractor.md) | Pro | Hakko | Sucks the smoke in through a hose at the joint and cleans it with a HEPA filter | you solder for hours, several people do, or the room has no window | power 110 W, mass 7,500 g, size 330 × 366 × 343 mm | — | [$689.99](https://www.ifixit.com/products/fume-extractor-hakko-fa-430), 2026-12-25 | [2026-12-25](https://www.hakko.com/english/products/hakko_fa430_spec.html) | Holds back 99.97 % of particles of 0.3 µm, says Hakko. The hose is sold separately. This shop sends it within the USA only |
+
+## Hot air station
+
+| Model | Level | Maker | What it does | Take it when | Main figures | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| [957DW+, 120 V](hot-air-hot-plate.md) | Budget | Quick | Hot air from a hose, with a knob for the heat and one for the wind, and three nozzles | you take a wrong part off now and then, and your mains has 120 V | power 580 W, temperature 100-450°C, supply 120 V, mass 1,588 g, size 180 × 99 × 145 mm | — | [$124.95](https://www.adafruit.com/product/1869), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1869), a seller's figures | For 120 V only |
+| [ST-862D](hot-air-hot-plate.md) | Good | ATTEN | A stronger one that is hot sooner, keeps settings for several jobs, and has four nozzles | you work on boards with much copper, or repair often | power 1,000 W, temperature 100-480°C | — | [$279.95](https://www.adafruit.com/product/5238), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/5238), a seller's figures | Out of stock on the day of the check. The shop does not say for which mains voltage: ask before you order |
+
+## Hot plate
+
+| Model | Level | Maker | What it does | Take it when | Main figures | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| [HT-P1A, without charger](hot-air-hot-plate.md) | Budget | FNIRSI | A small plate that heats a board from below, at one heat or along a curve | your boards are not larger than 50 x 50 mm | work area 50 × 50 mm, power 30-150 W, temperature 100-350°C, supply 12-28 V, mass 157 g | USB C, barrel plug | [$54.99](https://www.fnirsi.com/products/ht-p1), 2026-12-25 | [2026-12-25](https://www.fnirsi.com/products/ht-p1) | It needs a USB-C PD charger or a supply of 12 to 28 V, never both at once. A set with a 100 W charger costs more |
+
+## Digital microscope
+
+| Model | Level | Maker | What it does | Take it when | Main figures | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| DM9 | Budget | TOMLOV | A camera on a stand with a screen of its own and lamps at both sides | you look at solder joints now and then | screen 7 in, pixels 1920 × 1080 | USB | [$69.99](https://tomlov.com/products/tomlov-dm9-7-lcd-digital-microscope), 2026-12-25 | [2026-12-25](https://tomlov.com/products/tomlov-dm9-7-lcd-digital-microscope) | The pixels are those of its films. "1200x" says little: a large magnification comes from the screen. Little room for an iron below the lens |
+| DM602 Pro | Good | TOMLOV | A larger screen on an arm that reaches over a board, with a lens that leaves room for the iron | you solder under the microscope, or your boards are large | screen 10.1 in | USB, HDMI | [$189.89](https://tomlov.com/products/tomlov-dm602-pro-10-1-inch-hdmi-digital-microscope), 2026-12-25 | [2026-12-25](https://tomlov.com/products/tomlov-dm602-pro-10-1-inch-hdmi-digital-microscope) | Take the L lens, 60 to 200 times, for soldering. The one with 1000 to 2000 times is for biology |
+
+## ESD mat and strap
+
+| Model | Level | Maker | What it does | Take it when | Main figures | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Anti-static mat, A4 (4405) | Mat, budget | Adafruit | A small mat with a cord and a clip for an earth | you hold bare boards and chips in your hands, and solder them elsewhere | size 300 × 200 × 2 mm | — | [$7.50](https://www.adafruit.com/product/4405), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/4405) | Bears some heat, but no hot air, says the shop. It works only when its clip is on an earth |
+| Anti-Static Mat, 30 x 55 cm | Mat, good | iFixit | A larger mat that bears the heat of soldering, with its cord | you solder on it | size 550 × 300 mm | — | [$24.99](https://www.ifixit.com/products/anti-static-mat), 2026-12-25 | [2026-12-25](https://www.ifixit.com/products/anti-static-mat) | Without a strap. It works only when its cord is on an earth; the adapter for an American socket is sold apart |
+| Anti-Static Wrist Strap | Strap, budget | iFixit | Joins your skin to the earth of the mat | always, together with a mat | — | — | [$7.95](https://www.ifixit.com/products/anti-static-wrist-strap), 2026-12-25 | [2026-12-25](https://www.ifixit.com/products/anti-static-wrist-strap) | Take it off before you work on anything that is plugged into the mains |
 <!-- index:end -->

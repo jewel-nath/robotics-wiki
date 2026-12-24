@@ -39,7 +39,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | You want | Take | Why |
 |---|---|---|
 | To shrink sleeves, on 110 V mains | Heaterizer XL-3000 | made for just that [1] |
-| The same on 230 V, or to take small parts off too | SAG-55 | set temperature and air, and two versions for the mains [2] |
+| The same on 230 V, or to take small parts off too: [how](../soldering/hot-air-hot-plate.md) | SAG-55 | set temperature and air, and two versions for the mains [2] |
 | Sleeves for the inside of a robot | Heat Shrink Pack | long pieces to cut |
 | Colours, or joints that bear pulling and damp | Heat Shrink Kit | two of its sizes have glue inside [3] |
 

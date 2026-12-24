@@ -81,3 +81,134 @@
   checked: 2026-12-25
   page:
   note: ESD safe, says iFixit
+
+# ---- precision screwdrivers ----
+
+- id: ifixit-moray-driver-kit
+  maker: ifixit
+  model: Moray Driver Kit
+  kind: precision-screwdrivers
+  level: budget
+  does: One handle and 32 bits, with Phillips 000, 0, 1 and 2 and hex 1.5, 2.5, 3 and 4 mm
+  when: you build with servos and small boards
+  specs: {size_mm: "124 x 78 x 22"}
+  interfaces: []
+  price: {usd: 19.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/ifixit-moray-driver-kit.html", at: distributor}
+  docs: "https://www.sparkfun.com/ifixit-moray-driver-kit.html"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: Without a 2 mm hex bit, which M2.5 cap screws need
+
+- id: ifixit-mako-driver-kit
+  maker: ifixit
+  model: Mako Driver Kit
+  kind: precision-screwdrivers
+  level: good
+  does: An aluminium handle, 64 bits and a soft extension for corners
+  when: you also repair laptops, phones and other devices
+  specs: {}
+  interfaces: []
+  price: {usd: 39.95, as_of: 2026-12-25, url: "https://www.ifixit.com/products/mako-driver-kit-64-precision-bits", at: maker}
+  docs: "https://www.ifixit.com/products/mako-driver-kit-64-precision-bits"
+  checked: 2026-12-25
+  page:
+
+# ---- metric hex keys ----
+
+- id: wera-950-9-bm-n
+  maker: wera
+  model: "950/9 BM N, 9 keys (021737)"
+  kind: metric-hex-keys
+  level: budget
+  does: Plain keys from 1.5 to 10 mm in a clip
+  when: the screws are easy to reach
+  specs: {}
+  interfaces: []
+  price: {usd: 5.05, as_of: 2026-12-25, url: "https://kctool.com/products/wera-021737-metric-hex-l-key-set-1-5-10mm-9-pieces", at: distributor}
+  docs: "https://kctool.com/products/wera-021737-metric-hex-l-key-set-1-5-10mm-9-pieces"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: Sizes 1.5, 2, 2.5, 3, 4, 5, 6, 8 and 10 mm. On the day of the check only to order ahead, for January 2027
+
+- id: wera-950-spkl-9-multicolour
+  maker: wera
+  model: "950 SPKL/9 SM N Multicolour, 9 keys (073593)"
+  kind: metric-hex-keys
+  level: good
+  does: The same sizes with a colour for each and a ball at the long end, which turns a screw at an angle
+  when: your robot has screws behind plates and wheels
+  specs: {}
+  interfaces: []
+  price: {usd: 41.31, as_of: 2026-12-25, url: "https://kctool.com/products/wera-073593-multicolor-hex-ball-end-hex-metric-l-key-clip-set-retail-package-9-pieces", at: distributor}
+  docs: "https://kctool.com/products/wera-073593-multicolor-hex-ball-end-hex-metric-l-key-clip-set-retail-package-9-pieces"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: The ball end is for turning. Tighten with the short end, which holds the whole screw head
+
+# ---- clamps ----
+
+- id: rockler-mini-one-handed-clamps
+  maker: rockler
+  model: Mini One-Handed Bar Clamps, 4 pieces (77158)
+  kind: clamps
+  level: budget
+  does: Four small clamps that one hand closes with a trigger
+  when: you hold a light arm or a small motor to a table
+  specs: {force_n: 200}
+  interfaces: []
+  price: {usd: 14.99, as_of: 2026-12-25, url: "https://www.rockler.com/rockler-mini-one-handed-bar-clamps-4-pack", at: maker}
+  docs: "https://www.rockler.com/rockler-mini-one-handed-bar-clamps-4-pack"
+  checked: 2026-12-25
+  page:
+  note: Opens to 114 mm and reaches 38 mm in; the newtons are computed from 45 pounds. A sale price for four
+
+- id: rockler-mini-f-clamps
+  maker: rockler
+  model: "4 inch Mini F-Style Clamps, 4 pieces (73196)"
+  kind: clamps
+  level: good
+  does: Four steel clamps with a screw, which hold harder and do not slip open
+  when: "something shakes: a strong motor, or an arm that works for hours"
+  specs: {force_n: "up to 1334"}
+  interfaces: []
+  price: {usd: 23.99, as_of: 2026-12-25, url: "https://www.rockler.com/rockler-4-mini-f-style-clamps-4-pack", at: maker}
+  docs: "https://www.rockler.com/rockler-4-mini-f-style-clamps-4-pack"
+  checked: 2026-12-25
+  page:
+  note: Opens to 102 mm and reaches 48 mm in; the newtons are computed from 300 pounds. A sale price for four
+
+# ---- calipers ----
+
+- id: sparkfun-digital-calipers-10997
+  maker: sparkfun
+  model: Digital calipers, 150 mm (TOL-10997)
+  kind: caliper
+  level: budget
+  does: Shows outside, inside and depth in millimetres or inches
+  when: you measure parts to draw or print them
+  specs: {error_mm: 0.02}
+  interfaces: []
+  price: {usd: 19.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/6-digital-calipers.html", at: maker}
+  docs: "https://www.sparkfun.com/6-digital-calipers.html"
+  checked: 2026-12-25
+  page:
+  note: The error holds for less than 100 mm. A hundredth on the screen is not a hundredth of a millimetre in truth
+
+- id: mitutoyo-500-196-32
+  maker: mitutoyo
+  model: "500-196-32 Digimatic, 150 mm"
+  kind: caliper
+  level: good
+  does: Knows its zero after you switch it off, and runs smoothly for many years
+  when: you measure every day, or make holes for bearings
+  specs: {error_mm: 0.025}
+  interfaces: []
+  price: {usd: 170.99, as_of: 2026-12-25, url: "https://www.zoro.com/mitutoyo-4-way-advanced-onsite-sensor-aos-absolute-scale-digital-caliper-0-6-in-0-150-mm-500-196-32/i/G2660296/", at: distributor}
+  docs: "https://www.zoro.com/mitutoyo-4-way-advanced-onsite-sensor-aos-absolute-scale-digital-caliper-0-6-in-0-150-mm-500-196-32/i/G2660296/"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: "The error is computed from 0.001 inch. On paper it is no better than the cheap one: you pay for a zero that stays, and for the slide"

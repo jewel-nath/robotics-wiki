@@ -1,0 +1,66 @@
+# Printers and what they use up: one row for each pick. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds, the levels and the
+# keys of `specs`. After a change run tools/build_index.py.
+
+# ---- enclosed FDM printers ----
+
+- id: bambu-lab-p1s
+  maker: bambu-lab
+  model: P1S
+  kind: fdm-printer
+  level: budget
+  does: A closed printer that measures its bed and sets itself up
+  when: you want printed parts and not a printer to tinker with
+  specs: {work_area_mm: "256 x 256 x 256", voltage_v: "100-240", power_w: "350-1000", mass_g: 12950, size_mm: "389 x 389 x 458"}
+  interfaces: [wifi]
+  price: {usd: 349, as_of: 2026-12-25, url: "https://us.store.bambulab.com/products/p1s", at: maker}
+  docs: "https://us.store.bambulab.com/products/p1s"
+  checked: 2026-12-25
+  page: fdm-printer
+  note: "Mains voltage: 100 to 240 V, 350 W at 110 V and 1000 W at 220 V. A sale price, without the box for several colours"
+
+- id: qidi-q2
+  maker: qidi
+  model: Q2
+  kind: fdm-printer
+  level: good
+  does: Heats its chamber up to 65 °C and sends the air through a HEPA and a carbon filter
+  when: you also print ABS, ASA or nylon, or the printer stands in a room where people sit
+  specs: {work_area_mm: "270 x 270 x 256", mass_g: 18100, size_mm: "402 x 438 x 494"}
+  interfaces: [wifi]
+  price: {usd: 449, as_of: 2026-12-25, url: "https://us.qidi3d.com/products/qidi-q2", at: maker}
+  docs: "https://us.qidi3d.com/products/qidi-q2"
+  checked: 2026-12-25
+  page: fdm-printer
+  note: "Mains voltage: there is one version for 110 V and one for 220 to 240 V. That the filter holds back 99.5 % of the particles is its maker's claim"
+
+# ---- PLA ----
+
+- id: polymaker-panchroma-basic-pla
+  maker: polymaker
+  model: Panchroma Basic PLA, 1 kg, black
+  kind: pla
+  level: budget
+  does: Plain PLA on a spool, for most parts of a small robot
+  when: the part is a cover, a holder or a first try
+  specs: {diameter_mm: 1.75}
+  interfaces: []
+  price: {usd: 16.49, as_of: 2026-12-25, url: "https://shop.polymaker.com/products/panchroma-pla", at: maker}
+  docs: "https://shop.polymaker.com/products/panchroma-pla"
+  checked: 2026-12-25
+  page: fdm-printer
+  note: The price is for black on a spool; other colours cost a little more
+
+- id: polymaker-pla-pro
+  maker: polymaker
+  model: PLA Pro, 1 kg
+  kind: pla
+  level: good
+  does: Tougher PLA that bends a little before it breaks
+  when: the part carries a servo or takes knocks, as in an SO-101
+  specs: {diameter_mm: 1.75}
+  interfaces: []
+  price: {usd: 23.99, as_of: 2026-12-25, url: "https://shop.polymaker.com/products/polymaker-pla-pro", at: maker}
+  docs: "https://shop.polymaker.com/products/polymaker-pla-pro"
+  checked: 2026-12-25
+  page: fdm-printer
+  note: "What the SO-101 asks for as \"PLA+\" is this kind: PLA made tougher. The word has no fixed meaning"

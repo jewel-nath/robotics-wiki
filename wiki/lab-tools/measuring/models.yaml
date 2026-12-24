@@ -79,7 +79,7 @@
   docs: "https://www.fnirsi.com/products/fnb58"
   checked: 2026-12-25
   page:
-  note: Works from 4 V. A higher voltage that it asks for stays on the cable, so take a board that needs 5 V off first
+  note: Works from 4 V. A higher voltage that it asks for stays on the cable, so take a board that needs 5 V off first. The price is for the FNB58 Std.; the version BT, with Bluetooth, costs a little more
 
 # ---- DC power supplies ----
 
@@ -254,3 +254,217 @@
   page: debugger-usb-uart
   figures_from: seller
   note: Its licence forbids work that earns money. No USB cable is with it
+
+# ---- component kits ----
+
+- id: adafruit-parts-pal-2975
+  maker: adafruit
+  model: Parts Pal (2975)
+  kind: component-kit
+  level: budget
+  does: A box with resistors, capacitors, LEDs, transistors, regulators, buttons, a small breadboard and wires
+  when: you start with electronics and own no parts yet
+  specs: {}
+  interfaces: []
+  price: {usd: 19.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/2975", at: maker}
+  docs: "https://www.adafruit.com/product/2975"
+  checked: 2026-12-25
+  page:
+  note: Only four values of resistors, ten of each. Buy a set with many values as soon as you design your own circuits
+
+- id: analog-devices-adalp2000
+  maker: analog-devices
+  model: ADALP2000 Analog Parts Kit
+  kind: component-kit
+  level: good
+  does: A large box with amplifiers, converters, regulators, sensors and other chips, and a breadboard and wires with it
+  when: you want to learn analog electronics, or to try sensors and amplifiers before you draw a board
+  specs: {}
+  interfaces: []
+  price: {usd: 102, as_of: 2026-12-25, url: "https://digilent.com/shop/analog-parts-kit/", at: distributor}
+  docs: "https://digilent.com/shop/analog-parts-kit/"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: The shop says that Analog Devices may change what is in it
+
+# ---- breadboards and jumper wires ----
+
+- id: adafruit-breadboard-830-239
+  maker: adafruit
+  model: Breadboard with 830 points (239)
+  kind: breadboard-jumper-wires
+  piece: board
+  level: budget
+  does: Holds parts and wires without solder, and sticks to any flat thing
+  when: you try a circuit before you solder it
+  specs: {mass_g: 79}
+  interfaces: []
+  price: {usd: 5.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/239", at: maker}
+  docs: "https://www.adafruit.com/product/239"
+  checked: 2026-12-25
+  page:
+  note: For signals only. Motors, servos and heaters take more current than its springs should carry
+
+- id: sparkfun-breadboard-classic-112
+  maker: sparkfun
+  model: Breadboard, Classic (PRT-00112)
+  kind: breadboard-jumper-wires
+  piece: board
+  level: good
+  does: A breadboard on an aluminium plate, with three screw posts for the wires of a power supply
+  when: the breadboard stays on the bench and is fed from a bench supply
+  specs: {size_mm: "165 x 56 x 8.5"}
+  interfaces: []
+  price: {usd: 16.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/breadboard-classic.html", at: maker}
+  docs: "https://www.sparkfun.com/breadboard-classic.html"
+  checked: 2026-12-25
+  page:
+  note: The size is that of the board; the plate is 183 x 95 mm. For wires of 29 to 20 AWG. For signals only, like every breadboard
+
+- id: adafruit-wire-bundle-153
+  maker: adafruit
+  model: Breadboarding wire bundle (153)
+  kind: breadboard-jumper-wires
+  piece: wires
+  level: budget
+  does: About 75 soft wires with stiff ends, in many colours
+  when: you change the circuit often, or join a breadboard to a microcontroller
+  specs: {}
+  interfaces: []
+  price: {usd: 4.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/153", at: maker}
+  docs: "https://www.adafruit.com/product/153"
+  checked: 2026-12-25
+  page:
+  note: "26 AWG, most of them 120 mm long. Too thin to feed a motor"
+
+- id: sparkfun-jumper-wire-kit-124
+  maker: sparkfun
+  model: Jumper Wire Kit, 140 pieces (PRT-00124)
+  kind: breadboard-jumper-wires
+  piece: wires
+  level: good
+  does: Stiff wires, cut and bent for 14 distances, that lie flat on the board
+  when: the circuit stays for days, and you want to see where each wire goes
+  specs: {}
+  interfaces: []
+  price: {usd: 8.95, as_of: 2026-12-25, url: "https://www.sparkfun.com/jumper-wire-kit-140pcs.html", at: maker}
+  docs: "https://www.sparkfun.com/jumper-wire-kit-140pcs.html"
+  checked: 2026-12-25
+  page:
+  note: "22 AWG, 2 to 125 mm, ten of each"
+
+# ---- battery chargers ----
+
+- id: toolkitrc-m4ac
+  maker: toolkitrc
+  model: M4AC
+  kind: battery-charger
+  level: budget
+  does: A small charger for the wall socket that watches and balances each cell
+  when: your packs have 2 to 4 cells in a row, and you want no second power supply
+  specs: {cells: 2-4, rated_current_a: 2.5, power_w: 25, voltage_v: "100-240", size_mm: "75 x 54"}
+  interfaces: [xt60]
+  price: {usd: 35.99, as_of: 2026-12-25, url: "https://www.racedayquads.com/products/toolkitrc-m4ac-30w-2-5a-2-4s-ac-smart-charger-xt60", at: distributor}
+  docs: "https://download.toolkitrc.com/wp-content/uploads/2024/09/M4AC-Manual-V1.1-.pdf"
+  checked: 2026-12-25
+  page: battery-charger
+  note: "Mains voltage: 100 to 240 V. It stops at 4.20, 4.35 or 3.60 V a cell, or at 3.85 V for the shelf. Balances with 0.2 A only. One cell needs an extra cable"
+
+- id: hota-t6
+  maker: hota
+  model: T6
+  kind: battery-charger
+  level: good
+  does: Charges, discharges and balances packs of many kinds, and can be fed from a USB-C charger
+  when: your packs have up to 6 cells in a row, or you want to charge faster
+  specs: {cells: 1-6, rated_current_a: "up to 15", power_w: "up to 300", voltage_v: "10-30", mass_g: 93, size_mm: "70.5 x 49.5 x 30.5"}
+  interfaces: [usb-c]
+  price: {usd: 44.49, as_of: 2026-12-25, url: "https://www.racedayquads.com/products/hota-t6-pd-15a-1-6s-ac-dc-smart-charger", at: distributor}
+  docs: "https://www.racedayquads.com/products/hota-t6-pd-15a-1-6s-ac-dc-smart-charger"
+  checked: 2026-12-25
+  page: battery-charger
+  figures_from: seller
+  note: Without a power supply. From USB-C with 20 V it gives at most 90 W; the 300 W need a strong supply at its other input
+
+- id: junsi-icharger-x8
+  maker: junsi
+  model: iCharger X8
+  kind: battery-charger
+  level: pro
+  does: Charges and balances up to 8 cells in a row with 2 A of balancing, and writes a record to a computer
+  when: you charge 24 V packs with 8 LiFePO4 cells, or large packs every day
+  specs: {cells: 1-8, rated_current_a: "up to 30", power_w: "up to 1100", voltage_v: "9-49", mass_g: 200, size_mm: "98 x 65 x 37"}
+  interfaces: [micro-usb]
+  price: {usd: 129.99, as_of: 2026-12-25, url: "https://www.progressiverc.com/products/icharger-x8?currency=USD", at: distributor}
+  docs: "https://www.progressiverc.com/products/icharger-x8?currency=USD"
+  checked: 2026-12-25
+  page: battery-charger
+  figures_from: seller
+  note: "Without a power supply: it needs a strong one with 9 to 49 V. The shop shows prices in the money of your country; this one is for the USA"
+
+# ---- spot welders ----
+
+- id: fnirsi-swm-10
+  maker: fnirsi
+  model: SWM-10
+  kind: battery-spot-welder
+  level: budget
+  does: Welds nickel strip to cells from a battery of its own, with two pens
+  when: you build one small pack now and then, with strip of 0.1 or 0.15 mm
+  specs: {peak_current_a: 1200, size_mm: "155 x 82 x 28"}
+  interfaces: [usb-c]
+  price: {usd: 44.99, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/swm-10", at: maker}
+  docs: "https://www.fnirsi.com/products/swm-10"
+  checked: 2026-12-25
+  page: battery-spot-welder
+  note: The maker names strip of 0.1 to 0.25 mm, but not of which metal. The 1200 A are its claim
+
+- id: fnirsi-swm-20
+  maker: fnirsi
+  model: SWM-20
+  kind: battery-spot-welder
+  level: good
+  does: The same with two pulses for each weld, finer steps and a larger screen
+  when: you build packs more often, or your strip is thicker than 0.15 mm
+  specs: {peak_current_a: 1200}
+  interfaces: [usb-c]
+  price: {usd: 69.99, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/swm-20", at: maker}
+  docs: "https://www.fnirsi.com/products/swm-20"
+  checked: 2026-12-25
+  page: battery-spot-welder
+  note: Up to 0.25 mm pure nickel or 0.4 mm steel with nickel on it, says FNIRSI. The 1200 A are its claim
+
+# ---- servo and motor testers ----
+
+- id: fpvelite-servo-tester
+  maker: fpvelite
+  model: "3-channel servo tester"
+  kind: servo-motor-tester
+  level: budget
+  does: A knob that turns one to three servos, or sends them back and forth
+  when: you want to see whether a hobby servo or an ESC works at all
+  specs: {voltage_v: "4.8-6", channels: 3, mass_g: 31.5, size_mm: "48 x 42 x 17"}
+  interfaces: [pwm]
+  price: {usd: 9.99, as_of: 2026-12-25, url: "https://www.racedayquads.com/products/servo-tester-centering-tool", at: distributor}
+  docs: "https://www.racedayquads.com/products/servo-tester-centering-tool"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: "It passes its supply on to the servos: never more than 6 V. Only for PWM servos and ESCs. A bus servo needs a servo adapter, a CAN motor a CAN adapter"
+
+- id: toolkitrc-mc8
+  maker: toolkitrc
+  model: MC8
+  kind: servo-motor-tester
+  level: good
+  does: Sends PWM, PPM or SBUS to a servo or an ESC, reads the same signals from a receiver, and checks each cell of a pack
+  when: you also want to see what a receiver or your own program sends
+  specs: {voltage_v: "7-35", mass_g: 50, size_mm: "68 x 50 x 15"}
+  interfaces: [pwm, ppm, sbus, xt60, usb-c]
+  price: {usd: 44.49, as_of: 2026-12-25, url: "https://www.racedayquads.com/products/toolkitrc-mc8-multifunctional-2-8s-battery-checker", at: distributor}
+  docs: "https://www.racedayquads.com/products/toolkitrc-mc8-multifunctional-2-8s-battery-checker"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: "Runs from a pack of 2 to 8 cells. Its signal port bears less than 6 V: feed the servo on its own"

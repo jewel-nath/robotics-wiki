@@ -210,3 +210,136 @@
   checked: 2026-12-25
   page: fume-extractor
   note: Holds back 99.97 % of particles of 0.3 µm, says Hakko. The hose is sold separately. This shop sends it within the USA only
+
+# ---- hot air stations ----
+
+- id: quick-957dw
+  maker: quick
+  model: "957DW+, 120 V"
+  kind: hot-air-station
+  level: budget
+  does: Hot air from a hose, with a knob for the heat and one for the wind, and three nozzles
+  when: you take a wrong part off now and then, and your mains has 120 V
+  specs: {power_w: 580, temperature_c: 100-450, voltage_v: 120, mass_g: 1588, size_mm: "180 x 99 x 145"}
+  interfaces: []
+  price: {usd: 124.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/1869", at: distributor}
+  docs: "https://www.adafruit.com/product/1869"
+  checked: 2026-12-25
+  page: hot-air-hot-plate
+  figures_from: seller
+  note: For 120 V only
+
+- id: atten-st-862d
+  maker: atten
+  model: ST-862D
+  kind: hot-air-station
+  level: good
+  does: A stronger one that is hot sooner, keeps settings for several jobs, and has four nozzles
+  when: you work on boards with much copper, or repair often
+  specs: {power_w: 1000, temperature_c: 100-480}
+  interfaces: []
+  price: {usd: 279.95, as_of: 2026-12-25, url: "https://www.adafruit.com/product/5238", at: distributor}
+  docs: "https://www.adafruit.com/product/5238"
+  checked: 2026-12-25
+  page: hot-air-hot-plate
+  figures_from: seller
+  note: "Out of stock on the day of the check. The shop does not say for which mains voltage: ask before you order"
+
+# ---- hot plates ----
+
+- id: fnirsi-ht-p1
+  maker: fnirsi
+  model: HT-P1A, without charger
+  kind: hot-plate
+  level: budget
+  does: A small plate that heats a board from below, at one heat or along a curve
+  when: your boards are not larger than 50 x 50 mm
+  specs: {work_area_mm: "50 x 50", power_w: 30-150, temperature_c: 100-350, voltage_v: "12-28", mass_g: 157, size_mm: "68.8 x 81.8 x 44.5"}
+  interfaces: [usb-c, barrel plug]
+  price: {usd: 54.99, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/ht-p1", at: maker}
+  docs: "https://www.fnirsi.com/products/ht-p1"
+  checked: 2026-12-25
+  page: hot-air-hot-plate
+  note: It needs a USB-C PD charger or a supply of 12 to 28 V, never both at once. A set with a 100 W charger costs more
+
+# ---- digital microscopes ----
+
+- id: tomlov-dm9
+  maker: tomlov
+  model: DM9
+  kind: digital-microscope
+  level: budget
+  does: A camera on a stand with a screen of its own and lamps at both sides
+  when: you look at solder joints now and then
+  specs: {screen_in: 7, resolution_px: "1920 x 1080"}
+  interfaces: [usb]
+  price: {usd: 69.99, as_of: 2026-12-25, url: "https://tomlov.com/products/tomlov-dm9-7-lcd-digital-microscope", at: maker}
+  docs: "https://tomlov.com/products/tomlov-dm9-7-lcd-digital-microscope"
+  checked: 2026-12-25
+  page:
+  note: "The pixels are those of its films. \"1200x\" says little: a large magnification comes from the screen. Little room for an iron below the lens"
+
+- id: tomlov-dm602-pro
+  maker: tomlov
+  model: DM602 Pro
+  kind: digital-microscope
+  level: good
+  does: A larger screen on an arm that reaches over a board, with a lens that leaves room for the iron
+  when: you solder under the microscope, or your boards are large
+  specs: {screen_in: 10.1}
+  interfaces: [usb, hdmi]
+  price: {usd: 189.89, as_of: 2026-12-25, url: "https://tomlov.com/products/tomlov-dm602-pro-10-1-inch-hdmi-digital-microscope", at: maker}
+  docs: "https://tomlov.com/products/tomlov-dm602-pro-10-1-inch-hdmi-digital-microscope"
+  checked: 2026-12-25
+  page:
+  note: Take the L lens, 60 to 200 times, for soldering. The one with 1000 to 2000 times is for biology
+
+# ---- ESD mat and strap ----
+
+- id: adafruit-esd-mat-4405
+  maker: adafruit
+  model: Anti-static mat, A4 (4405)
+  kind: esd-mat
+  piece: mat
+  level: budget
+  does: A small mat with a cord and a clip for an earth
+  when: you hold bare boards and chips in your hands, and solder them elsewhere
+  specs: {size_mm: "300 x 200 x 2"}
+  interfaces: []
+  price: {usd: 7.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/4405", at: maker}
+  docs: "https://www.adafruit.com/product/4405"
+  checked: 2026-12-25
+  page:
+  note: Bears some heat, but no hot air, says the shop. It works only when its clip is on an earth
+
+- id: ifixit-anti-static-mat
+  maker: ifixit
+  model: Anti-Static Mat, 30 x 55 cm
+  kind: esd-mat
+  piece: mat
+  level: good
+  does: A larger mat that bears the heat of soldering, with its cord
+  when: you solder on it
+  specs: {size_mm: "550 x 300"}
+  interfaces: []
+  price: {usd: 24.99, as_of: 2026-12-25, url: "https://www.ifixit.com/products/anti-static-mat", at: maker}
+  docs: "https://www.ifixit.com/products/anti-static-mat"
+  checked: 2026-12-25
+  page:
+  note: Without a strap. It works only when its cord is on an earth; the adapter for an American socket is sold apart
+
+- id: ifixit-anti-static-wrist-strap
+  maker: ifixit
+  model: Anti-Static Wrist Strap
+  kind: esd-mat
+  piece: strap
+  level: budget
+  does: Joins your skin to the earth of the mat
+  when: always, together with a mat
+  specs: {}
+  interfaces: []
+  price: {usd: 7.95, as_of: 2026-12-25, url: "https://www.ifixit.com/products/anti-static-wrist-strap", at: maker}
+  docs: "https://www.ifixit.com/products/anti-static-wrist-strap"
+  checked: 2026-12-25
+  page:
+  note: Take it off before you work on anything that is plugged into the mains

@@ -101,7 +101,7 @@ The priced lines add up to $212.21. That is not a build cost: the page gives no 
 **Difficulty 3:** printing TPU tracks, soldering the motor board and the expansion board, and setting up the Jetson image.
 
 - **Printing:** PLA at 0.2 mm layers, 15% infill, 50 mm/s; tracks in TPU at 30 mm/s with no supports and no retraction [5]. The guide calls the tracks the hardest part and recommends a direct-drive printer or a flexible TPU such as NinjaTek [5]. Its total is 15 h, though some part times on the page disagree with the table [5].
-- **Tools:** a small slotted screwdriver and an M2 hex key; an electric screwdriver is optional [8].
+- **Tools:** a small slotted [screwdriver](../lab-tools/hand-tools/README.md#precision-screwdrivers) and an M2 [hex key](../lab-tools/hand-tools/README.md#metric-hex-keys); an electric screwdriver is optional [8].
 - **Pitfalls in the guide:** check magnet orientation before gluing; solder the expansion board before closing the flap; mind cable polarity on the flap connectors; dry-fit screws after printing; print the 1/4 in variants if you use imperial bearings [8].
 - **Pitfalls in issues:** Jetson model and JetPack version checks (#37, #59), an open question on running it on a Xavier NX (#95) and a camera fault (#34) [15].
 - **Branch trap:** cloning the repo gives the `nanosaur2` branch. The v1 STL files and URDF live on the `master` branch (last commit 2025-01-27) and in the 1.x release tags [1][12].

@@ -18,7 +18,7 @@
     - {tool: heat-shrink, why: Bare joints in a robot meet each other sooner or later}
     - {tool: heat-gun, why: Closes the sleeves evenly and without a flame}
     - {tool: multimeter, why: Find a short circuit before you connect the battery}
-  not_in_sum: "For the Pinecil a USB-C charger with 65 W and an iron stand; a mat that bears heat; and for the first try a kit to practise on"
+  not_in_sum: "For the Pinecil a USB-C charger with 65 W and an iron stand; a mat that bears heat, such as iFixit's in the list of ESD mats; and for the first try a kit to practise on"
 
 - id: build-an-so-101
   name: Build an SO-101 arm
@@ -29,7 +29,8 @@
     - {tool: precision-screwdrivers, why: The servos and their horns are held by small screws}
     - {tool: cutters-pliers-tweezers, why: Takes the supports off the printed parts}
     - {tool: clamps, why: "An arm that is not held to the table tips over when it reaches out"}
-    - {tool: usb-power-meter, why: Shows whether the supply gives enough when all servos move}
+    - {tool: multimeter, why: "Shows whether the supply gives 5 V or 12 V, before the wrong one kills the servos"}
+  not_in_sum: "The parts of the arm itself: servos, adapter boards, cables and power supplies. The page of the SO-101 has the list. The sum has one spool of plastic"
 
 - id: smd-parts-on-a-board
   name: Put SMD parts on a board
@@ -46,6 +47,7 @@
     - {tool: fume-extractor, why: Paste smokes too}
     - {tool: multimeter, why: Look for a short circuit before the first power}
     - {tool: dc-power-supply, why: A current limit saves a board with a fault}
+  not_in_sum: "A USB-C charger with 65 W or more for the small iron and the hot plate, one at a time; a stencil for the paste, which the maker of the board also sells; tape that bears heat; and the board with its parts"
 
 - id: build-a-battery-pack
   name: Build a battery pack
@@ -61,7 +63,8 @@
     - {tool: safety-glasses, why: Sparks fly from the welder and from every slip}
     - {tool: gloves, why: Nickel strip cuts}
     - {tool: lipo-bag, why: For charging and for the shelf}
-    - {tool: lithium-extinguisher, why: A burning cell feeds its own fire}
+    - {tool: lithium-extinguisher, why: "For one small device at the very start. A burning pack is a case for the fire service"}
+  not_in_sum: "The cells, nickel strip, insulating rings and paper, a protection board and a fuse; a power supply for the chargers of the levels Good and Pro; and a USB charger for the testers and the welder"
 
 - id: test-a-motor
   name: Test a motor
@@ -77,3 +80,4 @@
     - {component: waveshare-usb-can-a, why: Speaks to motors with CAN}
     - {tool: thermal-camera, why: Finds the part that gets too hot}
     - {tool: safety-glasses, why: "A loose part on a fast shaft is a bullet"}
+  not_in_sum: "The driver for your motor, and for a bus servo its servo adapter; plugs and cables; and for the thermal cameras Budget and Good a telephone"

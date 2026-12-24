@@ -30,3 +30,102 @@
   checked: 2026-12-25
   page: safety-glasses
   note: ANSI/ISEA Z87.1-2020 with the plus for high impact, and EN 166, says Pyramex. Fits over frames up to 137 x 44 mm
+
+# ---- bags and boxes for lithium packs ----
+
+- id: progressiverc-lipo-guard
+  maker: progressiverc
+  model: LiPo Guard, large
+  kind: lipo-bag
+  level: budget
+  does: A bag of fabric that burns badly, with holes for the charging wires
+  when: you carry small packs from one place to another
+  specs: {size_mm: "300 x 225", mass_g: 150}
+  interfaces: []
+  price: {usd: 7.99, as_of: 2026-12-25, url: "https://www.progressiverc.com/products/lipo-guard?currency=USD", at: maker}
+  docs: "https://www.progressiverc.com/products/lipo-guard?currency=USD"
+  checked: 2026-12-25
+  page: lipo-bag-extinguisher
+  note: Its shop says that it lessens the damage and will not always prevent it. No test is named. The shop shows prices in the money of your country; this one is for the USA
+
+- id: bat-safe-m
+  maker: bat-safe
+  model: BAT-SAFE M
+  kind: lipo-bag
+  level: good
+  does: A steel box with two walls and a filter in the lid, in which a pack can charge
+  when: you charge packs of up to 222 Wh at home or in a school
+  specs: {energy_wh: 222, mass_g: 1850, size_mm: "300 x 220 x 165"}
+  interfaces: []
+  price: {usd: 79.99, as_of: 2026-12-25, url: "https://www.bat-safe.com/product-page/bat-safe-m", at: maker}
+  docs: "https://www.bat-safe.com/product-page/bat-safe-m"
+  checked: 2026-12-25
+  page: lipo-bag-extinguisher
+  note: It holds the fire in and does not put it out, says its maker. Some smoke comes out. A sale price
+
+- id: bat-safe-xl
+  maker: bat-safe
+  model: BAT-SAFE XL
+  kind: lipo-bag
+  level: pro
+  does: The same, higher, for long or several packs
+  when: your packs have up to 450 Wh together
+  specs: {energy_wh: 450}
+  interfaces: []
+  price: {usd: 149.99, as_of: 2026-12-25, url: "https://www.bat-safe.com/product-page/bat-safe-xl-1", at: maker}
+  docs: "https://www.bat-safe.com/product-page/bat-safe-xl-1"
+  checked: 2026-12-25
+  page: lipo-bag-extinguisher
+  note: Inside 240 x 165 x 380 mm. Some shops name 500 Wh, the maker 450. A sale price
+
+# ---- gloves ----
+
+- id: pyramex-gl602c3
+  maker: pyramex
+  model: GL602C3, cut level A2
+  kind: gloves
+  level: budget
+  does: Thin gloves with a black grip that protect a little against cuts
+  when: you hold sheet metal, profiles or printed parts with sharp edges
+  specs: {}
+  interfaces: []
+  price: {usd: 6.39, as_of: 2026-12-25, url: "https://safetyglassesusa.com/products/pyramex-corxcel-gl602c3-cut-resistant-a2-micro-foam-nitrile-gloves", at: distributor}
+  docs: "https://safetyglassesusa.com/products/pyramex-corxcel-gl602c3-cut-resistant-a2-micro-foam-nitrile-gloves"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: A2 is a cut level of the American standard ANSI/ISEA 105. Latex in the cuff. Sizes M and L were out of stock. Never at a drill or a lathe, which pull a glove in
+
+- id: pyramex-gl402c5
+  maker: pyramex
+  model: GL402C5, cut level A4
+  kind: gloves
+  level: good
+  does: Thin gloves in which you still feel a small part, with a better guard against cuts
+  when: you cut nickel strip, sheet metal or carbon plates
+  specs: {}
+  interfaces: []
+  price: {usd: 8.59, as_of: 2026-12-25, url: "https://safetyglassesusa.com/products/pyramex-gl402c5-poly-torq-polyurethane-cut-resistant-a4-gloves", at: distributor}
+  docs: "https://safetyglassesusa.com/products/pyramex-gl402c5-poly-torq-polyurethane-cut-resistant-a4-gloves"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: Latex in the cuff. Size L was out of stock. They do not protect against heat, chemicals or current. Never at a drill or a lathe, which pull a glove in
+
+# ---- extinguishers for lithium batteries ----
+
+- id: e-firex-2-l
+  maker: e-firex
+  model: E-FireX, 2 litres
+  kind: lithium-extinguisher
+  level: good
+  does: Water with an agent that cools the cells and wraps the fuel, says its shop
+  when: "the room has an extinguisher for normal fires already, and you want one for small devices as well"
+  specs: {}
+  interfaces: []
+  price: {usd: 151.95, as_of: 2026-12-25, url: "https://shop.darley.com/product/efirex-fire-extinguisher/01tUS00000FskMzYAJ", at: distributor}
+  docs: "https://shop.darley.com/product/efirex-fire-extinguisher/01tUS00000FskMzYAJ"
+  checked: 2026-12-25
+  page: lipo-bag-extinguisher
+  figures_from: seller
+  note: "No official test for lithium batteries exists for it: its own shop says so for UL. Call the fire service first. Not below 1.7 °C. It wants a check every year"

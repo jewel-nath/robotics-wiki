@@ -117,7 +117,7 @@ with printing done within a week; the project gives no hour counts [2].
 
 - **Printer:** at least 200 × 200 × 200 mm; profiles are tuned for a Bambu Lab X1C, and an Ender-3 V3 SE
   was also tested [7][8]. The upper and lower body plates are printed twice, one mirrored [8].
-- **Tools:** [soldering iron](../lab-tools/soldering/soldering-station.md), heat-insert stand, hot glue gun, hex keys from M2 to M6 [7].
+- **Tools:** [soldering iron](../lab-tools/soldering/soldering-station.md), heat-insert stand, hot glue gun, [hex keys](../lab-tools/hand-tools/README.md#metric-hex-keys) from M2 to M6 [7].
 - **Firmware:** each board is flashed four times with different flags; a reversed motor is fixed by swapping
   two phases or a firmware setting [9].
 - **Pitfalls from the issues:** confusion over actuator and motor variants, motor availability, gluing

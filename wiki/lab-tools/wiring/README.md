@@ -12,6 +12,13 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Multi-size wire stripper and cutter, 5023 (147) | Budget | Adafruit | One hole for each size of wire, a cutter and a small gripping nose | you strip the usual hook-up wire and ribbon cable | diameter 0.25-0.81 mm | — | [$6.95](https://www.adafruit.com/product/147), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/147) | For 30 to 20 AWG; the millimetres are computed. The shop says it is not exact at 30 AWG. Too small for battery cable |
 | CSP-30-1 | Good | Hakko | The same shape with ground holes, which leave thin strands whole | you wire sensors and encoders with thin cable | diameter 0.2-0.8 mm | — | [$13.95](https://www.sparkfun.com/wire-strippers-30awg-hakko.html), 2026-12-25 | [2026-12-25](https://www.sparkfun.com/wire-strippers-30awg-hakko.html), a seller's figures | For 30 to 20 AWG. Too small for battery cable |
 
+## Crimping tool
+
+| Model | Level | Maker | What it does | Take it when | Main figures | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| Ratcheting crimper, 28 to 18 AWG (1213) | Budget | Adafruit | Presses open contacts onto a wire, and lets go only when the force was enough | you make a few cables with 2.54 mm plugs | — | — | [$10](https://www.adafruit.com/product/1213), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1213) | A clearance price; the page also names a usual price three times as high. For wires of 0.1 to 1.0 mm² |
+| PA-09 | Good | Engineer | Small jaws of 1.0 to 1.9 mm for the tiny contacts of sensor plugs, such as JST | you also make plugs with 1 to 2 mm between the pins | — | — | [$49.95](https://www.adafruit.com/product/350), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/350), a seller's figures | For 32 to 20 AWG. Without a ratchet: your hand must feel when it is enough. |
+
 ## Heat gun
 
 | Model | Level | Maker | What it does | Take it when | Main figures | Bus or plug | Price | Read | Note |

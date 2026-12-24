@@ -62,13 +62,13 @@ Lines without a source number are the wiki's own advice.
 - **The robot's minus is not the minus of the cells.** It goes to the board's output, `P-` or `C-`. MOSS warns of
   this in its wiring guide [5]: wired to the cells the robot runs, and nothing protects it.
 - **A fuse all the same,** at the plus pole: [Fuses](fuse.md).
-- **First charge under your eyes,** with the voltage of each cell written down before and after.
+- **First charge under your eyes,** with the cells [tested](../../lab-tools/testing/battery-tester.md) before, and with the voltage of each cell written down before and after.
 
 ## Traps
 
 - **A row of cells with one thin wire in the wrong place** can destroy board and pack, warns LLT [2].
 - **Cheap boards often do not balance.** LLT's own page for the 2-cell board says "with balance function" in one place and "NA" in another [1]. Ask before
-  you order, or charge with a balance charger from time to time.
+  you order, or charge with a [balance charger](../../lab-tools/measuring/battery-charger.md) from time to time.
 - **It switches off when a motor brakes.** The board sees an overfull pack and opens. The energy then has nowhere to go: step 7 of the
   [guide](../../guides/size-the-power-and-the-emergency-stop.md#7-braking-gives-energy-back).
 - **It does not replace the emergency stop.** Nobody can reach it, and it cuts the computer too.

@@ -123,7 +123,7 @@ configuring moteus controllers and setting up the Pi; no custom PCB.
 
 - **Printing:** PETG at 0.2 mm layers, infill 20–60% by part in the docs' table. The docs describe 3MF
   projects tuned for a Prusa i3 MK3S+; the v2 repo ships FreeCAD and STL files only [5][11].
-- **Tools:** JST PH crimper, ball-tip hex drivers for M2.5 and M3, [soldering iron](../lab-tools/soldering/soldering-station.md), [wire cutters](../lab-tools/hand-tools/README.md) [4].
+- **Tools:** JST PH [crimper](../lab-tools/wiring/README.md#crimping-tool), ball-tip hex drivers for M2.5 and M3, [soldering iron](../lab-tools/soldering/soldering-station.md), [wire cutters](../lab-tools/hand-tools/README.md) [4].
 - **Steps:** get started, print, set up the Pi, test electronics, install motion software, assemble [2].
 - **Pitfalls:**
   - The build guide still points to the v1 parts at a pinned commit, while upkie_parts now holds v2,

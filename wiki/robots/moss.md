@@ -88,7 +88,7 @@ only announced [1].
 
 - Buy the 12 V, 110 rpm motor. JGB37-520 is a family name, and the ratio alone does not identify it [2].
 - On a Jetson, `pyrealsense2` from PyPI installs but does not import under JetPack 6 [3].
-- The custom battery means spot-welding twelve lithium cells; its guide warns off the inexperienced [10].
+- The custom battery means [spot-welding](../lab-tools/measuring/battery-spot-welder.md) twelve lithium cells; its guide warns off the inexperienced [10].
 
 ## What is open
 

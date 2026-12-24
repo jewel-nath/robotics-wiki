@@ -120,7 +120,7 @@ fab-assembled PCB, crimping, servo ID setup and flashing an SD image.
 - **Printing:** PLA at 0.12 mm layers and 15 % infill [1]. Hip, pelvis, arm bearing supports and
   shoulders must print in set orientations so the shim bearings fit, even if that adds supports [3].
   The project gives no print time.
-- **Tools:** [soldering iron](../lab-tools/soldering/soldering-station.md), [heat shrink](../lab-tools/wiring/heat-gun.md) and hot glue. A JST EH crimp tool helps, because shortened
+- **Tools:** [soldering iron](../lab-tools/soldering/soldering-station.md), [heat shrink](../lab-tools/wiring/heat-gun.md) and hot glue. A JST EH [crimp tool](../lab-tools/wiring/README.md#crimping-tool) helps, because shortened
   servo cables are better re-crimped than spliced [2, 4].
 - **Steps:** set the 19 motor IDs one at a time, make the cables, build the legs, torso and
   electronics, flash the image and set Wi-Fi [4, 5]. The project gives no total build time.

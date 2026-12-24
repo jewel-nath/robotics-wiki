@@ -48,7 +48,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **A motor that brakes gives current back.** Most bench supplies cannot take it, and the voltage rises. Keep the
   [battery](../../components/power/battery.md) on the bus for braking tests.
 - **It is no battery charger.** It does not watch the single cells of a lithium pack. The maker of the DPS-150 also asks for a diode against
-  current that flows back from a battery [1]. Take a charger that balances: [the rules](../../components/power/battery.md).
+  current that flows back from a battery [1]. Take a [charger that balances](battery-charger.md).
 - **A short circuit burns at any voltage.** Take rings and watch off, and keep the bare ends of wires apart.
 
 ## Sources

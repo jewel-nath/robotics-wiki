@@ -28,6 +28,9 @@ tool_folders:
   soldering: lab-tools/hakko-fx-888dx
   wiring: lab-tools/hakko-csp-30-1
   hand-tools: lab-tools/hakko-chp-170
+  3d-printing: lab-tools/bambu-lab-p1s
+  pcb-assembly: lab-tools/chip-quik-smd291snl50t3
+  testing: lab-tools/reed-r7100
   safety: lab-tools/pyramex-ots-s3510stj
 
 # The robots on the picture that a chat shows for a link to a page without a picture of its own, from left to right.

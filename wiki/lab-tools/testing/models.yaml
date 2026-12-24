@@ -1,0 +1,118 @@
+# What tries motors and batteries: one row for each pick. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds, the levels
+# and the keys of `specs`. After a change run tools/build_index.py.
+
+# ---- battery capacity testers ----
+
+- id: xtar-vc8
+  maker: xtar
+  model: VC8
+  kind: battery-capacity-tester
+  level: budget
+  does: Charges eight round cells, and in four of its places empties a cell and counts what was in it
+  when: you sort a handful of 18650 or 21700 cells, and have time
+  specs: {cells: 1, channels: 4, rated_current_a: "up to 3", mass_g: 350, size_mm: "194 x 137 x 34"}
+  interfaces: [usb-c]
+  price: {usd: 44.99, as_of: 2026-12-25, url: "https://www.18650batterystore.com/products/xtar-vc8", at: distributor}
+  docs: "https://www.18650batterystore.com/products/xtar-vc8"
+  checked: 2026-12-25
+  page: battery-tester
+  figures_from: seller
+  note: "The test empties with 0.3 A only: ten hours for 3 Ah. For Li-ion up to 4.2 V and NiMH; LiFePO4 only in its storage mode. Needs a USB charger with QC 3.0"
+
+- id: zketech-ebc-a20
+  maker: zketech
+  model: EBC-A20
+  kind: battery-capacity-tester
+  level: good
+  does: Empties a cell or a small pack with up to 20 A and draws the curve on a computer
+  when: you want to know what a cell holds at the current of your robot
+  specs: {max_voltage_v: 30, rated_current_a: 20, power_w: 85, voltage_v: "19-20", size_mm: "155 x 120 x 80"}
+  interfaces: [usb]
+  price: {usd: 53, as_of: 2026-12-25, url: "https://batteryhookup.com/products/zketech-zke-tech-zketech-ebc-a20-battery-capacity-tester-5a-charge-20a-85w-discharge-elect", at: distributor}
+  docs: "https://batteryhookup.com/products/zketech-zke-tech-zketech-ebc-a20-battery-capacity-tester-5a-charge-20a-85w-discharge-elect"
+  checked: 2026-12-25
+  page: battery-tester
+  figures_from: seller
+  note: "At most 85 W: 20 A for one cell, but only about 7 A at 12 V (computed). It sees the whole pack and not its cells. Cord for the USA, manual in Chinese"
+
+# ---- cell resistance testers ----
+
+- id: fnirsi-hrm-10
+  maker: fnirsi
+  model: HRM-10
+  kind: cell-resistance-tester
+  level: good
+  does: Shows the inner resistance and the voltage of a cell at once, with four wires and 1 kHz
+  when: you build a pack, or an old pack got weak
+  specs: {max_voltage_v: 100, mass_g: 225, size_mm: "158.7 x 80.5 x 28.4"}
+  interfaces: [usb-c]
+  price: {usd: 47.8, as_of: 2026-12-25, url: "https://www.fnirsi.com/products/hrm-10", at: maker}
+  docs: "https://www.fnirsi.com/products/hrm-10"
+  checked: 2026-12-25
+  page: battery-tester
+  note: Its finest range ends at 20 mΩ, which a good 21700 cell needs. Error 0.5 %, says FNIRSI
+
+# ---- tachometers ----
+
+- id: reed-r7100
+  maker: reed
+  model: R7100
+  kind: tachometer
+  level: good
+  does: Counts the turns of a shaft with light, or with a tip that touches it
+  when: you want to know the true speed of a motor or a wheel
+  specs: {}
+  interfaces: []
+  price: {usd: 143.99, as_of: 2026-12-25, url: "https://www.zoro.com/reed-instruments-combination-contact-laser-photo-tachometer-r7100/i/G0643647/", at: distributor}
+  docs: "https://www.zoro.com/reed-instruments-combination-contact-laser-photo-tachometer-r7100/i/G0643647/"
+  checked: 2026-12-25
+  page:
+  figures_from: seller
+  note: "2.5 to 99,999 rpm with light, 0.5 to 19,999 rpm with the tip. With light it needs a piece of its tape on the shaft. It has a laser: do not look into it"
+
+# ---- thermal cameras ----
+
+- id: thermal-master-p1
+  maker: thermal-master
+  model: P1, for USB-C, without macro lens
+  kind: thermal-camera
+  level: budget
+  does: A small camera on your phone that shows which motor, driver or plug gets hot
+  when: you own a phone with USB-C and look at motors, plugs and batteries
+  specs: {resolution_px: "160 x 120", rate_hz: 25, temperature_c: "up to 600"}
+  interfaces: [usb-c]
+  price: {usd: 116.1, as_of: 2026-12-25, url: "https://thermalmaster.com/products/thermal-master-p1", at: maker}
+  docs: "https://thermalmaster.com/products/thermal-master-p1"
+  checked: 2026-12-25
+  page: thermal-camera
+  note: "A sale price. Measures from -20 °C. Error 2 °C or 2 %, says the maker. The 320 x 240 pixels of its page are computed ones. Try your phone first: not every one gives power to its plug"
+
+- id: thermal-master-p3
+  maker: thermal-master
+  model: P3
+  kind: thermal-camera
+  level: good
+  does: Sees four times as many points through a lens that you set by hand, also from close by
+  when: you look for a hot part on a circuit board
+  specs: {resolution_px: "256 x 192", rate_hz: 25, temperature_c: "up to 600"}
+  interfaces: [usb-c]
+  price: {usd: 269.1, as_of: 2026-12-25, url: "https://thermalmaster.com/products/thermal-master-p3-pcb-master", at: maker}
+  docs: "https://thermalmaster.com/products/thermal-master-p3-pcb-master"
+  checked: 2026-12-25
+  page: thermal-camera
+  note: A sale price. Measures from -20 °C. Error 2 °C or 2 %, says the maker. The 512 x 384 pixels of its page are computed ones
+
+- id: topdon-tc005
+  maker: topdon
+  model: TC005
+  kind: thermal-camera
+  level: pro
+  does: A device of its own with handle, screen and a second, normal camera
+  when: several people use it, or nobody wants to give a phone for it
+  specs: {resolution_px: "256 x 192"}
+  interfaces: [usb]
+  price: {usd: 379, as_of: 2026-12-25, url: "https://www.topdon.us/products/tc005", at: maker}
+  docs: "https://www.topdon.us/products/tc005"
+  checked: 2026-12-25
+  page: thermal-camera
+  note: On the day of the check only to order ahead, for the middle of February 2027

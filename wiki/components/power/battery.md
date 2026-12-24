@@ -55,7 +55,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Do | Because |
 |---|---|
-| **Charge only with a charger made for this chemistry and this number of cells** | Bioenno forbids lead-acid chargers on its LiFePO4 packs [1]. Adafruit: never faster than 1C, better 0.5C, so 1 A for a 2 Ah cell [2] |
+| **Charge only with a [charger](../../lab-tools/measuring/battery-charger.md) made for this chemistry and this number of cells** | Bioenno forbids lead-acid chargers on its LiFePO4 packs [1]. Adafruit: never faster than 1C, better 0.5C, so 1 A for a 2 Ah cell [2] |
 | **Charge between 0 and 40 °C,** and never leave it alone | the limit of the U.S. Fire Administration [3]. LiTime and others also forbid it below 0 °C: it damages the cells [4] |
 | **Do not charge it in the robot unless its maker allows it** | ROBOTIS forbids it for its pack [5] |
 | **Store it at room temperature, about half full,** away from what can burn, out of the sun and the hot car | half full by ROBOTIS [5], the rest by the Fire Administration [3] |
@@ -64,7 +64,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | **Stop using it** when it smells, changes its colour or shape, leaks, gets too hot or makes noises | the Fire Administration's list [3] |
 | **Never into the household waste.** Tape the poles and take it to a collection point | U.S. environmental agency [9] |
 
-**If it burns:** do not fight it. Get everybody out and call the fire service [10].
+**If it burns:** do not fight it. Get everybody out and call the fire service [10]. What a [bag, a box and an extinguisher](../../lab-tools/safety/lipo-bag-extinguisher.md) can do
+and what not.
 
 **In a plane** (rules of the U.S. aviation authority; airlines can be stricter) [11]: loose packs and power banks only in the cabin, never in
 checked bags, poles covered. Up to 100 Wh is free, 101 to 160 Wh needs the airline's word and is limited to two, more is forbidden for
@@ -97,7 +98,7 @@ Lines without a source number are the wiki's own advice.
 ## Alternatives
 
 - **A cable:** a robot that stays on its table needs no battery. A 12 V supply is cheaper and never empty.
-- **Your own pack,** with a [BMS](bms.md): [ToddlerBot](../../robots/toddlerbot.md) and [MOSS](../../robots/moss.md) publish theirs with every step.
+- **Your own pack,** with a [BMS](bms.md) and [the tools for it](../../lab-tools/sets/build-a-battery-pack/README.md): [ToddlerBot](../../robots/toddlerbot.md) and [MOSS](../../robots/moss.md) publish theirs with every step.
 - **Buying in Bangladesh:** [Import electronics](../../guides/import-electronics-into-bangladesh.md) says why the battery is bought there.
 
 ## Sources

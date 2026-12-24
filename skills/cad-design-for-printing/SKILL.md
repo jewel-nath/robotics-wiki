@@ -25,7 +25,7 @@ confirm on your printer.
 
 ## Quick start
 
-1. Put the printer in `params.py`: bed, nozzle, line width, layer height, material and density.
+1. Put the [printer](../../wiki/lab-tools/3d-printing/fdm-printer.md) in `params.py`: bed, nozzle, line width, layer height, material and density.
 2. Print the [test pieces](#checks) and replace the figures below with your own.
 3. Check every part with `fits_within` ([cad-design-checks](../cad-design-checks/SKILL.md)). One that does not fit is split
    or redrawn, not squeezed.

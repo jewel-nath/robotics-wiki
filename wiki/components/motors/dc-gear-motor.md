@@ -12,7 +12,7 @@ last_verified: 2026-12-24
 
 # Small DC gear motors (TT, N20, 25 and 37 mm)
 
-A brushed motor, a box of small gears and, if you choose well, an encoder on the back. Buy them **with an encoder**: without one a robot
+A brushed motor, a box of small gears and, if you choose well, an encoder on the back. Buy them **with an [encoder](../sensors/encoder.md)**: without one a robot
 cannot drive straight, measure its way or make a map.
 
 <!-- models:start -->

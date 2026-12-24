@@ -85,7 +85,7 @@ says.
 - **It lifts the centre of mass.** MABEL's own check allows 0.80 m/s with the lift down and only 0.47 m/s with it up. Make the top speed
   depend on the height.
 - **It crushes fingers** where the tubes slide into each other. Cover the gap, and stop when the motor current jumps.
-- **It forgets its height.** Fit an end switch at the bottom and an encoder, and find zero at every start. YOR and Nori find it by driving
+- **It forgets its height.** Fit an [end switch](../components/sensors/touch-sensor.md) at the bottom and an [encoder](../components/sensors/encoder.md), and find zero at every start. YOR and Nori find it by driving
   against the stop: use little current for that.
 - **Cables.** Arm power and data move with it. Use a cable chain or a long loose loop, and test a thousand strokes before you trust it.
 - **Desk legs push, they do not pull.** Do not hang a robot from one upside down without asking the maker.

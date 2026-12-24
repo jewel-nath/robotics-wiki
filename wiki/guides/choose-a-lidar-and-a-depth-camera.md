@@ -68,7 +68,8 @@ Figures and their sources are on the cameras' pages; the makers state them, and 
 - **Lidar:** level, 10 to 30 cm above the floor, with a free view all round. Whatever stands on the base, a column or legs, cuts a wedge
   out of its view; put it on the side where the robot seldom drives.
 - **Front camera:** at the front edge, level or a little down. With a view of 65° and 20 cm above the floor, it sees the floor from about
-  0.3 m on (computed). Something that steps in closer is seen by nobody, so add a bumper or a small distance sensor.
+  0.3 m on (computed). Something that steps in closer is seen by nobody, so add a
+  [bumper](../components/sensors/touch-sensor.md) or a small [distance sensor](../components/sensors/distance-sensor.md).
 - **Head camera:** it looks where the arm works, not where the wheels go. It is no replacement for the one in front.
 - **Wrist camera:** behind the fingers, looking along them, with the finger tips in the picture.
 - **Write down each place to the millimetre** in the robot's model. A camera that is 1° off puts an object at 1 m 17 mm beside itself
@@ -87,6 +88,8 @@ Figures and their sources are on the cameras' pages; the makers state them, and 
 
 - **No lidar at all:** a depth or stereo camera with [RTAB-Map](../software/perception/rtab-map.md) maps a flat, with more care and a stronger
   computer.
+- **A lidar from a robot that you copy,** such as Hokuyo's or YDLIDAR's: [2D lidars of other makers](../components/sensors/2d-lidar.md).
+- **Stairs in the building:** no lidar sees them from above. Add [cliff sensors](../components/sensors/distance-sensor.md#stairs-and-edges).
 - **Legs, stairs, outdoors:** a 3D lidar with its IMU: [Choose a SLAM system](choose-a-slam-system.md).
 - **People around it:** none of these is a safety sensor. A machine that can hurt somebody needs a certified safety lidar, which costs more
   than everything on this page, and an emergency stop:

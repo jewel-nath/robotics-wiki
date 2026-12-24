@@ -12,7 +12,7 @@ year: 2022
 license: {hardware: GPL-3.0-only, software: GPL-3.0-only, docs: GPL-3.0-only}
 links: {repo: "https://github.com/peng-zhihui/ElectronBot", docs: "https://github.com/peng-zhihui/ElectronBot/blob/main/enREADME.md", cad: "https://github.com/peng-zhihui/ElectronBot/tree/main/4.CAD-Model", paper: , site: }
 specs: {arms: 2, dof: 6, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "6 modified micro servos (small 3 g servos among them), each with a custom ServoDrive board (STM32F042P6, FM116B driver, potentiometer feedback, PID) on an I2C bus", mcu: "STM32F405RGT6 head board with USB3300 USB-HS PHY", compute: "host PC over USB (C++ SDK, Unity app)", sensors: [usb-camera, USB camera, gesture sensor, MPU6050 accelerometer and gyroscope], sim_models: [], ros2: none}
+stack: {actuators: "6 modified micro servos (small 3 g servos among them), each with a custom ServoDrive board (STM32F042P6, FM116B driver, potentiometer feedback, PID) on an I2C bus", mcu: "STM32F405RGT6 head board with USB3300 USB-HS PHY", compute: "host PC over USB (C++ SDK, Unity app)", sensors: [imu, usb-camera, USB camera, gesture sensor, MPU6050 accelerometer and gyroscope], sim_models: [], ros2: none}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 4, hours: , print_hours: }
 maturity: {last_commit: 2025-02-08, stars: 9609, active: false}

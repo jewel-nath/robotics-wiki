@@ -5,7 +5,7 @@ summary: A motion sensor that works out its own orientation and sends a ready an
 tags: [sensor-fusion]
 keywords: [bno085, bno086, bno080, bno08x, bno055, ceva, bosch, imu, ahrs, orientation, balance, heading, uart-rvc]
 kind: imu
-alternatives: []
+alternatives: [imu]
 evidence: researched
 last_verified: 2026-12-23
 ---
@@ -18,14 +18,14 @@ angle itself. Robots use it to stay upright, to notice that they tip, and to cor
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Maker | Rate (Hz) | Axes | Angle error (°) | Supply (V) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|
-| BNO085 | CEVA | — | 9 | 2.0-3.5 | 3.3 | I2C, SPI, UART | — | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | Error at rest and in motion, with the compass |
-| BNO086 | CEVA | up to 1000 | — | — | — | — | — | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | — |
-| BNO085 board (4754) | Adafruit | — | 9 | — | 3.3-5 | I2C, SPI, UART | [$29.50](https://www.adafruit.com/product/4754), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/4754) | — |
-| BNO055 board (2472) | Adafruit | — | — | — | — | — | [$34.95](https://www.adafruit.com/product/2472), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/2472) | — |
-| LSM6DSOX board (4438) | Adafruit | — | 6 | — | — | — | [$11.95](https://www.adafruit.com/product/4438), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/4438) | Out of stock at the maker's shop on 2026-12-24 |
-| ICM-20948 board (4554) | Adafruit | — | 9 | — | — | — | [$19.95](https://www.adafruit.com/product/4554), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/4554) | — |
+| Model | Maker | Rate (Hz) | Axes | Angle error (°) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BNO085 | CEVA | — | 9 | 2.0-3.5 | 3.3 | — | I2C, SPI, UART | — | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | Error at rest and in motion, with the compass |
+| BNO086 | CEVA | up to 1000 | — | — | — | — | — | — | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | — |
+| BNO085 board (4754) | Adafruit | — | 9 | — | 3.3-5 | — | I2C, SPI, UART | [$29.50](https://www.adafruit.com/product/4754), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/4754) | — |
+| BNO055 board (2472) | Adafruit | — | — | — | — | — | — | [$34.95](https://www.adafruit.com/product/2472), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/2472) | — |
+| LSM6DSOX board (4438) | Adafruit | — | 6 | — | 3.3-5 | 25.6 × 17.8 × 4.6 | I2C, SPI | [$11.95](https://www.adafruit.com/product/4438), 2026-12-23 | [2026-12-24](https://www.adafruit.com/product/4438) | Out of stock at the maker's shop on 2026-12-24 |
+| ICM-20948 board (4554) | Adafruit | — | 9 | — | 3.3-5 | 25.7 × 17.7 × 4.6 | I2C | [$19.95](https://www.adafruit.com/product/4554), 2026-12-23 | [2026-12-24](https://www.adafruit.com/product/4554) | — |
 <!-- models:end -->
 
 ## Specs
@@ -60,6 +60,8 @@ it uses the same hardware as the BNO055, by an agreement between the two firms, 
 
 - **A plain 6-axis chip** such as the LSM6DSOX or the 9-axis ICM-20948, with a filter on your microcontroller:
   cheaper, faster, and yours to tune. Good for balancing robots.
+- **For shaking robots, for the CAN bus, or in a closed box:** [Motion sensors](imu.md) compares the BMI088, Damiao's and WitMotion's modules
+  and the old MPU-6050.
 - **The IMU inside a depth camera** or a [Livox Mid-360](livox-mid-360.md): already paid for, and in step with the pictures or points.
 
 ## Sources

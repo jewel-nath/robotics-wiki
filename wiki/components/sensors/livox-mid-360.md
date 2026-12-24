@@ -22,9 +22,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Mid-360 | Livox | 70 | 40 | 0.1 | 360 × 59 | 200,000 | 10 | 20 | 6.5 | 9-27 | 265 | 65 × 65 × 60 | ethernet | [$979](https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/), 2026-09-21 | [2026-12-23](https://www.livoxtech.com/mid-360/specs) | Error at 10 m. The price is Livox's list price before US tariffs, as DroneXL reports it |
 | Mid-360S | Livox | — | 40 | 0.1 | 360 × 59 | 200,000 | — | — | — | — | 265 | 65 × 65 × 60 | ethernet | [$899](https://aifitlab.com/products/livox-mid-360-lidar), 2026-12-24 | [2026-12-24](https://www.livoxtech.com/mid-360s) | — |
-| Mid-360L | Livox | — | 45 | 0.1 | 360 × 44 | 100,000 | — | — | — | — | 245 | 65 × 65 × 63 | ethernet | — | [2026-12-24](https://www.livoxtech.com/mid-360l) | — |
+| Mid-360L | Livox | — | 45 | 0.1 | 360 × 44 | 100,000 | — | — | — | — | 245 | 65 × 65 × 63 | ethernet | [$600](https://aifitlab.com/products/livox-mid-360l-lidar), 2026-12-24 | [2026-12-24](https://www.livoxtech.com/mid-360l) | — |
 | 4D lidar L1 | Unitree | — | — | — | — | — | — | — | — | — | — | — | — | [$249](https://shop.unitree.com/products/unitree-4d-lidar-l2), 2026-12-23 | [2026-12-23](https://shop.unitree.com/products/unitree-4d-lidar-l2) | — |
 | 4D lidar L2 | Unitree | — | — | — | — | — | — | — | — | — | — | — | — | [$419](https://shop.unitree.com/products/unitree-4d-lidar-l2), 2026-12-23 | [2026-12-23](https://shop.unitree.com/products/unitree-4d-lidar-l2) | — |
+| Airy Lite | RoboSense | 60 | 30 | 0.1 | 360 × 45 | 144,000 | 10 | 10 | 6 | 9-32 | 235 | 72.5 × 64.2 × 65 | ethernet | [$760](https://aifitlab.com/products/robosense-airy-lite-lidar), 2026-12-24 | [2026-12-24](https://aifitlab.com/products/robosense-airy-lite-lidar), a seller's figures | 24 lines, 1.96° apart. The cable with its plug costs extra |
 <!-- models:end -->
 
 ## Specs
@@ -60,6 +61,7 @@ the points for less money [3]. It sees less of the height, 44° in place of 59°
 
 - [SLAMTEC RPLIDAR](slamtec-rplidar.md) and a depth camera: a third of the price for a robot on flat floors.
 - Unitree's 4D lidars L1 and L2, at about a quarter and less than half of the price [5]: less range and fewer points, but all round and 3D.
+- **RoboSense Airy Lite,** in the table above: also cheaper, with 24 regular lines and a view from the horizon up to 45° [7].
 - Compared in [Choose a lidar and a depth camera](../../guides/choose-a-lidar-and-a-depth-camera.md).
 
 ## Sources
@@ -70,3 +72,4 @@ the points for less money [3]. It sees less of the height, 44° in place of 59°
 4. [livox_ros_driver2 README](https://github.com/Livox-SDK/livox_ros_driver2), accessed 2026-12-23
 5. [Unitree shop: 4D lidar L1 and L2](https://shop.unitree.com/products/unitree-4d-lidar-l2), accessed 2026-12-23
 6. [Livox: Mid-360L](https://www.livoxtech.com/mid-360l), accessed 2026-12-24
+7. [AIFITLAB: RoboSense Airy Lite](https://aifitlab.com/products/robosense-airy-lite-lidar), accessed 2026-12-24

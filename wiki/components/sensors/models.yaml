@@ -336,7 +336,7 @@
   does: Half the points of the Mid-360 for less money
   specs: {range_dark_m: 45, min_range_m: 0.1, fov_deg: "360 x 44", points_per_s: 100000, mass_g: 245, size_mm: "65 x 65 x 63"}
   interfaces: [ethernet]
-  price:
+  price: {usd: 600, as_of: 2026-12-24, url: "https://aifitlab.com/products/livox-mid-360l-lidar", at: distributor}
   docs: "https://www.livoxtech.com/mid-360l"
   checked: 2026-12-24
   page: livox-mid-360
@@ -421,11 +421,11 @@
   model: LSM6DSOX board (4438)
   kind: imu
   does: A plain sensor without a compass, for a filter of your own
-  specs: {axes: 6}
-  interfaces: []
+  specs: {axes: 6, voltage_v: "3.3-5", size_mm: "25.6 x 17.8 x 4.6"}
+  interfaces: [i2c, spi]
   price: {usd: 11.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/4438", at: maker}
   docs: "https://www.adafruit.com/product/4438"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: ceva-bno085
   note: Out of stock at the maker's shop on 2026-12-24
 
@@ -434,11 +434,11 @@
   model: ICM-20948 board (4554)
   kind: imu
   does: A plain sensor with a compass, for a filter of your own
-  specs: {axes: 9}
-  interfaces: []
+  specs: {axes: 9, voltage_v: "3.3-5", size_mm: "25.7 x 17.7 x 4.6"}
+  interfaces: [i2c]
   price: {usd: 19.95, as_of: 2026-12-23, url: "https://www.adafruit.com/product/4554", at: maker}
   docs: "https://www.adafruit.com/product/4554"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: ceva-bno085
 
 # ---- cameras, for a Raspberry Pi's camera port ----
@@ -652,3 +652,817 @@
   checked: 2026-12-24
   page: usb-camera
   note: 60 at 720p, 30 at 1080p. 78° from corner to corner. The lists of the ALOHA robots write C922x
+
+# ---- 2D lidars of other makers ----
+
+- id: ydlidar-t-mini-plus
+  maker: ydlidar
+  model: T-mini Plus
+  kind: 2d-lidar
+  does: The smallest one here, on Yahboom's ESP32 car
+  specs: {range_m: 12, range_dark_m: 4, min_range_m: 0.05, points_per_s: 4000, rate_hz: "6-12", angle_step_deg: 0.54, logic_v: 3.3, error_mm: 20, sunlight_lux: 60000, voltage_v: "4.8-5.2", size_mm: "38.6 x 38.6 x 33.9"}
+  interfaces: [uart]
+  price: {usd: 85, as_of: 2026-12-24, url: "https://aifitlab.com/products/ydlidar-t-mini-plus-lidar", at: distributor}
+  docs: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/YDLIDAR_T-mini_Plus_Datasheet.pdf?v=1771759127"
+  checked: 2026-12-24
+  page: 2d-lidar
+  note: "0.54° at 6 turns a second. Takes up to 1 A for a moment at the start; more than 5.2 V can damage it"
+
+- id: robotis-lds-03
+  maker: robotis
+  model: LDS-03
+  kind: 2d-lidar
+  does: The lidar of the TurtleBot3 since 2025
+  specs: {range_m: 12, min_range_m: 0.05, points_per_s: 4000, rate_hz: 10, angle_step_deg: 0.9, logic_v: 3.3, error_mm: "10-20", sunlight_lux: 60000, voltage_v: 5, mass_g: 42, size_mm: "54.7 x 39.7 x 34"}
+  interfaces: [uart]
+  price:
+  docs: "https://docs.robotis.com/docs/systems/turtlebot3/more_info/lds_03/"
+  checked: 2026-12-24
+  page: 2d-lidar
+  note: Error 10 mm up to 1 m, 20 mm beyond. It only sends. No price in USD was found on 2026-12-24
+
+- id: lslidar-n10
+  maker: lslidar
+  model: N10
+  kind: 2d-lidar
+  does: The lidar of the FastBot kit, at a low price
+  specs: {range_m: 12, min_range_m: 0.02, points_per_s: 4500, rate_hz: "6-12", angle_step_deg: "0.48-0.96", error_mm: "30-45", sunlight_lux: 4000, power_w: 1, voltage_v: "4.75-5.25", mass_g: 60, size_mm: "Ø52 x 36.1"}
+  interfaces: [uart]
+  price: {usd: 100, as_of: 2026-12-24, url: "https://aifitlab.com/products/lslidar-n10-lidar", at: distributor}
+  docs: "https://aifitlab.com/products/lslidar-n10-lidar"
+  figures_from: seller
+  checked: 2026-12-24
+  page: 2d-lidar
+  note: Only 4,000 lux, so not beside a sunny window. With its serial adapter
+
+- id: richbeam-lakibeam-1
+  maker: richbeam
+  model: LakiBeam 1
+  kind: 2d-lidar
+  does: Small, with Ethernet and a supply straight from a 24 V battery; two are on the ROBOTIS AI Worker
+  specs: {range_m: 25, range_dark_m: 15, rate_hz: "10-30", angle_step_deg: "0.1-0.25", error_mm: 20, power_w: 2, voltage_v: "9-36", mass_g: 160, size_mm: "60 x 60 x 80"}
+  interfaces: [ethernet, usb]
+  price: {usd: 399, as_of: 2026-12-24, url: "https://aifitlab.com/products/richbeam-lakibeam-lidar", at: distributor}
+  docs: "https://aifitlab.com/products/richbeam-lakibeam-lidar"
+  figures_from: seller
+  checked: 2026-12-24
+  page: 2d-lidar
+  note: Sees 270°. 0.1° at 10 turns a second. The 1S and the 1L have the same figures at this shop and other prices
+
+- id: hokuyo-ust-10lx
+  maker: hokuyo
+  model: UST-10LX
+  kind: 2d-lidar
+  does: "The lidar of the small racing cars: 40 scans a second"
+  specs: {range_m: 10, range_dark_m: 4, min_range_m: 0.06, rate_hz: 40, angle_step_deg: 0.25, error_mm: 40, sunlight_lux: 80000, voltage_v: "10-30", mass_g: 130, size_mm: "50 x 50 x 70"}
+  interfaces: [ethernet]
+  price: {usd: 1200, as_of: 2026-12-24, url: "https://acroname.com/store/scanning-laser-rangefinder-ethernet-r359-ust-10lx", at: distributor}
+  docs: "https://www.hokuyo-aut.jp/search/single.php?serial=167"
+  checked: 2026-12-24
+  page: 2d-lidar
+  note: Sees 270°. 40 Hz is computed from 25 ms a scan. The maker warns of direct sun all the same
+
+- id: hokuyo-utm-30lx
+  maker: hokuyo
+  model: UTM-30LX
+  kind: 2d-lidar
+  does: The long-range one of older research robots such as the PR2
+  specs: {range_m: 30, min_range_m: 0.1, rate_hz: 40, angle_step_deg: 0.25, error_mm: "30-50", voltage_v: "10.8-13.2", mass_g: 370, size_mm: "60 x 60 x 87"}
+  interfaces: [usb]
+  price: {usd: 3975, as_of: 2026-12-24, url: "https://acroname.com/store/r314-hokuyo-laser4", at: distributor}
+  docs: "https://www.hokuyo-aut.jp/search/single.php?serial=169"
+  checked: 2026-12-24
+  page: 2d-lidar
+  note: Sees 270°. 12 V within 10 %, so never straight on a battery of 4 cells or more. 40 Hz is computed from 25 ms a scan
+
+- id: sick-tim571
+  maker: sick
+  model: TiM571-2050101
+  kind: 2d-lidar
+  does: "The industrial one: IP67, made for machines that run all day"
+  specs: {range_m: 25, range_dark_m: 8, min_range_m: 0.05, rate_hz: 15, angle_step_deg: 0.33, sunlight_lux: 80000, power_w: 4, voltage_v: "9-28", mass_g: 250, size_mm: "60 x 60 x 86"}
+  interfaces: [ethernet]
+  price: {usd: 3737.2, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/sick-inc/1075091/12661837", at: distributor}
+  docs: "https://www.sick.com/media/pdf/4/44/444/dataSheet_TiM571-2050101_1075091_en.pdf"
+  checked: 2026-12-24
+  page: 2d-lidar
+  note: Sees 270°. It measures; it is not one of SICK's safety scanners. Out of stock at this shop on 2026-12-24
+
+# ---- a 3D lidar of another maker ----
+
+- id: robosense-airy-lite
+  maker: robosense
+  model: Airy Lite
+  kind: 3d-lidar
+  does: A half dome like the Mid-360 with regular lines, for less money
+  specs: {range_m: 60, range_dark_m: 30, min_range_m: 0.1, fov_deg: "360 x 45", points_per_s: 144000, rate_hz: 10, error_mm: 10, power_w: 6, voltage_v: "9-32", mass_g: 235, size_mm: "72.5 x 64.2 x 65"}
+  interfaces: [ethernet]
+  price: {usd: 760, as_of: 2026-12-24, url: "https://aifitlab.com/products/robosense-airy-lite-lidar", at: distributor}
+  docs: "https://aifitlab.com/products/robosense-airy-lite-lidar"
+  figures_from: seller
+  checked: 2026-12-24
+  page: livox-mid-360
+  note: "24 lines, 1.96° apart. The cable with its plug costs extra"
+
+# ---- plain motion sensors, and modules with a filter inside ----
+
+- id: adafruit-mpu-6050-3886
+  maker: adafruit
+  model: MPU-6050 board (3886)
+  kind: imu
+  does: The classic of thousands of tutorials, without a compass
+  specs: {axes: 6, voltage_v: "3.3-5", mass_g: 1.8, size_mm: "26 x 17.8 x 4.6"}
+  interfaces: [i2c]
+  price: {usd: 12.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/3886", at: maker}
+  docs: "https://www.adafruit.com/product/3886"
+  checked: 2026-12-24
+  page: imu
+  note: Address 0x68. The signal pins take the voltage of the supply. Out of stock at the maker's shop on 2026-12-24
+
+- id: seeed-studio-grove-bmi088
+  maker: seeed-studio
+  model: Grove 6-Axis (BMI088)
+  kind: imu
+  does: Bosch's chip for drones and robots that shake
+  specs: {axes: 6, voltage_v: "3.3-5"}
+  interfaces: [i2c]
+  price: {usd: 28.15, as_of: 2026-12-24, url: "https://www.seeedstudio.com/Grove-6-Axis-Accelerometer-Gyroscope-BMI088.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/Grove-6-Axis_Accelerometer%26Gyroscope_BMI088/"
+  checked: 2026-12-24
+  page: imu
+  note: Up to 24 g and 2,000° a second. Two addresses, 0x19 and 0x69. Shown as a sale price
+
+- id: damiao-dm-imu-l1
+  maker: damiao
+  model: DM-IMU-L1
+  kind: imu
+  does: The BMI088 in a small case with CAN and RS485, for robots with Damiao's motors
+  specs: {rate_hz: "100-1000", axes: 6, power_w: 0.47, voltage_v: "5-28", mass_g: 11.5, size_mm: "36 x 26 x 9"}
+  interfaces: [can, rs485, usb]
+  price: {usd: 35, as_of: 2026-12-24, url: "https://aifitlab.com/products/damiao-dm-imu-l1-bmi088", at: distributor}
+  docs: "https://aifitlab.com/products/damiao-dm-imu-l1-bmi088"
+  figures_from: seller
+  checked: 2026-12-24
+  page: imu
+  note: "Its heading drifts 12.7° in an hour, tilt less than 0.1°. Without cables. It heats itself: 2.5 W while it warms up"
+
+- id: witmotion-wt901c-ttl
+  maker: witmotion
+  model: WT901C-TTL
+  kind: imu
+  does: A closed module that sends ready angles over a serial line
+  specs: {rate_hz: "up to 200", axes: 9, error_deg: 0.2, voltage_v: 5, mass_g: 14.25, size_mm: "51.3 x 36 x 15"}
+  interfaces: [uart]
+  price: {usd: 40, as_of: 2026-12-24, url: "https://aifitlab.com/products/witmotion-wt901c-sensor", at: distributor}
+  docs: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/WitMotion-WT901C-TTL-Datasheet.pdf?v=1783331314"
+  checked: 2026-12-24
+  page: imu
+  note: "Error of the tilt, lying level. The mass is the shop's. The RS232 and RS485 versions look the same and take up to 36 V: never feed this one with their supply"
+
+# ---- encoders ----
+
+- id: adafruit-as5600-6357
+  maker: adafruit
+  model: AS5600 board (6357)
+  kind: encoder
+  does: Reads the angle of a magnet, for slow joints and first motor-control projects
+  specs: {error_deg: 0.4, voltage_v: "3.3-5", encoder_counts: 4096}
+  interfaces: [i2c, analog]
+  price: {usd: 5.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/6357", at: maker}
+  docs: "https://www.adafruit.com/product/6357"
+  checked: 2026-12-24
+  page: encoder
+  note: Always address 0x36. 12 bits. The magnet is not in the box. Out of stock at the maker's shop on 2026-12-24
+
+- id: ams-osram-as5047p-adapter-board
+  maker: ams-osram
+  model: AS5047P-TS_EK_AB
+  kind: encoder
+  does: Fast enough for the motors of a legged robot, up to 28,000 rpm
+  specs: {voltage_v: "3.3-5", encoder_counts: 16384}
+  interfaces: [spi, quadrature-encoder, pwm]
+  price:
+  docs: "https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf"
+  checked: 2026-12-24
+  page: encoder
+  note: Takes 3.0 to 3.6 V or 4.5 to 5.5 V, by how it is wired, and nothing between. 14 bits over SPI. Discontinued at DigiKey, without a price there, on 2026-12-24. The chip belongs to Infineon now
+
+- id: rev-robotics-through-bore-encoder-v2
+  maker: rev-robotics
+  model: Through Bore Encoder V2
+  kind: encoder
+  does: Slides over a shaft; keeps its zero after power-off
+  specs: {logic_v: 3.3, error_deg: 0.5, voltage_v: "3.3-5", encoder_counts: 8192, mass_g: 23}
+  interfaces: [quadrature-encoder, pwm]
+  price: {usd: 48, as_of: 2026-12-24, url: "https://www.revrobotics.com/rev-11-3174/", at: maker}
+  docs: "https://www.revrobotics.com/rev-11-3174/"
+  checked: 2026-12-24
+  page: encoder
+  note: The full angle comes as a pulse of 12 bits, 1,000 times a second. For 1/2 inch hexagon shafts, with inserts for others. Up to 10,000 rpm
+
+- id: ctr-electronics-cancoder
+  maker: ctr-electronics
+  model: CANcoder
+  kind: encoder
+  does: An angle sensor on the CAN bus, for steered wheels
+  specs: {voltage_v: "6-16"}
+  interfaces: [can]
+  price: {usd: 73.49, as_of: 2026-12-24, url: "https://store.ctr-electronics.com/products/cancoder", at: maker}
+  docs: "https://store.ctr-electronics.com/products/cancoder"
+  checked: 2026-12-24
+  page: encoder
+  note: The price is without wires; with wires it costs more. CAN 2.0 and CAN FD. The maker's own software reads it. Not for a 24 V supply
+
+- id: same-sky-amt102-v
+  maker: same-sky
+  model: AMT102-V
+  kind: encoder
+  does: A cheap encoder for the back of a motor with a shaft of 2 to 8 mm
+  specs: {voltage_v: "3.6-5.5", encoder_counts: 8192}
+  interfaces: [quadrature-encoder]
+  price: {usd: 36.29, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/AMT102-V/827015", at: distributor}
+  docs: "https://cdn.automationdirect.com/static/manuals/surestepmanual/amt10datasheet.pdf"
+  checked: 2026-12-24
+  page: encoder
+  note: "2,048 lines, computed times 4; small switches set 16 sizes from 48. Its signals are nearly as high as its supply, so 5 V needs a level shifter to a 3.3 V board"
+
+- id: broadcom-aedt-9810-z00
+  maker: broadcom
+  model: AEDT-9810-Z00
+  kind: encoder
+  does: The fine optical one in the motors of the Solo robots and the TriFinger
+  specs: {voltage_v: "4.5-5.5", encoder_counts: 20000}
+  interfaces: [quadrature-encoder]
+  price: {usd: 51.5, as_of: 2026-12-24, url: "https://www.digikey.com/en/products/detail/broadcom-limited/AEDT-9810-Z00/5357137", at: distributor}
+  docs: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1917/AEDT-981x.pdf"
+  checked: 2026-12-24
+  page: encoder
+  note: "5,000 lines, computed times 4. The disc is not in the box and must sit exactly. The supply range is the shop's. Up to 12,000 rpm"
+
+- id: pololu-magnetic-encoder-3081
+  maker: pololu
+  model: Magnetic Encoder Pair Kit (3081)
+  kind: encoder
+  does: Turns two micro gear motors with a long back shaft into motors with encoders
+  specs: {voltage_v: "2.7-18", encoder_counts: 12}
+  interfaces: [quadrature-encoder]
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/3081", at: maker}
+  docs: "https://www.pololu.com/product/3081"
+  checked: 2026-12-24
+  page: encoder
+  note: "Counts of the motor's own shaft: times the gear ratio for the wheel. For two motors"
+
+# ---- distance sensors, by sound ----
+
+- id: adafruit-hc-sr04-3942
+  maker: adafruit
+  model: HC-SR04 (3942)
+  kind: distance-sensor
+  does: The usual one of school robots, by sound
+  specs: {range_m: 4, min_range_m: 0.02, logic_v: 5, voltage_v: 5, mass_g: 8.7, size_mm: "45.5 x 20 x 15.5"}
+  interfaces: [pulse]
+  price: {usd: 3.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/3942", at: maker}
+  docs: "https://www.adafruit.com/product/3942"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: "Its Echo pin gives 5 V: a 3.3 V board needs the two resistors from the bag. Best from 0.1 to 2.5 m. 15° wide"
+
+- id: adafruit-rcwl-1601-4007
+  maker: adafruit
+  model: RCWL-1601 (4007)
+  kind: distance-sensor
+  does: The same for boards with 3.3 V
+  specs: {range_m: 4.5, min_range_m: 0.02, logic_v: "3-5", voltage_v: "3-5.5", mass_g: 6}
+  interfaces: [pulse]
+  price: {usd: 3.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/4007", at: maker}
+  docs: "https://www.adafruit.com/product/4007"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: The signals have the voltage of the supply, so feed it with 3.3 V. Best from 0.1 to 2.5 m. Works with programs for the HC-SR04, its size differs
+
+- id: dfrobot-a02yyuw
+  maker: dfrobot
+  model: A02YYUW (SEN0311)
+  kind: distance-sensor
+  does: Closed and waterproof, for outdoors and for wet floors
+  specs: {range_m: 4.5, min_range_m: 0.03, rate_hz: 10, voltage_v: "3.3-5"}
+  interfaces: [uart]
+  price: {usd: 15.9, as_of: 2026-12-24, url: "https://www.dfrobot.com/product-1935.html", at: maker}
+  docs: "https://wiki.dfrobot.com/sen0311/"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: IP67, 60° wide. 10 Hz is computed from its answer in 100 ms. To a flat thing
+
+- id: maxbotix-mb7060
+  maker: maxbotix
+  model: MB7060
+  kind: distance-sensor
+  does: The tough one of delivery and field robots, IP67
+  specs: {range_m: 7.65, min_range_m: 0.2, rate_hz: 10, voltage_v: "3-5.5"}
+  interfaces: [analog, pulse, rs232]
+  price: {usd: 99.95, as_of: 2026-12-24, url: "https://maxbotix.com/products/mb7060", at: maker}
+  docs: "https://maxbotix.com/products/mb7060"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: Steps of 1 cm. Reports 20 cm for all that is nearer. The price is for the plain housing without extra coating
+
+# ---- distance sensors, by light ----
+
+- id: adafruit-vl53l4cd-5396
+  maker: adafruit
+  model: VL53L4CD board (5396)
+  kind: distance-sensor
+  does: Exact from 1 mm on, for a gripper or for looking at the floor
+  specs: {range_m: 1.3, min_range_m: 0.001, rate_hz: "up to 100", voltage_v: "3-5", mass_g: 1.8, size_mm: "25.5 x 17.7 x 4.6"}
+  interfaces: [i2c]
+  price: {usd: 14.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/5396", at: maker}
+  docs: "https://www.adafruit.com/product/5396"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: "18° wide. The signal pins take 3 or 5 V"
+
+- id: pololu-vl53l1x-3415
+  maker: pololu
+  model: VL53L1X carrier (3415)
+  kind: distance-sensor
+  does: One distance up to 4 m, the size of a fingernail
+  specs: {range_m: 4, min_range_m: 0.04, rate_hz: "up to 50", voltage_v: "2.6-5.5", mass_g: 0.5, size_mm: "18 x 13 x 2"}
+  interfaces: [i2c]
+  price: {usd: 22.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/3415", at: maker}
+  docs: "https://www.pololu.com/product/3415"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: "4 m only in the dark; the short mode reaches about 1.3 m, stands the most light and gives the 50 Hz, the others 30. Same address for each at the start"
+
+- id: sparkfun-vl53l5cx-18642
+  maker: sparkfun
+  model: Qwiic ToF Imager VL53L5CX
+  kind: distance-sensor
+  does: "64 distances at once in a grid of 8 x 8: a very coarse depth camera"
+  specs: {range_m: 4, rate_hz: "up to 60", voltage_v: 3.3}
+  interfaces: [i2c]
+  price: {usd: 32.5, as_of: 2026-12-24, url: "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html", at: maker}
+  docs: "https://www.sparkfun.com/sparkfun-qwiic-tof-imager-vl53l5cx.html"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: "63° from corner to corner. Only 3.3 V"
+
+- id: benewake-tf-luna
+  maker: benewake
+  model: TF-Luna
+  kind: distance-sensor
+  does: A narrow beam up to 8 m, also in the sun
+  specs: {range_m: 8, range_dark_m: 2.5, min_range_m: 0.2, rate_hz: "up to 250", logic_v: 3.3, error_mm: 60, sunlight_lux: 70000, power_w: 0.35, voltage_v: "3.7-5.2", mass_g: "up to 5", size_mm: "35 x 21.25 x 12.5"}
+  interfaces: [uart, i2c]
+  price: {usd: 30.99, as_of: 2026-12-24, url: "https://www.waveshare.com/product/modules/sensors/light-ranging/tf-luna-lidar-range-sensor.htm", at: distributor}
+  docs: "https://en.benewake.com/uploadfiles/2025/04/20250430174501874.pdf"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: "2° wide. The error is up to 3 m, then 2 %. 100 Hz as delivered. Blind under 20 cm. The mass is the shop's"
+
+- id: benewake-tfmini-plus
+  maker: benewake
+  model: TFmini Plus
+  kind: distance-sensor
+  does: "The TF-Luna's bigger brother: 12 m in a closed case"
+  specs: {range_m: 12, min_range_m: 0.1, rate_hz: "up to 1000", logic_v: 3.3, error_mm: 50, sunlight_lux: 70000, power_w: 0.55, voltage_v: "4.5-5.5", mass_g: 11, size_mm: "35 x 18.5 x 21"}
+  interfaces: [uart]
+  price: {usd: 88.95, as_of: 2026-12-24, url: "https://www.sparkfun.com/tfmini-plus-micro-lidar-module.html", at: distributor}
+  docs: "https://www.sparkfun.com/tfmini-plus-micro-lidar-module.html"
+  figures_from: seller
+  checked: 2026-12-24
+  page: distance-sensor
+  note: "3.6° wide, IP65. The error is up to 6 m, then 1 %. Takes up to 0.5 A for a moment"
+
+- id: sharp-gp2y0a21yk0f
+  maker: sharp
+  model: GP2Y0A21YK0F
+  kind: distance-sensor
+  does: "The old infrared eye of many robots: a voltage for a distance"
+  specs: {range_m: 0.8, min_range_m: 0.1, rate_hz: 26, voltage_v: "4.5-5.5", mass_g: 3.5, size_mm: "44.5 x 18.9 x 13.5"}
+  interfaces: [analog]
+  price: {usd: 12.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/136", at: distributor}
+  docs: "https://www.pololu.com/product/136"
+  figures_from: seller
+  checked: 2026-12-24
+  page: distance-sensor
+  note: Nearer than 10 cm it reads as if far away. 26 Hz is computed from 38 ms. Its signal goes up to about 3 V
+
+# ---- sensors for a line or an edge, by reflected light ----
+
+- id: pololu-gp2y0d810-1134
+  maker: pololu
+  model: GP2Y0D810Z0F carrier (1134)
+  kind: distance-sensor
+  does: "Says only yes or no within 10 cm: floor or no floor"
+  specs: {range_m: 0.1, min_range_m: 0.02, rate_hz: 390, voltage_v: "2.7-6.2", mass_g: 1.5, size_mm: "21.6 x 8.9 x 10.4"}
+  interfaces: [digital]
+  price: {usd: 13.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/1134", at: maker}
+  docs: "https://www.pololu.com/product/1134"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: Low means that something is there. 390 Hz is computed from 2.56 ms
+
+- id: pololu-qtr-md-06a
+  maker: pololu
+  model: QTR-MD-06A (4246)
+  kind: distance-sensor
+  does: Six eyes in a row, 8 mm apart, to follow a line
+  specs: {range_m: 0.04, voltage_v: "2.9-5.5", mass_g: 2.3, size_mm: "45 x 20 x 2.5"}
+  interfaces: [analog]
+  price: {usd: 8.01, as_of: 2026-12-24, url: "https://www.pololu.com/product/4246", at: maker}
+  docs: "https://www.pololu.com/product/4246"
+  checked: 2026-12-24
+  page: distance-sensor
+  note: Best 5 mm above the floor. The signals go up to the supply voltage, so feed it with 3.3 V on a 3.3 V board
+
+# ---- force ----
+
+- id: sparkfun-tal220b-5kg
+  maker: sparkfun
+  model: TAL220B load cell, 5 kg
+  kind: force-sensor
+  does: "A metal bar that bends a little: weighs what a gripper or a tray holds"
+  specs: {force_n: 49, size_mm: "55 x 12.7 x 12.7"}
+  interfaces: [bridge]
+  price: {usd: 15.5, as_of: 2026-12-24, url: "https://www.sparkfun.com/load-cell-5kg-straight-bar-tal220b.html", at: maker}
+  docs: "https://www.sparkfun.com/load-cell-5kg-straight-bar-tal220b.html"
+  checked: 2026-12-24
+  page: force-sensor
+  note: "49 N is computed from 5 kg. It needs an amplifier such as the two below"
+
+- id: sparkfun-hx711-13879
+  maker: sparkfun
+  model: Load Cell Amplifier HX711
+  kind: force-sensor
+  does: The usual amplifier for one load cell
+  specs: {rate_hz: "10-80", voltage_v: "2.7-5"}
+  interfaces: [clock-data]
+  price: {usd: 4.95, as_of: 2026-12-24, url: "https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html", at: maker}
+  docs: "https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html"
+  checked: 2026-12-24
+  page: force-sensor
+  note: "10 or 80 readings a second. Two wires of its own kind, not I2C"
+
+- id: adafruit-nau7802-4538
+  maker: adafruit
+  model: NAU7802 board (4538)
+  kind: force-sensor
+  does: The amplifier with I2C, for two load cells
+  specs: {voltage_v: "3.3-5", mass_g: 2.3, size_mm: "25.3 x 23 x 4.5"}
+  interfaces: [i2c]
+  price: {usd: 5.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/4538", at: maker}
+  docs: "https://www.adafruit.com/product/4538"
+  checked: 2026-12-24
+  page: force-sensor
+  note: Always address 0x2A. The second input is on boards since June 2025
+
+- id: alpha-mf01a-fsr-166
+  maker: alpha
+  model: MF01A-N-221-A01
+  kind: force-sensor
+  does: "A thin film that feels pressure: is something in the hand?"
+  specs: {force_n: "0.3-10", mass_g: 0.9, size_mm: "60.4 x 18.33 x 0.56"}
+  interfaces: [analog]
+  price: {usd: 3.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/166", at: distributor}
+  docs: "https://www.adafruit.com/product/166"
+  figures_from: seller
+  checked: 2026-12-24
+  page: force-sensor
+  note: "Two pieces differ by 10 %: good for more or less, not for grams. Its round field is 1/2 inch wide"
+
+- id: robotiq-ft-300-s
+  maker: robotiq
+  model: FT 300-S
+  kind: force-sensor
+  does: Six axes at the wrist of an industrial arm
+  specs: {force_n: 300, rate_hz: 100, mass_g: 440}
+  interfaces: [rs485]
+  price:
+  docs: "https://blog.robotiq.com/hubfs/Product-sheets/FT%20300/ur/Product_sheet-FT300S_FC_EN.pdf"
+  checked: 2026-12-24
+  page: force-sensor
+  note: "30 N·m too. IP65. No price on the maker's page"
+
+- id: paxini-px6d-75a
+  maker: paxini
+  model: PX6D-75A
+  kind: force-sensor
+  does: Six axes for a lighter arm, with a choice of buses
+  specs: {force_n: 50, rate_hz: 1000, voltage_v: "9-24", mass_g: 180, size_mm: "Ø75 x 24"}
+  interfaces: [rs485, can, usb, ethercat]
+  price: {usd: 1080, as_of: 2026-12-24, url: "https://aifitlab.com/products/paxini-tech-px6d-6-axis-force-torque-sensor", at: distributor}
+  docs: "https://aifitlab.com/products/paxini-tech-px6d-6-axis-force-torque-sensor"
+  figures_from: seller
+  checked: 2026-12-24
+  page: force-sensor
+  note: "2 N·m too. One bus, chosen when you order; the USB version takes 5 V. Error 0.5 % of the full range, by the maker's own word"
+
+# ---- touch ----
+
+- id: pololu-snap-action-switch-1402
+  maker: pololu
+  model: Snap-action switch, 16.7 mm lever (1402)
+  kind: touch-sensor
+  does: A switch with a lever for bumpers, feet and the ends of a rail
+  specs: {size_mm: "20 x 6.4 x 10.2"}
+  interfaces: [contact]
+  price: {usd: 2.37, as_of: 2026-12-24, url: "https://www.pololu.com/product/1402", at: maker}
+  docs: "https://www.pololu.com/product/1402"
+  checked: 2026-12-24
+  page: touch-sensor
+  note: Clicks at 0.9 N at most. Opens or closes, as you wire it
+
+- id: adafruit-mpr121-1982
+  maker: adafruit
+  model: MPR121 board (1982)
+  kind: touch-sensor
+  does: "Twelve touch fields of copper foil or wire: a robot's head that feels a hand"
+  specs: {voltage_v: "3-5"}
+  interfaces: [i2c]
+  price: {usd: 7.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/1982", at: maker}
+  docs: "https://www.adafruit.com/product/1982"
+  checked: 2026-12-24
+  page: touch-sensor
+  note: Address 0x5A, and three others
+
+- id: wowrobo-wowskin
+  maker: wowrobo
+  model: WowSkin
+  kind: touch-sensor
+  does: A soft magnetic skin on the fingers of an SO-101 or a Koch arm, after the open AnySkin
+  specs: {}
+  interfaces: [i2c]
+  price: {usd: 209.99, as_of: 2026-12-24, url: "https://openelab.com/products/wowrobo-robotics-enhanced-anyskin-premium", at: distributor}
+  docs: "https://openelab.io/products/wowrobo-robotics-enhanced-anyskin-premium"
+  figures_from: seller
+  checked: 2026-12-24
+  page: touch-sensor
+  note: With one skin, its magnet board and a small microcontroller board. The shop promises none of AnySkin's measured results for it
+
+- id: paxini-px-6ax-gen3
+  maker: paxini
+  model: PX-6AX GEN3, Elite
+  kind: touch-sensor
+  does: Fingertips that feel push and slip in many points
+  specs: {force_n: 25, rate_hz: "up to 1000", voltage_v: "3-5"}
+  interfaces: []
+  price: {usd: 70.25, as_of: 2026-12-24, url: "https://aifitlab.com/products/paxini-tech-px-6ax-gen3-multidimensional-tactile-sensor", at: distributor}
+  docs: "https://aifitlab.com/products/paxini-tech-px-6ax-gen3-multidimensional-tactile-sensor"
+  figures_from: seller
+  checked: 2026-12-24
+  page: touch-sensor
+  note: "25 N straight, 10 N sideways. The price is that of the Elite series; the others cost three to eight times as much, and a converter board comes on top"
+
+- id: gelsight-digit
+  maker: gelsight
+  model: DIGIT
+  kind: touch-sensor
+  does: A camera behind a soft pad, small enough for a finger; its design is open
+  specs: {}
+  interfaces: [usb]
+  price: {usd: 355, as_of: 2026-12-24, url: "https://www.gelsight.com/product/digit-tactile-sensor/", at: maker}
+  docs: "https://digit.ml/digit"
+  checked: 2026-12-24
+  page: touch-sensor
+  note: "4 to 6 weeks to wait"
+
+- id: gelsight-mini
+  maker: gelsight
+  model: GelSight Mini
+  kind: touch-sensor
+  does: The same idea with a finer picture, for research on touch
+  specs: {}
+  interfaces: [usb]
+  price: {usd: 510, as_of: 2026-12-24, url: "https://www.gelsight.com/product/gelsight-mini-system/", at: maker}
+  docs: "https://www.gelsight.com/products/gelsightmini/"
+  checked: 2026-12-24
+  page: touch-sensor
+  note: The gel wears and is changed by hand. 4 to 6 weeks to wait
+
+# ---- current, voltage and power ----
+
+- id: adafruit-ina219-904
+  maker: adafruit
+  model: INA219 board (904)
+  kind: current-sensor
+  does: Voltage and current of one small branch
+  specs: {voltage_v: "3-5", max_voltage_v: 26, rated_current_a: 3.2, size_mm: "25.6 x 20.4 x 4.7"}
+  interfaces: [i2c]
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/904", at: maker}
+  docs: "https://www.adafruit.com/product/904"
+  checked: 2026-12-24
+  page: current-sensor
+  note: "26 V is where the chip breaks. Too low for a pack of 8 LiFePO4 cells, and too tight for 6 Li-ion cells. Four addresses"
+
+- id: adafruit-ina3221-6062
+  maker: adafruit
+  model: INA3221 board (6062)
+  kind: current-sensor
+  does: Three branches at once, such as computer, servos and motors
+  specs: {voltage_v: "2.7-5.5", max_voltage_v: 26, rated_current_a: 3.2, mass_g: 5.8, size_mm: "38.6 x 22.9 x 10.5"}
+  interfaces: [i2c]
+  price: {usd: 10.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/6062", at: maker}
+  docs: "https://www.adafruit.com/product/6062"
+  checked: 2026-12-24
+  page: current-sensor
+  note: "3.2 A on each branch. Two addresses"
+
+- id: adafruit-ina260-4226
+  maker: adafruit
+  model: INA260 board (4226)
+  kind: current-sensor
+  does: "Up to 15 A with the resistor inside the chip: nothing to calibrate"
+  specs: {voltage_v: "3-5", max_voltage_v: 36, rated_current_a: 15, size_mm: "22.9 x 22.8 x 2.7"}
+  interfaces: [i2c]
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/4226", at: maker}
+  docs: "https://www.adafruit.com/product/4226"
+  checked: 2026-12-24
+  page: current-sensor
+  note: For a 24 V robot that takes less than 15 A. The size is without its screw terminal. Four addresses
+
+- id: adafruit-ina228-5832
+  maker: adafruit
+  model: INA228 board (5832)
+  kind: current-sensor
+  does: For packs up to 85 V, and very fine
+  specs: {voltage_v: "3-5", max_voltage_v: 85, rated_current_a: 10, mass_g: 3.3, size_mm: "25.8 x 20.2 x 10.1"}
+  interfaces: [i2c]
+  price: {usd: 14.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/5832", at: maker}
+  docs: "https://www.adafruit.com/product/5832"
+  checked: 2026-12-24
+  page: current-sensor
+  note: Address 0x40 at the start. The one for 36 V and 48 V packs
+
+- id: texas-instruments-ina226
+  maker: texas-instruments
+  model: INA226
+  kind: current-sensor
+  does: The chip for a circuit board of your own, with a resistor that you choose
+  specs: {voltage_v: "2.7-5.5", max_voltage_v: 36}
+  interfaces: [i2c]
+  price: {usd: 2.27, as_of: 2026-12-24, url: "https://www.ti.com/product/INA226", at: maker}
+  docs: "https://www.ti.com/lit/ds/symlink/ina226.pdf"
+  checked: 2026-12-24
+  page: current-sensor
+  note: "The price is for one chip, rounded. The resistor sets the current. Cheap boards with it differ: read the number on their resistor"
+
+- id: pololu-acs72981-050b3-5270
+  maker: pololu
+  model: ACS72981-050B3 carrier (5270)
+  kind: current-sensor
+  does: "For the main cable: 50 A in both directions, without contact to the signal side"
+  specs: {voltage_v: "3-3.6", rated_current_a: 50, size_mm: "35.6 x 30.5"}
+  interfaces: [analog]
+  price: {usd: 16.95, as_of: 2026-12-24, url: "https://www.pololu.com/product/5270", at: maker}
+  docs: "https://www.pololu.com/product/5270"
+  checked: 2026-12-24
+  page: current-sensor
+  note: "1.65 V means no current, then 26.4 mV for each ampere. Only 3.3 V; others go to 200 A or take 5 V. The size is turned from inches"
+
+# ---- GPS ----
+
+- id: adafruit-ultimate-gps-746
+  maker: adafruit
+  model: Ultimate GPS (746)
+  kind: gps
+  does: Easy, with its antenna on the board
+  specs: {rate_hz: "up to 10", logic_v: 3.3, position_error_m: 3, voltage_v: "3-5.5", mass_g: 8.5, size_mm: "25.5 x 35 x 6.5"}
+  interfaces: [uart]
+  price: {usd: 29.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/746", at: maker}
+  docs: "https://www.adafruit.com/product/746"
+  checked: 2026-12-24
+  page: gps
+  note: Only GPS satellites. Its inputs stand 5 V
+
+- id: sparkfun-max-m10s
+  maker: sparkfun
+  model: MAX-M10S breakout
+  kind: gps
+  does: Little power, four families of satellites
+  specs: {rate_hz: "up to 10", logic_v: 3.3, position_error_m: 1.5, voltage_v: 3.3, size_mm: "44.2 x 30.5"}
+  interfaces: [i2c, uart]
+  price: {usd: 45.95, as_of: 2026-12-24, url: "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html", at: maker}
+  docs: "https://www.sparkfun.com/sparkfun-gnss-receiver-breakout-max-m10s-qwiic.html"
+  checked: 2026-12-24
+  page: gps
+  note: The antenna is bought apart. The size is turned from inches
+
+- id: waveshare-lc29h-gps-hat
+  maker: waveshare
+  model: LC29H GPS HAT
+  kind: gps
+  does: The cheap way to centimetres, on a Raspberry Pi
+  specs: {rate_hz: "1-10", logic_v: 3.3, position_error_m: 1, voltage_v: 5, size_mm: "65 x 30.5"}
+  interfaces: [uart, i2c]
+  price: {usd: 39.99, as_of: 2026-12-24, url: "https://www.waveshare.com/lc29h-gps-hat.htm", at: maker}
+  docs: "https://www.waveshare.com/lc29h-gps-hat.htm"
+  checked: 2026-12-24
+  page: gps
+  note: The lowest price, for one of three versions. AA has no RTK, DA is the one for the robot with 1 cm and once a second, BS is the base station. Antenna in the box
+
+- id: sparkfun-lg290p
+  maker: sparkfun
+  model: Quadband RTK breakout LG290P
+  kind: gps
+  does: Centimetres on four bands, for less than the ZED-F9P
+  specs: {rate_hz: "up to 20", position_error_m: 0.7, size_mm: "43.2 x 43.2"}
+  interfaces: [usb, uart]
+  price: {usd: 189.95, as_of: 2026-12-24, url: "https://www.sparkfun.com/sparkfun-quadband-gnss-rtk-breakout-lg290p-qwiic.html", at: maker}
+  docs: "https://www.sparkfun.com/sparkfun-quadband-gnss-rtk-breakout-lg290p-qwiic.html"
+  checked: 2026-12-24
+  page: gps
+  note: "0.8 cm with corrections. The antenna is bought apart"
+
+- id: sparkfun-zed-f9p-sma
+  maker: sparkfun
+  model: GPS-RTK-SMA breakout ZED-F9P
+  kind: gps
+  does: The best known receiver for centimetres, in many field robots
+  specs: {rate_hz: "up to 20", logic_v: 3.3, position_error_m: 2.5, voltage_v: "3.3-5", mass_g: 6.8, size_mm: "43.5 x 43.2"}
+  interfaces: [usb, uart, i2c, spi]
+  price: {usd: 259.95, as_of: 2026-12-24, url: "https://www.sparkfun.com/sparkfun-gps-rtk-sma-breakout-zed-f9p-qwiic.html", at: maker}
+  docs: "https://www.sparkfun.com/sparkfun-gps-rtk-sma-breakout-zed-f9p-qwiic.html"
+  checked: 2026-12-24
+  page: gps
+  note: "1 cm with corrections. The antenna is bought apart"
+
+# ---- air and climate ----
+
+- id: adafruit-bme280-2652
+  maker: adafruit
+  model: BME280 board (2652)
+  kind: climate-sensor
+  does: Temperature, humidity and pressure in one
+  specs: {voltage_v: "3-5", size_mm: "25.2 x 18 x 4.6"}
+  interfaces: [i2c, spi]
+  price: {usd: 14.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/2652", at: maker}
+  docs: "https://www.adafruit.com/product/2652"
+  checked: 2026-12-24
+  page: climate-sensor
+  note: Within 1 °C, 3 % humidity and 1 hPa
+
+- id: adafruit-sht40-4885
+  maker: adafruit
+  model: SHT40 board (4885)
+  kind: climate-sensor
+  does: Only temperature and humidity, but right
+  specs: {voltage_v: "3.3-5"}
+  interfaces: [i2c]
+  price: {usd: 5.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/4885", at: maker}
+  docs: "https://www.adafruit.com/product/4885"
+  checked: 2026-12-24
+  page: climate-sensor
+  note: Within 0.2 °C and 1.8 % humidity, typically. Always address 0x44
+
+- id: adafruit-ds18b20-381
+  maker: adafruit
+  model: DS18B20 with cable (381)
+  kind: climate-sensor
+  does: A steel tube on 91 cm of cable, for the battery or a motor
+  specs: {voltage_v: "3-5.5"}
+  interfaces: [1-wire]
+  price: {usd: 9.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/381", at: maker}
+  docs: "https://www.adafruit.com/product/381"
+  checked: 2026-12-24
+  page: climate-sensor
+  note: Within 0.5 °C from -10 to 85 °C. Many on one pin. The cable stands 100 °C at most. A reading takes up to 0.75 s
+
+- id: adafruit-bme688-5046
+  maker: adafruit
+  model: BME688 board (5046)
+  kind: climate-sensor
+  does: The BME280 with a nose for vapours
+  specs: {voltage_v: "3.3-5", size_mm: "25.5 x 17.6 x 4.6"}
+  interfaces: [i2c, spi]
+  price: {usd: 19.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/5046", at: maker}
+  docs: "https://www.adafruit.com/product/5046"
+  checked: 2026-12-24
+  page: climate-sensor
+  note: One number for all vapours together; it cannot tell gases apart. Run it for 48 hours first
+
+- id: adafruit-scd-41-5190
+  maker: adafruit
+  model: SCD-41 board (5190)
+  kind: climate-sensor
+  does: "Measures CO2 itself: is the room full of people or aired?"
+  specs: {voltage_v: "3.3-5", size_mm: "25.5 x 22.8 x 7.7"}
+  interfaces: [i2c]
+  price: {usd: 49.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/5190", at: maker}
+  docs: "https://www.adafruit.com/product/5190"
+  checked: 2026-12-24
+  page: climate-sensor
+  note: "400 to 5,000 ppm, within 40 ppm and 5 %. Always address 0x62"
+
+- id: adafruit-pmsa003i-4632
+  maker: adafruit
+  model: PMSA003I board (4632)
+  kind: climate-sensor
+  does: Counts dust and smoke in the air with a laser and a small fan
+  specs: {rate_hz: 1, logic_v: 3.3, voltage_v: "3.3-5", mass_g: 28, size_mm: "51 x 35.5 x 13.6"}
+  interfaces: [i2c]
+  price: {usd: 44.95, as_of: 2026-12-24, url: "https://www.adafruit.com/product/4632", at: maker}
+  docs: "https://www.adafruit.com/product/4632"
+  checked: 2026-12-24
+  page: climate-sensor
+  note: Always address 0x12. Takes up to 0.1 A

@@ -1,0 +1,73 @@
+---
+type: part
+name: Motion sensors (IMU)
+summary: "A plain chip that you filter yourself, a chip that gives ready angles, or a closed module on CAN or serial: which motion sensor for a balancing robot, a legged one or a base, and what to do with the old MPU-6050."
+tags: [sensor-fusion, flight-control, can-bus]
+keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, icm-42688, dm-imu-l1, wt901c, witmotion, damiao, grove, ahrs, drift, balance, madgwick]
+kind: imu
+alternatives: [ceva-bno085]
+evidence: researched
+last_verified: 2026-12-24
+---
+
+# Motion sensors (IMU)
+
+An IMU feels turning and acceleration, and from both a program works out the tilt. The usual choice for a first robot has its own page: the
+[BNO085](ceva-bno085.md) gives ready angles. This page is about the others.
+
+<!-- models:start -->
+The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+| Model | Maker | Rate (Hz) | Axes | Angle error (°) | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MPU-6050 board (3886) | Adafruit | — | 6 | — | — | 3.3-5 | 1.8 | 26 × 17.8 × 4.6 | I2C | [$12.95](https://www.adafruit.com/product/3886), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/3886) | Address 0x68. The signal pins take the voltage of the supply. Out of stock at the maker's shop on 2026-12-24 |
+| Grove 6-Axis (BMI088) | Seeed Studio | — | 6 | — | — | 3.3-5 | — | — | I2C | [$28.15](https://www.seeedstudio.com/Grove-6-Axis-Accelerometer-Gyroscope-BMI088.html), 2026-12-24 | [2026-12-24](https://wiki.seeedstudio.com/Grove-6-Axis_Accelerometer%26Gyroscope_BMI088/) | Up to 24 g and 2,000° a second. Two addresses, 0x19 and 0x69. Shown as a sale price |
+| DM-IMU-L1 | Damiao | 100-1000 | 6 | — | 0.47 | 5-28 | 11.5 | 36 × 26 × 9 | CAN, RS485, USB | [$35](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), 2026-12-24 | [2026-12-24](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), a seller's figures | Its heading drifts 12.7° in an hour, tilt less than 0.1°. Without cables. It heats itself: 2.5 W while it warms up |
+| WT901C-TTL | WitMotion | up to 200 | 9 | 0.2 | — | 5 | 14.25 | 51.3 × 36 × 15 | UART | [$40](https://aifitlab.com/products/witmotion-wt901c-sensor), 2026-12-24 | [2026-12-24](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/WitMotion-WT901C-TTL-Datasheet.pdf?v=1783331314) | Error of the tilt, lying level. The mass is the shop's. The RS232 and RS485 versions look the same and take up to 36 V: never feed this one with their supply |
+<!-- models:end -->
+
+Lines without a source number are the wiki's own advice, or follow from the figures above.
+
+## Which one
+
+| Robot | Take | Why |
+|---|---|---|
+| A base that should drive straight | [BNO085](ceva-bno085.md) | ready angles, no filter to write |
+| Walks, jumps, shakes | BMI088 | Bosch's chip measures up to 24 g and is made to stand vibration [1]. [Crazyflie](../../robots/crazyflie.md) and [Microban](../../robots/microban.md) have it |
+| Has Damiao motors, or a long cable | DM-IMU-L1 | the same chip in a case, on the CAN bus or RS485, from a supply of 5 to 28 V |
+| Needs a closed box on a serial line | WT901C | sends angles 200 times a second at most |
+| Follows an old tutorial | MPU-6050 | it still works. For a new design take a newer chip |
+| Has a depth camera or 3D lidar | the IMU inside it | in step with its pictures or points |
+
+- **Six axes or nine?** The compass is the ninth part, and motors and steel spoil it. Indoors six are enough: tilt is exact, and the heading comes from
+  the wheels and the lidar.
+- **MPU-9250 in a parts list?** Adafruit sells the ICM-20948 as its upgrade: it is on the [BNO085's page](ceva-bno085.md).
+
+## Using it
+
+- **Heading drifts, tilt does not.** The maker of the DM-IMU-L1 gives 12.7° in an hour for the heading, and less than 0.1° for both tilts [2]. Gravity
+  corrects tilt; nothing corrects the heading without a compass, wheels or a map.
+- **Hold still at the start.** Read the gyroscope for two seconds and take its mean away. That removes most of the drift.
+- **Screw it down hard,** near the middle. Soft tape makes a filter that you do not know.
+- **Check the axes:** tip the robot forward, and the pitch in ROS must follow with the right sign.
+- **In ROS 2** give angle and turning speed to [robot_localization](../../software/perception/robot-localization.md). The steps are in
+  [perception-slam](../../../skills/perception-slam/SKILL.md).
+
+## Traps
+
+- **WT901C is three products.** The TTL version wants 5 V [3]; those for RS232 and RS485 take a battery's voltage. They look the same: read the label before you
+  connect 12 V.
+- **5 V on a bare chip kills it.** The boards here have a regulator, a chip on your own circuit board has none.
+- **It cannot tell where you are.** Adding up acceleration gives metres of error within seconds.
+- **The DM-IMU-L1 heats itself** to a steady temperature, with up to 2.5 W at first [2]. Wait until that is over, and leave air round it.
+
+## Alternatives
+
+- [BNO085](ceva-bno085.md), with its warning about I2C on an ESP32.
+- **The board may have one:** many [robot controllers](../microcontrollers/README.md) carry an IMU already.
+
+## Sources
+
+1. [Seeed Studio: Grove BMI088](https://www.seeedstudio.com/Grove-6-Axis-Accelerometer-Gyroscope-BMI088.html), accessed 2026-12-24
+2. [AIFITLAB: Damiao DM-IMU-L1](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), accessed 2026-12-24
+3. [WitMotion: WT901C-TTL data sheet](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/WitMotion-WT901C-TTL-Datasheet.pdf?v=1783331314), accessed 2026-12-24

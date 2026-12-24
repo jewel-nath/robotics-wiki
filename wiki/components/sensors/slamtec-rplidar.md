@@ -63,6 +63,7 @@ The C1 is enough for a flat. An S2 costs five times as much: take it for halls, 
 ## Alternatives
 
 - [LDROBOT LD19](ldrobot-ld19.md): 47 g, for the smallest robots.
+- [2D lidars of other makers](2d-lidar.md): YDLIDAR, Hokuyo, SICK and those of known robot kits.
 - [Livox Mid-360](livox-mid-360.md): a 3D lidar, ten times the price, that sees table tops too.
 
 ## Sources

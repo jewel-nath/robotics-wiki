@@ -13,7 +13,7 @@ year: 2018
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: https://github.com/nasa-jpl/open-source-rover, docs: https://open-source-rover.readthedocs.io, cad: https://cad.onshape.com/documents/e4f00b1a3d2edb1a84bbba1c/w/8ab8f394324bcc586236ef5d/e/9191e5ad2a70f387b419bc55, paper: , site: https://jplopensourcerover.com/}
 specs: {dof: 10, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: 1.6, runtime_h: 3}
-stack: {actuators: 6 goBILDA 5203 Yellow Jacket planetary gear motors (223 rpm with encoders) and 4 goBILDA 2000-series dual-mode servos for steering, mcu: 3 RoboClaw 2x7A motor controllers and a PCA9685 servo driver on the custom control board, compute: [raspberry-pi, "Raspberry Pi 3, 4 or 5"], sensors: [drive motor encoders, INA260 current and voltage monitor], sim_models: [URDF/xacro (osr-rover-code repo osr_gazebo package)], ros2: official}
+stack: {actuators: 6 goBILDA 5203 Yellow Jacket planetary gear motors (223 rpm with encoders) and 4 goBILDA 2000-series dual-mode servos for steering, mcu: 3 RoboClaw 2x7A motor controllers and a PCA9685 servo driver on the custom control board, compute: [raspberry-pi, "Raspberry Pi 3, 4 or 5"], sensors: [current-sensor, drive motor encoders, INA260 current and voltage monitor], sim_models: [URDF/xacro (osr-rover-code repo osr_gazebo package)], ros2: official}
 cost: {type: bom, usd: 1421.18, as_of: 2026-12-24, source: https://github.com/nasa-jpl/open-source-rover/blob/master/parts_list/README.md}
 build: {difficulty: 3, hours: 100, print_hours: }
 maturity: {last_commit: 2026-11-06, stars: 9787, active: true}

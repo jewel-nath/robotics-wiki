@@ -23,11 +23,25 @@ albright:
   country:
   last_checked: 2026-12-24
 
+alpha:
+  name: Alpha
+  website:
+  shop:
+  country:
+  last_checked:
+
 amass:
   name: Amass
   website: "https://www.china-amass.net/"
   shop:
   country: China
+  last_checked: 2026-12-24
+
+ams-osram:
+  name: ams OSRAM  # its position sensors belong to Infineon now, says their data sheet
+  website: "https://ams-osram.com/"
+  shop:
+  country:
   last_checked: 2026-12-24
 
 anderson:
@@ -79,6 +93,13 @@ beelink:
   country:
   last_checked: 2026-12-24
 
+benewake:
+  name: Benewake
+  website: "https://en.benewake.com/"
+  shop:
+  country: China  # its data sheet says Beijing
+  last_checked: 2026-12-24
+
 bioenno:
   name: Bioenno Power
   website: "https://www.bioennopower.com/"
@@ -93,12 +114,26 @@ blue-sea:
   country:
   last_checked: 2026-12-24
 
+broadcom:
+  name: Broadcom
+  website: "https://www.broadcom.com/"
+  shop:
+  country:
+  last_checked:  # its document could not be opened on 2026-12-24
+
 ceva:
   name: CEVA
   website: "https://www.ceva-ip.com/"
   shop:
   country: United States  # en.wikipedia.org/wiki/Ceva_(semiconductor_company), 2026-12-24
   last_checked:  # the site could not be opened on 2026-12-24
+
+ctr-electronics:
+  name: CTR Electronics
+  website: "https://store.ctr-electronics.com/"
+  shop: "https://store.ctr-electronics.com/"
+  country: United States
+  last_checked: 2026-12-24
 
 cuktech:
   name: CUKTECH
@@ -135,6 +170,13 @@ feetech:
   country: China
   last_checked: 2026-12-24
 
+gelsight:
+  name: GelSight
+  website: "https://www.gelsight.com/"
+  shop: "https://www.gelsight.com/"
+  country: United States
+  last_checked: 2026-12-24
+
 gens-ace:
   name: Gens ace
   website:
@@ -160,6 +202,13 @@ hobbywing:
   name: Hobbywing
   website: "https://www.hobbywing.com/"
   shop: "https://www.hobbywingdirect.com/"
+  country:
+  last_checked: 2026-12-24
+
+hokuyo:
+  name: Hokuyo
+  website: "https://www.hokuyo-aut.jp/"
+  shop:
   country:
   last_checked: 2026-12-24
 
@@ -226,6 +275,13 @@ logitech:
   country:
   last_checked: 2026-12-24
 
+lslidar:
+  name: LSLIDAR
+  website:
+  shop:
+  country:
+  last_checked:
+
 luxonis:
   name: Luxonis
   website: "https://www.luxonis.com/"
@@ -237,6 +293,13 @@ makerspet:
   name: Maker's Pet
   website: "https://makerspet.com/"
   shop: "https://makerspet.com/store/"
+  country: United States
+  last_checked: 2026-12-24
+
+maxbotix:
+  name: MaxBotix
+  website: "https://maxbotix.com/"
+  shop: "https://maxbotix.com/"
   country: United States
   last_checked: 2026-12-24
 
@@ -289,6 +352,13 @@ overkill-solar:
   country: United States
   last_checked: 2026-12-24
 
+paxini:
+  name: PaXini Tech
+  website:
+  shop:
+  country:
+  last_checked:
+
 pjrc:
   name: PJRC
   website: "https://www.pjrc.com/"
@@ -338,6 +408,27 @@ rev-robotics:
   country: United States
   last_checked: 2026-12-24
 
+richbeam:
+  name: RichBeam
+  website:
+  shop:
+  country:
+  last_checked:
+
+robosense:
+  name: RoboSense
+  website:
+  shop:
+  country:
+  last_checked:
+
+robotiq:
+  name: Robotiq
+  website: "https://robotiq.com/"
+  shop:
+  country:
+  last_checked: 2026-12-24
+
 robotis:
   name: ROBOTIS
   website: "https://www.robotis.com/en/"
@@ -351,6 +442,13 @@ ryobi:
   shop: "https://www.ryobitools.com/"
   country:
   last_checked: 2026-12-24
+
+same-sky:
+  name: Same Sky (once CUI Devices)
+  website: "https://www.sameskydevices.com/"
+  shop:
+  country:
+  last_checked:
 
 schneider:
   name: Schneider Electric
@@ -366,10 +464,31 @@ seeed-studio:
   country:
   last_checked: 2026-12-23
 
+sharp:
+  name: Sharp  # shops write Sharp/Socle for its distance sensors
+  website:
+  shop:
+  country:
+  last_checked:
+
+sick:
+  name: SICK
+  website: "https://www.sick.com/"
+  shop:
+  country:
+  last_checked: 2026-12-24
+
 slamtec:
   name: SLAMTEC
   website: "https://www.slamtec.com/en/"
   shop:
+  country:
+  last_checked: 2026-12-24
+
+sparkfun:
+  name: SparkFun
+  website: "https://www.sparkfun.com/"
+  shop: "https://www.sparkfun.com/"
   country:
   last_checked: 2026-12-24
 
@@ -436,6 +555,20 @@ waveshare:
   country: China
   last_checked: 2026-12-24
 
+witmotion:
+  name: WitMotion
+  website:
+  shop:
+  country:
+  last_checked:  # its site could not be opened on 2026-12-24
+
+wowrobo:
+  name: WowRobo
+  website:
+  shop:
+  country:
+  last_checked:
+
 xevelabs:
   name: Xevelabs
   website:
@@ -448,6 +581,13 @@ yahboom:
   website: "https://www.yahboom.net/"
   shop: "https://www.yahboom.store/"
   country: China
+  last_checked: 2026-12-24
+
+ydlidar:
+  name: YDLIDAR
+  website: "https://www.ydlidar.com/"
+  shop:
+  country:
   last_checked: 2026-12-24
 
 zltech:

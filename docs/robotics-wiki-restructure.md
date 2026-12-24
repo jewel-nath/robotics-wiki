@@ -316,6 +316,11 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 | 2026-12-24 | A maker's "rated torque" that its own voltage and current cannot give stays out of the row, and the note says why (Yahboom's 520 and TT motors). `encoder_counts` of a gear motor has all four edges and the gear ratio in it; when the maker gives only lines, it is computed, and the note says so |
 | 2026-12-24 | A board that drives motors, reads their encoders and has a motion sensor is a `robot-controller`, also when it stands beside a computer (Yahboom's ROS control board, Hiwonder's RRC Lite). One that only holds the speed of motors is a `dc-driver`. Waveshare's board for its hub motors is a `servo-adapter`: the drivers are in the wheels |
 | 2026-12-24 | Dynamixel Y and P are `joint-motor`, like Damiao's: they have a rated torque and are made for arm joints. All other Dynamixels are `bus-servo` |
+| 2026-12-24 | Research batch 5, sensors: a sensor for a line on the floor or for an edge is a `distance-sensor`, because it tells near from far by reflected light. An amplifier for load cells is a `force-sensor`: nobody buys it for anything else. The end switch and the bumper are `touch-sensor`; a switch that people press stays `button` |
+| 2026-12-24 | Two new keys in `spec_keys`: `force_n`, and `position_error_m` for GPS without corrections. `max_voltage_v` and `rated_current_a` now hold also what a current sensor may touch and measure. An I2C address stands in the note, because it often decides |
+| 2026-12-24 | The supply and the size in a row are those of the board that is sold, not of the chip on it. Where the board passes its supply on to the signal pins, the note says so. Percent errors, addresses and the versions of one model stand in the note |
+| 2026-12-24 | Each of the eight small kinds of sensor has one family page, named after its kind. The 2D lidars of all makers without a page of their own share `2d-lidar.md`. Every page on distance, touch, force, lidar and air says that these are no certified safety devices |
+| 2026-12-24 | An optical flow sensor, such as SparkFun's PAA5160E1, has no fitting kind and got no row; no kind was added. The MicroStrain modules of two robots have none either, because their maker's pages could not be opened |
 
 ## Appendix A: robots whose type changes
 

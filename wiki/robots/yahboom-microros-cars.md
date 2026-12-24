@@ -13,7 +13,7 @@ year:
 license: {hardware: , software: BUSL-1.1, docs: }
 links: {repo: "https://github.com/YahboomTechnology/MicroROS-V2-Robot-Car", docs: "https://www.yahboom.net/study/MicroROS-V2", cad: , paper: , site: , shop: "https://www.yahboom.store/products/microros-v2"}
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: "189 x 195 x 163", speed_mps: , runtime_h: }
-stack: {actuators: [yahboom-md520z30, yahboom-md310z20, dc-gear-motor, "2 x MD520Z30 gear motors, 12 V, 1:30, with encoders"], mcu: [espressif-esp32-s3, "ESP32-S3-WROOM-1U-N4R2 on Yahboom's YB-EET01-V2.0 board"], compute: "none on the robot; a PC runs ROS 2 Humble", sensors: ["YDLIDAR T-mini Plus 2D lidar", "QMI8658B IMU", "wheel encoders", "separate ESP32-S3 WiFi camera"], sim_models: ["URDF in the ROS 2 code; no Gazebo model found"], ros2: official}
+stack: {actuators: [yahboom-md520z30, yahboom-md310z20, dc-gear-motor, "2 x MD520Z30 gear motors, 12 V, 1:30, with encoders"], mcu: [espressif-esp32-s3, "ESP32-S3-WROOM-1U-N4R2 on Yahboom's YB-EET01-V2.0 board"], compute: "none on the robot; a PC runs ROS 2 Humble", sensors: [ydlidar-t-mini-plus, "YDLIDAR T-mini Plus 2D lidar", "QMI8658B IMU", "wheel encoders", "separate ESP32-S3 WiFi camera"], sim_models: ["URDF in the ROS 2 code; no Gazebo model found"], ros2: official}
 cost: {type: kit, usd: 159, as_of: 2026-12-24, source: "https://www.yahboom.store/products/microros-v2"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-11, stars: 3, active: true}

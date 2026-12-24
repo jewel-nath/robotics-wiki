@@ -53,6 +53,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 ## Alternatives
 
 - [SLAMTEC RPLIDAR C1](slamtec-rplidar.md): cheaper, heavier, stands more sunlight.
+- [2D lidars of other makers](2d-lidar.md): the YDLIDAR T-mini Plus is as small.
 - [Livox Mid-360](livox-mid-360.md): 3D.
 - Compared in [Choose a lidar and a depth camera](../../guides/choose-a-lidar-and-a-depth-camera.md).
 

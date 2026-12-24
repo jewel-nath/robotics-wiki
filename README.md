@@ -20,7 +20,7 @@ search and a slider that shows which robots you can build for your money.
 | [Robots](wiki/robots/README.md) | 103 robots | what each one is, how it works and moves, what it costs, what to copy from it |
 | [Build with AI](wiki/build-with-ai/README.md) | 4 jobs, 96 AI tools | every way to do PCB design, 3D CAD, 2D drawings and simulation with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps |
 | [Guides](wiki/guides/README.md) | 23 guides | which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences |
-| [Components](wiki/components/README.md) | 45 pages, 264 models | motors, drivers, lidars, cameras, computers, microcontrollers and power: figures, traps, today's price, and the robots that use each |
+| [Components](wiki/components/README.md) | 54 pages, 324 models | motors, drivers, lidars, cameras, computers, microcontrollers and power: figures, traps, today's price, and the robots that use each |
 | [Software](wiki/software/README.md) | 71 pages | tools and libraries: simulators, ROS 2 packages, perception, navigation, manipulation and firmware |
 | [Robot Learning](wiki/robot-learning/README.md) | 36 pages | policies, models, datasets, frameworks and benchmarks |
 | [Applications](wiki/applications/README.md) | 9 areas | problems, products, gaps and project ideas, from farming to schools |

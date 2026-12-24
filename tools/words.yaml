@@ -111,7 +111,7 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   ram_gb: {name: Memory, unit: GB, about: "working memory of a computer; a graphics chip may share it"}
   ai_tops: {name: AI speed, unit: TOPS, about: "the maker's count of operations with small numbers"}
   axes: {name: Axes, unit: "", about: "what a motion sensor measures: 6 are turning and acceleration, 9 have a compass too"}
-  error_deg: {name: Angle error, unit: °, about: "of the angle that a motion sensor gives"}
+  error_deg: {name: Angle error, unit: °, about: "of the angle that a motion sensor or an encoder gives"}
   cores: {name: Cores, unit: "", about: "of the main processor"}
   clock_mhz: {name: Clock, unit: MHz, about: "the highest speed of the processor"}
   sram_kb: {name: Memory, unit: KB, about: "working memory inside a microcontroller"}
@@ -119,10 +119,12 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   psram_mb: {name: PSRAM, unit: MB, about: "slower extra working memory of a microcontroller"}
   gpio: {name: Pins, unit: "", about: "that a program can use"}
   logic_v: {name: Logic, unit: V, about: "the voltage of its signal pins"}
+  position_error_m: {name: Position error, unit: m, about: "of a GPS receiver on its own, without corrections"}
   error_mm: {name: Error, unit: mm, about: "of a distance"}
   sunlight_lux: {name: Sunlight, unit: lux, about: "how much light it still works in"}
   baseline_mm: {name: Eyes apart, unit: mm, about: "between the two cameras of a stereo camera; farther apart sees farther"}
   power_w: {name: Power, unit: W, about: "what it draws"}
+  force_n: {name: Force, unit: N, about: "the most that a force or touch sensor measures; 9.8 N are the weight of 1 kg"}
   rated_torque_nm: {name: Rated torque, unit: N·m, about: "what it can hold all day"}
   stall_torque_nm: {name: Stall torque, unit: N·m, about: "with the shaft blocked; for seconds"}
   peak_torque_nm: {name: Peak torque, unit: N·m, about: "the most it may give for a moment while it turns"}
@@ -134,9 +136,9 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   cells: {name: Cells in a row, unit: "", about: "how many cells in series a BMS watches"}
   voltage_v: {name: Supply, unit: V, about: "the voltage it runs on; for a driver that of the motor supply, for a converter its input"}
   output_v: {name: Output, unit: V, about: "what a converter gives"}
-  max_voltage_v: {name: Voltage limit, unit: V, about: "the highest direct voltage that a fuse, contact or connector is made for"}
+  max_voltage_v: {name: Voltage limit, unit: V, about: "the highest direct voltage that a fuse, contact or connector is made for, or that a current sensor may touch"}
   channels: {name: Channels, unit: "", about: "how many motors or servos it drives"}
-  rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, what a driver gives on each channel, or what a battery, converter, fuse or contact can give or carry"}
+  rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, what a driver gives on each channel, or what a battery, converter, fuse or contact can give or carry; for a current sensor the most it measures"}
   peak_current_a: {name: Peak current, unit: A, about: "for a moment"}
   stall_current_a: {name: Stall current, unit: A, about: "what a motor takes with the shaft blocked"}
   speed_constant_rpm_per_v: {name: Speed constant, unit: rpm/V, about: "how much faster a brushless motor turns with each volt"}

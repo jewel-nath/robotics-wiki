@@ -136,7 +136,8 @@ Stopping and leaving the power on (category 2) is no emergency stop [3].
 2. **Let it hold a contactor closed** that carries the motors' current. The button itself carries only the coil. An Albright SW80 carries 100 A
    all day and breaks 600 A at 48 V DC [4]. A car relay is made for 14 V: at 28 V its contacts can weld.
 3. **Letting the button out must not start the robot.** A second button closes the contactor again.
-4. **Keep the computer, the radio and the sensors on.** The robot can then say what happened.
+4. **Keep the computer, the radio and the sensors on.** The robot can then say what happened. A
+   [current monitor](../components/sensors/current-sensor.md) shows how full the pack is and which branch took too much.
 5. **A wireless stop comes on top,** never instead. Losing the radio must also stop the robot.
 
 **What the wiki's robots do:** YOR cuts everything with one normally closed button. OpenAMRobot has two that cut the motors through relays.

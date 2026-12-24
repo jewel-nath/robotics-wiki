@@ -80,6 +80,7 @@ Lines without a source number are the wiki's own advice.
 
 - **A finished pack** from [Batteries](battery.md): the better choice for a first robot.
 - **A power-tool battery** has its board inside, and a charger that fits.
+- **Only want to know how full it is?** A [current monitor](../sensors/current-sensor.md) tells it, but protects nothing.
 
 ## Sources
 

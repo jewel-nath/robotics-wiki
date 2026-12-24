@@ -39,10 +39,10 @@ GPS. The setup steps are in the [perception-slam](../../skills/perception-slam/S
 ## What decides it
 
 - **Sensors.** SLAM Toolbox needs a `LaserScan` plus odometry [2]. RGB-D and stereo give metric
-  scale; one camera alone does not [13], so pair it with an IMU or depth. Deskewing a 3D lidar
+  scale; one camera alone does not [13], so pair it with an [IMU](../components/sensors/imu.md) or depth. Deskewing a 3D lidar
   scan needs per-point timestamps [5]. LIO-SAM needs a mechanical lidar with ring and time fields
   and a 9-axis IMU at 200 Hz or more, not an Ouster's internal 6-axis one [6]; RKO-LIO needs the
-  IMU-to-lidar transform in TF or a config [8]. GPS enters through robot_localization's
+  IMU-to-lidar transform in TF or a config [8]. [GPS](../components/sensors/gps.md) enters through robot_localization's
   `navsat_transform_node` or LIO-SAM's GPS factor [6][12].
 - **Compute.** All nine run on the CPU: RTAB-Map's GPU features are off by default [4], and
   ORB-SLAM3 asks for an i7-class CPU [9]. Isaac ROS cuVSLAM needs CUDA on an NVIDIA GPU [13].

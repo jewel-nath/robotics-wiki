@@ -13,7 +13,7 @@ year: 2024
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/apirrone/Open_Duck_Mini", docs: "https://tnkr.ai/explore/docs/open-duck-mini/open-duck-mini-v2", cad: "https://cad.onshape.com/documents/64074dfcfa379b37d8a47762/w/3650ab4221e215a4f65eb7fe/e/0505c262d882183a25049d05", paper: , site: , shop: "https://tnkr.ai/open-duck-mini/open-duck-mini-v2/kit"}
 specs: {dof: 16, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [feetech-sts3215, pwm-servo, "14 Feetech STS3215 serial-bus servos (7.4 V) and 2 9 g hobby servos"], mcu: , compute: [raspberry-pi-zero-2-w, "Raspberry Pi Zero 2W"], sensors: ["BNO055 IMU", "4 foot contact switches"], sim_models: ["URDF (Open_Duck_Mini repo)", "MJCF (Open_Duck_Mini repo and Open_Duck_Playground)"], ros2: none}
+stack: {actuators: [feetech-sts3215, pwm-servo, "14 Feetech STS3215 serial-bus servos (7.4 V) and 2 9 g hobby servos"], mcu: , compute: [raspberry-pi-zero-2-w, "Raspberry Pi Zero 2W"], sensors: [touch-sensor, ceva-bno085, "BNO055 IMU", "4 foot contact switches"], sim_models: ["URDF (Open_Duck_Mini repo)", "MJCF (Open_Duck_Mini repo and Open_Duck_Playground)"], ros2: none}
 cost: {type: bom, usd: 437, as_of: 2026-11-17, source: "https://docs.google.com/spreadsheets/d/1gq4iWWHEJVgAA_eemkTEsshXqrYlFxXAPwO515KpCJc/edit?usp=sharing"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-01-31, stars: 4753, active: false}

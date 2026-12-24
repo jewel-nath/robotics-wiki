@@ -18,13 +18,13 @@ of this wiki uses one. RealSense used to be a part of Intel and is a company of 
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Range (m) | Nearest (m) | View (°) | Pixels | Rate (Hz) | Bus or plug | Price | Read |
-|---|---|---|---|---|---|---|---|---|
-| D435i | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$399](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) |
-| D435 | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$375](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) |
-| D435if | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$425](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) |
-| D405 | 0.07-0.5 | 0.07 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$325](https://www.realsenseai.com/products/d405-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/products/d405-series/) |
-| D455 | 0.6-6 | — | 87 × 58 | 1280 × 720 | up to 90 | USB | [$499](https://www.realsenseai.com/product-family/450-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/450-series/) |
+| Model | Range (m) | Nearest (m) | View (°) | Pixels | Rate (Hz) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| D435i | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$399](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) | On back order at the maker's shop on 2026-12-24 |
+| D435 | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$375](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) | On back order at the maker's shop on 2026-12-24, with 6 to 8 weeks to wait |
+| D435if | 0.3-3 | 0.2 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$425](https://www.realsenseai.com/product-family/430-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/430-series/) | — |
+| D405 | 0.07-0.5 | 0.07 | 87 × 58 | 1280 × 720 | up to 90 | USB | [$325](https://www.realsenseai.com/products/d405-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/products/d405-series/) | — |
+| D455 | 0.6-6 | — | 87 × 58 | 1280 × 720 | up to 90 | USB | [$499](https://www.realsenseai.com/product-family/450-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/450-series/) | — |
 <!-- models:end -->
 
 ## Which one

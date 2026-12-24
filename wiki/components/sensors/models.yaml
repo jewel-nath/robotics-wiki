@@ -14,6 +14,7 @@
   docs: "https://www.realsenseai.com/product-family/430-series/"
   checked: 2026-12-23
   page: realsense-d400
+  note: On back order at the maker's shop on 2026-12-24
 
 - id: realsense-d435
   maker: realsense
@@ -26,6 +27,7 @@
   docs: "https://www.realsenseai.com/product-family/430-series/"
   checked: 2026-12-23
   page: realsense-d400
+  note: On back order at the maker's shop on 2026-12-24, with 6 to 8 weeks to wait
 
 - id: realsense-d435if
   maker: realsense
@@ -207,7 +209,7 @@
   does: Enough to map a flat, and it works in more light than the A1
   specs: {range_m: 12, range_dark_m: 6, points_per_s: 5000, rate_hz: 10, angle_step_deg: 0.72, sunlight_lux: 40000, power_w: 1.15, voltage_v: 5, mass_g: 110}
   interfaces: [uart, usb]
-  price: {usd: 79.99, as_of: 2026-12-23, url: "https://www.waveshare.com/rplidar-c1.htm", at: distributor}
+  price: {usd: 69, as_of: 2026-12-24, url: "https://www.dfrobot.com/product-2803.html", at: distributor}
   docs: "https://www.slamtec.com/en/c1/spec"
   checked: 2026-12-23
   page: slamtec-rplidar
@@ -256,7 +258,7 @@
   does: The S2 with a shorter range
   specs: {range_m: 18, range_dark_m: 8}
   interfaces: [uart, usb]
-  price:
+  price: {usd: 299, as_of: 2026-12-24, url: "https://www.dfrobot.com/product-2617.html", at: distributor}
   docs: "https://www.slamtec.com/en/s2"
   checked: 2026-12-23
   page: slamtec-rplidar
@@ -285,14 +287,14 @@
   figures_from: seller
   checked: 2026-12-23
   page: ldrobot-ld19
-  note: 10 turns a second are usual; the error is an average
+  note: 10 turns a second are usual; the error is an average. This shop says that it is discontinued, read on 2026-12-24
 
 - id: ldrobot-stl-27l
   maker: ldrobot
   model: STL-27L
   kind: 2d-lidar
   does: The same idea with a longer range and a much finer scan
-  specs: {range_m: 25, min_range_m: 0.03, points_per_s: 21600, rate_hz: 10, angle_step_deg: 0.167, error_mm: "15-30", sunlight_lux: 60000, power_w: 1.45, mass_g: 46}
+  specs: {range_m: 25, min_range_m: 0.03, points_per_s: 21600, rate_hz: 10, angle_step_deg: 0.167, error_mm: "15-30", sunlight_lux: 60000, power_w: 1.45, mass_g: 46, size_mm: "54.0 x 46.3 x 34.8"}
   interfaces: [uart]
   price: {usd: 167.99, as_of: 2026-12-23, url: "https://www.waveshare.com/dtof-lidar-stl27l.htm", at: distributor}
   docs: "https://www.waveshare.com/dtof-lidar-stl27l.htm"
@@ -320,11 +322,11 @@
   model: Mid-360S
   kind: 3d-lidar
   does: The newer model, with the same view and weight
-  specs: {fov_deg: "360 x 59", mass_g: 265}
+  specs: {range_dark_m: 40, min_range_m: 0.1, fov_deg: "360 x 59", points_per_s: 200000, mass_g: 265, size_mm: "65 x 65 x 60"}
   interfaces: [ethernet]
-  price:
+  price: {usd: 899, as_of: 2026-12-24, url: "https://aifitlab.com/products/livox-mid-360-lidar", at: distributor}
   docs: "https://www.livoxtech.com/mid-360s"
-  checked: 2026-12-23
+  checked: 2026-12-24
   page: livox-mid-360
 
 - id: livox-mid-360l
@@ -332,12 +334,11 @@
   model: Mid-360L
   kind: 3d-lidar
   does: Half the points of the Mid-360 for less money
-  specs: {points_per_s: 100000}
+  specs: {range_dark_m: 45, min_range_m: 0.1, fov_deg: "360 x 44", points_per_s: 100000, mass_g: 245, size_mm: "65 x 65 x 63"}
   interfaces: [ethernet]
   price:
-  docs: "https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/"
-  figures_from: press
-  checked: 2026-12-23
+  docs: "https://www.livoxtech.com/mid-360l"
+  checked: 2026-12-24
   page: livox-mid-360
 
 - id: unitree-4d-lidar-l1
@@ -426,6 +427,7 @@
   docs: "https://www.adafruit.com/product/4438"
   checked: 2026-12-23
   page: ceva-bno085
+  note: Out of stock at the maker's shop on 2026-12-24
 
 - id: adafruit-icm-20948-4554
   maker: adafruit

@@ -21,8 +21,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Maker | Range (m) | Range on dark (m) | Nearest (m) | View (°) | Points a second | Rate (Hz) | Error (mm) | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Mid-360 | Livox | 70 | 40 | 0.1 | 360 × 59 | 200,000 | 10 | 20 | 6.5 | 9-27 | 265 | 65 × 65 × 60 | ethernet | [$979](https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/), 2026-09-21 | [2026-12-23](https://www.livoxtech.com/mid-360/specs) | Error at 10 m. The price is Livox's list price before US tariffs, as DroneXL reports it |
-| Mid-360S | Livox | — | — | — | 360 × 59 | — | — | — | — | — | 265 | — | ethernet | — | [2026-12-23](https://www.livoxtech.com/mid-360s) | — |
-| Mid-360L | Livox | — | — | — | — | 100,000 | — | — | — | — | — | — | ethernet | — | [2026-12-23](https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/), a news site's figures | — |
+| Mid-360S | Livox | — | 40 | 0.1 | 360 × 59 | 200,000 | — | — | — | — | 265 | 65 × 65 × 60 | ethernet | [$899](https://aifitlab.com/products/livox-mid-360-lidar), 2026-12-24 | [2026-12-24](https://www.livoxtech.com/mid-360s) | — |
+| Mid-360L | Livox | — | 45 | 0.1 | 360 × 44 | 100,000 | — | — | — | — | 245 | 65 × 65 × 63 | ethernet | — | [2026-12-24](https://www.livoxtech.com/mid-360l) | — |
 | 4D lidar L1 | Unitree | — | — | — | — | — | — | — | — | — | — | — | — | [$249](https://shop.unitree.com/products/unitree-4d-lidar-l2), 2026-12-23 | [2026-12-23](https://shop.unitree.com/products/unitree-4d-lidar-l2) | — |
 | 4D lidar L2 | Unitree | — | — | — | — | — | — | — | — | — | — | — | — | [$419](https://shop.unitree.com/products/unitree-4d-lidar-l2), 2026-12-23 | [2026-12-23](https://shop.unitree.com/products/unitree-4d-lidar-l2) | — |
 <!-- models:end -->
@@ -39,7 +39,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Body | IP67 | [1] |
 
 **The family in 2026.** The Mid-360S is the newer model, with the same view and weight [2]. The Mid-360L, announced in September, gives half
-the points for less money [3].
+the points for less money [3]. It sees less of the height, 44° in place of 59° [6].
 
 ## Using it
 
@@ -65,7 +65,8 @@ the points for less money [3].
 ## Sources
 
 1. [Livox: Mid-360 specifications](https://www.livoxtech.com/mid-360/specs), accessed 2026-12-23
-2. [Livox: Mid-360S](https://www.livoxtech.com/mid-360s), accessed 2026-12-23
+2. [Livox: Mid-360S](https://www.livoxtech.com/mid-360s), accessed 2026-12-24
 3. [DroneXL: Livox halves the point rate to cut the cost, 2026-09-21](https://dronexl.co/2026/09/21/livox-mid-360l-lidar-half-point-rate-robots/), accessed 2026-12-23
 4. [livox_ros_driver2 README](https://github.com/Livox-SDK/livox_ros_driver2), accessed 2026-12-23
 5. [Unitree shop: 4D lidar L1 and L2](https://shop.unitree.com/products/unitree-4d-lidar-l2), accessed 2026-12-23
+6. [Livox: Mid-360L](https://www.livoxtech.com/mid-360l), accessed 2026-12-24

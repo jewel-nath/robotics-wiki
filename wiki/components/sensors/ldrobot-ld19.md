@@ -20,8 +20,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Range (m) | Nearest (m) | Points a second | Rate (Hz) | Angle step (°) | Error (mm) | Sunlight (lux) | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| LD19 | 12 | 0.02 | 4,500 | 5-13 | — | 45 | 30,000 | 0.9 | 5 | 47 | 54.0 × 46.3 × 34.8 | UART | [$95.99](https://www.waveshare.com/dtof-lidar-ld19.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/dtof-lidar-ld19.htm), a seller's figures | 10 turns a second are usual; the error is an average |
-| STL-27L | 25 | 0.03 | 21,600 | 10 | 0.167 | 15-30 | 60,000 | 1.45 | — | 46 | — | UART | [$167.99](https://www.waveshare.com/dtof-lidar-stl27l.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/dtof-lidar-stl27l.htm), a seller's figures | — |
+| LD19 | 12 | 0.02 | 4,500 | 5-13 | — | 45 | 30,000 | 0.9 | 5 | 47 | 54.0 × 46.3 × 34.8 | UART | [$95.99](https://www.waveshare.com/dtof-lidar-ld19.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/dtof-lidar-ld19.htm), a seller's figures | 10 turns a second are usual; the error is an average. This shop says that it is discontinued, read on 2026-12-24 |
+| STL-27L | 25 | 0.03 | 21,600 | 10 | 0.167 | 15-30 | 60,000 | 1.45 | — | 46 | 54.0 × 46.3 × 34.8 | UART | [$167.99](https://www.waveshare.com/dtof-lidar-stl27l.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/dtof-lidar-stl27l.htm), a seller's figures | — |
 <!-- models:end -->
 
 ## Specs
@@ -42,6 +42,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 ## Traps
 
+- **The LD19 is going away.** Waveshare calls it discontinued and points to its D500 kit instead [1]. Check that a shop still has it before you
+  design a robot round it. The STL-27L has the same case.
 - **Names confuse.** LD06, LD19, STL-19P, D300 and D500 are close relatives in different cases and kits. Compare the size and the baud rate
   before you replace one.
 - **The points come clockwise,** while ROS counts angles the other way. A mirrored map means that a driver setting is wrong.
@@ -56,7 +58,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 ## Sources
 
-1. [Waveshare: DTOF lidar LD19](https://www.waveshare.com/dtof-lidar-ld19.htm), accessed 2026-12-23
-2. [Waveshare: DTOF lidar STL27L](https://www.waveshare.com/dtof-lidar-stl27l.htm), accessed 2026-12-23
+1. [Waveshare: DTOF lidar LD19](https://www.waveshare.com/dtof-lidar-ld19.htm), accessed 2026-12-24
+2. [Waveshare: DTOF lidar STL27L](https://www.waveshare.com/dtof-lidar-stl27l.htm), accessed 2026-12-24
 3. [Waveshare wiki: DTOF lidar LD19](https://www.waveshare.com/wiki/DTOF_LIDAR_LD19), accessed 2026-12-23
 4. [ldlidar_stl_ros2 README](https://github.com/ldrobotSensorTeam/ldlidar_stl_ros2), accessed 2026-12-23

@@ -296,13 +296,13 @@
   model: STS3215, 7.4 V (ST-3215-C001)
   kind: bus-servo
   does: The same servo for a lower voltage; with other gears it makes the leader arm of the SO-101
-  specs: {rated_torque_nm: 0.64, stall_torque_nm: 1.91, no_load_speed_rpm: 42, voltage_v: "6-7.4", stall_current_a: 2, encoder_counts: 4096, mass_g: 55, size_mm: "45.2 x 24.7 x 35"}
+  specs: {rated_torque_nm: 0.39, stall_torque_nm: 1.62, no_load_speed_rpm: 42, voltage_v: "4-7.4", stall_current_a: 2, gear_ratio: 345, encoder_counts: 4096, mass_g: 55, size_mm: "45.2 x 24.7 x 35"}
   interfaces: [ttl-bus]
   price: {usd: 20, as_of: 2026-12-25, url: "https://www.seeedstudio.com/STS3215-19kg-cm-7-4V-Serial-Servo-p-6338.html", at: distributor}
-  docs: "https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear"
-  checked: 2026-12-24
+  docs: "https://files.seeedstudio.com/wiki/reComputer-Jetson/lerobot/STS3215-C001-20230624.pdf"
+  checked: 2026-12-25
   page: feetech-sts3215
-  note: Torque, speed and current at 6 V. Gears 1/345. The SO-101's parts list names $13.89 for it on a marketplace
+  note: Torque, speed and current at 6 V, by the data sheet. The SO-101's parts list names $13.89 for it on a marketplace
 
 - id: feetech-sts3215-c044
   maker: feetech

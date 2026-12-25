@@ -27,7 +27,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|
 | 16 mm lit pushbutton, red (1439) | Adafruit | — | 4.6 | 18.1 × 18 × 29.4 | contact | [$1.50](https://www.adafruit.com/product/1439), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1439) | Closed only while it is pressed. The LED needs a resistor of 220 to 1,000 Ω. It is no emergency stop |
 | Qwiic Button, red LED | SparkFun | — | — | — | I2C | [$5.50](https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html), 2026-12-25 | [2026-12-25](https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html) | No soldering. The switch itself is 12 mm wide and rated for 50 mA |
-| Miniature rocker switch, 2 pieces (SWT-12) | ProtoSupplies | 1 | — | 15 × 10 × 18 | contact | [$0.69](https://protosupplies.com/product/miniature-rocker-switch-spst/), 2026-12-25 | [2026-12-25](https://protosupplies.com/product/miniature-rocker-switch-spst/) | 3 A stands on it, but the shop found that it sticks at higher current and advises 1 A. For an opening of 13.5 x 8.5 mm. The price is for two |
+| Rocker switch, 3 pins, 10 A (1406) | Pololu | 10 | — | 21.2 × 15.1 × 22.4 | contact | [$1.75](https://www.pololu.com/product/1406), 2026-12-25 | [2026-12-25](https://www.pololu.com/product/1406) | 10 A at 125 V AC; no figure for direct current. For an opening of 18.8 x 13 mm. Between the middle pin and an outer one it is on or off |
 
 **Joystick**
 

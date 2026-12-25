@@ -42,7 +42,8 @@ Here a robot goes where you point. You need [Robot Software](robot-software.md) 
 [slam_toolbox](../software/perception/slam-toolbox.md) or the maker's SLAM draws the map [1]. Save the map, start [Nav2](../software/navigation/nav2.md), and
 click on a goal in another room. Then put a box in its way.
 
-**Then on the floor.** A [Makerspet Mini](../robots/makerspet.md) is a kit of up to $150 with a lidar; the PC does the thinking. Or build on wheels that you
+**Then on the floor.** A [Makerspet Mini](../robots/makerspet.md) is a kit of up to $150 with a lidar; the PC does the thinking
+([what to order](../guides/parts-for-a-small-driving-robot.md)). Or build on wheels that you
 have: [which base and motors](../guides/choose-a-base-and-its-motors.md).
 
 **A robot that drives can fall and can hurt.** Close the stairs, keep small children and pets away, drive slowly, and have

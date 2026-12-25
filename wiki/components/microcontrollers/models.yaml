@@ -369,7 +369,7 @@
   docs: "https://makerspet.com/product/driver-board-for-esp32-doit-devkit-v1-brushed-dc-motors-and-lidar/"
   checked: 2026-12-25
   page: espressif-esp32
-  note: "The ESP32 is sold apart. It makes 12 V for the motors, 3 A for both. Swapped battery wires can destroy it, and so can more than 10 V. With a jumper opened it takes up to 21 V, and the motors get 24 V"
+  note: "The ESP32 is sold apart. It makes 12 V for the motors, 3 A for both, from 6 to 10 V. Swapped battery wires can destroy it. With a jumper opened it takes up to 21 V, and the motors get 24 V"
 
 - id: electropeak-s2-mini
   maker: electropeak

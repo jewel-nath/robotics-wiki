@@ -24,14 +24,14 @@ What you see, what it is likely to be, and how to find out. For your own robot a
 5. **Ask what was changed last.** It is the likeliest cause of all.
 
 <!-- index:start -->
-**68 faults** in 10 groups.
+**69 faults** in 10 groups.
 
 | Group | What you see |
 |---|---|
 | [Power and start](#power-and-start) | The robot does not start, nothing happens when I switch it on; The computer or board restarts when the motors move; The whole robot goes dark when it brakes or drives downhill; The fuse blows again and again; A wire, plug or fuse holder gets hot or turns brown; The battery is empty much too soon; The ESP32 does not start, or only with something unplugged |
 | [Computer and cables](#computer-and-cables) | The computer does not find the board; "Permission denied" when a program opens the port or camera; After a restart the left arm is the right one, or a device has another name; The board starts anew each time my program connects; Rubbish or lost messages on the serial line; The CAN bus is silent, or goes to "bus off"; A motor or sensor on RS485 does not answer |
 | [Motors and wheels](#motors-and-wheels) | The motor hums or twitches but does not turn; A motor or servo gets hot; One wheel turns the wrong way, or the robot spins instead of driving straight; A wheel goes to full speed by itself; The robot keeps moving after the program or connection stops; Motors or servos jump when I switch on; The wheel swings around its speed or buzzes; The robot drives a curve when it should go straight; The robot tips over when it brakes, turns or reaches out |
-| [Arms, hands and servos](#arms-hands-and-servos) | No servo answers, or some are missing; The arm shakes or trembles; The arm sinks, or does not reach the height it should; The arm falls when the power goes off; All joint angles are wrong after a restart; The hand always lands a few centimetres beside the thing; The gripper reports an error each time it closes on something; MoveIt finds no plan, or every plan fails; MoveIt plans, but the arm does not move |
+| [Arms, hands and servos](#arms-hands-and-servos) | No servo answers, or some are missing; One servo blinks red, or the program says "Input voltage error"; The arm shakes or trembles; The arm sinks, or does not reach the height it should; The arm falls when the power goes off; All joint angles are wrong after a restart; The hand always lands a few centimetres beside the thing; The gripper reports an error each time it closes on something; MoveIt finds no plan, or every plan fails; MoveIt plans, but the arm does not move |
 | [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; The robot thinks that it turns while it stands still |
 | [ROS 2](#ros-2) | The topic is there, but nothing arrives; My laptop does not see the robot's topics; RViz says "No transform" or shows the robot in pieces; The robot jumps between two places in RViz; A node freezes after it calls a service; I changed the code or a setting, and nothing changes; The controller manager waits for ever, or a controller does not start; The base ignores /cmd_vel; It works in my terminal but not as a service at start-up |
 | [Maps and driving](#maps-and-driving) | The robot drifts away from its place on the map; The map has double or bent walls; Nav2 does not start, or stops after a minute; The robot sees obstacles that are not there; The robot brushes corners or drives into things; The robot swings left and right on its way, or creeps at the goal |
@@ -259,6 +259,15 @@ More: [Tipping and braking](../concepts/tipping-and-braking.md), [Choose a base 
 4. **A USB hub lies between.** Check: Plug the adapter into the computer itself. Do: Leave out the hub.
 
 More: [Servo adapters](../components/motor-drivers/servo-adapter.md), [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md).
+
+### One servo blinks red, or the program says "Input voltage error"
+
+**Danger:** Pull the plug of the supply at once. The servos that do not complain may be on the wrong voltage too.
+
+1. **A 12 V supply feeds servos for 7.4 V, such as the leader arm of an SO-101.** Check: Read the label of the supply, and measure at its plug before it goes in. Do: 5 V for the leader, 12 V only for the 12 V servos. Red tape on the 12 V supply.
+2. **The voltage falls too low, and at the last servo first.** Check: Measure at the last servo while the arm moves. Some want at least 5 V. Do: A supply of its own for each arm, with more reserve, and short cables.
+
+More: [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md), [Parts for a desk arm](parts-for-a-desk-arm.md).
 
 ### The arm shakes or trembles
 

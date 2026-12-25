@@ -9,10 +9,10 @@ which. A set names everything that one job needs, and what it costs together.
 | Set | What it is for | Tools | Budget | Good | Pro |
 |---|---|---|---|---|---|
 | [A first soldering bench](sets/first-soldering-bench/README.md) | Everything to solder a first kit and the wires of a small robot, and to check the result | 10 | $211.52, 2026-12-25 | $516.67, 2026-12-25 | $1,600.21, 2026-12-25 |
-| [Build an SO-101 arm](sets/build-an-so-101/README.md) | Print the parts of the arm, screw in its servos and fix it to the table | 6 | $443.38, 2026-12-25 | $696.08, 2026-12-25 | $1,151.07, 2026-12-25 |
+| [Build an SO-101 arm](sets/build-an-so-101/README.md) | Print the parts of the arm, screw in its servos and fix it to the table | 6 | $444.38, 2026-12-25 | $696.08, 2026-12-25 | $1,151.07, 2026-12-25 |
 | [Put SMD parts on a board](sets/smd-parts-on-a-board/README.md) | Solder small parts onto a board of your own, and see whether each joint is good | 11 | $533.10, 2026-12-25 | $1,459.76, 2026-12-25 | $2,521.75, 2026-12-25 |
 | [Build a battery pack](sets/build-a-battery-pack/README.md) | Sort lithium cells, join them, and charge the pack for the first time | 11 | $397.89, 2026-12-25 | $641.54, 2026-12-25 | $1,252.03, 2026-12-25 |
-| [Test a motor](sets/test-a-motor/README.md) | Let a motor run on the table and see its speed, current, signals and heat | 10 | $554.58, 2026-12-25 | $1,699.35, 2026-12-25 | $2,614.24, 2026-12-25 |
+| [Test a motor](sets/test-a-motor/README.md) | Let a motor run on the table and see its speed, current, signals and heat | 10 | $555.58, 2026-12-25 | $1,699.35, 2026-12-25 | $2,614.24, 2026-12-25 |
 
 A sum is added up from the prices of its picks, without shipping and tax, each read on its day. Where a tool has no pick of a level, the nearest cheaper one counts, or else the next dearer one.
 

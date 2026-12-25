@@ -159,7 +159,7 @@
   when: you hold a light arm or a small motor to a table
   specs: {force_n: 200}
   interfaces: []
-  price: {usd: 14.99, as_of: 2026-12-25, url: "https://www.rockler.com/rockler-mini-one-handed-bar-clamps-4-pack", at: maker}
+  price: {usd: 15.99, as_of: 2026-12-25, url: "https://www.rockler.com/rockler-mini-one-handed-bar-clamps-4-pack", at: maker}
   docs: "https://www.rockler.com/rockler-mini-one-handed-bar-clamps-4-pack"
   checked: 2026-12-25
   page:

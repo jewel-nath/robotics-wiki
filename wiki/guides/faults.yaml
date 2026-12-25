@@ -259,6 +259,16 @@
     - {cause: "A USB hub lies between", check: "Plug the adapter into the computer itself", fix: "Leave out the hub"}
   pages: [wiki/components/motor-drivers/servo-adapter, wiki/components/motors/feetech-sts3215]
 
+- id: servo-voltage-error
+  group: arms
+  symptom: One servo blinks red, or the program says "Input voltage error"
+  also: [voltage error, rxpacketerror, red light, blinking servo, motor not found, wrong power supply, 5 v, 12 v, lerobot, leader arm]
+  danger: Pull the plug of the supply at once. The servos that do not complain may be on the wrong voltage too
+  causes:
+    - {cause: "A 12 V supply feeds servos for 7.4 V, such as the leader arm of an SO-101", check: "Read the label of the supply, and measure at its plug before it goes in", fix: "5 V for the leader, 12 V only for the 12 V servos. Red tape on the 12 V supply"}
+    - {cause: "The voltage falls too low, and at the last servo first", check: "Measure at the last servo while the arm moves. Some want at least 5 V", fix: "A supply of its own for each arm, with more reserve, and short cables"}
+  pages: [wiki/components/motors/feetech-sts3215, wiki/guides/parts-for-a-desk-arm]
+
 - id: arm-shakes
   group: arms
   symptom: The arm shakes or trembles

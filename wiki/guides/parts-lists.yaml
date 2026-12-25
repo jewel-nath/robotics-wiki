@@ -24,14 +24,14 @@ parts-for-a-small-driving-robot:
     - {id: makerspet-esp32e-30-pin, count: 1, why: "The brain on the robot. It turns the wheels and sends the lidar's points over Wi-Fi"}
     - {id: makerspet-n20-12v-200rpm, count: 2, why: "One for each wheel. Their sensors tell how far the robot has gone"}
     - {id: makerspet-n20-cable, count: 2, why: "From each motor to the board's screw terminals"}
-    - {id: makerspet-ld14p-cable, count: 1, why: "From the lidar to the board's pins"}
+    - {id: makerspet-ld14p-cable, count: 1, why: "From the lidar to the board's pins, as in the maker's pack. The lidar brings a longer one of 20 cm"}
     - {id: makerspet-wheel-43mm, count: 2, why: "The size that the firmware expects"}
     - {id: makerspet-n20-clamps, count: 1, why: "Holds both motors in line, so that the robot drives straight"}
-    - {id: makerspet-120mm-body, count: 1, why: "Base, posts, caster and screws. Print it yourself and save it"}
+    - {id: makerspet-120mm-body, count: 1, why: 'Base, posts, caster and screws. Choose "6xAA" there. Print it yourself and save it'}
     - {id: makerspet-3x2-aa-holder, count: 1, why: "Feeds the board"}
   not_in_sum: >-
-    six alkaline AA cells; a micro-USB cable that carries data, to load the program; and a PC with 2.4 GHz Wi-Fi, which runs ROS 2: with Windows and 8 GB of
-    memory, or with Linux and 4 GB
+    six alkaline AA cells; a micro-USB cable that carries data, to load the program; a Wi-Fi network of 2.4 GHz; and a PC in that network, which runs ROS 2: with
+    Windows and 8 GB of memory, or with Linux and 4 GB
 
 parts-for-a-small-walking-robot:
   parts:
@@ -42,7 +42,7 @@ parts-for-a-small-walking-robot:
     - {id: bambu-lab-14500-7-4v, count: 1, why: "The pack for which the printed frame has its room"}
     - {id: bambu-lab-xb003, count: 1, why: "Charges this pack, by its own plug"}
     - {id: proto-supplies-xh-2-pin-header, count: 1, why: "The socket for the battery's plug, so that you never cut the plug off. Five in a bag"}
-    - {id: proto-supplies-rocker-switch, count: 1, why: "On and off. Two in a bag"}
+    - {id: pololu-rocker-switch-1406, count: 1, why: "On and off. Its size is that of the opening in the cover, and it bears the current"}
   not_in_sum: >-
     a board with holes of 5 x 7 cm; 24 pins of 2.54 mm, cut from a strip; silicone wire of 22 AWG for the power and of 30 AWG for the signals; heat-shrink tube and small cable ties;
     40 self-tapping screws M2 x 5 and 10 machine screws M2.5 x 5; a USB-C cable that carries data; PLA for 11 parts; and the

@@ -311,15 +311,15 @@
   page: screen
   note: "Chip SSD1306, address 0x3C, about 10 mA. Feed it with the voltage of your microcontroller"
 
-- id: proto-supplies-rocker-switch
-  maker: proto-supplies
-  model: "Miniature rocker switch, 2 pieces (SWT-12)"
+- id: pololu-rocker-switch-1406
+  maker: pololu
+  model: "Rocker switch, 3 pins, 10 A (1406)"
   kind: button
-  does: Switches a small battery robot on and off
-  specs: {rated_current_a: 1, size_mm: "15 x 10 x 18"}
+  does: Switches a battery robot on and off
+  specs: {rated_current_a: 10, size_mm: "21.2 x 15.1 x 22.4"}
   interfaces: [contact]
-  price: {usd: 0.69, as_of: 2026-12-25, url: "https://protosupplies.com/product/miniature-rocker-switch-spst/", at: maker}
-  docs: "https://protosupplies.com/product/miniature-rocker-switch-spst/"
+  price: {usd: 1.75, as_of: 2026-12-25, url: "https://www.pololu.com/product/1406", at: maker}
+  docs: "https://www.pololu.com/product/1406"
   checked: 2026-12-25
   page: button-gamepad
-  note: "3 A stands on it, but the shop found that it sticks at higher current and advises 1 A. For an opening of 13.5 x 8.5 mm. The price is for two"
+  note: "10 A at 125 V AC; no figure for direct current. For an opening of 18.8 x 13 mm. Between the middle pin and an outer one it is on or off"

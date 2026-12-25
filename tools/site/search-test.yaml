@@ -176,3 +176,9 @@
 - {ask: test plan for a robot, pages: [playbooks/testing.md]}
 - {ask: robot documentation, pages: [playbooks/showing.md]}
 - {ask: robot power budget, pages: [playbooks/architecture.md, wiki/guides/size-the-power-and-the-emergency-stop.md]}
+# lists of parts to order, and the fault that a wrong supply makes
+- {ask: parts list for a robot arm, pages: [wiki/guides/parts-for-a-desk-arm.md]}
+- {ask: shopping list, pages: [wiki/guides/parts-for-a-desk-arm.md, wiki/guides/parts-for-a-small-driving-robot.md, wiki/guides/parts-for-a-small-walking-robot.md]}
+- {ask: what to buy for a first robot, pages: [wiki/guides/parts-for-a-small-driving-robot.md, wiki/guides/parts-for-a-desk-arm.md, wiki/guides/parts-for-a-small-walking-robot.md]}
+- {ask: robot dog parts, pages: [wiki/guides/parts-for-a-small-walking-robot.md]}
+- {ask: input voltage error, pages: ["wiki/guides/find-a-fault.md#one-servo-blinks-red-or-the-program-says-input-voltage-error"]}

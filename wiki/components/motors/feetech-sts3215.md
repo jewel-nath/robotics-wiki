@@ -22,7 +22,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Stall current (A) | Gear ratio | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | STS3215, 12 V (ST-3215-C018) | 0.98 | 2.94 | 45 | 4-14 | 2.7 | — | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$21.99](https://www.waveshare.com/st3215-servo.htm?sku=22414), 2026-12-25 | [2026-12-25](https://www.feetechrc.com/525603.html) | The price is that of the shop's 12 V version, SKU 22414. The shop names the torque and not Feetech's code. Its cheaper one is for 7.4 V |
-| STS3215, 7.4 V (ST-3215-C001) | 0.64 | 1.91 | 42 | 6-7.4 | 2 | — | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$20](https://www.seeedstudio.com/STS3215-19kg-cm-7-4V-Serial-Servo-p-6338.html), 2026-12-25 | [2026-12-24](https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear) | Torque, speed and current at 6 V. Gears 1/345. The SO-101's parts list names $13.89 for it on a marketplace |
+| STS3215, 7.4 V (ST-3215-C001) | 0.39 | 1.62 | 42 | 4-7.4 | 2 | 345 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$20](https://www.seeedstudio.com/STS3215-19kg-cm-7-4V-Serial-Servo-p-6338.html), 2026-12-25 | [2026-12-25](https://files.seeedstudio.com/wiki/reComputer-Jetson/lerobot/STS3215-C001-20230624.pdf) | Torque, speed and current at 6 V, by the data sheet. The SO-101's parts list names $13.89 for it on a marketplace |
 | STS3215, 7.4 V, gears 1/191 (ST-3215-C044) | 0.78 | 2.38 | 73 | 5-8.4 | 3.2 | 191 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$20](https://www.seeedstudio.com/Feetech-ST-3215-C044-Heavy-Duty-Servo-7-4V-1-191-Gear-Reduction-p-6460.html), 2026-12-25 | [2026-12-25](https://files.seeedstudio.com/products/Feetech/101090141_Feetech_ST-3215-C044_Datasheet.pdf) | Torque, speed and current at 6 V. It protects itself only above 16 V, so 12 V by mistake can burn it |
 | STS3215, 7.4 V, gears 1/147 (ST-3215-C046) | 0.3 | 0.9 | 90 | 5-8.4 | 2.6 | 147 | 4,096 | 55 | 45.2 × 24.7 × 35 | TTL bus | [$20](https://www.seeedstudio.com/Feetech-ST-3215-C046-Standard-Torque-Servo-7-4V-1-147-Gear-Reduction-p-6461.html), 2026-12-25 | [2026-12-25](https://files.seeedstudio.com/products/Feetech/101090142_Feetech_ST-3215-C046_Datasheet.pdf) | Torque, speed and current at 6 V. It protects itself only above 16 V, so 12 V by mistake can burn it |
 | STS3250 (ST-3250-C001) | 1.57 | 4.9 | 75 | 6-12 | 4.2 | — | 4,096 | 74.5 | 45.22 × 24.72 × 35 | TTL bus | [$97](https://aifitlab.com/products/feetech-sts3250-servo-motor), 2026-12-25 | [2026-12-24](https://www.feetechrc.com/562636.html) | 0.133 s for 60°. Without its bracket, as C002, $88. The parts list of SO-ARM 102 names $45 to $63 for it |
@@ -56,9 +56,9 @@ The torques above are converted from kg·cm (1 kg·cm = 0.0981 N·m). Feetech se
 
 | Figure | STS3215, 12 V (ST-3215-C018) | STS3215, 7.4 V | STS3250 (ST-3250-C001) |
 |---|---|---|---|
-| Stall torque in the shops' unit | 30 kg·cm [1] | 19.5 kg·cm at 6 V says Feetech [6], at 7.4 V says Waveshare [2]; 1.62 N·m at 6 V says the SO-101's list [3] | 50 kg·cm [4] |
-| Rated torque in the shops' unit | 10 kg·cm [1] | 6.5 kg·cm at 6 V [6] | 16 kg·cm [4] |
-| Supply | 4 to 14 V says Feetech [1], 6 to 12.6 V says Waveshare [2] | 6 to 7.4 V says Feetech [6], 4 to 7.4 V says Waveshare [2] | 6 to 12 V [4] |
+| Stall torque in the shops' unit | 30 kg·cm [1] | 16.5 kg·cm at 6 V, 19.5 at 7.4 V, says the data sheet [9], and so do the SO-101's list [3] and Waveshare [2]. Feetech's web page says 19.5 at 6 V [6] | 50 kg·cm [4] |
+| Rated torque in the shops' unit | 10 kg·cm [1] | 4 kg·cm at 6 V, 5 at 7.4 V [9]. The web page says 6.5 at 6 V [6] | 16 kg·cm [4] |
+| Supply | 4 to 14 V says Feetech [1], 6 to 12.6 V says Waveshare [2] | 4 to 7.4 V [9][2]. Feetech's web page says 6 to 7.4 V [6] | 6 to 12 V [4] |
 | Case, motor | plastic, iron core [1] | coreless [6]; its page calls the case plastic and aluminium | aluminium, coreless [4] |
 
 All have 4,096 counts a turn, no end stop, and a bus speed of 38,400 baud to 1 Mbaud [1][4] and IDs from 0 to 253 [2].
@@ -74,7 +74,7 @@ The no-load speed of the 12 V one is Waveshare's figure [2]. What the STS3215 co
   that a hand can move it [3]. [Which joint gets which](../../guides/parts-for-a-desk-arm.md#why-they-fit).
 - **Software:** [LeRobot](../../robot-learning/frameworks/lerobot.md) drives it directly.
 
-**What it holds.** Plan with the rated torque, a third of stall: [size a joint](../../concepts/size-an-arm-joint.md). 0.98 N·m holds 0.25 kg at 0.4 m (computed), and the arm's own weight
+**What it holds.** Plan with the rated torque, a third of stall, and a quarter for the 7.4 V one: [size a joint](../../concepts/size-an-arm-joint.md). 0.98 N·m holds 0.25 kg at 0.4 m (computed), and the arm's own weight
 counts. [Choose a low-cost arm](../../guides/choose-a-low-cost-arm.md) has a table for whole arms.
 
 ## Traps
@@ -83,7 +83,8 @@ counts. [Choose a low-cost arm](../../guides/choose-a-low-cost-arm.md) has a tab
   [XLeRobot's](../../robots/xlerobot.md) servo supply fall from 12.2 V to 0.3 V. Feed each arm from its own supply, and give the
   computer another one.
 - **A 7.4 V servo on a 12 V supply** is over its range [2]. The C001 switches its motor off above 8 V [9], the C044 and the C046 only above 16 V [10], so
-  nothing saves them. Label the plugs when a leader and a follower stand side by side.
+  nothing saves them. Label the plugs when a leader and a follower stand side by side. LeRobot complains of the C001
+  alone then: [what it looks like](../../guides/parts-for-a-desk-arm.md#traps).
 - **It lets go by itself** after 2 seconds at 80 % of its stall torque or above 2 A, until it gets a new position, and above 70 °C [9][10]. The limits of load,
   current and voltage can be changed.
 - **Shops show the lowest price first.** At Waveshare that is the 7.4 V version. Look at the price after you have chosen the voltage.

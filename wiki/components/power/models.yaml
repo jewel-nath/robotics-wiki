@@ -692,7 +692,7 @@
   does: Feeds a 5 V chain of servos, such as the leader arm of the SO-101
   specs: {voltage_v: "90-264", output_v: 5, rated_current_a: 6, size_mm: "125 x 50 x 31.5"}
   interfaces: [barrel-plug]
-  price: {usd: 19.4, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/result?keywords=GST60A05-P1J", at: distributor}
+  price: {usd: 19.4, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A05-P1J/7703709", at: distributor}
   docs: "https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF"
   checked: 2026-12-25
   page:

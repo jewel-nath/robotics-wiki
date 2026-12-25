@@ -43,7 +43,7 @@ the stage [Arms](arms.md).
 place. Its makers measured about 3 minutes on a laptop without a graphics card, and 12 successes in 25 new starts [1]; we read the chapter and did not run
 it. The course is young, so treat its code like any code from strangers: run it in Colab or in a container, not beside your private files. Then give it half of the demonstrations, and see what is left.
 
-**Then a real arm.** With an [SO-101](../robots/so-101.md) and its leader arm, choose one small task, such as a block into a cup. LeRobot's guide suggests
+**Then a real arm.** With an [SO-101](../robots/so-101.md) and its leader arm ([what to order](../guides/parts-for-a-desk-arm.md)), choose one small task, such as a block into a cup. LeRobot's guide suggests
 at least 50 recordings, 10 from each place where the thing may lie, with cameras that never move [2]. Train
 [ACT](../robot-learning/policies/act.md) first; it is small and quick. An arm that shall also drive is the [LeKiwi](../robots/lekiwi.md).
 

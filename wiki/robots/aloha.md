@@ -127,6 +127,7 @@ its tutorial's month. Trossen sold the rig as a kit; its page now says it is dis
 <!-- papers:start -->
 ## Papers
 
+- **[ALOHA Unleashed](../papers/policies.md#aloha-unleashed),** 2024: Drop the slow half of the recordings before you train: with little data, a shirt was then hung in 55 % of the tries, not 30 %.
 - **[ALOHA](../papers/data-collection.md#aloha),** 2023: Pair each working arm with a smaller arm of the same joints, hold that in your hand, and copy the joint angles directly.
 <!-- papers:end -->
 

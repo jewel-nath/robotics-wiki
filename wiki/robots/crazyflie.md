@@ -100,6 +100,12 @@ store refused automated reads, so its price was not checked.
 - [OpenBot](openbot.md): another cheap research platform for learned control, on the ground.
 - [TurtleBot](turtlebot.md): the ground robot many of the same labs use to learn ROS 2.
 
+<!-- papers:start -->
+## Papers
+
+- **[Learning to Fly in Seconds](../papers/navigation.md#learning-to-fly-in-seconds),** 2023: Train a flight controller that commands the motors, in a simulator so fast that a laptop needs 18 seconds, and copy it into the drone.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Bitcraze: Crazyflie 2.1+ product page](https://www.bitcraze.io/products/crazyflie-2-1-plus/), accessed 2026-11-18

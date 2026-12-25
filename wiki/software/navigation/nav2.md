@@ -152,6 +152,16 @@ walls with inflation, and the robot follows the path to the goal, in simulation 
 [linorobot2](linorobot2.md) configures Nav2 for a DIY base; [grid_map](grid-map.md) adds elevation;
 [Autoware](autoware.md) drives road vehicles; [PythonRobotics](pythonrobotics.md) teaches planning.
 
+<!-- papers:start -->
+## Papers
+
+- **[A driving model against Nav2](../../papers/navigation.md#a-driving-model-against-nav2),** 2026: Where you have a map, keep Nav2: it reached the goal untouched in 77 % of 120 runs, a ready-made driving model in 7 %.
+- **[Contract for behavior trees](../../papers/language.md#contract-for-behavior-trees),** 2026: Let the agent ask the robot over MCP which skills it has, and let the robot check the behavior tree before it runs.
+- **[From the desks of ROS maintainers](../../papers/navigation.md#from-the-desks-of-ros-maintainers),** 2023: Choose by the shape and drive of your robot: a round one takes a simple planner, a long or car-like one a planner that knows its turns.
+- **[Regulated Pure Pursuit](../../papers/navigation.md#regulated-pure-pursuit),** 2023: Follow a point ahead on the path, and slow down in curves and close to walls.
+- **[The Marathon 2](../../papers/navigation.md#the-marathon-2),** 2020: Write the order of planning, driving and recovery as a behavior tree in a file, so that each kind of failure gets its own answer.
+<!-- papers:end -->
+
 ## Sources
 
 1. [navigation2 jazzy branch: README, LICENSE, package.xml files, nav2_bringup launch and params, source](https://github.com/ros-navigation/navigation2/tree/jazzy), accessed 2026-11-24

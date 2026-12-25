@@ -1,0 +1,128 @@
+# Papers on navigation: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into navigation.md and into the pages that `pages` names.
+
+- id: choices-inside-nav2
+  name: From the desks of ROS maintainers
+  title: "From the Desks of ROS Maintainers: A Survey of Modern & Capable Mobile Robotics Algorithms in the Robot Operating System 2"
+  by: Steve Macenski and others, Samsung Research
+  year: 2023
+  idea: "Choose by the shape and drive of your robot: a round one takes a simple planner, a long or car-like one a planner that knows its turns"
+  when: you set up Nav2 and must choose among its planners and controllers
+  care: From 2023, by the people who write Nav2. Speeds were measured on random maps in a computer, not on robots
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2307.15236", code: "https://github.com/ros-navigation/navigation2"}
+  license: {code: "Apache-2.0, with parts under BSD-3-Clause and LGPL-2.1"}
+  pages: [software/navigation/nav2, guides/choose-a-nav2-planner-and-controller]
+  checked: 2026-12-25
+
+- id: marathon-2
+  name: The Marathon 2
+  title: "The Marathon 2: A Navigation System"
+  by: Steve Macenski and others, Samsung Research
+  year: 2020
+  idea: Write the order of planning, driving and recovery as a behavior tree in a file, so that each kind of failure gets its own answer
+  when: a robot must drive for hours among people and get itself out of trouble
+  care: Two industrial robots drove 37 miles on one campus. The controller that they used is no longer the first choice
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2003.00368", code: "https://github.com/ros-navigation/navigation2"}
+  license: {code: "Apache-2.0, with parts under BSD-3-Clause and LGPL-2.1"}
+  pages: [software/navigation/nav2, robots/tiago, software/navigation/behaviortree-cpp]
+  checked: 2026-12-25
+
+- id: driving-model-against-nav2
+  name: A driving model against Nav2
+  title: Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation
+  by: Pablo Valle and others, Mondragon University
+  year: 2026
+  idea: "Where you have a map, keep Nav2: it reached the goal untouched in 77 % of 120 runs, a ready-made driving model in 7 %"
+  when: somebody proposes one large model in place of map, planner and controller
+  care: Simulation only, and the model was not trained for the task. A camera placed as in its training raised it from 8 to 43 % on one robot
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2612.31680"}
+  license:
+  pages: [software/navigation/nav2, robots/unitree-g1, robots/unitree-go2]
+  checked: 2026-12-25
+
+- id: regulated-pure-pursuit
+  name: Regulated Pure Pursuit
+  title: Regulated Pure Pursuit for Robot Path Tracking
+  by: Steve Macenski and others, Samsung Research
+  year: 2023
+  idea: Follow a point ahead on the path, and slow down in curves and close to walls
+  when: a robot with two driven wheels must follow its path in shops, halls or corridors
+  care: It does not drive around obstacles and still cuts sharp corners. It stopped 24 cm before a hidden obstacle, not 16
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2305.20026", code: "https://github.com/ros-navigation/navigation2"}
+  license: {code: "Apache-2.0, with parts under BSD-3-Clause and LGPL-2.1"}
+  pages: [software/navigation/nav2, robots/tiago, guides/choose-a-nav2-planner-and-controller]
+  checked: 2026-12-25
+
+- id: nomad
+  name: NoMaD
+  title: "NoMaD: Goal Masked Diffusion Policies for Navigation and Exploration"
+  by: Ajay Sridhar and others, UC Berkeley
+  year: 2023
+  idea: Train one small driving model with the goal picture hidden half of the time, so that it can both explore and go to a goal
+  when: a robot has only a camera, no map, and somebody can show it a picture of the goal
+  care: It does not know words or coordinates. It needs a map of pictures for long ways, and failed in the hardest place
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2310.07896", code: "https://github.com/robodhruv/visualnav-transformer"}
+  license: {code: MIT}
+  pages: [robots/locobot]
+  checked: 2026-12-25
+
+- id: vlfm
+  name: VLFM
+  title: "VLFM: Vision-Language Frontier Maps for Zero-Shot Semantic Navigation"
+  by: Naoki Yokoyama and others, Boston Dynamics AI Institute and Georgia Tech
+  year: 2023
+  idea: When you look for a thing, drive first to that edge of the unknown whose picture fits the word best
+  when: a robot must find an object in a building that it has never seen
+  care: It ran on a laptop with an RTX 4090. The office test shows examples, no rate. Things in drawers or on another floor are not found
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2312.03275", code: "https://github.com/bdaiinstitute/vlfm"}
+  license: {code: MIT}
+  pages: [robots/boston-dynamics-spot]
+  checked: 2026-12-25
+
+- id: navila
+  name: NaVILA
+  title: "NaVILA: Legged Robot Vision-Language-Action Model for Navigation"
+  by: An-Chieh Cheng and others, UC San Diego and NVIDIA
+  year: 2024
+  idea: Let the large model say only short orders, such as turn left 30 degrees, and let a fast walking policy with lidar keep clear of things
+  when: a legged robot must follow directions in plain words
+  care: The model answers about once a second on an RTX 4090. It did 88 % of 25 orders, and does not find back after a wrong turn
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2412.04453", code: "https://github.com/AnjieCheng/NaVILA"}
+  license: {code: Apache-2.0, weights: none named on the model page}
+  pages: [robots/unitree-go2, robots/unitree-h1, robots/booster-t1]
+  checked: 2026-12-25
+
+- id: wild-visual-navigation
+  name: Wild Visual Navigation
+  title: Fast Traversability Estimation for Wild Visual Navigation
+  by: Jonas Frey and others, ETH Zurich and University of Oxford
+  year: 2023
+  idea: Drive the robot by hand for a few minutes where it may go, and let it learn on board which ground looks passable
+  when: high grass or bushes look like walls to the depth sensor, but the robot can pass
+  care: It runs 2.5 times a second on a Jetson Orin, with one camera. It learns what looks alike, so show it each new place
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2305.08510", code: "https://github.com/leggedrobotics/wild_visual_navigation"}
+  license: {code: MIT}
+  pages: [robots/anymal]
+  checked: 2026-12-25
+
+- id: learning-to-fly-in-seconds
+  name: Learning to Fly in Seconds
+  title: Learning to Fly in Seconds
+  by: Jonas Eschmann and others, New York University
+  year: 2023
+  idea: Train a flight controller that commands the motors, in a simulator so fast that a laptop needs 18 seconds, and copy it into the drone
+  when: you want a first learned controller on a real robot, with a small drone
+  care: One type of drone of 27 g, indoors. On slow paths a classic controller was more exact. Wind and a weak battery are left open
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2311.13081", code: "https://github.com/arplaboratory/learning-to-fly"}
+  license: {code: MIT}
+  pages: [robots/crazyflie]
+  checked: 2026-12-25

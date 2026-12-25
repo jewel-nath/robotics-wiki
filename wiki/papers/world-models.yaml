@@ -1,0 +1,86 @@
+# Papers on world models: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into world-models.md and into the pages that `pages` names.
+
+- id: td-mpc2
+  name: TD-MPC2
+  title: "TD-MPC2: Scalable, Robust World Models for Continuous Control"
+  by: Nicklas Hansen and others, UC San Diego
+  year: 2023
+  idea: Learn a small model that predicts only what the task needs, not the picture, and let it try short motions ahead at each step
+  when: you train a control task in simulation and want one setting to try first
+  care: Simulation only, 104 tasks. It wants a reward for each step. One model for 80 tasks took 4 to 33 days on an RTX 3090
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2310.16828", code: "https://github.com/nicklashansen/tdmpc2"}
+  license: {code: MIT, weights: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: daydreamer
+  name: DayDreamer
+  title: "DayDreamer: World Models for Physical Robot Learning"
+  by: Philipp Wu and others, UC Berkeley
+  year: 2022
+  idea: Let the robot practise in the real world, learn a model of what happens, and train the policy inside that model while the robot goes on
+  when: you have a sturdy robot, no simulator of the task, and some hours
+  care: An A1 dog walked after 1 hour, in a single run; two arms needed 8 to 10 hours. The code has no licence, and hours of trying wear a robot
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2206.14176", code: "https://github.com/danijar/daydreamer"}
+  license: {code: none}
+  pages: [robots/unitree-a1, robots/ufactory-xarm, robots/universal-robots]
+  checked: 2026-12-25
+
+- id: dino-wm
+  name: DINO-WM
+  title: "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning"
+  by: Gaoyue Zhou and others, New York University and Meta
+  year: 2024
+  idea: "Do not learn to see: take the features of a ready vision model, learn only how motion changes them, and plan towards a picture of the goal"
+  when: you have recordings of random motion and no reward, and the goal can be shown as a picture
+  care: Simulation only, on small tasks such as pushing a T or a rope. The recordings must cover what the robot will meet
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2411.04983", code: "https://github.com/gaoyuezhou/dino_wm"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: v-jepa-2
+  name: V-JEPA 2
+  title: "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning"
+  by: Mahmoud Assran and others, Meta
+  year: 2025
+  idea: Learn from ordinary video first, then add 62 hours of robot video, and let the arm search for the motion that leads to a goal picture
+  when: an arm of a common kind must move simple things in a new place, without training there
+  care: Each move takes 16 s to plan on an RTX 4090. Picking and placing worked in 65 to 80 % of 20 tries, with pictures of steps on the way
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2506.09985", code: "https://github.com/facebookresearch/vjepa2"}
+  license: {code: "MIT, with parts under Apache-2.0"}
+  pages: [robots/franka-panda, robot-learning/datasets/droid]
+  checked: 2026-12-25
+
+- id: robotic-world-model
+  name: Robotic World Model
+  title: "Robotic World Model: A Neural Network Simulator for Robust Policy Optimization in Robotics"
+  by: Chenhao Li and others, ETH Zurich
+  year: 2025
+  idea: Train the model on its own predictions many steps ahead, not on the next step alone, so that it stays right long enough to train a policy in it
+  when: you want to replace a slow or wrong simulator by a learned one
+  care: Its data came from a simulator too. With a good simulator the usual way is as good and takes 10 minutes, not 55
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2501.10100", code: "https://github.com/leggedrobotics/robotic_world_model"}
+  license: {code: BSD-3-Clause}
+  pages: [robots/anymal, robots/unitree-g1]
+  checked: 2026-12-25
+
+- id: ctrl-world
+  name: Ctrl-World
+  title: "Ctrl-World: A Controllable Generative World Model for Robot Manipulation"
+  by: Yanjiang Guo and others, Stanford and Tsinghua University
+  year: 2025
+  idea: "Try a new policy inside a video model first: it shows whether the robot goes for the right thing, before a real arm moves"
+  when: you compare policies for an arm like that of the DROID data and real tries cost too much time
+  care: It judges the grip badly and shows too few successes. Training it took 16 H100 cards for two to three days
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2510.10125", code: "https://github.com/Robert-gyj/Ctrl-World"}
+  license: {code: MIT, weights: MIT}
+  pages: [robot-learning/datasets/droid, robot-learning/models/pi0]
+  checked: 2026-12-25

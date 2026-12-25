@@ -97,6 +97,12 @@ Autonomy Package $34,570 [5]. The current product page gives no price and points
 - [Unitree Go2](unitree-go2.md): a far cheaper quadruped with an official ROS 2 interface.
 - [Boston Dynamics Atlas](boston-dynamics-atlas.md): the maker's humanoid.
 
+<!-- papers:start -->
+## Papers
+
+- **[VLFM](../papers/navigation.md#vlfm),** 2023: When you look for a thing, drive first to that edge of the unknown whose picture fits the word best.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Boston Dynamics Spot product page and specifications](https://bostondynamics.com/products/spot/), accessed 2026-11-18

@@ -148,6 +148,13 @@ tree ticking. [skills/nav-nav2/SKILL.md](../../../skills/nav-nav2/SKILL.md) cove
 [Nav2](nav2.md) is the stack this library drives. Others: py_trees and py_trees_ros (Python),
 SMACH and FlexBE (state machines), BehaviorTree.ROS2 for trees outside Nav2 [8].
 
+<!-- papers:start -->
+## Papers
+
+- **[Contract for behavior trees](../../papers/language.md#contract-for-behavior-trees),** 2026: Let the agent ask the robot over MCP which skills it has, and let the robot check the behavior tree before it runs.
+- **[The Marathon 2](../../papers/navigation.md#the-marathon-2),** 2020: Write the order of planning, driving and recovery as a behavior tree in a file, so that each kind of failure gets its own answer.
+<!-- papers:end -->
+
 ## Sources
 
 1. [BehaviorTree.CPP repository, master and v3.8 branches: README, LICENSE, package.xml, CHANGELOG, CMakeLists, headers, sources, 3rdparty; issue tracker](https://github.com/BehaviorTree/BehaviorTree.CPP), accessed 2026-11-24

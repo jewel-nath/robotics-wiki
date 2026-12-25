@@ -101,11 +101,12 @@ html:not(.js) .try { display: none; } /* the worked example stays */
 @media (max-width: 56.25em) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards.entries { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 47.5em) {
   .path, .ways-through, .calc { grid-template-columns: minmax(0, 1fr); }
-  .path { gap: 0; padding-top: 14px; }
-  .path li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
-  .path li > * { grid-column: 2; }
-  .path .shot { grid-area: 1 / 1 / span 6; width: 96px; aspect-ratio: 1; margin: 0; align-self: start; }
-  .path p { margin-top: 3px; }
+  .path, .topics { gap: 0; padding-top: 14px; }
+  .topics { grid-template-columns: minmax(0, 1fr); }
+  :is(.path, .topics) li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+  :is(.path, .topics) li > * { grid-column: 2; }
+  :is(.path, .topics) .shot { grid-area: 1 / 1 / span 6; width: 96px; aspect-ratio: 1; margin: 0; align-self: start; }
+  :is(.path, .topics) p { margin-top: 3px; }
   .ask-way { flex-wrap: wrap; }
   .ask-way span { flex-basis: 100%; }
   .entry { grid-template-columns: 58px minmax(0, 1fr); gap: 14px; }

@@ -145,7 +145,9 @@ sells CB3 arms new [7].
 ## Papers
 
 - **[DexWrist](../papers/hands.md#dexwrist),** 2025: Let both bending joints of the wrist meet in one point close to the gripper: the arm then moves less in tight places.
+- **[GraspGen](../papers/manipulation.md#graspgen),** 2025: Let one network propose many grasps, and train a second one on the mistakes of the first to throw out the bad ones.
 - **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
+- **[DayDreamer](../papers/world-models.md#daydreamer),** 2022: Let the robot practise in the real world, learn a model of what happens, and train the policy inside that model while the robot goes on.
 <!-- papers:end -->
 
 ## Sources

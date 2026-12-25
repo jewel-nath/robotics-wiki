@@ -152,6 +152,14 @@ Data: [DROID](../datasets/droid.md). Skills:
 [learn-robot-learning](../../../skills/learn-robot-learning/SKILL.md),
 [learn-edge-deployment](../../../skills/learn-edge-deployment/SKILL.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[VLA models on SO-101](../../papers/policies.md#vla-models-on-so-101),** 2026: Run 20 tries of each task and note how each one failed: on this arm moving a pen worked, but picking by colour failed with all four models.
+- **[Ctrl-World](../../papers/world-models.md#ctrl-world),** 2025: Try a new policy inside a video model first: it shows whether the robot goes for the right thing, before a real arm moves.
+- **[Real-time chunking](../../papers/policies.md#real-time-chunking),** 2025: Compute the next run of motion while the last one still moves, and hold fixed the steps that will be over before the answer is ready.
+<!-- papers:end -->
+
 ## Sources
 
 1. [openpi repository: README, LICENSE, LICENSE_GEMMA.txt, pyproject.toml, docs (norm_stats, remote_inference, docker), model, policy and serving code, history](https://github.com/Physical-Intelligence/openpi), accessed 2026-11-25

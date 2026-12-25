@@ -102,6 +102,7 @@ on request, ready 21 days after an order (checked again on 2026-12-24) [2].
 ## Papers
 
 - **[A Walk in the Park](../papers/walking.md#a-walk-in-the-park),** 2022: Let the real robot learn by itself: keep its joints in a small range around standing, and train after every step on a laptop beside it.
+- **[DayDreamer](../papers/world-models.md#daydreamer),** 2022: Let the robot practise in the real world, learn a model of what happens, and train the policy inside that model while the robot goes on.
 - **[RMA](../papers/walking.md#rma),** 2021: Train a second small network to guess load, friction and ground from the last motions, and run it beside the walking policy.
 <!-- papers:end -->
 

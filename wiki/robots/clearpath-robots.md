@@ -99,6 +99,13 @@ No price in USD was found, so `cost` stays empty.
   [Kinova Gen3](kinova-gen3.md): arms with descriptions in `clearpath_common` [5].
 - [KUKA youBot](kuka-youbot.md): an older omnidirectional base with a small arm.
 
+<!-- papers:start -->
+## Papers
+
+- **[RoboGuard](../papers/safety.md#roboguard),** 2025: Give a second language model only your rules and the map, let it write what is forbidden here, and let a program check each plan against that.
+- **[RoboPAIR](../papers/safety.md#robopair),** 2024: Expect that talk can make your robot do harm, and keep speed limits, distances and the stop outside the language model.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Clearpath: Husky A300 vs A200 spec comparison](https://clearpathrobotics.com/husky-spec-comparison/), accessed 2026-11-18

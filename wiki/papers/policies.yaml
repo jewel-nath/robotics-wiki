@@ -1,0 +1,128 @@
+# Papers on policies: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into policies.md and into the pages that `pages` names.
+
+- id: diffusion-policy
+  name: Diffusion Policy
+  title: "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+  by: Cheng Chi and others, Columbia University
+  year: 2023
+  idea: Let the policy predict a short run of hand positions, not speeds, by removing noise, carry out about half of it, and look again
+  when: people show the same task in several ways and a simple policy wavers between them
+  care: "Slower than simple networks: 0.1 s for one answer on a GeForce RTX 3080. With few demonstrations it is as poor as any imitation"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2303.04137", code: "https://github.com/real-stanford/diffusion_policy"}
+  license: {code: MIT}
+  pages: [robot-learning/policies/diffusion-policy]
+  checked: 2026-12-25
+
+- id: what-matters-in-demonstrations
+  name: What matters in demonstrations
+  title: What Matters in Learning from Offline Human Demonstrations for Robot Manipulation
+  by: Ajay Mandlekar and others, Stanford and UT Austin
+  year: 2021
+  idea: Add a wrist camera, shift the training pictures by a few pixels, and choose the checkpoint by trying it, not by its loss
+  when: you train a first policy from recordings of people and do not know which setting to change
+  care: Most comparisons are in simulation. The checkpoint with the lowest loss was 10 to 100 % worse than the best one
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2108.03298", code: "https://github.com/ARISE-Initiative/robomimic"}
+  license: {code: MIT}
+  pages: [robot-learning/frameworks/robomimic]
+  checked: 2026-12-25
+
+- id: testing-a-policy
+  name: How to test a policy
+  title: "Robot Learning as an Empirical Science: Best Practices for Policy Evaluation"
+  by: Hadas Kress-Gazit and others, Cornell University and Toyota Research Institute
+  year: 2024
+  idea: Fix the start positions, alternate the policies without telling the tester which one runs, and report tries, steps reached and kinds of failure
+  when: you must decide which of two policies is better, or whether a change helped
+  care: It gives no number of tries that is always enough. Its own examples use about 8 to 20 for each policy
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2409.09491"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: hil-serl
+  name: HIL-SERL
+  title: Precise and Dexterous Robotic Manipulation via Human-in-the-Loop Reinforcement Learning
+  by: Jianlan Luo and others, UC Berkeley
+  year: 2024
+  idea: Let the robot practise the real task, take over with a 3D mouse when it goes wrong, and learn from both; help less as it improves
+  when: one precise task, such as plugging in a part, must work nearly every time
+  care: Each task is learned anew, in 1 to 2.5 hours for most, and needs a picture classifier that sees success. Long tasks were chained
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2410.21845", code: "https://github.com/rail-berkeley/hil-serl"}
+  license: {code: Apache-2.0}
+  pages: [robots/franka-panda]
+  checked: 2026-12-25
+
+- id: real-time-chunking
+  name: Real-time chunking
+  title: Real-Time Execution of Action Chunking Flow Policies
+  by: Kevin Black and others, Physical Intelligence and UC Berkeley
+  year: 2025
+  idea: Compute the next run of motion while the last one still moves, and hold fixed the steps that will be over before the answer is ready
+  when: a large model makes the robot stop or jerk between two runs of motion
+  care: Works without new training, but only for diffusion and flow policies, and makes each answer slower. The open code is for a simulation
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2506.07339", code: "https://github.com/Physical-Intelligence/real-time-chunking-kinetix"}
+  license: {code: MIT}
+  pages: [robot-learning/models/pi0]
+  checked: 2026-12-25
+
+- id: smolvla
+  name: SmolVLA
+  title: "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics"
+  by: Mustafa Shukor and others, Hugging Face
+  year: 2025
+  idea: Fine-tune a small open model on your own arm instead of a large one, and let it compute the next motion while the arm moves
+  when: the robot must follow words, and you have one graphics card and a low-cost arm
+  care: Trained before on one kind of arm only, the SO-100. On an SO-101 other people found it no better than ACT
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2506.01844", code: "https://github.com/huggingface/lerobot"}
+  license: {code: Apache-2.0, weights: Apache-2.0}
+  pages: [robot-learning/models/smolvla, robots/so-101]
+  checked: 2026-12-25
+
+- id: vla-models-on-so-101
+  name: VLA models on SO-101
+  title: "Benchmarking Vision-Language-Action Models on SO-101: Failure and Recovery Analysis"
+  by: Yi Yu and Xinchuan Qiu, Hiroshima University
+  year: 2026
+  idea: "Run 20 tries of each task and note how each one failed: on this arm moving a pen worked, but picking by colour failed with all four models"
+  when: you choose a model for a low-cost arm and want to know what to expect
+  care: Four table tasks on one arm, with 100 demonstrations for each. The best model, π0.5, reached 56 % on average
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2606.08881"}
+  license:
+  pages: [robots/so-101, robot-learning/models/smolvla, robot-learning/models/pi0, robot-learning/policies/act]
+  checked: 2026-12-25
+
+- id: aloha-unleashed
+  name: ALOHA Unleashed
+  title: "ALOHA Unleashed: A Simple Recipe for Robot Dexterity"
+  by: Tony Z. Zhao and others, Google DeepMind
+  year: 2024
+  idea: "Drop the slow half of the recordings before you train: with little data, a shirt was then hung in 55 % of the tries, not 30 %"
+  when: you have recordings of mixed quality for a hard task with two hands
+  care: Good results took 3,000 to 8,700 demonstrations a task and 64 Google chips for 265 hours. One model does one task
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2410.13126"}
+  license:
+  pages: [robots/aloha]
+  checked: 2026-12-25
+
+- id: robot-utility-models
+  name: Robot Utility Models
+  title: "Robot Utility Models: General Policies for Zero-Shot Deployment in New Environments"
+  by: Haritheja Etukuru and others, New York University and Hello Robot
+  year: 2024
+  idea: Record about 25 tries in each of 40 places, and let a vision model check the result, so that the robot goes back and tries again
+  when: one job, such as opening a drawer, must work in homes that the robot has not seen
+  care: The robot must already stand in front of the task. The checker let some failures pass, about 5 % on average
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2409.05865", code: "https://github.com/haritheja-e/robot-utility-models"}
+  license: {code: MIT}
+  pages: [robots/hello-robot-stretch]
+  checked: 2026-12-25

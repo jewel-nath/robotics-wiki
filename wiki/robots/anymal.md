@@ -100,6 +100,8 @@ Price on request: no source read gives a price for any ANYmal version, so `cost`
 ## Papers
 
 - **[PACE](../papers/sim-to-real.md#pace),** 2025: Hang the robot up, let it move its legs for 20 seconds, and let a search fit inertia, damping, friction and delay to the encoder log.
+- **[Robotic World Model](../papers/world-models.md#robotic-world-model),** 2025: Train the model on its own predictions many steps ahead, not on the next step alone, so that it stays right long enough to train a policy in it.
+- **[Wild Visual Navigation](../papers/navigation.md#wild-visual-navigation),** 2023: Drive the robot by hand for a few minutes where it may go, and let it learn on board which ground looks passable.
 - **[Learning to Walk in Minutes](../papers/walking.md#learning-to-walk-in-minutes),** 2021: Train on thousands of simulated robots at once, with short runs of each, and give a robot harder ground as soon as it copes.
 - **[Actuator network](../papers/sim-to-real.md#actuator-network),** 2019: Record the commands and the torque of your motor, train a small network on them, and use it in the simulator as the motor.
 <!-- papers:end -->

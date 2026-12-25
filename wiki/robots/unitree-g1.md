@@ -100,9 +100,12 @@ U1 $43,900, both special order [1][10]. The base G1 launched at $16,000 [2].
 <!-- papers:start -->
 ## Papers
 
+- **[A driving model against Nav2](../papers/navigation.md#a-driving-model-against-nav2),** 2026: Where you have a map, keep Nav2: it reached the goal untouched in 77 % of 120 runs, a ready-made driving model in 7 %.
 - **[ASAP](../papers/sim-to-real.md#asap),** 2025: Replay real runs in the simulator, learn a small correction for the difference, and train the policy again with it.
 - **[BeyondMimic](../papers/walking.md#beyondmimic),** 2025: Follow recorded human motion with one small set of rewards, and get motor inertia and delay right before you randomise anything.
 - **[GMR](../papers/walking.md#gmr),** 2025: Clean the recorded motion before you train: no foot under the floor, no body part inside another, no sudden jumps.
+- **[Robotic World Model](../papers/world-models.md#robotic-world-model),** 2025: Train the model on its own predictions many steps ahead, not on the next step alone, so that it stays right long enough to train a policy in it.
+- **[Security of a humanoid](../papers/safety.md#security-of-a-humanoid),** 2025: Record what a bought robot sends out and to whom, and keep it in a network of its own: this one sent sensor data every five minutes.
 - **[SPI-Active](../papers/sim-to-real.md#spi-active),** 2025: Let a search choose the motions that show mass and motor limits best, record those, and fit the simulator to them.
 <!-- papers:end -->
 

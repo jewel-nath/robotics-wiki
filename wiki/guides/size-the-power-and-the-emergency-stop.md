@@ -181,6 +181,12 @@ A robot of 35 kg with two CAN arms, two hub motors and an Orin NX (all figures c
 - Wheels off the ground, arms free to fall on something soft, one person at the button.
 - Press the stop **while it moves**, before you teach it anything else. Then once a week.
 
+<!-- papers:start -->
+## Papers
+
+- **[Emergency stop of a humanoid](../papers/safety.md#emergency-stop-of-a-humanoid),** 2026: Plan what the body does after the stop: a standing robot without power falls, so lower it first while it still has its balance.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Victron: Lithium Smart battery manual, technical data](https://www.victronenergy.com/media/pg/Lithium_Battery_Smart/en/technical-data.html), accessed 2026-12-23

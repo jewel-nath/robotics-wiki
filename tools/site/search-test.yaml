@@ -101,6 +101,18 @@
 - {ask: when should a talking robot answer, pages: ["wiki/papers/people.md#general-turn-taking-models", "wiki/papers/people.md#turn-taking-in-a-shopping-mall", wiki/papers/people.md]}
 - {ask: robot emotions, pages: [wiki/papers/people.md, "wiki/papers/people.md#emotions-of-reachy-mini"]}
 - {ask: feel force while teleoperating, pages: ["wiki/papers/data-collection.md#force-feedback-from-motor-current", "wiki/papers/data-collection.md#factr", wiki/papers/data-collection.md]}
+- {ask: how to test a policy, pages: ["wiki/papers/policies.md#how-to-test-a-policy", wiki/papers/policies.md]}
+- {ask: robot stops between action chunks, pages: ["wiki/papers/policies.md#real-time-chunking", wiki/papers/policies.md]}
+- {ask: world model, pages: [wiki/papers/world-models.md, "wiki/papers/world-models.md#robotic-world-model"]}
+- {ask: robot learns in the real world, pages: ["wiki/papers/world-models.md#daydreamer", "wiki/papers/walking.md#a-walk-in-the-park", wiki/papers/world-models.md]}
+- {ask: grasp unknown objects, pages: [wiki/papers/manipulation.md, "wiki/papers/manipulation.md#graspgen", "wiki/papers/manipulation.md#gg-cnn", wiki/robot-learning/models/contact-graspnet.md]}
+- {ask: robot fetches things at home, pages: ["wiki/papers/manipulation.md#ok-robot", wiki/papers/manipulation.md]}
+- {ask: nav2 or a learned model, pages: ["wiki/papers/navigation.md#a-driving-model-against-nav2", wiki/papers/navigation.md]}
+- {ask: find an object in an unknown building, pages: ["wiki/papers/navigation.md#vlfm", wiki/papers/navigation.md]}
+- {ask: llm writes robot code, pages: ["wiki/papers/language.md#code-as-policies", wiki/papers/language.md, wiki/build-with-ai/robot-software/README.md]}
+- {ask: robot asks when unsure, pages: ["wiki/papers/language.md#knowno", wiki/papers/language.md]}
+- {ask: jailbreak robot, pages: ["wiki/papers/safety.md#jailbreak-by-small-steps", "wiki/papers/safety.md#robopair", wiki/papers/safety.md]}
+- {ask: humanoid emergency stop, pages: ["wiki/papers/safety.md#emergency-stop-of-a-humanoid", wiki/papers/safety.md, wiki/guides/size-the-power-and-the-emergency-stop.md]}
 - {ask: papers, pages: [wiki/papers/README.md]}
 - {ask: motor torque calculator, pages: [wiki/concepts/size-a-drive-motor.md]}
 - {ask: learn ros 2, pages: [wiki/education/robot-software.md, "wiki/education/courses/README.md#ros2-tutorials"]}

@@ -131,6 +131,7 @@ Skill: [skills/learn-robot-learning/SKILL.md](../../../skills/learn-robot-learni
 <!-- papers:start -->
 ## Papers
 
+- **[VLA models on SO-101](../../papers/policies.md#vla-models-on-so-101),** 2026: Run 20 tries of each task and note how each one failed: on this arm moving a pen worked, but picking by colour failed with all four models.
 - **[ALOHA](../../papers/data-collection.md#aloha),** 2023: Pair each working arm with a smaller arm of the same joints, hold that in your hand, and copy the joint angles directly.
 <!-- papers:end -->
 

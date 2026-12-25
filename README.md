@@ -26,7 +26,7 @@ search and a slider that shows which robots you can build for your money.
 | [Robot Learning](wiki/robot-learning/README.md) | 36 pages | policies, models, datasets, frameworks and benchmarks |
 | [Education](wiki/education/README.md) | 54 courses in nine stages | how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage; and four ways through it, for a pupil, a programmer, an engineer and somebody who builds with an AI agent |
 | [Concepts](wiki/concepts/README.md) | 1 concept | how things work, with formula, example and a calculator for your own numbers: torque of a drive motor |
-| [Papers](wiki/papers/README.md) | 73 papers | ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used |
+| [Papers](wiki/papers/README.md) | 120 papers | ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used |
 | [Applications](wiki/applications/README.md) | 9 areas | problems, products, gaps and project ideas, from farming to schools |
 | [Skills](skills/README.md) | 39 skills | steps an agent follows, many of them with tested scripts |
 | [Connections](mcp/README.md) | FreeCAD, KiCad | how to let an agent work in the real program |

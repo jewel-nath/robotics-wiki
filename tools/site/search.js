@@ -6,7 +6,7 @@ const CARD = 0.7; // a card in a list, such as a tool of the AI toolbox, counts 
 
 // ---- what fits ----
 
-const SMALL = new Set("a an and are can do does for how i in is it me my of on or the to what where which with".split(" ")); // they say nothing, unless nothing else is typed
+const SMALL = new Set("a an and are can do does for how i in is it me my not of on or that the to what where which with".split(" ")); // they say nothing, unless nothing else is typed
 
 const flat = (text) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const tight = (text) => flat(text).replaceAll(" ", "");

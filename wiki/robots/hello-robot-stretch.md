@@ -108,7 +108,9 @@ Stretch 3: retail $24,950 at launch on 2024-02-15 [1]. Stretch 4: $29,950 on the
 <!-- papers:start -->
 ## Papers
 
+- **[OK-Robot](../papers/manipulation.md#ok-robot),** 2024: Join ready models with a plain list of states: scan the home with a phone, ask the map for the thing, drive there, grip, drop.
 - **[Open Teach](../papers/data-collection.md#open-teach),** 2024: Steer the arm or hand with your bare hands in a $499 headset, through which you also see the robot itself.
+- **[Robot Utility Models](../papers/policies.md#robot-utility-models),** 2024: Record about 25 tries in each of 40 places, and let a vision model check the result, so that the robot goes back and tries again.
 - **[Dobb-E](../papers/data-collection.md#dobb-e),** 2023: Record a task for five minutes in the home itself, with a phone on a $25 grabber stick, and start from a model trained in other homes.
 - **[Stretch](../papers/mechanics.md#stretch),** 2021: Let the wheels move the hand sideways, a lift move it up, and a telescoping arm push it out: only the lift has to work against gravity.
 <!-- papers:end -->

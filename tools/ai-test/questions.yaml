@@ -132,3 +132,13 @@
   question: Is the online course Self-Driving Cars with Duckietown a good way to learn ROS 2 today, and which free courses should I take instead?
   must: ['ROS 1|Noetic', 'ROS 2 tutorials|Henki|Essentials|Articulated']
   pages: [sources/candidates/education.yaml, wiki/education/robot-software.md, wiki/education/driving.md, wiki/education/courses/README.md]
+
+- id: agent-and-obstacles
+  question: I let a coding agent move my robot arm and tell it in the prompt to keep clear of a glass. Is that enough, and what does research say I should add?
+  must: ['route|path|plan', 'SafeHarness|check']
+  pages: [wiki/papers/safety.md, wiki/papers/language.md]
+
+- id: nav2-or-one-model
+  question: Somebody wants to replace Nav2 by one large driving model in a building that we have mapped. What did a direct comparison find, and was it on real robots?
+  must: ['77|76\.7', 'simulat']
+  pages: [wiki/papers/navigation.md]

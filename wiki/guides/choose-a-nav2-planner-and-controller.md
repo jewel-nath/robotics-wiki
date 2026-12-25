@@ -126,6 +126,13 @@ Bring-up is in [nav-nav2](../../skills/nav-nav2/SKILL.md); tuning in
 - **Mission logic, not motion:** recoveries and replanning live in the behaviour tree; see
   [BehaviorTree.CPP](../software/navigation/behaviortree-cpp.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[From the desks of ROS maintainers](../papers/navigation.md#from-the-desks-of-ros-maintainers),** 2023: Choose by the shape and drive of your robot: a round one takes a simple planner, a long or car-like one a planner that knows its turns.
+- **[Regulated Pure Pursuit](../papers/navigation.md#regulated-pure-pursuit),** 2023: Follow a point ahead on the path, and slow down in curves and close to walls.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Nav2 docs (Jazzy): Tuning Guide](https://docs.nav2.org/jazzy/configuration_and_development/tuning_guide/), accessed 2026-11-24

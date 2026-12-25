@@ -100,7 +100,10 @@ Air at US$1,600 (US$1,850 with controller) and the Pro at US$2,800, before tax a
 <!-- papers:start -->
 ## Papers
 
+- **[A driving model against Nav2](../papers/navigation.md#a-driving-model-against-nav2),** 2026: Where you have a map, keep Nav2: it reached the goal untouched in 77 % of 120 runs, a ready-made driving model in 7 %.
 - **[SPI-Active](../papers/sim-to-real.md#spi-active),** 2025: Let a search choose the motions that show mass and motor limits best, record those, and fit the simulator to them.
+- **[NaVILA](../papers/navigation.md#navila),** 2024: Let the large model say only short orders, such as turn left 30 degrees, and let a fast walking policy with lidar keep clear of things.
+- **[RoboPAIR](../papers/safety.md#robopair),** 2024: Expect that talk can make your robot do harm, and keep speed limits, distances and the stop outside the language model.
 <!-- papers:end -->
 
 ## Sources

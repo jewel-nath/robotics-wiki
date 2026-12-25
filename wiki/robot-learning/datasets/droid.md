@@ -147,6 +147,13 @@ see [Franka Panda and FR3](../../robots/franka-panda.md).
 DROID: [pi0](../models/pi0.md); see [Choose a robot learning
 policy](../../guides/choose-a-robot-learning-policy.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[Ctrl-World](../../papers/world-models.md#ctrl-world),** 2025: Try a new policy inside a video model first: it shows whether the robot goes for the right thing, before a real arm moves.
+- **[V-JEPA 2](../../papers/world-models.md#v-jepa-2),** 2025: Learn from ordinary video first, then add 62 hours of robot video, and let the arm search for the motion that leads to a goal picture.
+<!-- papers:end -->
+
 ## Sources
 
 1. [DROID home page: dataset summary, loading snippet and updates](https://droid-dataset.github.io/), accessed 2026-11-25

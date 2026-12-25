@@ -113,6 +113,15 @@ software. A program that is no AI tool has its own link and licence here. Versio
 | RAI | a framework for agents on robots, from 2025; not read for this page |
 | LeRobot and training | a job of its own: [the guide](../../guides/choose-a-robot-learning-policy.md) |
 
+<!-- papers:start -->
+## Papers
+
+- **[CaP-X](../../papers/language.md#cap-x),** 2026: After each step tell the coding agent in words what changed in the picture; the raw picture itself made its programs worse.
+- **[Contract for behavior trees](../../papers/language.md#contract-for-behavior-trees),** 2026: Let the agent ask the robot over MCP which skills it has, and let the robot check the behavior tree before it runs.
+- **[OpenRUA](../../papers/language.md#openrua),** 2026: Try a strong coding agent with only a terminal, ROS 2 and its documents before you build special tools for it.
+- **[ROSBag MCP Server](../../papers/language.md#rosbag-mcp-server),** 2025: Give the agent few tools with clear names and few arguments: the more that looked alike, the more often it called the wrong one.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ROSTrans](https://arxiv.org/html/2610.41168v1), 108 tasks from ROS 1 to ROS 2, accessed 2026-12-25

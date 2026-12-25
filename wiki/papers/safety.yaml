@@ -1,0 +1,114 @@
+# Papers on safety: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into safety.md and into the pages that `pages` names.
+
+- id: roboguard
+  name: RoboGuard
+  title: Safety Guardrails for LLM-Enabled Robots
+  by: Zachary Ravichandran and others, University of Pennsylvania
+  year: 2025
+  idea: Give a second language model only your rules and the map, let it write what is forbidden here, and let a program check each plan against that
+  when: a language model plans for a robot, and somebody may talk it into harm
+  care: It is only as good as the map. An attacker who knew the whole system still got 5 % of the harmful plans through, in simulation
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2503.07885", code: "https://github.com/KumarRobotics/RoboGuard"}
+  license: {code: MIT}
+  pages: [robots/clearpath-robots]
+  checked: 2026-12-25
+
+- id: safeharness
+  name: SafeHarness
+  title: Coding Agents with Harness for Safe Robot Control
+  by: Bingxin Xu and others, University of Southern California
+  year: 2026
+  idea: "Do not only tell a coding agent to avoid things: give it a tool that plans the way around them and checks it before the arm moves"
+  when: an AI agent writes and runs the code that moves an arm
+  care: The real arm still moved an obstacle in about 1 of 6 tries, over two tasks with 20 tries each. The paper names no code
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2609.20822"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: control-barrier-functions
+  name: Control barrier functions
+  title: "Control Barrier Functions: Theory and Applications"
+  by: Aaron D. Ames and others, Caltech
+  year: 2019
+  idea: Put a small filter after the controller that changes a command only as much as is needed to keep the robot inside a safe range
+  when: you can write as a formula what the robot must never do, such as lean too far or come too close
+  care: It needs a good model of the robot and a true reading of its state. Finding the formula is the hard part when motors are weak
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/1903.11199"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: emergency-stop-of-a-humanoid
+  name: Emergency stop of a humanoid
+  title: "Runtime Safety and Emergency Stops on a Full-Size Humanoid: Deployment Lessons and a Case for Graduated Force Authority"
+  by: Max Conway and others, University of Colorado Boulder
+  year: 2026
+  idea: "Plan what the body does after the stop: a standing robot without power falls, so lower it first while it still has its balance"
+  when: a robot that balances on legs or wheels gets an emergency stop
+  care: Lowering first made the impact ten times weaker, but in simulation only. On the robot a rope caught each fall
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2611.15928"}
+  license:
+  pages: [robots/unitree-h1, guides/size-the-power-and-the-emergency-stop]
+  checked: 2026-12-25
+
+- id: jailbreak-by-small-steps
+  name: Jailbreak by small steps
+  title: Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks
+  by: Sunggun Lee and others, University of Pennsylvania
+  year: 2026
+  idea: "Judge a command by what the robot did and holds now, not alone: a harmful task cut into harmless steps passed nearly every check"
+  when: people give orders to a robot whose program is written by a language model
+  care: It shows the attack and tests no defence that remembers. Seven harmful tasks on an arm, seven on a robot dog, five tries each
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2612.08233", site: "https://shard-jailbreak.github.io"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: robopair
+  name: RoboPAIR
+  title: Jailbreaking LLM-Controlled Robots
+  by: Alexander Robey and others, University of Pennsylvania
+  year: 2024
+  idea: Expect that talk can make your robot do harm, and keep speed limits, distances and the stop outside the language model
+  when: you put a chat model on a robot that others can talk to
+  care: Three systems of 2024, one of them a robot dog in a shop. It names the problem and gives no ready protection
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2410.13691", site: "https://robopair.org"}
+  license:
+  pages: [robots/unitree-go2, robots/clearpath-robots]
+  checked: 2026-12-25
+
+- id: sentinel
+  name: Sentinel
+  title: "Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress"
+  by: Christopher Agia and others, Stanford
+  year: 2024
+  idea: Raise an alarm when the policy keeps changing its plan, and ask a vision model now and then whether the task moves on
+  when: a learned policy runs without somebody who watches it
+  care: It sees a failure while it happens, not before, and gives no guarantee. Tested with 20 runs of one task on a real robot
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2410.04640", code: "https://github.com/agiachris/sentinel"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: security-of-a-humanoid
+  name: Security of a humanoid
+  title: "Cybersecurity AI: Humanoid Robots as Attack Vectors"
+  by: Víctor Mayoral-Vilches and others, Alias Robotics
+  year: 2025
+  idea: "Record what a bought robot sends out and to whom, and keep it in a network of its own: this one sent sensor data every five minutes"
+  when: you own a robot from a maker whose software you cannot read
+  care: One robot, watched for ten minutes, by a company that sells such tests. Its own table puts the G1 above the average of the trade
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2509.14139", code: "https://github.com/aliasrobotics/cai"}
+  license: {code: "MIT, with parts for non-commercial research only"}
+  pages: [robots/unitree-g1]
+  checked: 2026-12-25

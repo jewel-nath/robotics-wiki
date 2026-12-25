@@ -98,6 +98,13 @@ before VAT, with delivery on request (2026-12-24) [1].
 - [Fourier GR-1](fourier-gr-1.md): another full-size research humanoid.
 - [Booster T1](booster-t1.md) and [AgiBot X1](agibot-x1.md): smaller research humanoids.
 
+<!-- papers:start -->
+## Papers
+
+- **[Emergency stop of a humanoid](../papers/safety.md#emergency-stop-of-a-humanoid),** 2026: Plan what the body does after the stop: a standing robot without power falls, so lower it first while it still has its balance.
+- **[NaVILA](../papers/navigation.md#navila),** 2024: Let the large model say only short orders, such as turn left 30 degrees, and let a fast walking policy with lidar keep clear of things.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Generation Robots: H1 humanoid robot](https://www.generationrobots.com/en/404154-h1-humanoid-robot.html), accessed 2026-12-24

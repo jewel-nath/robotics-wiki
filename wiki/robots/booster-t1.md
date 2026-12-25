@@ -97,6 +97,12 @@ also says the T1 is discontinued for the T2 [2]. No price from Booster itself wa
 - [ROBOTIS OP3](robotis-op3.md) and [Microban](microban.md): smaller RoboCup humanoids.
 - [Berkeley Humanoid Lite](berkeley-humanoid-lite.md): an open humanoid you can build.
 
+<!-- papers:start -->
+## Papers
+
+- **[NaVILA](../papers/navigation.md#navila),** 2024: Let the large model say only short orders, such as turn left 30 degrees, and let a fast walking policy with lidar keep clear of things.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Booster docs: T1 Specifications](https://docs.booster.tech/docs/product-manual/t1/getting-started/specifications), accessed 2026-11-18

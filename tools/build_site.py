@@ -1823,9 +1823,17 @@ def paper_picture(row: dict) -> str:
     return next(filter(site_pictures.find, own), "")
 
 
-def paper_entry(row: dict, page: Page, pages: dict[str, Page], first: bool, way: str = "") -> str:
-    """A paper as a line of a list. Its idea is the heading, because a builder looks for an idea and not for a title. `way` leads to its place on
-    the page of its topic, for a list that shows it elsewhere."""
+def paper_in_short(row: dict, page: Page, topic: str) -> str:
+    """The first paper of a topic on the page of all papers: its idea, which leads to the whole entry, and when to use it."""
+    return (
+        f'<li class="entry">{site_pictures.show(paper_picture(row), "paper", root_of(page), copy="small")}<div>'
+        f'<p class="label">{esc(fixed_words("paper_topics")[topic]["name"])}: {esc(row["name"])}, {row["year"]}</p>\n<h3><a href="{topic}.html#{paper_anchor(row)}">{esc(row["idea"])}</a></h3>\n'
+        f'<p class="when"><b>Use it when</b> {esc(row["when"])}.</p></div></li>'
+    )
+
+
+def paper_entry(row: dict, page: Page, pages: dict[str, Page], first: bool) -> str:
+    """A paper as a line of a list. Its idea is the heading, because a builder looks for an idea and not for a title."""
     idea = esc(row["idea"])
     care = f'\n<p class="care-line"><b>Care:</b> {esc(row["care"])}.</p>' if row.get("care") else ""
     terms = {key: "no licence" if value == "none" else str(value) for key, value in (row.get("license") or {}).items()}
@@ -1836,8 +1844,8 @@ def paper_entry(row: dict, page: Page, pages: dict[str, Page], first: bool, way:
     here = ", ".join(f'<a href="{relative(page.address, pages[file].address)}">{esc(short_name(ROOT / file, pages[file].data))}</a>' for file in files)
     proof = fixed_words("shown_on")[row["shown_on"]]["name"]
     return (
-        f'<li class="entry"{"" if way else f' id="{paper_anchor(row)}"'}>{site_pictures.show(paper_picture(row), "paper", root_of(page), copy="small")}<div>'
-        f'<p class="label">{"Read first: " if first else ""}{esc(row["name"])}</p>\n<h3>{f'<a href="{way}">{idea}</a>' if way else idea}</h3>\n'
+        f'<li class="entry" id="{paper_anchor(row)}">{site_pictures.show(paper_picture(row), "paper", root_of(page), copy="small")}<div>'
+        f'<p class="label">{"Read first: " if first else ""}{esc(row["name"])}</p>\n<h3>{idea}</h3>\n'
         f'<p class="when"><b>Use it when</b> {esc(row["when"])}.</p>{care}\n'
         f'<p class="note"><cite>{esc(row["title"])}</cite>, {esc(row["by"])}, {row["year"]}. Shown {proof[0].lower()}{proof[1:]}. Checked on <span class="whole">{row["checked"]}</span>.</p>\n'
         f'<ul class="ship">{links}</ul>{f'<p class="note">In this wiki: {here}</p>' if here else ""}</div></li>'
@@ -1861,13 +1869,13 @@ def papers_page(page: Page, body: str, pages: dict[str, Page]) -> str:
         for topic, own in written.items()
         for picture in [site_pictures.show(site_pictures.stands_for("paper_topics", topic), "paper", root_of(page), copy="medium", first=True)]
     )
-    first = "\n".join(paper_entry(row, page, pages, False, way=f"{topic}.html#{paper_anchor(row)}") for topic in written for row in topic_papers(topic)[:1])
+    first = "\n".join(paper_in_short(row, page, topic) for topic in written for row in topic_papers(topic)[:1])
     waiting = [about["name"].lower() for topic, about in fixed_words("paper_topics").items() if topic not in written]
     later = f'<p class="under">Not written yet: {esc(", ".join(waiting))}.</p>\n' if waiting else ""
     rest = text[text.index('<h2 id="how-this-list-is-kept">') :]
     return (
         f'<header class="top">{title}{end}<p class="lead">{lead}</p></header>\n<h2 class="over" id="topics">What do you want to know?</h2>\n<ul class="folders topics">\n{tiles}\n</ul>\n{later}'
-        f'<div class="read wide"><div class="text"><h2 id="begin-with-these">Begin with these</h2>\n<p>The one to read first in each topic.</p>\n<ul class="entries">\n{first}\n</ul>{rest}</div></div>'
+        f'<h2 class="over" id="begin-with-these">Begin with these</h2>\n<p class="under">The one to read first in each topic.</p>\n<ul class="cards entries">\n{first}\n</ul>\n<div class="read wide"><div class="text">{rest}</div></div>'
     )
 
 

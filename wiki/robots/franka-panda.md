@@ -132,10 +132,14 @@ check its system version, since that decides which libfranka release can drive i
 <!-- papers:start -->
 ## Papers
 
+- **[CaP-X](../papers/language.md#cap-x),** 2026: After each step tell the coding agent in words what changed in the picture; the raw picture itself made its programs worse.
 - **[FACTR](../papers/data-collection.md#factr),** 2025: Let the leader arm push back, and blur the camera pictures early in the training, so that the policy learns to use force.
+- **[V-JEPA 2](../papers/world-models.md#v-jepa-2),** 2025: Learn from ordinary video first, then add 62 hours of robot video, and let the arm search for the motion that leads to a goal picture.
+- **[HIL-SERL](../papers/policies.md#hil-serl),** 2024: Let the robot practise the real task, take over with a 3D mouse when it goes wrong, and learn from both; help less as it improves.
 - **[Open Teach](../papers/data-collection.md#open-teach),** 2024: Steer the arm or hand with your bare hands in a $499 headset, through which you also see the robot itself.
 - **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
 - **[IndustReal](../papers/sim-to-real.md#industreal),** 2023: Do not trust a success in which parts sank into each other in the simulator, and on the robot add up small steps to beat friction.
+- **[Variable stiffness](../papers/manipulation.md#variable-stiffness),** 2019: Let the policy choose how stiff the hand is, besides where it goes, and let the arm controller do the rest.
 <!-- papers:end -->
 
 ## Sources

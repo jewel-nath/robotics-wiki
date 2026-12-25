@@ -312,6 +312,12 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E4, DeepMimic and AMP stay out,** though many build on them: neither shows a real robot, and two newer rows show their ideas on hardware |
 | 2026-12-25 | **E4, the paper of a robot goes into its header only when it is that robot.** Reachy and NAO got theirs. For NAO its makers' free earlier text was read, and the link leads to the printed version. The papers for ANYmal, PR2 and Pupper are about forerunners; those for Pepper and youBot could not be opened |
 | 2026-12-25 | **E4, no paper has a picture of its own.** The robot it belongs to stands in, and an idea without a robot needs none |
+| 2026-12-25 | **E4, second half: six topics, 47 papers, 120 in all.** Policies 9, world models 6, manipulation 6, navigation 9, language 9, safety 8. World models and manipulation have fewer, because most papers there need a computer that no builder has, or only show an older version of an idea. 35 stay out, each with its reason, and nothing waits any more |
+| 2026-12-25 | **E4, a famous paper gets no row for its fame.** SayCan, VoxPoser, Dex-Net and DreamerV3 stay out: each has a later or more useful one in the list, and the pages name two of them in the comparison |
+| 2026-12-25 | **E4, a paper from another team weighs more than the makers' own.** Where a model or method was tested by others with a worse result, the topic page puts both numbers side by side: SmolVLA, VoxPoser, AnyGrasp |
+| 2026-12-25 | **E4, Policies and World Models have a table of the computer each method needs,** Navigation one that sets the classic stack against the learned ones, and Language and Safety a part on what must never be left to a language model |
+| 2026-12-25 | **E4, the page Papers is half as long on a phone.** With 13 topics it was 15,700 px. The topics are now rows with a small picture there, and "Begin with these" shows only idea and use, in two columns on a desktop; the rest is one tap away |
+| 2026-12-25 | **E4, the search leaves out "not" and "that" too.** With more papers, a page that held these words came before the right one |
 
 ## 11. What waits for the owner
 

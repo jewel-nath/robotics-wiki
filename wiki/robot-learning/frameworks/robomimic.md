@@ -74,6 +74,12 @@ python run_trained_agent.py --agent <model.pth> --n_rollouts 50 --horizon 400
 
 [LeRobot](lerobot.md), [LIBERO](../benchmarks/libero.md), [RoboCasa](../benchmarks/robocasa.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[What matters in demonstrations](../../papers/policies.md#what-matters-in-demonstrations),** 2021: Add a wrist camera, shift the training pictures by a few pixels, and choose the checkpoint by trying it, not by its loss.
+<!-- papers:end -->
+
 ## Sources
 
 1. [robomimic repository: README, LICENSE, setup.py, Dockerfile, algo and config modules, scripts, docs sources (algorithms, dataset structure), tags and history](https://github.com/ARISE-Initiative/robomimic), accessed 2026-11-25

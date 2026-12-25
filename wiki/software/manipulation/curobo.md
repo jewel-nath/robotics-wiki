@@ -72,6 +72,12 @@ and writes a YAML or XRDF config; `--visualize` shows them in a browser [1].
 [MoveIt 2](moveit2.md) with [OMPL](ompl.md), [Drake](drake.md), [Pinocchio](pinocchio.md), NVIDIA
 cuMotion; see [Choose an arm motion planner](../../guides/choose-an-arm-motion-planner.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[GraspGen](../../papers/manipulation.md#graspgen),** 2025: Let one network propose many grasps, and train a second one on the mistakes of the first to throw out the bad ones.
+<!-- papers:end -->
+
 ## Sources
 
 1. [cuRobo repository: README, LICENSE and its history, LICENSE_ASSETS, CHANGELOG, pyproject.toml, examples, tags, issues](https://github.com/NVlabs/curobo), accessed 2026-11-25

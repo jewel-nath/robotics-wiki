@@ -75,6 +75,13 @@ Linux PyTorch wheels are CUDA 13 builds (NVIDIA driver 580.65+); Apple Silicon n
 
 [π0](pi0.md), [GR00T](gr00t.md), [OpenVLA](openvla.md), [Octo](octo.md), [ACT](../policies/act.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[VLA models on SO-101](../../papers/policies.md#vla-models-on-so-101),** 2026: Run 20 tries of each task and note how each one failed: on this arm moving a pen worked, but picking by colour failed with all four models.
+- **[SmolVLA](../../papers/policies.md#smolvla),** 2025: Fine-tune a small open model on your own arm instead of a large one, and let it compute the next motion while the arm moves.
+<!-- papers:end -->
+
 ## Sources
 
 1. [LeRobot repository: LICENSE, docs (smolvla, installation, bring_your_own_policies, simulation), configuration_smolvla.py, tags, history](https://github.com/huggingface/lerobot), accessed 2026-11-25

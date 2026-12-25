@@ -1,0 +1,86 @@
+# Papers on manipulation: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into manipulation.md and into the pages that `pages` names.
+
+- id: ok-robot
+  name: OK-Robot
+  title: "OK-Robot: What Really Matters in Integrating Open-Knowledge Models for Robotics"
+  by: Peiqi Liu and others, New York University and Meta
+  year: 2024
+  idea: "Join ready models with a plain list of states: scan the home with a phone, ask the map for the thing, drive there, grip, drop"
+  when: a robot must fetch things in a home without any training there
+  care: 58 % of 171 tries in ten homes worked, 82 % after tidying up. The map does not change, and the grasp model needs its own licence
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2401.12202", code: "https://github.com/ok-robot/ok-robot"}
+  license: {code: MIT}
+  pages: [robots/hello-robot-stretch]
+  checked: 2026-12-25
+
+- id: graspgen
+  name: GraspGen
+  title: "GraspGen: A Diffusion-based Framework for 6-DOF Grasping with On-Generator Training"
+  by: Adithyavairavan Murali and others, NVIDIA
+  year: 2025
+  idea: Let one network propose many grasps, and train a second one on the mistakes of the first to throw out the bad ones
+  when: an arm must grip things it has never seen, from any side, with a common gripper
+  care: It needs the object cut out of a good depth picture, and is weak with boxes. The licence allows research only
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2507.13097", code: "https://github.com/NVlabs/GraspGen"}
+  license: {code: "NVIDIA License, non-commercial", weights: none named on the model page}
+  pages: [software/manipulation/curobo, robots/universal-robots]
+  checked: 2026-12-25
+
+- id: gg-cnn
+  name: GG-CNN
+  title: "Closing the Loop for Robotic Grasping: A Real-time, Generative Grasp Synthesis Approach"
+  by: Douglas Morrison and others, Queensland University of Technology
+  year: 2018
+  idea: Let a tiny network give a grasp for every pixel of the depth picture, so that the arm can correct itself on the way down
+  when: things move while the arm reaches, or the arm and its camera are not exact
+  care: Only grasps straight from above. No answer closer than 15 cm, and black or shiny things give no depth
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/1804.05172", code: "https://github.com/dougsm/ggcnn"}
+  license: {code: BSD-3-Clause}
+  pages: []
+  checked: 2026-12-25
+
+- id: rekep
+  name: ReKep
+  title: "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation"
+  by: Wenlong Huang and others, Stanford
+  year: 2024
+  idea: Let a vision model mark points on things and write the task as distances between them, and solve for the motion ten times a second
+  when: a task can be said as "keep the spout above the cup", and you have no recordings
+  care: With points chosen by the model 44 % of the tries worked, with points set by a person 69 %. Most faults come from losing a point
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2409.01652", code: "https://github.com/huangwl18/ReKep"}
+  license: {code: none}
+  pages: []
+  checked: 2026-12-25
+
+- id: kpam
+  name: kPAM
+  title: "kPAM: KeyPoint Affordances for Category-Level Robotic Manipulation"
+  by: Lucas Manuelli and others, MIT
+  year: 2019
+  idea: Mark three or so points on a kind of thing, such as handle, top and bottom of a mug, and say where they must go; the shape does not matter
+  when: many things of one kind, all a little different, must be put down in a certain way
+  care: Marking took about four hours for 117 scenes. Small mugs went on their hook in half of the tries. Not for soft things
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/1903.06684", code: "https://github.com/weigao95/kPAM"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: variable-stiffness
+  name: Variable stiffness
+  title: "Variable Impedance Control in End-Effector Space: An Action Space for Reinforcement Learning in Contact-Rich Tasks"
+  by: Roberto Martín-Martín and others, Stanford
+  year: 2019
+  idea: Let the policy choose how stiff the hand is, besides where it goes, and let the arm controller do the rest
+  when: you train an arm to wipe, open a door or press, and the arm takes torque commands
+  care: "The arm needs torque control. On the real robot one task was tried, wiping a board: 8 of 10 worked"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/1906.08880"}
+  license:
+  pages: [robots/franka-panda]
+  checked: 2026-12-25

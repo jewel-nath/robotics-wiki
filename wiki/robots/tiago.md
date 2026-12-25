@@ -97,6 +97,13 @@ for TIAGo with arm and gripper, about €50,000, which IEEE Spectrum gave as $57
 - [PAL TALOS](pal-talos.md): PAL Robotics' torque-controlled humanoid.
 - [Fetch](fetch.md), [PR2](pr2.md), [Hello Robot Stretch](hello-robot-stretch.md): other research mobile manipulators.
 
+<!-- papers:start -->
+## Papers
+
+- **[Regulated Pure Pursuit](../papers/navigation.md#regulated-pure-pursuit),** 2023: Follow a point ahead on the path, and slow down in curves and close to walls.
+- **[The Marathon 2](../papers/navigation.md#the-marathon-2),** 2020: Write the order of planning, driving and recovery as a behavior tree in a file, so that each kind of failure gets its own answer.
+<!-- papers:end -->
+
 ## Sources
 
 1. [PAL Robotics: TIAGo product page](https://pal-robotics.com/robots/tiago/), accessed 2026-11-18

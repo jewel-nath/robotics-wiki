@@ -126,6 +126,12 @@ all out of stock [6]:
 - [Hello Robot Stretch](hello-robot-stretch.md): a larger single-arm research robot that is still sold.
 - [LeKiwi](lekiwi.md): a printed mobile manipulator for a small part of the price, without navigation.
 
+<!-- papers:start -->
+## Papers
+
+- **[NoMaD](../papers/navigation.md#nomad),** 2023: Train one small driving model with the goal picture hidden half of the time, so that it can both explore and go to a goal.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Trossen docs: X-Series LoCoBots](https://docs.trossenrobotics.com/interbotix_xslocobots_docs/), accessed 2026-12-18

@@ -1,0 +1,128 @@
+# Papers on language models and robots: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into language.md and into the pages that `pages` names.
+
+- id: code-as-policies
+  name: Code as Policies
+  title: "Code as Policies: Language Model Programs for Embodied Control"
+  by: Jacky Liang and others, Google
+  year: 2022
+  idea: Give the model a short list of your own functions with examples, and let it write the program that calls them
+  when: people tell a robot in words what to do, and it already can see, reach and grip
+  care: It can only do what the functions can. Nothing tells you beforehand whether the program is right, so check it before it runs
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2209.07753"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: contract-for-behavior-trees
+  name: Contract for behavior trees
+  title: Contract-Grounded Behavior Tree Synthesis via Coding Agents
+  by: Jonathan Salfity and others, University of Texas at Austin
+  year: 2026
+  idea: Let the agent ask the robot over MCP which skills it has, and let the robot check the behavior tree before it runs
+  when: an AI agent writes missions for a robot with Nav2 or behavior trees
+  care: "The check finds bad form, not a bad idea: the models refused only 50 to 70 % of the orders that could not be done"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2607.12220"}
+  license:
+  pages: [software/navigation/behaviortree-cpp, software/navigation/nav2, build-with-ai/robot-software]
+  checked: 2026-12-25
+
+- id: cap-x
+  name: CaP-X
+  title: "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation"
+  by: Letian Fu and others, NVIDIA and UC Berkeley
+  year: 2026
+  idea: After each step tell the coding agent in words what changed in the picture; the raw picture itself made its programs worse
+  when: a coding agent steers an arm and must see whether the last step worked
+  care: Mostly simulation. The more ready functions the agent got, the better it did; with basic ones none matched a person
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2603.22435", code: "https://github.com/capgym/cap-x"}
+  license: {code: MIT}
+  pages: [robots/franka-panda, build-with-ai/robot-software]
+  checked: 2026-12-25
+
+- id: openrua
+  name: OpenRUA
+  title: "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies"
+  by: Zhaoyang Chu and others, University College London
+  year: 2026
+  idea: Try a strong coding agent with only a terminal, ROS 2 and its documents before you build special tools for it
+  when: you plan a framework so that an AI agent can use your robot
+  care: Simulation only, and time stood still while the agent thought. Kitchen tasks in several steps worked in about 27 %
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2610.02459", code: "https://github.com/terminalworld/OpenRUA"}
+  license: {code: Apache-2.0}
+  pages: [build-with-ai/robot-software]
+  checked: 2026-12-25
+
+- id: knowno
+  name: KnowNo
+  title: "Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners"
+  by: Allen Z. Ren and others, Princeton University and Google DeepMind
+  year: 2023
+  idea: Let the model choose among a few next steps, and let the robot ask a person whenever more than one stays likely
+  when: orders can be meant in two ways, such as "put the bowl in the microwave" with two bowls
+  care: You need some hundred labelled examples and a model that shows its probabilities. The promise covers the plan, not the grip
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2307.01928"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: inner-monologue
+  name: Inner Monologue
+  title: "Inner Monologue: Embodied Reasoning through Planning with Language Models"
+  by: Wenlong Huang and others, Google
+  year: 2022
+  idea: After each step write back to the model whether it worked and what the camera sees, so that it can try again
+  when: a robot does a task of many steps and some of them fail
+  care: On a table it went from 20 to 90 % on two tasks. In the kitchen a person described the scene, and the model at times ignored it
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2207.05608"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: llm-plus-p
+  name: LLM+P
+  title: "LLM+P: Empowering Large Language Models with Optimal Planning Proficiency"
+  by: Bo Liu and others, University of Texas at Austin
+  year: 2023
+  idea: Let the language model only translate the task into a planning language, and let an exact old planner find the steps
+  when: the order of many steps matters, and you can write down what each action needs and does
+  care: It needs a solved example of the same kind. On two of seven puzzles it still solved 20 % or fewer. The code has no licence
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2304.11477", code: "https://github.com/Cranial-XIX/llm-pddl"}
+  license: {code: none}
+  pages: []
+  checked: 2026-12-25
+
+- id: models-for-robot-design
+  name: Language models for robot design
+  title: Large Language Models for Model-Based Robot Design
+  by: Andrew Wilhelm and others, Cornell University
+  year: 2026
+  idea: Ask the model for the formulas and limits, check them yourself, and let a solver choose the parts; do not let it pick them
+  when: an AI agent chooses motors, battery and frame for a new robot
+  care: Two small robots, chosen from parts lists only. An expert with other assumptions kept only 7 of its 34 designs
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2609.33423"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: rosbag-mcp-server
+  name: ROSBag MCP Server
+  title: "ROSBag MCP Server: Analyzing Robot Data with LLMs for Agentic Embodied AI Applications"
+  by: Lei Fu and others, Zurich University of Applied Sciences
+  year: 2025
+  idea: "Give the agent few tools with clear names and few arguments: the more that looked alike, the more often it called the wrong one"
+  when: you write an MCP server for a robot, or want an agent to read recorded data
+  care: Ten questions on one kind of data. Small models failed where two large ones solved all
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2511.03497", code: "https://github.com/binabik-ai/mcp-rosbags"}
+  license: {code: Apache-2.0}
+  pages: [build-with-ai/robot-software]
+  checked: 2026-12-25

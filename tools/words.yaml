@@ -95,6 +95,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   bearing: {folder: mechanical, name: Bearing, about: "lets a shaft or a slide move with little friction"}
   belt-pulley: {folder: mechanical, name: Belt and pulley, about: "carries motion from one shaft to another"}
   extrusion: {folder: mechanical, name: Extrusion, about: "aluminium profiles for frames"}
+  frame-part: {folder: mechanical, name: Frame part, about: "a printed or cut part that holds the others, sold ready made"}
   screw: {folder: mechanical, name: Screw, about: "screws, nuts and threaded inserts"}
   sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}
 

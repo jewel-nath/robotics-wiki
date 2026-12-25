@@ -18,6 +18,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | [Hogback wheel, 96 mm (3626-0014-0096)](wheel-caster.md) | goBILDA | A driven wheel with a slight crown, which scrubs less when the robot turns on the spot | wheel 96 mm, mass 82 g | — | [$9.99](https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/) | Silicone rubber of 50 Shore A. Needs a hub for your shaft | — |
 | [Wheel 90×10 mm, pair (1439)](wheel-caster.md) | Pololu | Pushes straight onto the shaft of a small gear motor | wheel 90 mm, bore 3 mm, mass 23 g, size Ø90 × 10 mm | — | [$9.49](https://www.pololu.com/product/1439), 2026-12-25 | [2026-12-25](https://www.pololu.com/product/1439/specs) | The price is for two. The hole has a D shape. A hub screws on for thicker shafts | — |
 | [Colson wheel, 4 in (am-5171)](wheel-caster.md) | Swerve Drive Specialties | The hard-wearing wheel of swerve modules, as on CMU's Pixel | wheel 100 mm, size Ø100 × 38 mm | — | [$18](https://andymark.com/products/sds-colson-wheel), 2026-12-25 | [2026-12-25](https://andymark.com/products/sds-colson-wheel), a seller's figures | Made to fit SDS MK4 and MK4i modules. The price is for the wheel alone; with a hub or a gear it costs more. 38 mm is 1.5 in | — |
+| [43 mm wheel for an N20 motor](wheel-caster.md) | Maker's Pet | A printed wheel with a rubber tyre that runs true, for a robot of 12 cm | wheel 43 mm, bore 3 mm, load 0.23 kg, mass 6 g | — | [$3.50](https://makerspet.com/product/43mm-wheel-for-n20-motor/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/43mm-wheel-for-n20-motor/) | The price is for one. The load is the maker's guess. Push it on once: each time it gets looser | — |
 
 ## Caster
 
@@ -56,6 +57,13 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|
 | [Slotted extrusion 20 × 20 mm, 610 mm (1221)](frame-fastener.md) | Adafruit | The usual profile for the frame of a small robot | size 610 × 20 × 20 mm | — | [$7.50](https://www.adafruit.com/product/1221), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1221) | A slot on each of the four sides. The hole in the middle is about 4.45 mm | — |
 | [goRAIL, 240 mm (1109-0024-0240)](frame-fastener.md) | goBILDA | A profile that comes cut and threaded at both ends | bore 14 mm, mass 128 g | — | [$8.99](https://www.gobilda.com/1109-series-gorail-240mm-length/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/1109-series-gorail-240mm-length/) | For M4 screws and goBILDA's own nuts. Turns inside a 32 mm bearing. From 43 mm upwards in the series | — |
+
+## Frame part
+
+| Model | Maker | What it does | Main figures | Bus or plug | Price | Read | Note | Used in |
+|---|---|---|---|---|---|---|---|---|
+| [120 mm robot body](frame-fastener.md) | Maker's Pet | Base, posts, caster and lidar ring of the Makerspet Mini | — | — | [$20](https://makerspet.com/product/120mm-robot-body/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/120mm-robot-body/) | With its screws and the hex key. The files are open, so you can print it yourself | — |
+| [N20 motor clamps, pair](frame-fastener.md) | Maker's Pet | Hold two N20 motors exactly in line on a base | mass 4.3 g, size 24.8 × 24 × 12 mm | — | [$2.50](https://makerspet.com/product/n20-motor-precision-clamps/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/n20-motor-precision-clamps/) | The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open | — |
 
 ## Screw
 

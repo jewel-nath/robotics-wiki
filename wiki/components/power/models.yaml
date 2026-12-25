@@ -697,3 +697,42 @@
   checked: 2026-12-25
   page:
   note: The mains cord is sold apart, an IEC C13 with an earth. Plug 5.5 x 2.1 mm, plus inside. Overloaded, it switches off and on until the load is gone. The 12 V one looks the same
+
+- id: makerspet-3x2-aa-holder
+  maker: makerspet
+  model: "3x2 AA battery holder"
+  kind: battery
+  does: Holds six AA cells in a row, about 9 V with alkaline ones
+  specs: {battery_v: 9, mass_g: 15, size_mm: "58 x 47.5 x 28.5"}
+  interfaces: []
+  price: {usd: 3.5, as_of: 2026-12-25, url: "https://makerspet.com/product/3x2-aa-battery-holder/", at: maker}
+  docs: "https://makerspet.com/product/3x2-aa-battery-holder/"
+  checked: 2026-12-25
+  page: battery
+  note: "The cells are not in it, and the mass is without them. Open wires of 26 AWG: look twice which one is plus"
+
+- id: makerspet-n20-cable
+  maker: makerspet
+  model: "Breakout cable for N20 encoder motors"
+  kind: connector-wire
+  does: Goes from the plug of an N20 motor with encoder to screw terminals
+  specs: {}
+  interfaces: []
+  price: {usd: 1.49, as_of: 2026-12-25, url: "https://makerspet.com/product/breakout-cable-for-n20-encoder-motors/", at: maker}
+  docs: "https://makerspet.com/product/breakout-cable-for-n20-encoder-motors/"
+  checked: 2026-12-25
+  page: power-connector
+  note: "JST ZH with 6 pins, 15 cm, 26 AWG, open ends"
+
+- id: makerspet-ld14p-cable
+  maker: makerspet
+  model: "Breakout cable for the LD14P, 10 cm"
+  kind: connector-wire
+  does: Goes from the LD14P lidar to a row of pins
+  specs: {}
+  interfaces: []
+  price: {usd: 1.49, as_of: 2026-12-25, url: "https://makerspet.com/product/breakout-cable-for-ldrobot-ld14p-lidar/", at: maker}
+  docs: "https://makerspet.com/product/breakout-cable-for-ldrobot-ld14p-lidar/"
+  checked: 2026-12-25
+  page: power-connector
+  note: "JST GH with 4 pins to single sockets of 2.54 mm. The one of 20 cm costs more"

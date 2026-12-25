@@ -16,6 +16,8 @@ last_verified: 2026-12-23
 For a robot that rolls indoors: on tile, wood and carpet, over door sills and up a wheelchair ramp. Outdoor robots need more of
 everything.
 
+**You want a small first robot and no choices?** [Parts for a small driving robot](parts-for-a-small-driving-robot.md) is one list to order.
+
 ## Short answer
 
 | Your robot weighs | Take | Motors and driver cost about |

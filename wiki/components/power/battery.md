@@ -35,6 +35,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | INR-18650-P28A | Molicel | 3.6 | 2.8 | — | 35 | — | 46 | Ø18.6 × 65.2 | — | [$7.70](https://www.batteryjunction.com/products/molicel-inr18650-p28a), 2026-12-24 | [2026-12-24](https://www.molicel.com/product/inr-18650-p28a/) | A bare cell without protection. The shop named a wait until 4 January |
 | VTC6 | Murata | 3.6-3.7 | 3 | — | 15 | — | — | — | — | [$13.14](https://www.batteryjunction.com/products/sony-vtc6-18650-3000-flat), 2026-12-24 | [2026-12-24](https://www.batteryjunction.com/products/sony-vtc6-18650-3000-flat), a seller's figures | A bare cell without protection |
 | INR-21700-P45B | Molicel | 3.6 | 4.5 | — | 45 | — | 69 | Ø21.6 × 70.2 | — | [$8.75](https://www.batteryjunction.com/products/molicel-inr21700-p45b), 2026-12-24 | [2026-12-24](https://www.molicel.com/product/inr-21700-p45b/) | A bare cell without protection. The shop named a wait until 15 February |
+| 3x2 AA battery holder | Maker's Pet | 9 | — | — | — | — | 15 | 58 × 47.5 × 28.5 | — | [$3.50](https://makerspet.com/product/3x2-aa-battery-holder/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/3x2-aa-battery-holder/) | The cells are not in it, and the mass is without them. Open wires of 26 AWG: look twice which one is plus |
 <!-- models:end -->
 
 ## Which one

@@ -37,6 +37,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | JGB37-520R90-12, 1:90 | Hiwonder | 0.25 | 1.47 | — | 85 | 110 | 12 | 0.36 | 3.2 | 90 | 3,960 | 152 | — | PWM, quadrature encoder | [$12.99](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor) | Counts computed: 11 x 4 x 90 |
 | 37D gearmotor with encoder, 12 V, 70:1 (4754) | Pololu | — | 2.65 | — | — | 150 | 12 | — | 5.5 | 70 | 4,480 | 205 | Ø37 × 70 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4754), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4754/specs) | Its gearbox bears 0.98 N·m all day |
 | 37D gearmotor with encoder, 24 V, 50:1 (4693) | Pololu | — | 2.26 | — | — | 200 | 24 | — | 3 | 50 | 3,200 | 205 | Ø37 × 70 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4693), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4693/specs) | — |
+| N20 encoder motor, 12 V, 200 rpm (JGA12-N20B) | Maker's Pet | — | — | — | — | 200 | 12 | — | 0.9 | 150 | 4,140 | 11.7 | — | quadrature encoder | [$10](https://makerspet.com/product/n20-encoder-motor-12v-200rpm/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/n20-encoder-motor-12v-200rpm/) | Counts as the maker's firmware takes them. The shop puts a question mark behind its torques, so none stand here |
 <!-- models:end -->
 
 ## Three sizes

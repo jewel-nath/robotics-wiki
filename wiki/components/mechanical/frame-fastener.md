@@ -4,7 +4,7 @@ name: Frames, sheets, screws and inserts
 summary: "What holds a robot together: slotted aluminium profiles, plates of aluminium, polycarbonate and carbon fibre that a service cuts to your drawing, heat-set inserts for printed parts, and the screws. Which one for a first frame, and why frames come loose."
 tags: [3d-printed, beginner-friendly, low-cost]
 keywords: [frame, chassis, extrusion, aluminium-profile, 2020, t-slot, v-slot, gorail, t-nut, heat-set-insert, threaded-insert, m3, m4, screw, stand-off, nylon, sheet-metal, laser-cutting, 5052, aluminium, polycarbonate, acrylic, plywood, carbon-fibre, thread-locker]
-kind: [extrusion, screw, sheet]
+kind: [extrusion, screw, sheet, frame-part]
 alternatives: [wheel-caster, bearing-belt-gearbox]
 evidence: researched
 last_verified: 2026-12-25
@@ -40,6 +40,13 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 5052 H32 aluminium, cut to your drawing | SendCutSend | — | — | — | [2026-12-25](https://sendcutsend.com/materials/5052-aluminum/) | 1.02 to 12.7 mm thick, laser cut to 0.13 mm (0.005 in), and bent on request. The price comes from your own drawing |
 | Polycarbonate, cut to your drawing | SendCutSend | — | — | — | [2026-12-25](https://sendcutsend.com/materials/polycarbonate/) | 3, 4.5 and 5.6 mm thick. Routed, not cut by laser. The price comes from your own drawing |
 | EconomyPlate carbon fibre, 1/16" × 12" × 12" | DragonPlate | 305 × 305 × 1.6 | — | [$61.65](https://dragonplate.com/economyplate-solid-carbon-fiber-sheet-1_16-x-12-x-12), 2026-12-25 | [2026-12-25](https://dragonplate.com/economyplate-solid-carbon-fiber-sheet-1_16-x-12-x-12) | The size is turned from inches into mm. The fibres run two ways only, so it is weaker on the slant |
+
+**Frame part**
+
+| Model | Maker | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|
+| 120 mm robot body | Maker's Pet | — | — | — | [$20](https://makerspet.com/product/120mm-robot-body/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/120mm-robot-body/) | With its screws and the hex key. The files are open, so you can print it yourself |
+| N20 motor clamps, pair | Maker's Pet | 4.3 | 24.8 × 24 × 12 | — | [$2.50](https://makerspet.com/product/n20-motor-precision-clamps/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/n20-motor-precision-clamps/) | The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

@@ -1466,3 +1466,17 @@
   checked: 2026-12-24
   page: climate-sensor
   note: Always address 0x12. Takes up to 0.1 A
+
+- id: ldrobot-ld14p
+  maker: ldrobot
+  model: LD14P
+  kind: 2d-lidar
+  does: A cheap lidar for a room, light enough for a robot of 12 cm
+  specs: {range_m: 8, min_range_m: 0.1, points_per_s: 4000, rate_hz: "2-8", power_w: 1.5, voltage_v: 5}
+  interfaces: [uart]
+  price: {usd: 59, as_of: 2026-12-25, url: "https://makerspet.com/product/ldrobot-ld14p-lidar/", at: distributor}
+  docs: "https://makerspet.com/product/ldrobot-ld14p-lidar/"
+  checked: 2026-12-25
+  page: 2d-lidar
+  figures_from: seller
+  note: "Power computed from its usual 300 mA at 5 V"

@@ -30,6 +30,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Hogback wheel, 96 mm (3626-0014-0096) | goBILDA | 96 | — | — | 82 | — | — | [$9.99](https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/) | Silicone rubber of 50 Shore A. Needs a hub for your shaft |
 | Wheel 90×10 mm, pair (1439) | Pololu | 90 | 3 | — | 23 | Ø90 × 10 | — | [$9.49](https://www.pololu.com/product/1439), 2026-12-25 | [2026-12-25](https://www.pololu.com/product/1439/specs) | The price is for two. The hole has a D shape. A hub screws on for thicker shafts |
 | Colson wheel, 4 in (am-5171) | Swerve Drive Specialties | 100 | — | — | — | Ø100 × 38 | — | [$18](https://andymark.com/products/sds-colson-wheel), 2026-12-25 | [2026-12-25](https://andymark.com/products/sds-colson-wheel), a seller's figures | Made to fit SDS MK4 and MK4i modules. The price is for the wheel alone; with a hub or a gear it costs more. 38 mm is 1.5 in |
+| 43 mm wheel for an N20 motor | Maker's Pet | 43 | 3 | 0.23 | 6 | — | — | [$3.50](https://makerspet.com/product/43mm-wheel-for-n20-motor/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/43mm-wheel-for-n20-motor/) | The price is for one. The load is the maker's guess. Push it on once: each time it gets looser |
 
 **Caster**
 

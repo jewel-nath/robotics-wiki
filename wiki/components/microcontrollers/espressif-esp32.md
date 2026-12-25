@@ -37,9 +37,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **Robot controller**
 
-| Model | Maker | Axes | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|
-| General Driver for Robots | Waveshare | 9 | 7-13 | 65 × 65 | USB, UART, I2C, TTL bus, Wi-Fi, bluetooth | [$27.99](https://www.waveshare.com/general-driver-for-robots.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/general-driver-for-robots.htm) | Two motors with encoders, or four in two pairs without. A TB6612FNG drives them: plan with 1 A a motor |
+| Model | Maker | Axes | Supply (V) | Rated current (A) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| General Driver for Robots | Waveshare | 9 | 7-13 | — | 65 × 65 | USB, UART, I2C, TTL bus, Wi-Fi, bluetooth | [$27.99](https://www.waveshare.com/general-driver-for-robots.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/general-driver-for-robots.htm) | Two motors with encoders, or four in two pairs without. A TB6612FNG drives them: plan with 1 A a motor |
+| BDC-30P, driver board for a 30-pin ESP32 | Maker's Pet | — | 6-10 | 3 | — | UART, quadrature encoder | [$35](https://makerspet.com/product/driver-board-for-esp32-doit-devkit-v1-brushed-dc-motors-and-lidar/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/driver-board-for-esp32-doit-devkit-v1-brushed-dc-motors-and-lidar/) | The ESP32 is sold apart. It makes 12 V for the motors, 3 A for both. Swapped battery wires can destroy it, and so can more than 10 V. With a jumper opened it takes up to 21 V, and the motors get 24 V |
 <!-- models:end -->
 
 ## When it is still right

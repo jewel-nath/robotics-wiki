@@ -359,3 +359,42 @@
   checked: 2026-12-25
   page: frame-fastener
   note: The size is turned from inches into mm. The fibres run two ways only, so it is weaker on the slant
+
+- id: makerspet-wheel-43mm
+  maker: makerspet
+  model: 43 mm wheel for an N20 motor
+  kind: wheel
+  does: A printed wheel with a rubber tyre that runs true, for a robot of 12 cm
+  specs: {wheel_diameter_mm: 43, bore_mm: 3, load_kg: 0.23, mass_g: 6}
+  interfaces: []
+  price: {usd: 3.5, as_of: 2026-12-25, url: "https://makerspet.com/product/43mm-wheel-for-n20-motor/", at: maker}
+  docs: "https://makerspet.com/product/43mm-wheel-for-n20-motor/"
+  checked: 2026-12-25
+  page: wheel-caster
+  note: "The price is for one. The load is the maker's guess. Push it on once: each time it gets looser"
+
+- id: makerspet-120mm-body
+  maker: makerspet
+  model: 120 mm robot body
+  kind: frame-part
+  does: Base, posts, caster and lidar ring of the Makerspet Mini
+  specs: {}
+  interfaces: []
+  price: {usd: 20, as_of: 2026-12-25, url: "https://makerspet.com/product/120mm-robot-body/", at: maker}
+  docs: "https://makerspet.com/product/120mm-robot-body/"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: "With its screws and the hex key. The files are open, so you can print it yourself"
+
+- id: makerspet-n20-clamps
+  maker: makerspet
+  model: "N20 motor clamps, pair"
+  kind: frame-part
+  does: Hold two N20 motors exactly in line on a base
+  specs: {mass_g: 4.3, size_mm: "24.8 x 24 x 12"}
+  interfaces: []
+  price: {usd: 2.5, as_of: 2026-12-25, url: "https://makerspet.com/product/n20-motor-precision-clamps/", at: maker}
+  docs: "https://makerspet.com/product/n20-motor-precision-clamps/"
+  checked: 2026-12-25
+  page: frame-fastener
+  note: "The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open"

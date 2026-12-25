@@ -13,7 +13,7 @@ year: 2023
 license: {hardware: Apache-2.0, software: Apache-2.0 AND GPL-3.0, docs: }
 links: {repo: "https://github.com/makerspet/makerspet_mini", docs: "https://makerspet.com/blog/bld-120mm-pack/", cad: "https://github.com/makerspet/store", paper: , site: "https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/", shop: "https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/"}
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: "124 (round base)", speed_mps: 0.4, runtime_h: }
-stack: {actuators: [dc-gear-motor, "2 x N20 gear motors with encoders, 12 V, 200 rpm"], mcu: [espressif-esp32, "ESP32 DevKit (30-pin) on Makerspet's BDC-30P carrier board"], compute: "none on the robot; a PC runs ROS 2", sensors: [ldrobot-ld19, "LDROBOT LD14P 2D lidar", "wheel encoders"], ros2: official}
+stack: {actuators: [makerspet-n20-12v-200rpm, dc-gear-motor, "2 x N20 gear motors with encoders, 12 V, 200 rpm"], mcu: [makerspet-bdc-30p, makerspet-esp32e-30-pin, espressif-esp32, "ESP32 DevKit (30-pin) on Makerspet's BDC-30P carrier board"], compute: "none on the robot; a PC runs ROS 2", sensors: [ldrobot-ld14p, "LDROBOT LD14P 2D lidar", "wheel encoders"], ros2: official}
 models:
   - {format: [urdf], shows: "Mini, for Gazebo Sim", url: "https://github.com/makerspet/makerspet_mini/tree/jazzy/urdf", license: Apache-2.0}
   - {format: [urdf], shows: "Loki, for Gazebo Classic", url: "https://github.com/makerspet/makerspet_loki/tree/iron/urdf", license: Apache-2.0}
@@ -90,10 +90,9 @@ phone or a 7-inch tablet as its camera and display [9][10].
 
 | Item | Price (USD) | Type | Date | Source |
 |---|---|---|---|---|
-| Mini build pack (the frontmatter gives the top of the range) | 77 to 150 | kit | 2026-12-14 | [6] |
-| Its parts one by one: lidar 59, board 35, two motors 20, body 20, ESP32 9, two wheels 7, clamps 2.50, AA holder 3.50 | 156 (computed from [6]) | retail | 2026-12-14 | [6] |
+| Mini build pack: with lidar and printed parts; without prints; without the lidar; without both | 150, 132, 95, 77 | kit | 2026-12-25 | [6] |
 
-Shop and blog figures [6][7] were read through a summarising tool; check them before you order. No
+Its parts one by one, their sum and why they fit: [Parts for a small driving robot](../guides/parts-for-a-small-driving-robot.md). No
 price, motor or battery is published for the three larger robots [8][9][10].
 
 ## What is open
@@ -139,7 +138,7 @@ price, motor or battery is published for the three larger robots [8][9][10].
 3. [makerspet_mini robot package, jazzy branch](https://github.com/makerspet/makerspet_mini), accessed 2026-12-14
 4. [Makerspet boards: schematics, board configs, STEP files](https://github.com/makerspet/store), accessed 2026-12-14
 5. [Kaia.ai LDS lidar library, v0.6.5](https://github.com/kaiaai/LDS), accessed 2026-12-14
-6. [Makerspet shop: 120 mm robot build pack](https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/), accessed 2026-12-14
+6. [Makerspet shop: 120 mm robot build pack](https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/), accessed 2026-12-25
 7. [Makerspet blog: build and troubleshooting post (2025-02-11)](https://makerspet.com/blog/bld-120mm-pack/), accessed 2026-12-14
 8. [makerspet_loki robot package, iron branch](https://github.com/makerspet/makerspet_loki), accessed 2026-12-14
 9. [makerspet_fido robot package, iron branch](https://github.com/makerspet/makerspet_fido), accessed 2026-12-14

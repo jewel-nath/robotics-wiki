@@ -16,3 +16,19 @@ parts-for-a-desk-arm:
   not_in_sum: >-
     two mains cords, IEC C13 with the plug of your country and an earth; two USB-C to USB-A cables that carry data; two M3 x 8 screws with nuts for the camera's
     holder; 1 kg of PLA+; and the [tools](../lab-tools/sets/build-an-so-101/README.md), a printer among them
+
+parts-for-a-small-driving-robot:
+  parts:
+    - {id: ldrobot-ld14p, count: 1, why: "Measures the walls all round, for the map"}
+    - {id: makerspet-bdc-30p, count: 1, why: "Holds the ESP32, drives both motors and makes 5 V and 12 V from the battery"}
+    - {id: makerspet-esp32e-30-pin, count: 1, why: "The brain on the robot. It turns the wheels and sends the lidar's points over Wi-Fi"}
+    - {id: makerspet-n20-12v-200rpm, count: 2, why: "One for each wheel. Their sensors tell how far the robot has gone"}
+    - {id: makerspet-n20-cable, count: 2, why: "From each motor to the board's screw terminals"}
+    - {id: makerspet-ld14p-cable, count: 1, why: "From the lidar to the board's pins"}
+    - {id: makerspet-wheel-43mm, count: 2, why: "The size that the firmware expects"}
+    - {id: makerspet-n20-clamps, count: 1, why: "Holds both motors in line, so that the robot drives straight"}
+    - {id: makerspet-120mm-body, count: 1, why: "Base, posts, caster and screws. Print it yourself and save it"}
+    - {id: makerspet-3x2-aa-holder, count: 1, why: "Feeds the board"}
+  not_in_sum: >-
+    six alkaline AA cells; a micro-USB cable that carries data, to load the program; and a PC with 2.4 GHz Wi-Fi, which runs ROS 2: with Windows and 8 GB of
+    memory, or with Linux and 4 GB

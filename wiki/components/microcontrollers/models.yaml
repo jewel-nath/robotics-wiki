@@ -357,3 +357,16 @@
   checked: 2026-12-24
   page: dc-motor-driver
   note: STM32F407VET6. Feeds a Raspberry Pi 5 with 5 A
+
+- id: makerspet-bdc-30p
+  maker: makerspet
+  model: "BDC-30P, driver board for a 30-pin ESP32"
+  kind: robot-controller
+  does: Joins an ESP32, two small motors, a lidar and the battery without soldering
+  specs: {voltage_v: "6-10", rated_current_a: 3}
+  interfaces: [uart, quadrature-encoder]
+  price: {usd: 35, as_of: 2026-12-25, url: "https://makerspet.com/product/driver-board-for-esp32-doit-devkit-v1-brushed-dc-motors-and-lidar/", at: maker}
+  docs: "https://makerspet.com/product/driver-board-for-esp32-doit-devkit-v1-brushed-dc-motors-and-lidar/"
+  checked: 2026-12-25
+  page: espressif-esp32
+  note: "The ESP32 is sold apart. It makes 12 V for the motors, 3 A for both. Swapped battery wires can destroy it, and so can more than 10 V. With a jumper opened it takes up to 21 V, and the motors get 24 V"

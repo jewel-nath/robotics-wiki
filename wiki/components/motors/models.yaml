@@ -1154,3 +1154,16 @@
   checked: 2026-12-24
   page: zltech-zllg
   note: Absolute encoder, 16 to 21 bit; polyurethane tyre
+
+- id: makerspet-n20-12v-200rpm
+  maker: makerspet
+  model: "N20 encoder motor, 12 V, 200 rpm (JGA12-N20B)"
+  kind: gear-motor
+  does: The two motors of the Makerspet Mini, with a sensor that counts their turns
+  specs: {no_load_speed_rpm: 200, voltage_v: 12, stall_current_a: 0.9, gear_ratio: 150, encoder_counts: 4140, mass_g: 11.7}
+  interfaces: [quadrature-encoder]
+  price: {usd: 10, as_of: 2026-12-25, url: "https://makerspet.com/product/n20-encoder-motor-12v-200rpm/", at: maker}
+  docs: "https://makerspet.com/product/n20-encoder-motor-12v-200rpm/"
+  checked: 2026-12-25
+  page: dc-gear-motor
+  note: "Counts as the maker's firmware takes them. The shop puts a question mark behind its torques, so none stand here"

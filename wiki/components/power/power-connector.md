@@ -23,6 +23,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | XT60 | Amass | 80 | 35 | — | XT60 | [$2.50](https://www.sparkfun.com/xt60-connectors-male-female-pair.html), 2026-12-24 | [2026-12-24](https://www.china-amass.net/uploads/57.XT60-F-SPEC-2025V0.pdf) | 35 A with 12 AWG wire. Its maker counts 100 matings. The price is for one pair |
 | Powerpole PP45, 10 sets | Anderson Power | — | 45 | — | powerpole | [$19.99](https://powerwerx.com/anderson-powerpole-connectors-45amp-unassembled), 2026-12-24 | [2026-12-24](https://powerwerx.com/anderson-powerpole-connectors-45amp-unassembled), a seller's figures | For 10 AWG wire. 10 sets make 5 pairs. The 15 A and 30 A contacts fit the same housing |
 | 12AWG silicone wire, 3 m | goBILDA | — | — | — | — | [$18.99](https://www.gobilda.com/12awg-premium-silicone-jacket-wire-3m-length/), 2026-12-24 | [2026-12-24](https://www.gobilda.com/12awg-premium-silicone-jacket-wire-3m-length/) | Its maker names no highest current |
+| Breakout cable for N20 encoder motors | Maker's Pet | — | — | — | — | [$1.49](https://makerspet.com/product/breakout-cable-for-n20-encoder-motors/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/breakout-cable-for-n20-encoder-motors/) | JST ZH with 6 pins, 15 cm, 26 AWG, open ends |
+| Breakout cable for the LD14P, 10 cm | Maker's Pet | — | — | — | — | [$1.49](https://makerspet.com/product/breakout-cable-for-ldrobot-ld14p-lidar/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/breakout-cable-for-ldrobot-ld14p-lidar/) | JST GH with 4 pins to single sockets of 2.54 mm. The one of 20 cm costs more |
 <!-- models:end -->
 
 ## Which one

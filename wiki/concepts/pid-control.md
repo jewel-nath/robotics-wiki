@@ -7,7 +7,7 @@ keywords: [pid, controller, gain, kp, ki, kd, tuning, overshoot, settling-time, 
 area: control
 calculator: tools/calc/pid.py
 prerequisites: []
-related: [motion, dc-gear-motor, ros2-control, encoder]
+related: [motion, dc-gear-motor, ros2-control, encoder, casadi]
 evidence: built
 last_verified: 2026-12-25
 ---

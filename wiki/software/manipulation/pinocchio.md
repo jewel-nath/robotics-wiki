@@ -103,7 +103,7 @@ M = pin.crba(model, data, q)                  # mass matrix; Python returns it s
 
 | Project | Does | Licence | Get it |
 |---|---|---|---|
-| Crocoddyl (loco-3d) | DDP optimal control and MPC with contacts | BSD-3-Clause | ROS 3.2.1 (Lyrical 3.2.0), conda, pip [3][8] |
+| Crocoddyl (loco-3d), [tried here](casadi.md#which-solver) | DDP optimal control and MPC with contacts | BSD-3-Clause | ROS 3.2.1 (Lyrical 3.2.0), conda, pip [3][8] |
 | TSID | task-space inverse-dynamics QP control | BSD-2-Clause | ROS 1.10.0 in all five distros, conda [3][9] |
 | Aligator (Simple-Robotics) | constrained trajectory optimisation | BSD-2-Clause | conda-forge, source; no rosdistro entry [3][10] |
 | ProxSuite | QP solvers (ProxQP) | BSD-2-Clause | ROS 0.8.3, pip, conda [3][11] |

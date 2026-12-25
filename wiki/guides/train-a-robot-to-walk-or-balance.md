@@ -95,7 +95,7 @@ Batteries, falling and pinched fingers are the usual harm at this size. Above ab
 | Isaac Lab | free, BSD-3-Clause; Isaac Sim under NVIDIA's terms | Most ready robots, cameras, several learners | heavy; code breaks between versions | cameras, terrain, a known robot |
 | MuJoCo Playground | free, Apache-2.0 | Fits motors and deploys for the SO-101 with one program | no task yet for following a speed | arms; repeating the 2025 results |
 | Stable-Baselines3 | free, MIT | Runs on the processor, good guides | slow with legs | two wheels, a pendulum, learning how it works |
-| A plain controller (PD, LQR, MPC) | free | You understand each part; no training | needs a good model; hard on rough ground | two wheels; and always as the thing to beat |
+| A plain controller (PD, LQR, or [MPC](../software/manipulation/casadi.md)) | free | You understand each part; no training | needs a good model; hard on rough ground | two wheels; and always as the thing to beat |
 
 ## When the answer changes
 

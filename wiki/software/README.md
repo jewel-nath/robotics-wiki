@@ -18,6 +18,7 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [RobotCAD](design/robotcad.md) | tool | cad | documented | LGPL-2.1 | — | mcp | 2026-12-25 |
 | [Slicers: OrcaSlicer, PrusaSlicer, Bambu Studio](design/slicers.md) | tool | cad | documented | AGPL-3.0 | — | cli | 2026-12-25 |
 | [SolidWorks](design/solidworks.md) | tool | cad | documented | proprietary | — | api | 2026-12-25 |
+| [CasADi](manipulation/casadi.md) | library | control | — | LGPL-3.0-or-later | 3.8.2 | script | 2026-12-25 |
 | [ros2_control](manipulation/ros2-control.md) | framework | control | — | Apache-2.0 | — | script | 2026-11-18 |
 | [Arduino](firmware/arduino.md) | framework | firmware | — | LGPL-2.1-or-later | — | cli | 2026-11-27 |
 | [ArduPilot](firmware/ardupilot.md) | framework | firmware | — | GPL-3.0-or-later | — | cli | 2026-11-27 |

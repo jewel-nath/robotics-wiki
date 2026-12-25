@@ -5,7 +5,7 @@ registry: awesome-robotics-libraries
 url: https://github.com/jslee02/awesome-robotics-libraries
 commit: "98c7b97"
 read_on: 2026-11-18
-counts: {entries: 229, pages: 32, waiting: 6, index_only: 143, deferred: 0, rejected: 48}
+counts: {entries: 229, pages: 37, waiting: 1, index_only: 143, deferred: 0, rejected: 48}
 ---
 
 # Awesome Robotics Libraries: what it gives the wiki
@@ -108,16 +108,16 @@ code folded at the end of each section.
 | robosuite | [robosuite](../wiki/robot-learning/frameworks/robosuite.md) | A |
 | Gymnasium | [Gymnasium](../wiki/robot-learning/frameworks/gymnasium.md) | B |
 | onshape-to-robot | [onshape-to-robot](../wiki/software/design/onshape-to-robot.md) | B |
+| CasADi | [CasADi](../wiki/software/manipulation/casadi.md), run on Windows | A |
+| OSQP | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run inside CasADi and alone | line |
+| Ipopt | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run inside CasADi | line |
+| Ceres Solver | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run through pyceres | line |
+| Crocoddyl | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run in a Linux container; it stands on the page of Pinocchio too | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| CasADi | software/casadi | A | control | The standard open tool for writing MPC and trajectory optimisation, with Ipopt and OSQP behind it |
-| OSQP | software/osqp | B | control | The most used open QP solver for MPC and control; one of Drake's solvers |
-| Ipopt | software/ipopt | B | control | The open nonlinear-program solver under CasADi, Drake and towr |
-| Ceres Solver | software/ceres-solver | B | control | Nonlinear least squares for calibration and system identification; the solver inside VINS-Fusion, Cartographer and SLAM Toolbox |
-| Crocoddyl | software/crocoddyl | B | control | Contact-aware optimal control and MPC for legged robots and arms, on Pinocchio; ROS, conda and pip packages |
 | phobos | software/design/phobos | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; maintained for Blender 5 |
 
 ## Index only

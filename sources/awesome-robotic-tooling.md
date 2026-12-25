@@ -5,7 +5,7 @@ registry: awesome-robotic-tooling
 url: https://github.com/Ly0n/awesome-robotic-tooling
 commit: "dc73ead"
 read_on: 2026-11-18
-counts: {entries: 938, pages: 54, waiting: 3, index_only: 624, deferred: 0, rejected: 257}
+counts: {entries: 938, pages: 55, waiting: 2, index_only: 624, deferred: 0, rejected: 257}
 ---
 
 # awesome-robotic-tooling: what it gives the wiki
@@ -205,6 +205,7 @@ rejected.
 | openscad | [OpenSCAD](../wiki/software/design/openscad.md) | B |
 | ODrive | [ODrive](../wiki/components/motor-drivers/odrive.md) | B |
 | WireViz | [Make 2D drawings with AI](../wiki/build-with-ai/2d-drawing/README.md#5-and-6-diagrams), a line: it stood there already; now run | line |
+| casADi | [CasADi](../wiki/software/manipulation/casadi.md), run on Windows | A |
 
 ## Waiting for a page
 
@@ -212,7 +213,6 @@ rejected.
 |---|---|---|---|---|
 | phobos | `software/design/phobos` | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; one of the open CAD-to-sim routes |
 | solidworks_urdf_exporter | `software/design/solidworks-urdf-exporter` | B | cad-to-sim | SolidWorks add-in, kept under the ROS org, that exports assemblies to URDF; seven Atlas robots publish SolidWorks CAD |
-| casADi | `software/casadi` | A | control | Symbolic modelling and automatic differentiation for MPC and trajectory optimisation, with Ipopt and other solvers |
 
 ## Index only
 

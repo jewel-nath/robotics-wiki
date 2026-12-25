@@ -5,7 +5,7 @@ registry: awesome-ros-mobile-robot
 url: https://github.com/shannon112/awesome-ros-mobile-robot
 commit: "a405fbf"
 read_on: 2026-11-17
-counts: {entries: 191, pages: 33, waiting: 1, index_only: 128, deferred: 0, rejected: 29}
+counts: {entries: 191, pages: 34, waiting: 0, index_only: 128, deferred: 0, rejected: 29}
 ---
 
 # awesome-ros-mobile-robot: what it gives the wiki
@@ -101,12 +101,12 @@ projects; its real weight is the software sections, which Phase 4 reads.
 | Processing Unit (SBC/IPC): Raspberry Pi | [Raspberry Pi](../wiki/components/computers/raspberry-pi.md) | A |
 | Processing Unit (SBC/IPC): NVIDIA Jetson TX1, TX2, Nano, Xavier | [NVIDIA Jetson Orin](../wiki/components/computers/nvidia-jetson-orin.md) | A |
 | RGB-D Camera: Intel RealSense D455, D435, D435i, D415 | [RealSense D400](../wiki/components/sensors/realsense-d400.md) | A |
+| Ceres Solver Library | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run through pyceres | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| Ceres Solver Library | software/ceres-solver | B | control | Nonlinear least squares for calibration and system identification; the solver inside VINS-Fusion, Cartographer and SLAM Toolbox |
 
 ## Index only
 

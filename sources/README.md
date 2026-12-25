@@ -333,15 +333,15 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [Awesome Mobile Robotics](awesome-mobile-robotics.md) | 2026-11-18 | 533 | 23 | 0 | 441 | 0 | 69 |
 | [Awesome Robot Descriptions](awesome-robot-descriptions.md) | 2026-11-17 | 161 | 54 | 0 | 54 | 0 | 4 |
 | [Awesome Robot Learning](awesome-robot-learning.md) | 2026-11-18 | 56 | 12 | 0 | 35 | 0 | 9 |
-| [awesome-robotic-tooling](awesome-robotic-tooling.md) | 2026-11-18 | 938 | 54 | 3 | 624 | 0 | 257 |
+| [awesome-robotic-tooling](awesome-robotic-tooling.md) | 2026-11-18 | 938 | 55 | 2 | 624 | 0 | 257 |
 | [Awesome Robotics 3D](awesome-robotics-3d.md) | 2026-11-18 | 32 | 5 | 0 | 25 | 0 | 2 |
 | [Awesome Robotics Datasets](awesome-robotics-datasets.md) | 2026-11-18 | 77 | 2 | 0 | 52 | 0 | 23 |
 | [Awesome Robotics Foundation Models](awesome-robotics-foundation-models.md) | 2026-11-18 | 42 | 8 | 0 | 33 | 0 | 1 |
-| [Awesome Robotics Libraries](awesome-robotics-libraries.md) | 2026-11-18 | 229 | 32 | 6 | 143 | 0 | 48 |
+| [Awesome Robotics Libraries](awesome-robotics-libraries.md) | 2026-11-18 | 229 | 37 | 1 | 143 | 0 | 48 |
 | [Awesome-Robotics-Manipulation](awesome-robotics-manipulation.md) | 2026-11-18 | 109 | 28 | 0 | 77 | 0 | 4 |
 | [Awesome Robotics Projects](awesome-robotics-projects.md) | 2026-11-17 | 195 | 34 | 0 | 128 | 0 | 33 |
 | [Awesome Robotics](awesome-robotics.md) | 2026-11-18 | 147 | 7 | 0 | 107 | 0 | 33 |
-| [awesome-ros-mobile-robot](awesome-ros-mobile-robot.md) | 2026-11-17 | 191 | 33 | 1 | 128 | 0 | 29 |
+| [awesome-ros-mobile-robot](awesome-ros-mobile-robot.md) | 2026-11-17 | 191 | 34 | 0 | 128 | 0 | 29 |
 | [Awesome Social Robots](awesome-social-robots.md) | 2026-11-17 | 92 | 11 | 0 | 45 | 0 | 36 |
 | [Awesome URDF](awesome-urdf.md) | 2026-12-25 | 26 | 4 | 0 | 4 | 0 | 18 |
 | [Cool Code CAD](cool-code-cad.md) | 2026-11-26 | 205 | 4 | 0 | 86 | 0 | 115 |

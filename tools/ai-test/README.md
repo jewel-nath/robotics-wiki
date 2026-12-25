@@ -6,7 +6,7 @@ of them have no answer in the wiki, because saying so is part of the test.
 
 ## Run it
 
-It uses your own Claude Code or Codex, signed in, and counts against your plan. A run takes about half a minute.
+It uses your own Claude Code or Codex, signed in, and counts against your plan. A run of 40 questions takes a minute to a minute and a half.
 
 ```bash
 uv run tools/ai-test/run.py claude --model claude-haiku-5-5
@@ -26,7 +26,42 @@ uv run tools/ai-test/run.py codex --model gpt-6-luna --effort medium
 **When to run it:** after a change to `AGENTS.md`, to the lists or to many pages. The lint checks on every push that the answers
 still stand on their pages, so the test cannot grow old unnoticed.
 
-## Results
+## Results with 40 questions
+
+Two runs each, unless the row says otherwise, with four sessions side by side. **Right** counts after every answer marked wrong was read and the
+patterns were widened; in brackets stands what the script said first.
+
+| Date | Wiki | Agent | Right, of 40 | From the right page | Seconds |
+|---|---|---|---|---|---|
+| 2026-12-25 | `a6b3127`, everything planned so far is written | Claude Haiku 5.5 | 40, 40 (39, 40) | 40, 40 | 79, 86 |
+| 2026-12-25 | the same | GPT-6 Luna, medium effort | 36, 36 (33, 33) | 38, 39 | 60, 61 |
+| 2026-12-25 | the same, as the plugin installed in Codex, one run | GPT-6 Luna, medium effort | 37 (35) | 39 | 101 |
+| 2026-12-25 | after the fixes that these runs asked for, all four runs at once | Claude Haiku 5.5 | 40, 40 (40, 39) | 40, 40 | 80, 61 |
+| 2026-12-25 | the same | GPT-6 Luna, medium effort | 38, 36 (38, 35) | 39, 38 | 69, 56 |
+
+**What this shows.** Claude's small model finds everything. The other misses two to four of 40, and mostly others each time: after the fixes it found
+all that it had missed before, and missed five others. So the fixes helped those questions, and the total says little.
+
+**The installed plugin works in Codex.** It was installed by the two lines of the [README](../../README.md#use-it) and asked from an empty folder, with this
+folder taken out of the installed copy, because the answers stand here. All four sessions opened the skill
+`wiki-lookup`, then `AGENTS.md`, then the lists and pages, and two of them ran calculators. At each start Codex also tried to fetch the newest version and gave up after 30 seconds; the installed copy answered all the same.
+
+**What it changed on 2026-12-25:**
+
+- That the course with Duckietown is still on ROS 1 stood only in our list of refused courses. No run of Luna found it. The stage on robot software says it now.
+- Asked for all robots on swerve modules, Luna opened single robots and named three of six. `AGENTS.md` shows the search that gives all six in one line.
+- The price of an ordinary WebSocket and what makes it cheap stood three sentences apart, and two runs gave only the price. They stand together now.
+- The guide on walking did not say why an old Playground tutorial fails, the overview of the playbooks not what feeds the robot before the battery, and
+  the one line on Data Scaling Laws not how many rooms: 32.
+- What 40 ohm on a CAN bus means stood in the list of faults and in a skill, but not on the pages about CAN.
+- One session started a calculator with `uv`, which its sandbox refused, and then guessed the wire. `AGENTS.md` says that plain Python is enough.
+- After the fixes Luna did not name the SO-101 as the arm to build, nor how a program gets the distance from a picture. The overview of the courses says both now. Asked again,
+  it got the picture twice out of twice and the arm three times out of five: twice it said that the wiki does not say it, and named no page.
+
+Not mended, because the answer stands plainly on its page and the other runs found it: which wheel motors for 35 kg, which world model runs on
+8 GB, and how a stop button holds its relay.
+
+## Results with 20 questions
 
 Two runs each, unless the row says otherwise, with four sessions side by side.
 

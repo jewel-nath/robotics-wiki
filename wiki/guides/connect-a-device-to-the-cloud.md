@@ -64,10 +64,9 @@ message is counted in and out.
 | AWS IoT Core | $0.01 | $5.19 |
 | Rented server | one price for all | one price for all |
 
-**The second row is the trap: about $4.15 a month for each device, even if it says nothing.** An object that holds an
-ordinary WebSocket is billed for every second it stays open. Cloudflare's own example: 100 such devices cost $419 a
-month [2]. The sleeping kind, which Cloudflare calls hibernation, keeps the device connected and bills only the work: a
-few cents at most [6].
+**The second row is the trap: about $4.15 a month for each device, even if it says nothing. Hibernation makes it cheap: a few
+cents at most.** An object that holds an ordinary WebSocket is billed for every second it stays open. Cloudflare's own example: 100
+such devices cost $419 a month [2]. With hibernation, the sleeping kind, the device stays connected and only the work is billed [6].
 
 ## Rules for a link that survives
 

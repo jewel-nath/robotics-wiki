@@ -56,7 +56,7 @@ Linux shows the bus as `can0`, and can-utils, python-can and most ROS 2 drivers 
 
 - **A transceiver is not a controller.** It only turns the levels of two pins into those of the bus. The chip in front of it must have a CAN
   controller: an ESP32-S3 (there it is called TWAI) and a Teensy 4 have one [2], a Raspberry Pi has none.
-- **120 Ω at both ends, nowhere else.** With the power off you measure about 60 Ω between CANH and CANL.
+- **120 Ω at both ends, nowhere else.** With the power off you measure about 60 Ω between CANH and CANL; 120 Ω means that one is missing, 40 Ω that there is one too many.
 - **Connect three wires:** CANH, CANL and ground. The maker of the CANable says that the bus does not work properly without the ground [3].
 - **One bit rate for all.** Classic CAN, for a motor at 1 Mbit/s:
 

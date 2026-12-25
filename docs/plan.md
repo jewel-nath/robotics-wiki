@@ -50,7 +50,7 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 
 | # | Step | Done when |
 |---|---|---|
-| 1 | **Run the [AI test](../tools/ai-test/README.md) as a whole.** It has 40 questions now, and its last full runs had 20 | two runs each with a small model of both companies stand in its table, and what they could not find is mended. Codex has also answered once from the installed plugin, which nobody has tried |
+| 1 | **Run the [AI test](../tools/ai-test/README.md) as a whole.** **Done on 2026-12-25,** with 40 questions | two runs each with a small model of both companies stand in its table, and what they could not find is mended. Codex has also answered once from the installed plugin |
 | 2 | **Close the small gaps** that the playbooks showed, [listed below](#small-gaps) | each has its row, page or answer, or the reason why not |
 | 3 | **Build the example robot** of the [playbooks](../playbooks/README.md), or another one by them. Nobody has yet, and 25 of 39 skills were only read together, not run | its measured numbers stand beside the computed ones, and the skills it used say `built` |
 | 4 | **Four skills that others name already:** `fw-motor-control`, `fw-peripherals`, `fw-drivers`, `control-systems` | each was run on a real board, and no skill says "later" |

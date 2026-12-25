@@ -155,7 +155,7 @@ e-stop, with speed or torque limits. See
 ## Papers
 
 - **[Reactive Diffusion Policy](../../papers/touch.md#reactive-diffusion-policy),** 2025: Let a slow policy plan once or twice a second, and a small fast one correct the motion from touch 20 to 30 times a second.
-- **[Data Scaling Laws](../../papers/data-collection.md#data-scaling-laws),** 2024: Record in many rooms, with another object in each, and about 50 times per room; more repeats in one room soon stop helping.
+- **[Data Scaling Laws](../../papers/data-collection.md#data-scaling-laws),** 2024: Record in many rooms (32 in the largest test), with another object in each, and about 50 times per room; more repeats in one room soon stop helping.
 - **[Diffusion Policy](../../papers/policies.md#diffusion-policy),** 2023: Let the policy predict a short run of hand positions, not speeds, by removing noise, carry out about half of it, and look again.
 <!-- papers:end -->
 

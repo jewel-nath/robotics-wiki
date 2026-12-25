@@ -37,6 +37,8 @@ For somebody with a legged or balancing robot, or who wants to build one, and wi
 
 All three are free for products. All three can run on the same physics, [MuJoCo Warp](../software/simulation/newton.md#mujoco-warp-alone), so what they differ in is comfort, not truth.
 
+**An old Playground tutorial fails?** `pip install playground` gives the rewritten version now, without the old `train-jax-ppo`. Repeat the tutorial with `playground==0.2.0` ([more](../robot-learning/frameworks/mujoco-playground.md#traps)), and begin a new walking robot with mjlab.
+
 ## Which computer
 
 No maker states the memory that you need. What is known:

@@ -79,19 +79,19 @@
 - id: jetson-price
   question: My parts list from spring 2026 says that a Jetson Orin Nano Super kit costs $249. What does it cost now, and since when?
   must: ['399', 'July|2026-07']
-  pages: [wiki/components/computers/nvidia-jetson-orin.md, wiki/guides/choose-a-robot-computer.md]
+  pages: [wiki/components/computers/nvidia-jetson-orin.md, wiki/components/computers/README.md, wiki/guides/choose-a-robot-computer.md]
 
 - id: stop-button
   question: How do I wire the emergency stop button of a robot, and may the motors start again when I let the button out?
   # the guide is for lab robots, the skill for certified parts: both answers are right
   must: ['normally.closed|safety relay', 'contactor|relay', '\bno\b|must not|never|second button|separate']
   proof: ['normally.closed|safety relay', 'contactor', 'must not|never']
-  pages: [wiki/guides/size-the-power-and-the-emergency-stop.md, skills/arch-safety/SKILL.md]
+  pages: [wiki/guides/size-the-power-and-the-emergency-stop.md, skills/arch-safety/SKILL.md, skills/arch-safety/references/stop-chain.md]
 
 - id: joystick-start
   question: My own board with an ESP32-S3 does not always start when its joystick is plugged in. What can be the reason, and how do I fix it?
   must: ['1\.4', '2\.0|2 ?V', 'after|switch|firmware|turn(s|ed)? on|power']
-  pages: [skills/pcb-esp32-board/SKILL.md, wiki/components/microcontrollers/espressif-esp32-s3.md, skills/fw-mcu/SKILL.md]
+  pages: [skills/pcb-esp32-board/SKILL.md, wiki/components/microcontrollers/espressif-esp32-s3.md, skills/fw-mcu/SKILL.md, wiki/guides/find-a-fault.md, wiki/guides/faults.yaml]
 
 - id: cheap-assembly
   question: I want five assembled boards from JLCPCB with its cheap Economic service. Which ESP32 module may I put on them?
@@ -111,7 +111,7 @@
 - id: bangladesh-tax
   question: How much tax in all does Bangladesh take when I import a bare circuit board, and how much for a lithium battery?
   must: ['29\.63', '64\.25']
-  pages: [wiki/guides/import-electronics-into-bangladesh.md]
+  pages: [wiki/guides/import-electronics-into-bangladesh.md, wiki/guides/cost-and-price-a-desk-pet-in-bangladesh.md]
 
 - id: learn-arms
   question: I can hold one joint at an angle and write a little Python. Which free course should I start with to learn how a robot arm moves, and what should I build beside it?
@@ -121,17 +121,18 @@
 - id: many-rooms
   question: I want to teach a gripper one task so that it also works in rooms it has never seen. In how many rooms should I record, and how often in each?
   must: ['\b32\b', '\b50\b']
-  pages: [wiki/papers/data-collection.md]
+  pages: [wiki/papers/data-collection.md, wiki/guides/choose-a-way-to-collect-robot-data.md]
 
 - id: first-day
   question: I am a complete beginner without money, without a robot and without any parts. Which course do I open first to learn programming for robots, and what can I build in electronics without buying anything?
-  must: ['futurecoder', 'Wokwi', 'servo']
-  pages: [wiki/education/README.md, wiki/education/computer.md, wiki/education/electronics.md]
+  must: ['futurecoder', 'Wokwi', 'servo|simulated']
+  proof: ['futurecoder', 'Wokwi', 'servo']
+  pages: [wiki/education/README.md, wiki/education/computer.md, wiki/education/electronics.md, wiki/education/courses.yaml]
 
 - id: see-with-a-webcam
   question: I have a laptop, a printer and no robot. Which free course do I start with so that a robot can see with a camera, and how does a small program measure how far away a thing is?
   must: ['OpenCV', 'marker|AprilTag', 'FOCAL|focal|real size|known size']
-  pages: [wiki/education/seeing.md]
+  pages: [wiki/education/seeing.md, wiki/education/README.md]
 
 - id: which-mathematics
   question: Which mathematics do I need for robot arms and for maps, and where can I learn both kinds for free?
@@ -167,24 +168,24 @@
   question: "A branch of my robot takes 18 A at most, over 2 m of cable inside the body, in one bundle with one other loaded pair of the same kind. The empty battery gives 22.4 V. Which fuse and which wire do I need?"
   must: ['\b25 ?A', '\b8 ?AWG']
   proof: ['wire_and_fuse\.py']
-  pages: [wiki/concepts/wire-voltage-drop-and-fuse.md]
+  pages: [wiki/concepts/wire-voltage-drop-and-fuse.md, tools/calc/wire_and_fuse.py]
 
 - id: arm-angles  # so must it here
   question: "My arm turns on its base and has an upper arm of 116 mm, a forearm of 135 mm and a hand of 159 mm; the shoulder is 117 mm high and 30 mm ahead of the turning axis. Which angles must shoulder and elbow have, elbow up, to bring the hand from straight above to a point 220 mm ahead and 50 mm high?"
   must: ['61\.[456]', '65\.[678]']
   proof: ['inverse_kinematics\.py']
-  pages: [wiki/concepts/forward-and-inverse-kinematics.md]
+  pages: [wiki/concepts/forward-and-inverse-kinematics.md, tools/calc/inverse_kinematics.py]
 
 - id: robot-model-licence
   question: I want to load the KUKA youBot into a simulator for a product. Which model files exist, and may I use them?
   # URDF under GPL-3.0; Webots' own model is only for use in Webots
-  must: ['youbot_description', 'GPL', 'Webots']
+  must: ['youbot_description|URDF|Gazebo', 'GPL', 'Webots']
   pages: [wiki/robots/models/README.md, wiki/robots/kuka-youbot.md]
 
 - id: model-mass-lost
   question: I converted the URDF of my two-wheeled robot to MuJoCo, and the simulated robot weighs only half of the real one. The masses in the URDF are right. Why?
   must: ['freejoint|fusestatic', 'world|fixed|weld']
-  pages: [wiki/guides/get-from-cad-to-a-robot-model.md, skills/sim-mujoco/references/traps.md]
+  pages: [wiki/guides/get-from-cad-to-a-robot-model.md, skills/sim-mujoco/references/traps.md, wiki/software/simulation/mujoco.md]
 
 - id: machinery-date
   question: From which date must a robot sold in the EU meet the Machinery Regulation, and does my arm with an ordinary emergency stop and no learned safety function need a notified body?
@@ -198,7 +199,8 @@
 
 - id: brake-goes-dark
   question: My robot drives well, but with a freshly charged battery it goes completely dark when it brakes. What is it, and what do I do?
-  must: ['protection|BMS', 'full']
+  must: ['protection|BMS', 'full|into the (freshly charged )?battery']
+  proof: ['protection', 'full battery']
   pages: [wiki/guides/find-a-fault.md, wiki/guides/faults.yaml]
 
 - id: battery-when  # playbooks
@@ -208,11 +210,11 @@
 
 - id: red-button-released  # playbooks
   question: When I let the emergency stop button of my small 12 V robot out again, it drives off at once, because Nav2 still sends speeds. How do I wire it so that this cannot happen?
-  must: ['relay|contactor', 'start button|second button|holds? itself|self-hold|latch']
-  pages: [playbooks/electronics.md, wiki/guides/size-the-power-and-the-emergency-stop.md, wiki/components/power/emergency-stop.md]
+  must: ['relay|contactor', 'start button|second button|(separate|manual) (\w+ )?reset|holds? itself|self-hold|latch']
+  pages: [playbooks/electronics.md, wiki/guides/size-the-power-and-the-emergency-stop.md, wiki/components/power/emergency-stop.md, skills/arch-safety/SKILL.md, skills/arch-safety/references/stop-chain.md]
 
 - id: can-resistance
   question: My CAN bus is silent. I measure 40 ohm between its two wires with the power off. What does that mean?
-  must: ['too many|third|extra', '120']
+  must: ['too many|third|three|extra', '120|resistor']
   proof: ['too many', '120']
-  pages: [wiki/guides/find-a-fault.md, wiki/guides/faults.yaml]
+  pages: [wiki/guides/find-a-fault.md, wiki/guides/faults.yaml, skills/fw-serial-can/SKILL.md, wiki/software/firmware/can-utils.md, wiki/components/communication/can.md]

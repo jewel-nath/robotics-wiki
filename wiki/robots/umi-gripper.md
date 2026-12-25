@@ -149,7 +149,7 @@ open-sourced, without naming a licence [1].
 <!-- papers:start -->
 ## Papers
 
-- **[Data Scaling Laws](../papers/data-collection.md#data-scaling-laws),** 2024: Record in many rooms, with another object in each, and about 50 times per room; more repeats in one room soon stop helping.
+- **[Data Scaling Laws](../papers/data-collection.md#data-scaling-laws),** 2024: Record in many rooms (32 in the largest test), with another object in each, and about 50 times per room; more repeats in one room soon stop helping.
 - **[ManiWAV](../papers/touch.md#maniwav),** 2024: Put a contact microphone into one finger of the gripper: it hears touch, rubbing and material that the camera misses.
 - **[UMI](../papers/data-collection.md#umi),** 2024: Let people record the task with a gripper in the hand and a camera on it, then put the same camera and fingers on the robot.
 <!-- papers:end -->

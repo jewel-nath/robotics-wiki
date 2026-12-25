@@ -5,7 +5,7 @@ summary: How a robot finds a thing with a camera and says how far away it is, fr
 tags: [computer-vision, calibration, depth-vision, python]
 keywords: [learn, course, camera, webcam, opencv, picture, pixel, focal-length, marker, apriltag, aruco, distance, object-detection, detector, perception]
 picks: [opencv-python-tutorials, robotics-and-perception, first-principles-vision]
-build: Let the webcam of a laptop find a printed marker and say how far away it is, then let a servo turn the camera after it
+build: Let the webcam of a laptop find a printed marker of known size and tell from its width in the picture how far away it is, then let a servo turn the camera after it
 build_with: [components/sensors/usb-camera, components/motors/pwm-servo, software/perception/opencv, software/perception/apriltag]
 evidence: researched
 last_verified: 2026-12-25

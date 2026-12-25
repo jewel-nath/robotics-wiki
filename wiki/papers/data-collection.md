@@ -41,7 +41,7 @@ Read first. *GELLO: A General, Low-Cost, and Intuitive Teleoperation Framework f
 
 ### Data Scaling Laws
 
-**Record in many rooms, with another object in each, and about 50 times per room; more repeats in one room soon stop helping.** Use it when you plan a data collection and must decide where the hours go. **Care:** Shown for one task per policy, with the UMI gripper. The authors expect that fine work needs more than 50.
+**Record in many rooms (32 in the largest test), with another object in each, and about 50 times per room; more repeats in one room soon stop helping.** Use it when you plan a data collection and must decide where the hours go. **Care:** Shown for one task per policy, with the UMI gripper. The authors expect that fine work needs more than 50.
 
 Read first. *Data Scaling Laws in Imitation Learning for Robotic Manipulation*, Fanqi Lin and others, Tsinghua University, 2024. [Paper](https://arxiv.org/abs/2410.18647), [code](https://github.com/Fanqi-Lin/Data-Scaling-Laws) (MIT), [site](https://data-scaling-laws.github.io/). Shown on a real robot. In this wiki: [UMI gripper](../robots/umi-gripper.md), [Diffusion Policy](../robot-learning/policies/diffusion-policy.md). Checked on 2026-12-25.
 

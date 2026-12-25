@@ -34,7 +34,7 @@
   title: Data Scaling Laws in Imitation Learning for Robotic Manipulation
   by: Fanqi Lin and others, Tsinghua University
   year: 2024
-  idea: Record in many rooms, with another object in each, and about 50 times per room; more repeats in one room soon stop helping
+  idea: Record in many rooms (32 in the largest test), with another object in each, and about 50 times per room; more repeats in one room soon stop helping
   when: you plan a data collection and must decide where the hours go
   care: Shown for one task per policy, with the UMI gripper. The authors expect that fine work needs more than 50
   shown_on: real-robot

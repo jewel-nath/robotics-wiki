@@ -36,7 +36,7 @@ One robot runs through all pages as an example: a round one on two wheels, 1.2 k
 | a robot in simulation only | 1, then 6 and 7 side by side; 10 if it shall learn; 12 | 3, 4, 5, 8 and 11. No money, no danger, and the best way to begin |
 | an arm on a table | all | in 2 [the joints](../wiki/concepts/size-an-arm-joint.md) in place of the wheels; in 6 [MoveIt 2](../skills/manip-moveit2/SKILL.md) in place of driving. It needs a plan for what falls when the power goes |
 
-**Side by side:** 3 and 4 after the gate of 2; 5, 6 and 7 as soon as there is a board, a computer or a model; 12 from the first photo on. **Never early:** the battery before stage 8, the floor before the stop tests, other people before 9.
+**Side by side:** 3 and 4 after the gate of 2; 5, 6 and 7 as soon as there is a board, a computer or a model; 12 from the first photo on. **Never early:** the battery before stage 8 (until then a bench supply with a current limit feeds the robot), the floor before the stop tests, other people before 9.
 
 **With an AI agent** open the page of your stage and say: "Go through this playbook with me, one step at a time. Ask me for each result, and write it into `PROJECT.md`." It reads and computes freely. It asks before anything moves, and it orders and publishes nothing.
 

@@ -27,6 +27,7 @@ some Python from [Computer](computer.md).
 - **Record and replay:** a bag keeps every message of a run, so you look for a fault without the robot. [The usual ones](../guides/find-a-fault.md#ros-2): an empty topic, a missing frame, two computers that do not see each other.
 - **One version for all:** ROS 2 has a release each year, and each belongs to an Ubuntu. This wiki takes
   [Jazzy on Ubuntu 24.04](../software/ros2/ros2.md). ROS 1 is over: leave guides with `roscore` or `catkin_make` alone.
+  The free course Self-Driving Cars with Duckietown is one of them: its software still builds on ROS Noetic, which is ROS 1 [2]. Take the courses below.
 
 <!-- index:start -->
 ## Learn it from
@@ -66,3 +67,4 @@ These marks are our own judgement, not a standard:
 ## Sources
 
 1. [ROBOTIS: TurtleBot3 in the Gazebo simulation](https://docs.robotis.com/docs/systems/turtlebot3/simulation/gazebo_simulation/), accessed 2026-12-25
+2. [Duckietown: build file of dt-ros-commons](https://github.com/duckietown/dt-ros-commons/blob/ente/Dockerfile), accessed 2026-12-25

@@ -58,7 +58,7 @@ run `sudo slcand -f -o -c -s5 /dev/ttyACM0 can0` (`-s5` is 250 kbit/s), then bri
 ## Traps
 
 - **Termination.** One 120 Ω resistor at each end, none between [7]; powered off, CAN_H to CAN_L
-  then reads about 60 Ω. Adapters and drives often have a termination jumper: count them.
+  then reads about 60 Ω; 120 Ω means that one is missing, 40 Ω that there is one too many. Adapters and drives often have a termination jumper: count them.
 - **Bitrate mismatch** shows as error frames and rising error counters: every node needs the same
   bitrate. At 1 Mbit/s keep the bus near 40 m at most; NI's general stub limit is 1 m [7], and the
   ISO 11898 figure at 1 Mbit/s is 0.3 m ([wiring](../../../skills/fw-serial-can/references/wiring.md)).

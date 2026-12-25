@@ -27,7 +27,7 @@ screens with it.
 
 - **Menus, touch, text or charts on a microcontroller.** A usual screen needs about 100 kB of RAM and 200 to 300 kB of
   flash, the smallest setup 32 kB and 128 kB [1].
-- **Only two eyes on a small OLED:** [RoboEyes](https://github.com/FluxGarage/RoboEyes) (GPL-3.0) is less work.
+- **Only two eyes on a small OLED:** [RoboEyes](roboeyes.md) (GPL-3.0) is less work.
 - **Only pictures and a few words:** a plain drawing library such as
   [LovyanGFX](https://github.com/lovyan03/LovyanGFX) (FreeBSD licence).
 

@@ -24,12 +24,14 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [can-utils and SocketCAN](firmware/can-utils.md) | tool | firmware | documented | (GPL-2.0-only OR BSD-3-Clause) AND GPL-2.0-only AND LGPL-2.0-only | — | cli | 2026-11-27 |
 | [CANopenNode](firmware/canopennode.md) | library | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
 | [ESP-IDF](firmware/esp-idf.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
+| [ESP-SR](firmware/esp-sr.md) | library | firmware | — | Espressif MIT, only on Espressif's chips | — | cli | 2026-12-25 |
 | [FreeRTOS](firmware/freertos.md) | library | firmware | — | MIT | — | cli | 2026-11-27 |
 | [LVGL](firmware/lvgl.md) | library | firmware | — | MIT | — | cli | 2026-12-24 |
 | [micro-ROS](firmware/micro-ros.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
 | [PlatformIO](firmware/platformio.md) | tool | firmware | documented | Apache-2.0 | — | cli | 2026-11-27 |
 | [PX4](firmware/px4.md) | framework | firmware | — | BSD-3-Clause | — | cli | 2026-11-27 |
 | [python-can](firmware/python-can.md) | library | firmware | — | LGPL-3.0-only | — | script | 2026-11-27 |
+| [RoboEyes](firmware/roboeyes.md) | library | firmware | — | GPL-3.0 | — | cli | 2026-12-25 |
 | [ros2_canopen](firmware/ros2-canopen.md) | library | firmware | — | Apache-2.0 AND LGPL-3.0-only | — | cli | 2026-11-27 |
 | [xiaozhi-esp32](firmware/xiaozhi-esp32.md) | framework | firmware | — | MIT | — | cli | 2026-12-24 |
 | [Zephyr](firmware/zephyr.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |

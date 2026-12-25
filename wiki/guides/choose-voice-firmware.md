@@ -60,7 +60,7 @@ For builders of a small robot, toy or gadget with a [microphone, a speaker](../c
 | Microphone and speaker chips such as ES8311 and ES7210 | [`esp_codec_dev`](https://components.espressif.com/components/espressif/esp_codec_dev) |
 | Pack the voice (Opus) | [`esp_audio_codec`](https://components.espressif.com/components/espressif/esp_audio_codec) |
 | Link to the server | [`esp_websocket_client`](https://components.espressif.com/components/espressif/esp_websocket_client), with the [rules for the link](connect-a-device-to-the-cloud.md) |
-| Wake word, echo and noise, later | [ESP-SR](https://github.com/espressif/esp-sr) 3.0. Its licence allows only Espressif's chips [4] |
+| Wake word, echo and noise, later | [ESP-SR](../software/firmware/esp-sr.md) 3.0. Its licence allows only Espressif's chips [4] |
 | New firmware over the air | ESP-IDF's own, with [return to the old version](connect-a-device-to-the-cloud.md#updates-over-the-air) |
 
 You may read xiaozhi's code and copy parts of it: it is MIT, so keep its copyright notice in each file you take and list

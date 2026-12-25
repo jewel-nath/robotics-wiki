@@ -97,14 +97,14 @@ Loona maker's claims about other products. Ideas are focus aids, never mental-he
 | xiaozhi-esp32-server | xinnan-tech (CN) | Self-hosted backend for xiaozhi | — | Pluggable ASR, LLM and TTS; local options | WebSocket, MQTT+UDP, MCP | Free starter set; cloud APIs billed; not security-reviewed [2] | MIT; 11,450 stars [2] |
 | openai-realtime-embedded | OpenAI (US) | OpenAI Realtime over WebRTC on ESP32 | — | Speech to speech | WebRTC | API billed | MIT; 1,581 stars ([GitHub](https://github.com/openai/openai-realtime-embedded)) |
 | ElatoAI | akdeb (unknown) | Realtime voice companions on ESP32-S3 | — | OpenAI Realtime, Gemini Live, Grok, ElevenLabs | WebSockets to Deno or Cloudflare | Provider keys billed | MIT; 2,126 stars ([GitHub](https://github.com/akdeb/ElatoAI)) |
-| ESP-SR | Espressif (CN) | Wake word, echo cancellation, offline commands | — | WakeNet; MultiNet, up to 300 Chinese or English commands | — | Free | MIT, Espressif chips only; 1,593 stars ([GitHub](https://github.com/espressif/esp-sr)) |
+| [ESP-SR](../software/firmware/esp-sr.md) | Espressif (CN) | Wake word, echo cancellation, offline commands | — | WakeNet; MultiNet, up to 300 Chinese or English commands | — | Free | MIT, Espressif chips only; 1,593 stars ([GitHub](https://github.com/espressif/esp-sr)) |
 | Willow | HeyWillow (unknown) | Self-hosted smart speaker | — | On-device wake word and 400 commands; local server | Wi-Fi, ESP32-S3-BOX | About $50 of hardware ([Willow](https://heywillow.io/)) | Apache-2.0; 3,148 stars ([GitHub](https://github.com/HeyWillow/willow)) |
 | Stack-chan | Shinya Ishikawa and community | Open "super-kawaii" M5Stack robot | Pan-tilt head on two servos | ChatGPT voice through AI_StackChan2 | Wi-Fi, BLE | $99 as the M5Stack kit [19] | Apache-2.0; 1,913 stars ([GitHub](https://github.com/stack-chan/stack-chan)) |
 | Coglet | Will Cogley | Animatronic desk companion | Nine servos, camera in the eye | Voice AI | Dual-MCU board | $189.38 kit, 2026 ([NM Robots](https://nmrobots.com/products/coglet-2)) | CC BY-NC 4.0 and MIT; 448 stars ([GitHub](https://github.com/will-cogley/Coglet)) |
 | ElectronBot | Peng Zhihui (CN) | EVE-style robot showing video on a round screen | Six joints, modified servos | — | USB to a PC | Nylon prints 200–300 yuan | GPL-3.0; 9,620 stars ([GitHub](https://github.com/peng-zhihui/ElectronBot)) |
 | ESP-SparkBot | Espressif (CN) | Low-cost LLM desk robot reference | Optional tracked base (search summary) | Local speech, face detection, LLM chat | Wi-Fi | unknown | Software open; licence not checked ([Espressif](https://developer.espressif.com/blog/2025/04/esp32-s3-sparkbot/)) |
 | Sesame | Dorian Todd | Expressive mini quadruped | Eight MG90 servos, OLED face | Voice through a companion app | ESP32 | $50–60 | Apache-2.0; 5,196 stars ([GitHub](https://github.com/dorianborian/sesame-robot)) |
-| RoboEyes | FluxGarage | Animated robot eyes on OLEDs | Face only | — | — | Free | GPL-3.0; 985 stars ([GitHub](https://github.com/FluxGarage/RoboEyes)) |
+| [RoboEyes](../software/firmware/roboeyes.md) | FluxGarage | Animated robot eyes on OLEDs | Face only | — | — | Free | GPL-3.0; 985 stars ([GitHub](https://github.com/FluxGarage/RoboEyes)) |
 | esp32-eyes | playfultechnology | Cozmo-style eyes, 18 emotions drawn in code | Face only | — | — | Free | GPL-3.0; 401 stars ([GitHub](https://github.com/playfultechnology/esp32-eyes)) |
 | Clawd Mochi | yousifamanuel | Offline desk face run from a phone | Face only, ESP32-C3 and 1.54" screen | — ("no cloud") | Wi-Fi hotspot web page | About $6–8 | MIT code, CC BY-NC-SA models; 799 stars ([GitHub](https://github.com/yousifamanuel/clawd-mochi)) |
 | ArduinoGotchi | GaryZ88 | Tamagotchi emulator on an Arduino UNO | — | — | — | You must supply the ROM (copyright) | GPL-2.0; 257 stars ([GitHub](https://github.com/GaryZ88/ArduinoGotchi)) |
@@ -117,8 +117,8 @@ Loona maker's claims about other products. Ideas are focus aids, never mental-he
 | ESPTeamsPresence | toblum | Busy light that mirrors Teams presence | — | — | ESP32 and NeoPixels | unknown | MPL-2.0; 162 stars ([GitHub](https://github.com/toblum/ESPTeamsPresence)) |
 
 **Pages:** [Stack-chan](../robots/stack-chan.md), [Coglet](../robots/coglet.md) and
-[Sesame](../robots/sesame.md), [ElectronBot](../robots/electronbot.md) and [xiaozhi-esp32](../software/firmware/xiaozhi-esp32.md) are written;
-ESP-SR and RoboEyes are not. **Not found:** an open
+[Sesame](../robots/sesame.md), [ElectronBot](../robots/electronbot.md), [xiaozhi-esp32](../software/firmware/xiaozhi-esp32.md),
+[ESP-SR](../software/firmware/esp-sr.md) and [RoboEyes](../software/firmware/roboeyes.md). **Not found:** an open
 "body doubling" device, or a Bangladeshi open ESP32 LLM pet.
 
 ## Competitions

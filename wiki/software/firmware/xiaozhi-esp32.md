@@ -42,7 +42,7 @@ xiaozhi.me [1][3].
 
 | Part | What it does |
 |---|---|
-| On the device | wake word and echo cancellation with Espressif's ESP-SR 2.4.7, Opus sound in frames of 60 ms, a face and text with LVGL 9.5 [2][4] |
+| On the device | wake word and echo cancellation with Espressif's [ESP-SR](esp-sr.md) 2.4.7, Opus sound in frames of 60 ms, a face and text with LVGL 9.5 [2][4] |
 | Link | WebSocket, or MQTT with UDP for the sound; JSON in text frames, sound in binary ones [2] |
 | Server | speech to text, the model, text to speech, or one realtime voice model. xiaozhi.me gives personal users Qwen's realtime model free [1] |
 | Tools | the device tells the model which tools it has, over MCP. Your robot's moves become such tools [1] |

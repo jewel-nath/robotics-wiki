@@ -534,13 +534,6 @@ nvidia:
   country: United States
   last_checked: 2026-12-24
 
-mjbots:
-  name: mjbots
-  website: "https://mjbots.com/"
-  shop: "https://mjbots.com/"
-  country:
-  last_checked: 2026-12-25
-
 odrive:
   name: ODrive Robotics
   website: "https://odriverobotics.com/"
@@ -937,7 +930,7 @@ trampa:
   name: Trampa Boards
   website: "https://trampaboards.com/"
   shop: "https://trampaboards.com/"
-  country:
+  country: United Kingdom
   last_checked: 2026-12-25
 
 unitree:

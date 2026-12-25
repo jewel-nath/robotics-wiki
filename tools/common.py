@@ -84,8 +84,24 @@ def rel(path: Path) -> str:
     return path.relative_to(ROOT).as_posix()
 
 
+class OnceOnly(yaml.SafeLoader):
+    """Refuses a key that stands twice in one block. YAML alone would keep the last one without a word."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key, _ in node.value:
+            if key.value in seen:
+                raise yaml.constructor.ConstructorError(problem=f"'{key.value}' stands twice, again in line {key.start_mark.line + 1}")
+            seen.add(key.value)
+        return super().construct_mapping(node, deep)
+
+
+def parse_yaml(text: str):
+    return yaml.load(text, Loader=OnceOnly)
+
+
 def load_yaml(path: Path):
-    return yaml.safe_load(read_text(path))
+    return parse_yaml(read_text(path))
 
 
 @functools.cache
@@ -217,7 +233,7 @@ def load_frontmatter(path: Path) -> tuple[dict | None, str | None]:
     if not match:
         return None, "no frontmatter block at the top of the file"
     try:
-        data = yaml.safe_load(match.group(1))
+        data = parse_yaml(match.group(1))
     except (yaml.YAMLError, ValueError) as exc:  # ValueError: an impossible date such as 2026-13-01
         return None, "invalid YAML in frontmatter: " + str(exc).splitlines()[0]
     if not isinstance(data, dict):

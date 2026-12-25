@@ -31,7 +31,7 @@ last_verified: 2026-12-25
 5. [ ] **Set the limits outside the policy** and test them with nonsense orders, wheels in the air. [Limits for policy runs](../skills/learn-robot-learning/references/evaluation.md#limits-for-policy-runs).
 
    *With an AI agent:* it may start a training run and read its curves. It may not widen a limit, and it does not start the policy on the robot without your yes.
-6. [ ] **Practise, then record fifty tries,** ten from each start. [How much to record](../wiki/guides/choose-a-way-to-collect-robot-data.md#how-much-to-record); [with a ROS 2 robot](../skills/learn-robot-learning/references/ros2.md).
+6. [ ] **Practise, then record fifty tries,** ten from each start. Other people in the picture? [Ask them first](../wiki/guides/what-a-robot-may-record-in-a-home.md#before-you-record). [How much to record](../wiki/guides/choose-a-way-to-collect-robot-data.md#how-much-to-record); [with a ROS 2 robot](../skills/learn-robot-learning/references/ros2.md).
 7. [ ] **Look at the recordings** before you train: frozen pictures, jumps, wrong starts. [Checks of a dataset](../skills/learn-robot-learning/references/dataset-checks.md).
 8. [ ] **Train, and test without the robot** on recordings that it never saw. [Training](../skills/learn-robot-learning/references/training.md).
 9. [ ] **Run it wheels up, then slowly on the floor,** then at full speed. Stop at the first new kind of failure. [Stages of the first run](../skills/sim-to-real/SKILL.md#workflow), step 8.

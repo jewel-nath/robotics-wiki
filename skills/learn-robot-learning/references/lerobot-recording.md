@@ -93,6 +93,7 @@ left arrow or `r` discards and re-records the episode; `Esc` or `q` stops, encod
 - Hub: `hf auth login` with a write token first. Upload later with
   `hf upload <repo_id> ~/.cache/huggingface/lerobot/<repo_id> --repo-type dataset`. Datasets are public unless
   `--dataset.private=true`; check what the cameras saw (faces, screens, documents) before pushing.
+  In a home, [ask each person first](../../../wiki/guides/what-a-robot-may-record-in-a-home.md).
 
 ## Read the cadence report
 

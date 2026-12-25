@@ -31,7 +31,7 @@ last_verified: 2026-12-25
 
    *With an AI agent:* it builds and tests the release. A person installs it, with the robot in sight and its wheels in the air for the first start.
 5. [ ] **Close the doors:** own passwords, no port open to the internet, a list of who may command it. [Access from outside](../skills/ops-fleet/references/remote-access.md), [a browser as remote control](../skills/ros2-web-bridge/SKILL.md).
-6. [ ] **Keep the logs small and useful,** and store no picture or sound that the job does not need. Tell the people in the room that it has a camera. [Logs](../skills/ops-bringup/references/logs.md).
+6. [ ] **Keep the logs small and useful,** and store no picture or sound that the job does not need. Tell the people in the room that it has a camera: [what it may record in a home](../wiki/guides/what-a-robot-may-record-in-a-home.md). [Logs](../skills/ops-bringup/references/logs.md).
 7. [ ] **Write the page for its user:** what it is for, how to stop it, how to start and charge it, where it must not go, whom to call. The stop comes first.
 8. [ ] **Write the list for its keeper.** Weekly: press the red button while it moves. Monthly: hair in caster and wheels, screws, plugs, wear of the pack.
 9. [ ] **Hand it over for a week,** and say nothing. Each question that comes belongs into the page.

@@ -63,7 +63,6 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 
 ## Small gaps
 
-- **Cameras in a home:** no page on privacy: what a robot may record, where it goes, who must be asked.
 - **Recordings of a driving robot:** the [script](../skills/learn-robot-learning/references/ros2.md) that makes a LeRobot dataset is for joints. For a base it has one line of advice.
 - **35 of 396 components have no price,** mostly because none in dollars could be read.
 - **Two pages promised:** ESP-SR and RoboEyes, for robots with a voice and a face.

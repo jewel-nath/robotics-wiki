@@ -248,7 +248,7 @@ for the owner's word.** The last column says where the work stands: `open`, or t
 | 8 | **Lab tools:** the 40 most needed first, and the five sets | a beginner can buy a first bench from one page | done 2026-12-25: 40 tools in 92 picks and all five sets, `4c5915a` and `ebefd41` |
 | 9 | **What is missing:** robots, design programs, the pages on firmware and robot software | no type or folder is empty | done 2026-12-25: 17 robots `7f11f2c`; 12 design programs, firmware and robot software `a88c8ad` |
 | E | **Education, papers and what an AI agent needs:** the eight steps of [their own plan](robotics-wiki-education-and-papers.md), asked for by the owner on 2026-12-25. After step 9, before step 10 | its steps E1 to E8 are done | done 2026-12-25, E1 to E8, the last `fd09afe` |
-| 10 | **`docs/plan.md`,** 761 lines of history: a short roadmap and a list of decisions | a new helper reads it in two minutes | open |
+| 10 | **`docs/plan.md`,** 761 lines of history: a short roadmap and a list of decisions | a new helper reads it in two minutes | done 2026-12-25, `d3271de`: 109 lines |
 
 The website's new look can be built after step 2, because its filters need the fixed lists.
 

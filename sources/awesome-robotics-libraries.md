@@ -5,7 +5,7 @@ registry: awesome-robotics-libraries
 url: https://github.com/jslee02/awesome-robotics-libraries
 commit: "98c7b97"
 read_on: 2026-11-18
-counts: {entries: 229, pages: 37, waiting: 1, index_only: 143, deferred: 0, rejected: 48}
+counts: {entries: 229, pages: 38, waiting: 0, index_only: 143, deferred: 0, rejected: 48}
 ---
 
 # Awesome Robotics Libraries: what it gives the wiki
@@ -113,12 +113,12 @@ code folded at the end of each section.
 | Ipopt | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run inside CasADi | line |
 | Ceres Solver | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run through pyceres | line |
 | Crocoddyl | [CasADi](../wiki/software/manipulation/casadi.md#which-solver), a line: run in a Linux container; it stands on the page of Pinocchio too | line |
+| phobos | [Get from CAD to a robot model](../wiki/guides/get-from-cad-to-a-robot-model.md#which-exporter), a line: run: SDF from the command line; in Blender 5.3.1 it reads but does not write | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| phobos | software/design/phobos | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; maintained for Blender 5 |
 
 ## Index only
 

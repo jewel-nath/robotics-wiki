@@ -5,7 +5,7 @@ registry: awesome-robotic-tooling
 url: https://github.com/Ly0n/awesome-robotic-tooling
 commit: "dc73ead"
 read_on: 2026-11-18
-counts: {entries: 938, pages: 55, waiting: 2, index_only: 624, deferred: 0, rejected: 257}
+counts: {entries: 938, pages: 57, waiting: 0, index_only: 624, deferred: 0, rejected: 257}
 ---
 
 # awesome-robotic-tooling: what it gives the wiki
@@ -206,13 +206,13 @@ rejected.
 | ODrive | [ODrive](../wiki/components/motor-drivers/odrive.md) | B |
 | WireViz | [Make 2D drawings with AI](../wiki/build-with-ai/2d-drawing/README.md#5-and-6-diagrams), a line: it stood there already; now run | line |
 | casADi | [CasADi](../wiki/software/manipulation/casadi.md), run on Windows | A |
+| phobos | [Get from CAD to a robot model](../wiki/guides/get-from-cad-to-a-robot-model.md#which-exporter), a line: run: SDF from the command line; in Blender 5.3.1 it reads but does not write | line |
+| solidworks_urdf_exporter | [Get from CAD to a robot model](../wiki/guides/get-from-cad-to-a-robot-model.md#which-exporter), a line: only read, for want of SolidWorks; the page of [SolidWorks](../wiki/software/design/solidworks.md#files-for-a-robot) had it already | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| phobos | `software/design/phobos` | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; one of the open CAD-to-sim routes |
-| solidworks_urdf_exporter | `software/design/solidworks-urdf-exporter` | B | cad-to-sim | SolidWorks add-in, kept under the ROS org, that exports assemblies to URDF; seven Atlas robots publish SolidWorks CAD |
 
 ## Index only
 

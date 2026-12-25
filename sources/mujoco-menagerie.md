@@ -5,7 +5,7 @@ registry: mujoco-menagerie
 url: https://github.com/google-deepmind/mujoco_menagerie
 commit: "eea4c74"
 read_on: 2026-11-26
-counts: {entries: 74, pages: 0, waiting: 1, index_only: 73, deferred: 0, rejected: 0}
+counts: {entries: 74, pages: 1, waiting: 0, index_only: 73, deferred: 0, rejected: 0}
 ---
 
 # MuJoCo Menagerie: what it gives the wiki
@@ -67,12 +67,12 @@ card later.
 
 | Entry | Page | Tier |
 |---|---|---|
+| MuJoCo Menagerie (the collection) | [MuJoCo](../wiki/software/simulation/mujoco.md), a line that stood there already; its package now run. Its robots stand in the [robot models](../wiki/robots/models/README.md) | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| MuJoCo Menagerie (the collection) | `software/mujoco-menagerie` | B | cad-to-sim | Curated, licensed MJCF models of about 70 robots with derivation notes and a pip package; the first place to look for a MuJoCo model, and the model for a good CAD-to-MJCF conversion |
 
 ## Index only
 

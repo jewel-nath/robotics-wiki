@@ -3,7 +3,7 @@ type: guide
 name: Get from CAD to a robot model
 summary: "How to turn a robot's CAD into a file for a simulator: first see whether the model exists already, then which exporter for Onshape, SolidWorks, FreeCAD and Fusion, URDF or MJCF or SDF or USD for which simulator, and a check that finds the usual mistakes in a minute."
 tags: [robot-models, mujoco, gazebo, isaac-sim, ros2, python]
-keywords: [urdf, xacro, mjcf, sdf, usd, exporter, cad-to-sim, robot-description, onshape-to-robot, robotcad, sw2robot, solidworks-urdf-exporter, fusion2urdf, yourdfpy, xacrodoc, robot-descriptions, urdf-loaders, inertia, mass-check, collision-mesh, convert-urdf-to-mjcf]
+keywords: [urdf, xacro, mjcf, sdf, usd, exporter, cad-to-sim, robot-description, onshape-to-robot, robotcad, sw2robot, solidworks-urdf-exporter, assembly2mujoco, phobos, blender, menagerie, fusion2urdf, yourdfpy, xacrodoc, robot-descriptions, urdf-loaders, inertia, mass-check, collision-mesh, convert-urdf-to-mjcf]
 question: How do I get from CAD to a robot model that a simulator can use, and how do I know that it is right?
 options: [onshape-to-robot, robotcad, solidworks, fusion, onshape]
 recommendation: "Look in the table of robot models first. For your own robot: keep one URDF as the master, made by a script from the CAD (onshape-to-robot for Onshape, sw2robot for SolidWorks, RobotCAD for FreeCAD), convert it once for MuJoCo, let Gazebo and Isaac Sim import it, and compare its mass with the scale before you trust any result."
@@ -13,7 +13,7 @@ last_verified: 2026-12-25
 
 # Get from CAD to a robot model
 
-For somebody with a robot in CAD who wants to see it move in a simulator or in ROS 2. The exporters were read, not run; the checks below were run here.
+For somebody with a robot in CAD who wants to see it move in a simulator or in ROS 2. Of the exporters two were run here, Assembly2MuJoCo and Phobos, and the others read; the checks below were run too.
 
 ## Short answer
 
@@ -27,12 +27,22 @@ For somebody with a robot in CAD who wants to see it move in a simulator or in R
 | Your CAD | Take | Gives | Mind |
 |---|---|---|---|
 | [Onshape](../software/design/onshape.md) | [onshape-to-robot](../software/design/onshape-to-robot.md); for one time only, Onshape's own export | URDF, SDF, MJCF | you name the joints in the assembly by a rule |
-| [SolidWorks](../software/design/solidworks.md) | [sw2robot](https://github.com/jsk-ros-pkg/solidworks_urdf_exporter2): reads the joints from the assembly, then you correct them in the browser [1] | URDF | new in 2026. Only the reading needs Windows and SolidWorks; its editor opens any URDF |
+| [SolidWorks](../software/design/solidworks.md) | [sw2robot](https://github.com/jsk-ros-pkg/solidworks_urdf_exporter2): reads the joints from the assembly, then you correct them in the browser [1] | URDF | new in 2026. Only the reading needs Windows and SolidWorks; its editor opens any URDF. The older [solidworks_urdf_exporter](https://github.com/ros/solidworks_urdf_exporter) (MIT) has had no new installer since SolidWorks 2021 |
 | [FreeCAD](../software/design/freecad.md) | [RobotCAD](../software/design/robotcad.md) | URDF or Xacro, with files for ROS 2 | some of its functions run on its makers' server |
+| FreeCAD, and only MuJoCo | [Assembly2MuJoCo](https://github.com/AnesBenmerzoug/FreeCAD-Assembly2MuJoCo) 0.4.0 (LGPL-2.1 or later), an add-on for FreeCAD's own assemblies | MJCF, loops too | run here on 26.3: [mend three things](#after-assembly2mujoco) first |
 | [Fusion](../software/design/fusion.md) | [fusion360-urdf-ros2](https://github.com/runtimerobotics/fusion360-urdf-ros2), by volunteers | URDF | check the masses twice: the raw export of [LeKiwi](../robots/lekiwi.md) weighs 17 kg |
+| only meshes, in Blender | [Phobos](https://github.com/dfki-ric/phobos) 2.1.0 (BSD-3-Clause) | URDF, SDF | run here: its command line made SDF from a URDF, only with `-a`. In Blender 5.3.1 it built the robot from a URDF but failed to write it out: its makers name Blender 3.3. `pip install phobos` brings a stranger's program |
 | CAD made by scripts, or none that has an exporter | write the URDF by a script of your own: [the skill](../../skills/ros2-robot-description/SKILL.md) | URDF, MJCF | masses from the CAD, never guessed |
 
 **Whatever the tool:** give each part its real material or its weighed mass, put motors and screws into the link that they move with, and export simple shapes for contact beside the fine ones to look at.
+
+### After Assembly2MuJoCo
+
+We exported two of its own examples on 2026-12-25, a pan-tilt head and a crank with a slider, without a window. MuJoCo 4.2.0 loaded both and ran 1,000 steps. Before you believe what you see:
+
+1. **The masses are wrong.** It does not read the materials, so MuJoCo takes every part for water, 1,000 kg/m³. Write a `mass` into each `geom`: a servo such as the STS3215 weighs 1.4 times as much for its size (computed), steel almost eight times.
+2. **Nothing touches anything.** Every shape is only for the eye (`contype="0"`). Add simple shapes for contact.
+3. **The joints are slow as in honey.** It gives each a `damping` of 10 and an `armature` of 1, far too much for a small robot. Set your motor's own.
 
 ## Which format for which simulator
 

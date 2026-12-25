@@ -41,6 +41,7 @@ Installers for Windows, macOS and Linux are on its [release page](https://github
 | a file for a workshop or another CAD program | STEP, in and out ([recipes](../../../skills/cad-freecad-scripting/references/recipes.md)) |
 | a file for the printer or the laser | STL, DXF |
 | a URDF for ROS 2 | not by itself: the add-on [RobotCAD](robotcad.md) |
+| a model for MuJoCo | the add-on [Assembly2MuJoCo](../../guides/get-from-cad-to-a-robot-model.md#after-assembly2mujoco), then mend masses and contact |
 
 ## Add-ons for a robot
 

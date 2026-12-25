@@ -93,8 +93,8 @@ print(d.time, d.qpos)                           # fields are views: .copy() what
 - **Menagerie.** About 70 curated models (arms, hands, legged robots, humanoids, drones), each with
   `scene.xml`, its own `LICENSE` (all Apache-2.0, BSD or MIT on 2026-11-19), a README with the
   minimum MuJoCo version and how it was made, sometimes an MJX variant [11]. Clone it, or
-  `pip install mujoco-menagerie` (2026.11.3), which downloads models on first use and pins them to
-  the package version [11]. Example: `robotstudio_so101` for the [SO-101](../../robots/so-101.md).
+  `pip install mujoco-menagerie` (2026.12.10), which downloads models on first use and pins them to
+  the package version [11]. Run here on 2026-12-25: it names 74 robots, and `mujoco_menagerie.load("robotstudio_so101")` gave the arm ready in MuJoCo 4.2.0. Example: `robotstudio_so101` for the [SO-101](../../robots/so-101.md).
 - **ROS 2.** [mujoco_ros2_control](https://github.com/ros-controls/mujoco_ros2_control) is a
   [ros2_control](../manipulation/ros2-control.md) plugin (`mujoco_ros2_control/MujocoSystemInterface`)
   that runs the MJCF in its `mujoco_model` parameter, maps MJCF actuators to position, velocity and

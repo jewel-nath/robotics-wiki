@@ -5,7 +5,7 @@ registry: freecad-addons-index
 url: https://github.com/FreeCAD/Addons
 commit: "467ab72"
 read_on: 2026-11-26
-counts: {entries: 182, pages: 4, waiting: 1, index_only: 88, deferred: 0, rejected: 89}
+counts: {entries: 182, pages: 5, waiting: 0, index_only: 88, deferred: 0, rejected: 89}
 ---
 
 # FreeCAD Addon Index: what it gives the wiki
@@ -74,12 +74,12 @@ run on FreeCAD 26.3 and became lines on pages that stand.
 | fasteners | [FreeCAD](../wiki/software/design/freecad.md#add-ons-for-a-robot), a line: run by script on 26.3 | line |
 | freecad.gears | [FreeCAD](../wiki/software/design/freecad.md#add-ons-for-a-robot), a line: run by script on 26.3 | line |
 | sheetmetal | [FreeCAD](../wiki/software/design/freecad.md#add-ons-for-a-robot), a line: run by script on 26.3 | line |
+| Assembly2MuJoCo | [Get from CAD to a robot model](../wiki/guides/get-from-cad-to-a-robot-model.md#which-exporter), a line: run on FreeCAD 26.3, its output in MuJoCo 4.2.0 | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| Assembly2MuJoCo | software/design/assembly2mujoco | B | cad-to-sim | Exports a FreeCAD 1.x assembly to MJCF with meshes: the FreeCAD route to MuJoCo the plan asks for |
 
 ## Index only
 

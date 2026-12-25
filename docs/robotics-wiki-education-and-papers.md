@@ -194,7 +194,7 @@ Nothing is published before the owner says so.
 | E4 | **Papers,** those of the wiki's own robots first | 120 rows, 12 in a topic | every topic has its papers to read first, and each robot's page names its own | done 2026-12-25, `1d47b84` and `e1ea113`: 120 papers in 13 topics |
 | E5 | **Robot Learning:** what is new, with [two guides](#9-the-five-guides) | 20 pages | world models and the frameworks for walking have pages, and each says the licence of the weights and the computer it needs | done 2026-12-25, `2dc83e7`: 15 pages, one of them the concept `world-model`, and two guides |
 | E6 | **Concepts** with calculators, [section 8](#8-the-first-15-concepts) | 15 | each calculator gives the result of its page's example | done 2026-12-25, `87e5b8a`: 15 concepts with 18 calculators |
-| E7 | **Three guides:** robot models, rules, faults | 3 | an agent finds a robot's model, and a fault's likely cause, from one page each | open |
+| E7 | **Three guides:** robot models, rules, faults | 3 | an agent finds a robot's model, and a fault's likely cause, from one page each | done 2026-12-25, `6bd8ec9`: 100 robots with their models, the rules, and 68 faults |
 | E8 | **Playbooks:** the twelve stages of `playbooks/README.md`, a short checklist each | 12 | a new project can follow them from the idea to the first power-on | open |
 
 **After every step:** `AGENTS.md` and the lookup skill name the new place, `tools/ai-test` gets two questions about it, each new row has its

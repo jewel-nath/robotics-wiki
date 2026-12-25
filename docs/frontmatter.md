@@ -276,7 +276,7 @@ that makes no sense. [drive_motor.py](../tools/calc/drive_motor.py) is the one t
 
 ## `type: stage`
 
-One page for each stage of the path to learn robotics, in `wiki/education/`. The nine stages, their names and their order are in `stages` of
+One page for each stage of the path to learn robotics, in `wiki/education/`. The stages, their names and their order are in `stages` of
 [tools/words.yaml](../tools/words.yaml), and the file is named like the word there.
 
 | Field | Values |
@@ -314,7 +314,7 @@ Every row has these fields. What is unknown stays empty.
 | Field | Values |
 |---|---|
 | `kind`, `level`, `price` | one word from `course_kinds`, `course_levels` and `course_prices` |
-| `stage` | one or two of the nine, the main one first |
+| `stage` | one or two of the stages, the main one first |
 | `teaches` | what somebody learns, in at most 140 letters |
 | `when` | when to take this one and not the others, in at most 160 letters. It is read after the words "Take it when" |
 | `needs` | what to know before, a list of words |

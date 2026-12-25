@@ -685,7 +685,7 @@ def education_index() -> str:
     if len(written) < len(rows):
         blocks.append("A stage without a link has no page yet.")
     blocks.append(f"**[All {len(courses())} courses](courses/README.md)** in one list: books, videos, tutorials and competitions, with level, price and the robot that each needs.")
-    blocks += ["## Four ways through it" if len(ways()) == 4 else "## Ways through it", "Take the stages in the order of your way. Nobody needs all nine. When you build a robot of your own, the twelve [playbooks](../../playbooks/README.md) say what comes next; the last line of each way says where to begin."]
+    blocks += ["## Ways through it", "Take the stages in the order of your way. Nobody needs all of them. When you build a robot of your own, the twelve [playbooks](../../playbooks/README.md) say what comes next; the last line of each way says where to begin."]
     for way in ways():
         steps = [f"{number}. **{series_link('stage', step['stage'], base)}:** {step['how']}" for number, step in enumerate(way["take"], 1)]
         skip = "; ".join(f"**{fixed_words('stages')[stage]['name']}**, {why}" for stage, why in way["skip"].items())
@@ -1012,7 +1012,7 @@ def front_page() -> str:
         ("[Lab Tools](wiki/lab-tools/README.md)", len({row["kind"] for path, row in model_rows() if path.parent.name == "lab-tools"}), f"tools, {rows_in['lab-tools']} models", "what stays on the bench: tools to measure, solder, wire, print and test, a cheap and a better one of each with today's price, and sets that say what a job needs"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: CAD, circuit board and slicing programs, simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
         ("[Robot Learning](wiki/robot-learning/README.md)", count["robot-learning"], "pages", "policies, models, datasets, frameworks and benchmarks"),
-        ("[Education](wiki/education/README.md)", len(courses()), "courses in nine stages", "how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage; and four ways through it, for a pupil, a programmer, an engineer and somebody who builds with an AI agent"),
+        ("[Education](wiki/education/README.md)", len(courses()), f"courses in {len(fixed_words('stages'))} stages", "how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage, and which mathematics you need for it; with a way through it for a pupil, a programmer, an engineer and somebody who builds with an AI agent"),
         ("[Concepts](wiki/concepts/README.md)", count["concepts"], "concept" if count["concepts"] == 1 else "concepts", "how things work, with formula, example and a calculator for your own numbers: drive motors, arm joints, gears, motor heat, batteries, wire and fuse, PID, wheels and odometry, quaternions, inverse kinematics, tipping, Kalman filter, bus speed, cameras, delay"),
         ("[Papers](wiki/papers/README.md)", sum(map(len, papers().values())), "papers", "ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used"),
         ("[Applications](wiki/applications/README.md)", count["applications"], "areas", "problems, products, gaps and project ideas, from farming to schools"),

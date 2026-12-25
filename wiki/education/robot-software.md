@@ -35,10 +35,12 @@ some Python from [Computer](computer.md).
 - **Then, or instead: [Robotics and ROS 2 Essentials](https://github.com/henki-robotics/robotics_essentials_ros2)** by Henki Robotics and the University of Eastern Finland. From the first topic to a map, odometry and a planner of your own, in five exercises with slides. Take it when you want one short course that ends with a robot that finds its way. *Course; intermediate; free; a simulated robot; from 2025.* ROS 2 Humble in Docker, so nothing to install by hand. Written for Ubuntu 22.04.
 - **Then, or instead: [Programming for Robotics, ROS](https://rsl.ethz.ch/education-students/lectures/ros.html)** by Robotic Systems Lab, ETH Zurich. ROS 2 in C++ in five days, with launch files, robot models, Gazebo, frames and a first controller. Take it when you write C++ and want the exercises of a university. *Course; intermediate; free; a simulated robot; from 2026.* The material of 2026 is one ZIP file on the page; the lectures themselves are not there.
 
-[4 more for this stage](courses/README.md#robot-software-with-ros-2) in the list of courses.
+[6 more for this stage](courses/README.md#robot-software-with-ros-2) in the list of courses.
 <!-- index:end -->
 
 ## Build this
+
+**Only looking?** Type the real commands in [ROS2Lab](courses/README.md#ros2lab), in the browser, and install later.
 
 **All of it runs on your screen.** On Ubuntu install Jazzy; on Windows or macOS take [Pixi](../software/ros2/pixi.md), which puts ROS 2 into one folder.
 

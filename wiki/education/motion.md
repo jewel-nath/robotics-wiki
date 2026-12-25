@@ -25,7 +25,7 @@ Here the motor learns to obey. You need a little Python from [Computer](computer
   wheel that alone does fairly well [1].
 - **Limits:** a motor cannot give more than full power, and [gets hot](../concepts/motor-heat.md) long before that hurts the program. If the I part goes on adding, the wheel shoots past the target.
 - **[Rad, degrees and rpm](../concepts/frames-units-and-rotations.md):** write the unit into the name of each variable. Many wild motions are only a wrong unit.
-- **Vectors and matrices:** you need them from the stage [Arms](arms.md) on; see what they do before you compute with them.
+- **Vectors and matrices:** you need them from the stage [Seeing](seeing.md) on; see what they do before you compute with them. [Which mathematics you need, and when](README.md#which-mathematics-you-need-and-when).
 
 <!-- index:start -->
 ## Learn it from
@@ -34,7 +34,7 @@ Here the motor learns to obey. You need a little Python from [Computer](computer
 - **Then, or instead: [Understanding PID Control](https://www.youtube.com/playlist?list=PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y)** by Brian Douglas, for MATLAB. What the three parts of a PID loop do, why the integral runs away, and why noise harms, in seven videos. Take it when you want pictures instead of proofs. *Videos; beginner; free; no robot; from 2018.*
 - **Then, or instead: [Improving the Beginner's PID](http://brettbeauregard.com/blog/2011/04/improving-the-beginners-pid-introduction/)** by Brett Beauregard. From a PID loop of ten lines to one that works on a real motor, one fault and its repair at a time. Take it when your own loop jumps, runs away or kicks when you change the target. *Tutorial; intermediate; free; no robot; from 2011.* By the author of the PID library for Arduino. Old, and still the same mathematics.
 
-[7 more for this stage](courses/README.md#motion) in the list of courses.
+[9 more for this stage](courses/README.md#motion) in the list of courses.
 <!-- index:end -->
 
 ## Build this

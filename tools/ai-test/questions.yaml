@@ -1,4 +1,4 @@
-# Twenty questions a builder would ask, for testing whether an AI finds the answer in this wiki. README.md says how.
+# Questions a builder would ask, for testing whether an AI finds the answer in this wiki. README.md says how.
 #
 #   must    patterns that a right answer contains, all of them, in capitals or not
 #   pages   where the answer is; any of them counts as the right page
@@ -127,6 +127,16 @@
   question: I am a complete beginner without money, without a robot and without any parts. Which course do I open first to learn programming for robots, and what can I build in electronics without buying anything?
   must: ['futurecoder', 'Wokwi', 'servo']
   pages: [wiki/education/README.md, wiki/education/computer.md, wiki/education/electronics.md]
+
+- id: see-with-a-webcam
+  question: I have a laptop, a printer and no robot. Which free course do I start with so that a robot can see with a camera, and how does a small program measure how far away a thing is?
+  must: ['OpenCV', 'marker|AprilTag', 'FOCAL|focal|real size|known size']
+  pages: [wiki/education/seeing.md]
+
+- id: which-mathematics
+  question: Which mathematics do I need for robot arms and for maps, and where can I learn both kinds for free?
+  must: ['vector|matri|linear algebra', 'chance|probability|Seeing Theory', '3Blue1Brown|Essence|Seeing Theory']
+  pages: [wiki/education/README.md, wiki/education/courses/README.md]
 
 - id: ros-old-course
   question: Is the online course Self-Driving Cars with Duckietown a good way to learn ROS 2 today, and which free courses should I take instead?

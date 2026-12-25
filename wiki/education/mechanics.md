@@ -35,7 +35,7 @@ Here you make the parts that nobody sells for your robot. School mathematics is 
 - **Then, or instead: [FRC Design Learning Course](https://www.frcdesign.org/learning-course/)** by FRCDesign.org. Onshape and the design of robots together, from a frame over gearboxes to an elevator, by exercises. Take it when you want to design whole mechanisms, not only single parts. *Course; beginner; free; no robot; from 2026.* Made for the school teams of FIRST. Needs an account at Onshape, whose licence for learners is free.
 - **Then, or instead: [Game Manual 0](https://gm0.org/en/latest/)** by Teams and helpers of the FIRST Tech Challenge. How small robots drive, lift and grip, with gears, belts, slides and 3D printing, and what goes wrong. Take it when you know what your robot shall do, and look for the mechanism that does it. *Book; beginner; free; no robot; from 2026.* Parts and rules are those of one competition for schools; the mechanics hold for any robot.
 
-[4 more for this stage](courses/README.md#mechanics) in the list of courses.
+[5 more for this stage](courses/README.md#mechanics) in the list of courses.
 <!-- index:end -->
 
 ## Build this

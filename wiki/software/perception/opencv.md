@@ -43,6 +43,7 @@ included, is built against 4.6.0, a June 2022 release [1][11]. pip's `opencv-pyt
 
 ## When to use it
 
+- **The first evening with a camera:** the stage [Seeing](../../education/seeing.md) measures how far away a printed marker is.
 - **Classic vision on the robot:** undistortion, colour and threshold work, ORB or SIFT features,
   homographies, `solvePnP` for a known object, `StereoSGBM` disparity, video capture [4].
 - **Inside a ROS 2 node:** convert with cv_bridge, process with OpenCV, publish the result. For the

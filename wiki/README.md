@@ -11,7 +11,7 @@ The knowledge half of Robotics Wiki: **one entity per page**, each with frontmat
 | [lab-tools/](lab-tools/) | What stays on the bench: tools to measure, solder, wire, print and test, each with a cheap and a better pick, and sets for a job | [lab-tool.md](../templates/lab-tool.md) |
 | [software/](software/) | The programs and platforms you work in, and the libraries and packages you build on: simulators, ROS 2, Nav2, MoveIt 2, slam_toolbox, OpenCV | [tool.md](../templates/tool.md) |
 | [robot-learning/](robot-learning/) | Policies, foundation models, datasets | [tool.md](../templates/tool.md) |
-| [education/](education/) | How to learn robotics: nine stages, four ways through them, and the courses | [stage.md](../templates/stage.md) |
+| [education/](education/) | How to learn robotics: ten stages, five ways through them, and the courses | [stage.md](../templates/stage.md) |
 | [concepts/](concepts/) | How things work: formula, example and calculator | [concept.md](../templates/concept.md) |
 | [papers/](papers/) | Ideas from research worth borrowing, by topic | [paper-topic.md](../templates/paper-topic.md) |
 | [guides/](guides/) | Decision guides that compare options and recommend one | [guide.md](../templates/guide.md) |

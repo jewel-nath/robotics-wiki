@@ -39,7 +39,7 @@ lithium cells: read [the rules that prevent a fire](../components/power/battery.
 - **Then, or instead: [Wokwi](https://docs.wokwi.com/)** by Wokwi. Wire and program an ESP32 or Arduino with sensors, servos and displays in the browser, from ready examples. Take it when you have no parts yet, or want to know whether the fault is in the program or in the wires. *Interactive; beginner; free; no robot; from 2026.* Free for personal use. Projects of the free plan are public. It has servos and stepper motors, but no DC motor.
 - **Then, or instead: [Adafruit Guide To Excellent Soldering](https://learn.adafruit.com/adafruit-guide-excellent-soldering)** by Bill Earl, Adafruit. Good and bad solder joints in pictures, the tools, and how to repair a mistake. Take it when you solder for the first time, or your joints break. *Tutorial; beginner; free; no robot; from 2024.*
 
-[6 more for this stage](courses/README.md#electronics) in the list of courses.
+[10 more for this stage](courses/README.md#electronics) in the list of courses.
 <!-- index:end -->
 
 ## Build this
@@ -50,6 +50,8 @@ simulator has both [1]. Print the distance. Then let the servo turn away when so
 **Then on the table.** The same with an [ESP32 board](../components/microcontrollers/espressif-esp32.md), a
 [distance sensor](../components/sensors/distance-sensor.md) whose signal is made for 3.3 V, and a [small servo](../components/motors/pwm-servo.md) with
 its own 5 V. After that replace the servo by a [gear motor](../components/motors/dc-gear-motor.md) with a driver. That is one wheel of your robot.
+
+**Then two things at once.** While your program waits for the sensor, nobody holds the speed of the motor. An [RTOS](courses/README.md#introduction-to-rtos) lets one board do both.
 
 **Then solder it.** The [first soldering bench](../lab-tools/sets/first-soldering-bench/README.md) has the tools. The tip burns skin at once and the smoke
 harms the lungs: glasses on, [the smoke away from your face](../lab-tools/soldering/fume-extractor.md), and wash your hands afterwards.

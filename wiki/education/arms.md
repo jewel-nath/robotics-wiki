@@ -18,12 +18,12 @@ Learn first how one joint holds its angle (the stage Motion), and a little Pytho
 ## What to know
 
 - **Forward kinematics:** from the joint angles to the place of the hand. There is always exactly one answer. [Try both ways with your own numbers](../concepts/forward-and-inverse-kinematics.md).
-- **Inverse kinematics:** from the place of the hand to the joint angles. There can be several answers, or none.
+- **Inverse kinematics:** from the place of the hand to the joint angles. There can be several answers, or none. [Watch an SO-101 work it out](courses/README.md#inverse-kinematics-so-101).
 - **Frames:** where the hand is, seen from the base, from the camera or from the thing to grasp. Most mistakes of beginners are a wrong frame. [Frames and rotations](../concepts/frames-units-and-rotations.md).
 - **How many joints are enough:** six give the hand any place and any direction. The SO-101 has five and a gripper [1], so it reaches a
   point, but not from every side.
 - **Bad poses:** where the arm is stretched out or two axes line up, it can no longer move in one direction, and the joints race.
-- **The way there:** a straight line of the hand or the shortest way of the joints, and nothing in between that it hits.
+- **The way there:** a straight line of the hand or the shortest way of the joints, and nothing in between that it hits. [Try it in the browser](courses/README.md#arm-planning-is-not-magic).
 - **The grasp:** come from above, stop, close, check that something is there, lift.
 
 <!-- index:start -->
@@ -33,7 +33,7 @@ Learn first how one joint holds its angle (the stage Motion), and a little Pytho
 - **Then, or instead: [Modern Robotics](https://hades.mech.northwestern.edu/index.php/Modern_Robotics)** by Kevin Lynch and Frank Park, Northwestern. The kinematics, dynamics, planning and control of arms, as a free book with videos, code and a simulator. Take it when you want to compute an arm yourself, and to look things up later. *Book; advanced; free, certificate paid; a simulated robot; about 120 hours; from 2019.* The hours are those of the six courses on Coursera that follow the book; their marked exercises cost money.
 - **Then, or instead: [Robotic Manipulation](https://manipulation.csail.mit.edu/)** by Russ Tedrake, MIT. How an arm sees a thing, finds a grasp, plans the way and moves, as a free online text that you can run. Take it when your arm moves already, and it shall find and grasp things that lie anywhere. *Course; advanced; free; a simulated robot; from 2026.*
 
-[5 more for this stage](courses/README.md#arms) in the list of courses.
+[8 more for this stage](courses/README.md#arms) in the list of courses.
 <!-- index:end -->
 
 ## Build this

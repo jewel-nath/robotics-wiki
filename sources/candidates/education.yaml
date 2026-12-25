@@ -4,7 +4,7 @@
 #   opened  the day a script got the page. It says only that the link works: nobody has judged the content. Empty: the site refused the script or was not asked
 #   stage   a first guess at the stage of the plan it belongs to
 #   why     what a learner gets from it, after its own page or the list; check it before you write the row
-#   from    the list that names it, `plan` for the plan's start list, `search` when it was added because its stage had too few
+#   from    the list that names it, `plan` for the plan's start list, `search` when it was added because its stage had too few, `reader` when somebody asked about it
 
 waiting: []
 
@@ -47,3 +47,14 @@ refused:
   - {name: "Ladyada's Learn Arduino", why: "ends after three lessons, and several parts that it names are no longer sold", from: [search], date: 2026-12-25}
   - {name: "Mechanical Foundations, Carnegie Mellon Robotics Academy", why: "paid, needs a kit, and only for people over 18", from: [search], date: 2026-12-25}
   - {name: "ROS-Industrial Training", why: "much of it still uses ROS 1, as its first page says", from: [search], date: 2026-12-25}
+  - {name: "Robotics Roadmaps, Lichi Robotics: beginner, software, mechanical and electrical engineer", why: "lists of links to courses and books, most of them paid; at least 45 of the 67 carry a referral code, and four are dead. Its subjects helped to find what our path lacked", from: [reader], date: 2026-12-25}
+  - {name: "Roadmaps of ERC BITS Goa, of AI Learning Guides (25621.github.io) and of Coursera", why: "they say what to learn and name the courses of others; read to look for gaps", from: [search], date: 2026-12-25}
+  - {name: "Artificial Intelligence for Robotics, Udacity CS373; Control of Mobile Robots, Coursera", why: "both addresses lead to a catalogue now", from: [awesome-robotics], date: 2026-12-25}
+  - {name: "Robotic Systems, Kris Hauser", why: "a draft: its parts on perception, on learning and on whole systems are not written yet. Modern Robotics and Introduction to Robotics and Perception cover the ground", from: [awesome-robotics], date: 2026-12-25}
+  - {name: "Foundations of Computer Vision, MIT; Community Computer Vision Course, Hugging Face", why: "free and good, but on pictures and networks in general. The four courses of the stage Seeing are nearer to a robot", from: [search], date: 2026-12-25}
+  - {name: "Dive into Deep Learning; Understanding Deep Learning; Mathematics for Machine Learning; Learn the Basics, PyTorch; Neural Networks: Zero to Hero", why: "good, and long. Before a robot learns, one of the two short beginnings is enough", from: [search], date: 2026-12-25}
+  - {name: "IoT Firmware Development with ESP32 and ESP-IDF, Shawn Hymel; Bare Metal Programming Guide; the FreeRTOS kernel book", why: "the first needs Docker and is about the internet of things, the second does without any library, the third is a manual", from: [search], date: 2026-12-25}
+  - {name: "Think DSP", why: "on signals in general, mostly sound; a second edition is being written. Look again when somebody misses filters", from: [search], date: 2026-12-25}
+  - {name: "Visual Navigation for Autonomous Vehicles, MIT; the guides of Bitcraze, PX4 and ArduPilot", why: "for drones, and flying is no stage of the path", from: [awesome-mobile-robotics, search], date: 2026-12-25}
+  - {name: "Lessons of micro:bit, and MakeCode", why: "plans for teachers; with VEXcode VR and Open Roberta Lab a child moves a robot at once", from: [search], date: 2026-12-25}
+  - {name: "Unibotics", why: "did not answer on 2026-12-25. Robotics Academy, whose tasks it runs in the browser, has a row", from: [search], date: 2026-12-25}

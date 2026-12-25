@@ -53,10 +53,19 @@
 .path .shot > * { width: 100%; height: 88%; min-height: 0; object-fit: contain; }
 .path .unwritten .shot img { opacity: .45; }
 .path .open { color: var(--muted); }
+@media (min-width: 56.26em) { /* three in a row: a last one that is left over takes the whole row, with its words beside the picture */
+  .path li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; display: grid; grid-template: 1fr repeat(4, auto) 1fr / subgrid; }
+  .path li:last-child:nth-child(3n + 1) > * { grid-column: 2 / -1; max-width: 62ch; }
+  .path li:last-child:nth-child(3n + 1) > .shot { grid-area: 1 / 1 / -1 / 2; margin: 0; }
+  .path li:last-child:nth-child(3n + 1) > h3 { grid-row: 2; font-size: 1.7rem; }
+  .path li:last-child:nth-child(3n + 1) > h3 + p { grid-row: 3; }
+  .path li:last-child:nth-child(3n + 1) > h3 + p + p { grid-row: 4; }
+  .path li:last-child:nth-child(3n + 1) > h3 + p + p + p { grid-row: 5; }
+}
 .under { padding: 8px var(--side) 0; color: var(--muted); }
-.ways-through { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding: 24px var(--side) 10px; }
+.ways-through { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 26px; padding: 24px var(--side) 10px; }
 .ways-through h3 { min-height: 2.5em; font-size: 1.24rem; }
-.ways-through section > p { margin-top: 8px; min-height: 6.3em; line-height: 1.5; }
+.ways-through section > p { margin-top: 8px; min-height: 9.2em; line-height: 1.5; }
 .ways-through ol { margin-top: 16px; padding: 0; list-style: none; counter-reset: stop; }
 .ways-through ol li { position: relative; padding: 0 0 17px 38px; line-height: 1.4; counter-increment: stop; }
 .ways-through ol li::before { content: counter(stop); position: absolute; left: 0; top: 0; z-index: 1; width: 25px; height: 25px; border-radius: 50%; background: var(--ink); color: var(--page); font-size: .86rem; font-weight: 600; line-height: 25px; text-align: center; }
@@ -112,6 +121,7 @@ html:not(.js) .try { display: none; } /* the worked example stays */
 .try > .note { margin-top: 10px; }
 .try > .note a { color: var(--press); }
 
+@media (max-width: 84em) { .ways-through { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; } .ways-through section > p { min-height: 6.3em; } }
 @media (max-width: 73.74em) { .ways-through { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ways-through section > p, .ways-through h3 { min-height: 0; } }
 @media (max-width: 56.25em) { .path { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards.entries { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 47.5em) {

@@ -124,6 +124,15 @@
 - {ask: reinforcement learning course, pages: ["wiki/education/courses/README.md#hf-deep-rl", "wiki/education/courses/README.md#cs224r", wiki/education/robot-learning.md]}
 - {ask: robot competition, pages: ["wiki/education/courses/README.md#robocup", "wiki/education/courses/README.md#world-robot-olympiad", "wiki/education/courses/README.md#first", "wiki/education/courses/README.md#roboracer", wiki/education/courses/README.md]}
 - {ask: learn cad, pages: [wiki/education/mechanics.md, "wiki/education/courses/README.md#freecad-first-part", "wiki/education/courses/README.md#frc-design"]}
+- {ask: learn computer vision, pages: [wiki/education/seeing.md, "wiki/education/courses/README.md#opencv-python-tutorials", "wiki/education/courses/README.md#first-principles-vision", "wiki/education/courses/README.md#cs231n"]}
+- {ask: measure distance with a webcam, pages: [wiki/education/seeing.md, wiki/concepts/what-a-camera-sees.md]}
+- {ask: calculus, pages: ["wiki/education/courses/README.md#essence-of-calculus", "wiki/education/courses/README.md#khan-academy-math"]}
+- {ask: which mathematics do I need, pages: [wiki/education/README.md, "wiki/education/courses/README.md#khan-academy-math"]}
+- {ask: learn probability, pages: ["wiki/education/courses/README.md#seeing-theory", "wiki/education/courses/README.md#robotics-and-perception"]}
+- {ask: rtos course, pages: ["wiki/education/courses/README.md#introduction-to-rtos"]}
+- {ask: inverse kinematics step by step, pages: ["wiki/education/courses/README.md#inverse-kinematics-so-101", wiki/concepts/forward-and-inverse-kinematics.md]}
+- {ask: robot for children with blocks, pages: ["wiki/education/courses/README.md#vexcode-vr", "wiki/education/courses/README.md#open-roberta-lab"]}
+- {ask: how does a neural network learn, pages: ["wiki/education/courses/README.md#neural-networks-3b1b", "wiki/education/courses/README.md#ml-crash-course"]}
 - {ask: mjlab, pages: [wiki/robot-learning/frameworks/mjlab.md]}
 - {ask: what is a world model, pages: [wiki/concepts/world-model.md, wiki/papers/world-models.md]}
 - {ask: cosmos, pages: [wiki/robot-learning/models/cosmos.md]}

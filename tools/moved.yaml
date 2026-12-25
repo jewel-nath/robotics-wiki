@@ -1,5 +1,5 @@
 # Old web path: new web path, for every page that moved on 2026-12-24. The website's redirects are made from it.
-# A line with a # is a heading that went to another page, while its old page still stands: site.js leads there.
+# A line with a # is a heading that went to another page or got another name, while its old page still stands: site.js leads there.
 wiki/build-with-ai/2d-drawing/index.html#what-tests-show: wiki/build-with-ai/2d-drawing/tests.html#drawings-and-cut-files
 wiki/build-with-ai/2d-drawing/index.html#drawings-and-cut-files: wiki/build-with-ai/2d-drawing/tests.html#drawings-and-cut-files
 wiki/build-with-ai/2d-drawing/index.html#reading-drawings: wiki/build-with-ai/2d-drawing/tests.html#reading-drawings
@@ -36,6 +36,8 @@ wiki/design-with-ai/3d-models.html: wiki/build-with-ai/3d-cad/index.html
 wiki/design-with-ai/index.html: wiki/build-with-ai/index.html
 wiki/design-with-ai/circuit-boards.html: wiki/build-with-ai/pcb-design/index.html
 wiki/design-with-ai/simulation.html: wiki/build-with-ai/simulation/index.html
+wiki/education/index.html#engineer: wiki/education/index.html#mechanical-engineer
+wiki/education/index.html#four-ways-through-it: wiki/education/index.html#ways-through-it
 wiki/learning/index.html: wiki/robot-learning/index.html
 wiki/learning/benchmarks/behavior-1k.html: wiki/robot-learning/benchmarks/behavior-1k.html
 wiki/learning/benchmarks/calvin.html: wiki/robot-learning/benchmarks/calvin.html

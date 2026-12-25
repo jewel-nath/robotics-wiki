@@ -85,6 +85,40 @@
   checked: 2026-12-25
   note: Tested by its authors with Python 3.7 to 3.10. Two articles go with it, free at arXiv
 
+- id: inverse-kinematics-so-101
+  name: Inverse kinematics
+  by: Kuan Yi Wang
+  kind: interactive
+  stage: [arms]
+  level: intermediate
+  teaches: How a program finds the joint angles of an arm, step by step, as a drawing beside an SO-101 that moves with it
+  when: you know what inverse kinematics is for, and want to see each line of the sum move the arm
+  needs: [linear algebra]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://www.kuant.space/inverse-kinematics/"
+  checked: 2026-12-25
+  note: From December 2026. It shows damped least squares, which takes small steps and stays calm near bad poses
+
+- id: arm-planning-is-not-magic
+  name: Arm Planning Is Not Magic
+  by: Shahwaz Khan
+  kind: interactive
+  stage: [arms]
+  level: intermediate
+  teaches: How an arm finds a way that hits nothing, from joint angles over collisions and RRT to a smooth motion, built in Python
+  when: MoveIt plans for you, and you want to know why it fails or takes a detour
+  needs: [Python, vectors]
+  robot: simulated
+  price: free
+  year: 2026
+  hours: 7
+  url: "https://autonomics-labs.github.io/arm-planning-is-not-magic/"
+  checked: 2026-12-25
+  note: New, from December 2026, and open source. In the browser or in Colab; the full install is for Linux and macOS
+
 # ---- computer ----
 
 - id: futurecoder
@@ -185,6 +219,57 @@
   hours:
   url: "https://www.learncpp.com/"
   checked: 2026-12-25
+
+- id: vexcode-vr
+  name: VEXcode VR
+  by: VEX Robotics
+  kind: interactive
+  stage: [computer]
+  level: beginner
+  teaches: For children and for a first day, drive a robot in the browser with blocks that click together instead of typed code
+  when: typing code is still too much, and something shall move within a minute
+  needs: []
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://vr.vex.com/"
+  checked: 2026-12-25
+  note: The blocks and 15 playgrounds are free, without an account. Its Python needs a paid licence, so go on with futurecoder then
+
+- id: open-roberta-lab
+  name: Open Roberta Lab
+  by: Fraunhofer IAIS
+  kind: interactive
+  stage: [computer, electronics]
+  level: beginner
+  teaches: Programs made of blocks for school robots and boards, such as micro:bit, Arduino and LEGO, with a simulation beside them
+  when: a school or a child has such a robot, or wants to try one on the screen first
+  needs: []
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://lab.open-roberta.org/"
+  checked: 2026-12-25
+  note: Open source, and runs in the browser. A real robot is welcome, but not needed
+
+- id: claude-code-101
+  name: Claude Code 101
+  by: Anthropic
+  kind: course
+  stage: [computer]
+  level: beginner
+  teaches: Let an AI agent explore, plan, write and check code, and keep it in bounds with rules, permissions and hooks
+  when: you want to build with an agent and never used one in a terminal or an editor
+  needs: [terminal]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://anthropic.skilljar.com/claude-code-101"
+  checked: 2026-12-25
+  note: The course is free, with an account. Claude Code itself needs a paid Claude plan or an API key
 
 # ---- electronics ----
 
@@ -321,6 +406,57 @@
   url: "https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html"
   checked: 2026-12-25
   note: For KiCad 10; the page has a switch for older versions and ten other languages
+
+- id: esp-idf-workshop
+  name: "ESP-IDF Workshop: Basic"
+  by: Espressif, the maker of the ESP32
+  kind: course
+  stage: [electronics]
+  level: intermediate
+  teaches: Build and flash firmware with the maker's own tools, use pins and I2C, split it into components, and serve a small web page
+  when: your Arduino program has grown too big, or you want to follow Espressif's own documents
+  needs: [C, a circuit of your own]
+  robot: none
+  price: free
+  year: 2026
+  hours: 3
+  url: "https://developer.espressif.com/workshops/esp-idf-basic/"
+  checked: 2026-12-25
+  note: Needs any board from Espressif. Written for ESP-IDF 5.5, not for 6
+
+- id: introduction-to-rtos
+  name: Introduction to RTOS
+  by: Shawn Hymel, for DigiKey
+  kind: videos
+  stage: [electronics]
+  level: intermediate
+  teaches: Do several things at once on one board with FreeRTOS, by tasks, queues, locks and timers, in twelve films with a challenge each
+  when: your board must read a sensor, hold a speed and talk at the same time, and one waits for the other
+  needs: [Arduino or C]
+  robot: none
+  price: free
+  year: 2021
+  hours:
+  url: "https://www.youtube.com/playlist?list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz"
+  checked: 2026-12-25
+  note: Made for an ESP32 with the Arduino tools. Code and solutions are on GitHub, in ShawnHymel/introduction-to-rtos
+
+- id: modern-embedded-programming
+  name: Modern Embedded Systems Programming
+  by: Miro Samek, Quantum Leaps
+  kind: videos
+  stage: [electronics]
+  level: intermediate
+  teaches: What a chip does with each line of C, from registers and interrupts to a small RTOS of your own and state machines
+  when: you want to know firmware from the ground up, and have months for it, not days
+  needs: [basic programming]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://www.state-machine.com/video-course/"
+  checked: 2026-12-25
+  note: 57 lessons. The projects run on two boards only, TI's TM4C123 LaunchPad and ST's NUCLEO-C031C6, with tools for Windows
 
 - id: world-robot-olympiad
   name: World Robot Olympiad
@@ -510,6 +646,39 @@
   url: "https://www.3blue1brown.com/?topic=linear-algebra"
   checked: 2026-12-25
 
+- id: essence-of-calculus
+  name: Essence of calculus
+  by: Grant Sanderson, 3Blue1Brown
+  kind: videos
+  stage: [motion]
+  level: beginner
+  teaches: What a derivative and an integral really are, in twelve films of moving pictures
+  when: you meet the I and the D of a control loop, or want to get from speed to distance
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year: 2017
+  hours:
+  url: "https://www.3blue1brown.com/?topic=calculus"
+  checked: 2026-12-25
+
+- id: khan-academy-math
+  name: Khan Academy, Math
+  by: Khan Academy
+  kind: course
+  stage: [motion, mechanics]
+  level: beginner
+  teaches: School mathematics from fractions over angles to calculus and statistics, with exercises that the page checks
+  when: a sine, an equation or a percentage stops you, or school is long ago
+  needs: []
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://www.khanacademy.org/math"
+  checked: 2026-12-25
+  note: Open without an account. There are sites in other languages, such as Bangla, Hindi and Spanish
+
 - id: controls-engineering-frc
   name: Controls Engineering in the FIRST Robotics Competition
   by: Tyler Veness
@@ -627,6 +796,39 @@
   url: "https://arxiv.org/abs/1709.00084"
   checked: 2026-12-25
 
+- id: ros2lab
+  name: ROS2Lab, Level 1
+  by: Robotics & ROS 2 Lab, India
+  kind: interactive
+  stage: [robot-software]
+  level: intermediate
+  teaches: Nodes, topics, services, parameters and launch files by typing the real commands in the browser, each one checked
+  when: you want to try ROS 2 today, before you install Ubuntu
+  needs: [a little Python]
+  robot: simulated
+  price: free
+  year: 2026
+  hours: 31
+  url: "https://www.ros2lab.com/"
+  checked: 2026-12-25
+  note: New, from November 2026. Only level 1 is free, with an account. The browser imitates ROS 2; the same lessons run on a real one
+
+- id: visualizing-quaternions
+  name: Visualizing quaternions
+  by: Grant Sanderson and Ben Eater
+  kind: interactive
+  stage: [robot-software, arms]
+  level: intermediate
+  teaches: How four numbers describe a turn in space, in films that stop and let you turn the thing yourself
+  when: ROS 2 or an IMU gives you x, y, z and w, and you want to see what they do
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year: 2018
+  hours:
+  url: "https://eater.net/quaternions"
+  checked: 2026-12-25
+
 - id: robocup
   name: RoboCup
   by: RoboCup Federation
@@ -697,6 +899,74 @@
   checked: 2026-12-25
   note: Begin with Getting Started With Isaac Sim. The part with the SO-101 ends on the real arm
 
+- id: opencv-python-tutorials
+  name: OpenCV-Python Tutorials
+  by: The OpenCV project
+  kind: tutorial
+  stage: [seeing]
+  level: intermediate
+  teaches: Open, change and measure pictures in Python, from colours, edges and shapes to motion and a calibrated camera
+  when: you know a little Python, and your program shall see something today
+  needs: [Python]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.opencv.org/5.x/py_tutorials/py_tutorials.html"
+  checked: 2026-12-25
+  note: Take these pages, for version 5, which pip installs. Guides for version 4 use cascades and cv2.ml, which its package 5.1 no longer has
+
+- id: robotics-and-perception
+  name: Introduction to Robotics and Perception
+  by: Frank Dellaert and Seth Hutchinson, Georgia Tech
+  kind: interactive
+  stage: [seeing, driving]
+  level: intermediate
+  teaches: Sensors, doubt, planning and learning with six robots, from a machine that sorts trash to a drone, in notebooks that run
+  when: you want to see how a robot decides although its sensors are never sure
+  needs: [Python, linear algebra, a little probability]
+  robot: simulated
+  price: free
+  year: 2026
+  hours:
+  url: "https://www.roboticsbook.org/"
+  checked: 2026-12-25
+  note: A whole book, which runs in Google Colab with a Google account. Its authors call it preliminary, so expect small mistakes
+
+- id: first-principles-vision
+  name: First Principles of Computer Vision
+  by: Shree Nayar, Columbia University
+  kind: videos
+  stage: [seeing]
+  level: advanced
+  teaches: How a picture comes about and what can be measured in it, from the lens over edges to depth from two eyes, in short films
+  when: you want to know why a calibration, an edge or a depth picture goes wrong
+  needs: [linear algebra, calculus]
+  robot: none
+  price: free
+  year: 2021
+  hours:
+  url: "https://www.youtube.com/@firstprinciplesofcomputerv3258"
+  checked: 2026-12-25
+  note: The course's own site, fpcv.cs.columbia.edu, did not answer on 2026-12-25; the films are on YouTube
+
+- id: cs231n
+  name: Deep Learning for Computer Vision (CS 231n)
+  by: Fei-Fei Li, Ehsan Adeli, Justin Johnson and others, Stanford
+  kind: course
+  stage: [seeing, robot-learning]
+  level: advanced
+  teaches: How networks recognize, find and outline things in pictures, with notes and exercises in Python
+  when: you want to train a network on pictures of your own and understand what it does
+  needs: [Python, linear algebra, calculus]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://cs231n.stanford.edu/"
+  checked: 2026-12-25
+  note: The films of 2026 are only for its students; those of 2025 are on YouTube
+
 # ---- driving ----
 
 - id: articulated-robotics
@@ -747,6 +1017,23 @@
   hours:
   url: "https://www.ipb.uni-bonn.de/msr2-2021/"
   checked: 2026-12-25
+
+- id: seeing-theory
+  name: Seeing Theory
+  by: Daniel Kunin and others, Brown University
+  kind: interactive
+  stage: [driving, robot-learning]
+  level: beginner
+  teaches: Chance, spread, conditional probability and the rule of Bayes, with coins, dice and curves that you move
+  when: a map, a filter or a policy speaks of probability, and you never learned it
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year:
+  hours:
+  url: "https://seeing-theory.brown.edu/"
+  checked: 2026-12-25
+  note: The site says that it is archived; its pages still run. Also in Chinese and Spanish
 
 - id: jderobot-academy
   name: Robotics Academy
@@ -884,6 +1171,40 @@
   url: "https://huggingface.co/learn/deep-rl-course/unit0/introduction"
   checked: 2026-12-25
   note: Its makers now only keep it running; the comparison with others and one unit no longer work
+
+- id: neural-networks-3b1b
+  name: Neural networks
+  by: Grant Sanderson, 3Blue1Brown
+  kind: videos
+  stage: [robot-learning, seeing]
+  level: beginner
+  teaches: What a network is, how it learns from its mistakes, and how a language model works, in ten films of moving pictures
+  when: you want to know what happens inside a policy or a detector before you train one
+  needs: [school mathematics]
+  robot: none
+  price: free
+  year: 2026
+  hours:
+  url: "https://www.3blue1brown.com/?topic=neural-networks"
+  checked: 2026-12-25
+  note: The first four, from 2017, are enough to begin with. The newest is from July 2026
+
+- id: ml-crash-course
+  name: Machine Learning Crash Course
+  by: Google
+  kind: interactive
+  stage: [robot-learning]
+  level: intermediate
+  teaches: Fit a line, sort into classes, judge a model and train a small network, with exercises in the page
+  when: words such as loss, overfitting and recall must be clear before a robot learns
+  needs: [Python, school mathematics]
+  robot: none
+  price: free
+  year: 2025
+  hours:
+  url: "https://developers.google.com/machine-learning/crash-course"
+  checked: 2026-12-25
+  note: Take it in English. The Bangla version is a translation by machine with wrong technical words
 
 - id: cs224r
   name: Deep Reinforcement Learning (CS 224R)

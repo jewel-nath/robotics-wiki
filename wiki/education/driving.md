@@ -33,7 +33,7 @@ Here a robot goes where you point. You need [Robot Software](robot-software.md) 
 - **Then, or instead: [Nav2 documentation](https://docs.nav2.org/jazzy/getting_started/index.html)** by The Nav2 project. Send a simulated TurtleBot to a goal, then maps, forbidden areas, docking and plugins of your own. Take it when you know what a topic is, and your robot shall find its way. *Tutorial; intermediate; free; a simulated robot; from 2026.*
 - **Then, or instead: [Mobile Sensing and Robotics 2](https://www.ipb.uni-bonn.de/msr2-2021/)** by Cyrill Stachniss, University of Bonn. How a robot makes a map and finds itself in it, with short films of five minutes before the long lectures. Take it when the map comes out wrong and you want to know why. *Videos; advanced; free; no robot; from 2021.*
 
-[6 more for this stage](courses/README.md#driving) in the list of courses.
+[8 more for this stage](courses/README.md#driving) in the list of courses.
 <!-- index:end -->
 
 ## Build this

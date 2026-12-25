@@ -297,6 +297,7 @@ stages:  # the path of wiki/education/: `stage` of a course, and the file name o
   motion: {name: Motion, about: "hold the speed of a wheel and the angle of a joint"}
   robot-software: {name: Robot Software with ROS 2, about: "start a robot in ROS 2 and see it in a viewer"}
   simulation: {name: Simulation, about: "test a robot before it is built"}
+  seeing: {name: Seeing, about: "find a thing with a camera and say how far away it is"}
   driving: {name: Driving, about: "send a robot from room to room"}
   arms: {name: Arms, about: "pick a thing up and put it down where you want it"}
   robot-learning: {name: Robots That Learn, about: "teach a robot a task instead of programming it"}

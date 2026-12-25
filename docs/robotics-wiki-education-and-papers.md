@@ -84,6 +84,8 @@ tools/calc/            one small script for each formula                    (new
 
 - **A stage's page has four short parts:** what to know (at most eight points); learn it from (one best pick, at most two others, free ones
   first); build this; and ready when (a test that can be done at home).
+- **Ten stages and five ways since the evening of 2026-12-25:** `seeing` came between simulation and driving, and the engineers have two ways. The reasons are in
+  [section 10](#10-decisions-made-on-the-way).
 - **Four ways through:** a pupil or hobby builder, a programmer, an engineer for mechanics or electronics, and somebody who builds with an AI
   agent. Each says which stages to take and which to skip.
 
@@ -352,6 +354,13 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E8, a tick on the website stays in the visitor's browser** (`localStorage`), without account or server. It took a dozen lines |
 | 2026-12-25 | **E8, a project begins with a table of twelve gates** in its `PROJECT.md`, and its agent goes through one stage at a time. The word `stage` in its header stays as it is, because existing projects use it |
 | 2026-12-25 | **E8, the sentence that a section without a page stays off the website is history:** no section is empty. The rule itself stays in the builder for the next new section |
+| 2026-12-25 | **After E8: 19 more courses, 73 in all.** Compared with four roadmaps of others, and with our own rows: ten courses asked for linear algebra, four for probability and three for calculus, and no course taught the last. Nothing taught cameras, the beginning of neural networks or firmware either. What was looked at and stays out has its reason in `sources/candidates/education.yaml` |
+| 2026-12-25 | **A tenth stage, `seeing`.** Three of the four roadmaps have it as a step of its own. The wiki had the concept, OpenCV, AprilTag and the skill, but nothing said how to learn them. It needs a laptop and a sheet of paper, and stands before driving and arms, which both use a camera |
+| 2026-12-25 | **Its program was run on computed pictures, not with a webcam,** and the page says so. The test also showed that a marker on a black screen is not found without white round it |
+| 2026-12-25 | **Mathematics is a table on the page Education, not a stage.** Nobody should have to learn it before the first motor turns; each kind has the stage that first asks for it and one course |
+| 2026-12-25 | **The way of the engineers became two,** one for electronics and one for mechanics: each knows what the other lacks, and one text with "if your trade is" served neither |
+| 2026-12-25 | **The search finds a course by what it teaches, no longer by what it needs:** "learn probability" led to the courses that ask for it, and not to the one that explains it |
+| 2026-12-25 | **Headings and tables made by script carry no typed number of stages or ways any more,** so the next change needs no search for "nine". The old addresses `#four-ways-through-it` and `#engineer` lead to the new headings |
 
 ## 11. What waits for the owner
 

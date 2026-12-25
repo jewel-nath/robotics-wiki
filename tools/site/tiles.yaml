@@ -43,6 +43,7 @@ stages:
   motion: components/pololu-37d-30-1-encoder
   robot-software: robots/turtlebot3
   simulation: sections/simulation
+  seeing: components/logitech-c920
   driving: robots/makerspet
   arms: robots/so-101
   robot-learning: robots/lekiwi

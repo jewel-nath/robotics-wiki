@@ -1,4 +1,4 @@
-# Four ways through the nine stages of tools/words.yaml. Each stage stands once in every way: under `take`, in the order of the way,
+# The ways through the stages of tools/words.yaml, one for each kind of learner. Each stage stands once in every way: under `take`, in the order of the way,
 # or under `skip` with the reason. `page` is a page of the wiki that belongs to the way. `build` says where to begin in the playbooks, once
 # somebody builds a robot of their own.
 
@@ -10,6 +10,7 @@
     - {stage: computer, how: "just enough Python to change your own program; Linux can wait"}
     - {stage: mechanics, how: "draw the parts that your robot needs; paper tests them before you find a printer"}
     - {stage: motion, how: "make a wheel keep its speed"}
+    - {stage: seeing, how: "print a marker and let the camera of a laptop find it; it costs a sheet of paper"}
     - {stage: arms, how: "build a small arm from printed parts"}
     - {stage: robot-learning, how: "show the arm a task by hand; it needs no formulas, but a graphics card for some hours"}
   skip:
@@ -24,6 +25,7 @@
   take:
     - {stage: simulation, how: "start here: a robot on your screen today, without a purchase"}
     - {stage: robot-software, how: "how the programs of a robot talk to each other"}
+    - {stage: seeing, how: "an evening with a webcam: where is the thing, and how far away?"}
     - {stage: motion, how: "why a motor does not do at once what the program says"}
     - {stage: driving, how: "maps and paths, first in simulation"}
     - {stage: arms, how: "frames and joint angles; here the mathematics begins"}
@@ -34,21 +36,39 @@
     mechanics: take a design that others have tested
   build: "[a robot in simulation only](../../playbooks/README.md#which-stages-you-need) needs at most five of the twelve stages and no money"
 
-- id: engineer
-  name: An engineer for mechanics or electronics
-  about: You can build the machine. What you lack is the software that makes it a robot
+- id: electronics-engineer
+  name: An electronics engineer
+  about: You know circuits and boards. What you lack is the body of a robot, and the software above your firmware
   take:
     - {stage: computer, how: "start here: Linux, Git and Python, because every later stage uses them"}
-    - {stage: electronics, how: "if your trade is mechanics; the next stage needs a motor that turns"}
-    - {stage: mechanics, how: "if your trade is electronics"}
-    - {stage: motion, how: "you know the theory; now write the loop on a microcontroller"}
-    - {stage: robot-software, how: "ROS 2, and a model of your own machine"}
-    - {stage: simulation, how: "load your CAD and find the mistakes before the workshop does"}
+    - {stage: electronics, how: "only its courses on firmware: Espressif's own tools, an RTOS, and what a chip does with each line of C"}
+    - {stage: motion, how: "you know the theory; now write the loop, and keep it on time"}
+    - {stage: mechanics, how: "enough to print a holder, and to know what a gear costs and gives"}
+    - {stage: robot-software, how: "ROS 2, and what it expects from your board"}
+    - {stage: simulation, how: "try the program on a robot that cannot burn"}
+    - {stage: seeing, how: "what a camera wants from you: light, a quiet supply and a bus that keeps up"}
     - {stage: driving, how: "if it shall drive"}
     - {stage: arms, how: "if it shall grasp"}
   skip:
     robot-learning: a machine that repeats one motion does not need it
-  build: "[Requirements](../../playbooks/requirements.md) and [Architecture](../../playbooks/architecture.md) will feel familiar; read the gates of [Firmware](../../playbooks/firmware.md) and [Software](../../playbooks/software.md) with care"
+  build: "[Electronics](../../playbooks/electronics.md) and [Firmware](../../playbooks/firmware.md) are your trade; begin with [Requirements](../../playbooks/requirements.md) all the same, and read the gate of [Mechanics](../../playbooks/mechanics.md) with care"
+
+- id: mechanical-engineer
+  name: A mechanical engineer
+  about: You can design and build the machine. What you lack is current, firmware and the software that makes it a robot
+  take:
+    - {stage: computer, how: "start here: Linux, Git and Python, because every later stage uses them"}
+    - {stage: electronics, how: "from the first LED to a motor that turns; the next stage needs one"}
+    - {stage: motion, how: "you know the theory; now write the loop on a microcontroller"}
+    - {stage: mechanics, how: "only what printing changes: layers, fits and inserts"}
+    - {stage: simulation, how: "load your CAD and find the mistakes before the workshop does"}
+    - {stage: robot-software, how: "ROS 2, and a model of your own machine"}
+    - {stage: seeing, how: "where a camera must sit, and how exactly it can measure"}
+    - {stage: driving, how: "if it shall drive"}
+    - {stage: arms, how: "if it shall grasp"}
+  skip:
+    robot-learning: a machine that repeats one motion does not need it
+  build: "[Requirements](../../playbooks/requirements.md) and [Mechanics](../../playbooks/mechanics.md) will feel familiar; read the gates of [Electronics](../../playbooks/electronics.md), [Firmware](../../playbooks/firmware.md) and [Software](../../playbooks/software.md) with care"
 
 - id: agent
   name: Somebody who builds with an AI agent
@@ -60,6 +80,7 @@
     - {stage: mechanics, how: "let it draw the part, then check it: does it print, does it fit?"}
     - {stage: robot-software, how: "know the names of things, so that you can ask for them"}
     - {stage: motion, how: "see what a good and a bad step of a motor look like"}
+    - {stage: seeing, how: "it writes the program, you hold the marker and the ruler"}
     - {stage: driving, how: "if it shall drive"}
     - {stage: arms, how: "if it shall grasp"}
   skip:

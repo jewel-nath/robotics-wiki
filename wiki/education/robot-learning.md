@@ -18,7 +18,7 @@ the stage [Arms](arms.md).
 
 ## What to know
 
-- **Policy:** a network that gets pictures and joint angles and gives the next motions.
+- **Policy:** a network that gets pictures and joint angles and gives the next motions. [What a network is](courses/README.md#neural-networks-3b1b), in four films.
 - **By showing (imitation):** you steer the arm, the robot records, the policy copies. The usual way for tasks with the hand.
 - **By reward (reinforcement):** the robot tries thousands of times in simulation. The usual way for [walking and balance](../guides/train-a-robot-to-walk-or-balance.md).
 - **Data decide:** what no demonstration shows, the policy cannot do. Move the thing, change the light, show also how to repair a mistake.
@@ -34,7 +34,7 @@ the stage [Arms](arms.md).
 - **Then, or instead: [zero2robot](https://zero2robot.com/)** by The zero2robot contributors. Train a first policy in minutes, then imitation, reward and small VLA models, one readable file each. Take it when you have no robot and want to know how learning works inside. *Interactive; intermediate; free; a simulated robot; from 2026.* Young, from July 2026, and few people use it yet. Runs on a laptop, or in Google Colab with a Google account.
 - **Then, or instead: [Robot Learning: A Tutorial](https://arxiv.org/abs/2510.12403)** by Francesco Capuano and others, with Hugging Face's LeRobot. Why robots learn, then reward, imitation and models for many tasks, with code for LeRobot. Take it when you want the whole picture in one text before you choose a method. *Book; advanced; free; no robot; from 2025.*
 
-[5 more for this stage](courses/README.md#robots-that-learn) in the list of courses.
+[9 more for this stage](courses/README.md#robots-that-learn) in the list of courses.
 <!-- index:end -->
 
 ## Build this

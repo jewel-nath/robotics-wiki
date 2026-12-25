@@ -34,7 +34,7 @@ A robot is a computer with motors. Here you learn to use that computer. You need
 - **Then, or instead: [The Linux command line for beginners](https://ubuntu.com/desktop/docs/en/latest/tutorial/the-linux-command-line-for-beginners/)** by Canonical, the maker of Ubuntu. Open a terminal, move between folders, make, move and search files, and what sudo does. Take it when a robot's guide tells you to type commands and you do not know what they do. *Tutorial; beginner; free; no robot; from 2026.* Needs Ubuntu or another Linux. An older copy on the same site says itself that this one replaces it.
 - **Then, or instead: [Learn Git Branching](https://learngitbranching.js.org/)** by Peter Cottle. Commit, branch, merge and go back in Git, as a tree that changes with each command. Take it when you can use a terminal, and Git still feels like magic. *Interactive; beginner; free; no robot.*
 
-[3 more for this stage](courses/README.md#computer-and-python) in the list of courses.
+[6 more for this stage](courses/README.md#computer-and-python) in the list of courses.
 <!-- index:end -->
 
 ## Build this

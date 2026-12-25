@@ -38,7 +38,7 @@ was read on 2026-12-23.
 | **2. The automatic drawing in your CAD program** | it lays out views, sizes and a parts list | a drawing linked to the model | **Claimed** by the makers [2][4] | you already use Fusion or SolidWorks |
 | **3. An agent in a 2D program** | it reads or changes the open drawing by tool calls | your DWG or DXF | **Claimed** by the makers | many old drawings to check or tidy |
 | **4. A cut file by code** | a script exports the flat outline as DXF | the script and the DXF | **Checked:** two cut files came out the same on two versions of FreeCAD | laser, waterjet, router |
-| **5. A diagram as text** | the agent writes Mermaid, D2, Graphviz or WireViz | text in git, easy to compare | not tested here; GitHub draws Mermaid inside a page | the picture changes with the work |
+| **5. A diagram as text** | the agent writes Mermaid, D2, Graphviz or WireViz | text in git, easy to compare | **Checked:** a cable in WireViz; the others were not tested here. GitHub draws Mermaid inside a page | the picture changes with the work |
 | **6. A diagram in an editor** | it writes a draw.io or Excalidraw file | a file you can move by hand | **Claimed** by the makers | a person will finish it |
 | **7. The way back: reading a drawing** | an AI reads a drawing and answers, or rebuilds the part | the answer or the model | **Checked:** 82 % right with the DXF [10]; 84.66 % of the points when rebuilding parts [7] | you have only the drawing |
 | **8. Plain chat or a picture generator** | you ask for a drawing | a picture | not tested; its sizes come from no model | an idea, never a size |
@@ -109,7 +109,7 @@ and analyses [3]. Many people have published other AutoCAD servers; none was tri
 |---|---|
 | [Mermaid](https://github.com/mermaid-js/mermaid) (MIT) | flow, sequence and state diagrams inside Markdown |
 | [D2](https://github.com/terrastruct/d2) (MPL-2.0) | larger block diagrams from text |
-| [WireViz](https://github.com/wireviz/WireViz) 0.4 (GPL-3.0) | cables and harnesses from a short text file |
+| [WireViz](https://github.com/wireviz/WireViz) 0.4.1 (GPL-3.0) | cables and harnesses from a short text file. Run on 2026-12-25: eight lines gave a CAN cable as picture, web page and parts list. Needs Graphviz's `dot`, which FreeCAD brings along in its `bin` folder. No release since July 2024, but still worked on |
 | [draw.io's server and plugin](../ai-toolbox/README.md#drawio-mcp) | diagrams inside Claude or ChatGPT, or `.drawio` files from Claude Code and Codex. The hosted one needs no account and says it stores nothing [5] |
 | Excalidraw servers | hand-drawn looks. [mcp_excalidraw](../ai-toolbox/README.md#mcp-excalidraw), by a volunteer, is kept up (2026-12-24). [Excalidraw's own](https://github.com/excalidraw/excalidraw-mcp) has no licence file and no change since March 2026. Not compared here |
 

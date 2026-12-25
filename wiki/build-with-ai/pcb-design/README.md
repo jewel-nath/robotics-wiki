@@ -16,7 +16,7 @@ last_verified: 2026-12-23
 
 For anyone who wants AI to help with a schematic and a circuit board: a motor driver, a sensor board, a robot's controller. This page
 compares the ways. How to do it, up to the order, is in [the steps](steps.md), and what was really built is in [the tests](tests.md).
-Everything was read on 2026-12-23. Nothing was installed or run for it.
+Everything was read on 2026-12-23. Nothing was installed or run for it, but SKiDL on 2026-12-25.
 
 ## Short answer
 
@@ -92,7 +92,7 @@ It works by tool calls or by scripts: [which is better](steps.md#tool-calls-or-s
 | Tool | You write | State |
 |---|---|---|
 | [tscircuit](https://github.com/tscircuit/tscircuit) (MIT) | TypeScript with React | active. Runs in a browser; gives the schematic, the board, a 3D view and factory files |
-| [SKiDL](https://github.com/devbisme/skidl) 3.1.0 (MIT) | Python | active. Gives a netlist and an editable KiCad schematic; the layout is done elsewhere |
+| [SKiDL](https://github.com/devbisme/skidl) 3.1.0 (MIT) | Python | active. Gives a netlist and an editable KiCad schematic; the layout is done elsewhere. Run here with three parts: KiCad 10.0.8 opened the schematic and read back the same nets. Name the pins that bring in power yourself, or ERC says that nothing drives them |
 | [atopile](https://github.com/atopile/atopile) 0.12 (MIT) | its own language | chooses parts from equations; layout in KiCad. No public commit since 2026-03-11 |
 | [circuit-synth](https://github.com/circuit-synth/circuit-synth) 0.12 (MIT) | Python | KiCad projects. No public commit since 2026-03-08 |
 | [PCBL](../ai-toolbox/README.md#pcbl) | its own language | days old. Its checker has machine-checked proofs and refuses a bad layout. No antenna area, two layers, rectangular boards, and none made yet [14] |

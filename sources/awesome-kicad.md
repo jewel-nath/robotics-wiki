@@ -5,7 +5,7 @@ registry: awesome-kicad
 url: https://github.com/joanbono/awesome-kicad
 commit: "57a3635"
 read_on: 2026-11-26
-counts: {entries: 87, pages: 3, waiting: 8, index_only: 46, deferred: 0, rejected: 30}
+counts: {entries: 87, pages: 11, waiting: 0, index_only: 46, deferred: 0, rejected: 30}
 ---
 
 # Awesome Kicad: what it gives the wiki
@@ -16,7 +16,8 @@ libraries, tutorials and project lists. The list is also published as a third-pa
 repository. It grew fast in 2026, mostly through entries added by their own authors, and nine of
 them are AI or agent tools. It gives the PCB batch seven helper pages (KiKit, KiBot,
 Interactive HTML BOM, kicad-jlcpcb-tools, SKiDL, kicad-python, KiCad StepUp) and the official
-libraries for the KiCad page. It names no general KiCad MCP server.
+libraries for the KiCad page. It names no general KiCad MCP server. On 2026-12-25 the helpers were run
+on KiCad 10.0.8 and became lines on pages that stand, not pages: nobody opens one of them without KiCad.
 
 ## How it was read
 
@@ -81,19 +82,19 @@ libraries for the KiCad page. It names no general KiCad MCP server.
 | Official KiCad Symbols | [KiCad](../wiki/software/design/kicad.md) | A |
 | Official KiCad Footprints | [KiCad](../wiki/software/design/kicad.md) | A |
 | Official KiCad 3D Models | [KiCad](../wiki/software/design/kicad.md) | A |
+| kicad-python | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run on KiCad 10.0.8 | line |
+| KiKit | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run; a panel and factory files | line |
+| Kicad JLCPCB Tools | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: its own tests run, its window not opened | line |
+| KiBot | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run on Windows, not in Docker | line |
+| SKiDL | [Make a circuit board with AI](../wiki/build-with-ai/pcb-design/README.md#2-for-the-board-as-code), a line: it stood there already; now run | line |
+| InteractiveHtmlBom | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run | line |
+| KiCadStepUp | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run in FreeCAD 26.3, from KiCad to FreeCAD only | line |
+| KiCad Footprint Generator | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run; 352 footprints, the same as those that KiCad ships | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| kicad-python | `software/kicad-python` | B | pcb | Official Python client for KiCad's IPC API (KiCad 9+); the supported way for a script or an agent to drive a running KiCad, as the SWIG bindings go in KiCad 11 |
-| KiKit | `software/design/kikit` | B | pcb | Panelises boards and exports fab files from presets, by CLI, library or plugin; the most-starred KiCad automation tool here |
-| Kicad JLCPCB Tools | `software/design/kicad-jlcpcb-tools` | B | pcb | Assigns LCSC parts and writes JLCPCB's Gerber, BOM and placement files; JLCPCB is the fab several Atlas robots name |
-| KiBot | `software/design/kibot` | B | pcb | Makes every fab and documentation output from one YAML file, in CI or a Makefile; the scriptable output route |
-| SKiDL | `software/skidl` | B | pcb | Circuits written in Python, output as KiCad netlists and schematics; the code-first design route an agent can write |
-| InteractiveHtmlBom | `software/design/interactive-html-bom` | B | pcb | Interactive BOM that highlights each part on the board; the standard aid for hand assembly |
-| KiCadStepUp | `software/design/kicad-stepup` | B | pcb | FreeCAD workbench that moves boards, outlines and 3D models between KiCad and FreeCAD; the bridge between two first-class tools |
-| KiCad Footprint Generator | `software/design/kicad` | A | pcb | Now `kicad-library-tools` (GPL-3.0): the official scripts that generate footprints, symbols and 3D models; the scripted way to make custom parts |
 
 ## Index only
 

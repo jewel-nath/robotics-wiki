@@ -97,7 +97,7 @@ at all: [Make or buy a controller board](../../guides/make-or-buy-a-controller-b
 |---|---|---|
 | How | the agent moves one part and reads the board back | the agent writes a program that builds the whole board |
 | Better | you can watch, undo and go on by hand | every step can be repeated, and a program can check it; the measured board was made so [2] |
-| Worse | a call can report success and leave the board wrong [5][9] | hard for a person to take over: a KiCad user called that board's schematics "basically unreadable" [3]. KiCad 11 drops the old Python interface ([note](../../../sources/awesome-kicad.md)) |
+| Worse | a call can report success and leave the board wrong [5][9] | hard for a person to take over: a KiCad user called that board's schematics "basically unreadable" [3]. KiCad 11 drops the old Python interface ([what takes its place](../../software/design/kicad.md#helpers-for-one-job)) |
 
 ## Sources
 

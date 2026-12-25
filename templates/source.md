@@ -19,6 +19,8 @@ counts: {entries: , pages: , waiting: , index_only: , deferred: , rejected: }
 
 ## Pages made
 
+<!-- Tier: A or B for a page, or `line` for an entry that became a line or a row on a page that stands. -->
+
 | Entry | Page | Tier |
 |---|---|---|
 

@@ -5,7 +5,7 @@ registry: freecad-addons-index
 url: https://github.com/FreeCAD/Addons
 commit: "467ab72"
 read_on: 2026-11-26
-counts: {entries: 182, pages: 0, waiting: 5, index_only: 88, deferred: 0, rejected: 89}
+counts: {entries: 182, pages: 1, waiting: 4, index_only: 88, deferred: 0, rejected: 89}
 ---
 
 # FreeCAD Addon Index: what it gives the wiki
@@ -69,6 +69,7 @@ domains (architecture, roads, ships, rockets, guitars, furniture).
 
 | Entry | Page | Tier |
 |---|---|---|
+| kicadStepUpMod | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run in FreeCAD 26.3; the FreeCAD page names it too | line |
 
 ## Waiting for a page
 
@@ -77,7 +78,6 @@ domains (architecture, roads, ships, rockets, guitars, furniture).
 | Assembly2MuJoCo | software/design/assembly2mujoco | B | cad-to-sim | Exports a FreeCAD 1.x assembly to MJCF with meshes: the FreeCAD route to MuJoCo the plan asks for |
 | fasteners | software/design/freecad-fasteners | B | cad | Standard screws, nuts, washers and threaded rods as parametric parts, in almost every robot assembly |
 | freecad.gears | software/design/freecad-gears | B | cad | Involute, cycloid, bevel, worm, planetary and timing-belt gears for drives and reducers |
-| kicadStepUpMod | software/design/kicad-stepup | B | pcb | Moves boards, footprints and outlines between KiCad and FreeCAD, to fit electronics into a robot |
 | sheetmetal | software/design/freecad-sheetmetal | B | cad | Bent-sheet brackets and chassis that unfold to flat patterns for laser cutting |
 
 ## Index only

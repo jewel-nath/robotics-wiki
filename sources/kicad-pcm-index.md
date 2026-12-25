@@ -5,7 +5,7 @@ registry: kicad-pcm-index
 url: https://gitlab.com/kicad/addons/metadata
 commit: "00a8f3c"
 read_on: 2026-11-26
-counts: {entries: 133, pages: 0, waiting: 3, index_only: 98, deferred: 0, rejected: 32}
+counts: {entries: 133, pages: 2, waiting: 0, index_only: 98, deferred: 0, rejected: 33}
 ---
 
 # KiCad PCM index: what it gives the wiki
@@ -16,7 +16,7 @@ download. It is what a builder can install from inside KiCad without adding a th
 repository, so it shows which helpers are packaged and current. It gives the PCB batch two pages,
 KiKit and Interactive HTML BOM, both shared with [awesome-kicad](awesome-kicad.md). Most of the
 rest are small single-task PCB plugins, fab-house plugins and part libraries, which are index
-rows. It holds no MCP server.
+rows. It holds no MCP server. On 2026-12-25 both helpers became lines on the KiCad page.
 
 ## How it was read
 
@@ -57,14 +57,13 @@ rows. It holds no MCP server.
 
 | Entry | Page | Tier |
 |---|---|---|
+| KiKit | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run as 1.8.1 from PyPI, not from this index | line |
+| Interactive Html Bom | [KiCad](../wiki/software/design/kicad.md#helpers-for-one-job), a line: run as 2.13.0 | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| KiKit | `software/design/kikit` | B | pcb | Panelisation and fab outputs by CLI, library or plugin; the index holds 1.6.0 while upstream is at v1.8.1 |
-| KiKit Library | `software/design/kikit` | B | pcb | KiKit's symbols and footprints for panel annotations, installed beside KiKit |
-| Interactive Html Bom | `software/design/interactive-html-bom` | B | pcb | Interactive BOM that highlights each part on the board; the standard aid for hand assembly; 2.12.0 for KiCad 6 to 10 |
 
 ## Index only
 
@@ -210,3 +209,4 @@ rows. It holds no MCP server.
 | KiMesh (plugin) | Off-topic (tamper-detection meshes); inactive since 2023 | 2026-11-26 |
 | Transform It | Small (25 stars) and inactive since 2024 | 2026-11-26 |
 | [Delisted] Length Matching | Delisted: no version and no homepage left | 2026-11-26 |
+| KiKit Library | Only needed to draw KiKit's marks by hand on a board; `kikit panelize` made our panel without it. The line on KiKit covers it | 2026-12-25 |

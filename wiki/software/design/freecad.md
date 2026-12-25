@@ -42,6 +42,14 @@ Installers for Windows, macOS and Linux are on its [release page](https://github
 | a file for the printer or the laser | STL, DXF |
 | a URDF for ROS 2 | not by itself: the add-on [RobotCAD](robotcad.md) |
 
+## Add-ons for a robot
+
+Install them from the Addon Manager in the Tools menu.
+
+| Add-on | For | What came out here, on 26.3 |
+|---|---|---|
+| [KiCad StepUp](https://github.com/easyw/kicadStepUpMod) 11.9.6 (AGPL-3.0) | a circuit board with its parts, to build the case around it | a KiCad 10 board of 16.5 × 40 mm came in at its true size, with its parts, and went out as STEP ([KiCad](kicad.md#helpers-for-one-job)). It opens several message windows, so a script must close them |
+
 ## How an agent works with it
 
 **Tried here, on 1.1.4 and 26.3.** The best way is a script run without a window: the same script gives the same part next year.

@@ -55,8 +55,9 @@ folder taken out of the installed copy, because the answers stand here. All four
   the one line on Data Scaling Laws not how many rooms: 32.
 - What 40 ohm on a CAN bus means stood in the list of faults and in a skill, but not on the pages about CAN.
 - One session started a calculator with `uv`, which its sandbox refused, and then guessed the wire. `AGENTS.md` says that plain Python is enough.
-- After the fixes Luna did not name the SO-101 as the arm to build, nor how a program gets the distance from a picture. The overview of the courses says both now. Asked again,
-  it got the picture twice out of twice and the arm three times out of five: twice it said that the wiki does not say it, and named no page.
+- After the fixes Luna did not say how a program gets the distance from a picture; the overview of the stages says it now, and asked again it got that twice out of
+  twice. Nor did it name the SO-101 as the arm to build, though the overview does. Asked again, it got the arm three times out of five: twice it said that the
+  wiki does not say it, and named no page.
 
 Not mended, because the answer stands plainly on its page and the other runs found it: which wheel motors for 35 kg, which world model runs on
 8 GB, and how a stop button holds its relay.

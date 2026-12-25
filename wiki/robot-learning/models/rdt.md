@@ -73,7 +73,7 @@ not fit a 24 GB card. No Jetson figures.
 
 ## Alternatives
 
-[GR00T](gr00t.md), [pi0](pi0.md), [OpenVLA](openvla.md), [Octo](octo.md), [ACT](../policies/act.md).
+[X-VLA](x-vla.md), [GR00T](gr00t.md), [pi0](pi0.md), [OpenVLA](openvla.md), [Octo](octo.md), [ACT](../policies/act.md).
 
 ## Sources
 

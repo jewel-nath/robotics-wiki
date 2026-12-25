@@ -29,7 +29,7 @@ MuJoCo task, your simulator, or a real robot wrapped as an `Env` [1]. MIT [1]. *
 - **Use it** with one to a few dozen CPU environments, a custom or real-robot `Env`, or for
   sample-efficient off-policy learning: SAC, TD3, and TQC or CrossQ from SB3-Contrib are the docs'
   picks for continuous control in one process [1].
-- **Use RSL-RL or rl_games** with thousands of GPU environments ([Isaac Lab](isaac-lab.md)). Isaac
+- **Use [RSL-RL](rsl-rl.md) or rl_games** with thousands of GPU environments ([Isaac Lab](isaac-lab.md)). Isaac
   Lab's docs default to RSL-RL (BSD-3-Clause, 6.0.0 on 2026-11-20) and find SB3 best for smaller
   experiments [4][5]; its SB3 wrapper copies GPU tensors to NumPy every step and builds per-env
   infos in a Python loop [6]. On [ManiSkill](maniskill.md)'s GPU backend, use its own baselines.
@@ -72,7 +72,7 @@ Zoo adds Optuna tuning, plots and videos; the `imitation` library adds BC, DAgge
 
 ## Alternatives
 
-RSL-RL, rl_games, skrl, CleanRL, TorchRL, SBX (SB3 in JAX); see [Isaac Lab](isaac-lab.md).
+[RSL-RL](rsl-rl.md), rl_games, [skrl](skrl.md), CleanRL, TorchRL, SBX (SB3 in JAX); see [Isaac Lab](isaac-lab.md).
 
 ## Sources
 

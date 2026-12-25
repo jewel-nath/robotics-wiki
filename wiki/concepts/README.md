@@ -6,6 +6,7 @@ How things work, explained for builders: the idea, the formula, an example with 
 | Concept | Area | Summary | Calculator |
 |---|---|---|---|
 | [Size a drive motor](size-a-drive-motor.md) | control | How much torque, speed and power the wheels of a robot need, from its mass, its wheels, the steepest ramp and how fast it starts; with a calculator. | [drive_motor](../../tools/calc/drive_motor.py) |
+| [World model](world-model.md) | learning | A network that foresees what a motion will do. What it is good for today - fewer real tries, planning to a goal picture, dropping bad policies early - and which ones you can run on a card with 8 GB, 24 GB or only in a data centre. | — |
 <!-- index:end -->
 
 ## How this list is kept

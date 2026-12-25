@@ -11,6 +11,8 @@ last_verified: 2026-12-25
 
 # World Models
 
+What the word means, and which one runs on which card: [World model](../concepts/world-model.md).
+
 A world model foresees what a motion will do, so that the robot can practise or plan inside it. It pays when real tries are costly and no
 good simulator exists. When you have a good simulator, train there first: the papers themselves say so.
 
@@ -28,25 +30,25 @@ good simulator exists. When you have a good simulator, train there first: the pa
 
 **Learn a small model that predicts only what the task needs, not the picture, and let it try short motions ahead at each step.** Use it when you train a control task in simulation and want one setting to try first. **Care:** Simulation only, 104 tasks. It wants a reward for each step. One model for 80 tasks took 4 to 33 days on an RTX 3090.
 
-Read first. *TD-MPC2: Scalable, Robust World Models for Continuous Control*, Nicklas Hansen and others, UC San Diego, 2023. [Paper](https://arxiv.org/abs/2310.16828), [code](https://github.com/nicklashansen/tdmpc2) (MIT), weights: MIT. Shown only in simulation. Checked on 2026-12-25.
+Read first. *TD-MPC2: Scalable, Robust World Models for Continuous Control*, Nicklas Hansen and others, UC San Diego, 2023. [Paper](https://arxiv.org/abs/2310.16828), [code](https://github.com/nicklashansen/tdmpc2) (MIT), weights: MIT. Shown only in simulation. In this wiki: [TD-MPC2](../robot-learning/policies/td-mpc2.md). Checked on 2026-12-25.
 
 ### DayDreamer
 
 **Let the robot practise in the real world, learn a model of what happens, and train the policy inside that model while the robot goes on.** Use it when you have a sturdy robot, no simulator of the task, and some hours. **Care:** An A1 dog walked after 1 hour, in a single run; two arms needed 8 to 10 hours. The code has no licence, and hours of trying wear a robot.
 
-Read first. *DayDreamer: World Models for Physical Robot Learning*, Philipp Wu and others, UC Berkeley, 2022. [Paper](https://arxiv.org/abs/2206.14176), [code](https://github.com/danijar/daydreamer) (no licence, so ask before you use it). Shown on a real robot. In this wiki: [Unitree A1, Aliengo and Laikago](../robots/unitree-a1.md), [UFACTORY xArm and Lite 6](../robots/ufactory-xarm.md), [Universal Robots UR3, UR5, UR10 and e-Series](../robots/universal-robots.md). Checked on 2026-12-25.
+Read first. *DayDreamer: World Models for Physical Robot Learning*, Philipp Wu and others, UC Berkeley, 2022. [Paper](https://arxiv.org/abs/2206.14176), [code](https://github.com/danijar/daydreamer) (no licence, so ask before you use it). Shown on a real robot. In this wiki: [Unitree A1, Aliengo and Laikago](../robots/unitree-a1.md), [UFACTORY xArm and Lite 6](../robots/ufactory-xarm.md), [Universal Robots UR3, UR5, UR10 and e-Series](../robots/universal-robots.md), [TD-MPC2](../robot-learning/policies/td-mpc2.md). Checked on 2026-12-25.
 
 ### V-JEPA 2
 
 **Learn from ordinary video first, then add 62 hours of robot video, and let the arm search for the motion that leads to a goal picture.** Use it when an arm of a common kind must move simple things in a new place, without training there. **Care:** Each move takes 16 s to plan on an RTX 4090. Picking and placing worked in 65 to 80 % of 20 tries, with pictures of steps on the way.
 
-Read first. *V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning*, Mahmoud Assran and others, Meta, 2025. [Paper](https://arxiv.org/abs/2506.09985), [code](https://github.com/facebookresearch/vjepa2) (MIT, with parts under Apache-2.0). Shown on a real robot. In this wiki: [Franka Emika Panda and Franka Research 3](../robots/franka-panda.md), [DROID](../robot-learning/datasets/droid.md). Checked on 2026-12-25.
+Read first. *V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning*, Mahmoud Assran and others, Meta, 2025. [Paper](https://arxiv.org/abs/2506.09985), [code](https://github.com/facebookresearch/vjepa2) (MIT, with parts under Apache-2.0). Shown on a real robot. In this wiki: [Franka Emika Panda and Franka Research 3](../robots/franka-panda.md), [DROID](../robot-learning/datasets/droid.md), [V-JEPA 2](../robot-learning/models/v-jepa-2.md). Checked on 2026-12-25.
 
 ### Robotic World Model
 
 **Train the model on its own predictions many steps ahead, not on the next step alone, so that it stays right long enough to train a policy in it.** Use it when you want to replace a slow or wrong simulator by a learned one. **Care:** Its data came from a simulator too. With a good simulator the usual way is as good and takes 10 minutes, not 55.
 
-*Robotic World Model: A Neural Network Simulator for Robust Policy Optimization in Robotics*, Chenhao Li and others, ETH Zurich, 2025. [Paper](https://arxiv.org/abs/2501.10100), [code](https://github.com/leggedrobotics/robotic_world_model) (BSD-3-Clause). Shown in simulation and on a real robot. In this wiki: [ANYmal B, C, D and X](../robots/anymal.md), [Unitree G1](../robots/unitree-g1.md). Checked on 2026-12-25.
+*Robotic World Model: A Neural Network Simulator for Robust Policy Optimization in Robotics*, Chenhao Li and others, ETH Zurich, 2025. [Paper](https://arxiv.org/abs/2501.10100), [code](https://github.com/leggedrobotics/robotic_world_model) (BSD-3-Clause). Shown in simulation and on a real robot. In this wiki: [ANYmal B, C, D and X](../robots/anymal.md), [Unitree G1](../robots/unitree-g1.md), [Isaac Lab](../robot-learning/frameworks/isaac-lab.md). Checked on 2026-12-25.
 
 ### Ctrl-World
 
@@ -58,7 +60,7 @@ Read first. *V-JEPA 2: Self-Supervised Video Models Enable Understanding, Predic
 
 **Do not learn to see: take the features of a ready vision model, learn only how motion changes them, and plan towards a picture of the goal.** Use it when you have recordings of random motion and no reward, and the goal can be shown as a picture. **Care:** Simulation only, on small tasks such as pushing a T or a rope. The recordings must cover what the robot will meet.
 
-*DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning*, Gaoyue Zhou and others, New York University and Meta, 2024. [Paper](https://arxiv.org/abs/2411.04983), [code](https://github.com/gaoyuezhou/dino_wm) (MIT). Shown only in simulation. Checked on 2026-12-25.
+*DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning*, Gaoyue Zhou and others, New York University and Meta, 2024. [Paper](https://arxiv.org/abs/2411.04983), [code](https://github.com/gaoyuezhou/dino_wm) (MIT). Shown only in simulation. In this wiki: [V-JEPA 2](../robot-learning/models/v-jepa-2.md). Checked on 2026-12-25.
 <!-- index:end -->
 
 ## Where they agree, and where not

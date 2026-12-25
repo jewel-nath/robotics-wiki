@@ -26,7 +26,7 @@ cameras, the state and an instruction it outputs 50-step action chunks; builders
 `smolvla_base` on about 50 demonstrations from an arm such as the [SO-101](../../robots/so-101.md)
 [1]. HF reports pretraining on 487 community datasets (about 10M frames, mostly SO-100) [4]; the
 released `community_dataset_v1` (128 datasets) is Apache-2.0 behind a Hub login [5]. **Code and
-weights: Apache-2.0** [1][2]. Maintained: LeRobot 0.7.0 on 2026-11-05, last commit 2026-11-24 [1].
+weights: Apache-2.0** [1][2]. Maintained: LeRobot 0.7.1 on 2026-12-10, last commit 2026-12-24 [7].
 
 ## When to use it
 
@@ -73,7 +73,7 @@ Linux PyTorch wheels are CUDA 13 builds (NVIDIA driver 580.65+); Apple Silicon n
 
 ## Alternatives
 
-[π0](pi0.md), [GR00T](gr00t.md), [OpenVLA](openvla.md), [Octo](octo.md), [ACT](../policies/act.md).
+[π0](pi0.md), [GR00T](gr00t.md), [X-VLA](x-vla.md), [OpenVLA](openvla.md), [Octo](octo.md), [ACT](../policies/act.md).
 
 <!-- papers:start -->
 ## Papers
@@ -90,3 +90,4 @@ Linux PyTorch wheels are CUDA 13 builds (NVIDIA driver 580.65+); Apple Silicon n
 4. [Hugging Face blog: SmolVLA, efficient VLA trained on LeRobot community data (2025-06-03)](https://huggingface.co/blog/smolvla), accessed 2026-11-25
 5. [Hugging Face dataset card: HuggingFaceVLA/community_dataset_v1](https://huggingface.co/datasets/HuggingFaceVLA/community_dataset_v1), accessed 2026-11-25
 6. [LeRobot docs: Remote Inference, with the policy support table in src/lerobot/remote_inference/README.md](https://github.com/huggingface/lerobot/blob/main/docs/source/remote_inference.mdx), accessed 2026-11-25
+7. [LeRobot repository: releases and history](https://github.com/huggingface/lerobot/releases), accessed 2026-12-25

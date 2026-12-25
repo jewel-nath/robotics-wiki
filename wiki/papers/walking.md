@@ -16,8 +16,8 @@ much of the real robot they put into the simulator.
 
 ## Try this first
 
-- **Your first walking robot:** train in the way of Learning to Walk in Minutes. Its code is for the older Isaac Gym; [Isaac Lab](../robot-learning/frameworks/isaac-lab.md)
-  is the place to begin today.
+- **Your first walking robot:** train in the way of Learning to Walk in Minutes. Its code is for the older Isaac Gym; the guide
+  [Train a robot to walk or balance](../guides/train-a-robot-to-walk-or-balance.md) says where to begin today.
 - **The robot is your own design:** read Newly built humanoid first. Most of its advice is about wires, delay and the IMU, not about learning.
 - **The motors get too hot or too loaded:** make the limit end the run (CaT) before you tune a tenth penalty.
 - **It should move like a person:** clean the recording with GMR, then track it with BeyondMimic.
@@ -29,7 +29,7 @@ much of the real robot they put into the simulator.
 
 **Train on thousands of simulated robots at once, with short runs of each, and give a robot harder ground as soon as it copes.** Use it when you train a first walking policy and want to try many settings in a day. **Care:** Its 20 minutes for rough ground are from a strong graphics card, an RTX A6000. The aim was speed, not the most robust walk.
 
-Read first. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning*, Nikita Rudin and others, ETH Zurich and NVIDIA, 2021. [Paper](https://arxiv.org/abs/2109.11978), [code](https://github.com/leggedrobotics/legged_gym) (BSD-3-Clause), [site](https://leggedrobotics.github.io/legged_gym). Shown in simulation and on a real robot. In this wiki: [ANYmal B, C, D and X](../robots/anymal.md). Checked on 2026-12-25.
+Read first. *Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning*, Nikita Rudin and others, ETH Zurich and NVIDIA, 2021. [Paper](https://arxiv.org/abs/2109.11978), [code](https://github.com/leggedrobotics/legged_gym) (BSD-3-Clause), [site](https://leggedrobotics.github.io/legged_gym). Shown in simulation and on a real robot. In this wiki: [ANYmal B, C, D and X](../robots/anymal.md), [RSL-RL](../robot-learning/frameworks/rsl-rl.md). Checked on 2026-12-25.
 
 ### Newly built humanoid
 
@@ -45,15 +45,15 @@ Read first. *CaT: Constraints as Terminations for Legged Locomotion Reinforcemen
 
 ### BeyondMimic
 
-**Follow recorded human motion with one small set of rewards, and get motor inertia and delay right before you randomise anything.** Use it when a humanoid should dance, run or jump like a person. **Care:** An added delay of 10 ms made it fail in two of three tries. Its code repository is archived.
+**Follow recorded human motion with one small set of rewards, and get motor inertia and delay right before you randomise anything.** Use it when a humanoid should dance, run or jump like a person. **Care:** An added delay of 10 ms made it fail in two of three tries. Its own code is retired; mjlab carries it on.
 
-*BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion*, Qiayuan Liao and others, UC Berkeley, 2025. [Paper](https://arxiv.org/abs/2508.08241), [code](https://github.com/HybridRobotics/whole_body_tracking) (MIT), [site](https://beyondmimic.github.io). Shown in simulation and on a real robot. In this wiki: [Unitree G1](../robots/unitree-g1.md). Checked on 2026-12-25.
+*BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion*, Qiayuan Liao and others, UC Berkeley, 2025. [Paper](https://arxiv.org/abs/2508.08241), [code](https://github.com/HybridRobotics/whole_body_tracking) (MIT), [site](https://beyondmimic.github.io). Shown in simulation and on a real robot. In this wiki: [Unitree G1](../robots/unitree-g1.md), [mjlab](../robot-learning/frameworks/mjlab.md). Checked on 2026-12-25.
 
 ### GMR
 
 **Clean the recorded motion before you train: no foot under the floor, no body part inside another, no sudden jumps.** Use it when a policy fails on one motion again and again, while others work. **Care:** Compared in two simulators for one robot, the Unitree G1. Many easy motions worked with every tool.
 
-*Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking*, João Pedro Araújo and others, Stanford, 2025. [Paper](https://arxiv.org/abs/2510.02252), [code](https://github.com/YanjieZe/GMR) (MIT), [site](https://jaraujo98.github.io/retargeting_matters). Shown only in simulation. In this wiki: [Unitree G1](../robots/unitree-g1.md). Checked on 2026-12-25.
+*Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking*, João Pedro Araújo and others, Stanford, 2025. [Paper](https://arxiv.org/abs/2510.02252), [code](https://github.com/YanjieZe/GMR) (MIT), [site](https://jaraujo98.github.io/retargeting_matters). Shown only in simulation. In this wiki: [Unitree G1](../robots/unitree-g1.md), [mjlab](../robot-learning/frameworks/mjlab.md). Checked on 2026-12-25.
 
 ### Robot soccer
 

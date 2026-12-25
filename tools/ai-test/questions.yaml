@@ -142,3 +142,13 @@
   question: Somebody wants to replace Nav2 by one large driving model in a building that we have mapped. What did a direct comparison find, and was it on real robots?
   must: ['77|76\.7', 'simulat']
   pages: [wiki/papers/navigation.md]
+
+- id: world-model-at-home
+  question: I have one graphics card with 8 GB and want to try a world model for robots. Which one can I train on it, and may I use it in a product?
+  must: ['TD-MPC2', 'MIT']
+  pages: [wiki/concepts/world-model.md, wiki/robot-learning/policies/td-mpc2.md]
+
+- id: playground-walking
+  question: I installed the newest MuJoCo Playground with pip and the old tutorial for training a walking robot fails. Why, and what should I use for a new walking robot?
+  must: ['0\.2\.0|rss2025', 'mjlab']
+  pages: [wiki/robot-learning/frameworks/mujoco-playground.md, wiki/guides/train-a-robot-to-walk-or-balance.md]

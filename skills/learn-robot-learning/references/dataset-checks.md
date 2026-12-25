@@ -27,6 +27,9 @@ Look at the first, a middle and the last episode, plus any the script below flag
 - The gripper closes on the object and opens at the end; no episode ends before success.
 - Nothing in view that should not be published (people, screens) if the dataset goes to the Hub.
 
+A program that does part of this for LeRobot, MCAP and HDF5 files is [Kalanos](https://github.com/KalanosAI/kalanos) (Apache-2.0, 0.11.2 of 2026-12-24, not tried here):
+`kalanos grade ./my_dataset --profile vision-imitation-v1 --tier full --report audit.html` names frozen cameras, dead joints and jumps of the clock.
+
 ## 2. Run the check script
 
 ```python

@@ -318,6 +318,13 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E4, Policies and World Models have a table of the computer each method needs,** Navigation one that sets the classic stack against the learned ones, and Language and Safety a part on what must never be left to a language model |
 | 2026-12-25 | **E4, the page Papers is half as long on a phone.** With 13 topics it was 15,700 px. The topics are now rows with a small picture there, and "Begin with these" shows only idea and use, in two columns on a desktop; the rest is one tap away |
 | 2026-12-25 | **E4, the search leaves out "not" and "that" too.** With more papers, a page that held these words came before the right one |
+| 2026-12-25 | **E5, 15 pages and not 20,** besides the two guides: four frameworks, Newton, six models, TD-MPC2, two tests and one concept. Of the 48 candidates of this step 14 became a page, the others a line somewhere or a refusal with its reason. The eight tools for robot models wait for E7 |
+| 2026-12-25 | **E5, world models stand where their weights are:** Cosmos, V-JEPA 2 and DreamZero under `models/`, and TD-MPC2, which you train yourself, under `policies/`. No folder of their own: a reader who looks for a model that he may sell or can run should find all in one table |
+| 2026-12-25 | **E5, what a world model is has a page in Concepts** without a calculator. The topic of the papers compares ideas; this page says which kind does what and which one runs on which card |
+| 2026-12-25 | **E5, Newton is under Simulation in Software,** because it is an engine without tasks or learner. MuJoCo Warp is a part of that page and has none of its own: a builder meets it through mjlab, Playground or Newton |
+| 2026-12-25 | **E5, mjlab comes first in the guide on walking,** not Isaac Lab: it is smaller, takes plain MuJoCo files, and two cheap open robots have their tasks on it. MuJoCo Playground was rewritten in November 2026 and has lost its walking tasks to an older folder, which most texts on the web do not know |
+| 2026-12-25 | **E5, the way in is a simulated two-wheeled robot,** Upkie: its ready policy runs without a graphics card and costs nothing. The real one is too dear for a first robot, so the guide names Open Duck Mini and Microban to build |
+| 2026-12-25 | **E5, of an old page only what was read again got the new date.** Isaac Lab, LeRobot, SmolVLA, π0, GR00T and MuJoCo got new versions and what changed with them; `last_verified` stays in November, because the rest was not read again |
 
 ## 11. What waits for the owner
 

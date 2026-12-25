@@ -70,7 +70,7 @@ uv brings the CUDA libraries; system CUDA can conflict. Docker must be rootless 
 Container Toolkit; snap Docker and Docker Desktop cannot reach the GPU. Checkpoints come from
 `gs://openpi-assets` into `~/.cache/openpi` [1].
 
-**LeRobot port:** `pip install 'lerobot[pi]'` (LeRobot 0.7.0, Python 3.12+); accept the
+**LeRobot port:** `pip install 'lerobot[pi]'` (LeRobot 0.7.1, Python 3.12+); accept the
 PaliGemma licence on the Hub and `hf auth login` [9][8]. Checkpoints: `lerobot/pi0_base`,
 `lerobot/pi05_base`, `lerobot/pi0_libero`, `lerobot/pi05_libero_base`. Its π0.5 LIBERO fine-tune
 is sized for one 80 GB GPU; `train_expert_only=true` freezes the VLM to save memory (no figure) [9].
@@ -129,6 +129,7 @@ inference server lists π0 and π0.5 as candidates with no hardware acceptance y
 - **Silent convention errors.** An inverted gripper, joints in degrees, a camera in the wrong slot
   or another control rate move the arm wrongly with no error; the ALOHA example remaps joints and
   gripper (`adapt_to_pi`) [1]. Replay a recorded episode through your transforms first.
+- **Loss curves moved in LeRobot 0.7.1.** π0 and π0.5 no longer count padded actions in the loss, so do not compare runs across that version [13].
 - **Weights only.** LeRobot's `--policy.pretrained_path` skips the config, so `n_action_steps` and
   `empty_cameras` fall back to 50 and 0; `--policy.path` loads both [9].
 - **Separate environments.** openpi pins Python 3.11 and transformers 4.53.2; LeRobot 0.7 needs
@@ -146,7 +147,7 @@ inference server lists π0 and π0.5 as candidates with no hardware acceptance y
 
 ## Alternatives
 
-[SmolVLA](smolvla.md), [GR00T](gr00t.md), [OpenVLA](openvla.md), [Octo](octo.md), [RDT](rdt.md);
+[SmolVLA](smolvla.md), [X-VLA](x-vla.md), [WALL-OSS](wall-oss.md), [GR00T](gr00t.md), [OpenVLA](openvla.md), [Octo](octo.md), [RDT](rdt.md);
 from scratch, [ACT](../policies/act.md), [Diffusion Policy](../policies/diffusion-policy.md).
 Data: [DROID](../datasets/droid.md). Skills:
 [learn-robot-learning](../../../skills/learn-robot-learning/SKILL.md),
@@ -174,3 +175,4 @@ Data: [DROID](../datasets/droid.md). Skills:
 10. [NVIDIA Jetson AI Lab: OpenPi π0.5 on Jetson Thor](https://www.jetson-ai-lab.com/tutorials/openpi_on_thor), accessed 2026-11-25
 11. [LeRobot remote inference: design notes and policy support table](https://github.com/huggingface/lerobot/blob/main/src/lerobot/remote_inference/README.md), accessed 2026-11-25
 12. [PyPI: openpi-client](https://pypi.org/project/openpi-client/), accessed 2026-11-25
+13. [LeRobot v0.7.1 release notes](https://github.com/huggingface/lerobot/releases/tag/v0.7.1), accessed 2026-12-25

@@ -27,7 +27,7 @@ Builders fine-tune it on their own demonstrations for an arm or humanoid, then s
 GPU or a Jetson. **Licences:** code Apache-2.0 [1]; **N1.7 weights** NVIDIA Open Model License,
 which allows commercial use [5][7]; **N1.5 and N1.6 weights** non-commercial research or
 evaluation only [6][9]. NVIDIA's datasets differ: GR00T-X-Embodiment-Sim is CC-BY-4.0 [13],
-GR00T-Teleop-Sim CC-BY-NC-4.0 [14]. Very active: last commit 2026-11-17, 217 open issues [1].
+GR00T-Teleop-Sim CC-BY-NC-4.0 [14]. Active: last commit 2026-12-08 [15]; 217 open issues in November [1].
 
 ## When to use it
 
@@ -37,7 +37,7 @@ GR00T-Teleop-Sim CC-BY-NC-4.0 [14]. Very active: last commit 2026-11-17, 217 ope
   embodiments (DROID Franka, Unitree G1, R1 Pro Sharpa, generic X-DOF) [4].
 - **Use N1.7:** the only version with commercially usable weights, and the one LeRobot ships
   (it dropped N1.5) [9][10]. GR00T N2 was previewed at GTC 2026 but is not released [9]; the
-  GR00T 2 research page (November 2026) promises code in December [12].
+  GR00T 2 research page (November 2026) promises code in December [12]; on 2026-12-25 the repository still had no release of it [15].
 - **Use something else** on an 8 to 12 GB GPU: [SmolVLA](smolvla.md), [ACT](../policies/act.md),
   [Diffusion Policy](../policies/diffusion-policy.md); [pi0](pi0.md) for Gemma-based weights. See
   [Choose a robot learning policy](../../guides/choose-a-robot-learning-policy.md).
@@ -66,7 +66,8 @@ supported. Run `bash scripts/deployment/thor/install_deps.sh` (or `orin/`), then
 
 NVIDIA's replanning rates, PyTorch then TensorRT [2]: H100 11.7 and 35.9 Hz; AGX Thor 8.9 and
 12.4 Hz (35.6 ms with mixed-NVFP4 engines [3]); Orin (64 GB) 2.9 and 6.6 Hz. Action chunks let
-10 Hz replanning drive a 30 Hz robot [2].
+10 Hz replanning drive a 30 Hz robot [2]. The README now names about 28 Hz on AGX Thor: that is the 35.6 ms with quantised engines, one camera
+setup of LIBERO and the board at full power [15].
 
 ## How an agent works with it
 
@@ -144,7 +145,7 @@ dataset [10].
 
 ## Alternatives
 
-[pi0](pi0.md), [SmolVLA](smolvla.md), [OpenVLA](openvla.md), [Octo](octo.md), [RDT](rdt.md),
+[pi0](pi0.md), [Cosmos 3 Edge](cosmos.md), [X-VLA](x-vla.md), [SmolVLA](smolvla.md), [OpenVLA](openvla.md), [Octo](octo.md), [RDT](rdt.md),
 [ACT](../policies/act.md), [Diffusion Policy](../policies/diffusion-policy.md). Skills:
 [learn-robot-learning](../../../skills/learn-robot-learning/SKILL.md),
 [learn-edge-deployment](../../../skills/learn-edge-deployment/SKILL.md).
@@ -165,3 +166,4 @@ dataset [10].
 12. [NVIDIA GEAR: GR00T 2 world-action model page](https://research.nvidia.com/labs/gear/gr00t-2/), accessed 2026-11-25
 13. [Hugging Face: nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim dataset card (CC-BY-4.0)](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-X-Embodiment-Sim), accessed 2026-11-25
 14. [Hugging Face: nvidia/PhysicalAI-Robotics-GR00T-Teleop-Sim dataset card (CC-BY-NC-4.0)](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-Teleop-Sim), accessed 2026-11-25
+15. [Isaac-GR00T repository: README, tags and history, read again](https://github.com/NVIDIA/Isaac-GR00T), accessed 2026-12-25

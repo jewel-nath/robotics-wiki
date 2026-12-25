@@ -39,7 +39,7 @@ staged transfer of a sim-trained policy in [sim-to-real](../sim-to-real/SKILL.md
 |---|---|---|
 | A person can do the task by teleoperation; reward hard to write; manipulation | Imitation learning | ACT in LeRobot, about 50 episodes |
 | Several tasks, objects or language instructions; you have a large GPU | Fine-tune a vision-language-action model (VLA) | SmolVLA, then pi0.5 or GR00T N1.7 |
-| Locomotion, balance or contact-rich control a person cannot teleoperate well; a good simulator model | RL in simulation, then [sim-to-real](../sim-to-real/SKILL.md) | Isaac Lab with RSL-RL PPO |
+| Locomotion, balance or contact-rich control a person cannot teleoperate well; a good simulator model | RL in simulation, then [sim-to-real](../sim-to-real/SKILL.md) | [mjlab](../../wiki/robot-learning/frameworks/mjlab.md) or Isaac Lab with RSL-RL PPO: [which one, and the order of steps](../../wiki/guides/train-a-robot-to-walk-or-balance.md) |
 | A small task with a fast state-based simulator you wrote | RL on a Gymnasium environment | SB3 PPO or SAC |
 | Imitation gets close but fails on states the demos never reached | Human corrections on the robot | `lerobot-rollout --strategy.type=dagger`; LeRobot HIL-SERL |
 
@@ -198,6 +198,7 @@ Before reporting a learned skill done:
   [DROID](../../wiki/robot-learning/datasets/droid.md), [Rerun](../../wiki/software/ros2/rerun.md),
   [Isaac Sim](../../wiki/software/simulation/isaac-sim.md), [MuJoCo](../../wiki/software/simulation/mujoco.md),
   [choose a robot learning policy](../../wiki/guides/choose-a-robot-learning-policy.md),
+  [choose a way to collect data](../../wiki/guides/choose-a-way-to-collect-robot-data.md), [what a world model is good for](../../wiki/concepts/world-model.md),
   [choose a simulator](../../wiki/guides/choose-a-simulator.md), robots [SO-101](../../wiki/robots/so-101.md)
   and [Koch v1.1](../../wiki/robots/koch-v1-1.md).
 - Skills: [learn-edge-deployment](../learn-edge-deployment/SKILL.md), [sim-to-real](../sim-to-real/SKILL.md),

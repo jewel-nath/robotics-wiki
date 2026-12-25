@@ -6,7 +6,7 @@ tags: [lerobot, action-policy, vla, so-101, sim-to-real]
 keywords: [learn, course, machine-learning, imitation-learning, reinforcement-learning, demonstrations, policy, act, diffusion, dataset, training, gpu, colab]
 picks: [lerobot-imitation, zero2robot, robot-learning-tutorial]
 build: Train a policy that pushes a block in simulation, then teach an SO-101 arm to put a thing into a cup
-build_with: [robot-learning/frameworks/lerobot, robots/so-101, robots/lekiwi, guides/choose-a-robot-learning-policy]
+build_with: [robot-learning/frameworks/lerobot, robots/so-101, robots/lekiwi, guides/choose-a-way-to-collect-robot-data]
 evidence: researched
 last_verified: 2026-12-25
 ---
@@ -20,7 +20,7 @@ the stage [Arms](arms.md).
 
 - **Policy:** a network that gets pictures and joint angles and gives the next motions.
 - **By showing (imitation):** you steer the arm, the robot records, the policy copies. The usual way for tasks with the hand.
-- **By reward (reinforcement):** the robot tries thousands of times in simulation. The usual way for walking and balance.
+- **By reward (reinforcement):** the robot tries thousands of times in simulation. The usual way for [walking and balance](../guides/train-a-robot-to-walk-or-balance.md).
 - **Data decide:** what no demonstration shows, the policy cannot do. Move the thing, change the light, show also how to repair a mistake.
 - **Count honestly:** try it 20 times from starts that it never saw, and write down each failure. One good film proves nothing.
 - **Large models (VLA):** [trained on many robots](../guides/choose-a-robot-learning-policy.md), they take words and pictures. You still show them your task.
@@ -45,6 +45,8 @@ it. The course is young, so treat its code like any code from strangers: run it 
 **Then a real arm.** With an [SO-101](../robots/so-101.md) and its leader arm, choose one small task, such as a block into a cup. LeRobot's guide suggests
 at least 50 recordings, 10 from each place where the thing may lie, with cameras that never move [2]. Train
 [ACT](../robot-learning/policies/act.md) first; it is small and quick. An arm that shall also drive is the [LeKiwi](../robots/lekiwi.md).
+
+Other ways to record than a leader arm, with their cost: [Choose a way to collect robot data](../guides/choose-a-way-to-collect-robot-data.md).
 
 **A learned arm does things that nobody planned.** Keep face and hands out of its reach while it runs, clear the table, and keep the switch of its power in
 your hand.

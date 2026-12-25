@@ -9,7 +9,7 @@ area: sim
 support: first-class
 license: Apache-2.0
 links: {repo: "https://github.com/google-deepmind/mujoco", docs: "https://mujoco.readthedocs.io", site: "https://mujoco.org"}
-version: {tested: , latest: 4.0.1, as_of: 2026-11-19}
+version: {tested: , latest: 4.2.0, as_of: 2026-12-25}
 platforms: [linux, windows, macos]
 agent_access: script
 registry:
@@ -22,7 +22,7 @@ last_verified: 2026-11-19
 MuJoCo (Multi-Joint dynamics with Contact) is a physics engine for articulated bodies in contact,
 with a C API and Python bindings [1]. Builders use it to check a robot model, tune controllers, and
 train or test learned policies before the hardware exists. Licence Apache-2.0; newest release
-4.0.1, 2026-11-11 [1][2]. It is a first-class tool in this wiki.
+4.2.0, 2026-12-16 [15]; this page was read for 4.0.1 of November. It is a first-class tool in this wiki.
 
 ## When to use it
 
@@ -88,7 +88,7 @@ print(d.time, d.qpos)                           # fields are views: .copy() what
   backends: MJX-JAX (pure JAX, differentiable; small scenes, TPUs, AMD, Apple) and MJX-Warp
   (`impl='warp'`, not differentiable) [8]. MuJoCo Warp, by Google DeepMind and NVIDIA, is
   Apache-2.0, 4.0.1 and marked Alpha on PyPI; it scales better than MJX on most workloads and
-  works with PyTorch [9][10]. Both trade single-scene speed for throughput [8][9].
+  works with PyTorch [9][10]. The README of Brax calls it the successor of MJX-JAX [16], so begin new GPU work on it. Both trade single-scene speed for throughput [8][9].
 - **Menagerie.** About 70 curated models (arms, hands, legged robots, humanoids, drones), each with
   `scene.xml`, its own `LICENSE` (all Apache-2.0, BSD or MIT on 2026-11-19), a README with the
   minimum MuJoCo version and how it was made, sometimes an MJX variant [11]. Clone it, or
@@ -146,7 +146,9 @@ print(d.time, d.qpos)                           # fields are views: .copy() what
   NVIDIA's GPU simulator on USD, under Isaac Lab, whose Newton backend can run MuJoCo Warp [10].
 - [Genesis](genesis.md), a newer GPU-parallel Python simulator (compare its speed claims on your own
   scene), and [PyBullet](pybullet.md), the Bullet engine's Python simulator.
-- Pages to come: mjlab (Isaac Lab's manager-based API on MuJoCo Warp [10]), Drake, MuJoCo MCP
+- [Newton](newton.md) holds MuJoCo Warp and solvers for cloth and sand. To train on it: [mjlab](../../robot-learning/frameworks/mjlab.md) and
+  [MuJoCo Playground](../../robot-learning/frameworks/mujoco-playground.md).
+- Pages to come: Drake, MuJoCo MCP
   servers and a CAD-to-MJCF pipeline.
 
 ## Sources
@@ -165,3 +167,5 @@ print(d.time, d.qpos)                           # fields are views: .copy() what
 12. [mujoco_ros2_control repository: README, docs and CHANGELOG](https://github.com/ros-controls/mujoco_ros2_control), accessed 2026-11-19
 13. [ROS Index: mujoco_ros2_control](https://index.ros.org/p/mujoco_ros2_control/), accessed 2026-11-19
 14. [mujoco_vendor repository: CMakeLists.txt and package.xml](https://github.com/pal-robotics/mujoco_vendor), accessed 2026-11-19
+15. [PyPI: mujoco release history](https://pypi.org/project/mujoco/), accessed 2026-12-25
+16. [Brax repository: README](https://github.com/google/brax), accessed 2026-12-25

@@ -12,7 +12,7 @@
   shown_on: simulation
   links: {paper: "https://arxiv.org/abs/2310.16828", code: "https://github.com/nicklashansen/tdmpc2"}
   license: {code: MIT, weights: MIT}
-  pages: []
+  pages: [robot-learning/policies/td-mpc2]
   checked: 2026-12-25
 
 - id: daydreamer
@@ -26,7 +26,7 @@
   shown_on: real-robot
   links: {paper: "https://arxiv.org/abs/2206.14176", code: "https://github.com/danijar/daydreamer"}
   license: {code: none}
-  pages: [robots/unitree-a1, robots/ufactory-xarm, robots/universal-robots]
+  pages: [robots/unitree-a1, robots/ufactory-xarm, robots/universal-robots, robot-learning/policies/td-mpc2]
   checked: 2026-12-25
 
 - id: dino-wm
@@ -40,7 +40,7 @@
   shown_on: simulation
   links: {paper: "https://arxiv.org/abs/2411.04983", code: "https://github.com/gaoyuezhou/dino_wm"}
   license: {code: MIT}
-  pages: []
+  pages: [robot-learning/models/v-jepa-2]
   checked: 2026-12-25
 
 - id: v-jepa-2
@@ -54,7 +54,7 @@
   shown_on: real-robot
   links: {paper: "https://arxiv.org/abs/2506.09985", code: "https://github.com/facebookresearch/vjepa2"}
   license: {code: "MIT, with parts under Apache-2.0"}
-  pages: [robots/franka-panda, robot-learning/datasets/droid]
+  pages: [robots/franka-panda, robot-learning/datasets/droid, robot-learning/models/v-jepa-2]
   checked: 2026-12-25
 
 - id: robotic-world-model
@@ -68,7 +68,7 @@
   shown_on: both
   links: {paper: "https://arxiv.org/abs/2501.10100", code: "https://github.com/leggedrobotics/robotic_world_model"}
   license: {code: BSD-3-Clause}
-  pages: [robots/anymal, robots/unitree-g1]
+  pages: [robots/anymal, robots/unitree-g1, robot-learning/frameworks/isaac-lab]
   checked: 2026-12-25
 
 - id: ctrl-world

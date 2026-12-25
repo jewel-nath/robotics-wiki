@@ -124,3 +124,9 @@
 - {ask: reinforcement learning course, pages: ["wiki/education/courses/README.md#hf-deep-rl", "wiki/education/courses/README.md#cs224r", wiki/education/robot-learning.md]}
 - {ask: robot competition, pages: ["wiki/education/courses/README.md#robocup", "wiki/education/courses/README.md#world-robot-olympiad", "wiki/education/courses/README.md#first", "wiki/education/courses/README.md#roboracer", wiki/education/courses/README.md]}
 - {ask: learn cad, pages: [wiki/education/mechanics.md, "wiki/education/courses/README.md#freecad-first-part", "wiki/education/courses/README.md#frc-design"]}
+- {ask: mjlab, pages: [wiki/robot-learning/frameworks/mjlab.md]}
+- {ask: what is a world model, pages: [wiki/concepts/world-model.md, wiki/papers/world-models.md]}
+- {ask: cosmos, pages: [wiki/robot-learning/models/cosmos.md]}
+- {ask: leader arm or vr headset, pages: [wiki/guides/choose-a-way-to-collect-robot-data.md, wiki/papers/data-collection.md]}
+- {ask: balance robot reinforcement learning, pages: [wiki/guides/train-a-robot-to-walk-or-balance.md]}
+- {ask: simulate cloth, pages: [wiki/software/simulation/newton.md]}

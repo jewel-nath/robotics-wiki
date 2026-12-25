@@ -79,7 +79,7 @@ for convenience with a prebuilt SDK library; check Manus's terms before redistri
 
 The MuJoCo model has 16 hinge joints, 20 spatial tendons and 7 actuators, with an identified map
 from motor to tendon travel [2]. It lives in its own repository and in MuJoCo Menagerie as
-`tetheria_aero_hand_open` (Apache-2.0) [12][13]. MuJoCo Playground has Aero Hand environments for
+`tetheria_aero_hand_open` (Apache-2.0) [12][13]. [MuJoCo Playground](../robot-learning/frameworks/mujoco-playground.md) has, in its older part, Aero Hand environments for
 RL training [6][13]. Finger cable travel matches the hardware within 1.4 mm; the thumb cables are
 off by about 31 to 33% [2].
 

@@ -30,7 +30,7 @@ no replies to issues since mid-2023, no ROS code [1]. **Licence:** research or e
 
 - **Use it** as a baseline or lab demo with a Panda-like gripper; mask objects first, as the README
   advises [1], with [SAM](segment-anything.md) or [Grounding DINO](grounding-dino.md).
-- **Use something else** for a product or another gripper: GraspGenX (see Alternatives).
+- **Use something else** for a product or another gripper: [GraspGenX](graspgenx.md).
 
 ## Setup
 
@@ -69,7 +69,7 @@ sh compile_pointnet_tfops.sh && python contact_graspnet/inference.py --np_path="
 
 ## Alternatives
 
-GraspGenX: Apache-2.0 code, NVIDIA Open Model License weights, one model for any gripper from its
+[GraspGenX](graspgenx.md): Apache-2.0 code, NVIDIA Open Model License weights, one model for any gripper from its
 URDF (GraspGen needs one per gripper) [6]; Isaac ROS 5.1.0 wraps it as `isaac_ros_grasping`, for
 Lyrical only [7]. Benchmark, AnyGrasp: [GraspNet-1Billion](../datasets/graspnet-1billion.md).
 

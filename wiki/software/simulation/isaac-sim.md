@@ -145,7 +145,7 @@ imported USD opens in `pxr` with the expected joints; with a Publish Clock graph
 
 [MuJoCo](mujoco.md) for contact physics without an NVIDIA GPU; [Gazebo](gazebo.md), the ROS 2
 simulator (Harmonic with Jazzy); [Genesis](genesis.md), a newer GPU-parallel simulator. Isaac Lab
-(on Newton, Isaac Sim optional) and ManiSkill for GPU-parallel robot learning.
+(on [Newton](newton.md), Isaac Sim optional) and ManiSkill for GPU-parallel robot learning.
 
 ## Sources
 

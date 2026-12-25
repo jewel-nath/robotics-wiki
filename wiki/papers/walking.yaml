@@ -12,7 +12,7 @@
   shown_on: both
   links: {paper: "https://arxiv.org/abs/2109.11978", code: "https://github.com/leggedrobotics/legged_gym", site: "https://leggedrobotics.github.io/legged_gym"}
   license: {code: BSD-3-Clause}
-  pages: [robots/anymal]
+  pages: [robots/anymal, robot-learning/frameworks/rsl-rl]
   checked: 2026-12-25
 
 - id: rma
@@ -106,11 +106,11 @@
   year: 2025
   idea: Follow recorded human motion with one small set of rewards, and get motor inertia and delay right before you randomise anything
   when: a humanoid should dance, run or jump like a person
-  care: An added delay of 10 ms made it fail in two of three tries. Its code repository is archived
+  care: An added delay of 10 ms made it fail in two of three tries. Its own code is retired; mjlab carries it on
   shown_on: both
   links: {paper: "https://arxiv.org/abs/2508.08241", code: "https://github.com/HybridRobotics/whole_body_tracking", site: "https://beyondmimic.github.io"}
   license: {code: MIT}
-  pages: [robots/unitree-g1]
+  pages: [robots/unitree-g1, robot-learning/frameworks/mjlab]
   checked: 2026-12-25
 
 - id: gmr
@@ -124,7 +124,7 @@
   shown_on: simulation
   links: {paper: "https://arxiv.org/abs/2510.02252", code: "https://github.com/YanjieZe/GMR", site: "https://jaraujo98.github.io/retargeting_matters"}
   license: {code: MIT}
-  pages: [robots/unitree-g1]
+  pages: [robots/unitree-g1, robot-learning/frameworks/mjlab]
   checked: 2026-12-25
 
 - id: robot-soccer

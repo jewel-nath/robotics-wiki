@@ -174,6 +174,9 @@ for _ in range(int(20.0 * spec["control_rate_hz"])):  # 20 s
 - Contact solver differences are the point of the test: a policy that only works with one solver's
   contacts will not survive the real floor.
 
+**A ready check for a Unitree Go2 policy** from Isaac Lab: [policy-crosscheck](https://github.com/Helpforce-AI/policy-crosscheck) (Apache-2.0, last commit 2026-11-17, not tried here)
+runs the ONNX file in MuJoCo and Genesis and counts the falls.
+
 ## Sources
 
 - MuJoCo docs (4.0.1): XML reference (`position`, `dcmotor`, joint `armature`, `frictionloss`,

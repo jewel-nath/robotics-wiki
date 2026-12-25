@@ -24,7 +24,7 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
 
 - **A ROS 2 robot:** Gazebo, Harmonic on Jazzy (its only pairing) and Jetty on Lyrical [1];
   `sudo apt install ros-jazzy-ros-gz` installs it [1]. Steps: [sim-gazebo](../../skills/sim-gazebo/SKILL.md).
-- **Control and robot learning:** MuJoCo, on the CPU, with MJX or MuJoCo Warp for GPU batches [3];
+- **Control and robot learning:** MuJoCo, on the CPU, with MuJoCo Warp for GPU batches [3];
   its [ros2_control](../software/manipulation/ros2-control.md) plugin runs your ROS 2 controllers on it [4].
 - **Photoreal cameras, lidar and synthetic data:** Isaac Sim, if you have an RTX 4080-class GPU on
   Ubuntu or Windows 11 [5]. Without one, stay with Gazebo or MuJoCo.
@@ -56,8 +56,9 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
   renders scanned homes fast [14]. Gazebo's lidar, camera and IMU plugins are made for testing a
   ROS 2 stack; MuJoCo renders RGB, depth and segmentation for learning, not photorealism [3].
 - **GPU-parallel learning.** Training over thousands of environments needs an engine that batches on
-  a GPU: MJX or MuJoCo Warp [3], Isaac Sim with Isaac Lab [5], or Genesis [10]; ManiSkill, robosuite
-  and mjlab are other frameworks, with no pages yet. Gazebo, Webots and CoppeliaSim run one world per
+  a GPU: MJX or MuJoCo Warp [3], Isaac Sim with Isaac Lab [5], or Genesis [10]; [ManiSkill](../robot-learning/frameworks/maniskill.md),
+  [mjlab](../robot-learning/frameworks/mjlab.md) and [MuJoCo Playground](../robot-learning/frameworks/mujoco-playground.md) bring tasks and a learner.
+  [Newton](../software/simulation/newton.md) is the engine below Isaac Lab, with solvers for cloth, cables and sand. Gazebo, Webots and CoppeliaSim run one world per
   process. Speed figures are makers' claims: a ManiSkill author re-ran Genesis' launch numbers with
   realistic settings and disputed them [11].
 - **Platform and GPU.** MuJoCo needs no GPU and ships for Linux, Windows and macOS [3]. Webots
@@ -72,7 +73,7 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
   CoppeliaSim Edu is free only to students and teachers of schools and universities, never to
   companies or research institutes; Pro is paid [7]. Habitat's code is MIT, but its MP3D and Gibson
   task data are non-commercial [14].
-- **Maintenance.** Active: Gazebo (Jetty, gz-sim 10.7.0 [2]), MuJoCo (4.0.1, aiming at a release
+- **Maintenance.** Active: Gazebo (Jetty, gz-sim 10.7.0 [2]), MuJoCo (4.2.0 on 2026-12-16 [15], aiming at a release
   a month [3]), Isaac Sim (6.2.0, October 2026 [5]). Webots has had only nightly builds since R2025a,
   February 2025 [6]; CoppeliaSim's newest release is 4.10.0 rev0 [7]. CARLA 1.0 came out on
   2026-11-17 [8]. Genesis breaks its API often; read its release notes before upgrading [10].
@@ -115,6 +116,8 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
   NVIDIA's terms for Isaac Sim's parts [5].
 - **Grasping or legged dynamics in a navigation project:** Habitat's physics will not transfer [14];
   move that part to MuJoCo or Isaac Sim.
+- **Cloth, cables or grains with a robot, or a legged robot to train:** [Newton](../software/simulation/newton.md) and
+  [the guide on walking](train-a-robot-to-walk-or-balance.md).
 - **Status to watch:** a new stable Webots, a CARLA 1.0 client on PyPI, a maintained Habitat fork, a
   stable Genesis API. Any of these reopens the choice.
 
@@ -134,3 +137,4 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
 12. [Bullet repository: README, LICENSE.txt, setup.py, examples, commits, tags and releases](https://github.com/bulletphysics/bullet3), accessed 2026-11-19
 13. [pybullet on PyPI: release history and wheel files](https://pypi.org/project/pybullet/#files), accessed 2026-11-19
 14. [habitat-lab repository: README, LICENSE, requirements, rearrange grasp manager, kinematic humanoid](https://github.com/facebookresearch/habitat-lab), accessed 2026-11-19
+15. [PyPI: mujoco release history](https://pypi.org/project/mujoco/), accessed 2026-12-25

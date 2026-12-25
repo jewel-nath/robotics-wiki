@@ -40,7 +40,7 @@ Read first. *Extended Friction Models for the Physics Simulation of Servo Actuat
 
 **Measure the delay from policy to motor, then train with random delays well beyond it; the usual 0 to 20 ms add little.** Use it when a policy works in simulation and shakes or falls on the robot. **Care:** Tested in simulation only, on five motions of one humanoid. The hardest dance became weaker against pushes and loads.
 
-Read first. *Delay Randomization Widens the Delay Margin of Learned Humanoid Motion Trackers*, Shaoqin Li and Yi Sun, City College of New York, 2026. [Paper](https://arxiv.org/abs/2610.32277). Shown only in simulation. Checked on 2026-12-25.
+Read first. *Delay Randomization Widens the Delay Margin of Learned Humanoid Motion Trackers*, Shaoqin Li and Yi Sun, City College of New York, 2026. [Paper](https://arxiv.org/abs/2610.32277). Shown only in simulation. In this wiki: [mjlab](../robot-learning/frameworks/mjlab.md). Checked on 2026-12-25.
 
 ### Latency of cheap servos
 

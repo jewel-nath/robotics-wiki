@@ -61,7 +61,8 @@ app [1]. LeRobot records datasets from that app, then trains and evaluates polic
 
 ## What it is used for
 
-- Teleoperated data collection and imitation learning through LeRobot [6].
+- Teleoperated data collection and imitation learning through LeRobot [6], up to version 0.7.0: 0.7.1 of December 2026 took Reachy 2 out
+  ([LeRobot](../robot-learning/frameworks/lerobot.md)).
 - Research labs: users include Cornell, Carnegie Mellon and CNRS; Pollen claims 100 robots sold [8].
 
 ## Cost and BOM

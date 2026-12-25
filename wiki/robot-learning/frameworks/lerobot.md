@@ -9,7 +9,7 @@ area: learning
 support:
 license: Apache-2.0
 links: {repo: "https://github.com/huggingface/lerobot", docs: "https://huggingface.co/docs/lerobot/index", site: "https://huggingface.co/lerobot"}
-version: {tested: , latest: 0.7.0, as_of: 2026-11-25}
+version: {tested: , latest: 0.7.1, as_of: 2026-12-25}
 platforms: [linux, macos, windows]
 agent_access: cli
 registry:
@@ -23,7 +23,7 @@ Hugging Face's PyTorch library for learning on real robots. It drives the arm an
 records teleoperated demonstrations as a LeRobotDataset on the Hugging Face Hub, trains a policy
 and runs it back on the robot, all through `lerobot-*` commands [1]. Builders with a low-cost arm
 use it as their whole imitation-learning stack. **Code: Apache-2.0** [1]; pretrained weights and
-Hub datasets carry their own licences (see Traps). **Latest release 0.7.0 (2026-11-05)**, after
+Hub datasets carry their own licences (see Traps). **Latest release 0.7.1 (2026-12-10)** [15], after 0.7.0 (November),
 0.6.0 (July) and 0.6.1 (August); releases come every one to three months [2]. Very active: 112
 commits in the month to 2026-11-24, 302 open issues and 726 open pull requests [1].
 
@@ -32,8 +32,9 @@ commits in the month to 2026-11-24, 302 open issues and 726 open pull requests [
 - **Use it** with a supported robot to teleoperate, record, train and deploy. Built in for 0.7.0
   [1]: SO-100 and [SO-101](../../robots/so-101.md) (`so101_follower`, the flagship arm),
   [Koch v1.1](../../robots/koch-v1-1.md) (`koch_follower`), LeKiwi (a wheeled base with an SO
-  arm), HopeJR, [Reachy 2](../../robots/reachy.md), [Unitree G1](../../robots/unitree-g1.md), OMX,
+  arm), HopeJR, [Unitree G1](../../robots/unitree-g1.md), OMX,
   OpenArm, reBot B601, I2RT YAM, EarthRover Mini Plus; most arms have bimanual types.
+  [Reachy 2](../../robots/reachy.md) was taken out in 0.7.1: stay on 0.7.0 for it [15].
 - Teleoperation: leader arms, keyboard, gamepad, phone, HopeJR glove [1]. Plugins (packages named
   `lerobot_robot_*`, `lerobot_teleoperator_*`, `lerobot_camera_*`) add xArm, UR5e, Franka, AgileX
   Piper, WidowX, GELLO, SpaceMouse and Meta Quest [1][10].
@@ -97,9 +98,9 @@ lerobot-rollout --strategy.type=base --policy.path=$HF_USER/act_pick_cube \
   `LeRobotDataset("<repo_id>")` decodes video on access; `StreamingLeRobotDataset` streams [5].
 - **Policies in 0.7.0** [1]: imitation learning with [ACT](../policies/act.md) (the docs' first
   pick), [Diffusion Policy](../policies/diffusion-policy.md), VQ-BeT and Multitask DiT; RL with
-  HIL-SERL and TD-MPC; VLAs including [pi0](../models/pi0.md), pi0-FAST, pi0.5,
-  [SmolVLA](../models/smolvla.md), [GR00T](../models/gr00t.md) N1.7, X-VLA, EO-1, MolmoAct2,
-  WALL-OSS and six more; seven world-model policies; three reward models. `--policy.type` trains
+  HIL-SERL and [TD-MPC](../policies/td-mpc2.md); VLAs including [pi0](../models/pi0.md), pi0-FAST, pi0.5,
+  [SmolVLA](../models/smolvla.md), [GR00T](../models/gr00t.md) N1.7, [X-VLA](../models/x-vla.md), EO-1, MolmoAct2,
+  [WALL-OSS](../models/wall-oss.md) and six more; several world-model policies, [Cosmos 3](../models/cosmos.md) among them; three reward models. `--policy.type` trains
   from scratch; `--policy.path` fine-tunes a checkpoint [1].
 - **Evaluate** in simulation with `lerobot-eval --policy.path=lerobot/pi0_libero_finetuned
   --env.type=libero --env.task=libero_object --eval.n_episodes=10` (a success rate); environments
@@ -139,8 +140,9 @@ lerobot-rollout --strategy.type=base --policy.path=$HF_USER/act_pick_cube \
   GR00T N1.7: NVIDIA Open Model License; SmolVLA base: Apache-2.0 [1][12]. Each Hub dataset has
   its own licence tag [12].
 - **Remote code and public logs.** PI0-FAST, FineART and WALL-X tokenizers run custom code; review
-  it before `trust_remote_code: true` [8]. Trackio runs synced to a Space are public unless
-  `--trackio.private=true`, console output included [3].
+  it before `trust_remote_code: true` [8]; since 0.7.1 nothing of the kind runs without your `--policy.trust_remote_code=true` [15]. Trackio runs synced to a Space were public unless
+  `--trackio.private=true`, console output included [3]. Since 0.7.1 Trackio is on by default and sends the runs of a logged-in user to a private Space;
+  `--trackio.push_to_hub=false` keeps them at home [15].
 
 ## Alternatives
 
@@ -164,3 +166,4 @@ lerobot-rollout --strategy.type=base --policy.path=$HF_USER/act_pick_cube \
 12. [Hugging Face cards: lerobot/pi05_base, lerobot/pi0_base, lerobot/smolvla_base, nvidia/GR00T-N1.7-3B, lerobot/svla_so101_pickplace (licence fields)](https://huggingface.co/lerobot/pi05_base), accessed 2026-11-25
 13. [Rosetta repository: README status, LICENSE, pixi.toml](https://github.com/iblnkn/rosetta), accessed 2026-11-25
 14. [leros2 repository: README, LICENSE, pyproject.toml](https://github.com/ngres/leros2), accessed 2026-11-25
+15. [LeRobot v0.7.1 release notes](https://github.com/huggingface/lerobot/releases/tag/v0.7.1), accessed 2026-12-25

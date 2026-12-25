@@ -40,7 +40,7 @@ Read first. *Closing the Loop for Robotic Grasping: A Real-time, Generative Gras
 
 **Let one network propose many grasps, and train a second one on the mistakes of the first to throw out the bad ones.** Use it when an arm must grip things it has never seen, from any side, with a common gripper. **Care:** It needs the object cut out of a good depth picture, and is weak with boxes. The licence allows research only.
 
-Read first. *GraspGen: A Diffusion-based Framework for 6-DOF Grasping with On-Generator Training*, Adithyavairavan Murali and others, NVIDIA, 2025. [Paper](https://arxiv.org/abs/2507.13097), [code](https://github.com/NVlabs/GraspGen) (NVIDIA License, non-commercial), weights: none named on the model page. Shown in simulation and on a real robot. In this wiki: [cuRobo](../software/manipulation/curobo.md), [Universal Robots UR3, UR5, UR10 and e-Series](../robots/universal-robots.md). Checked on 2026-12-25.
+Read first. *GraspGen: A Diffusion-based Framework for 6-DOF Grasping with On-Generator Training*, Adithyavairavan Murali and others, NVIDIA, 2025. [Paper](https://arxiv.org/abs/2507.13097), [code](https://github.com/NVlabs/GraspGen) (NVIDIA License, non-commercial), weights: none named on the model page. Shown in simulation and on a real robot. In this wiki: [cuRobo](../software/manipulation/curobo.md), [Universal Robots UR3, UR5, UR10 and e-Series](../robots/universal-robots.md), [GraspGenX](../robot-learning/models/graspgenx.md). Checked on 2026-12-25.
 
 ### ReKep
 

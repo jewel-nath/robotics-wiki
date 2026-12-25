@@ -3,7 +3,7 @@ type: robot
 name: Upkie
 summary: Open wheeled biped on mjbots actuators and a Raspberry Pi, with FreeCAD parts and one Python API for simulation and the real robot; Cookie is a community redesign.
 tags: [3d-printed, freecad, raspberry-pi, python]
-keywords: [wheeled-biped, wheel-legged, mjbots, qdd100, moteus, gymnasium, pybullet]
+keywords: [balance-robot, self-balancing, wheeled-biped, wheel-legged, mjbots, qdd100, moteus, gymnasium, pybullet]
 types: [other-walker, mobile-robot]
 tier: A
 drive: [legs]
@@ -77,7 +77,7 @@ genuflection and joystick driving [1]. Version 12 (July 2026) removed the Genesi
 ### Simulation
 
 The URDF and Xacro model is in upkie_description, which robot_descriptions.py can load [12][26]. The
-Bullet spine downloads as a pre-compiled binary [8]. For RL there is MjLab Upkie (MuJoCo Warp, needs
+Bullet spine downloads as a pre-compiled binary [8]. For RL there is MjLab Upkie ([mjlab](../robot-learning/frameworks/mjlab.md), needs
 an Nvidia GPU, Apache-2.0) and two CPU balancer playgrounds on Codeberg [1][25].
 
 ### Cookie variant

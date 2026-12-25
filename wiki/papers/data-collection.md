@@ -14,6 +14,8 @@ last_verified: 2026-12-25
 A policy copies what it was shown, so the way to record decides what a robot can learn. The papers here answer two questions: which
 device to hold in your hand or wear, and where to spend the hours.
 
+What each device costs and cannot do is in the guide [Choose a way to collect robot data](../guides/choose-a-way-to-collect-robot-data.md).
+
 ## Try this first
 
 - **You have an arm:** build a leader arm for it, as in GELLO. An [SO-101](../robots/so-101.md) comes with one.

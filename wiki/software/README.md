@@ -89,6 +89,7 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [Habitat](simulation/habitat.md) | library | sim | documented | MIT | — | script | 2026-11-19 |
 | [Isaac Sim](simulation/isaac-sim.md) | tool | sim | documented | Apache-2.0 | — | script | 2026-11-19 |
 | [MuJoCo](simulation/mujoco.md) | library | sim | first-class | Apache-2.0 | — | script | 2026-11-19 |
+| [Newton](simulation/newton.md) | library | sim | documented | Apache-2.0 | — | script | 2026-12-25 |
 | [PyBullet](simulation/pybullet.md) | library | sim | documented | Zlib | — | script | 2026-11-19 |
 | [Webots](simulation/webots.md) | tool | sim | documented | Apache-2.0 | — | script | 2026-11-19 |
 <!-- index:end -->

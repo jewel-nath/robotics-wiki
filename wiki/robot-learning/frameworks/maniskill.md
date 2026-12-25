@@ -144,7 +144,7 @@ obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
 [Isaac Lab](isaac-lab.md), [robosuite](robosuite.md) and [RoboCasa](../benchmarks/robocasa.md),
 [LIBERO](../benchmarks/libero.md), [RLBench](../benchmarks/rlbench.md),
 [BEHAVIOR-1K](../benchmarks/behavior-1k.md), [Genesis](../../software/simulation/genesis.md),
-[MuJoCo](../../software/simulation/mujoco.md) with MuJoCo Playground.
+[MuJoCo](../../software/simulation/mujoco.md) with [MuJoCo Playground](mujoco-playground.md).
 
 ## Sources
 

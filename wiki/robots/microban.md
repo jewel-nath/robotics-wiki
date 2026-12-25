@@ -80,7 +80,7 @@ are subclasses of a small `Move` class [6].
 
 The repo has MJCF and URDF models generated from the Onshape assembly with onshape-to-robot [8].
 `make sim` runs the same scheduler against MuJoCo, with settable actuator and sensor delays [1, 6].
-Policies are trained in the separate `mjlab_microban` repo (mjlab, one velocity-tracking task). That
+Policies are trained in the separate `mjlab_microban` repo ([mjlab](../robot-learning/frameworks/mjlab.md), one velocity-tracking task). That
 repo exports ONNX and uses domain randomisation plus BAM actuator models for sim-to-real [9].
 
 ## What it is used for

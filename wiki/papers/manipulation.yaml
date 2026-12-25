@@ -26,7 +26,7 @@
   shown_on: both
   links: {paper: "https://arxiv.org/abs/2507.13097", code: "https://github.com/NVlabs/GraspGen"}
   license: {code: "NVIDIA License, non-commercial", weights: none named on the model page}
-  pages: [software/manipulation/curobo, robots/universal-robots]
+  pages: [software/manipulation/curobo, robots/universal-robots, robot-learning/models/graspgenx]
   checked: 2026-12-25
 
 - id: gg-cnn

@@ -24,7 +24,7 @@ from [Mechanics](mechanics.md).
 - **Simple shapes touch, fine shapes are only drawn:** boxes, balls and cylinders are quick and steady in contact.
 - **Friction:** decides whether a wheel drives or slips, and a gripper holds. It is the number that you know least.
 - **Which simulator:** MuJoCo for contact and learning, Gazebo for a whole robot with ROS 2 and sensors, Isaac Sim with a strong NVIDIA card.
-  [The guide](../guides/choose-a-simulator.md) compares nine.
+  [The guide](../guides/choose-a-simulator.md) compares nine. For cloth, cables and sand there is [Newton](../software/simulation/newton.md).
 - **Never believe a film:** check one result against a sum or a measurement first.
 
 <!-- index:start -->
@@ -56,6 +56,8 @@ We did this on 2026-12-25: 0.0281 N·m from the calculator held the simulated ro
 did not move at all, until the caster got `priority="1"`.
 
 **With an AI agent:** the skills [sim-mujoco](../../skills/sim-mujoco/SKILL.md) and [sim-gazebo](../../skills/sim-gazebo/SKILL.md) hold tested helpers and more traps.
+
+**Next, a robot that balances.** [Train a robot to walk or balance](../guides/train-a-robot-to-walk-or-balance.md) begins with a two-wheeled robot whose ready policy runs without a graphics card.
 
 ## Ready when
 

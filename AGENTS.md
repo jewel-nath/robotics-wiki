@@ -8,7 +8,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | You want | Open first |
 |---|---|
 | a robot to copy or compare: arms, cost, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
-| to choose or size: an arm, base, motor, lidar, computer, battery, board, server, voice, licence, simulator, SLAM, policy | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
+| to choose or size: an arm, base, motor, lidar, computer, battery, board, server, voice, licence, simulator, SLAM, policy, a way to record data or to teach walking | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
 | to make a circuit board, 3D model, drawing, simulation, firmware or robot software with AI | [wiki/build-with-ai/README.md](wiki/build-with-ai/README.md): for each job the ways compared, `steps.md` and `tests.md` |
 | an MCP server, skill set, plugin or AI app for a job: price, licence, proof, last check | [wiki/build-with-ai/ai-toolbox/README.md](wiki/build-with-ai/ai-toolbox/README.md) |
 | a component: its models with figures, price and the robots that use it | the list of its folder: [microcontrollers](wiki/components/microcontrollers/README.md), [computers](wiki/components/computers/README.md), [motors](wiki/components/motors/README.md), [motor drivers](wiki/components/motor-drivers/README.md), [sensors](wiki/components/sensors/README.md), [power](wiki/components/power/README.md), [communication](wiki/components/communication/README.md), [displays and audio](wiki/components/displays-audio/README.md), [mechanical](wiki/components/mechanical/README.md). [All kinds](wiki/components/README.md) |

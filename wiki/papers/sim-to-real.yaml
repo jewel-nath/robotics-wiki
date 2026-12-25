@@ -40,7 +40,7 @@
   shown_on: simulation
   links: {paper: "https://arxiv.org/abs/2610.32277"}
   license:
-  pages: []
+  pages: [robot-learning/frameworks/mjlab]
   checked: 2026-12-25
 
 - id: cheap-servo-latency

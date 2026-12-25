@@ -15,8 +15,11 @@ Transfer to hardware (randomisation, identification, observation design, staged 
 | Stack | Good at | Needs | Licence |
 |---|---|---|---|
 | Isaac Lab 3.0 | Thousands of GPU-parallel environments; legged and humanoid locomotion (Go2, G1, H1, ANYmal-D, Cassie), arms and hands; RSL-RL, skrl, RL-Games, SB3, TorchRL | NVIDIA GPU, Python 3.12, Ubuntu 22.04+ or Windows 11; Newton physics by default, Isaac Sim 6.2 optional | BSD-3-Clause; Isaac Sim parts under NVIDIA terms |
+| [mjlab](../../../wiki/robot-learning/frameworks/mjlab.md) 1.6.2 (not checked with the rest) | Isaac Lab's way of writing tasks on MuJoCo Warp; walking and motion tracking; plain MJCF robots | NVIDIA GPU and Linux to train | Apache-2.0 |
 | ManiSkill 3.0.1 | GPU-parallel SAPIEN manipulation, visual RL, standard PPO baselines, an SO-100 twin | NVIDIA GPU for GPU simulation; Vulkan for rendering; Linux best supported | Environments Apache-2.0; **assets CC BY-NC 4.0** |
 | SB3 2.9.2 on Gymnasium 1.4 | Tested PPO, SAC, TD3 and others on any Gymnasium environment, CPU is fine for state-based tasks | Python 3.10+ (2.9.2 is the last release for 3.10) | MIT |
+
+Isaac Lab 3.1.0 came out on 2026-12-19 and refuses old RSL-RL policy settings: see [its page](../../../wiki/robot-learning/frameworks/isaac-lab.md#traps).
 
 Pick Isaac Lab for locomotion and anything needing massive parallelism, ManiSkill for tabletop manipulation
 with GPU sim, SB3 for a small environment you wrote yourself (MuJoCo, PyBullet, a kinematic model).

@@ -30,9 +30,10 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
 - **Harder tasks, a 40 GB-class training GPU, a cobot, bimanual arm or humanoid:** pi0.5
   ([π0 family](../robot-learning/models/pi0.md)) in LeRobot or openpi, or
   [GR00T N1.7](../robot-learning/models/gr00t.md); read their weight terms first [3][4][6].
-- **Locomotion, balance, in-hand reorientation:** RL in
-  [Isaac Lab](../robot-learning/frameworks/isaac-lab.md) with RSL-RL PPO, then
-  [sim-to-real](../../skills/sim-to-real/SKILL.md) [8].
+- **Locomotion, balance, in-hand reorientation:** RL in simulation:
+  [Train a robot to walk or balance](train-a-robot-to-walk-or-balance.md) compares
+  [mjlab](../robot-learning/frameworks/mjlab.md), [Isaac Lab](../robot-learning/frameworks/isaac-lab.md) [8] and MuJoCo Playground.
+- **How to record:** [Choose a way to collect robot data](choose-a-way-to-collect-robot-data.md).
 - **History, not options:** [RT-1](../robot-learning/models/rt-1.md) is archived,
   [RT-2](../robot-learning/models/rt-2.md) never released, [Octo](../robot-learning/models/octo.md)
   unmaintained; [OpenVLA](../robot-learning/models/openvla.md) and [RDT](../robot-learning/models/rdt.md) are
@@ -47,7 +48,7 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
   tasks for G1, H1, Go2, ANYmal-D and Cassie, and cube reorientation with Allegro and Shadow
   hands [8]. For contact-rich arm tasks, imitate first, then add human corrections
   (`--strategy.type=dagger`) or HIL-SERL ([skill](../../skills/learn-robot-learning/SKILL.md)).
-- **The robot.** LeRobot drives the SO-101, Koch, LeKiwi, OMX, Reachy 2 and Unitree G1 itself
+- **The robot.** LeRobot drives the SO-101, Koch, LeKiwi, OMX and Unitree G1 itself (Reachy 2 only up to 0.7.0)
   ([LeRobot](../robot-learning/frameworks/lerobot.md)). openpi's base models know PI's mix (ALOHA,
   Franka, UR5e, ARX); its DROID and ALOHA checkpoints run only on those rigs
   ([π0](../robot-learning/models/pi0.md)). GR00T N1.7 runs zero-shot only on its pretraining robots,
@@ -90,6 +91,9 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
 | SmolVLA | Apache-2.0 code and weights; 10-16 GB [1][4]; ~50 demos | Language and several tasks on one consumer GPU; remote and RTC tested on hardware [2] | Smaller than pi0.5 and GR00T; pretrained mostly on SO-100 data | A hobby arm with several tasks |
 | pi0 / pi0.5 (openpi or LeRobot) | Code Apache-2.0, weights Gemma terms; >22.5 GB LoRA, >70 GB full [3] | Strong generalist; DROID and ALOHA checkpoints; 96.85% on LIBERO (PI) [1] | Gated tokenizer; openpi pins Python 3.11 and reads v2.1 data; PI calls it an experiment [3] | Cobots and bimanual arms, a large GPU |
 | GR00T N1.7 | Code Apache-2.0, weights NVIDIA Open Model License; 40 GB+ to fine-tune, 16 GB+ to run [5][6] | Humanoids and arms; TensorRT on Thor and Orin; Isaac ROS G1 workflow [10] | Gated backbone; Linux and NVIDIA only; v2.1 data plus `modality.json`; 100+ demos | A humanoid, or an NVIDIA edge stack |
+| [X-VLA](../robot-learning/models/x-vla.md) | Apache-2.0 code and weights; ~24-40 GB | Free of Gemma and NVIDIA terms; learns a new arm by a few numbers; in LeRobot | Little used on low-cost arms yet; 24 GB is tight | Two arms or an unusual one, a product, a large GPU |
+| [WALL-OSS 0.5](../robot-learning/models/wall-oss.md) | Code Apache-2.0, weights without a stated licence; 48 GB to train, RTX 5090 to run | Trained on 20+ robots; in LeRobot | Licence unclear; results are its makers' | Comparing on your own robot |
+| [Cosmos 3 Edge](../robot-learning/models/cosmos.md) | OpenMDW-1.1, products allowed; Jetson Thor or a card of 96 GB to run | Foresees the video of its own motion | Trained for the DROID arm; memory to train not stated | Trying a [world model](../concepts/world-model.md) as a policy |
 | OpenVLA (and OFT) | MIT code, Llama 2 terms on weights; ~15 GB bf16 to run, ~27 GB LoRA | The common open VLA baseline; RLDS and OXE data | Quiet since 2025; ignores the image on transformers 4.50+ | Reproducing published VLA comparisons |
 | Octo | MIT code and weights; ~5 h on a 24 GB GPU to fine-tune | Small; language or goal images | Unmaintained since 2024-07; install fails on import | Reproducing papers only |
 | RDT-1B, RDT2 | MIT; Apache-2.0; RDT2 ~16 GB | Dual-arm pretraining; RDT2 zero-shot on UMI hardware | Research code, no LeRobot port; RDT-1B used 6,000+ episodes, 150K+ steps | A dual-arm research rig |
@@ -106,7 +110,8 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
   task spans about 60 to 98% at 95% confidence [1].
   [SimplerEnv](../robot-learning/benchmarks/simpler-env.md) fits Google Robot and WidowX policies only;
   on the [RoboCasa](../robot-learning/benchmarks/robocasa.md) leaderboard pi0 scores 14.8, pi0.5 16.9
-  and GR00T N1.5 23.9. None of these predicts your robot.
+  and GR00T N1.5 23.9. For two arms there is
+  [RoboTwin](../robot-learning/benchmarks/robotwin.md). None of these predicts your robot; [RoboArena](../robot-learning/benchmarks/roboarena.md) tests on real ones.
 - **The real robot decides.** Rehearse in simulation ([choose a simulator](choose-a-simulator.md)),
   then fixed start conditions, 20 trials or more, k/N with a Wilson interval,
   `--robot.max_relative_target` set, low speed first, an e-stop in reach.
@@ -120,6 +125,8 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
   ALOHA checkpoints. openpi reads LeRobot v2.1 data while LeRobot 0.7 records v3.0; convert with
   GR00T's helper into a separate root
   ([openpi and GR00T](../../skills/learn-robot-learning/references/openpi-groot.md)).
+- **Other open models that we left without a page:** InternVLA-M1 (code MIT, but weights CC BY-NC-SA: no products), Being-H (Apache-2.0, learned from
+  videos of hands) [14]. StarVLA and RLinf are code bases to try parts of such models and to improve them by reward; both are for research groups.
 - **GR00T N2** was previewed at GTC 2026 but is not released; LeRobot supports N1.7 only [7].
 - **A Jetson on the robot.** GR00T's Jetson path needs JetPack 7.2 [5]. TensorRT 11 reaches
   Jetson only as 11.4.1 on JetPack 7.2.2; the 11.5 that pip installs does not support JetPack
@@ -147,3 +154,4 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
 11. [Isaac ROS docs: Isaac ROS Deploy (release 4.6, and latest)](https://nvidia-isaac-ros.github.io/v/release-4.6/repositories_and_packages/isaac_ros_deploy/index.html), accessed 2026-11-25
 12. [TensorRT: migrating from 10.x to 11.x on Jetson/JetPack](https://docs.nvidia.com/deeplearning/tensorrt/latest/api/migration/tensorrt-10x-to-11x-jetson.html), accessed 2026-11-25
 13. [LIBERO repository: README licence table](https://github.com/Lifelong-Robot-Learning/LIBERO), accessed 2026-11-25
+14. [Hugging Face licence fields: InternRobotics/InternVLA-M1 and BeingBeyond/Being-H05-2B](https://huggingface.co/InternRobotics/InternVLA-M1), accessed 2026-12-25

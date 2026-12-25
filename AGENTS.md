@@ -16,7 +16,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | one program, library, policy, model or dataset, such as FreeCAD, KiCad, Nav2 or a slicer, with licence and limits of its free plan | the lists of [software](wiki/software/README.md) and [robot learning](wiki/robot-learning/README.md) |
 | to learn robotics: which course, in which order, what to build | [wiki/education/README.md](wiki/education/README.md): nine stages and four ways through them; [every course](wiki/education/courses/README.md) with level, price and the robot it needs |
 | an idea from research: how others taught, built or moved a robot, and whether their code may be used | [wiki/papers/README.md](wiki/papers/README.md), then the one page of the topic |
-| to compute something: the torque of a drive motor | [wiki/concepts/README.md](wiki/concepts/README.md); run its calculator with the robot's own numbers, `python tools/calc/<name>.py --help` |
+| to compute something: torque of a drive motor or an arm's joint, gears, motor heat, battery run time, wire and fuse, PID gains, wheel speeds and odometry, quaternions, inverse kinematics, tipping, sensor fusion, bus speed, a camera's view, delay | [wiki/concepts/README.md](wiki/concepts/README.md); run its calculator with the robot's own numbers, `python tools/calc/<name>.py --help` |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
 | to connect an agent to FreeCAD or KiCad | [mcp/README.md](mcp/README.md) |
 | an idea: problems, products and gaps in farming, health, industry, schools and more | [wiki/applications/README.md](wiki/applications/README.md) |

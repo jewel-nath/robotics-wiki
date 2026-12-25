@@ -194,6 +194,7 @@ Before reporting a camera pipeline working:
 - References: [drivers.md](references/drivers.md), [calibration.md](references/calibration.md),
   [image-pipeline.md](references/image-pipeline.md), [apriltag.md](references/apriltag.md),
   [detection-node.md](references/detection-node.md).
+- Formula and calculator: [what a camera sees](../../wiki/concepts/what-a-camera-sees.md), its width, its pixels and its depth error.
 - Wiki: [OpenCV](../../wiki/software/perception/opencv.md), [image_pipeline](../../wiki/software/perception/image-pipeline.md),
   [AprilTag](../../wiki/software/perception/apriltag.md), [tf2](../../wiki/software/ros2/tf2.md),
   [URDF](../../wiki/software/ros2/urdf.md), [ROS 2](../../wiki/software/ros2/ros2.md),

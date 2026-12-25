@@ -31,8 +31,10 @@ For the joints of arms, hands, heads, waists and legs. For wheels see [Choose a 
 
 For each joint, add up **mass × 9.81 × how far it is from the joint, measured level**, with the arm stretched out. An example: a hand and a
 load of 0.8 kg at 0.5 m, and an arm of 0.6 kg with its middle at 0.25 m, ask the shoulder for 3.9 + 1.5 = 5.4 N·m (computed).
+[The calculator](../concepts/size-an-arm-joint.md) does it with your numbers, in kg·cm too.
 
-- **Compare it with the rated torque,** which a motor holds all day. Peak and stall torque last seconds.
+- **Compare it with the rated torque,** which a motor holds all day. Peak and stall torque last seconds:
+  [how many](../concepts/motor-heat.md).
 - **Leave half in reserve** for moving, friction and what you forgot. The example wants a motor of about 8 N·m, so a DM-J4340P.
 - **No rated torque in the sheet?** Take a third of stall. Feetech's own figures are in that ratio [1].
 - **Every motor near the hand is a load for the shoulder.** Work from the hand inwards, and do the sum again when a motor changes.
@@ -66,7 +68,7 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
   XL330, XC330 and XM models. Feetech's STS servos and the XL430 do not. Feetech's
   [HLS series](../components/motors/feetech-hls.md) can hold a torque that you set, which is enough for a gripper [11].
 - **Easy to push back.** Low gearing, 6:1 to 10:1, lets a person move the arm and forgives a knock. High gearing, such as Feetech's 345:1 or
-  the 4340's 40:1, holds better and breaks sooner.
+  the 4340's 40:1, holds better and breaks sooner. [Why the ratio counts squared](../concepts/gears-and-quasi-direct-drive.md).
 - **Learning from demonstrations** needs the measured angle of every joint, so no hobby servos. The software matters as much:
   [LeRobot](../robot-learning/frameworks/lerobot.md) knows Feetech and Dynamixel out of the box.
 - **Supply.** Six small servos fit a 12 V, 10 A supply. A pair of CAN arms needs a 24 V battery or a strong supply, fuses and thick wire:

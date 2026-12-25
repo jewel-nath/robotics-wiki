@@ -237,7 +237,7 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 | Field | Values |
 |---|---|
 | `area` | as for tools |
-| `calculator` | its script, such as `tools/calc/drive_motor.py`; the line stays out when there is none |
+| `calculator` | its script, such as `tools/calc/drive_motor.py`, or a list of two that go opposite ways; the line stays out when there is none |
 | `prerequisites` | list of concept slugs |
 | `related` | list of slugs: concepts, skills, parts |
 
@@ -248,8 +248,12 @@ that makes no sense. [drive_motor.py](../tools/calc/drive_motor.py) is the one t
 - **The worked example is a test.** The page shows a call in a block `bash` and its answer in a block `text`. The lint runs the call and
   compares, letter by letter. The first call also fills the fields of the calculator on the website.
 - **An input that nobody can guess has no default.** One with a default is printed as `(assumed)`.
+- **A result may be a word** where there is no number, such as `never`. No calculator says "safe"; it gives a margin, and its docstring says what it leaves out.
+- **`CURVE` and a function `curve`** draw a line over time on the website, and `--curve` prints its points: [pid.py](../tools/calc/pid.py).
+- **Each formula is checked in a second way** in [calc_test.py](../tools/calc_test.py): there and back, a balance of energy, a simulation, or a figure that
+  somebody else published. A calculator without such a check fails the test.
 - **The website computes with the same function.** `tools/calc_to_js.py` translates `calculate` when the site is built, and stops at
-  what it does not know: it takes numbers, lists, `if`, loops and `math`. `tools/site/calculators_test.py` compares both with 300 sets of numbers.
+  what it does not know: it takes numbers, lists, `if`, loops and `math`. `tools/site/calculators_test.py` compares both with 300 sets of numbers. Fields take 0.5 and 0,5, and refuse 1,200.
 
 ## `type: stage`
 

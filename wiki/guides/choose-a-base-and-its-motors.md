@@ -48,6 +48,7 @@ a shelf without shuffling. The one published test found 9 of 10 successes for su
 planning figures on the safe side that nobody measured for your robot.
 
 A pair of wheels pushes with 2 × torque ÷ wheel radius. Use the torque a motor gives **all day**, not the stall torque.
+[The calculator](../concepts/size-a-drive-motor.md) takes your own ramp, wheel and carpet, and [another one](../concepts/wheels-and-odometry.md) gives the speed of each wheel.
 
 | Two of these | Torque all day | Push | Carries on carpet | Speed |
 |---|---|---|---|---|
@@ -83,7 +84,7 @@ Models: [Wheels and casters](../components/mechanical/wheel-caster.md).
 - **Put the battery and the motors as low as possible, and between the wheels.** [Mobile ALOHA](../robots/mobile-aloha.md) uses its battery as
   ballast for this reason.
 - **Draw the shape between the points that touch the floor.** The centre of mass must stay inside it with the arms stretched out, on a
-  ramp and while braking. Keep a margin of a few centimetres, and check it in a [simulation](../build-with-ai/simulation/steps.md).
+  ramp and while braking. Keep a margin of a few centimetres. [Work out where it tips](../concepts/tipping-and-braking.md), and check it in a [simulation](../build-with-ai/simulation/steps.md).
 - **Try it:** load the base with weights, drive, brake hard and measure the motor current. TidyBot++'s
   authors loaded their base to 122 kg [3].
 

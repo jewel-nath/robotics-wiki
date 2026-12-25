@@ -63,7 +63,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **Press on the ring that sits in the part,** never through the balls.
 - **Belt ratio** = teeth of the large pulley ÷ teeth of the small one. 60 and 20 teeth give 3:1. At least six teeth of the small pulley should be in the belt.
 - **Closed belts come in fixed lengths.** Look at the list first, then set the distance of the shafts, with a slot of 2 to 3 mm to tighten the belt.
-- **Torque behind a gearbox** = motor torque x ratio x efficiency. The MG17-G5 has 90 % [1], so 0.4 N·m become 1.8 N·m (computed). Its limit
+- **[Torque behind a gearbox](../../concepts/gears-and-quasi-direct-drive.md)** = motor torque x ratio x efficiency. The MG17-G5 has 90 % [1], so 0.4 N·m become 1.8 N·m (computed). Its limit
   is 9 N·m [1].
 - **Rail:** screw it to something flat and stiff, metal at best. Clean off the shipping oil and grease it. Several rails in one machine: tighten one, let
   the second one find its place.

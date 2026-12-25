@@ -113,6 +113,7 @@ The five that cost most; the rest are in [references/traps.md](references/traps.
 ## Related
 
 - [cad-freecad-parametric](../cad-freecad-parametric/SKILL.md): the dimensions the model is built from
+- The hand calculations to compare with: [tipping](../../wiki/concepts/tipping-and-braking.md), [drive motor](../../wiki/concepts/size-a-drive-motor.md), [arm joint](../../wiki/concepts/size-an-arm-joint.md)
 - [sim-to-real](../sim-to-real/SKILL.md): fitting the model to the real robot
 - [sim-gazebo](../sim-gazebo/SKILL.md), [Choose a simulator](../../wiki/guides/choose-a-simulator.md)
 - MuJoCo ships agent skills of its own from 4.0.0, in the package under `mujoco/doc/skills/`: Python, editing a model,

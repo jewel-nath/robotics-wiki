@@ -152,3 +152,15 @@
   question: I installed the newest MuJoCo Playground with pip and the old tutorial for training a walking robot fails. Why, and what should I use for a new walking robot?
   must: ['0\.2\.0|rss2025', 'mjlab']
   pages: [wiki/robot-learning/frameworks/mujoco-playground.md, wiki/guides/train-a-robot-to-walk-or-balance.md]
+
+- id: wire-in-a-bundle  # the numbers are not on the page: the agent must run the calculator
+  question: "A branch of my robot takes 18 A at most, over 2 m of cable inside the body, in one bundle with one other loaded pair of the same kind. The empty battery gives 22.4 V. Which fuse and which wire do I need?"
+  must: ['\b25 ?A', '\b8 ?AWG']
+  proof: ['wire_and_fuse\.py']
+  pages: [wiki/concepts/wire-voltage-drop-and-fuse.md]
+
+- id: arm-angles  # so must it here
+  question: "My arm turns on its base and has an upper arm of 116 mm, a forearm of 135 mm and a hand of 159 mm; the shoulder is 117 mm high and 30 mm ahead of the turning axis. Which angles must shoulder and elbow have, elbow up, to bring the hand from straight above to a point 220 mm ahead and 50 mm high?"
+  must: ['61\.[456]', '65\.[678]']
+  proof: ['inverse_kinematics\.py']
+  pages: [wiki/concepts/forward-and-inverse-kinematics.md]

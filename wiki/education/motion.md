@@ -6,7 +6,7 @@ tags: [kinematics, beginner-friendly, python]
 keywords: [learn, course, pid, control, encoder, feedback, feedforward, gains, tuning, motor-control, speed-control, matrices, simulation]
 picks: [wpilib-tuning, understanding-pid, beginners-pid]
 build: Hold the speed of a wheel while you brake it by hand, first a simulated one and then a gear motor with encoder
-build_with: [components/motors/dc-gear-motor, components/sensors/encoder, lab-tools/sets/test-a-motor, concepts/size-a-drive-motor]
+build_with: [components/motors/dc-gear-motor, components/sensors/encoder, lab-tools/sets/test-a-motor, concepts/pid-control]
 evidence: researched
 last_verified: 2026-12-25
 ---
@@ -23,8 +23,8 @@ Here the motor learns to obey. You need a little Python from [Computer](computer
 - **P, I and D:** P pushes in proportion to the error, I removes the error that stays, D brakes before the target.
 - **Feedforward:** first give the power that you expect to need, then let the loop correct the rest. For the speed of a
   wheel that alone does fairly well [1].
-- **Limits:** a motor cannot give more than full power. If the I part goes on adding, the wheel shoots past the target.
-- **Rad, degrees and rpm:** write the unit into the name of each variable. Many wild motions are only a wrong unit.
+- **Limits:** a motor cannot give more than full power, and [gets hot](../concepts/motor-heat.md) long before that hurts the program. If the I part goes on adding, the wheel shoots past the target.
+- **[Rad, degrees and rpm](../concepts/frames-units-and-rotations.md):** write the unit into the name of each variable. Many wild motions are only a wrong unit.
 - **Vectors and matrices:** you need them from the stage [Arms](arms.md) on; see what they do before you compute with them.
 
 <!-- index:start -->
@@ -56,7 +56,8 @@ for step in range(400):
 ```
 
 With these gains the wheel stops at 67 rpm, and at 53 under the brake: P alone never gets there. Set `Ki` to 0.05, and it comes back to 100 rpm
-about one second after the brake. We ran both on 2026-12-25. Now find gains that are quicker, and gains that make it swing.
+about one second after the brake. We ran both on 2026-12-25. Now find gains that are quicker, and gains that make it swing: the page [PID control](../concepts/pid-control.md)
+has the same wheel with fields to type in and a drawing.
 
 **Then a real wheel.** Take a [gear motor with an encoder](../components/motors/dc-gear-motor.md), its driver and your microcontroller. Print target and
 speed, start with P alone, and add I. The [set for testing a motor](../lab-tools/sets/test-a-motor/README.md) has supply and clamps. Clamp the motor, keep

@@ -51,7 +51,8 @@ For wheeled robots, arms and small humanoids indoors. A robot that never leaves 
 | ZED Mini | 0.1 to 9 m | 10 cm | wide | your NVIDIA chip | $399 |
 | ZED 2i | 0.3 to 12 m | 30 cm | wide | your NVIDIA chip | $499 |
 
-Figures and their sources are on the cameras' pages; the makers state them, and nobody here measured them side by side. Prices on
+Figures and their sources are on the cameras' pages; the makers state them, and nobody here measured them side by side. [What a camera sees](../concepts/what-a-camera-sees.md) computes the
+width of the view and the error of the depth at your distance. Prices on
 2026-12-23.
 
 ## What decides it

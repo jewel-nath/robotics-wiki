@@ -89,6 +89,7 @@ message until its transform is available [7].
 
 **The conventions** that make other people's code work on your robot:
 
+- Angles from a quaternion and back: [a calculator](../../concepts/frames-units-and-rotations.md).
 - **REP 103** [8]: SI units (metres, radians, seconds); right-handed frames with x forward, y left,
   z up on a body; east-north-up for local geographic frames; camera `_optical` frames with z
   forward, x right, y down; quaternions preferred for rotation.

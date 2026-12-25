@@ -188,6 +188,7 @@ Before reporting localization or a map done:
   [slam-toolbox.md](references/slam-toolbox.md), [rtabmap.md](references/rtabmap.md),
   [lidar-odometry.md](references/lidar-odometry.md), [vio-calibration.md](references/vio-calibration.md),
   [bags-evaluation.md](references/bags-evaluation.md).
+- Formula and calculator: [joining sensors with a Kalman filter](../../wiki/concepts/kalman-filter.md), [wheels and odometry](../../wiki/concepts/wheels-and-odometry.md).
 - Wiki: [robot_localization](../../wiki/software/perception/robot-localization.md),
   [slam_toolbox](../../wiki/software/perception/slam-toolbox.md), [RTAB-Map](../../wiki/software/perception/rtab-map.md),
   [Cartographer](../../wiki/software/perception/cartographer.md), [KISS-ICP](../../wiki/software/perception/kiss-icp.md),

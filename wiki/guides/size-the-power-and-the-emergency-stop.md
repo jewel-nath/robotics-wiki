@@ -36,7 +36,8 @@ watt meter in the battery lead as soon as it moves.
 ## 2. Choose the battery
 
 **Energy in Wh = watts × hours ÷ 0.85.** The 0.85 is the part of a lithium battery that you should use. A robot that draws 100 W runs 2.5 hours
-from 300 Wh (computed).
+from 300 Wh (computed). [The calculator](../concepts/battery-run-time-and-peak-current.md) does it for your pack, and gives the peak current
+at the empty pack, which is higher than at the full one.
 
 | Kind | Take it for | Know |
 |---|---|---|
@@ -82,6 +83,7 @@ the battery has room for step 7.
 - **One main fuse right at the battery's plus pole.** Everything before it can burn.
 - **One fuse for each branch:** left arm, right arm, base, lift, computer. A blown one tells you where the fault is.
 - **Size:** about 1.25 times the branch's normal current, and never more than its wire can carry. A bigger fuse is not a repair.
+- **Fuse and wire together:** [the calculator](../concepts/wire-voltage-drop-and-fuse.md) takes current, length, voltage, bundle and heat.
 - **Which fuse and which box:** [Fuses and fuse boxes](../components/power/fuse.md).
 - **Read the voltage printed on it.** It must be above your full battery, for DC. Glass fuses for the mains are no good for a battery.
 
@@ -99,7 +101,8 @@ the battery has room for step 7.
 | 6 AWG, 13.3 mm² | 101 A | 0.05 V |
 | 4 AWG, 21.1 mm² | 135 A | 0.03 V |
 
-The last column is computed. **Use half of the first figure** in a bundle, in a cable chain or inside a closed body. Take silicone wire where
+The last column is computed for copper at 20 °C; a wire that has warmed up to 70 °C loses a fifth more. **Plan with half of the first figure.** It is a bold one: the machine standard IEC 60204-1 allows 12 AWG about
+21 A in a closed channel and 26 A in free air of 40 °C ([table and sources](../concepts/wire-voltage-drop-and-fuse.md#the-math)). Several loaded pairs in one bundle bear less still. Take silicone wire where
 it bends, and crimp the lugs: solder breaks where a wire moves. The plugs: [Power plugs and wire](../components/power/power-connector.md).
 
 ## 6. One converter for each kind of load
@@ -170,7 +173,7 @@ A robot of 35 kg with two CAN arms, two hub motors and an Orin NX (all figures c
 | Watts | computer 40, sensors 10, arms 2 × 40, driving on carpet a third of the time 20, drivers and losses 15: **165 W** |
 | Battery for 3 hours | 165 × 3 ÷ 0.85 = **580 Wh**: 8 LiFePO4 cells of 24 Ah |
 | Peak | base 2 × 15 A, arms 2 × 10 A, computer 2 A: about **50 A** for seconds |
-| BMS, main fuse, main wire | 60 A, 60 A, 4 AWG by the half rule of step 5; 6 AWG if it is short and lies free |
+| BMS, main fuse, main wire | 80 A, because the empty pack must give 58 A for the same watts; 60 A; 4 AWG by the half rule of step 5, and 6 AWG only if it is short and lies free |
 | Branches: fuse and wire | base 30 A on 8 AWG, each arm 15 A on 14 AWG, computer 5 A on 18 AWG |
 | Stop | category 1: the driver's stop input at once, contactor after 1 s |
 

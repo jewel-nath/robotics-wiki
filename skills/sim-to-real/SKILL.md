@@ -205,6 +205,7 @@ Before reporting a transfer step done:
   [ranges.md](references/ranges.md), [mujoco.md](references/mujoco.md),
   [isaac-lab.md](references/isaac-lab.md), [gazebo.md](references/gazebo.md),
   [deployment.md](references/deployment.md).
+- Formula and calculator: [delay from the policy to the motor](../../wiki/concepts/delay-from-policy-to-motor.md), [how fast a bus is](../../wiki/concepts/how-fast-a-bus-is.md), [the rotor's inertia behind gears](../../wiki/concepts/gears-and-quasi-direct-drive.md).
 - Wiki: [MuJoCo](../../wiki/software/simulation/mujoco.md), [Isaac Sim](../../wiki/software/simulation/isaac-sim.md),
   [Gazebo](../../wiki/software/simulation/gazebo.md), [choose a simulator](../../wiki/guides/choose-a-simulator.md),
   [ros2_control](../../wiki/software/manipulation/ros2-control.md), [URDF](../../wiki/software/ros2/urdf.md),

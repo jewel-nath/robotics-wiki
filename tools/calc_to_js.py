@@ -32,12 +32,13 @@ class Script:
         self.path = path
         tree = ast.parse(path.read_text(encoding="utf-8"))
         self.functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
-        self.constants = [node for node in tree.body if isinstance(node, ast.Assign) and node.targets[0].id not in ("INPUTS", "OUTPUTS")]
+        self.constants = [node for node in tree.body if isinstance(node, ast.Assign) and node.targets[0].id not in ("INPUTS", "OUTPUTS", "CURVE")]
         self.names = {node.name for node in self.functions}
 
     def javascript(self) -> str:
         constants = [f"const {node.targets[0].id} = {self.value(node.value)};" for node in self.constants]
-        return "\n".join([HELPERS, *constants, *map(self.function, self.functions), "export { calculate };", ""])
+        offered = ", ".join(name for name in ("calculate", "curve") if name in self.names)
+        return "\n".join([HELPERS, *constants, *map(self.function, self.functions), f"export {{ {offered} }};", ""])
 
     def unknown(self, node: ast.AST) -> SystemExit:
         return SystemExit(f"{self.path.name}, line {node.lineno}: tools/calc_to_js.py cannot translate {ast.unparse(node)[:60]!r}")
@@ -57,6 +58,8 @@ class Script:
                 return ""
             case ast.Expr(value=ast.Call(func=ast.Attribute(value=ast.Name(id=name), attr="append"), args=[one])):
                 return f"{name}.push({self.value(one)});"
+            case ast.Expr(value=ast.Call(func=ast.Name(id=name))) if name in self.names:  # a function that changes a list
+                return f"{self.value(node.value)};"
             case ast.Assign(targets=[target]):
                 return f"{self.value(target)} = {self.value(node.value)};"
             case ast.AugAssign() if type(node.op) in OPERATORS:

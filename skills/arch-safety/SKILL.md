@@ -195,6 +195,7 @@ Before reporting a robot's safety and security layers done:
 - References: [standards.md](references/standards.md), [stop-chain.md](references/stop-chain.md),
   [software-layers.md](references/software-layers.md), [watchdog-node.md](references/watchdog-node.md),
   [sros2.md](references/sros2.md).
+- Formula and calculator: [tipping and braking](../../wiki/concepts/tipping-and-braking.md), [wire and fuse](../../wiki/concepts/wire-voltage-drop-and-fuse.md). Neither proves that a robot is safe.
 - Wiki: [SROS2](../../wiki/software/ros2/sros2.md), [ROS 2](../../wiki/software/ros2/ros2.md),
   [ros2_control](../../wiki/software/manipulation/ros2-control.md), [Nav2](../../wiki/software/navigation/nav2.md),
   [MoveIt 2](../../wiki/software/manipulation/moveit2.md), [Fast DDS](../../wiki/software/ros2/fast-dds.md),

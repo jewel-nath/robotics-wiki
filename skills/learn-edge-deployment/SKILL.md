@@ -173,6 +173,7 @@ Before reporting a model deployed:
   [perception-camera](../perception-camera/SKILL.md), [ops-docker-ci](../ops-docker-ci/SKILL.md),
   [ops-bringup](../ops-bringup/SKILL.md), [ops-fleet](../ops-fleet/SKILL.md), [arch-safety](../arch-safety/SKILL.md),
   [ros2-control](../ros2-control/SKILL.md), [ros2-core](../ros2-core/SKILL.md).
+- Formula and calculator: [delay from the policy to the motor](../../wiki/concepts/delay-from-policy-to-motor.md).
 - Wiki: [TensorRT](../../wiki/robot-learning/frameworks/tensorrt.md), [jetson-containers](../../wiki/software/ros2/jetson-containers.md),
   [Docker](../../wiki/software/ros2/docker.md), [YOLO](../../wiki/robot-learning/models/yolo.md),
   [GR00T](../../wiki/robot-learning/models/gr00t.md), [pi0](../../wiki/robot-learning/models/pi0.md),

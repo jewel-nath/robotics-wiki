@@ -13,7 +13,7 @@ last_verified: 2026-12-24
 # Fuses and fuse boxes
 
 A fuse protects the wire behind it from burning. It does not protect a motor or a person. Every battery robot needs one main fuse and one for each branch. How
-many amps, and which wire: [steps 4 and 5 of the guide](../../guides/size-the-power-and-the-emergency-stop.md#4-fuses-protect-wires).
+many amps, and which wire: [work it out](../../concepts/wire-voltage-drop-and-fuse.md); the rules are in [steps 4 and 5 of the guide](../../guides/size-the-power-and-the-emergency-stop.md#4-fuses-protect-wires).
 
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.

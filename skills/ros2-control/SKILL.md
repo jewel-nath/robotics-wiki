@@ -188,6 +188,7 @@ commands as step 4. The Gazebo side as a whole comes in a later simulation skill
 
 ## Related
 
+- Formula and calculator: [PID control](../../wiki/concepts/pid-control.md), [wheels and odometry](../../wiki/concepts/wheels-and-odometry.md).
 - Wiki: [ros2_control](../../wiki/software/manipulation/ros2-control.md), [URDF](../../wiki/software/ros2/urdf.md),
   [tf2](../../wiki/software/ros2/tf2.md), [ROS 2](../../wiki/software/ros2/ros2.md),
   [PlotJuggler](../../wiki/software/ros2/plotjuggler.md) for plotting joint states.

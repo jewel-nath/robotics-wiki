@@ -18,6 +18,8 @@ jobs:
           enable-cache: false
       - name: Check frontmatter, links, registry and generated sections
         run: uv run tools/lint.py
+      - name: Check the formulas of the calculators in a second way
+        run: uv run tools/calc_test.py
       - name: Compare the calculators with their translation for the website
         run: uv run tools/site/calculators_test.py
       - name: Build the website and check its links

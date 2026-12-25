@@ -17,11 +17,12 @@ Here a robot goes where you point. You need [Robot Software](robot-software.md) 
 
 ## What to know
 
-- **Odometry:** counting the turns of the wheels tells where the robot is. Each slip adds an error, and it never goes away by itself.
+- **Odometry:** counting the turns of the wheels tells where the robot is. Each slip adds an error, and it never goes away by itself. [The formulas](../concepts/wheels-and-odometry.md) for
+  each kind of base, and [how a filter joins other sensors](../concepts/kalman-filter.md).
 - **Lidar:** measures the distance all round, many times a second. It sees neither glass nor a table top above it.
 - **Map:** a picture with free, blocked and unknown squares. [SLAM](../guides/choose-a-slam-system.md) makes it while the robot does not know yet where it is.
 - **Finding itself:** later the robot compares the scan with the map. Tell it once where it starts.
-- **Two planners:** one finds the way through the whole map, the other steers round the chair that was not there yesterday.
+- **Two planners:** one finds the way through the whole map, the other steers round the chair that was not there yesterday. How hard may it brake? [Tipping](../concepts/tipping-and-braking.md).
 - **Costmap:** walls with a soft border round them, so that the robot does not scrape along.
 - **Nav2** joins all this in ROS 2, and [behaviour trees](../software/navigation/behaviortree-cpp.md) say what to do when the way is blocked.
 

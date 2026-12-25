@@ -21,7 +21,8 @@ some Python from [Computer](computer.md).
 - **Node and topic:** a node is a program, a topic a channel with a name. The lidar's node sends on `/scan`, and whoever wants it listens.
 - **Service and action:** a question with an answer, and a job that takes time, reports and can be cancelled.
 - **Launch file:** starts all the programs of a robot with one command.
-- **Frames:** where each part is, seen from the others. [tf2](../software/ros2/tf2.md) keeps count.
+- **Frames:** where each part is, seen from the others. [tf2](../software/ros2/tf2.md) keeps count. [Which way x points, and what a
+  quaternion is](../concepts/frames-units-and-rotations.md).
 - **URDF:** the file that describes [links and joints](../software/ros2/urdf.md). Viewer, simulator and planner read the same one.
 - **Record and replay:** a bag keeps every message of a run, so you look for a fault without the robot.
 - **One version for all:** ROS 2 has a release each year, and each belongs to an Ubuntu. This wiki takes

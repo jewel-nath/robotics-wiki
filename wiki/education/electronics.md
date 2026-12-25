@@ -28,7 +28,8 @@ lithium cells: read [the rules that prevent a fire](../components/power/battery.
 - **PWM:** switched on and off very fast, a pin dims a light, tells a servo its angle, or sets the speed of a motor.
 - **A pin never feeds a motor.** A motor takes far more current than a pin gives. It gets its own supply and a
   [driver](../components/motor-drivers/dc-motor-driver.md).
-- **Buses:** I2C, SPI and serial carry many values over a few wires.
+- **Buses:** I2C, SPI and serial carry many values over a few wires. [How fast one is](../concepts/how-fast-a-bus-is.md) depends mostly on waiting.
+- **Wire and fuse** belong together, and the fuse protects the wire: [work both out](../concepts/wire-voltage-drop-and-fuse.md) before you connect a battery.
 - **Measure before you guess:** a [multimeter](../lab-tools/measuring/multimeter.md) finds the broken wire in a minute.
 
 <!-- index:start -->

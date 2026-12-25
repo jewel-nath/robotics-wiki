@@ -2,7 +2,7 @@
 # enforces them from this file, so change both together. Where an enum is one word instead of a list,
 # it is the name of a list in tools/words.yaml.
 
-areas: &areas [cad, pcb, sim, ros2, firmware, perception, nav, manip, control, learning, video, docs]
+areas: &areas [cad, pcb, sim, ros2, firmware, perception, nav, manip, control, power, learning, video, docs]
 
 common:
   # Every wiki page also ends with one numbered list under "## Sources"; the lint checks it.

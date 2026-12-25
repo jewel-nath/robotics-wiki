@@ -17,6 +17,7 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | [common.py](common.py) | Shared helpers for the scripts above |
 | [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website. A line with a `#` is a heading that went to another page. A page moves again: change its new path here too, or the build fails |
 | [calc/](calc/drive_motor.py) | Calculators, one script for each formula, such as `drive_motor.py`: plain Python without packages, with units, `--help` and `--json`. Each belongs to a page of [wiki/concepts/](../wiki/concepts/README.md), whose example the lint runs. [How to write one](../docs/frontmatter.md#type-concept) |
+| [calc_test.py](calc_test.py) | Checks each calculator against something that is not its own formula: there and back, energy, a simulation, a published figure. A few seconds; it also runs on GitHub |
 | [calc_to_js.py](calc_to_js.py) | Translates the formula of a calculator into JavaScript when the site is built, so that a visitor can try own numbers with the same formula |
 | [site/calculators_test.py](site/calculators_test.py) | Compares each calculator with its translation, with 300 sets of numbers. Needs Node.js. It also runs on GitHub |
 

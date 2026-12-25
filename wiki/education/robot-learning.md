@@ -24,6 +24,7 @@ the stage [Arms](arms.md).
 - **Data decide:** what no demonstration shows, the policy cannot do. Move the thing, change the light, show also how to repair a mistake.
 - **Count honestly:** try it 20 times from starts that it never saw, and write down each failure. One good film proves nothing.
 - **Large models (VLA):** [trained on many robots](../guides/choose-a-robot-learning-policy.md), they take words and pictures. You still show them your task.
+- **Delay:** a robot acts on an old picture. [How far its hand moves meanwhile](../concepts/delay-from-policy-to-motor.md).
 - **The computer:** training wants a graphics card, your own or a rented one. [How much for which policy](../robot-learning/frameworks/lerobot.md).
 
 <!-- index:start -->

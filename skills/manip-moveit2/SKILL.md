@@ -178,6 +178,7 @@ Before reporting MoveIt working on an arm:
   [move-group-interface.md](references/move-group-interface.md), [moveit-py.md](references/moveit-py.md),
   [servo.md](references/servo.md), [task-constructor.md](references/task-constructor.md),
   [perception.md](references/perception.md), [debugging.md](references/debugging.md).
+- Formula and calculator: [forward and inverse kinematics](../../wiki/concepts/forward-and-inverse-kinematics.md) of a small arm, to check a result by hand.
 - Wiki: [MoveIt 2](../../wiki/software/manipulation/moveit2.md), [OMPL](../../wiki/software/manipulation/ompl.md),
   [cuRobo](../../wiki/software/manipulation/curobo.md), [Drake](../../wiki/software/manipulation/drake.md),
   [Pinocchio](../../wiki/software/manipulation/pinocchio.md), [Robotics Toolbox for Python](../../wiki/software/manipulation/robotics-toolbox-python.md),

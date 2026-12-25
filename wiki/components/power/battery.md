@@ -13,7 +13,8 @@ last_verified: 2026-12-24
 # Batteries
 
 A robot needs a pack that gives its peak current, fits its voltage and switches itself off in time. How large it must be is worked out in
-[Size the power and the emergency stop](../../guides/size-the-power-and-the-emergency-stop.md). This page helps to choose the thing itself.
+[Size the power and the emergency stop](../../guides/size-the-power-and-the-emergency-stop.md), and a [calculator](../../concepts/battery-run-time-and-peak-current.md) gives hours and
+peak current. This page helps to choose the thing itself.
 
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.

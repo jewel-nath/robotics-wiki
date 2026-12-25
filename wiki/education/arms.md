@@ -6,7 +6,7 @@ tags: [kinematics, motion-planning, grasping, so-101, moveit]
 keywords: [learn, course, robot-arm, forward-kinematics, inverse-kinematics, jacobian, singularity, pick-and-place, workspace]
 picks: [robot-academy, modern-robotics, robotic-manipulation]
 build: Pick up a block with an SO-101 arm, first in simulation and then on the table
-build_with: [robots/so-101, lab-tools/sets/build-an-so-101]
+build_with: [robots/so-101, lab-tools/sets/build-an-so-101, concepts/forward-and-inverse-kinematics]
 evidence: researched
 last_verified: 2026-12-25
 ---
@@ -17,9 +17,9 @@ Learn first how one joint holds its angle (the stage Motion), and a little Pytho
 
 ## What to know
 
-- **Forward kinematics:** from the joint angles to the place of the hand. There is always exactly one answer.
+- **Forward kinematics:** from the joint angles to the place of the hand. There is always exactly one answer. [Try both ways with your own numbers](../concepts/forward-and-inverse-kinematics.md).
 - **Inverse kinematics:** from the place of the hand to the joint angles. There can be several answers, or none.
-- **Frames:** where the hand is, seen from the base, from the camera or from the thing to grasp. Most mistakes of beginners are a wrong frame.
+- **Frames:** where the hand is, seen from the base, from the camera or from the thing to grasp. Most mistakes of beginners are a wrong frame. [Frames and rotations](../concepts/frames-units-and-rotations.md).
 - **How many joints are enough:** six give the hand any place and any direction. The SO-101 has five and a gripper [1], so it reaches a
   point, but not from every side.
 - **Bad poses:** where the arm is stretched out or two axes line up, it can no longer move in one direction, and the joints race.

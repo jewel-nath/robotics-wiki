@@ -619,18 +619,18 @@ def check_calculators(report: Report) -> None:
     named = {}
     for path in wiki_pages("concepts"):
         data, _ = load_frontmatter(path)
-        script = str((data or {}).get("calculator") or "")
-        if not script:
-            continue
         where = rel(path)
-        if ROOT / script not in calculators():
-            report.error(where, "E030", f"'calculator' is '{script}', which is no script in tools/calc/")
-            continue
-        named[script] = where
-        calls = [call for call in CALL.findall(read_text(path)) if call[0] == script]
-        if not calls:
-            report.error(where, "E030", f"the page shows no call of its calculator: a block ```bash with 'python {script} ...', and its answer in a block ```text")
-        for _, name, words, shown in calls:
+        scripts = [str(script) for script in as_list((data or {}).get("calculator"))]
+        shown_calls = CALL.findall(read_text(path)) if scripts else []
+        for script in scripts:
+            if ROOT / script not in calculators():
+                report.error(where, "E030", f"'calculator' names '{script}', which is no script in tools/calc/")
+                continue
+            named[script] = where
+            if not any(call[0] == script for call in shown_calls):
+                report.error(where, "E030", f"the page shows no call of its calculator: a block ```bash with 'python {script} ...', and its answer in a block ```text")
+        calls = [call for call in shown_calls if call[0] in named]
+        for script, name, words, shown in calls:
             try:
                 module = load_calculator(ROOT / script)
                 import calculator  # tools/calc/calculator.py, which load_calculator has made known

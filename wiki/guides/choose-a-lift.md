@@ -82,7 +82,7 @@ says.
 
 ## Traps
 
-- **It lifts the centre of mass.** MABEL's own check allows 0.80 m/s with the lift down and only 0.47 m/s with it up. Make the top speed
+- **It lifts the centre of mass,** and [the robot tips earlier](../concepts/tipping-and-braking.md). MABEL's own check allows 0.80 m/s with the lift down and only 0.47 m/s with it up. Make the top speed
   depend on the height.
 - **It crushes fingers** where the tubes slide into each other. Cover the gap, and stop when the motor current jumps.
 - **It forgets its height.** Fit an [end switch](../components/sensors/touch-sensor.md) at the bottom and an [encoder](../components/sensors/encoder.md), and find zero at every start. YOR and Nori find it by driving

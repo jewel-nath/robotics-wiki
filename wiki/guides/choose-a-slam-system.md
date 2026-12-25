@@ -84,6 +84,7 @@ ROS Visual SLAM (mono, RGB-D, stereo or stereo plus IMU; NVIDIA GPUs only) [13].
 SLAM owns `map → odom` and relies on `odom → base_link`: SLAM Toolbox subscribes to odometry [2],
 and RTAB-Map takes any odometry on its `odom` input. On wheels, robot_localization provides it:
 
+- What a filter does and how it is misled: [joining sensors](../concepts/kalman-filter.md).
 - One EKF with `world_frame: odom` fuses wheel velocities and the IMU yaw rate and publishes
   `odom → base_link` [12]. Turn off the drive controller's odometry TF, or `base_link` gets two
   parents and the robot jumps.

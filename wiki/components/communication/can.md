@@ -91,6 +91,7 @@ sudo ip link set can0 up type can bitrate 1000000 dbitrate 5000000 fd on
 ## Alternatives
 
 - [RS485](rs485.md): for hub motors, grippers and industrial sensors.
+- One bus or two? [How fast a bus is](../../concepts/how-fast-a-bus-is.md) counts how often it can ask all motors.
 - [Servo adapters](../motor-drivers/servo-adapter.md): for Feetech and Dynamixel servos, which speak another bus.
 
 ## Sources

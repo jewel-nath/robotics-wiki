@@ -38,7 +38,8 @@ from common import ROOT, load_yaml, utf8_output  # noqa: E402
 SESSIONS = 4
 TIME_LIMIT_S = 400
 PROMPT = """You are in the folder of a wiki about building robots. Somebody who builds a robot asks the questions below. Open the files of
-this folder and answer from them only: not from the web, and not from what you already know. If the wiki does not say it, answer that
+this folder and answer from them only: not from the web, and not from what you already know. You may run
+the calculators in tools/calc/ as the wiki says, and no other program. If the wiki does not say it, answer that
 the wiki does not say it.
 
 Answer each question with one line in exactly this form, and write nothing else:
@@ -49,7 +50,7 @@ Questions:
 
 
 def claude_command(model: str | None, effort: str | None, _: Path) -> list[str]:
-    command = ["claude", "-p", "--output-format", "json", "--tools", "Read,Grep,Glob", "--allowedTools", "Read,Grep,Glob"]
+    command = ["claude", "-p", "--output-format", "json", "--tools", "Read,Grep,Glob,Bash", "--allowedTools", "Read,Grep,Glob,Bash(python tools/calc/*)"]
     command += ["--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence"]
     return command + (["--model", model] if model else []) + (["--effort", effort] if effort else [])
 

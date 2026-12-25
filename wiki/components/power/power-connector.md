@@ -35,7 +35,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | more | screw terminals with crimped lugs | large LiFePO4 boxes |
 
 **Wire:** the table for amps and gauge is in [step 5 of the guide](../../guides/size-the-power-and-the-emergency-stop.md#5-wires). Silicone wire stays soft
-where a cable moves.
+where a cable moves. The [calculator for wire and fuse](../../concepts/wire-voltage-drop-and-fuse.md) counts length, bundle and heat too.
 
 ## Using it
 

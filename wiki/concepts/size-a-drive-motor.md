@@ -7,7 +7,7 @@ keywords: [torque, wheel, hub-motor, gear-motor, motor-sizing, slope, ramp, carp
 area: control
 calculator: tools/calc/drive_motor.py
 prerequisites: []
-related: [choose-a-base-and-its-motors, waveshare-ddsm115, dc-gear-motor]
+related: [motor-heat, tipping-and-braking, choose-a-base-and-its-motors, waveshare-ddsm115, dc-gear-motor]
 evidence: researched
 last_verified: 2026-12-25
 ---
@@ -81,11 +81,12 @@ The steady torque reaches the rated one at about 15 kg, so leave some of that ro
 
 ## In practice
 
-- **Compare the steady torque with the rated one, never with the stall torque.** A motor held at its stall torque burns.
+- **Compare the steady torque with the rated one, never with the stall torque.** A motor held at its stall torque burns:
+  [motor heat](motor-heat.md).
 - **The rolling resistance is the weakest number here.** 3 % for hard floors and 18 % for thick carpet are planning figures on the safe side,
   from our [guide on bases](../guides/choose-a-base-and-its-motors.md), and nobody measured them for your robot. Measure yours: pull the
   robot with a luggage scale at a steady speed, and divide the kilograms shown by its mass.
-- **A gearbox** turns slower and stronger: torque times the ratio and its efficiency, speed divided by the ratio.
+- **[A gearbox](gears-and-quasi-direct-drive.md)** turns slower and stronger: torque times the ratio and its efficiency, speed divided by the ratio.
 - **Then choose the motor:** the guide on [bases and their motors](../guides/choose-a-base-and-its-motors.md) has nine pairs of wheels with what they carry.
 
 ## Common mistakes

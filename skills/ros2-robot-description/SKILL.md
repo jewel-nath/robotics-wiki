@@ -168,6 +168,7 @@ Before reporting the description done:
   [sensors-control-display.md](references/sensors-control-display.md),
   [inertials.md](references/inertials.md), [frames.md](references/frames.md),
   [simulators.md](references/simulators.md).
+- Formula and calculator: [frames and rotations](../../wiki/concepts/frames-units-and-rotations.md), from angles to a quaternion and back.
 - Wiki: [URDF](../../wiki/software/ros2/urdf.md), [tf2](../../wiki/software/ros2/tf2.md),
   [ros2_control](../../wiki/software/manipulation/ros2-control.md), [ROS 2](../../wiki/software/ros2/ros2.md),
   [Foxglove](../../wiki/software/ros2/foxglove.md).

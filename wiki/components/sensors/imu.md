@@ -47,6 +47,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 
 - **Heading drifts, tilt does not.** The maker of the DM-IMU-L1 gives 12.7° in an hour for the heading, and less than 0.1° for both tilts [2]. Gravity
   corrects tilt; nothing corrects the heading without a compass, wheels or a map.
+- **Join it with the wheels:** [what a gyro adds](../../concepts/kalman-filter.md).
 - **Hold still at the start.** Read the gyroscope for two seconds and take its mean away. That removes most of the drift.
 - **Screw it down hard,** near the middle. Soft tape makes a filter that you do not know.
 - **Check the axes:** tip the robot forward, and the pitch in ROS must follow with the right sign.

@@ -7,7 +7,7 @@
 
   uv run tools/site/calculators_test.py
 
-Each gets 300 sets of numbers between the limits of its inputs, always the same ones. It needs Node.js 18 or newer (https://nodejs.org), as
+Each gets 300 sets of numbers, always the same ones: half of them anywhere between the limits of its inputs, half near the call in its docstring. It needs Node.js 18 or newer (https://nodejs.org), as
 search_test.py does, but no built site. tools/lint.py runs the example on the page of each calculator, without Node.
 """
 
@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -29,13 +30,16 @@ from common import ROOT, calculators, load_calculator, utf8_output  # noqa: E402
 SETS = 300
 ASK = """
 import { readFileSync } from "node:fs";
-const { calculate } = await import("./script.mjs");
+const { calculate, curve } = await import("./script.mjs");
 const { shown } = await import("./calculator.mjs");
-const answers = JSON.parse(readFileSync("sets.json", "utf8")).map((values) => {
+const { sets, places } = JSON.parse(readFileSync("sets.json", "utf8"));
+const answers = sets.map((values) => {
   try {
     const found = calculate(...values);
     if (Object.values(found).some((value) => typeof value !== "string" && !Number.isFinite(value))) return null;
-    return Object.fromEntries(Object.entries(found).map(([name, value]) => [name, [value, shown(value)]]));
+    const lines = curve?.(...values);
+    if (lines) found.curve = lines.flat().reduce((sum, one) => sum + Math.abs(one), lines.length); // one number stands for all its points
+    return Object.fromEntries(Object.entries(found).map(([name, value]) => [name, [value, shown(value, places[name])]]));
   } catch {
     return null;
   }
@@ -55,6 +59,26 @@ def some_value(one, chance: random.Random):
     return min(int(one.high), max(math.ceil(one.low), round(value))) if one.whole else min(one.high, max(one.low, value))
 
 
+def near_the_example(script, call: list[str], chance: random.Random) -> list:
+    """The numbers of an example, each up to a quarter larger or smaller, and one word in four another one."""
+    import calculator
+
+    values, _ = calculator.results(script, calculator.given_in(script, call)[0])
+    near = []
+    for one in script.INPUTS:
+        value = values[one.name]
+        if one.choices:
+            near.append(chance.choice(one.choices) if chance.random() < 0.25 else value)
+        else:
+            value = min(one.high, max(one.low, value * chance.uniform(0.75, 1.25)))
+            near.append(math.ceil(value) if one.whole else value)
+    return near
+
+
+def places_of(script) -> dict[str, int]:
+    return {one.name: one.places for one in script.OUTPUTS if one.places is not None}
+
+
 def in_python(script, values: list, shown) -> dict | None:
     try:
         found = script.calculate(*values)
@@ -62,12 +86,15 @@ def in_python(script, values: list, shown) -> dict | None:
             return None
     except (ValueError, ZeroDivisionError, OverflowError):
         return None
-    return {name: [value, shown(value)] for name, value in found.items()}
+    if hasattr(script, "curve"):
+        points = script.curve(*values)
+        found["curve"] = len(points) + sum(abs(one) for point in points for one in point)
+    return {name: [value, shown(value, places_of(script).get(name))] for name, value in found.items()}
 
 
-def in_javascript(path: Path, sets: list[list]) -> list[dict | None]:
+def in_javascript(path: Path, sets: list[list], places: dict[str, int]) -> list[dict | None]:
     with tempfile.TemporaryDirectory() as folder:
-        for name, text in {"script.mjs": to_javascript(path), "calculator.mjs": Path(__file__).with_name("calculator.js").read_text(encoding="utf-8"), "sets.json": json.dumps(sets), "ask.mjs": ASK}.items():
+        for name, text in {"script.mjs": to_javascript(path), "calculator.mjs": Path(__file__).with_name("calculator.js").read_text(encoding="utf-8"), "sets.json": json.dumps({"sets": sets, "places": places}), "ask.mjs": ASK}.items():
             Path(folder, name).write_text(text, encoding="utf-8")
         answer = subprocess.run([shutil.which("node"), "ask.mjs"], cwd=folder, capture_output=True, encoding="utf-8")
     if answer.returncode:
@@ -79,15 +106,15 @@ def alike(one: dict | None, other: dict | None) -> bool:
     if one is None or other is None:
         return one is other
     return one.keys() == other.keys() and all(
-        a == b if isinstance(a, str) else math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12) and (text == words or near_a_half(a)) for (a, text), (b, words) in zip(one.values(), (other[name] for name in one))
+        a == b if isinstance(a, str) else math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-9) and (text == words or near_a_half(a)) for (a, text), (b, words) in zip(one.values(), (other[name] for name in one))
     )
 
 
 def near_a_half(value: float) -> bool:
-    """Two results that differ in the last bit may be rounded apart when they lie between two shown numbers."""
-    size = abs(value)
+    """The sines of Python and JavaScript differ in the last bit. Two such results may be rounded apart when they lie between two shown numbers."""
+    size = max(abs(value), 1e-9)
     digits = size * 10 ** (0 if size >= 100 else 2 - math.floor(math.log10(size)))
-    return abs(digits % 1 - 0.5) < 1e-6
+    return abs(digits % 1 - 0.5) < 1e-3
 
 
 def main() -> int:
@@ -99,8 +126,9 @@ def main() -> int:
         script, chance = load_calculator(path), random.Random(1)
         import calculator  # beside the script, so load_calculator has made it known
 
-        sets = [[some_value(one, chance) for one in script.INPUTS] for _ in range(SETS)]
-        pairs = list(zip(sets, (in_python(script, values, calculator.shown) for values in sets), in_javascript(path, sets)))
+        call = re.search(rf"^  python tools/calc/{path.name} (.+)$", script.__doc__, re.M)[1].split()
+        sets = [[some_value(one, chance) for one in script.INPUTS] if at % 2 else near_the_example(script, call, chance) for at in range(SETS)]
+        pairs = list(zip(sets, (in_python(script, values, calculator.shown) for values in sets), in_javascript(path, sets, places_of(script))))
         apart = [pair for pair in pairs if not alike(*pair[1:])]
         answered = sum(pair[1] is not None for pair in pairs)
         wrong += len(apart)

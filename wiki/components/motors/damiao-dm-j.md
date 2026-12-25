@@ -37,7 +37,7 @@ magnetic encoders, one before and one after the gears, so the joint knows its an
 
 - **Supply:** the 24 V versions of the 4310 and 4340 take 15 to 32 V, the 48 V versions 15 to 52 V [2]. The DM-J8009P takes 24 to 48 V in
   one version [4]. An 8-cell LiFePO4 pack, 29.2 V when full, fits it and the 24 V ones.
-- **Bus:** CAN at 1 Mbit/s, or CAN FD [2]. OpenArm runs its motors at 5 Mbit/s [3]. A PC needs a [USB-CAN adapter](../communication/can.md) with FD.
+- **Bus:** CAN at 1 Mbit/s, or CAN FD [2]. OpenArm runs its motors at 5 Mbit/s [3]. [How many joints a bus serves](../../concepts/how-fast-a-bus-is.md). A PC needs a [USB-CAN adapter](../communication/can.md) with FD.
 - **MIT mode** takes a target angle and speed, two gains and a torque in one message. With the gains at zero it is plain torque
   control [2]. There are also position and speed modes.
 - **Set up each motor alone:** its CAN ID, its zero, and the **timeout**, after which it lets go when no message comes [2].
@@ -46,7 +46,7 @@ magnetic encoders, one before and one after the gears, so the joint knows its an
 
 - **An arm falls when the power goes.** No brake is listed for these models, and the low gear ratios turn backwards easily. Plan what
   the arm does at an emergency stop: [Size the power and the emergency stop](../../guides/size-the-power-and-the-emergency-stop.md).
-- **Peak is for seconds.** Size a shoulder by its rated torque while the arm is stretched out.
+- **[Peak is for seconds](../../concepts/motor-heat.md).** Size a shoulder by its rated torque while the arm is stretched out.
 - **"24 V" is not one version.** The 4310 and the 4340 are sold for 24 and for 48 V under the same number, with other speeds [2]. Read the label before mixing.
 - **Braking feeds the battery.** The motors send energy back to the bus, and a full battery cannot take it.
 - **The 4340 is slow and stiff.** 40:1 gives torque, not feel: OpenArm says itself that it is no quasi-direct drive [1].

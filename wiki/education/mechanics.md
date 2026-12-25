@@ -18,8 +18,8 @@ Here you make the parts that nobody sells for your robot. School mathematics is 
 
 ## What to know
 
-- **Torque:** force times distance. A weight held twice as far out pulls the joint twice as hard.
-- **Gears:** a ratio of 1:30 turns 30 times slower and nearly 30 times stronger. The rest is lost as heat.
+- **Torque:** force times distance. A weight held twice as far out pulls the joint twice as hard. [Size a joint](../concepts/size-an-arm-joint.md).
+- **Gears:** a ratio of 1:30 turns 30 times slower and nearly 30 times stronger. The rest is lost as heat. [What else a ratio does](../concepts/gears-and-quasi-direct-drive.md).
 - **Bearings:** let a bearing carry the wheel, not the shaft of the motor.
 - **Stiff by shape:** a rib or a closed box bends far less than a thick flat plate of the same weight.
 - **Layers are weak:** a printed part breaks between its layers. Laid on the bed the right way it can be very strong [1].

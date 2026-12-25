@@ -62,7 +62,8 @@ $230 to $480 for a pair. All but the Koch and Hiwonder's kit use Feetech servos 
 No maker here says at what reach its payload holds, so this is computed from their models: arm
 stretched level, link masses and lengths from each URDF [1][5][9], load at the gripper tip, shoulder
 servo at its stall torque and at half of it. Half is the more useful figure, since a servo cannot
-hold stall for long.
+hold stall for long. Half of stall is still half as much again as the 10 kg·cm that Feetech rates the 12 V STS3215 for all day, so it is a
+figure for a lift and not for a pose: [your own arm](../concepts/size-an-arm-joint.md), [how long](../concepts/motor-heat.md).
 
 | Arm | Shoulder axis to tip | Shoulder servo, stall | Holds at half stall | Holds at stall |
 |---|---|---|---|---|

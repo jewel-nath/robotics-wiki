@@ -120,7 +120,7 @@
 - {ask: how do I start with robotics, pages: [wiki/education/README.md, wiki/education/computer.md]}
 - {ask: learn electronics, pages: [wiki/education/electronics.md]}
 - {ask: learn soldering, pages: [wiki/education/electronics.md, "wiki/education/courses/README.md#adafruit-soldering", wiki/lab-tools/soldering/soldering-station.md, wiki/lab-tools/sets/first-soldering-bench/README.md]}
-- {ask: pid tuning, pages: [wiki/education/motion.md, "wiki/education/courses/README.md#wpilib-tuning", "wiki/education/courses/README.md#understanding-pid"]}
+- {ask: pid tuning, pages: [wiki/concepts/pid-control.md, wiki/education/motion.md, "wiki/education/courses/README.md#wpilib-tuning", "wiki/education/courses/README.md#understanding-pid"]}
 - {ask: reinforcement learning course, pages: ["wiki/education/courses/README.md#hf-deep-rl", "wiki/education/courses/README.md#cs224r", wiki/education/robot-learning.md]}
 - {ask: robot competition, pages: ["wiki/education/courses/README.md#robocup", "wiki/education/courses/README.md#world-robot-olympiad", "wiki/education/courses/README.md#first", "wiki/education/courses/README.md#roboracer", wiki/education/courses/README.md]}
 - {ask: learn cad, pages: [wiki/education/mechanics.md, "wiki/education/courses/README.md#freecad-first-part", "wiki/education/courses/README.md#frc-design"]}
@@ -130,3 +130,14 @@
 - {ask: leader arm or vr headset, pages: [wiki/guides/choose-a-way-to-collect-robot-data.md, wiki/papers/data-collection.md]}
 - {ask: balance robot reinforcement learning, pages: [wiki/guides/train-a-robot-to-walk-or-balance.md]}
 - {ask: simulate cloth, pages: [wiki/software/simulation/newton.md]}
+- {ask: inverse kinematics, pages: [wiki/concepts/forward-and-inverse-kinematics.md]}
+- {ask: which fuse, pages: [wiki/concepts/wire-voltage-drop-and-fuse.md, wiki/components/power/fuse.md]}
+- {ask: wire gauge, pages: [wiki/concepts/wire-voltage-drop-and-fuse.md, wiki/guides/size-the-power-and-the-emergency-stop.md]}
+- {ask: quaternion to euler, pages: [wiki/concepts/frames-units-and-rotations.md]}
+- {ask: mecanum wheel speed, pages: [wiki/concepts/wheels-and-odometry.md]}
+- {ask: kalman filter, pages: [wiki/concepts/kalman-filter.md]}
+- {ask: robot tips over, pages: [wiki/concepts/tipping-and-braking.md]}
+- {ask: motor gets hot, pages: [wiki/concepts/motor-heat.md]}
+- {ask: battery run time, pages: [wiki/concepts/battery-run-time-and-peak-current.md]}
+- {ask: payload of an arm, pages: [wiki/concepts/size-an-arm-joint.md, wiki/guides/choose-a-low-cost-arm.md]}
+- {ask: gear ratio, pages: [wiki/concepts/gears-and-quasi-direct-drive.md, wiki/components/mechanical/bearing-belt-gearbox.md]}

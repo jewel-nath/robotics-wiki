@@ -1883,23 +1883,24 @@ def papers_page(page: Page, body: str, pages: dict[str, Page]) -> str:
 
 
 def concept_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
-    """A concept. One with a calculator gets fields for the reader's own numbers above its mathematics."""
-    file = page.data.get("calculator")
-    if not file:
+    """A concept. One with a calculator gets fields for the reader's own numbers above its mathematics. Two that go opposite ways stand below each other."""
+    files = as_list(page.data.get("calculator"))
+    if not files:
         return article(page, body, pages)
     place = body.index('<h2 id="the-math">')
     entries = main_headings(page)
     entries.insert([slug for slug, _ in entries].index("the-math"), ("calculator", "Try your own numbers"))
-    return article(page, body[:place] + calculator_form(page, versions) + body[place:], pages, entries=entries)
+    forms = "".join(calculator_form(page, file, at, len(files), versions) for at, file in enumerate(files))
+    loads = f'<script type="module" src="{root_of(page)}calculator.js?{versions["calculator.js"]}"></script>\n'
+    return article(page, body[:place] + forms + loads + body[place:], pages, entries=entries)
 
 
-def calculator_form(page: Page, versions: dict[str, str]) -> str:
-    """The fields of a calculator with the numbers of the page's first example, and its results. calculator.js computes them anew."""
-    file = page.data["calculator"]
+def calculator_form(page: Page, file: str, at: int, count: int, versions: dict[str, str]) -> str:
+    """The fields of a calculator with the numbers of its first example on the page, and its results. calculator.js computes them anew."""
     script = load_calculator(ROOT / file)
     import calculator  # tools/calc/calculator.py, which load_calculator has made known
 
-    words = re.search(rf"{re.escape(file)}([^\n]*)", page.body.partition("```bash")[2])[1].split()
+    words = re.search(rf"^python {re.escape(file)}([^\n]*)", page.body, re.M)[1].split()
     values, found = calculator.results(script, calculator.given_in(script, words)[0])
 
     def one_field(one) -> str:
@@ -1907,17 +1908,36 @@ def calculator_form(page: Page, versions: dict[str, str]) -> str:
             choices = "".join(f"<option{' selected' if word == values[one.name] else ''}>{esc(word)}</option>" for word in one.choices)
             field = f'<select name="{one.name}">{choices}</select>'
         else:
-            field = f'<input type="number" inputmode="decimal" name="{one.name}" value="{values[one.name]:g}" min="{one.low:g}" max="{one.high:g}" step="{1 if one.whole else "any"}" data-unit="{esc(one.unit)}" required>'
+            whole = ' data-whole="yes"' if one.whole else ""
+            field = f'<input type="text" inputmode="{"text" if one.low < 0 else "decimal"}" autocomplete="off" name="{one.name}" value="{values[one.name]:g}" data-min="{one.low:g}" data-max="{one.high:g}" data-unit="{esc(one.unit)}"{whole} required>'
         return f'<label><b>{esc(sentence_case(one.label))}</b><span class="with-unit">{field}<i>{esc(one.unit)}</i></span><small>{esc(sentence_case(one.help))}</small></label>'
 
+    def one_result(one) -> str:
+        value = found[one.name]
+        places = f' data-places="{one.places}"' if one.places is not None else ""
+        hidden = " hidden" if isinstance(value, str) else ""
+        return f'<div><dt>{esc(sentence_case(one.label))}</dt><dd><output name="{one.name}"{places}>{calculator.shown(value, one.places)}</output> <span{hidden}>{esc(one.unit)}</span><small>{esc(sentence_case(one.help))}</small></dd></div>'
+
     fields = "\n".join(map(one_field, script.INPUTS))
-    results = "\n".join(f'<div><dt>{esc(sentence_case(one.label))}</dt><dd><output name="{one.name}">{calculator.shown(found[one.name])}</output> {esc(one.unit)}<small>{esc(sentence_case(one.help))}</small></dd></div>' for one in script.OUTPUTS)
+    results = "\n".join(map(one_result, script.OUTPUTS))
     root, name = root_of(page), f"calc/{posixpath.basename(file)[:-3]}.js"
+    slug = f"calculator-{at + 1}" if at else "calculator"
+    title = f"{sentence_case(script.__name__.replace('_', ' '))}: try your own numbers" if count > 1 else "Try your own numbers"
     return (
-        f'<section class="try" aria-labelledby="calculator"><h2 id="calculator">Try your own numbers</h2>\n<form class="calc" data-script="{root}{name}?{versions[name]}" novalidate>\n<div class="fields">\n{fields}\n</div>\n'
-        f'<div class="answers"><dl>\n{results}\n</dl>\n<p class="wrong" role="status"></p><button type="reset">Back to the example</button></div></form>\n'
-        f'<p class="note">The same formula as <a href="{on_github(file)}">{posixpath.basename(file)}</a>, which an AI agent can run.</p></section>\n<script type="module" src="{root}calculator.js?{versions["calculator.js"]}"></script>\n'
+        f'<section class="try" aria-labelledby="{slug}"><h2 id="{slug}">{esc(title)}</h2>\n<form class="calc" data-script="{root}{name}?{versions[name]}" novalidate>\n<div class="fields">\n{fields}\n</div>\n'
+        f'<div class="answers"><dl>\n{results}\n</dl>\n<p class="wrong" role="status"></p><button type="reset">Back to the example</button></div></form>\n{curve_of(script)}'
+        f'<p class="note">The same formula as <a href="{on_github(file)}">{posixpath.basename(file)}</a>, which an AI agent can run.</p></section>\n'
     )
+
+
+def curve_of(script) -> str:
+    """The empty drawing of a calculator that has a curve, with the names of its lines. calculator.js fills it."""
+    if not hasattr(script, "CURVE"):
+        return ""
+    curve = script.CURVE
+    names = "".join(f'<li class="line-{at}">{esc(sentence_case(line))}</li>' for at, line in enumerate(curve.lines, 1))
+    what = f"{sentence_case(curve.up)} ({curve.up_unit}) over {curve.across} ({curve.across_unit})"
+    return f'<figure class="curve"><figcaption>{esc(what)}<ul>{names}</ul></figcaption><svg viewBox="0 0 640 270" role="img" aria-label="{esc(what)}. The results above say the same in numbers."></svg></figure>\n'
 
 
 # ---- skills ----

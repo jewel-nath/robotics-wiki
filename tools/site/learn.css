@@ -94,6 +94,21 @@ html:not(.js) .try { display: none; } /* the worked example stays */
 .answers button { min-height: 40px; padding: 0 14px; border-radius: 8px; background: #22324a; font-weight: 560; }
 .answers button:hover { background: var(--press); }
 .answers :focus-visible { outline-color: #8fb4ff; }
+.curve { margin-top: 18px; }
+.curve[hidden] { display: none; }
+.curve figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; color: var(--muted); font-size: .95rem; }
+.curve ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+.curve li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.curve li::before { content: ""; width: 22px; border-top: 3px solid var(--mark); }
+.curve svg { display: block; width: 100%; margin-top: 8px; overflow: visible; }
+.curve text { fill: var(--muted); font-size: 14px; }
+.curve .grid { stroke: var(--line); }
+.curve .line { fill: none; stroke: var(--mark); stroke-width: 2.5; stroke-linejoin: round; }
+.line-1 { --mark: #1d62c4; }
+.line-2 { --mark: #db4c00; }
+.line-3 { --mark: var(--ink); }
+.curve li.line-2::before { border-top-style: dashed; }
+.curve .line-2 { stroke-dasharray: 8 5; }
 .try > .note { margin-top: 10px; }
 .try > .note a { color: var(--press); }
 
@@ -113,6 +128,7 @@ html:not(.js) .try { display: none; } /* the worked example stays */
   .entry > .shot { width: 58px; border-radius: 9px; }
   .fields { grid-template-columns: minmax(0, 1fr); padding: 20px 18px 24px; }
   .answers { padding: 20px 18px; }
+  .curve text { font-size: 24px; }
 }
 @media print { .try, .turn { display: none; } .entry { break-inside: avoid; } }
 @media (forced-colors: active) { .calc, .chips li { border: 1px solid CanvasText; } .answers button { border: 1px solid ButtonText; } }

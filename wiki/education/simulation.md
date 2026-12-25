@@ -20,7 +20,8 @@ from [Mechanics](mechanics.md).
 
 - **Model and state:** the model says what the robot is, the state where it is now. Each step computes the next state.
 - **The time step:** too long, and things shake or fly away. 2 ms is a usual start in [MuJoCo](../software/simulation/mujoco.md).
-- **Mass and inertia:** a CAD part without the right material gives a wrong mass, and then every result is wrong.
+- **Mass and inertia:** a CAD part without the right material gives a wrong mass, and then every result is wrong. A gearbox makes the rotor
+  [feel heavier](../concepts/gears-and-quasi-direct-drive.md).
 - **Simple shapes touch, fine shapes are only drawn:** boxes, balls and cylinders are quick and steady in contact.
 - **Friction:** decides whether a wheel drives or slips, and a gripper holds. It is the number that you know least.
 - **Which simulator:** MuJoCo for contact and learning, Gazebo for a whole robot with ROS 2 and sensors, Isaac Sim with a strong NVIDIA card.

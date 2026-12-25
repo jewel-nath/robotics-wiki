@@ -72,7 +72,7 @@ The no-load speed of the 12 V one is Waveshare's figure [2]. What the STS3215 co
   hand can move it [3].
 - **Software:** [LeRobot](../../robot-learning/frameworks/lerobot.md) drives it directly.
 
-**What it holds.** Plan with the rated torque, a third of stall. 0.98 N·m holds 0.25 kg at 0.4 m (computed), and the arm's own weight
+**What it holds.** Plan with the rated torque, a third of stall: [size a joint](../../concepts/size-an-arm-joint.md). 0.98 N·m holds 0.25 kg at 0.4 m (computed), and the arm's own weight
 counts. [Choose a low-cost arm](../../guides/choose-a-low-cost-arm.md) has a table for whole arms.
 
 ## Traps

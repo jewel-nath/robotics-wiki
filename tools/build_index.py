@@ -572,7 +572,7 @@ def tools_index(section: str) -> Callable[[], str]:
 def concepts_index() -> str:
     base = ROOT / "wiki" / "concepts"
     rows = [
-        [name_link(path, d, base), cell(d.get("area")), cell(d.get("summary")), f"[{Path(script).stem}]({href(ROOT / script, base)})" if (script := d.get("calculator")) else "—"]
+        [name_link(path, d, base), cell(d.get("area")), cell(d.get("summary")), ", ".join(f"[{Path(script).stem}]({href(ROOT / script, base)})" for script in as_list(d.get("calculator"))) or "—"]
         for path, d in sorted(pages("concepts"), key=by("area", "name"))
     ]
     return table(["Concept", "Area", "Summary", "Calculator"], rows)
@@ -925,7 +925,7 @@ def front_page() -> str:
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: CAD, circuit board and slicing programs, simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
         ("[Robot Learning](wiki/robot-learning/README.md)", count["robot-learning"], "pages", "policies, models, datasets, frameworks and benchmarks"),
         ("[Education](wiki/education/README.md)", len(courses()), "courses in nine stages", "how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage; and four ways through it, for a pupil, a programmer, an engineer and somebody who builds with an AI agent"),
-        ("[Concepts](wiki/concepts/README.md)", count["concepts"], "concept" if count["concepts"] == 1 else "concepts", "how things work, with formula, example and a calculator for your own numbers: torque of a drive motor"),
+        ("[Concepts](wiki/concepts/README.md)", count["concepts"], "concept" if count["concepts"] == 1 else "concepts", "how things work, with formula, example and a calculator for your own numbers: drive motors, arm joints, gears, motor heat, batteries, wire and fuse, PID, wheels and odometry, quaternions, inverse kinematics, tipping, Kalman filter, bus speed, cameras, delay"),
         ("[Papers](wiki/papers/README.md)", sum(map(len, papers().values())), "papers", "ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used"),
         ("[Applications](wiki/applications/README.md)", count["applications"], "areas", "problems, products, gaps and project ideas, from farming to schools"),
         ("[Playbooks](playbooks/README.md)", playbooks, "stages", "the path from an idea to a working robot"),

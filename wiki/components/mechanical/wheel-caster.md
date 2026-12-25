@@ -57,6 +57,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 
 ## Using it
 
+- **How fast must each wheel turn?** [Wheels and odometry](../../concepts/wheels-and-odometry.md) computes it for omni, mecanum and two wheels.
 - **The hub is half the work.** Order it with the wheel: the wheel has holes for screws, the motor a round or a D-shaped shaft, and the hub joins the two. A
   clamping hub holds better than a set screw.
 - **Three omni wheels stand 120° apart,** with the shafts pointing to the middle. Three always touch the floor.

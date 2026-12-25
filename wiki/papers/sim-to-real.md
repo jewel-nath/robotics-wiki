@@ -16,7 +16,7 @@ delay, and not the shape of the robot. The steps are in the skill [sim-to-real](
 
 ## Try this first
 
-1. **Measure the delay** from the policy to the motor and back, and the time to read all joints. On cheap servos this alone can decide what is possible.
+1. **Measure the delay** from the policy to the motor and back, and the time to read all joints. On cheap servos this alone can decide what is possible: [work it out](../concepts/how-fast-a-bus-is.md).
 2. **Fit the motors.** With torque control: PACE, 20 seconds of motion in the air and the encoders. With hobby servos: the servo friction models, a
    weight on an arm and an open program.
 3. **Then randomise,** a little around what you measured, and the delay well beyond it.

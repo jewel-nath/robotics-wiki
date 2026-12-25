@@ -39,7 +39,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 The two depth cameras of the D435 family have a
 global shutter [2]. Error: under 2 % at 2 m for the D435 [2], 2 % at 50 cm for the D405 [1],
-under 2 % at 4 m for the D455 [3].
+under 2 % at 4 m for the D455 [3]. [Compute the error](../../concepts/what-a-camera-sees.md) at your distance.
 
 ## Using it
 

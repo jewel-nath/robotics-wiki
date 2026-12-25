@@ -325,6 +325,14 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E5, mjlab comes first in the guide on walking,** not Isaac Lab: it is smaller, takes plain MuJoCo files, and two cheap open robots have their tasks on it. MuJoCo Playground was rewritten in November 2026 and has lost its walking tasks to an older folder, which most texts on the web do not know |
 | 2026-12-25 | **E5, the way in is a simulated two-wheeled robot,** Upkie: its ready policy runs without a graphics card and costs nothing. The real one is too dear for a first robot, so the guide names Open Duck Mini and Microban to build |
 | 2026-12-25 | **E5, of an old page only what was read again got the new date.** Isaac Lab, LeRobot, SmolVLA, π0, GR00T and MuJoCo got new versions and what changed with them; `last_verified` stays in November, because the rest was not read again |
+| 2026-12-25 | **E6, a concept may have two calculators** that go opposite ways: wheels and odometry, quaternion and angles, forward and inverse kinematics. So a reader can put the result of one into the other. 14 new concepts have 17 new scripts |
+| 2026-12-25 | **E6, each formula is checked in a second way** by `tools/calc_test.py`, which also runs on GitHub: there and back, a balance of energy, a simulation, a packet printed by its maker, or a published figure. The comparison of Python and JavaScript would not see a formula that is wrong in both |
+| 2026-12-25 | **E6, wire and fuse take the machine standard's table,** IEC 60204-1 at 40 °C, and of two editions the lower figure. The table in our guide is about twice as bold; the guide now says so and plans with half of it, which agrees with the standard. No credit for silicone wire or cool air. Above 60 V or 100 A the calculator refuses |
+| 2026-12-25 | **E6, no calculator says "safe".** It gives a margin or a time, and the page says what the sum leaves out. The heat of a motor is counted for one that stands still, and with the quick time constant of the winding, so the time is on the short side |
+| 2026-12-25 | **E6, two calculators draw a curve,** PID and the Kalman filter, because their point is how something moves over time. The others stay with numbers |
+| 2026-12-25 | **E6, the Kalman filter runs on a made-up drive,** the same in Python and in the browser, so that a reader can lie to the filter and see it fail. It is for learning; a robot takes robot_localization |
+| 2026-12-25 | **E6, a comma counts as a decimal point** in the fields and on the command line. The browser's own number field dropped it and made 5 of 0,5. 1,200 is refused, because it can mean two things |
+| 2026-12-25 | **E6, CAN FD stays out of the bus calculator:** it has two bit rates and other frames, and we did not check a formula for it. The page says so |
 
 ## 11. What waits for the owner
 

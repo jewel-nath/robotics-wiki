@@ -9,12 +9,12 @@ area: nav
 support:
 license: Apache-2.0
 links: {repo: "https://github.com/linorobot/linorobot2", docs: "https://linorobot.github.io/linorobot2/", site: }
-version: {tested: , latest: , as_of: 2026-11-24}
+version: {tested: , latest: , as_of: 2026-12-25}
 platforms: [linux]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-11-24
+last_verified: 2026-12-25
 ---
 
 # linorobot2
@@ -24,7 +24,7 @@ and autonomous navigation: ROS 2 packages for the robot computer and micro-ROS f
 `linorobot2_hardware` [1][2]. [Nav2](nav2.md), [SLAM Toolbox](../perception/slam-toolbox.md) and a
 [robot_localization](../perception/robot-localization.md) EKF come configured; the same YAML drives a Gazebo
 twin [1]. Both repos are Apache-2.0 [1][2]. **Source only:** no rosdistro release or tag [4].
-Last commits: `jazzy` 2026-09-29, `lyrical` 2026-10-05, firmware 2026-10-30 [1][2].
+Last commits: `jazzy` 2026-12-12, `lyrical` 2026-11-28, firmware 2026-12-24 [1][2].
 
 ## When to use it
 
@@ -53,13 +53,21 @@ The script installs drivers and micro-ROS and exports `LINOROBOT2_BASE` and the 
 General Driver; IMUs: BNO085, GY-85, MPU6050/9150/9250, QMI8658 [2]. Lidars: RPLIDAR, LD06,
 LD19, STL27L, YDLIDAR, XV11; depth: RealSense, ZED, OAK-D [1]. A Docker setup is documented [3].
 
-The firmware subscribes `/cmd_vel` (`Twist`) and publishes `odom/unfiltered` and `/imu/data`;
+The firmware subscribes `/cmd_vel` (`Twist`), brakes when none came for 0.2 s
+(`CMD_VEL_TIMEOUT_MS`) [2], and publishes `odom/unfiltered` and `/imu/data`;
 the EKF fuses them into `odom` and TF `odom → base_footprint` [1][3]. Wait for the agent's
 "session established", then drive with `teleop_twist_keyboard` [1]. `gazebo.launch.py` and
 `sim:=true` run the same stack in Gazebo; `image_to_gazebo` turns a floor plan into a world [1].
 
 ## Traps
 
+- **After an emergency stop it can race off.** For bigger robots the README advises a switch between
+  the battery and the motor drivers [2]. The microcontroller then stays awake on USB, and if a program
+  still sends a speed, the [sum of the speed control winds up](../../concepts/pid-control.md#common-mistakes).
+  Older firmware sets no limit: ten seconds of stop, at a third of the top speed, give about 5 s of
+  full speed. With the limit of 2026-12-20 (`lyrical`: 2026-12-24) it is about half a second [6].
+  Both are computed from the code, and nobody tried them. **Take the newer firmware, and stop the
+  programs before the motors get their power back:** then it starts from zero.
 - **Footprint.** `navigation.yaml` sets `robot_radius: 0.22` in both costmaps; set your robot's
   radius or a `footprint` polygon [3].
 - **Mecanum drives like a diff drive.** The config wraps Regulated Pure Pursuit, which Nav2 does
@@ -79,8 +87,9 @@ Its firmware side builds on [micro-ROS](../firmware/micro-ros.md) and [PlatformI
 
 ## Sources
 
-1. [linorobot2 repository, jazzy, lyrical and humble branches: README, LICENSE, install.bash, configs, launch files, tags, issues](https://github.com/linorobot/linorobot2), accessed 2026-11-24
-2. [linorobot2_hardware repository, jazzy and lyrical branches: README, LICENSE, platformio.ini, firmware, tags, issues](https://github.com/linorobot/linorobot2_hardware), accessed 2026-11-24
-3. [linorobot2 documentation: overview, installation, base controller, navigation, Docker](https://linorobot.github.io/linorobot2/), accessed 2026-11-24
-4. [rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling](https://github.com/ros/rosdistro), accessed 2026-11-24
-5. [Nav2 docs: Navigation Plugins (controller drivetrain support)](https://docs.nav2.org/lyrical/configuration_and_development/navigation_plugins/), accessed 2026-11-24
+1. [linorobot2 repository, jazzy, lyrical and humble branches: README, LICENSE, install.bash, configs, launch files, tags, issues](https://github.com/linorobot/linorobot2), accessed 2026-12-25
+2. [linorobot2_hardware repository, jazzy and lyrical branches: README, LICENSE, platformio.ini, firmware, tags, issues](https://github.com/linorobot/linorobot2_hardware), accessed 2026-12-25
+3. [linorobot2 documentation: overview, installation, base controller, navigation, Docker](https://linorobot.github.io/linorobot2/), accessed 2026-12-25
+4. [rosdistro distribution files: humble, jazzy, kilted, lyrical, rolling](https://github.com/ros/rosdistro), accessed 2026-12-25
+5. [Nav2 docs: Navigation Plugins (controller drivetrain support)](https://docs.nav2.org/lyrical/configuration_and_development/navigation_plugins/), accessed 2026-12-25
+6. [linorobot2_hardware, commit f53cc0b: harden motor stop, PID anti-windup](https://github.com/linorobot/linorobot2_hardware/commit/f53cc0bf26eadb55999bba81323affa9f031f8dc), committed 2026-12-20, accessed 2026-12-25

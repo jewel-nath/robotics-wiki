@@ -42,7 +42,7 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [Autoware](navigation/autoware.md) | framework | nav | — | Apache-2.0 | — | cli | 2026-11-24 |
 | [BehaviorTree.CPP](navigation/behaviortree-cpp.md) | library | nav | — | MIT | — | cli | 2026-11-24 |
 | [grid_map](navigation/grid-map.md) | library | nav | — | BSD-3-Clause | — | cli | 2026-11-24 |
-| [linorobot2](navigation/linorobot2.md) | framework | nav | — | Apache-2.0 | — | cli | 2026-11-24 |
+| [linorobot2](navigation/linorobot2.md) | framework | nav | — | Apache-2.0 | — | cli | 2026-12-25 |
 | [Nav2](navigation/nav2.md) | framework | nav | — | Apache-2.0 AND BSD-3-Clause AND LGPL-2.1-or-later AND MIT | — | cli | 2026-11-24 |
 | [Open-RMF](navigation/open-rmf.md) | framework | nav | — | Apache-2.0 | — | script | 2026-11-25 |
 | [PythonRobotics](navigation/pythonrobotics.md) | library | nav | — | MIT | — | script | 2026-11-24 |

@@ -3,7 +3,7 @@ type: part
 name: Classic ESP32
 summary: "The first ESP32 with two cores, Wi-Fi and Bluetooth Classic, on the DevKitC and the common 30- and 38-pin boards: when it is still right beside the ESP32-S3 and the C3 and C6, which pins to leave alone, and why an old sketch may no longer build."
 tags: [esp32, micro-ros, arduino, iot, low-cost]
-keywords: [classic-esp32, esp32-wroom-32, esp32-wroom-32e, esp-wroom-32, esp32-wrover, devkitc, devkit-v1, doit, nodemcu-32s, 30-pin, 38-pin, feather, esp32-c3, esp32-c6, bluetooth-classic, ethernet, twai, strapping-pins, gpio12, adc2, cp2102, ch340]
+keywords: [classic-esp32, esp32-wroom-32, esp32-wroom-32e, esp-wroom-32, esp32-wrover, devkitc, devkit-v1, doit, nodemcu-32s, 30-pin, 38-pin, feather, esp32-c3, esp32-c6, bluetooth-classic, ethernet, twai, strapping-pins, gpio12, adc2, cp2102, ch340, general-driver-for-robots, tb6612fng, ina219]
 kind: [board, chip, robot-controller]
 alternatives: [espressif-esp32-s3, raspberry-pi-rp2040, pjrc-teensy-4-1]
 evidence: researched
@@ -39,7 +39,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Maker | Axes | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|
-| General Driver for Robots | Waveshare | 9 | 7-13 | 65 × 65 | USB, UART, I2C, TTL bus, Wi-Fi, bluetooth | [$27.99](https://www.waveshare.com/general-driver-for-robots.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/general-driver-for-robots.htm) | Two motors with encoders, or four in two pairs without |
+| General Driver for Robots | Waveshare | 9 | 7-13 | 65 × 65 | USB, UART, I2C, TTL bus, Wi-Fi, bluetooth | [$27.99](https://www.waveshare.com/general-driver-for-robots.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/general-driver-for-robots.htm) | Two motors with encoders, or four in two pairs without. A TB6612FNG drives them: plan with 1 A a motor |
 <!-- models:end -->
 
 ## When it is still right
@@ -63,6 +63,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
   before you order a carrier: 30 and 38 do not fit each other,** and their pins are in another order.
 - **Feather V2:** USB-C and a charger for a small lithium battery [6].
 - **For a board of your own** take the module ESP32-WROOM-32E. The first versions of the bare chip are not recommended for new designs [1].
+
+## The General Driver for Robots
+
+Waveshare's board for small rovers, in the table above, carries this chip. Its circuit diagram [10] says what the shop page leaves out:
+
+- **Motors:** both outputs come from one TB6612FNG. Toshiba's limits for it are 1.2 A a motor on average and 3.2 A for a moment [11]; plan with 1 A.
+- **With USB alone** the ESP32, the motion sensor and the encoders run, and the motors have no power. So a switch in the supply stops the wheels, but not the program:
+  [what that can do](../../software/navigation/linorobot2.md#traps). USB and supply may be plugged in together: diodes keep them apart.
+- **It reads the voltage of its supply.** The current that it reads leaves out the motors and the bus servos: they branch off before the measuring resistor.
 
 ## Using it
 
@@ -101,3 +110,5 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 7. [ESP-IDF v5.5 documentation: ADC oneshot mode](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32/api-reference/peripherals/adc_oneshot.html), accessed 2026-12-24
 8. [Arduino-ESP32: moving from 2.x to 3.0](https://github.com/espressif/arduino-esp32/blob/master/docs/en/migration_guides/2.x_to_3.0.rst), accessed 2026-12-24
 9. [ESP-IDF documentation: connect the board](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/establish-serial-connection.html), accessed 2026-12-24
+10. [Waveshare: circuit diagram of the General Driver for Robots](https://files.waveshare.com/upload/3/37/General_Driver_for_Robots.pdf), accessed 2026-12-25
+11. [Toshiba: TB6612FNG](https://toshiba.semicon-storage.com/ap-en/semiconductor/product/motor-driver-ics/brushed-dc-motor-driver-ics/detail.TB6612FNG.html), accessed 2026-12-25

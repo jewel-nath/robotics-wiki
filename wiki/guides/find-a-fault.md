@@ -197,11 +197,12 @@ More: [skill ros2-robot-description](../../skills/ros2-robot-description/SKILL.m
 
 **Danger:** Hit the emergency stop. Test again only with the wheels in the air.
 
-1. **The encoder counts the wrong way, so the control adds power to every error.** Check: Without power, turn by hand and compare the sign with the command. Do: Turn one of the two signs.
-2. **The encoder gives nothing: a wire is off.** Check: Turn by hand and watch the counts. Do: Mend the plug, and let the program stop at full power without counts.
-3. **The program stands at a breakpoint while the timers go on.** Check: Does it happen only while debugging? Do: Motor power off when you debug.
+1. **The motors had no power for a while, a program went on asking for speed, and the control filled up.** Check: Does it happen only when the motor power comes back, such as after the emergency stop? Do: Stop the programs before you press start. In the firmware, limit the sum and clear it while the motors have no power.
+2. **The encoder counts the wrong way, so the control adds power to every error.** Check: Without power, turn by hand and compare the sign with the command. Do: Turn one of the two signs.
+3. **The encoder gives nothing: a wire is off.** Check: Turn by hand and watch the counts. Do: Mend the plug, and let the program stop at full power without counts.
+4. **The program stands at a breakpoint while the timers go on.** Check: Does it happen only while debugging? Do: Motor power off when you debug.
 
-More: [PID control](../concepts/pid-control.md), [Small DC gear motors](../components/motors/dc-gear-motor.md), [skill fw-mcu](../../skills/fw-mcu/SKILL.md).
+More: [PID control](../concepts/pid-control.md), [linorobot2](../software/navigation/linorobot2.md), [Small DC gear motors](../components/motors/dc-gear-motor.md), [skill fw-mcu](../../skills/fw-mcu/SKILL.md).
 
 ### The robot keeps moving after the program or connection stops
 

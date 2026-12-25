@@ -54,7 +54,7 @@ A passed gate is no certificate, and it does not make the robot safe for strange
 
 - **One robot, one flat:** ROS 2 from its packages, one service, no container.
 - **After switching on** the Pi starts in the program "ready", and the wheels stay dead until somebody presses the start button of the relay.
-- **Low battery:** the robot reports it at 10.5 V, 3.5 V a cell, stops there and shuts down (assumed; the protection inside the pack cuts off by itself, later).
+- **Low battery:** the robot reports it at 10.5 V, 3.5 V a cell, stops there and shuts down (assumed; the protection inside the pack cuts off by itself, later). The driver board measures behind the relay: with the red button pressed its reading falls to 0 V, and that is no empty battery.
 - **On its page:** no stairs without a closed door, no children alone with it, charge it out of the body and only while somebody is in the room.
 
 ## What goes wrong most

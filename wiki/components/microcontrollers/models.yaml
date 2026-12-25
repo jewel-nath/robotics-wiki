@@ -330,7 +330,7 @@
   docs: "https://www.waveshare.com/general-driver-for-robots.htm"
   checked: 2026-12-24
   page: espressif-esp32
-  note: Two motors with encoders, or four in two pairs without
+  note: "Two motors with encoders, or four in two pairs without. A TB6612FNG drives them: plan with 1 A a motor"
 
 - id: yahboom-ros-control-board-v4
   maker: yahboom

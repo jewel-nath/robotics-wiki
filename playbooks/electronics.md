@@ -65,10 +65,11 @@ fuse 7.5 A
                    +-- contact 2 of the relay ---+
 ```
 
-- **How it holds itself:** the start button feeds the coil, and contact 2 keeps feeding it. The red button breaks both, so letting it out changes nothing. **The start button does:** it gives the motors power again, and if a program still sends a speed, the robot drives off at once. Stop the programs first. A diode lies across the coil, its band towards plus.
-- **What stays on:** the Pi and the lidar. **What rolls on:** the robot, up to 0.3 m on a hard floor (computed with 1.5 % rolling resistance, as in the [guide](../wiki/guides/size-the-power-and-the-emergency-stop.md#9-what-moves-after-the-stop)), and further down a ramp. Its gears may hold it sooner.
-- **Not in the wiki, so read it at the maker's page:** the plug of the battery, how much current each motor output of the driver board gives (the motor asks for 1.1 A when blocked), how the board
-  behaves with USB plugged in while its own supply is off, and whether it measures the battery. If not, add a [current monitor](../wiki/components/sensors/current-sensor.md): stage 11 needs the voltage.
+- **How it holds itself:** the start button feeds the coil, and contact 2 keeps feeding it. The red button breaks both, so letting it out changes nothing. A diode lies across the coil, its band towards plus.
+- **Stop the programs before you press start.** It gives the motors power again, and if a program went on sending a speed, the robot [races off](../wiki/software/navigation/linorobot2.md#traps), faster than it was told.
+- **What stays on:** the Pi, the lidar, and the driver board, which gets 5 V from the Pi's USB. Its motors have no power then: [USB does not reach them](../wiki/components/microcontrollers/espressif-esp32.md#the-general-driver-for-robots). **What rolls on:** the robot, up to 0.3 m on a hard floor (computed with 1.5 % rolling resistance, as in the [guide](../wiki/guides/size-the-power-and-the-emergency-stop.md#9-what-moves-after-the-stop)), and further down a ramp. Its gears may hold it sooner.
+- **What the driver board can do:** its motor chip bears 1.2 A for each motor, and a blocked one asks for 1.1 A, so never hold a wheel for long. It reads the battery's voltage for stage 11, but only while the relay is closed.
+- **Not in the wiki, so read it at the maker's page:** the plug of the battery.
 
 ## What goes wrong most
 

@@ -148,6 +148,8 @@
 - {ask: camera stutters, pages: ["wiki/guides/find-a-fault.md#the-camera-stutters-or-gives-few-pictures-a-second"]}
 - {ask: motor hums, pages: ["wiki/guides/find-a-fault.md#the-motor-hums-or-twitches-but-does-not-turn"]}
 - {ask: wheel turns wrong way, pages: ["wiki/guides/find-a-fault.md#one-wheel-turns-the-wrong-way-or-the-robot-spins-instead-of-driving-straight"]}
+- {ask: robot races off after emergency stop, pages: ["wiki/guides/find-a-fault.md#a-wheel-goes-to-full-speed-by-itself"]}
+- {ask: general driver for robots, pages: [wiki/components/microcontrollers/espressif-esp32.md]}
 - {ask: robot drifts on the map, pages: ["wiki/guides/find-a-fault.md#the-robot-drifts-away-from-its-place-on-the-map"]}
 - {ask: simulation explodes, pages: ["wiki/guides/find-a-fault.md#the-robot-explodes-shakes-or-flies-away-in-simulation"]}
 - {ask: esp32 not found, pages: ["wiki/guides/find-a-fault.md#the-computer-does-not-find-the-board"]}

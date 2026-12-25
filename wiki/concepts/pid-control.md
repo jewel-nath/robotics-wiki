@@ -98,6 +98,9 @@ In ROS 2 the loop often runs in the motor or in [ros2_control](../../skills/ros2
 - **Turned sign.** With an encoder wired the wrong way the loop runs to full power. Test with a low limit.
 - **Uneven rounds.** If `dt` jumps, I and D jump with it. Use a timer.
 - **No stop when the encoder is silent.** The loop sees zero speed and gives all it has.
+- **Motor power gone, loop still running.** After an emergency stop the wheel stands while a program still asks for speed, so the sum winds up. When the power comes back, the wheel races until the sum has run
+  down: for about stop time · target / (top speed − target), which is 5 s after a stop of ten at a third of the top speed (computed). Limit the sum, and clear it while the motors have no power.
+  [A firmware that did not](../software/navigation/linorobot2.md#traps).
 - **Gains copied from another robot.** They carry its units, its motor and its loop time.
 
 ## Sources

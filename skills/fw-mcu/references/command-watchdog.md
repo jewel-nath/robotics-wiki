@@ -36,6 +36,10 @@ those lines.
 - **Resume only on intent.** After a timeout, a new command must carry the enable flag that the
   host sets in `on_activate` ([ros2-control](../../ros2-control/SKILL.md)), so a reconnecting
   host does not restart the motors with a stale target.
+- **Motor power gone is a stop too,** even while commands go on. After an emergency stop the MCU often stays awake on
+  USB, the wheels stand, and the integrators wind up; when the power is back, the wheels race
+  ([why](../../../wiki/concepts/pid-control.md#common-mistakes)). Sense it with a contact of the contactor or the measured motor
+  supply, and call `safety_on_fault()`.
 - **Feed the hardware watchdog in one place,** the main loop after the control step ran; never in
   a timer ISR, which keeps running when the loop is stuck. Under an RTOS, feed it when every
   monitored task has checked in ([fw-rtos-micro-ros](../../fw-rtos-micro-ros/SKILL.md)).
@@ -163,6 +167,8 @@ down in the project's test log:
    on the enable pin), and the boot report says `watchdog`.
 6. **Fault.** A test-only command dereferences a NULL pointer; outputs go off at once and the
    record appears on the next boot.
+7. **Motor power off for ten seconds and on again,** while the node goes on sending: the motors stay off until a
+   new enable, and nothing races.
 
 Measure each stop time from the moment of the event to zero output on a scope or logic analyser
 (an enable pin and a GPIO toggled when the event is injected) rather than by eye.

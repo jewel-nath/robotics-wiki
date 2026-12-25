@@ -185,13 +185,14 @@
 - id: wheel-runs-away
   group: motors
   symptom: A wheel goes to full speed by itself
-  also: [runaway, full power, out of control, uncontrolled]
+  also: [runaway, full power, out of control, uncontrolled, races off, after the emergency stop, start button]
   danger: Hit the emergency stop. Test again only with the wheels in the air
   causes:
+    - {cause: "The motors had no power for a while, a program went on asking for speed, and the control filled up", check: "Does it happen only when the motor power comes back, such as after the emergency stop?", fix: "Stop the programs before you press start. In the firmware, limit the sum and clear it while the motors have no power"}
     - {cause: "The encoder counts the wrong way, so the control adds power to every error", check: "Without power, turn by hand and compare the sign with the command", fix: "Turn one of the two signs"}
     - {cause: "The encoder gives nothing: a wire is off", check: "Turn by hand and watch the counts", fix: "Mend the plug, and let the program stop at full power without counts"}
     - {cause: "The program stands at a breakpoint while the timers go on", check: "Does it happen only while debugging?", fix: "Motor power off when you debug"}
-  pages: [wiki/concepts/pid-control, wiki/components/motors/dc-gear-motor, skills/fw-mcu]
+  pages: [wiki/concepts/pid-control, wiki/software/navigation/linorobot2, wiki/components/motors/dc-gear-motor, skills/fw-mcu]
 
 - id: keeps-driving
   group: motors

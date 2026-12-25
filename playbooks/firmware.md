@@ -28,7 +28,7 @@ last_verified: 2026-12-25
 1. [ ] **Write the brief:** exact board, pins, voltages, largest current, and what "stopped" means for each motor. [Nine steps with AI](../wiki/build-with-ai/firmware/steps.md).
 2. [ ] **Take a program that exists,** and change its settings only. For a small base: [linorobot2](../wiki/software/navigation/linorobot2.md), whose list of boards you checked in stage 2.
 3. [ ] **Fix all versions, and build with one command** from a fresh copy. [Build and flash](../skills/fw-mcu/references/build-flash.md).
-4. [ ] **Stop first, before anything moves:** outputs off at the start, a time limit for commands, a watchdog. Look for all three in the program that you took. [Command watchdog](../skills/fw-mcu/references/command-watchdog.md).
+4. [ ] **Stop first, before anything moves:** outputs off at the start, a time limit for commands, a speed control that starts from zero after each stop, a watchdog. Look for all four in the program that you took. [Command watchdog](../skills/fw-mcu/references/command-watchdog.md).
 
    *With an AI agent:* it shows you the lines, or adds them. It may not make a limit wider so that a test passes.
 5. [ ] **Switch the motor supply off, then flash.** The board answers with the new build number. [The skill for boards](../skills/fw-mcu/SKILL.md).
@@ -50,7 +50,7 @@ The time limit is no emergency stop: it sits in the same chip that may fail.
 
 ## The example robot
 
-- **Program:** the firmware of linorobot2 for the driver board. Settings: two wheels, 90 mm, 160 mm apart, 4,200 counts a turn (computed: 7 × 4 × 150). Its test programs `test_motors` and `test_sensors` turn one wheel and read the sensors.
+- **Program:** the firmware of linorobot2 for the driver board (`gendrv`), in its state of 2026-12-20 or later: the older one can [race off after a stop](../wiki/software/navigation/linorobot2.md#traps). Settings: two wheels, 90 mm, 160 mm apart, 4,200 counts a turn (computed: 7 × 4 × 150). Its test programs `test_motors` and `test_sensors` turn one wheel and read the sensors.
 - **Straight on with a turn:** `python tools/calc/wheel_speeds.py --drive two-wheels --forward 0.3 --turn 60 --wheel-diameter 90 --width 160` gives **wheel 1 45.9 rpm** on the left and **wheel 2 81.4 rpm** on the right.
 - **First gains:** `python tools/calc/pid.py --p 0.01 --i 0.05 --d 0 --target 64` gives **overshoot 0.00 %** and **settling time 0.320 s**, for a simulated wheel of 200 rpm. The real one will differ.
 - **On the bench:** the supply stands in for the battery, at 12 V and 1 A, with the red button in the circuit. The converter of the Pi is unplugged, and your laptop sits on the USB plug.

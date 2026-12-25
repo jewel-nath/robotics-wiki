@@ -138,7 +138,8 @@ Stopping and leaving the power on (category 2) is no emergency stop [3].
 1. **Wire the button on its normally closed contact,** so that a press, a broken wire and a loose plug all stop the robot.
 2. **Let it hold a contactor closed** that carries the motors' current. The button itself carries only the coil. An Albright SW80 carries 100 A
    all day and breaks 600 A at 48 V DC [4]. A car relay is made for 14 V: at 28 V its contacts can weld.
-3. **Letting the button out must not start the robot.** A second button closes the contactor again.
+3. **Letting the button out must not start the robot.** A second button closes the contactor again. **Stop the programs before you press that one:**
+   if they went on asking for speed, the wheels may [race](../concepts/pid-control.md#common-mistakes).
 4. **Keep the computer, the radio and the sensors on.** The robot can then say what happened. A
    [current monitor](../components/sensors/current-sensor.md) shows how full the pack is and which branch took too much.
 5. **A [wireless stop](../components/communication/rc-receiver.md) comes on top,** never instead. Losing the radio must also stop the robot.

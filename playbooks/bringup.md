@@ -38,7 +38,7 @@ last_verified: 2026-12-25
    *With an AI agent:* this is its part of the day. Reading is free. Before step 7 it asks, and it goes on only when the person at the button says yes.
 6. [ ] **Unplug the supply, and now the battery,** charged by its own charger, through its fuse. The red button works as before.
 7. [ ] **First motion, wheels in the air,** at 0.05 m/s for two seconds. Both wheels turn forwards and stop when the messages stop. [Step 9 there](../skills/ops-bringup/references/first-power-on.md#9-first-motion-only-after-the-person-confirms).
-8. [ ] **Stop it in every way while the wheels turn:** red button, program killed, cable to the board pulled, Wi-Fi off. Write each time down. [Tests of a stop](../skills/arch-safety/references/stop-chain.md#tests).
+8. [ ] **Stop it in every way while the wheels turn:** red button, program killed, cable to the board pulled, Wi-Fi off. Write each time down. After the red button, stop the program before you press start: [why](../wiki/concepts/pid-control.md#common-mistakes). [Tests of a stop](../skills/arch-safety/references/stop-chain.md#tests).
 9. [ ] **On the floor:** drive one metre along a tape measure, then turn once round. Put the difference into the wheel's diameter and the distance of the wheels. [Wheels and odometry](../wiki/concepts/wheels-and-odometry.md).
 10. [ ] **Check the sensors on the moving robot:** the gyro stands still when the robot does, and walls stay one line when it turns. [Motion sensor](../skills/perception-slam/references/imu.md), [lidar](../skills/perception-lidar/SKILL.md#checks), [camera](../skills/perception-camera/references/calibration.md).
 11. [ ] **First map and first goal,** at half speed, with somebody walking beside it, hand ready.

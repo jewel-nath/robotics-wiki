@@ -100,6 +100,9 @@ def read_bag(bag: Path) -> dict[str, list]:
             streams[m.channel.topic].append((ns, m.ros_msg))
     for samples in streams.values():
         samples.sort(key=lambda s: s[0])
+    if JOINTS and BASE and not streams[CMD_TOPIC]:   # the arm worked and the base stood still
+        print(f"{bag}: no command on {CMD_TOPIC}, so the base gets zero. Is that the right topic?")
+        streams[CMD_TOPIC] = [(2**62, None)]   # a command that never comes
     if empty := [topic for topic, samples in streams.items() if not samples]:
         raise SystemExit(f"{bag}: nothing recorded on {empty}")
     return streams
@@ -169,7 +172,8 @@ in degrees a second and ROS in radians: never mix the two in one dataset.
 
 - **Record the topic that the base obeys.** Behind a `twist_mux` or a speed limiter that is another one than the joystick's.
 - **Silence means stop.** A joystick that was let go sends nothing, and the base stops after its timeout. The converter writes zero from then on.
-  Without this the dataset would teach the last speed for as long as the robot stood still. Take `CMD_TIMEOUT` from the base's controller:
+  Without this the dataset would teach the last speed for as long as the robot stood still. When only the arm worked and no command came at all, it says so and
+  writes zero for the whole episode. Take `CMD_TIMEOUT` from the base's controller:
   `cmd_vel_timeout` in [ros2_control](../../ros2-control/references/urdf-yaml-launch.md).
 - **Speed, not place.** The place in `/odom` drifts and begins anew at each start, so it is no input for a policy.
 - **A `Twist` has no time of its own,** so the converter takes the time at which it was recorded. In simulation record with `--use-sim-time`, or the

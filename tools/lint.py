@@ -726,12 +726,14 @@ SHOWN_CALL = re.compile(r"`(?:python|uv run) tools/calc/(\w+)\.py([^`]*)`(.*?)(?
 
 
 def check_playbooks(report: Report) -> None:
-    """The example robot of the playbooks: its parts are models of the wiki, and each result in bold behind a call of a calculator is what the calculator says."""
-    where = "playbooks/example-parts.yaml"
+    """The parts lists of the example robot and of the guides name models of the wiki, and in the playbooks each result in bold behind a call of a calculator is what the calculator says."""
     prices = {row["id"]: row.get("price") for _, row in model_rows()}
-    for part in load_yaml(ROOT / where)["parts"]:
-        if not prices.get(part["id"]):
-            report.error(where, "E032", f"'{part['id']}' is no model with a price in wiki/components/")
+    for where in ("playbooks/example-parts.yaml", "wiki/guides/parts-lists.yaml"):
+        listed = load_yaml(ROOT / where)
+        for one in [listed] if "parts" in listed else listed.values():
+            for part in one["parts"]:
+                if not prices.get(part["id"]):
+                    report.error(where, "E032", f"'{part['id']}' is no model with a price in wiki/components/ or wiki/lab-tools/")
     for path in sorted((ROOT / "playbooks").glob("*.md")):
         for name, words, after in SHOWN_CALL.findall(read_text(path)):
             shown = [" ".join(result.split()) for result in re.findall(r"\*\*(.+?)\*\*", after, re.S)]

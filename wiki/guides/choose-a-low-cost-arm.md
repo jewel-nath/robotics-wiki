@@ -34,6 +34,8 @@ $230 to $480 for a pair. All but the Koch and Hiwonder's kit use Feetech servos 
 - **[Koch v1.1](../robots/koch-v1-1.md):** only if you want Dynamixel servos. It costs about twice
   an SO-101 and has not changed since 2024.
 
+**You want the SO-101 and no more choices?** [Parts for a desk arm](parts-for-a-desk-arm.md) is one list to order, with the reason why each part fits the next.
+
 ## What decides it
 
 - **LeRobot support.** The SO-101 and the Koch are native, and the kits run as an SO-101. The SO-ARM

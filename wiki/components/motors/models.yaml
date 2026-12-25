@@ -285,11 +285,11 @@
   does: The joint motor of most low-cost open arms
   specs: {rated_torque_nm: 0.98, stall_torque_nm: 2.94, no_load_speed_rpm: 45, voltage_v: "4-14", stall_current_a: 2.7, encoder_counts: 4096, mass_g: 55, size_mm: "45.2 x 24.7 x 35"}
   interfaces: [ttl-bus]
-  price: {usd: 16.99, as_of: 2026-12-24, url: "https://www.waveshare.com/st3215-servo.htm", at: distributor}
+  price: {usd: 21.99, as_of: 2026-12-25, url: "https://www.waveshare.com/st3215-servo.htm?sku=22414", at: distributor}
   docs: "https://www.feetechrc.com/525603.html"
-  checked: 2026-12-24
+  checked: 2026-12-25
   page: feetech-sts3215
-  note: The shop's lowest price for the STS3215; it depends on the version
+  note: The price is that of the shop's 12 V version, SKU 22414. The shop names the torque and not Feetech's code. Its cheaper one is for 7.4 V
 
 - id: feetech-sts3215-7-4v
   maker: feetech
@@ -298,11 +298,37 @@
   does: The same servo for a lower voltage; with other gears it makes the leader arm of the SO-101
   specs: {rated_torque_nm: 0.64, stall_torque_nm: 1.91, no_load_speed_rpm: 42, voltage_v: "6-7.4", stall_current_a: 2, encoder_counts: 4096, mass_g: 55, size_mm: "45.2 x 24.7 x 35"}
   interfaces: [ttl-bus]
-  price: {usd: 13.89, as_of: 2026-12-24, url: "https://github.com/TheRobotStudio/SO-ARM100", at: marketplace}
+  price: {usd: 20, as_of: 2026-12-25, url: "https://www.seeedstudio.com/STS3215-19kg-cm-7-4V-Serial-Servo-p-6338.html", at: distributor}
   docs: "https://www.feetechrc.com/74v-19-kgcm-plastic-case-metal-tooth-magnetic-code-double-axis-ttl-series-steering-gear"
   checked: 2026-12-24
   page: feetech-sts3215
-  note: Torque, speed and current at 6 V. The price is the one in the SO-101's parts list
+  note: Torque, speed and current at 6 V. Gears 1/345. The SO-101's parts list names $13.89 for it on a marketplace
+
+- id: feetech-sts3215-c044
+  maker: feetech
+  model: STS3215, 7.4 V, gears 1/191 (ST-3215-C044)
+  kind: bus-servo
+  does: Two joints of the SO-101's leader arm, which a hand must be able to turn
+  specs: {rated_torque_nm: 0.78, stall_torque_nm: 2.38, no_load_speed_rpm: 73, voltage_v: "5-8.4", stall_current_a: 3.2, gear_ratio: 191, encoder_counts: 4096, mass_g: 55, size_mm: "45.2 x 24.7 x 35"}
+  interfaces: [ttl-bus]
+  price: {usd: 20, as_of: 2026-12-25, url: "https://www.seeedstudio.com/Feetech-ST-3215-C044-Heavy-Duty-Servo-7-4V-1-191-Gear-Reduction-p-6460.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Feetech/101090141_Feetech_ST-3215-C044_Datasheet.pdf"
+  checked: 2026-12-25
+  page: feetech-sts3215
+  note: Torque, speed and current at 6 V. It protects itself only above 16 V, so 12 V by mistake can burn it
+
+- id: feetech-sts3215-c046
+  maker: feetech
+  model: STS3215, 7.4 V, gears 1/147 (ST-3215-C046)
+  kind: bus-servo
+  does: The three lightest joints of the SO-101's leader arm, the easiest of the family to turn by hand
+  specs: {rated_torque_nm: 0.3, stall_torque_nm: 0.9, no_load_speed_rpm: 90, voltage_v: "5-8.4", stall_current_a: 2.6, gear_ratio: 147, encoder_counts: 4096, mass_g: 55, size_mm: "45.2 x 24.7 x 35"}
+  interfaces: [ttl-bus]
+  price: {usd: 20, as_of: 2026-12-25, url: "https://www.seeedstudio.com/Feetech-ST-3215-C046-Standard-Torque-Servo-7-4V-1-147-Gear-Reduction-p-6461.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Feetech/101090142_Feetech_ST-3215-C046_Datasheet.pdf"
+  checked: 2026-12-25
+  page: feetech-sts3215
+  note: Torque, speed and current at 6 V. It protects itself only above 16 V, so 12 V by mistake can burn it
 
 - id: feetech-sts3250
   maker: feetech

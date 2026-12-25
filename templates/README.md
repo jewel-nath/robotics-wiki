@@ -22,6 +22,7 @@ delete them as you fill each section.
 | What the papers of a topic say together | `wiki/papers/<topic>.md` | [paper-topic.md](paper-topic.md) |
 | How something works | `wiki/concepts/<slug>.md`, with its formula as a script in `tools/calc/` where there is something to compute | [concept.md](concept.md) |
 | Options compared, with a recommendation | `wiki/guides/<slug>.md` | [guide.md](guide.md) |
+| Parts that work together, which a guide lists with their sum | an entry in `wiki/guides/parts-lists.yaml` | [Parts lists](../docs/frontmatter.md#parts-lists), [guide.md](guide.md) |
 | What a stage from the idea to the robot asks, or a part of the example robot | `playbooks/<stage>.md`, `playbooks/example-parts.yaml` | [Playbooks](../docs/frontmatter.md#type-playbook), [playbook.md](playbook.md) |
 | How to do a design job with AI: the ways compared, the steps, the tests | `wiki/build-with-ai/<job>/`: `README.md`, `steps.md`, `tests.md` | [ai-design.md](ai-design.md), [ai-steps.md](ai-steps.md), [ai-tests.md](ai-tests.md) |
 | Products, gaps and project ideas in one area | `wiki/applications/<area>.md` | [application.md](application.md) |

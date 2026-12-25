@@ -383,6 +383,12 @@ One page for each stage from the idea to the robot, in `playbooks/`, named like 
 | `options` | list of slugs compared |
 | `recommendation` | one line, with its condition |
 
+### Parts lists
+
+**Parts that are ordered together** stand in [wiki/guides/parts-lists.yaml](../wiki/guides/parts-lists.yaml), under the slug of the guide that shows them, with the
+fields of the [example robot](#type-playbook): `parts`, each `{id, count, why}`, and `not_in_sum`. An `id` is a row with a price in `wiki/components/` or `wiki/lab-tools/`.
+The script writes the list and its sum into the guide between `<!-- models:start -->` and `<!-- models:end -->`. Why two parts fit each other is written by hand below it.
+
 ### Faults
 
 **One fault, one row,** in [wiki/guides/faults.yaml](../wiki/guides/faults.yaml). The guide [Find a fault](../wiki/guides/find-a-fault.md) is made from them, and the website's search finds each symptom.

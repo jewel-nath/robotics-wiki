@@ -53,6 +53,13 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | [PST-DC/2419-5](voltage-converter.md) | PowerStream | A closed box that makes 19 V from a 24 V battery | supply 18-30 V, output 19 V, rated current 5 A, mass 1,500 g, size 300 × 88 × 42 mm | — | [$159.25](https://www.powerstream.com/dc24-19.htm), 2026-12-24 | [2026-12-24](https://www.powerstream.com/dc24-19.htm) | Cuts off when the input is too low or too high | — |
 | [U3V70A (2890)](voltage-converter.md) | Pololu | Lifts 1 to 4 lithium cells to a voltage that you set with a screw | supply 2.9-20 V, output 4.5-20 V, mass 3.9 g, size 40.6 × 15.2 × 5.5 mm | — | [$29.95](https://www.pololu.com/product/2890), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2890) | It only steps up: the input must stay below the output. It takes 6 to 7 A from the pack for long, and the output has less. Pololu rations its stock and takes back orders | — |
 
+## Power supply
+
+| Model | Maker | What it does | Main figures | Bus or plug | Price | Read | Note | Used in |
+|---|---|---|---|---|---|---|---|---|
+| GST60A12-P1J | MEAN WELL | Feeds a 12 V arm on the table from the wall socket | supply 90-264 V, output 12 V, rated current 5 A, size 125 × 50 × 31.5 mm | barrel plug | [$19.40](https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712), 2026-12-25 | [2026-12-25](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) | The mains cord is sold apart, an IEC C13 with an earth. Plug 5.5 x 2.1 mm, plus inside. Overloaded, it switches off and on until the load is gone. The 5 V one looks the same | — |
+| GST60A05-P1J | MEAN WELL | Feeds a 5 V chain of servos, such as the leader arm of the SO-101 | supply 90-264 V, output 5 V, rated current 6 A, size 125 × 50 × 31.5 mm | barrel plug | [$19.40](https://www.digikey.com/en/products/result?keywords=GST60A05-P1J), 2026-12-25 | [2026-12-25](https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF) | The mains cord is sold apart, an IEC C13 with an earth. Plug 5.5 x 2.1 mm, plus inside. Overloaded, it switches off and on until the load is gone. The 12 V one looks the same | — |
+
 ## Fuse
 
 | Model | Maker | What it does | Main figures | Bus or plug | Price | Read | Note | Used in |

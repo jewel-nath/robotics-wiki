@@ -1,0 +1,18 @@
+# Parts that work together, for the guides that name one list to order. tools/build_index.py writes each list into the guide of the same name, with the price
+# of each row of wiki/components/ or wiki/lab-tools/ and the sum. `id` is a row there, `count` how often it is bought, `why` the reason for it, without a
+# full stop. The guide says by hand why the parts fit each other.
+
+parts-for-a-desk-arm:
+  parts:
+    - {id: feetech-sts3215-12v, count: 6, why: "All six joints of the arm that works, the follower. The 12 V one, because the 7.4 V one holds nothing extra at full reach"}
+    - {id: feetech-sts3215-7-4v, count: 1, why: "Leader: the shoulder's lift. Its slow gears hold the arm's weight"}
+    - {id: feetech-sts3215-c044, count: 2, why: "Leader: the turning base and the elbow"}
+    - {id: feetech-sts3215-c046, count: 3, why: "Leader: both wrist joints and the trigger, which your fingers must turn easily"}
+    - {id: waveshare-bus-servo-driver-board, count: 2, why: "One for each arm, between its servos, its supply and the computer"}
+    - {id: mean-well-gst60a12-p1j, count: 1, why: "Feeds the follower, and only the follower"}
+    - {id: mean-well-gst60a05-p1j, count: 1, why: "Feeds the leader, and only the leader"}
+    - {id: innomaker-u20cam-720p, count: 1, why: "Looks at the gripper. The arm's makers publish a holder for a camera board of this size"}
+    - {id: rockler-mini-one-handed-clamps, count: 1, why: "Four in a pack, two for each arm. An arm that is not clamped tips over"}
+  not_in_sum: >-
+    two mains cords, IEC C13 with the plug of your country and an earth; two USB-C to USB-A cables that carry data; two M3 x 8 screws with nuts for the camera's
+    holder; 1 kg of PLA+; and the [tools](../lab-tools/sets/build-an-so-101/README.md), a printer among them

@@ -853,10 +853,8 @@ def playbooks_index() -> str:
     return f"{table(['#', 'Stage', 'Covers', 'Done when'], rows)}{missing}"
 
 
-def example_parts() -> str:
-    """The parts of the robot that is the example of the playbooks, with their sum."""
-    base = ROOT / "playbooks"
-    listed = load_yaml(base / "example-parts.yaml")
+def parts_list(listed: dict, base: Path) -> str:
+    """Parts that are ordered together, with the reason for each and their sum. `base` is the folder of the page that shows them."""
     by_id, by_slug = {row["id"]: row for _, row in model_rows()}, row_pages()
     rows, bought = [], []
     for part in listed["parts"]:
@@ -867,6 +865,13 @@ def example_parts() -> str:
         bought += [row] * part["count"]
     rows.append(["", "**Sum**", "", f"**{sum_text(bought)}**"])
     return f"{table(['Pieces', 'Part', 'Why', 'Price of one'], rows)}\n\n**Not in the sum:** {listed['not_in_sum']}."
+
+
+def parts_lists() -> dict[Path, dict]:
+    """Every page with a parts list: the example robot of the playbooks, and the guides that name parts which work together."""
+    guides = ROOT / "wiki" / "guides"
+    lists = {guides / f"{slug}.md": listed for slug, listed in load_yaml(guides / "parts-lists.yaml").items()}
+    return {ROOT / "playbooks" / "README.md": load_yaml(ROOT / "playbooks" / "example-parts.yaml"), **lists}
 
 
 def guides_index() -> str:
@@ -1196,10 +1201,11 @@ def render_all() -> dict[Path, str]:
         if text is None:
             raise SystemExit(f"{rel(path)}: the index markers are missing")
         rendered[path] = text
-    playbooks = ROOT / "playbooks" / "README.md"
-    rendered[playbooks] = replace_index(rendered[playbooks], example_parts(), MODELS_START, MODELS_END)
-    if rendered[playbooks] is None:
-        raise SystemExit(f"{rel(playbooks)}: the markers {MODELS_START} and {MODELS_END} are missing")
+    for path, listed in parts_lists().items():
+        text = replace_index(rendered.get(path) or read_text(path), parts_list(listed, path.parent), MODELS_START, MODELS_END)
+        if text is None:
+            raise SystemExit(f"{rel(path)}: the markers {MODELS_START} and {MODELS_END} are missing")
+        rendered[path] = text
     for kind, index in (("stage", stage_index), ("paper-topic", topic_index)):
         for word in series_pages(kind):
             path = SERIES[kind].path(word)

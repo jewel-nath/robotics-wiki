@@ -70,6 +70,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   battery: {folder: power, name: Battery, about: "a cell or a finished pack"}
   bms: {folder: power, name: BMS, about: "protects and balances the cells of a battery"}
   converter: {folder: power, name: Voltage converter, about: "makes one voltage from another"}
+  power-supply: {folder: power, name: Power supply, about: "makes a low voltage from the wall socket or USB, for a robot on a cable or for its battery"}
   fuse: {folder: power, name: Fuse, about: "cuts a circuit when the current is too high"}
   emergency-stop: {folder: power, name: Emergency stop, about: "the red and the green button, and the relay or contactor that cuts the power"}
   connector-wire: {folder: power, name: Connector and wire, about: "carries the current from one part to the next"}

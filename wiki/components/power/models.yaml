@@ -671,3 +671,29 @@
   checked: 2026-12-24
   page: power-connector
   note: Its maker names no highest current
+
+- id: mean-well-gst60a12-p1j
+  maker: mean-well
+  model: GST60A12-P1J
+  kind: power-supply
+  does: Feeds a 12 V arm on the table from the wall socket
+  specs: {voltage_v: "90-264", output_v: 12, rated_current_a: 5, size_mm: "125 x 50 x 31.5"}
+  interfaces: [barrel-plug]
+  price: {usd: 19.4, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712", at: distributor}
+  docs: "https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF"
+  checked: 2026-12-25
+  page:
+  note: The mains cord is sold apart, an IEC C13 with an earth. Plug 5.5 x 2.1 mm, plus inside. Overloaded, it switches off and on until the load is gone. The 5 V one looks the same
+
+- id: mean-well-gst60a05-p1j
+  maker: mean-well
+  model: GST60A05-P1J
+  kind: power-supply
+  does: Feeds a 5 V chain of servos, such as the leader arm of the SO-101
+  specs: {voltage_v: "90-264", output_v: 5, rated_current_a: 6, size_mm: "125 x 50 x 31.5"}
+  interfaces: [barrel-plug]
+  price: {usd: 19.4, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/result?keywords=GST60A05-P1J", at: distributor}
+  docs: "https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF"
+  checked: 2026-12-25
+  page:
+  note: The mains cord is sold apart, an IEC C13 with an earth. Plug 5.5 x 2.1 mm, plus inside. Overloaded, it switches off and on until the load is gone. The 12 V one looks the same

@@ -345,7 +345,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [Awesome Social Robots](awesome-social-robots.md) | 2026-11-17 | 92 | 11 | 0 | 45 | 0 | 36 |
 | [Awesome URDF](awesome-urdf.md) | 2026-12-25 | 26 | 4 | 0 | 4 | 0 | 18 |
 | [Cool Code CAD](cool-code-cad.md) | 2026-11-26 | 205 | 4 | 0 | 86 | 0 | 115 |
-| [FreeCAD Addon Index](freecad-addons-index.md) | 2026-11-26 | 182 | 1 | 4 | 88 | 0 | 89 |
+| [FreeCAD Addon Index](freecad-addons-index.md) | 2026-11-26 | 182 | 4 | 1 | 88 | 0 | 89 |
 | [Awesome Physical AI (keon)](keon-awesome-physical-ai.md) | 2026-12-25 | 465 | 30 | 43 | 0 | 0 | 392 |
 | [Official KiCad Addon Metadata Repository](kicad-pcm-index.md) | 2026-11-26 | 133 | 2 | 0 | 98 | 0 | 33 |
 | [A list of resources, projects and products useful for robot electronics](list-of-robot-electronics.md) | 2026-11-26 | 66 | 2 | 3 | 39 | 0 | 22 |

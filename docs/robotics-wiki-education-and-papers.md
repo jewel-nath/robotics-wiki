@@ -193,7 +193,7 @@ Nothing is published before the owner says so.
 | E3 | **Education** | 9 stages, 60 rows, 4 ways | a beginner finds the first course and the first build within a minute | done 2026-12-25, `a9fbd42`: nine stages, 54 courses (48 free), four ways |
 | E4 | **Papers,** those of the wiki's own robots first | 120 rows, 12 in a topic | every topic has its papers to read first, and each robot's page names its own | done 2026-12-25, `1d47b84` and `e1ea113`: 120 papers in 13 topics |
 | E5 | **Robot Learning:** what is new, with [two guides](#9-the-five-guides) | 20 pages | world models and the frameworks for walking have pages, and each says the licence of the weights and the computer it needs | done 2026-12-25, `2dc83e7`: 15 pages, one of them the concept `world-model`, and two guides |
-| E6 | **Concepts** with calculators, [section 8](#8-the-first-15-concepts) | 15 | each calculator gives the result of its page's example | open |
+| E6 | **Concepts** with calculators, [section 8](#8-the-first-15-concepts) | 15 | each calculator gives the result of its page's example | done 2026-12-25, `87e5b8a`: 15 concepts with 18 calculators |
 | E7 | **Three guides:** robot models, rules, faults | 3 | an agent finds a robot's model, and a fault's likely cause, from one page each | open |
 | E8 | **Playbooks:** the twelve stages of `playbooks/README.md`, a short checklist each | 12 | a new project can follow them from the idea to the first power-on | open |
 

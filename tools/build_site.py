@@ -41,7 +41,7 @@ from markdown_it.token import Token
 
 import site_pictures
 from calc_to_js import to_javascript
-from build_index import FIGURES, PRICES, SUMS, ToolSet, any_page_link, course_by, course_facts, course_price, course_robot, courses_of, fault_anchor, faults_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, models_in, paper_anchor, piece_name, ready_sets, robot_model_link, robots_with_models, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_skill, tried_version, way_page
+from build_index import FIGURES, PRICES, SUMS, ToolSet, any_page_link, bought, course_by, course_facts, course_price, course_robot, courses_of, fault_anchor, faults_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, models_in, paper_anchor, parts_lists, piece_name, ready_sets, robot_model_link, robots_with_models, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_skill, tried_version, way_page
 from common import KEBAB, ROOT, ROW_PAGES, SERIES, SHELVES, SKIP_DIRS, as_list, calculators, cost_words, courses, dig, dollars, faults, fixed_words, folders, heading_slug, is_empty, kinds, load_calculator, load_frontmatter, load_yaml, makers, model_rows, page_file, page_slug, papers, read_text, rel, section_of, strip_frontmatter, utf8_output, ways, write_text
 
 SITE = ROOT / "site"
@@ -608,6 +608,9 @@ def facts(page: Page) -> str:
         rows += part_facts(page)
     elif kind == "tool":
         rows += tool_facts(data)
+    elif kind == "guide" and (listed := parts_lists().get(ROOT / page.path)):
+        pieces = bought(listed)
+        rows += [("To order", counted(len(pieces), "piece")), ("Together", f"<b>{dollars(sum_of(pieces).usd)}</b>{small('without shipping and tax')}")]
     elif kind == "guide":
         rows.append(("Compares", counted(len(data["options"]), "option") if data.get("options") else ""))
     elif kind == "ai-design":
@@ -1755,7 +1758,11 @@ def options_compared(page: Page, pages: dict[str, Page]) -> str:
     rows = [f'<ul class="options{look}">\n{"\n".join(option_card(option, page) for option in part)}\n</ul>' for look, part in (("", things), (" plain", programs)) if part]
     others = [option.replace("-", " ") if KEBAB.fullmatch(option) else option for option, own in named.items() if not own]
     also = f'<p>Also compared, without a page here: {esc(", ".join(others))}.</p>' if others else ""
-    return f'<h2 id="options">What it compares</h2>\n{"\n".join(rows)}\n{also}\n'
+    return f'<h2 id="options">{options_heading(page)}</h2>\n{"\n".join(rows)}\n{also}\n'
+
+
+def options_heading(page: Page) -> str:
+    return "The robot and its main parts" if ROOT / page.path in parts_lists() else "What it compares"
 
 
 def guide_page(page: Page, body: str, pages: dict[str, Page]) -> str:
@@ -1770,7 +1777,7 @@ def guide_page(page: Page, body: str, pages: dict[str, Page]) -> str:
         answer = f'<h2 id="short-answer">Short answer</h2>\n<p>{esc(page.data["recommendation"])}</p>\n'
         entries.insert(0, ("short-answer", "Short answer"))
     if options := options_compared(page, pages):
-        entries.insert(1, ("options", "What it compares"))
+        entries.insert(1, ("options", options_heading(page)))
     return article(page, title + end + text[:place] + answer + options + text[place:], pages, entries=entries)
 
 

@@ -853,20 +853,29 @@ def playbooks_index() -> str:
     return f"{table(['#', 'Stage', 'Covers', 'Done when'], rows)}{missing}"
 
 
+def rows_of_list(listed: dict) -> list[tuple[dict, dict]]:
+    """Each entry of a parts list with its model."""
+    by_id = {row["id"]: row for _, row in model_rows()}
+    return [(part, by_id[part["id"]]) for part in listed["parts"]]
+
+
+def bought(listed: dict) -> list[dict]:
+    """The models of a parts list, each as often as it is bought."""
+    return [row for part, row in rows_of_list(listed) for _ in range(part["count"])]
+
+
 def parts_list(listed: dict, base: Path) -> str:
     """Parts that are ordered together, with the reason for each and their sum. `base` is the folder of the page that shows them."""
-    by_id, by_slug = {row["id"]: row for _, row in model_rows()}, row_pages()
-    rows, bought = [], []
-    for part in listed["parts"]:
-        row = by_id[part["id"]]
+    by_slug, rows = row_pages(), []
+    for part, row in rows_of_list(listed):
         page = by_slug.get(row.get("page"))
         name = f"[{cell(row['model'])}]({href(page, base) if page else row['docs']})"
         rows.append([str(part["count"]), f"{name}, {maker_name(row)}", cell(part["why"]), price_text(row.get("price"))])
-        bought += [row] * part["count"]
-    rows.append(["", "**Sum**", "", f"**{sum_text(bought)}**"])
+    rows.append(["", "**Sum**", "", f"**{sum_text(bought(listed))}**"])
     return f"{table(['Pieces', 'Part', 'Why', 'Price of one'], rows)}\n\n**Not in the sum:** {listed['not_in_sum']}."
 
 
+@functools.cache
 def parts_lists() -> dict[Path, dict]:
     """Every page with a parts list: the example robot of the playbooks, and the guides that name parts which work together."""
     guides = ROOT / "wiki" / "guides"

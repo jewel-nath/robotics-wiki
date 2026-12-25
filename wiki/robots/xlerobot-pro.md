@@ -131,6 +131,12 @@ are $292.93, the power station $159.99. Printer, TPU for the fingers and VR head
 - [XLeRobot](xlerobot.md): the base design. [LeKiwi](lekiwi.md): the source of its wheel base.
 - [AhaRobot](aharobot.md): its vertical axis is what the paper wants to add next [2].
 
+<!-- papers:start -->
+## Papers
+
+- **[XLeRobot with onboard power](../papers/mechanics.md#xlerobot-with-onboard-power),** 2026: Give the motors and the computer separate power rails, cap the servo current in the firmware, and print the arm links with four walls.
+<!-- papers:end -->
+
 ## Sources
 
 1. [XLeRobot-Pro repository and README](https://github.com/Minko82/xlerobot-pro), accessed 2026-12-18

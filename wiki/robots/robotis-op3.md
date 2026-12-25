@@ -99,6 +99,12 @@ HTTP 429, so `cost` stays empty.
 - [NAO](nao.md): a commercial kid-size humanoid; [TurtleBot3](turtlebot3.md) and
   [OpenManipulator-X](openmanipulator-x.md): other ROBOTIS robots on Dynamixel servos.
 
+<!-- papers:start -->
+## Papers
+
+- **[Robot soccer](../papers/walking.md#robot-soccer),** 2023: Train getting up and playing apart, merge both into one policy, and punish torque in the knees so that the gears survive.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ROBOTIS e-Manual, OP3 introduction and specifications](https://emanual.robotis.com/docs/en/platform/op3/introduction/), accessed 2026-11-18

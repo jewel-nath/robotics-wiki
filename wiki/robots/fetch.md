@@ -97,6 +97,12 @@ robotics unit in April 2026 and plans to sell new Fetch robots, naming only ware
 - [TIAGo](tiago.md), [Hello Robot Stretch](hello-robot-stretch.md): research mobile manipulators on sale.
 - [Clearpath Robotics](clearpath-robots.md): ROS research bases.
 
+<!-- papers:start -->
+## Papers
+
+- **[Domain randomization](../papers/sim-to-real.md#domain-randomization),** 2017: Vary colours, textures, light and camera place in the simulator so widely that the real picture is only one more variant.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Fetch & Freight Research Edition manual: Introduction](https://fetchrobotics.github.io/docs/introduction.html), accessed 2026-11-18

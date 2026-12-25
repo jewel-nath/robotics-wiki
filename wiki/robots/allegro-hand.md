@@ -124,6 +124,12 @@ older figures: "over $16K" in 2023 and $15,000 in 2025 [19][20].
 - [Aero Hand Open](aero-hand-open.md) and [TriFinger](trifinger.md): open alternatives for
   dexterity research.
 
+<!-- papers:start -->
+## Papers
+
+- **[Open Teach](../papers/data-collection.md#open-teach),** 2024: Steer the arm or hand with your bare hands in a $499 headset, through which you also see the robot itself.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Allegro Hand V4 product page](https://www.allegrohand.com/sub/product/p.php?idx=1), accessed 2026-12-24

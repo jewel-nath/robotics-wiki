@@ -149,6 +149,13 @@ with MANUS's SDK, under MANUS's own terms [1].
 - Arm mounts exist for the [Franka Panda](franka-panda.md), [UFACTORY xArm](ufactory-xarm.md) and
   [Kinova Gen3](kinova-gen3.md) [9].
 
+<!-- papers:start -->
+## Papers
+
+- **[RUKA-v2](../papers/hands.md#ruka-v2),** 2026: Tie the two outer joints of a finger together with strings of fixed length, and clip on magnetic encoders to calibrate: no glove needed.
+- **[RUKA](../papers/hands.md#ruka),** 2025: Do not calculate how the tendons move the fingers: put a motion-capture glove on the hand, record it, and let a small network learn it.
+<!-- papers:end -->
+
 ## Sources
 
 1. [RUKA repository README](https://github.com/ruka-hand/RUKA), accessed 2026-11-18

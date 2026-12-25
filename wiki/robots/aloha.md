@@ -124,6 +124,12 @@ its tutorial's month. Trossen sold the rig as a kit; its page now says it is dis
 - [SO-101](so-101.md) and [Koch v1.1](koch-v1-1.md): the same leader-follower idea for a few hundred
   dollars a pair; [AlohaMini](alohamini.md) and [XLeRobot](xlerobot.md) put two such arms on a base.
 
+<!-- papers:start -->
+## Papers
+
+- **[ALOHA](../papers/data-collection.md#aloha),** 2023: Pair each working arm with a smaller arm of the same joints, hold that in your hand, and copy the joint angles directly.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ALOHA repository: README, scripts, configuration and launch files](https://github.com/tonyzhaozh/aloha), accessed 2026-12-18

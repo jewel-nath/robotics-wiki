@@ -98,6 +98,13 @@ on request, ready 21 days after an order (checked again on 2026-12-24) [2].
 - [ANYmal](anymal.md): the industrial quadruped legged_gym was first built around.
 - [MIT Mini Cheetah](mini-cheetah.md): an earlier small quadruped with low-cost electric actuators.
 
+<!-- papers:start -->
+## Papers
+
+- **[A Walk in the Park](../papers/walking.md#a-walk-in-the-park),** 2022: Let the real robot learn by itself: keep its joints in a small range around standing, and train after every step on a laptop beside it.
+- **[RMA](../papers/walking.md#rma),** 2021: Train a second small network to guess load, friction and ground from the last motions, and run it beside the walking policy.
+<!-- papers:end -->
+
 ## Sources
 
 1. [New Atlas: Unitree A1 quadruped robot (2020-05-04)](https://newatlas.com/robotics/unitree-a1-quadruped-robot/), accessed 2026-11-18

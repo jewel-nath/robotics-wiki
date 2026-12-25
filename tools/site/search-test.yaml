@@ -88,6 +88,19 @@
 - {ask: peter corke, pages: ["wiki/education/courses/README.md#robot-academy"]}
 - {ask: gello, pages: [wiki/papers/data-collection.md#gello]}
 - {ask: collect demonstrations without a robot, pages: [wiki/papers/data-collection.md, wiki/papers/data-collection.md#umi, wiki/robots/umi-gripper.md]}
+- {ask: 3d printed gearbox, pages: [wiki/papers/mechanics.md, "wiki/papers/mechanics.md#berkeley-humanoid-lite", "wiki/papers/mechanics.md#printed-leg-actuators", wiki/robots/berkeley-humanoid-lite.md]}
+- {ask: robot computer restarts when motors start, pages: ["wiki/papers/mechanics.md#xlerobot-with-onboard-power", wiki/papers/mechanics.md]}
+- {ask: robot hand that does not break, pages: [wiki/papers/hands.md, "wiki/papers/hands.md#orca-hand"]}
+- {ask: gripper crushes soft things, pages: ["wiki/papers/hands.md#force-controlled-gripper", wiki/papers/hands.md]}
+- {ask: print a touch sensor, pages: [wiki/papers/touch.md, "wiki/papers/touch.md#eflesh", "wiki/papers/touch.md#m3d-skin", wiki/components/sensors/touch-sensor.md]}
+- {ask: detect collision without a sensor, pages: ["wiki/papers/touch.md#copre", wiki/papers/touch.md]}
+- {ask: train a robot to walk, pages: [wiki/papers/walking.md, "wiki/papers/walking.md#learning-to-walk-in-minutes"]}
+- {ask: humanoid dance motion, pages: ["wiki/papers/walking.md#beyondmimic", "wiki/papers/walking.md#gmr", wiki/papers/walking.md]}
+- {ask: servo friction, pages: ["wiki/papers/sim-to-real.md#servo-friction-models", wiki/papers/sim-to-real.md]}
+- {ask: policy works in simulation but not on the robot, pages: [wiki/papers/sim-to-real.md, "wiki/papers/sim-to-real.md#delay-randomization", skills/sim-to-real/SKILL.md]}
+- {ask: when should a talking robot answer, pages: ["wiki/papers/people.md#general-turn-taking-models", "wiki/papers/people.md#turn-taking-in-a-shopping-mall", wiki/papers/people.md]}
+- {ask: robot emotions, pages: [wiki/papers/people.md, "wiki/papers/people.md#emotions-of-reachy-mini"]}
+- {ask: feel force while teleoperating, pages: ["wiki/papers/data-collection.md#force-feedback-from-motor-current", "wiki/papers/data-collection.md#factr", wiki/papers/data-collection.md]}
 - {ask: papers, pages: [wiki/papers/README.md]}
 - {ask: motor torque calculator, pages: [wiki/concepts/size-a-drive-motor.md]}
 - {ask: learn ros 2, pages: [wiki/education/robot-software.md, "wiki/education/courses/README.md#ros2-tutorials"]}

@@ -11,7 +11,7 @@ openness: software-only
 maker: Pollen Robotics (part of Hugging Face since 2025)
 year: 2020
 license: {hardware: , software: Apache-2.0, docs: }
-links: {repo: "https://github.com/pollen-robotics/reachy2_core", docs: "https://docs.pollen-robotics.com/", cad: , paper: , site: "https://pollen-robotics.com/reachy-2/"}
+links: {repo: "https://github.com/pollen-robotics/reachy2_core", docs: "https://docs.pollen-robotics.com/", cad: , paper: "https://doi.org/10.3389/fnbot.2019.00065", site: "https://pollen-robotics.com/reachy-2/"}
 specs: {arms: 2, dof: 21, payload_kg: 3, reach_mm: , mass_kg: 50, size_mm: , speed_mps: , runtime_h: 8}
 stack: {actuators: "Pollen Orbita 2D (shoulders, elbows) and Orbita 3D (wrists, neck) parallel actuators", mcu: , compute: "SolidRun Bedrock v3000 fanless industrial PC; AI runs on the user's own computer", sensors: ["stereo RGB cameras in the head", "RGB-D torso camera", "LiDAR on the mobile base"], sim_models: ["URDF/Xacro (reachy2_core, reachy_description)", "Gazebo (reachy2_core, reachy_gazebo)", "MuJoCo (reachy2_core Docker image)"], ros2: official}
 cost: {type: retail, usd: 70000, as_of: 2025-04-14, source: "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition"}

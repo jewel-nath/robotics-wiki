@@ -1,0 +1,156 @@
+# Papers on walking: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into walking.md and into the pages that `pages` names.
+
+- id: learning-to-walk-in-minutes
+  name: Learning to Walk in Minutes
+  title: Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning
+  by: Nikita Rudin and others, ETH Zurich and NVIDIA
+  year: 2021
+  idea: Train on thousands of simulated robots at once, with short runs of each, and give a robot harder ground as soon as it copes
+  when: you train a first walking policy and want to try many settings in a day
+  care: Its 20 minutes for rough ground are from a strong graphics card, an RTX A6000. The aim was speed, not the most robust walk
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2109.11978", code: "https://github.com/leggedrobotics/legged_gym", site: "https://leggedrobotics.github.io/legged_gym"}
+  license: {code: BSD-3-Clause}
+  pages: [robots/anymal]
+  checked: 2026-12-25
+
+- id: rma
+  name: RMA
+  title: "RMA: Rapid Motor Adaptation for Legged Robots"
+  by: Ashish Kumar and others, UC Berkeley
+  year: 2021
+  idea: Train a second small network to guess load, friction and ground from the last motions, and run it beside the walking policy
+  when: the robot meets loads and floors that you cannot measure beforehand
+  care: "The robot sees nothing: it sometimes fell on stairs downwards and when rocks blocked several legs"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2107.04034", code: "https://github.com/antonilo/rl_locomotion", site: "https://ashish-kmr.github.io/rma-legged-robots"}
+  license: {code: GPL-3.0}
+  pages: [robots/unitree-a1]
+  checked: 2026-12-25
+
+- id: newly-built-humanoid
+  name: Newly built humanoid
+  title: What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoid
+  by: Ariel Bowen Hu and others, Menlo Research
+  year: 2026
+  idea: Make delay, sensors and ankle linkage predictable in the hardware and copy them in the simulator; randomise only what you cannot measure
+  when: you built the walking robot yourself and nobody has a ready simulation of it
+  care: "Shown on three copies of one robot. In simulation, wide randomising cost little: a speed error of 0.187 in place of 0.170 m/s"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2612.03747", code: "https://github.com/asimovinc/cyclotron"}
+  license: {code: BSD-3-Clause}
+  pages: []
+  checked: 2026-12-25
+
+- id: walk-these-ways
+  name: Walk These Ways
+  title: "Walk These Ways: Tuning Robot Control for Generalization with Multiplicity of Behavior"
+  by: Gabriel B. Margolis and Pulkit Agrawal, MIT
+  year: 2022
+  idea: Train one policy with knobs for step rate, body height and gait, and turn them on the real robot until it copes with new ground
+  when: the ground outside differs from the one you trained on, and you do not want to train again
+  care: A person must turn the knobs. The robot sprints a little slower on flat ground than one trained only for that
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2212.03238", code: "https://github.com/Improbable-AI/walk-these-ways", site: "https://gmargo11.github.io/walk-these-ways"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: walk-in-the-park
+  name: A Walk in the Park
+  title: "A Walk in the Park: Learning to Walk in 20 Minutes With Model-Free Reinforcement Learning"
+  by: Laura Smith and others, UC Berkeley
+  year: 2022
+  idea: "Let the real robot learn by itself: keep its joints in a small range around standing, and train after every step on a laptop beside it"
+  when: you have a sturdy robot and no simulation that you trust
+  care: It learned in about 20 minutes, but needs a ready policy that stands it up after a fall. A low-pass filter slowed learning down
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2208.07860", code: "https://github.com/ikostrikov/walk_in_the_park"}
+  license: {code: MIT}
+  pages: [robots/unitree-a1]
+  checked: 2026-12-25
+
+- id: periodic-gait-rewards
+  name: Periodic gait rewards
+  title: Sim-to-Real Learning of All Common Bipedal Gaits via Periodic Reward Composition
+  by: Jonah Siekmann and others, Oregon State University
+  year: 2020
+  idea: "Give each foot a clock and reward it for being in the air or on the ground at its time: walking, hopping and skipping come out"
+  when: you want a certain gait on two legs and have no recorded motion
+  care: One policy took 24 to 36 hours to train. A policy for all gaits at once tended to stutter where it should hop
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2011.01387"}
+  license:
+  pages: [robots/cassie]
+  checked: 2026-12-25
+
+- id: cat
+  name: CaT
+  title: "CaT: Constraints as Terminations for Legged Locomotion Reinforcement Learning"
+  by: Elliot Chane-Sane and others, LAAS-CNRS
+  year: 2024
+  idea: Turn each hard limit, such as torque, into a chance that the training run ends, in place of one more penalty to tune
+  when: your policy walks but overloads its motors, and tuning the penalties takes days
+  care: Limits are kept nearly always, not always. On the real course, motion-capture cameras told the robot where the ground was
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2403.18765", code: "https://github.com/Gepetto/constraints-as-terminations", site: "https://constraints-as-terminations.github.io"}
+  license: {code: MIT}
+  pages: [robots/odri-solo]
+  checked: 2026-12-25
+
+- id: beyondmimic
+  name: BeyondMimic
+  title: "BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion"
+  by: Qiayuan Liao and others, UC Berkeley
+  year: 2025
+  idea: Follow recorded human motion with one small set of rewards, and get motor inertia and delay right before you randomise anything
+  when: a humanoid should dance, run or jump like a person
+  care: An added delay of 10 ms made it fail in two of three tries. Its code repository is archived
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2508.08241", code: "https://github.com/HybridRobotics/whole_body_tracking", site: "https://beyondmimic.github.io"}
+  license: {code: MIT}
+  pages: [robots/unitree-g1]
+  checked: 2026-12-25
+
+- id: gmr
+  name: GMR
+  title: "Retargeting Matters: General Motion Retargeting for Humanoid Motion Tracking"
+  by: João Pedro Araújo and others, Stanford
+  year: 2025
+  idea: "Clean the recorded motion before you train: no foot under the floor, no body part inside another, no sudden jumps"
+  when: a policy fails on one motion again and again, while others work
+  care: Compared in two simulators for one robot, the Unitree G1. Many easy motions worked with every tool
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2510.02252", code: "https://github.com/YanjieZe/GMR", site: "https://jaraujo98.github.io/retargeting_matters"}
+  license: {code: MIT}
+  pages: [robots/unitree-g1]
+  checked: 2026-12-25
+
+- id: robot-soccer
+  name: Robot soccer
+  title: Learning Agile Soccer Skills for a Bipedal Robot with Deep Reinforcement Learning
+  by: Tuomas Haarnoja and others, Google DeepMind
+  year: 2023
+  idea: Train getting up and playing apart, merge both into one policy, and punish torque in the knees so that the gears survive
+  when: a small humanoid with servos must do several things without a program that switches between them
+  care: Motion-capture cameras found robot and ball. The robot behaved differently as its battery ran down, after 5 to 10 minutes
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2304.13653", site: "https://sites.google.com/view/op3-soccer"}
+  license:
+  pages: [robots/robotis-op3]
+  checked: 2026-12-25
+
+- id: mini-cheetah-control
+  name: Mini Cheetah control
+  title: Highly Dynamic Quadruped Locomotion via Whole-Body Impulse Control and Model Predictive Control
+  by: Donghyun Kim and others, MIT
+  year: 2019
+  idea: Plan the foot forces with a simple model of the body, and let a fast controller for all joints follow the forces, not the positions
+  when: you want fast running that you can calculate and explain, without learning
+  care: It ran at up to 3.7 m/s and fell just above that. The legs must be able to set torque
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/1909.06586", code: "https://github.com/mit-biomimetics/Cheetah-Software"}
+  license: {code: MIT}
+  pages: [robots/mini-cheetah]
+  checked: 2026-12-25

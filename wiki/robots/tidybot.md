@@ -107,6 +107,12 @@ no soldering [5][6]. Assembly takes about 10 hours by the guide [4], 1 to 2 days
 - Other mobile manipulators: [Hello Robot Stretch](hello-robot-stretch.md), [Fetch](fetch.md),
   [TIAGo](tiago.md), [Google Robot](google-robot.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[TidyBot++](../papers/mechanics.md#tidybot),** 2024: Move the wheels of ready-made swerve modules a little off their steering axis: four such casters drive a base in any direction at once.
+<!-- papers:end -->
+
 ## Sources
 
 1. [TidyBot project page](https://tidybot.cs.princeton.edu/), accessed 2026-11-18

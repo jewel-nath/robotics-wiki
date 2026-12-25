@@ -129,6 +129,12 @@ pages outside the repositories [3][6].
   [others](reference-lift-column-robots.md): a bought lifting column instead of belt slides.
 - [XLeRobot-Pro](xlerobot-pro.md): its authors name AhaRobot's vertical axis as their next step.
 
+<!-- papers:start -->
+## Papers
+
+- **[AhaRobot](../papers/mechanics.md#aharobot),** 2025: Lay both arms flat, like a SCARA, and let a belt lift do the lifting; put two motors on a joint that push against each other to take out the play.
+<!-- papers:end -->
+
 ## Sources
 
 1. [AhaRobot paper, version 2 (2026-05-05)](https://arxiv.org/abs/2503.10070), accessed 2026-11-05

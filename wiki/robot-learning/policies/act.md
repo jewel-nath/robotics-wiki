@@ -128,6 +128,12 @@ success and smoothness keep improving after the loss flattens [1][3].
 Diffusion Policy baselines for its simulator [11]; see [ManiSkill](../frameworks/maniskill.md).
 Skill: [skills/learn-robot-learning/SKILL.md](../../../skills/learn-robot-learning/SKILL.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[ALOHA](../../papers/data-collection.md#aloha),** 2023: Pair each working arm with a smaller arm of the same joints, hold that in your hand, and copy the joint angles directly.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ACT repository: README, LICENSE, conda_env.yaml, imitate_episodes.py, constants.py, utils.py, history](https://github.com/tonyzhaozh/act), accessed 2026-11-25

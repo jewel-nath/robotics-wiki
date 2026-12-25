@@ -101,6 +101,13 @@ and calibrate with a jig, following the step-by-step guides [1]. Build time is n
 - [Mini Cheetah](mini-cheetah.md): the larger proprioceptive-actuator quadruped from MIT.
 - [Stanford Doggo](stanford-doggo.md) and [Pupper v3](pupper-v3.md): other open brushless quadrupeds.
 
+<!-- papers:start -->
+## Papers
+
+- **[CaT](../papers/walking.md#cat),** 2024: Turn each hard limit, such as torque, into a chance that the training run ends, in place of one more penalty to tune.
+- **[ODRI Solo](../papers/mechanics.md#odri-solo),** 2019: Put a small light gate behind a spring in the foot: it feels the ground after 3 ms, the motor currents alone only after 31 ms.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ODRI open_robot_actuator_hardware repository (README; Solo-8, Solo-12, Bolt, actuator and µDriver pages)](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware), accessed 2026-11-18

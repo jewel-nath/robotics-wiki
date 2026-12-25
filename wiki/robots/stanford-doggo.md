@@ -105,6 +105,12 @@ Fusion 360 download has broken before; the BOM lists 24 V ODrives, the README 48
 - [Mini Cheetah](mini-cheetah.md): MIT's quasi-direct-drive quadruped with 12 joints.
 - [ODRI Solo](odri-solo.md): an open torque-controlled quadruped with belt-driven modules.
 
+<!-- papers:start -->
+## Papers
+
+- **[Stanford Doggo](../papers/mechanics.md#stanford-doggo),** 2019: Take a cheaper motor with a 3:1 belt in place of a bigger motor without gears: more torque for nearly the same weight.
+<!-- papers:end -->
+
 ## Sources
 
 1. [StanfordDoggoProject README and licence](https://github.com/Nate711/StanfordDoggoProject), accessed 2026-11-18

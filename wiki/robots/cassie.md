@@ -99,6 +99,12 @@ no longer supports Cassie [5]; used units are the only route, and no listing was
 - [Upkie](upkie.md) and [Berkeley Humanoid Lite](berkeley-humanoid-lite.md): open bipeds you can build.
 - [Boston Dynamics Atlas](boston-dynamics-atlas.md): a hydraulic research humanoid of the same era.
 
+<!-- papers:start -->
+## Papers
+
+- **[Periodic gait rewards](../papers/walking.md#periodic-gait-rewards),** 2020: Give each foot a clock and reward it for being in the air or on the ground at its time: walking, hopping and skipping come out.
+<!-- papers:end -->
+
 ## Sources
 
 1. [IEEE Spectrum: Agility Robotics Introduces Cassie (2017-02-09)](https://spectrum.ieee.org/agility-robotics-introduces-cassie-a-dynamic-and-talented-robot-delivery-ostrich), accessed 2026-11-18

@@ -97,6 +97,15 @@ U1 $43,900, both special order [1][10]. The base G1 launched at $16,000 [2].
 - [Booster T1](booster-t1.md), [AgiBot X1](agibot-x1.md) and [Fourier GR-1](fourier-gr-1.md):
   other research humanoids. [Berkeley Humanoid Lite](berkeley-humanoid-lite.md): one you can build.
 
+<!-- papers:start -->
+## Papers
+
+- **[ASAP](../papers/sim-to-real.md#asap),** 2025: Replay real runs in the simulator, learn a small correction for the difference, and train the policy again with it.
+- **[BeyondMimic](../papers/walking.md#beyondmimic),** 2025: Follow recorded human motion with one small set of rewards, and get motor inertia and delay right before you randomise anything.
+- **[GMR](../papers/walking.md#gmr),** 2025: Clean the recorded motion before you train: no foot under the floor, no body part inside another, no sudden jumps.
+- **[SPI-Active](../papers/sim-to-real.md#spi-active),** 2025: Let a search choose the motions that show mass and motor limits best, record those, and fit the simulator to them.
+<!-- papers:end -->
+
 ## Sources
 
 1. [RobotShop: Unitree G1 EDU Advanced (U2)](https://www.robotshop.com/products/unitree-g1-edu-advanced-u2-humanoid-robot-us), accessed 2026-11-18

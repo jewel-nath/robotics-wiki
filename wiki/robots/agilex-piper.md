@@ -119,6 +119,12 @@ The gripper and the teach pendant are sold separately, at USD 500 each on 2026-1
 - [UFACTORY xArm](ufactory-xarm.md): another commercial research arm in this batch.
 - AgileX Nero: a second AgileX arm that shares the newer SDK and ROS 2 driver [6][7].
 
+<!-- papers:start -->
+## Papers
+
+- **[DexWrist](../papers/hands.md#dexwrist),** 2025: Let both bending joints of the wrist meet in one point close to the gripper: the arm then moves less in tight places.
+<!-- papers:end -->
+
 ## Sources
 
 1. [AgileX PiPER product page](https://global.agilex.ai/products/piper), accessed 2026-11-18

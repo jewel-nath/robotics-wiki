@@ -1,0 +1,142 @@
+# Papers on touch: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into touch.md and into the pages that `pages` names.
+
+- id: eflesh
+  name: eFlesh
+  title: "eFlesh: Highly customizable Magnetic Touch Sensing using Cut-Cell Microstructures"
+  by: Venkatesh Pattabiraman and others, New York University
+  year: 2025
+  idea: Print a springy lattice in any shape, drop small magnets into it during the print, and read how it bends with a magnetometer board
+  when: you have a printer and want a soft fingertip or foot that feels
+  care: Magnets, steel and motors nearby disturb it, and so does a second sensor of the same kind
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2506.09994", code: "https://github.com/notvenky/eFlesh", site: "https://e-flesh.com"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: anyskin
+  name: AnySkin
+  title: "AnySkin: Plug-and-play Skin Sensing for Robotic Touch"
+  by: Raunaq Bhirangi and others, New York University
+  year: 2024
+  idea: "Make the magnetic skin always alike and let it hold on by itself: then a worn skin is changed, and the trained policy still works"
+  when: you train with touch and do not want to start again when the skin wears out
+  care: With a new skin, success still fell by about 13 to 16 %. Magnets and steel nearby disturb it
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2409.08276", code: "https://github.com/raunaqbhirangi/anyskin", site: "https://any-skin.github.io"}
+  license: {code: MIT}
+  pages: [components/sensors/touch-sensor]
+  checked: 2026-12-25
+
+- id: digit
+  name: DIGIT
+  title: "DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation"
+  by: Mike Lambeta and others, Facebook
+  year: 2020
+  idea: "Film the back of a soft gel with a tiny camera: each touch becomes a picture that an ordinary camera network can read"
+  when: you need the shape or texture under the fingertip, not only the force
+  care: The authors' $15 is for one of 1,000 pieces. The drawings may not be used commercially, and their repository is archived
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2005.14679", hardware: "https://github.com/facebookresearch/digit-design"}
+  license: {hardware: CC-BY-NC-4.0}
+  pages: [components/sensors/touch-sensor]
+  checked: 2026-12-25
+
+- id: gelslim-4
+  name: GelSlim 4.0
+  title: "GelSlim 4.0: Focusing on Touch and Reproducibility"
+  by: Andrea Sipos and others, University of Michigan
+  year: 2024
+  idea: Make the lens of a camera fingertip flat, so that a laser cuts it for cents, and test the building instructions on beginners
+  when: you want to build a camera-based touch sensor yourself and repair it cheaply
+  care: Parts cost about $65. The 17 beginners built some parts of it, not all. The files name no licence
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2409.19770", hardware: "https://github.com/MMintLab/gelslim_hardware", site: "https://www.mmintlab.com/research/gelslim-4-0"}
+  license: {hardware: none}
+  pages: []
+  checked: 2026-12-25
+
+- id: flexitac
+  name: FlexiTac
+  title: "FlexiTac: A Low-Cost, Open-Source, Scalable Tactile Sensing Solution for Robotic Systems"
+  by: Binghao Huang and Yunzhu Li, Columbia University
+  year: 2026
+  idea: "Lay a sheet of Velostat between two flexible circuit boards: a thin pad with a feeling point every 2 mm, for about $30 with its reader"
+  when: you want to cover a flat finger or a larger area and know where the pressure is
+  care: It feels pressure, not a pull sideways. The files name no licence, and the paper shows no test of wear
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2604.28156", hardware: "https://github.com/FlexiTac/FlexiTac", site: "https://flexitac.github.io"}
+  license: {hardware: none}
+  pages: []
+  checked: 2026-12-25
+
+- id: reactive-diffusion-policy
+  name: Reactive Diffusion Policy
+  title: "Reactive Diffusion Policy: Slow-Fast Visual-Tactile Policy Learning for Contact-Rich Manipulation"
+  by: Han Xue and others, Shanghai Jiao Tong University
+  year: 2025
+  idea: Let a slow policy plan once or twice a second, and a small fast one correct the motion from touch 20 to 30 times a second
+  when: a task needs steady pressure, such as wiping or peeling
+  care: Each training teaches one task. The fast part reacts to touch and force, not to pictures
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2503.02881", code: "https://github.com/xiaoxiaoxh/reactive_diffusion_policy", site: "https://reactive-diffusion-policy.github.io"}
+  license: {code: MIT}
+  pages: [robot-learning/policies/diffusion-policy]
+  checked: 2026-12-25
+
+- id: maniwav
+  name: ManiWAV
+  title: "ManiWAV: Learning Robot Manipulation from In-the-Wild Audio-Visual Data"
+  by: Zeyi Liu and others, Stanford
+  year: 2024
+  idea: "Put a contact microphone into one finger of the gripper: it hears touch, rubbing and material that the camera misses"
+  when: the camera cannot see whether the tool touches, as in wiping a board
+  care: Cloth and very slow touches make too little sound, and the robot's own motors can drown it
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2406.19464", code: "https://github.com/real-stanford/maniwav", site: "https://maniwav.github.io"}
+  license: {code: MIT}
+  pages: [robots/umi-gripper]
+  checked: 2026-12-25
+
+- id: m3d-skin
+  name: M3D-skin
+  title: "M3D-skin: Multi-material 3D-printed Tactile Sensor with Hierarchical Infill Structures for Pressure Sensing"
+  by: Shunnosuke Yoshimura and others, University of Tokyo
+  year: 2025
+  idea: Print a pressure sensor in one go from conductive and ordinary TPU, and set its range with the pattern and density of the infill
+  when: you own a printer with several materials and want a sensor inside the part itself
+  care: The authors name wear, lag after a press, and the range as open. Expect to calibrate each one
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2510.12419"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: gentact-prox
+  name: GenTact-Prox
+  title: Design, Mapping, and Contact Anticipation with 3D-printed Whole-Body Tactile and Proximity Sensors
+  by: Carson Kohlbrenner and others, University of Colorado Boulder
+  year: 2026
+  idea: Let a program lay out a printed skin for the shape of your robot; conductive plates in it feel a hand before it touches
+  when: an arm works near people and should slow down before it hits something
+  care: It felt things up to 18 cm away. How shape and surroundings change that was not tested. No commercial use of its files
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2603.04714", hardware: "https://github.com/HIRO-group/GenTact", site: "https://hiro-group.ronc.one/gentacttoolbox"}
+  license: {hardware: CC-BY-NC-4.0}
+  pages: []
+  checked: 2026-12-25
+
+- id: copre
+  name: CoPRE
+  title: "CoPRE: Improving Sensitivity in Proprioceptive Contact Detection for Low-Cost Robot Arms"
+  by: Yuxiao Zhu and others, Duke University
+  year: 2026
+  idea: "Train a small model on motion without contact to predict the motor torque: what is left over is a touch, without any extra sensor"
+  when: a cheap arm reports its motor torque and should notice a bump
+  care: It found nine of ten pushes from 3.5 N on one arm and 5.5 N on another. Each robot needs its own data; new loads are untested
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2609.27381", code: "https://github.com/copre-arm/copre", site: "https://copre-arm.github.io"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25

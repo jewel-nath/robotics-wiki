@@ -97,6 +97,12 @@ No price or BOM was found; MIT News calls the motors only low-cost [1]. `cost` s
 - [Unitree A1](unitree-a1.md) and [Unitree Go2](unitree-go2.md): small commercial quadrupeds.
 - Open quadrupeds: [ODRI Solo](odri-solo.md), [Stanford Doggo](stanford-doggo.md), [Pupper v3](pupper-v3.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[Mini Cheetah control](../papers/walking.md#mini-cheetah-control),** 2019: Plan the foot forces with a simple model of the body, and let a fast controller for all joints follow the forces, not the positions.
+<!-- papers:end -->
+
 ## Sources
 
 1. [MIT News: Mini cheetah is the first four-legged robot to do a backflip (2019-03-04)](https://news.mit.edu/2019/mit-mini-cheetah-first-four-legged-robot-to-backflip-0304), accessed 2026-11-18

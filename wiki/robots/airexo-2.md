@@ -95,6 +95,12 @@ move slowly to the pose of the exoskeleton first, before it follows [2].
 - [SO-101](so-101.md): one cheap leader and follower.
 - [OpenExo](openexo.md): an exoskeleton with motors.
 
+<!-- papers:start -->
+## Papers
+
+- **[AirExo-2](../papers/data-collection.md#airexo-2),** 2025: Wear a copy of the robot's arms while you do the task, and paint the robot into the pictures before you train.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Fang et al.: AirExo-2, 2025](https://arxiv.org/abs/2503.03081), accessed 2026-12-25

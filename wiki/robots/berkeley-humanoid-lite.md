@@ -176,6 +176,12 @@ CC-BY-SA-4.0 is share-alike: a modified design must be published under the same 
 - [Open Duck Mini](open-duck-mini.md): much smaller printed biped with RL walking.
 - [Upkie](upkie.md): wheeled biped on bought quasi-direct-drive actuators.
 
+<!-- papers:start -->
+## Papers
+
+- **[Berkeley Humanoid Lite](../papers/mechanics.md#berkeley-humanoid-lite),** 2025: Print a cycloidal gearbox around a drone motor, and build every joint of the robot from the same two sizes of it.
+<!-- papers:end -->
+
 ## Sources
 
 1. [berkeley-humanoid-lite repository README](https://github.com/HybridRobotics/berkeley-humanoid-lite), accessed 2026-11-17

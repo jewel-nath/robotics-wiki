@@ -165,6 +165,12 @@ Hands bought from the maker may go into commercial products [5]. GitHub shows no
 - Hands the paper compares it with, all named in plain text: InMoov, LEAP Hand, Amazing Hand,
   ORCA, RUKA, Allegro and Shadow [2].
 
+<!-- papers:start -->
+## Papers
+
+- **[Aero Hand Open](../papers/hands.md#aero-hand-open),** 2026: Build each cable of the hand into the simulator with its real path, and give the policy only the signals that the motors report.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Aero Hand Open repository README](https://github.com/Chestnut-Robotics/aero-hand-open), accessed 2026-11-17

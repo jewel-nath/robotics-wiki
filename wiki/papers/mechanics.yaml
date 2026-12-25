@@ -1,0 +1,156 @@
+# Papers on mechanics: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into mechanics.md and into the pages that `pages` names.
+
+- id: berkeley-humanoid-lite
+  name: Berkeley Humanoid Lite
+  title: "Demonstrating Berkeley Humanoid Lite: An Open-source, Accessible, and Customizable 3D-printed Humanoid Robot"
+  by: Yufeng Chi and others, UC Berkeley
+  year: 2025
+  idea: Print a cycloidal gearbox around a drone motor, and build every joint of the robot from the same two sizes of it
+  when: you want strong joints from a desktop printer, without machined gears
+  care: "One joint lifted 0.5 kg for 60 hours: about 90 % efficiency stayed, the play grew. Heat over a long time was not studied"
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2504.17249", code: "https://github.com/HybridRobotics/berkeley-humanoid-lite", site: "https://lite.berkeley-humanoid.org"}
+  license: {code: MIT}
+  pages: [robots/berkeley-humanoid-lite]
+  checked: 2026-12-25
+
+- id: printed-leg-actuators
+  name: Printed leg actuators
+  title: Design and Characterization of 3D Printed, Open-Source Actuators for Legged Locomotion
+  by: Karthik Urs and others, University of Michigan
+  year: 2022
+  idea: Print the gears and housing around a flat motor, blow air through it with two $5 fans, and test the joint on a stand before you build the robot
+  when: you design a joint for a legged robot of about 8 to 15 kg and want to know what it really holds
+  care: After 57 hours each joint had 13 mrad more play, with plastic dust inside. The paper gives no address for its files
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2202.12395"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: blue-arm
+  name: Blue
+  title: Quasi-Direct Drive for Low-Cost Compliant Robotic Manipulation
+  by: David V. Gealy and others, UC Berkeley
+  year: 2019
+  idea: Set the motors back towards the shoulder, use little gearing, and drive the joints through timing belts, so that the arm gives way when it is pushed
+  when: you build an arm of human size that works close to people or learns by trying
+  care: The parts of a prototype cost $3,328; a price of $5,000 needs 1,500 arms. The belts can skip, and the motors shed heat badly
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/1904.03815", code: "https://github.com/berkeleyopenarms/blue_core", site: "https://berkeleyopenarms.github.io"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: stretch
+  name: Stretch
+  title: "The Design of Stretch: A Compact, Lightweight Mobile Manipulator for Indoor Human Environments"
+  by: Charles C. Kemp and others, Georgia Tech and Hello Robot
+  year: 2021
+  idea: "Let the wheels move the hand sideways, a lift move it up, and a telescoping arm push it out: only the lift has to work against gravity"
+  when: a light and narrow robot must reach things in a home, from the floor to a shelf
+  care: The wheels must drive for each sideways motion of the hand. A wrist and a gripper come on top of the four motors
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2109.10892"}
+  license:
+  pages: [robots/hello-robot-stretch]
+  checked: 2026-12-25
+
+- id: aharobot
+  name: AhaRobot
+  title: "AhaRobot: A Low-Cost Open-Source Bimanual Mobile Manipulator for Embodied AI"
+  by: Haiqin Cui and others, Tianjin University
+  year: 2025
+  idea: Lay both arms flat, like a SCARA, and let a belt lift do the lifting; put two motors on a joint that push against each other to take out the play
+  when: you want two arms with cheap servos that need not hold their own weight
+  care: It weighs 51 kg and does not feel a collision. The authors say $1,000; another team could not confirm that price
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2503.10070", code: "https://github.com/hilookas/astra_ws", hardware: "https://github.com/hilookas/Astra_Hardwares", site: "https://aha-robot.github.io"}
+  license: {code: GPL-3.0 with added terms that forbid commercial use, hardware: GPL-3.0 with added terms that forbid commercial use}
+  pages: [robots/aharobot]
+  checked: 2026-12-25
+
+- id: xlerobot-onboard-power
+  name: XLeRobot with onboard power
+  title: "Cutting the Cord: System Architecture for Low-Cost, GPU-Accelerated Bimanual Mobile Manipulation"
+  by: Artemis Shaw and others
+  year: 2026
+  idea: Give the motors and the computer separate power rails, cap the servo current in the firmware, and print the arm links with four walls
+  when: the computer of a battery robot restarts when many servos start at once
+  care: Four walls held 18.5 N before a motor stalled, two walls 11.1 N, in five tries. The bend was 2 mm for every print
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2603.09051", code: "https://github.com/Minko82/xlerobot-pro"}
+  license: {code: Apache-2.0}
+  pages: [robots/xlerobot-pro, robots/xlerobot]
+  checked: 2026-12-25
+
+- id: tidybot2
+  name: TidyBot++
+  title: "TidyBot++: An Open-Source Holonomic Mobile Manipulator for Robot Learning"
+  by: Jimmy Wu and others, Princeton and Stanford
+  year: 2024
+  idea: "Move the wheels of ready-made swerve modules a little off their steering axis: four such casters drive a base in any direction at once"
+  when: a base carries an arm and must step sideways at doors, drawers and tables
+  care: One shaft must be machined. The base is hard to push by hand, because the steering has much friction
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2412.10447", code: "https://github.com/jimmyyhwu/tidybot2", hardware: "https://github.com/jimmyyhwu/tidybot2-resources", site: "https://tidybot2.github.io"}
+  license: {code: MIT, hardware: none}
+  pages: [robots/tidybot]
+  checked: 2026-12-25
+
+- id: stanford-doggo
+  name: Stanford Doggo
+  title: "Stanford Doggo: An Open-Source, Quasi-Direct-Drive Quadruped"
+  by: Nathan Kau and others, Stanford
+  year: 2019
+  idea: "Take a cheaper motor with a 3:1 belt in place of a bigger motor without gears: more torque for nearly the same weight"
+  when: you choose the motors of a small robot that jumps or runs
+  care: Compared with the motor of one other robot. The motor feels about three times as heavy to turn, and the belts must be tightened again
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/1905.04254", hardware: "https://github.com/Nate711/StanfordDoggoProject"}
+  license: {hardware: MIT}
+  pages: [robots/stanford-doggo]
+  checked: 2026-12-25
+
+- id: odri-solo
+  name: ODRI Solo
+  title: An Open Torque-Controlled Modular Robot Architecture for Legged Locomotion Research
+  by: Felix Grimminger and others, Max Planck Institute for Intelligent Systems
+  year: 2019
+  idea: "Put a small light gate behind a spring in the foot: it feels the ground after 3 ms, the motor currents alone only after 31 ms"
+  when: a leg must know at once that it has touched the ground
+  care: Measured in drop tests of one leg. How early it switches depends on its springs, which you must choose yourself
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/1910.00093", hardware: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware"}
+  license: {hardware: BSD-3-Clause}
+  pages: [robots/odri-solo]
+  checked: 2026-12-25
+
+- id: olaf
+  name: Olaf
+  title: "Olaf: Bringing an Animated Character to Life in the Physical World"
+  by: David Müller and others, Disney Research
+  year: 2025
+  idea: Show the controller how hot each motor is and punish it near the limit, so that a small joint protects itself
+  when: a weak motor must hold something heavy for minutes, and you train the controller yourself
+  care: Shown on the neck of one robot. You need a heat model of your motor. The paper links no code and no drawings
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2512.16705"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: mevita
+  name: MEVITA
+  title: "MEVITA: Open-Source Bipedal Robot Assembled from E-Commerce Components via Sheet Metal Welding"
+  by: Kento Kawaharazuka and others, University of Tokyo
+  year: 2025
+  idea: "Order whole links as welded sheet metal from an online shop: a two-legged robot then needs only 18 different metal parts"
+  when: a leg becomes too big or too heavily loaded for printed parts
+  care: The authors count parts and show the robot walking. They do not measure how strong the links are
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2508.17684", code: "https://github.com/haraduka/mevita"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25

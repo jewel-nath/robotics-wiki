@@ -96,6 +96,14 @@ Price on request: no source read gives a price for any ANYmal version, so `cost`
 - [Unitree A1](unitree-a1.md), [Unitree Go2](unitree-go2.md): cheaper quadrupeds, same RL tools.
 - [MIT Mini Cheetah](mini-cheetah.md) and [ODRI Solo](odri-solo.md): small research quadrupeds.
 
+<!-- papers:start -->
+## Papers
+
+- **[PACE](../papers/sim-to-real.md#pace),** 2025: Hang the robot up, let it move its legs for 20 seconds, and let a search fit inertia, damping, friction and delay to the encoder log.
+- **[Learning to Walk in Minutes](../papers/walking.md#learning-to-walk-in-minutes),** 2021: Train on thousands of simulated robots at once, with short runs of each, and give a robot harder ground as soon as it copes.
+- **[Actuator network](../papers/sim-to-real.md#actuator-network),** 2019: Record the commands and the torque of your motor, train a small network on them, and use it in the simulator as the motor.
+<!-- papers:end -->
+
 ## Sources
 
 1. [IEEE Spectrum: ANYbotics introduces sleek new ANYmal C quadruped (2019-08-22)](https://spectrum.ieee.org/anybotics-introduces-sleek-new-anymal-c-quadruped), accessed 2026-11-18

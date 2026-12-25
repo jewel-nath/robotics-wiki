@@ -165,6 +165,13 @@ so reuse rights for that code are unclear until the authors add one [8][9][10].
 - [Upkie](upkie.md): open wheeled biped with a similar sim-to-real workflow.
 - Disney BD-X: the closed original. Pollen Robotics Microduck: a commercial duck robot.
 
+<!-- papers:start -->
+## Papers
+
+- **[Disney's bipedal character](../papers/people.md#disneys-bipedal-character),** 2025: Let an animator draw the motions, let a learned policy keep the balance, and mix the motions live with a remote control.
+- **[Servo friction models](../papers/sim-to-real.md#servo-friction-models),** 2024: Swing a weight on your servo, record it, and fit a friction model that grows with the load in place of the simulator's simple one.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Open_Duck_Mini repository README (v2 branch)](https://github.com/apirrone/Open_Duck_Mini), accessed 2026-11-17

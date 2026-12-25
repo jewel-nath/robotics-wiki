@@ -737,7 +737,7 @@ def topic_index(topic: str) -> str:
         blocks += [
             f"### {row['name']}",
             f"**{row['idea']}.** Use it when {row['when']}.{care}",
-            f"{first}*{row['title']}*, {row['by']}, {row['year']}. {paper_links(row)}. Shown {proof[0].lower() + proof[1:]}.{here} Read on {row['checked']}.",
+            f"{first}*{row['title']}*, {row['by']}, {row['year']}. {paper_links(row)}. Shown {proof[0].lower() + proof[1:]}.{here} Checked on {row['checked']}.",
         ]
     return "\n\n".join(blocks)
 

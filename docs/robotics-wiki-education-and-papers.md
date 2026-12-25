@@ -306,6 +306,12 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E3, the search leaves out small words such as how, do and with,** so that a whole question finds what its telling words find. A stage is called Learn and its name there |
 | 2026-12-25 | **E3, competitions are marked paid without a sum.** Their pages name fees or costs, or nothing at all, but no figure that we could read |
 | 2026-12-25 | **E3, LeRobot's own guide is the first pick for robots that learn,** and zero2robot the second. zero2robot is six months old, few people use it, and nobody ran it here, so the page says to run it apart from private files |
+| 2026-12-25 | **E4, first half: seven topics, 73 papers.** Mechanics 11, hands 9, touch 10, collecting data 12, walking 11, sim-to-real 11, people 9. The method, results and limits of each new one were read in passages picked by script from its full text, not every page. 25 stay out, each with its reason in `sources/candidates/papers.yaml` |
+| 2026-12-25 | **E4, a topic page compares and also corrects.** Where a paper's text or table does not carry what its abstract says, the page says so: the cycles of the ORCA hand, the stiffness of four walls, the efficiency of the printed leg actuators |
+| 2026-12-25 | **E4, ASAP stands under Sim-to-Real,** not Walking: its idea is to correct the simulator, whatever the robot does |
+| 2026-12-25 | **E4, DeepMimic and AMP stay out,** though many build on them: neither shows a real robot, and two newer rows show their ideas on hardware |
+| 2026-12-25 | **E4, the paper of a robot goes into its header only when it is that robot.** Reachy and NAO got theirs. For NAO its makers' free earlier text was read, and the link leads to the printed version. The papers for ANYmal, PR2 and Pupper are about forerunners; those for Pepper and youBot could not be opened |
+| 2026-12-25 | **E4, no paper has a picture of its own.** The robot it belongs to stands in, and an idea without a robot needs none |
 
 ## 11. What waits for the owner
 

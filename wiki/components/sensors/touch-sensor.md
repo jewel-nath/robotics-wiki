@@ -68,6 +68,13 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - [Force sensors](force-sensor.md): how hard, not where.
 - [Distance sensors](distance-sensor.md): before it touches.
 
+<!-- papers:start -->
+## Papers
+
+- **[AnySkin](../../papers/touch.md#anyskin),** 2024: Make the magnetic skin always alike and let it hold on by itself: then a worn skin is changed, and the trained policy still works.
+- **[DIGIT](../../papers/touch.md#digit),** 2020: Film the back of a soft gel with a tiny camera: each touch becomes a picture that an ordinary camera network can read.
+<!-- papers:end -->
+
 ## Sources
 
 1. [AnySkin: project page](https://any-skin.github.io/), accessed 2026-12-24

@@ -144,6 +144,7 @@ sells CB3 arms new [7].
 <!-- papers:start -->
 ## Papers
 
+- **[DexWrist](../papers/hands.md#dexwrist),** 2025: Let both bending joints of the wrist meet in one point close to the gripper: the arm then moves less in tight places.
 - **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
 <!-- papers:end -->
 

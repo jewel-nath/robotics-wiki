@@ -180,6 +180,12 @@ builders must make up from a connector kit [4]. The docs say 2 to 4 hours, 1 to 
 - [XLeRobot-Pro](xlerobot-pro.md): the 0.3 robot with a computer on board, new wiring and measurements.
 - [LeKiwi](lekiwi.md): the source of the 0.3 base. [AlohaMini](alohamini.md): two arms with a lift.
 
+<!-- papers:start -->
+## Papers
+
+- **[XLeRobot with onboard power](../papers/mechanics.md#xlerobot-with-onboard-power),** 2026: Give the motors and the computer separate power rails, cap the servo current in the firmware, and print the arm links with four walls.
+<!-- papers:end -->
+
 ## Sources
 
 1. [XLeRobot repository and README](https://github.com/Vector-Wangel/XLeRobot), accessed 2026-12-18

@@ -1839,7 +1839,7 @@ def paper_entry(row: dict, page: Page, pages: dict[str, Page], first: bool, way:
         f'<li class="entry"{"" if way else f' id="{paper_anchor(row)}"'}>{site_pictures.show(paper_picture(row), "paper", root_of(page), copy="small")}<div>'
         f'<p class="label">{"Read first: " if first else ""}{esc(row["name"])}</p>\n<h3>{f'<a href="{way}">{idea}</a>' if way else idea}</h3>\n'
         f'<p class="when"><b>Use it when</b> {esc(row["when"])}.</p>{care}\n'
-        f'<p class="note"><cite>{esc(row["title"])}</cite>, {esc(row["by"])}, {row["year"]}. Shown {proof[0].lower()}{proof[1:]}. Read on <span class="whole">{row["checked"]}</span>.</p>\n'
+        f'<p class="note"><cite>{esc(row["title"])}</cite>, {esc(row["by"])}, {row["year"]}. Shown {proof[0].lower()}{proof[1:]}. Checked on <span class="whole">{row["checked"]}</span>.</p>\n'
         f'<ul class="ship">{links}</ul>{f'<p class="note">In this wiki: {here}</p>' if here else ""}</div></li>'
     )
 

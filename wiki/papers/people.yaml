@@ -1,0 +1,128 @@
+# Papers on people and robots: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into people.md and into the pages that `pages` names.
+
+- id: motion-timing
+  name: Motion timing
+  title: Expressive Robot Motion Timing
+  by: Allan Zhou and others, UC Berkeley
+  year: 2018
+  idea: "Do not stop on the way, and if the speed must change, slow down towards the end: the same path then looks more confident and more natural"
+  when: an arm works in front of people and its path is already fixed
+  care: People on the internet judged one arm. A pause made it look unsure, but not as if it carried something heavier
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/1802.01536"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: general-turn-taking
+  name: General turn-taking models
+  title: Applying General Turn-taking Models to Conversational Human-Robot Interaction
+  by: Gabriel Skantze and Bahar Irfan, KTH Royal Institute of Technology
+  year: 2025
+  idea: Let ready models judge from voice and words whether a person has finished, and prepare the answer before that moment
+  when: your talking robot waits for silence, and so answers late or cuts people off
+  care: Answers came after 1.5 in place of 2.7 seconds with 39 people. The language model and the voice still take time; two speakers only
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2501.08946"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: projected-arrows
+  name: Projected arrows
+  title: Hey Robot, Which Way Are You Going? Nonverbal Motion Legibility Cues for Human-Robot Spatial Interaction
+  by: Nicholas J. Hetherington and others, University of British Columbia
+  year: 2021
+  idea: Project the way ahead on the floor as arrows; if you have only lights, blink on the side where the robot will turn
+  when: a robot drives among people who do not know it
+  care: 229 people judged videos on the internet. Lights told them something only when the robot turned, not when it drove straight on
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2104.02275", code: "https://github.com/njhetherington/commbot"}
+  license: {code: BSD-3-Clause}
+  pages: []
+  checked: 2026-12-25
+
+- id: reachy-mini-emotions
+  name: Emotions of Reachy Mini
+  title: "Emotional Expression in Low-Degrees-of-Freedom Robots: Assessing Perception with Reachy Mini"
+  by: Amit Rogel and others, Georgia Tech
+  year: 2026
+  idea: "Show a few clear moods and add a sound: from a head, two antennas and a turning body, people read anger, interest and sadness"
+  when: you design the moods of a robot without a real face
+  care: 100 people watched short videos. 82 % knew anger, but almost nobody love, shame or disgust; good or bad mood was read more often
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2605.12786"}
+  license:
+  pages: [robots/reachy-mini]
+  checked: 2026-12-25
+
+- id: elegnt
+  name: ELEGNT
+  title: "ELEGNT: Expressive and Functional Movement Design for Non-anthropomorphic Robot"
+  by: Yuhan Hu and others, Apple
+  year: 2025
+  idea: Let the robot look at what it means, lean in or hesitate before it acts, when it talks, plays music or reminds somebody
+  when: a lamp, an arm or another robot without a face lives with people
+  care: 21 people of the company judged videos. For plain jobs such as lighting a photo the gain was unclear, and older people liked it less
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2501.12493"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: disney-bipedal-character
+  name: Disney's bipedal character
+  title: Design and Control of a Bipedal Robotic Character
+  by: Ruben Grandia and others, Disney Research
+  year: 2025
+  idea: Let an animator draw the motions, let a learned policy keep the balance, and mix the motions live with a remote control
+  when: a walking robot should be a character and not only a machine
+  care: Each kind of motion needed a policy of its own, which makes training long. No study asked people what they think of it
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2501.05204"}
+  license:
+  pages: [robots/open-duck-mini]
+  checked: 2026-12-25
+
+- id: genem
+  name: GenEM
+  title: Generative Expressive Robot Behaviors using Large Language Models
+  by: Karthik Mahadevan and others, Google DeepMind
+  year: 2024
+  idea: Ask a language model first how a person would react, and only then let it write that as code from the robot's own functions
+  when: you want new gestures from a sentence, such as "nod to the person who walks by"
+  care: 30 people judged videos. Not every try ran or was polite, so try the code before people see it
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2401.14673", site: "https://generative-expressive-motion.github.io"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: robot-sounds
+  name: Robot sounds
+  title: "Robots Have Been Seen and Not Heard: Effects of Consequential Sounds on Human-Perception of Robots"
+  by: Aimee Allen and others, Monash University
+  year: 2024
+  idea: "Judge a robot with its motor noise switched on, and make it quiet: people want to be near a noisy one less"
+  when: you show a robot in a film, or choose motors for a home or an office
+  care: 182 people watched videos of five robots, with or without sound. Which noise is worst could not be shown
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2406.02938", site: "https://aimeeallen.github.io/perception-of-robot-consequential-sounds/"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: noisy-turn-taking
+  name: Turn-taking in a shopping mall
+  title: "A Noise-Robust Turn-Taking System for Real-World Dialogue Robots: A Field Experiment"
+  by: Koji Inoue and others, Kyoto University
+  year: 2025
+  idea: Train the model that hears the end of a sentence on speech mixed with noise, run it on the spot, and keep cloud speech recognition as a second ear
+  when: a talking robot stands in a loud place or has a slow network
+  care: Tested in one Japanese mall. It answered faster and people rated it smoother, but they did not stay longer
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2503.06241"}
+  license:
+  pages: []
+  checked: 2026-12-25

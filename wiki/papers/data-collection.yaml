@@ -42,3 +42,129 @@
   license: {code: MIT}
   pages: [robots/umi-gripper, robot-learning/policies/diffusion-policy]
   checked: 2026-12-25
+
+- id: aloha
+  name: ALOHA
+  title: Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware
+  by: Tony Z. Zhao and others, Stanford
+  year: 2023
+  idea: Pair each working arm with a smaller arm of the same joints, hold that in your hand, and copy the joint angles directly
+  when: you want to teach fine work with two hands
+  care: The whole set cost under $20,000. Threading a cable tie worked in only 20 % of the tries, a battery in 96 %
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2304.13705", code: "https://github.com/tonyzhaozh/aloha", site: "https://tonyzhaozh.github.io/aloha/"}
+  license: {code: MIT}
+  pages: [robots/aloha, robot-learning/policies/act]
+  checked: 2026-12-25
+
+- id: mobile-aloha
+  name: Mobile ALOHA
+  title: "Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation"
+  by: Zipeng Fu and others, Stanford
+  year: 2024
+  idea: "Mix your few new recordings half and half with old ones from a table, even of other tasks: you then need fewer new ones"
+  when: a robot with the same arms gets a new job and you have little data
+  care: It clearly helped in five of seven tasks. The robot is 90 cm wide, and its arms hardly reach low cupboards
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2401.02117", code: "https://github.com/MarkFzp/mobile-aloha", site: "https://mobile-aloha.github.io"}
+  license: {code: MIT}
+  pages: [robots/mobile-aloha]
+  checked: 2026-12-25
+
+- id: airexo-2
+  name: AirExo-2
+  title: "AirExo-2: Scaling up Generalizable Robotic Imitation Learning with Low-Cost Exoskeletons"
+  by: Hongjie Fang and others, Shanghai Jiao Tong University
+  year: 2025
+  idea: Wear a copy of the robot's arms while you do the task, and paint the robot into the pictures before you train
+  when: you want whole-arm recordings and the robot is busy or far away
+  care: A little worse than recordings with the real robot. Code and drawings are not for commercial use
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2503.03081", code: "https://github.com/AirExo/AirExo-2", hardware: "https://github.com/AirExo/AirExo-2/tree/main/assets/models/AirExo-2", site: "https://airexo.tech/airexo2/"}
+  license: {code: CC-BY-NC-SA-4.0, hardware: CC-BY-NC-SA-4.0}
+  pages: [robots/airexo-2]
+  checked: 2026-12-25
+
+- id: factr
+  name: FACTR
+  title: "FACTR: Force-Attending Curriculum Training for Contact-Rich Policy Learning"
+  by: Jason Jingzhou Liu and others, Carnegie Mellon University
+  year: 2025
+  idea: Let the leader arm push back, and blur the camera pictures early in the training, so that the policy learns to use force
+  when: a task has much contact and the policy ignores the force that you give it
+  care: The working arms must measure the torque in each joint, as a Franka does. The authors name its precision as a limit
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2502.17432", code: "https://github.com/RaindragonD/factr", hardware: "https://github.com/JasonJZLiu/FACTR_Hardware", site: "https://jasonjzliu.com/factr/"}
+  license: {code: Apache-2.0, hardware: Apache-2.0}
+  pages: [robots/franka-panda]
+  checked: 2026-12-25
+
+- id: motor-current-feedback
+  name: Force feedback from motor current
+  title: Sensorless Bilateral Force Feedback for Low-Cost Scaled Teleoperation
+  by: Leonardo Camacho Peláez, University of Edinburgh
+  year: 2026
+  idea: "Read the current of the working arm's servos and let the leader arm resist above a threshold: a sense of touch without a sensor"
+  when: you steer a cheap arm and want to feel when it hits something
+  care: "The arm's own weight feels like contact: 20 % false alarms. Nobody was tested without the feedback, so its share is unknown"
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2612.37569", code: "https://github.com/theCampel/sensorless-bilateral-teleop", site: "https://leocamacho.co/teleop"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: open-teach
+  name: Open Teach
+  title: "OPEN TEACH: A Versatile Teleoperation System for Robotic Manipulation"
+  by: Aadhithya Iyer and others, New York University
+  year: 2024
+  idea: Steer the arm or hand with your bare hands in a $499 headset, through which you also see the robot itself
+  when: you have several different robots and do not want to build a leader arm for each
+  care: Hidden fingers confuse the tracking. New users did 76 % as well as an expert and took more than twice the time
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2403.07870", code: "https://github.com/aadhithya14/Open-Teach", site: "https://open-teach.github.io"}
+  license: {code: MIT}
+  pages: [robots/franka-panda, robots/ufactory-xarm, robots/allegro-hand, robots/hello-robot-stretch]
+  checked: 2026-12-25
+
+- id: dobb-e
+  name: Dobb-E
+  title: On Bringing Robots Home
+  by: Nur Muhammad Mahi Shafiullah and others, New York University
+  year: 2023
+  idea: Record a task for five minutes in the home itself, with a phone on a $25 grabber stick, and start from a model trained in other homes
+  when: the robot must work in one certain home, and soon
+  care: Mirrors and shiny things spoil the phone's depth picture. Simple tasks worked nearly always, placing with turns in all directions in 56 %
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2311.16098", code: "https://github.com/notmahi/dobb-e", site: "https://dobb-e.com"}
+  license: {code: MIT}
+  pages: [robots/hello-robot-stretch]
+  checked: 2026-12-25
+
+- id: phantom
+  name: Phantom
+  title: "Phantom: Training Robots Without Robots Using Only Human Videos"
+  by: Marion Lepert and others, Stanford
+  year: 2025
+  idea: "Film your own hand, remove it from the video and draw the robot's arm in its place: no robot is needed to collect"
+  when: you have a depth camera and people, but little time on the robot
+  care: The hand tracker fails when fingers are hidden. It is for pinching with two fingers and for slow tasks
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2503.00779", code: "https://github.com/MarionLepert/phantom", site: "https://phantom-human-videos.github.io"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: fisheye-wrist-cameras
+  name: Fisheye wrist cameras
+  title: "Rethinking Camera Choice: An Empirical Study on Fisheye Camera Properties in Robotic Manipulation"
+  by: Han Xue and others, Shanghai Jiao Tong University
+  year: 2026
+  idea: Use a fisheye lens on the wrist, and scale the training pictures at random so that the policy also works with another lens
+  when: the wrist camera is the only one, and the policy must work in new rooms
+  care: It helps where the room has much to see; plain walls give little. Three real tasks on one arm
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2603.02139", site: "https://robo-fisheye.github.io"}
+  license:
+  pages: []
+  checked: 2026-12-25

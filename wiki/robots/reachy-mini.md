@@ -100,6 +100,12 @@ $299 [2]. No BOM is published.
   [ElectronBot](electronbot.md) and [Coglet](coglet.md): other small social robots.
 - [SO-101](so-101.md): the arm in the same Hugging Face LeRobot ecosystem.
 
+<!-- papers:start -->
+## Papers
+
+- **[Emotions of Reachy Mini](../papers/people.md#emotions-of-reachy-mini),** 2026: Show a few clear moods and add a sound: from a head, two antennas and a turning body, people read anger, interest and sadness.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Pollen Robotics Reachy Mini page (prices)](https://www.pollen-robotics.com/reachy-mini/), accessed 2026-11-18 and 2026-12-24

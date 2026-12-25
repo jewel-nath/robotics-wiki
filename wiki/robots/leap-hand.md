@@ -148,6 +148,13 @@ non-commercial and ask them before selling anything that ships it.
 - A printed top plate fits the [UFACTORY xArm](ufactory-xarm.md), [Franka Panda](franka-panda.md)
   and [Universal Robots UR5](universal-robots.md) [6].
 
+<!-- papers:start -->
+## Papers
+
+- **[DrEureka](../papers/sim-to-real.md#dreureka),** 2024: Give a language model the task, the simulator's code and a safety instruction, and let it write the reward and the ranges to randomise.
+- **[LEAP Hand](../papers/hands.md#leap-hand),** 2023: Fix the sideways joint of a finger to the finger and not to the palm: it then works in every pose, bent or straight.
+<!-- papers:end -->
+
 ## Sources
 
 1. [LEAP Hand API repository README](https://github.com/leap-hand/LEAP_Hand_API), accessed 2026-11-18

@@ -105,6 +105,14 @@ Stretch 3: retail $24,950 at launch on 2024-02-15 [1]. Stretch 4: $29,950 on the
 - [Fetch](fetch.md), [TIAGo](tiago.md), [PR2](pr2.md): larger research mobile manipulators.
 - [TidyBot](tidybot.md): an open holonomic base for home mobile manipulation research.
 
+<!-- papers:start -->
+## Papers
+
+- **[Open Teach](../papers/data-collection.md#open-teach),** 2024: Steer the arm or hand with your bare hands in a $499 headset, through which you also see the robot itself.
+- **[Dobb-E](../papers/data-collection.md#dobb-e),** 2023: Record a task for five minutes in the home itself, with a phone on a $25 grabber stick, and start from a model trained in other homes.
+- **[Stretch](../papers/mechanics.md#stretch),** 2021: Let the wheels move the hand sideways, a lift move it up, and a telescoping arm push it out: only the lift has to work against gravity.
+<!-- papers:end -->
+
 ## Sources
 
 1. [The Robot Report: Stretch 3 mobile manipulator from Hello Robot (2024-02-15)](https://www.therobotreport.com/stretch-3-mobile-manipulator-hello-robot-designed-open-source-development/), accessed 2026-11-18

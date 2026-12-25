@@ -132,7 +132,10 @@ check its system version, since that decides which libfranka release can drive i
 <!-- papers:start -->
 ## Papers
 
+- **[FACTR](../papers/data-collection.md#factr),** 2025: Let the leader arm push back, and blur the camera pictures early in the training, so that the policy learns to use force.
+- **[Open Teach](../papers/data-collection.md#open-teach),** 2024: Steer the arm or hand with your bare hands in a $499 headset, through which you also see the robot itself.
 - **[GELLO](../papers/data-collection.md#gello),** 2023: Print a small copy of your arm with the same joints and cheap servos in it, and steer the real arm by moving the copy.
+- **[IndustReal](../papers/sim-to-real.md#industreal),** 2023: Do not trust a success in which parts sank into each other in the simulator, and on the robot add up small steps to beat friction.
 <!-- papers:end -->
 
 ## Sources

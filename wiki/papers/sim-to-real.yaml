@@ -1,0 +1,156 @@
+# Papers on bringing simulation to the robot: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into sim-to-real.md and into the pages that `pages` names.
+
+- id: pace
+  name: PACE
+  title: "Towards bridging the gap: Systematic sim-to-real transfer for diverse legged robots"
+  by: Filip Bjelonic and others, ETH Zurich
+  year: 2025
+  idea: Hang the robot up, let it move its legs for 20 seconds, and let a search fit inertia, damping, friction and delay to the encoder log
+  when: your legged robot has torque control but no torque sensors
+  care: The search takes 10 to 24 hours on one graphics card. Heat and wear change the values, and so does another mode of the motor driver
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2509.06342", code: "https://github.com/leggedrobotics/pace-sim2real"}
+  license: {code: Apache-2.0}
+  pages: [robots/anymal]
+  checked: 2026-12-25
+
+- id: servo-friction-models
+  name: Servo friction models
+  title: Extended Friction Models for the Physics Simulation of Servo Actuators
+  by: Marc Duclusaud and others, University of Bordeaux
+  year: 2024
+  idea: Swing a weight on your servo, record it, and fit a friction model that grows with the load in place of the simulator's simple one
+  when: you simulate a robot with servos and it moves differently from the real one
+  care: On an arm with two Dynamixel servos the error fell to less than half. Heat is left out, and the richest model did not help more
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2410.08650", code: "https://github.com/Rhoban/bam"}
+  license: {code: Apache-2.0}
+  pages: [robots/open-duck-mini]
+  checked: 2026-12-25
+
+- id: delay-randomization
+  name: Delay randomization
+  title: Delay Randomization Widens the Delay Margin of Learned Humanoid Motion Trackers
+  by: Shaoqin Li and Yi Sun, City College of New York
+  year: 2026
+  idea: Measure the delay from policy to motor, then train with random delays well beyond it; the usual 0 to 20 ms add little
+  when: a policy works in simulation and shakes or falls on the robot
+  care: Tested in simulation only, on five motions of one humanoid. The hardest dance became weaker against pushes and loads
+  shown_on: simulation
+  links: {paper: "https://arxiv.org/abs/2610.32277"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: cheap-servo-latency
+  name: Latency of cheap servos
+  title: Diagnosing and Characterizing Actuator Latency and Estimation Mismatch in Low-Cost Servo-Actuated Quadruped Locomotion
+  by: Chaitanya Parate and others, MIT World Peace University, Pune
+  year: 2026
+  idea: "Time one reading of a servo before you plan the control loop: on this robot dog, twelve joints took 240 ms and the loop had 50 ms"
+  when: you want to run a learned policy on a robot with bus servos
+  care: A better delay model halved the error on the bench but did not improve 36 test walks. One type of robot
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2612.01882"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: actuator-network
+  name: Actuator network
+  title: Learning agile and dynamic motor skills for legged robots
+  by: Jemin Hwangbo and others, ETH Zurich
+  year: 2019
+  idea: Record the commands and the torque of your motor, train a small network on them, and use it in the simulator as the motor
+  when: the motor or its spring is too complex for a formula, and you can measure its torque
+  care: You need torque sensors for the recording. In PACE, a later paper of the same lab, encoders alone did as well
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/1901.08652", code: "https://github.com/junja94/anymal_science_robotics_supplementary"}
+  license: {code: none}
+  pages: [robots/anymal]
+  checked: 2026-12-25
+
+- id: static-friction
+  name: Static friction
+  title: Impact of Static Friction on Sim2Real in Robotic Reinforcement Learning
+  by: Xiaoyi Hu and others, Lenovo Research
+  year: 2025
+  idea: Compare the friction at rest of a joint with its strongest torque before you buy it, and put that friction into the training
+  when: joints are sealed or highly geared, and the robot hardly moves its legs
+  care: One six-legged robot of 32 kg. With this friction the training fails at first; the authors describe a trick against it
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2503.01255"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: spi-active
+  name: SPI-Active
+  title: Sampling-Based System Identification with Active Exploration for Legged Robot Sim2Real Learning
+  by: Nikhil Sobanbabu and others, Carnegie Mellon University
+  year: 2025
+  idea: Let a search choose the motions that show mass and motor limits best, record those, and fit the simulator to them
+  when: a bought robot does not tell you its true mass, inertia or motor limits
+  care: Choosing the motions was shown on a four-legged robot. The humanoid got only the first, simpler step
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2505.14266", code: "https://github.com/LeCAR-Lab/SPI-Active", site: "https://lecar-lab.github.io/spi-active_/"}
+  license: {code: MIT}
+  pages: [robots/unitree-go2, robots/unitree-g1]
+  checked: 2026-12-25
+
+- id: asap
+  name: ASAP
+  title: "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills"
+  by: Tairan He and others, Carnegie Mellon University and NVIDIA
+  year: 2025
+  idea: Replay real runs in the simulator, learn a small correction for the difference, and train the policy again with it
+  when: one fast motion still goes wrong on the robot after the simulator is tuned
+  care: It needs motion-capture cameras, and two robots broke while recording. On the real robot only the ankles were corrected
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2502.01143", code: "https://github.com/LeCAR-Lab/ASAP", site: "https://agile.human2humanoid.com"}
+  license: {code: MIT}
+  pages: [robots/unitree-g1]
+  checked: 2026-12-25
+
+- id: dreureka
+  name: DrEureka
+  title: "DrEureka: Language Model Guided Sim-To-Real Transfer"
+  by: Yecheng Jason Ma and others, University of Pennsylvania
+  year: 2024
+  idea: Give a language model the task, the simulator's code and a safety instruction, and let it write the reward and the ranges to randomise
+  when: an AI agent sets up your training and you do not know good values
+  care: Without the safety instruction the robot fell on its face at the start line. The policies use no camera
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2406.01967", code: "https://github.com/eureka-research/DrEureka", site: "https://eureka-research.github.io/dr-eureka"}
+  license: {code: MIT}
+  pages: [robots/leap-hand]
+  checked: 2026-12-25
+
+- id: domain-randomization
+  name: Domain randomization
+  title: Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World
+  by: Josh Tobin and others, OpenAI and UC Berkeley
+  year: 2017
+  idea: Vary colours, textures, light and camera place in the simulator so widely that the real picture is only one more variant
+  when: a camera network must find objects and you have no labelled real pictures
+  care: Fewer than 1,000 textures made it clearly worse. Shown for simple shapes on a table, not for work with much contact
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/1703.06907"}
+  license:
+  pages: [robots/fetch]
+  checked: 2026-12-25
+
+- id: industreal
+  name: IndustReal
+  title: "IndustReal: Transferring Contact-Rich Assembly Tasks from Simulation to Reality"
+  by: Bingjie Tang and others, NVIDIA and University of Southern California
+  year: 2023
+  idea: Do not trust a success in which parts sank into each other in the simulator, and on the robot add up small steps to beat friction
+  when: you train plugging or gear assembly in simulation
+  care: Parts still slipped in the gripper and got stuck. The code is for non-commercial use only
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2305.17110", code: "https://github.com/NVlabs/industreallib"}
+  license: {code: "NVIDIA License, non-commercial"}
+  pages: [robots/franka-panda]
+  checked: 2026-12-25

@@ -145,6 +145,12 @@ updated in 2025 and 2026 [7][8][11].
   DEX-EE is also a three-finger design.
 - Solo and Bolt, ODRI's quadruped and biped, use the same actuator modules [7].
 
+<!-- papers:start -->
+## Papers
+
+- **[TriFinger](../papers/hands.md#trifinger),** 2020: Fix three simple fingers to a frame and check speed, torque and timing in the driver, so that a program may learn on it without a guard.
+<!-- papers:end -->
+
 ## Sources
 
 1. [TriFinger: An Open-Source Robot for Learning Dexterity](https://arxiv.org/abs/2008.03596), accessed 2026-11-18

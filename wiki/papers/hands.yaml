@@ -1,0 +1,128 @@
+# Papers on hands: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into hands.md and into the pages that `pages` names.
+
+- id: orca-hand
+  name: ORCA hand
+  title: "ORCA: An Open-Source, Reliable, Cost-Effective, Anthropomorphic Robotic Hand for Uninterrupted Dexterous Task Learning"
+  by: Clemens C. Christoph and others, ETH Zurich
+  year: 2025
+  idea: Hold the bearings of a finger joint in open grooves, so that the joint pops out under too much force and is pressed back in
+  when: a printed hand will bump into things and must work for hours
+  care: Tendons go slack and must be tightened by hand; a ratchet on each spool makes that quick. Parts cost just under 2,000 CHF
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2504.04259", code: "https://github.com/orcahand/orca_core", site: "https://www.orcahand.com"}
+  license: {code: MIT}
+  pages: []
+  checked: 2026-12-25
+
+- id: leap-hand
+  name: LEAP Hand
+  title: "LEAP Hand: Low-Cost, Efficient, and Anthropomorphic Hand for Robot Learning"
+  by: Kenneth Shaw and others, Carnegie Mellon University
+  year: 2023
+  idea: "Fix the sideways joint of a finger to the finger and not to the palm: it then works in every pose, bent or straight"
+  when: you want a strong hand from bought servos, without tendons
+  care: It is about 30 % larger than a human hand. Its software may not be used commercially
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2309.06440", code: "https://github.com/leap-hand/LEAP_Hand_API", site: "https://leap-hand.github.io"}
+  license: {code: CC-BY-NC-4.0}
+  pages: [robots/leap-hand]
+  checked: 2026-12-25
+
+- id: ruka
+  name: RUKA
+  title: "RUKA: Rethinking the Design of Humanoid Hands with Learning"
+  by: Anya Zorin and others, New York University
+  year: 2025
+  idea: "Do not calculate how the tendons move the fingers: put a motion-capture glove on the hand, record it, and let a small network learn it"
+  when: a tendon hand is cheap and simple, but its joints have no sensors
+  care: The glove costs extra. Plastic gears in the servos wear out, and bumps damage the knuckles; a repair takes under 20 minutes
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2504.13165", code: "https://github.com/ruka-hand/RUKA", site: "https://ruka-hand.github.io"}
+  license: {code: MIT}
+  pages: [robots/ruka]
+  checked: 2026-12-25
+
+- id: ruka-v2
+  name: RUKA-v2
+  title: "Ruka-v2: Tendon Driven Open-Source Dexterous Hand with Wrist and Abduction for Robot Learning"
+  by: Xinqi Lucas Liu and others, New York University
+  year: 2026
+  idea: "Tie the two outer joints of a finger together with strings of fixed length, and clip on magnetic encoders to calibrate: no glove needed"
+  when: the fingers of a tendon hand curl differently from one time to the next
+  care: The joints were still 8 degrees off on average. The ten people who compared it with the first hand came from the authors' own lab
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2603.26660", code: "https://github.com/ruka-hand-v2/RUKA-v2", hardware: "https://cad.onshape.com/documents/59040ba514e65eea2b4930b4/w/888a0bf0536dace5ae45ae11/e/e63b444e9d421004a621f462", site: "https://ruka-hand-v2.github.io"}
+  license: {code: MIT, hardware: none}
+  pages: [robots/ruka]
+  checked: 2026-12-25
+
+- id: aero-hand-open
+  name: Aero Hand Open
+  title: "Aero Hand Open: A Simulation-Ready Tendon-Driven Hand for Dexterous Manipulation Learning"
+  by: Nan Wang and others, Chestnut Robotics
+  year: 2026
+  idea: Build each cable of the hand into the simulator with its real path, and give the policy only the signals that the motors report
+  when: you want to train a tendon hand in simulation and run the result without more sensors
+  care: "Seven motors move sixteen joints, so not every joint moves alone. One task was carried over: turning a cube in the hand"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2608.28578", code: "https://github.com/Chestnut-Robotics/aero-hand-open", site: "https://chestnut-robotics.github.io/aero-hand-open"}
+  license: {code: Apache-2.0}
+  pages: [robots/aero-hand-open]
+  checked: 2026-12-25
+
+- id: phd-hand
+  name: PHD-Hand
+  title: "PHD-Hand: A Printable Humanoid Dexterous Hand with Linkage-Driven 3-DOA Digits"
+  by: Neel Adwani and others, New Jersey Institute of Technology
+  year: 2026
+  idea: "Print a bending hinge and springy rods in place of tendons: fewer parts, nothing to tighten, and the fingers also push outwards"
+  when: you want a hand of nearly human size from a cheap printer and little upkeep
+  care: Two rods broke early in about 200 hours of tests on one hand. The paper gives no address for its files
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2610.29030"}
+  license:
+  pages: []
+  checked: 2026-12-25
+
+- id: dexwrist
+  name: DexWrist
+  title: "DexWrist: A Robotic Wrist for Constrained and Dynamic Manipulation"
+  by: Martin Peticco and others, MIT
+  year: 2025
+  idea: "Let both bending joints of the wrist meet in one point close to the gripper: the arm then moves less in tight places"
+  when: an arm fails inside cupboards, boxes or a fridge because its wrist is long
+  care: Success rose by 50 to 76 % over the arms' own wrists, as a ratio. The project page offers no drawings
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2507.01008", site: "https://martinpeticco.com/dexwrist/"}
+  license:
+  pages: [robots/agilex-piper, robots/universal-robots]
+  checked: 2026-12-25
+
+- id: force-controlled-gripper
+  name: Force-controlled gripper
+  title: Learning Force-Regulated Robotic Manipulation with a Low-Cost Tactile-Force-Controlled Gripper
+  by: Xuhui Kang and others, University of Virginia
+  year: 2026
+  idea: Close the gripper to a chosen force and not to a chosen width, and let a small fast policy set that force from touch
+  when: a gripper crushes soft things or drops them
+  care: At a fifth of its current the force drifted by 9 % in 20 minutes. The drawings name no licence
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2602.10013", hardware: "https://github.com/Shua-Kang/force_gripper_hardware", site: "https://force-gripper.github.io"}
+  license: {hardware: none}
+  pages: []
+  checked: 2026-12-25
+
+- id: trifinger
+  name: TriFinger
+  title: "TriFinger: An Open-Source Robot for Learning Dexterity"
+  by: Manuel Wüthrich and others, Max Planck Institute for Intelligent Systems
+  year: 2020
+  idea: Fix three simple fingers to a frame and check speed, torque and timing in the driver, so that a program may learn on it without a guard
+  when: you want to learn handling on the real robot, day and night
+  care: It stands on a table and no arm can carry it. The authors call their own wear test too small to prove much
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2008.03596", code: "https://github.com/open-dynamic-robot-initiative/robot_fingers", hardware: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware"}
+  license: {code: BSD-3-Clause, hardware: BSD-3-Clause}
+  pages: [robots/trifinger]
+  checked: 2026-12-25

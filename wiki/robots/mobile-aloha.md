@@ -138,6 +138,12 @@ bought.
 - With a vertical lift: [AhaRobot](aharobot.md), [Nori A3](nori-a3.md), [YOR](yor.md), [Hello Robot
   Stretch](hello-robot-stretch.md) and [AlohaMini](alohamini.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[Mobile ALOHA](../papers/data-collection.md#mobile-aloha),** 2024: Mix your few new recordings half and half with old ones from a table, even of other tasks: you then need fewer new ones.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Mobile ALOHA: Learning Bimanual Mobile Manipulation with Low-Cost Whole-Body Teleoperation (arXiv v1, 4 January 2024)](https://arxiv.org/abs/2401.02117), accessed 2026-11-05

@@ -97,6 +97,12 @@ Air at US$1,600 (US$1,850 with controller) and the Pro at US$2,800, before tax a
 - [ANYmal](anymal.md) and [Boston Dynamics Spot](boston-dynamics-spot.md): industrial quadrupeds.
 - [Pupper v3](pupper-v3.md) and [Petoi Bittle](petoi-nybble-bittle.md): small open quadrupeds.
 
+<!-- papers:start -->
+## Papers
+
+- **[SPI-Active](../papers/sim-to-real.md#spi-active),** 2025: Let a search choose the motions that show mass and motor limits best, record those, and fit the simulator to them.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Unitree Go2 product page and spec table](https://www.unitree.com/go2/), accessed 2026-11-18

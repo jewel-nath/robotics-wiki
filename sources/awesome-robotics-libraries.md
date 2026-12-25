@@ -5,7 +5,7 @@ registry: awesome-robotics-libraries
 url: https://github.com/jslee02/awesome-robotics-libraries
 commit: "98c7b97"
 read_on: 2026-11-18
-counts: {entries: 229, pages: 31, waiting: 7, index_only: 143, deferred: 0, rejected: 48}
+counts: {entries: 229, pages: 32, waiting: 6, index_only: 143, deferred: 0, rejected: 48}
 ---
 
 # Awesome Robotics Libraries: what it gives the wiki
@@ -107,6 +107,7 @@ code folded at the end of each section.
 | ManiSkill | [ManiSkill](../wiki/robot-learning/frameworks/maniskill.md) | A |
 | robosuite | [robosuite](../wiki/robot-learning/frameworks/robosuite.md) | A |
 | Gymnasium | [Gymnasium](../wiki/robot-learning/frameworks/gymnasium.md) | B |
+| onshape-to-robot | [onshape-to-robot](../wiki/software/design/onshape-to-robot.md) | B |
 
 ## Waiting for a page
 
@@ -117,8 +118,7 @@ code folded at the end of each section.
 | Ipopt | software/ipopt | B | control | The open nonlinear-program solver under CasADi, Drake and towr |
 | Ceres Solver | software/ceres-solver | B | control | Nonlinear least squares for calibration and system identification; the solver inside VINS-Fusion, Cartographer and SLAM Toolbox |
 | Crocoddyl | software/crocoddyl | B | control | Contact-aware optimal control and MPC for legged robots and arms, on Pinocchio; ROS, conda and pip packages |
-| phobos | tools/phobos | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; maintained for Blender 5 |
-| onshape-to-robot | tools/onshape-to-robot | B | cad-to-sim | Exports Onshape assemblies to URDF, SDF or MuJoCo; six Atlas robots use it |
+| phobos | software/design/phobos | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; maintained for Blender 5 |
 
 ## Index only
 

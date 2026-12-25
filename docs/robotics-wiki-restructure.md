@@ -1,7 +1,7 @@
 # Robotics Wiki: restructure plan
 
-**State:** names and groups approved by the owner on 2026-12-24. Work goes on in the branch `restructure`. The website's new look gets a plan of its own, after
-its mockups are confirmed.
+**State:** names and groups approved by the owner on 2026-12-24. Work goes on in the branch `restructure`. The website's new look has
+[a plan of its own](robotics-wiki-website-redesign.md).
 
 **Goal:** somebody who starts a robot finds the right robot to copy, the right component with its price and shop, the tools for the job, and
 the AI helpers that make it easier, each in one place.

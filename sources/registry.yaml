@@ -79,7 +79,7 @@ sources:
     last_checked: 2026-12-24
     notes: No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. 0.1.35 is the newest (2026-12-24). The headless build was run on FreeCAD 26.3.0; the live window was not.
     history:
-      - {date: 2026-11-03, event: adopted, note: in OrbiBot, pinned at 0.1.28}
+      - {date: 2026-11-03, event: adopted, note: "in a private build, pinned at 0.1.28"}
       - {date: 2026-11-12, event: registered, note: workspace MCP config}
       - {date: 2026-12-23, event: updated, note: "set-up guide and skill written; baseline read again"}
 
@@ -98,7 +98,7 @@ sources:
     last_checked: 2026-12-23
     notes: Upstream archived on 2026-11-02 and gone closed source, so v0.13.0 is the last open release. Its open fork, copperpour, takes its place.
     history:
-      - {date: 2026-11-03, event: adopted, note: in OrbiBot, pinned at v0.13.0}
+      - {date: 2026-11-03, event: adopted, note: "in a private build, pinned at v0.13.0"}
       - {date: 2026-11-12, event: registered, note: workspace MCP config}
       - {date: 2026-12-23, event: retired, note: "replaced by copperpour"}
 
@@ -900,7 +900,7 @@ sources:
       - {date: 2026-11-23, event: adopted, note: "5.2.4, for the films and web models of a private build"}
       - {date: 2026-12-24, event: registered, note: "5.3.1; came with skills/video-blender"}
 
-  # ---- video: reviewed 2026-11-12 (plan section 10) ----
+  # ---- video: reviewed 2026-11-12 (the plan for videos stands in awesome-claude-video-skills.md) ----
 
   - id: explainroo
     url: https://github.com/vincentsch/explainroo

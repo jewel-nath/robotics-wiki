@@ -5,7 +5,7 @@ registry: awesome-robotic-tooling
 url: https://github.com/Ly0n/awesome-robotic-tooling
 commit: "dc73ead"
 read_on: 2026-11-18
-counts: {entries: 938, pages: 49, waiting: 8, index_only: 624, deferred: 0, rejected: 257}
+counts: {entries: 938, pages: 53, waiting: 4, index_only: 624, deferred: 0, rejected: 257}
 ---
 
 # awesome-robotic-tooling: what it gives the wiki
@@ -200,18 +200,18 @@ rejected.
 | can-utils | [can-utils and SocketCAN](../wiki/software/firmware/can-utils.md) | B |
 | ros_canopen | [ros2_canopen](../wiki/software/firmware/ros2-canopen.md) | B |
 | micro-ros | [micro-ROS](../wiki/software/firmware/micro-ros.md) | A |
+| FreeCAD | [FreeCAD](../wiki/software/design/freecad.md) | A |
+| kicad | [KiCad](../wiki/software/design/kicad.md) | A |
+| openscad | [OpenSCAD](../wiki/software/design/openscad.md) | B |
+| ODrive | [ODrive](../wiki/components/motor-drivers/odrive.md) | B |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| phobos | `tools/phobos` | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; one of the open CAD-to-sim routes |
-| solidworks_urdf_exporter | `tools/solidworks-urdf-exporter` | B | cad-to-sim | SolidWorks add-in, kept under the ROS org, that exports assemblies to URDF; seven Atlas robots publish SolidWorks CAD |
-| FreeCAD | `tools/freecad` | A | cad | Open parametric CAD and the wiki's first-class CAD tool, scriptable headless with `freecadcmd` |
-| kicad | `tools/kicad` | A | pcb | Open schematic and PCB suite, first-class here; seven Atlas robot pages name KiCad files |
-| openscad | `tools/openscad` | B | cad | The classic script-based solid CAD tool, documented here; common for parametric printed parts |
-| WireViz | `tools/wireviz` | B | pcb | Draws cable and harness diagrams with a cable BOM from YAML, so a robot's wiring lives in git |
-| ODrive | `components/motor-drivers/odrive-robotics-odrive` | B | actuators | Open BLDC motor controller behind Stanford Doggo; the actuator guide compares it with other BLDC drives |
+| phobos | `software/design/phobos` | B | cad-to-sim | Blender add-on that builds URDF and SDF models from meshes; one of the open CAD-to-sim routes |
+| solidworks_urdf_exporter | `software/design/solidworks-urdf-exporter` | B | cad-to-sim | SolidWorks add-in, kept under the ROS org, that exports assemblies to URDF; seven Atlas robots publish SolidWorks CAD |
+| WireViz | `software/design/wireviz` | B | pcb | Draws cable and harness diagrams with a cable BOM from YAML, so a robot's wiring lives in git |
 | casADi | `software/casadi` | A | control | Symbolic modelling and automatic differentiation for MPC and trajectory optimisation, with Ipopt and other solvers |
 
 ## Index only

@@ -74,11 +74,11 @@ domains (architecture, roads, ships, rockets, guitars, furniture).
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| Assembly2MuJoCo | tools/assembly2mujoco | B | cad-to-sim | Exports a FreeCAD 1.x assembly to MJCF with meshes: the FreeCAD route to MuJoCo the plan asks for |
-| fasteners | tools/freecad-fasteners | B | cad | Standard screws, nuts, washers and threaded rods as parametric parts, in almost every robot assembly |
-| freecad.gears | tools/freecad-gears | B | cad | Involute, cycloid, bevel, worm, planetary and timing-belt gears for drives and reducers |
-| kicadStepUpMod | tools/kicad-stepup | B | pcb | Moves boards, footprints and outlines between KiCad and FreeCAD, to fit electronics into a robot |
-| sheetmetal | tools/freecad-sheetmetal | B | cad | Bent-sheet brackets and chassis that unfold to flat patterns for laser cutting |
+| Assembly2MuJoCo | software/design/assembly2mujoco | B | cad-to-sim | Exports a FreeCAD 1.x assembly to MJCF with meshes: the FreeCAD route to MuJoCo the plan asks for |
+| fasteners | software/design/freecad-fasteners | B | cad | Standard screws, nuts, washers and threaded rods as parametric parts, in almost every robot assembly |
+| freecad.gears | software/design/freecad-gears | B | cad | Involute, cycloid, bevel, worm, planetary and timing-belt gears for drives and reducers |
+| kicadStepUpMod | software/design/kicad-stepup | B | pcb | Moves boards, footprints and outlines between KiCad and FreeCAD, to fit electronics into a robot |
+| sheetmetal | software/design/freecad-sheetmetal | B | cad | Bent-sheet brackets and chassis that unfold to flat patterns for laser cutting |
 
 ## Index only
 

@@ -51,5 +51,6 @@ IoT together where the problem allows. The numbers and their sources are on each
 ## How this list is kept
 
 - Template: [templates/application.md](../../templates/application.md). Name a file after the area: `agriculture.md`.
+- **Defense is non-lethal only:** no weapons, no targeting, no armed payloads.
 - One row per product or project, with its price, status and source linked inline.
 - An open project that earns its own page goes to `wiki/robots/` or `wiki/software/`, and the application page links it.

@@ -12,11 +12,10 @@ How an agent does the work. Each skill is a folder with a `SKILL.md` in the
 | `sim-` | MuJoCo, Gazebo, sim-to-real |
 | `cad-` | FreeCAD scripting and build systems, 3D printing |
 | `pcb-` | KiCad schematics, layout, manufacturing |
-| `fw-` | MCUs, peripherals, RTOS, micro-ROS, motor control |
+| `fw-` | Microcontrollers, RTOS, micro-ROS, serial and CAN |
 | `perception-` | Cameras, lidar, SLAM |
 | `nav-` | Nav2, path planning |
 | `manip-` | MoveIt 2, grasping |
-| `control-` | Control systems |
 | `learn-` | Robot learning, edge deployment |
 | `arch-` | Robot architecture, safety |
 | `ops-` | Bringup, fleets, Docker and CI |
@@ -27,6 +26,10 @@ How an agent does the work. Each skill is a folder with a `SKILL.md` in the
 - Every skill lists the registry ids it was taken or distilled from in `metadata.sources`, and a
   skill that keeps upstream files has an `upstream.md`.
 - Keep `SKILL.md` short; move long reference material into `references/` beside it.
+- **Named in some skills, but not written yet:** `fw-motor-control`, `fw-peripherals`, `fw-drivers` and `control-systems`. Until then:
+  [PID control](../wiki/concepts/pid-control.md), [choose a joint motor](../wiki/guides/choose-a-joint-motor.md) and the pages of the
+  [motor drivers](../wiki/components/motor-drivers/README.md) and [sensors](../wiki/components/sensors/README.md).
+- A ROS 2 skill is written for Jazzy (supported until May 2029) and says where Lyrical (May 2026) differs.
 - Skills that only one project needs live in that project's `.claude/skills/`, not here.
 
 ## Set up

@@ -13,7 +13,7 @@ counts: {entries: 526, pages: 0, waiting: 0, index_only: 64, deferred: 7, reject
 A catalogue of 526 agent skills and tools that make or edit video, in ten sections (frameworks,
 promos, explainers, editing, shorts, avatars, stories, motion graphics, scripts, music videos).
 Most entries are social-media, advert and promo makers, so most are rejected. For the
-[video track](../docs/plan.md#10-video-track) it gives one trial and five tools to watch:
+[films that are planned](#the-plan-for-videos) it gives one trial and five tools to watch:
 HyperFrames as a renderer for CAD exploded views, three patterns for exploded views and
 mechanisms (claude-animation-skills, a Blender explainer, Manim for kinematics), and two tools
 for tutorial recordings and builders' footage. explainroo is in it already; video-director,
@@ -51,6 +51,31 @@ huashu-motion and earshot are not.
 - Bangla narration: no local voice was found. Two leads are unchecked:
   lewislf/claude-code-video-studio uses OmniVoice (AGPL; Linux and an NVIDIA GPU), and
   marketcalls/story-telling uses Sarvam AI, a paid service for Indian languages.
+
+## The plan for videos
+
+Made on 2026-11-12, before any film; nothing of it is installed. Versions, install lines, what each tool sends out and its licence are in the
+[registry](registry.yaml), area `video`. When it begins, look at each tool anew: they change every week.
+
+**In this order:** 1. a 60-second film on PID with explainroo and video-director, [the test](benchmarks/README.md); 2. a teaser with
+huashu-motion; 3. an exploded view of a robot, on huashu-motion and on HyperFrames, to choose one; 4. films on open robots; 5. sound checks
+with earshot. claude-video later, to let an agent look at a film.
+
+| Film | Way |
+|---|---|
+| An open robot explained | its page → script → explainroo → video-director's checks |
+| PID, kinematics, filters | explainroo with the maths computed in the scene, so that a curve is a real answer of the loop |
+| Exploded view | CAD → one GLB for each part → Three.js → a clip in a narrated film. [video-blender](../skills/video-blender/SKILL.md) is the way that works today |
+| ROS 2 tutorial | record the screen → cut by words → narration |
+
+- **Licences:** no film may need Remotion, which is not open source: a company of four or more people pays for it. huashu-motion carries GSAP under
+  GSAP's own licence.
+- **Sent out:** HyperFrames reports its use unless that is switched off, and claude-video sends a film to Google when it finds a Gemini key.
+- **Marks:** explainroo sets its address in a corner and huashu-motion ends with its name. Both can be switched off; explainroo's author asks to keep it.
+- **Method,** in our words from tools that were read: drive a motion by the number of the frame, never by a clock; tie each fact on screen
+  to its source, and have one still approved before the whole film is rendered; cut by the times of the words, not by loudness; join pieces
+  without encoding them again and burn in the subtitles last; then look for frozen and black frames, loudness and text that is too small.
+- **Sources of a film are committed** in a repository of its own, a finished film never.
 
 ## Pages made
 

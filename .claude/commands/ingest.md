@@ -19,8 +19,7 @@ they say.
      usable licence, and you can say why it matters. Check its own repo first: last commit,
      licence, stars. It goes under "Waiting for a page" until its page is written.
    - **Index only (tier C):** worth knowing, not worth a page.
-   - **Deferred:** outside the current phase (software, components, robot learning), with the
-     phase that will triage it.
+   - **Deferred:** not judged yet, with what it waits for.
    - **Rejected:** with the reason and today's date.
 
    Variants of one design share one page; reuse the slugs already used in other triage notes.

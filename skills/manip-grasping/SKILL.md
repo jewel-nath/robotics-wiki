@@ -34,7 +34,7 @@ Elsewhere: MoveIt setup, SRDF, planners, MTC basics and Servo in
 [ros2-control](../ros2-control/SKILL.md); URDF and frames in
 [ros2-robot-description](../ros2-robot-description/SKILL.md); cameras, intrinsics and AprilTags in
 [perception-camera](../perception-camera/SKILL.md). Force and impedance control, insertion and
-assembly belong to the later `control-` skills (Phase 5); learned picking policies to
+assembly belong to the later `control-` skills; learned picking policies to
 [learn-robot-learning](../learn-robot-learning/SKILL.md); system safety to [arch-safety](../arch-safety/SKILL.md).
 
 ## Quick start

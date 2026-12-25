@@ -5,7 +5,7 @@ registry: awesome-ros-mobile-robot
 url: https://github.com/shannon112/awesome-ros-mobile-robot
 commit: "a405fbf"
 read_on: 2026-11-17
-counts: {entries: 191, pages: 30, waiting: 4, index_only: 128, deferred: 0, rejected: 29}
+counts: {entries: 191, pages: 33, waiting: 1, index_only: 128, deferred: 0, rejected: 29}
 ---
 
 # awesome-ros-mobile-robot: what it gives the wiki
@@ -98,14 +98,14 @@ projects; its real weight is the software sections, which Phase 4 reads.
 | ROS Navigation Stack (move_base architecture) | [Nav2](../wiki/software/navigation/nav2.md) | A |
 | ROS Moveit (move_group architecture) | [MoveIt 2](../wiki/software/manipulation/moveit2.md) | A |
 | "Open Motion Planning Library (OMPL)" | [OMPL](../wiki/software/manipulation/ompl.md) | A |
+| Processing Unit (SBC/IPC): Raspberry Pi | [Raspberry Pi](../wiki/components/computers/raspberry-pi.md) | A |
+| Processing Unit (SBC/IPC): NVIDIA Jetson TX1, TX2, Nano, Xavier | [NVIDIA Jetson Orin](../wiki/components/computers/nvidia-jetson-orin.md) | A |
+| RGB-D Camera: Intel RealSense D455, D435, D435i, D415 | [RealSense D400](../wiki/components/sensors/realsense-d400.md) | A |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| Processing Unit (SBC/IPC): Raspberry Pi | components/computers/raspberry-pi | A | sensors | The most common robot computer in the Atlas: 13 robots, from TurtleBot3 to Pupper v3 |
-| Processing Unit (SBC/IPC): NVIDIA Jetson TX1, TX2, Nano, Xavier | components/computers/nvidia-jetson-orin | A | sensors | The onboard GPU computer of 9 Atlas robots, six on Orin modules; the list names older generations |
-| RGB-D Camera: Intel RealSense D455, D435, D435i, D415 | components/sensors/intel-realsense-d400 | A | sensors | The depth camera of 9 Atlas robots; realsense-ros, its ROS 2 driver, goes on this page |
 | Ceres Solver Library | software/ceres-solver | B | control | Nonlinear least squares for calibration and system identification; the solver inside VINS-Fusion, Cartographer and SLAM Toolbox |
 
 ## Index only

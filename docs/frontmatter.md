@@ -50,7 +50,7 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `license` | `{hardware, software, docs}`, SPDX ids where they exist |
 | `links` | `{repo, docs, cad, paper, site, shop}`; `shop` is the maker's own shop, or a shop that sells this robot or its kit |
 | `specs` | `{arms, dof, payload_kg, reach_mm, mass_kg, size_mm, speed_mps, runtime_h}`; `arms` is empty when it has none |
-| `stack` | `{actuators, mcu, compute, sensors, ros2}`; part slugs where pages exist |
+| `stack` | `{actuators, mcu, compute, sensors, ros2}`. Name a part by the `id` of its row when the maker names the model, by the slug of a component's page when only the kind is known, and in words otherwise. "Used in" is made from it |
 | `models` | list of `{format, shows, url, license}`: see [Models for a simulator](#models-for-a-simulator). `[]` when none can be had |
 | `loads_as` | the robot's names in [robot_descriptions](https://github.com/robot-descriptions/robot_descriptions.py), such as `so_arm101_mj_description`. Leave it out when it has none |
 | `cost` | `{type: bom \| kit \| retail, usd, as_of, source}` |
@@ -240,14 +240,16 @@ Used for tools, libraries, frameworks, policies, models and datasets.
 |---|---|
 | `kind` | `tool`, `library`, `framework`, `policy`, `model`, `dataset` |
 | `area` | `cad`, `pcb`, `sim`, `ros2`, `firmware`, `perception`, `nav`, `manip`, `control`, `learning`, `video`, `docs` |
-| `support` | `first-class`, `documented` (tools only; see plan §7) |
+| `support` | tools only. `first-class`: the wiki has skills for it and a tested set-up, with an MCP server where there is a good one. `documented`: it has its page only |
 | `license` | SPDX id of the code |
 | `weights_license` | models only: the terms of the trained weights in a few words, first of all whether a product may use them |
 | `links` | `{repo, docs, site}` |
-| `version` | `{tested, latest, as_of}` |
+| `version` | `{tested, latest, as_of}`; `tested` stays empty until somebody ran it here |
 | `platforms` | list: `windows`, `linux`, `macos` |
 | `agent_access` | `script`, `mcp`, `cli`, `api`, `gui-only` |
 | `registry` | source registry id, when we install or take from it |
+
+A page of tier A in this group has at most 180 lines and 14 sources, a short card at most 90 lines and 8 sources.
 
 ## `type: concept`
 
@@ -426,7 +428,8 @@ when planning a project.
 
 Prices in the product and project tables keep the currency the source used, with its year;
 converting one needs a dated exchange-rate source. Idea budget tiers are design targets in USD,
-not prices: `≤ $100`, `≤ $500` or `≤ $1,500`.
+not prices: `≤ $100`, `≤ $500` or `≤ $1,500`. A page has at most 320 lines and 24 sources in its list; the rows of its tables link their
+own. **Defense is non-lethal only:** no weapons, no targeting, no armed payloads.
 
 ## Triage notes (`type: source`)
 
@@ -438,7 +441,7 @@ One per research source in [sources/](../sources/), such as an awesome list.
 | `url` | upstream URL (the GitHub repo, not a mirror) |
 | `commit` | the commit read |
 | `read_on` | date |
-| `counts` | `{entries, pages, waiting, index_only, deferred, rejected}`: entries triaged; pages written; pages earned but not written yet; index rows; entries left to a later phase; rejected. In a note since 2026-12-25 `pages` counts entries that a page or skill has already, and `waiting` those in [sources/candidates/](../sources/README.md#candidates) |
+| `counts` | `{entries, pages, waiting, index_only, deferred, rejected}`: entries triaged; pages written; pages earned but not written yet; index rows; entries left for later; rejected. In a note since 2026-12-25 `pages` counts entries that a page or skill had already, and `waiting` those that went to [sources/candidates/](../sources/README.md#candidates) **on the day of reading**: what became of them stands there, and the note does not change |
 
 ## Skills
 

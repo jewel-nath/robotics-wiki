@@ -5,7 +5,7 @@ registry: cool-code-cad
 url: https://github.com/kylegrover/cool-code-cad
 commit: "d065e6f"
 read_on: 2026-11-26
-counts: {entries: 205, pages: 0, waiting: 4, index_only: 86, deferred: 0, rejected: 115}
+counts: {entries: 205, pages: 4, waiting: 0, index_only: 86, deferred: 0, rejected: 115}
 ---
 
 # Cool Code CAD: what it gives the wiki
@@ -71,15 +71,15 @@ inactive projects.
 
 | Entry | Page | Tier |
 |---|---|---|
+| CadQuery | [CadQuery](../wiki/software/design/cadquery.md) | B |
+| Build123d | [build123d](../wiki/software/design/build123d.md) | B |
+| FreeCAD | [FreeCAD](../wiki/software/design/freecad.md) | A |
+| OpenSCAD | [OpenSCAD](../wiki/software/design/openscad.md) | B |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| CadQuery | tools/cadquery | B | cad | Python B-rep code CAD on OpenCascade; the documented script route beside FreeCAD |
-| Build123d | tools/build123d | B | cad | Newer Pythonic API on the same OpenCASCADE kernel, with an MCP server for agents |
-| FreeCAD | tools/freecad | A | cad | The wiki's first-class CAD, scriptable headless with `freecadcmd` |
-| OpenSCAD | tools/openscad | B | cad | The classic CSG code CAD; many printed robot parts ship as `.scad` files |
 
 ## Index only
 

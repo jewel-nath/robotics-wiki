@@ -329,26 +329,26 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [awesome-claude-video-skills](awesome-claude-video-skills.md) | 2026-11-19 | 526 | 0 | 0 | 64 | 7 | 455 |
 | [Awesome Embedded Resources for Developers](awesome-embedded-software.md) | 2026-11-26 | 268 | 3 | 0 | 141 | 0 | 124 |
 | [Awesome Humanoid Robot Learning](awesome-humanoid-robot-learning.md) | 2026-12-25 | 174 | 4 | 18 | 0 | 0 | 152 |
-| [Awesome Kicad](awesome-kicad.md) | 2026-11-26 | 87 | 0 | 11 | 46 | 0 | 30 |
+| [Awesome Kicad](awesome-kicad.md) | 2026-11-26 | 87 | 3 | 8 | 46 | 0 | 30 |
 | [Awesome Mobile Robotics](awesome-mobile-robotics.md) | 2026-11-18 | 533 | 23 | 0 | 441 | 0 | 69 |
 | [Awesome Robot Descriptions](awesome-robot-descriptions.md) | 2026-11-17 | 161 | 54 | 0 | 54 | 0 | 4 |
 | [Awesome Robot Learning](awesome-robot-learning.md) | 2026-11-18 | 56 | 12 | 0 | 35 | 0 | 9 |
-| [awesome-robotic-tooling](awesome-robotic-tooling.md) | 2026-11-18 | 938 | 49 | 8 | 624 | 0 | 257 |
+| [awesome-robotic-tooling](awesome-robotic-tooling.md) | 2026-11-18 | 938 | 53 | 4 | 624 | 0 | 257 |
 | [Awesome Robotics 3D](awesome-robotics-3d.md) | 2026-11-18 | 32 | 5 | 0 | 25 | 0 | 2 |
 | [Awesome Robotics Datasets](awesome-robotics-datasets.md) | 2026-11-18 | 77 | 2 | 0 | 52 | 0 | 23 |
 | [Awesome Robotics Foundation Models](awesome-robotics-foundation-models.md) | 2026-11-18 | 42 | 8 | 0 | 33 | 0 | 1 |
-| [Awesome Robotics Libraries](awesome-robotics-libraries.md) | 2026-11-18 | 229 | 31 | 7 | 143 | 0 | 48 |
+| [Awesome Robotics Libraries](awesome-robotics-libraries.md) | 2026-11-18 | 229 | 32 | 6 | 143 | 0 | 48 |
 | [Awesome-Robotics-Manipulation](awesome-robotics-manipulation.md) | 2026-11-18 | 109 | 28 | 0 | 77 | 0 | 4 |
 | [Awesome Robotics Projects](awesome-robotics-projects.md) | 2026-11-17 | 195 | 34 | 0 | 128 | 0 | 33 |
 | [Awesome Robotics](awesome-robotics.md) | 2026-11-18 | 147 | 7 | 0 | 107 | 0 | 33 |
-| [awesome-ros-mobile-robot](awesome-ros-mobile-robot.md) | 2026-11-17 | 191 | 30 | 4 | 128 | 0 | 29 |
+| [awesome-ros-mobile-robot](awesome-ros-mobile-robot.md) | 2026-11-17 | 191 | 33 | 1 | 128 | 0 | 29 |
 | [Awesome Social Robots](awesome-social-robots.md) | 2026-11-17 | 92 | 11 | 0 | 45 | 0 | 36 |
 | [Awesome URDF](awesome-urdf.md) | 2026-12-25 | 26 | 4 | 0 | 4 | 0 | 18 |
-| [Cool Code CAD](cool-code-cad.md) | 2026-11-26 | 205 | 0 | 4 | 86 | 0 | 115 |
+| [Cool Code CAD](cool-code-cad.md) | 2026-11-26 | 205 | 4 | 0 | 86 | 0 | 115 |
 | [FreeCAD Addon Index](freecad-addons-index.md) | 2026-11-26 | 182 | 0 | 5 | 88 | 0 | 89 |
 | [Awesome Physical AI (keon)](keon-awesome-physical-ai.md) | 2026-12-25 | 465 | 30 | 43 | 0 | 0 | 392 |
 | [Official KiCad Addon Metadata Repository](kicad-pcm-index.md) | 2026-11-26 | 133 | 0 | 3 | 98 | 0 | 32 |
-| [A list of resources, projects and products useful for robot electronics](list-of-robot-electronics.md) | 2026-11-26 | 66 | 1 | 4 | 39 | 0 | 22 |
+| [A list of resources, projects and products useful for robot electronics](list-of-robot-electronics.md) | 2026-11-26 | 66 | 2 | 3 | 39 | 0 | 22 |
 | [MuJoCo Menagerie](mujoco-menagerie.md) | 2026-11-26 | 74 | 0 | 1 | 73 | 0 | 0 |
 | [Awesome Physical AI (natnew)](natnew-awesome-physical-ai.md) | 2026-12-25 | 407 | 94 | 83 | 0 | 0 | 230 |
 | [Robotics Coursework](robotics-coursework.md) | 2026-12-25 | 126 | 3 | 24 | 0 | 0 | 99 |

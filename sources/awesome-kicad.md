@@ -5,7 +5,7 @@ registry: awesome-kicad
 url: https://github.com/joanbono/awesome-kicad
 commit: "57a3635"
 read_on: 2026-11-26
-counts: {entries: 87, pages: 0, waiting: 11, index_only: 46, deferred: 0, rejected: 30}
+counts: {entries: 87, pages: 3, waiting: 8, index_only: 46, deferred: 0, rejected: 30}
 ---
 
 # Awesome Kicad: what it gives the wiki
@@ -78,22 +78,22 @@ libraries for the KiCad page. It names no general KiCad MCP server.
 
 | Entry | Page | Tier |
 |---|---|---|
+| Official KiCad Symbols | [KiCad](../wiki/software/design/kicad.md) | A |
+| Official KiCad Footprints | [KiCad](../wiki/software/design/kicad.md) | A |
+| Official KiCad 3D Models | [KiCad](../wiki/software/design/kicad.md) | A |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
 | kicad-python | `software/kicad-python` | B | pcb | Official Python client for KiCad's IPC API (KiCad 9+); the supported way for a script or an agent to drive a running KiCad, as the SWIG bindings go in KiCad 11 |
-| KiKit | `tools/kikit` | B | pcb | Panelises boards and exports fab files from presets, by CLI, library or plugin; the most-starred KiCad automation tool here |
-| Kicad JLCPCB Tools | `tools/kicad-jlcpcb-tools` | B | pcb | Assigns LCSC parts and writes JLCPCB's Gerber, BOM and placement files; JLCPCB is the fab several Atlas robots name |
-| KiBot | `tools/kibot` | B | pcb | Makes every fab and documentation output from one YAML file, in CI or a Makefile; the scriptable output route |
+| KiKit | `software/design/kikit` | B | pcb | Panelises boards and exports fab files from presets, by CLI, library or plugin; the most-starred KiCad automation tool here |
+| Kicad JLCPCB Tools | `software/design/kicad-jlcpcb-tools` | B | pcb | Assigns LCSC parts and writes JLCPCB's Gerber, BOM and placement files; JLCPCB is the fab several Atlas robots name |
+| KiBot | `software/design/kibot` | B | pcb | Makes every fab and documentation output from one YAML file, in CI or a Makefile; the scriptable output route |
 | SKiDL | `software/skidl` | B | pcb | Circuits written in Python, output as KiCad netlists and schematics; the code-first design route an agent can write |
-| InteractiveHtmlBom | `tools/interactive-html-bom` | B | pcb | Interactive BOM that highlights each part on the board; the standard aid for hand assembly |
-| KiCadStepUp | `tools/kicad-stepup` | B | pcb | FreeCAD workbench that moves boards, outlines and 3D models between KiCad and FreeCAD; the bridge between two first-class tools |
-| Official KiCad Symbols | `tools/kicad` | A | pcb | KiCad's stock symbol library (CC-BY-SA-4.0); the KiCad page covers the official libraries |
-| Official KiCad Footprints | `tools/kicad` | A | pcb | KiCad's stock footprint library (CC-BY-SA-4.0) |
-| KiCad Footprint Generator | `tools/kicad` | A | pcb | Now `kicad-library-tools` (GPL-3.0): the official scripts that generate footprints, symbols and 3D models; the scripted way to make custom parts |
-| Official KiCad 3D Models | `tools/kicad` | A | pcb | KiCad's stock 3D part models (CC-BY-SA-4.0), behind the board STEP export to CAD |
+| InteractiveHtmlBom | `software/design/interactive-html-bom` | B | pcb | Interactive BOM that highlights each part on the board; the standard aid for hand assembly |
+| KiCadStepUp | `software/design/kicad-stepup` | B | pcb | FreeCAD workbench that moves boards, outlines and 3D models between KiCad and FreeCAD; the bridge between two first-class tools |
+| KiCad Footprint Generator | `software/design/kicad` | A | pcb | Now `kicad-library-tools` (GPL-3.0): the official scripts that generate footprints, symbols and 3D models; the scripted way to make custom parts |
 
 ## Index only
 

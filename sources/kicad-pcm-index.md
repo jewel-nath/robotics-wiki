@@ -62,9 +62,9 @@ rows. It holds no MCP server.
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| KiKit | `tools/kikit` | B | pcb | Panelisation and fab outputs by CLI, library or plugin; the index holds 1.6.0 while upstream is at v1.8.1 |
-| KiKit Library | `tools/kikit` | B | pcb | KiKit's symbols and footprints for panel annotations, installed beside KiKit |
-| Interactive Html Bom | `tools/interactive-html-bom` | B | pcb | Interactive BOM that highlights each part on the board; the standard aid for hand assembly; 2.12.0 for KiCad 6 to 10 |
+| KiKit | `software/design/kikit` | B | pcb | Panelisation and fab outputs by CLI, library or plugin; the index holds 1.6.0 while upstream is at v1.8.1 |
+| KiKit Library | `software/design/kikit` | B | pcb | KiKit's symbols and footprints for panel annotations, installed beside KiKit |
+| Interactive Html Bom | `software/design/interactive-html-bom` | B | pcb | Interactive BOM that highlights each part on the board; the standard aid for hand assembly; 2.12.0 for KiCad 6 to 10 |
 
 ## Index only
 

@@ -15,7 +15,8 @@ last_verified:
 # <Application area>
 
 <!-- Who the page is for, its scope, and how to use it when planning a project. Link each price,
-status and number inline to its source; Sources lists the main ones. -->
+status and number inline to its source; Sources lists the main ones, at most 24. At most 320 lines.
+Defense is non-lethal only: no weapons, targeting or armed payloads. -->
 
 ## Short answer
 

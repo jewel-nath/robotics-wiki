@@ -10,7 +10,7 @@ support:           # first-class | documented (tools only)
 license:           # of the code
 weights_license:   # models only: may a product use the trained weights? They often have other terms than the code
 links: {repo: , docs: , site: }
-version: {tested: , latest: , as_of: }
+version: {tested: , latest: , as_of: }   # tested stays empty until somebody ran it here
 platforms: []      # windows | linux | macos
 agent_access:      # script | mcp | cli | api | gui-only
 registry:          # source registry id, if we install or take from it
@@ -20,7 +20,7 @@ last_verified:
 
 # <Name>
 
-<!-- Tier A keeps every section. A tier-B short card keeps the opening, When to use it, Setup,
+<!-- Tier A: at most 180 lines and 14 sources, every section. Tier B, a short card: at most 90 lines and 8 sources; it keeps the opening, When to use it, Setup,
 Traps, Alternatives and Sources; it adds How an agent works with it only when there is something
 real to say. -->
 

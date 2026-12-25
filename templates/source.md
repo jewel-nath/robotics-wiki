@@ -15,7 +15,7 @@ counts: {entries: , pages: , waiting: , index_only: , deferred: , rejected: }
 ## How it was read
 
 <!-- Who read what, how entries were dated and licences checked, what was re-read by hand, and
-     which sections are left to a later phase. -->
+     which sections were not read. -->
 
 ## Pages made
 
@@ -25,7 +25,7 @@ counts: {entries: , pages: , waiting: , index_only: , deferred: , rejected: }
 ## Waiting for a page
 
 <!-- Earned a page (tier A or B) that is not written yet. A row moves to Pages made when its page
-     is written. Batch: the phase's topic batch that will write it, or — when the phase has none. -->
+     is written. Batch: the group of pages it belongs to, or —. Papers, courses, models and frameworks wait in sources/candidates/ instead. -->
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
@@ -39,9 +39,9 @@ counts: {entries: , pages: , waiting: , index_only: , deferred: , rejected: }
 
 ## Deferred
 
-<!-- Outside this phase: software, components or robot learning, with the phase that triages them. -->
+<!-- Not judged yet, with what it waits for. -->
 
-| Entry | What it is | Phase |
+| Entry | What it is | Waits for |
 |---|---|---|
 
 ## Rejected

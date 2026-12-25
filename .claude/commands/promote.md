@@ -17,7 +17,7 @@ from the wiki's root, from inside a project, or from a workspace folder that hol
    `git -C WIKI pull` (in a clone of your fork,
    `git -C WIKI pull https://github.com/jewel-nath/robotics-wiki main`). Then
    `git -C WIKI switch -c promote/<slug>`: one lesson, one branch, one pull request.
-5. **Find its place** with "Change the wiki" in `WIKI/AGENTS.md`. Prefer adding to an existing
+5. **Find its place** with the table in `WIKI/templates/README.md`. Prefer adding to an existing
    page or skill; make a new one from a template only when nothing fits.
 6. **Write it generally.** Remove the project's name, product names, paths, suppliers and any other
    private detail. Use `evidence: built`. As its source, link the project's repo if `visibility` is

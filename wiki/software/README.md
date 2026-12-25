@@ -108,7 +108,8 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 
 - Template: [templates/tool.md](../../templates/tool.md) with `kind: tool`, `kind: library` or `kind: framework`. Name a file after
   the tool or package: `gazebo.md`, `nav2.md`, `slam-toolbox.md`.
-- First-class are FreeCAD (Python), KiCad (with Copperpour), MuJoCo, Gazebo and ROS 2 ([why](../../docs/plan.md#7-tool-support-tiers)).
+- First-class are FreeCAD (Python), KiCad (with Copperpour), MuJoCo, Gazebo and ROS 2, because an agent can drive them by script
+  ([the decisions](../../docs/plan.md#decisions)).
 - Record the version you tested and the date; tools move fast. Say which ROS 2 distros a package supports and which one was tested.
 - When several packages solve one problem, compare them in a guide and link to it.
 - A tool we install or take from has an entry in the [source registry](../../sources/registry.yaml), and its page names that entry in

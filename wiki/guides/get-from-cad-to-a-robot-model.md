@@ -31,7 +31,7 @@ For somebody with a robot in CAD who wants to see it move in a simulator or in R
 | [FreeCAD](../software/design/freecad.md) | [RobotCAD](../software/design/robotcad.md) | URDF or Xacro, with files for ROS 2 | some of its functions run on its makers' server |
 | FreeCAD, and only MuJoCo | [Assembly2MuJoCo](https://github.com/AnesBenmerzoug/FreeCAD-Assembly2MuJoCo) 0.4.0 (LGPL-2.1 or later), an add-on for FreeCAD's own assemblies | MJCF, loops too | run here on 26.3: [mend three things](#after-assembly2mujoco) first |
 | [Fusion](../software/design/fusion.md) | [fusion360-urdf-ros2](https://github.com/runtimerobotics/fusion360-urdf-ros2), by volunteers | URDF | check the masses twice: the raw export of [LeKiwi](../robots/lekiwi.md) weighs 17 kg |
-| only meshes, in Blender | [Phobos](https://github.com/dfki-ric/phobos) 2.1.0 (BSD-3-Clause) | URDF, SDF | run here: its command line made SDF from a URDF, only with `-a`. In Blender 5.3.1 it built the robot from a URDF but failed to write it out: its makers name Blender 3.3. `pip install phobos` brings a stranger's program |
+| only meshes, in Blender | [Phobos](https://github.com/dfki-ric/phobos) 2.1.0 (BSD-3-Clause) | URDF, SDF | run here: its command line made SDF from a small URDF, only with `-a`, and stopped at one of its own test robots. In Blender 5.3.1 it built the robot from a URDF, but stopped at the colour of a part when it wrote it out: its makers name Blender 3.3. `pip install phobos` brings a stranger's program |
 | CAD made by scripts, or none that has an exporter | write the URDF by a script of your own: [the skill](../../skills/ros2-robot-description/SKILL.md) | URDF, MJCF | masses from the CAD, never guessed |
 
 **Whatever the tool:** give each part its real material or its weighed mass, put motors and screws into the link that they move with, and export simple shapes for contact beside the fine ones to look at.
@@ -42,7 +42,7 @@ We exported two of its own examples on 2026-12-25, a pan-tilt head and a crank w
 
 1. **The masses are wrong.** It does not read the materials, so MuJoCo takes every part for water, 1,000 kg/m³. Write a `mass` into each `geom`: a servo such as the STS3215 weighs 1.4 times as much for its size (computed), steel almost eight times.
 2. **Nothing touches anything.** Every shape is only for the eye (`contype="0"`). Add simple shapes for contact.
-3. **The joints are slow as in honey.** It gives each a `damping` of 10 and an `armature` of 1, far too much for a small robot. Set your motor's own.
+3. **The joints are slow as in honey.** It gives each a `damping` of 10 and an `armature` of 1, far too much for a small robot. Set your motor's own in its window before you export, or in the file.
 
 ## Which format for which simulator
 

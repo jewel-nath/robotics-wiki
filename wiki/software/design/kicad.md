@@ -54,7 +54,7 @@ Seven free programs around KiCad. We tried them on 2026-12-25 with KiCad 10.0.8 
 | You want to | Take | What came out here |
 |---|---|---|
 | **solder by hand** and find each part | [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) 2.13.0 (MIT) | one web page with the parts list and both sides of the board, in a second. A click on a row shows its pads, and you tick off what is placed |
-| **order at JLCPCB with assembly** | [kicad-jlcpcb-tools](https://github.com/Bouni/kicad-jlcpcb-tools) 2026.12.10 (MIT): choose LCSC parts inside KiCad, then get the files with JLCPCB's angles | its window was not opened. Of its own tests for the factory files 175 passed; 3 on odd file names failed on Windows. It is not in KiCad's list of add-ons: add its maker's address there |
+| **order at JLCPCB with assembly** | [kicad-jlcpcb-tools](https://github.com/Bouni/kicad-jlcpcb-tools) 2026.12.10 (MIT): choose LCSC parts inside KiCad, then get the files with JLCPCB's angles | its window was not opened. Of its own tests for the factory files 175 passed; 3 on odd file names failed on Windows. It is not in KiCad's list of add-ons: add [its maker's address](https://github.com/Bouni/kicad-jlcpcb-tools#installation-) there |
 | **put several boards on one panel** | [KiKit](https://github.com/yaqwsx/KiKit) 1.8.1 (MIT). KiCad's list of add-ons had only 1.6.0 on 2026-11-26 | a panel of four in two seconds, and factory files for JLCPCB. Mind [the trap](#traps) |
 | **make all files with one command,** the same each time | [KiBot](https://github.com/INTI-CMNB/KiBot) 1.9.1 (AGPL-3.0): one YAML file names every output | Gerbers, drill file, parts list, positions and STEP. It is made for Linux and Docker. On Windows it needed `pip install lxml`, `PYTHONUTF8=1`, and `export_3d` in place of `step` |
 | **fit the board into its case** | [KiCad StepUp](https://github.com/easyw/kicadStepUpMod) (AGPL-3.0), an add-on of [FreeCAD](freecad.md#add-ons-for-a-robot) | the board with its parts stood in FreeCAD 26.3 after 8 seconds. Only the way from KiCad was tried, not the outline back. For the way there alone `kicad-cli pcb export step` is enough |
@@ -85,7 +85,7 @@ Circuits written as Python are on the page for [boards as code](../../build-with
 - **A board that passes KiCad's checks can still be wrong.** They ask if it is legal, not if it works.
 - **Wait before you open your board in 11.** Older versions of KiCad do not open files that a newer one has saved, and tools for agents
   need time to follow. Try a copy.
-- **A panel can break rules that the board keeps.** StickHub alone had 0 errors in DRC, our panel of four 32: the holes along which the boards break apart were too near to vias and copper at its edge.
+- **A panel can break rules that the board keeps.** StickHub alone had 0 errors in DRC, our panels of four 32 to 82, by their settings: the holes along which the boards break apart were too near to each other, to vias and to copper at the edge.
   The 3D view also showed a tall capacitor over the next board, which no rule reports. Run DRC on the panel, and look at it.
 - **What uses `pcbnew` in Python stops with KiCad 11,** which drops that interface [6]. Of the helpers above that concerns InteractiveHtmlBom, KiKit, KiBot and kicad-jlcpcb-tools: look for a new version before you change.
 - **A STEP file without parts:** a footprint without a 3D model leaves a gap in the case you design around it.

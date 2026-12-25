@@ -182,3 +182,13 @@
 - {ask: what to buy for a first robot, pages: [wiki/guides/parts-for-a-small-driving-robot.md, wiki/guides/parts-for-a-desk-arm.md, wiki/guides/parts-for-a-small-walking-robot.md]}
 - {ask: robot dog parts, pages: [wiki/guides/parts-for-a-small-walking-robot.md]}
 - {ask: input voltage error, pages: ["wiki/guides/find-a-fault.md#one-servo-blinks-red-or-the-program-says-input-voltage-error"]}
+# the pages and lines of row 6: solvers, two motor controllers, helpers for KiCad and FreeCAD
+- {ask: model predictive control, pages: [wiki/software/manipulation/casadi.md]}
+- {ask: mpc solver, pages: [wiki/software/manipulation/casadi.md]}
+- {ask: moteus, pages: [wiki/components/motor-drivers/mjbots-moteus.md]}
+- {ask: vesc, pages: [wiki/components/motor-drivers/vesc.md]}
+- {ask: pcb panel, pages: ["wiki/software/design/kicad.md#helpers-for-one-job", wiki/software/design/kicad.md]}
+- {ask: interactive bom, pages: ["wiki/software/design/kicad.md#helpers-for-one-job", wiki/software/design/kicad.md]}
+- {ask: jlcpcb plugin, pages: ["wiki/software/design/kicad.md#helpers-for-one-job", wiki/software/design/kicad.md]}
+- {ask: unfold sheet metal, pages: ["wiki/software/design/freecad.md#add-ons-for-a-robot", wiki/software/design/freecad.md]}
+- {ask: freecad to mujoco, pages: [wiki/guides/get-from-cad-to-a-robot-model.md, "wiki/guides/get-from-cad-to-a-robot-model.md#after-assembly2mujoco"]}

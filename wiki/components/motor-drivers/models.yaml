@@ -198,6 +198,19 @@
   page: odrive
   note: Supply 31 V at the very most
 
+- id: mjbots-moteus-r5
+  maker: mjbots
+  model: moteus-r5
+  kind: bldc-driver
+  does: The newest moteus, light and strong, for the joints of a robot on 24 V
+  specs: {voltage_v: "10-34", channels: 1, rated_current_a: 15, peak_current_a: 100, mass_g: 10, size_mm: "40 x 40 x 9"}
+  interfaces: [can]
+  price: {usd: 89, as_of: 2026-12-25, url: "https://mjbots.com/products/moteus-r5", at: maker}
+  docs: "https://github.com/mjbots/moteus#specifications"
+  checked: 2026-12-25
+  page: mjbots-moteus
+  note: 34 V is the very most. 15 A uncooled, 42 A cooled; at most 600 W, and less above 26 V. Developer kit $189
+
 - id: mjbots-moteus-r4-11
   maker: mjbots
   model: moteus r4.11
@@ -205,11 +218,11 @@
   does: Turns one brushless motor into a joint that takes position, speed and torque together, for legs and arms
   specs: {voltage_v: "10-44", channels: 1, rated_current_a: 12, peak_current_a: 100, mass_g: 14.2, size_mm: "46 x 53"}
   interfaces: [can]
-  price: {usd: 94, as_of: 2026-12-25, url: "https://mjbots.com/collections/moteus-r4", at: maker}
-  docs: "https://mjbots.github.io/moteus/reference/hardware/"
+  price: {usd: 94, as_of: 2026-12-25, url: "https://mjbots.com/products/moteus-r4-11", at: maker}
+  docs: "https://github.com/mjbots/moteus#specifications"
   checked: 2026-12-25
   page: mjbots-moteus
-  note: 44 V is the very most. 12 A uncooled, 32 A cooled; at most 900 W, and less above 30 V
+  note: 44 V is the very most. 12 A uncooled, 32 A cooled; at most 900 W, and less above 30 V. Developer kit $219
 
 - id: mjbots-moteus-c1
   maker: mjbots
@@ -218,11 +231,11 @@
   does: The small and cheapest moteus, for wrists, grippers and small wheels
   specs: {voltage_v: "10-51", channels: 1, rated_current_a: 5, peak_current_a: 20, mass_g: 8.9, size_mm: "38 x 38 x 9"}
   interfaces: [can]
-  price: {usd: 69, as_of: 2026-12-25, url: "https://mjbots.com/collections/moteus-c1", at: maker}
-  docs: "https://mjbots.github.io/moteus/reference/hardware/"
+  price: {usd: 69, as_of: 2026-12-25, url: "https://mjbots.com/products/moteus-c1", at: maker}
+  docs: "https://github.com/mjbots/moteus#specifications"
   checked: 2026-12-25
   page: mjbots-moteus
-  note: 51 V is the very most. 5 A uncooled, 14 A cooled; at most 250 W, and less above 28 V
+  note: 51 V is the very most. 5 A uncooled, 14 A cooled; at most 250 W, and less above 28 V. Developer kit $149
 
 - id: mjbots-moteus-n1
   maker: mjbots
@@ -231,24 +244,37 @@
   does: The moteus for up to 54 V and for encoders outside the board
   specs: {voltage_v: "10-54", channels: 1, rated_current_a: 9, peak_current_a: 100, mass_g: 14.6, size_mm: "46 x 46 x 8"}
   interfaces: [can]
-  price: {usd: 149, as_of: 2026-12-25, url: "https://mjbots.com/collections/moteus-n1", at: maker}
-  docs: "https://mjbots.github.io/moteus/reference/hardware/"
+  price: {usd: 149, as_of: 2026-12-25, url: "https://mjbots.com/products/moteus-n1", at: maker}
+  docs: "https://github.com/mjbots/moteus#specifications"
   checked: 2026-12-25
   page: mjbots-moteus
-  note: Sold out on 2026-12-25. 54 V is the very most. 9 A uncooled, 26 A cooled; at most 1333 W, and less above 36 V
+  note: Sold out on 2026-12-25. 54 V is the very most. 9 A uncooled, 26 A cooled; at most 1333 W, and less above 36 V. Developer kit $284
+
+- id: mjbots-moteus-x1
+  maker: mjbots
+  model: moteus-x1
+  kind: bldc-driver
+  does: The moteus that carries the most current, for heavy joints and wheels
+  specs: {voltage_v: "10-54", channels: 1, rated_current_a: 25, peak_current_a: 120, mass_g: 23.8, size_mm: "56 x 56 x 10"}
+  interfaces: [can]
+  price: {usd: 175, as_of: 2026-12-25, url: "https://mjbots.com/products/moteus-x1", at: maker}
+  docs: "https://github.com/mjbots/moteus#specifications"
+  checked: 2026-12-25
+  page: mjbots-moteus
+  note: 54 V is the very most. 25 A uncooled, 62 A cooled; at most 1000 W, and less above 36 V. Developer kit $306
 
 - id: trampa-vesc-6-mkvi
   maker: trampa
   model: VESC 6 MkVI
   kind: bldc-driver
   does: Drives one strong brushless motor, such as that of a model car or a hub wheel, by speed or current
-  specs: {voltage_v: "11.1-60", channels: 1, rated_current_a: 80, peak_current_a: 120}
+  specs: {voltage_v: "11.1-60", channels: 1, rated_current_a: 80, peak_current_a: 120, mass_g: 225, size_mm: "75 x 70 x 18"}
   interfaces: [can, usb, uart, spi, i2c, ppm, analog]
-  price:
+  price: {usd: 249.75, as_of: 2026-12-25, url: "https://trampaboards.com/vesc-6-mkvi--12s-c-1630.html", at: maker}
   docs: "https://trampaboards.com/vesc-6-mkvi--12s-c-1630.html"
   checked: 2026-12-25
   page: vesc
-  note: The maker sells it in pounds only, £185 plus tax for one. For 3 to 12 lithium cells; the currents depend on cooling
+  note: The dollars are the maker's own conversion of its £185. For 3 to 12 lithium cells; the currents depend on cooling. Its advertisement says 150 A at most, its data sheet 120 A
 
 - id: dfrobot-dri0058
   maker: dfrobot

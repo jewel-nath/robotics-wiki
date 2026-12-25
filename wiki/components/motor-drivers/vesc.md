@@ -18,16 +18,16 @@ A controller for one strong brushless motor that runs at speed: a model car, a c
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Supply (V) | Channels | Rated current (A) | Peak current (A) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|
-| VESC 6 MkVI | 11.1-60 | 1 | 80 | 120 | CAN, USB, UART, SPI, I2C, PPM, analog | — | [2026-12-25](https://trampaboards.com/vesc-6-mkvi--12s-c-1630.html) | The maker sells it in pounds only, £185 plus tax for one. For 3 to 12 lithium cells; the currents depend on cooling |
+| Model | Supply (V) | Channels | Rated current (A) | Peak current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| VESC 6 MkVI | 11.1-60 | 1 | 80 | 120 | 225 | 75 × 70 × 18 | CAN, USB, UART, SPI, I2C, PPM, analog | [$249.75](https://trampaboards.com/vesc-6-mkvi--12s-c-1630.html), 2026-12-25 | [2026-12-25](https://trampaboards.com/vesc-6-mkvi--12s-c-1630.html) | The dollars are the maker's own conversion of its £185. For 3 to 12 lithium cells; the currents depend on cooling. Its advertisement says 150 A at most, its data sheet 120 A |
 <!-- models:end -->
 
 ## When to use it
 
 - **For a driving robot that is fast or heavy:** [F1TENTH](../../robots/f1tenth.md) drives a race car with it, and takes its wheel speed for the odometry.
-- **Not for a joint.** Without an encoder a motor stutters at a standstill. A [moteus](mjbots-moteus.md) or an [ODrive](odrive.md) is made for holding.
-- **Not for slow turning without a sensor.** Take a motor with Hall sensors, or add an encoder.
+- **Not for a joint.** A [moteus](mjbots-moteus.md) or an [ODrive](odrive.md) is made for holding.
+- **Not for slow turning without a sensor:** most motors stutter there. Take one with Hall sensors, or add an encoder. Only for motors that it calls salient does the maker promise full force from a standstill without one [4].
 
 ## Using it
 
@@ -39,7 +39,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 - **When the computer falls silent, the robot rolls on.** The motor is let go after a pause, but not braked: the brake current is 0 until you set it. The document says 0.5 seconds [2], the program itself has 1 second [3]. Set both in VESC Tool, and try it with the wheels in the air.
 - **60 V is the end, and braking adds to it.** The maker allows 12 cells and warns against 13 [4]; the program for this board takes at most 57 V [3].
-- **80 A needs air.** The maker says that the figure depends on temperature and airflow [4].
+- **80 A needs air.** The maker says that the figure depends on temperature and airflow. Its advertisement speaks of 150 A at most, its data sheet of 120 A [4], and so does the program [3].
 - **"VESC" on a cheap board says only which program it runs.** VESC is a trade mark, and Trampa warns of clones [4]. Ask which hardware version it is, or VESC Tool cannot give it the right program, and measure its temperature under load.
 
 ## Alternatives

@@ -16,7 +16,7 @@ last_verified: 2026-12-23
 
 For anyone who wants AI to help with a schematic and a circuit board: a motor driver, a sensor board, a robot's controller. This page
 compares the ways. How to do it, up to the order, is in [the steps](steps.md), and what was really built is in [the tests](tests.md).
-Everything was read on 2026-12-23. Nothing was installed or run for it, but SKiDL on 2026-12-25.
+Everything was read on 2026-12-23. Nothing was installed or run for it, except SKiDL on 2026-12-25.
 
 ## Short answer
 

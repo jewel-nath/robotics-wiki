@@ -13,7 +13,7 @@ year: 2022
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/upkie/upkie", docs: "https://upkie.github.io/upkie/", cad: "https://github.com/upkie/upkie_parts", paper: , site: "https://hackaday.io/project/185729-upkie-wheeled-biped-robots"}
 specs: {dof: 6, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "4 mjbots qdd100 beta 3 servos (hips, knees) and 2 mj5208 motors on moteus r4.11 controllers (wheels)", mcu: [mjbots-pi3hat-r4-5, "moteus controllers on every actuator, mjbots pi3hat (CAN-FD)"], compute: [raspberry-pi, "Raspberry Pi 4 Model B"], sensors: ["IMU on the pi3hat", "joint position, velocity and torque from the moteus controllers"], ros2: none}
+stack: {actuators: "4 mjbots qdd100 beta 3 servos (hips, knees) and 2 mj5208 motors on moteus r4.11 controllers (wheels)", mcu: [mjbots-pi3hat-r4-5, mjbots-moteus-r4-11, "moteus controllers on every actuator, mjbots pi3hat (CAN-FD)"], compute: [raspberry-pi, "Raspberry Pi 4 Model B"], sensors: ["IMU on the pi3hat", "joint position, velocity and torque from the moteus controllers"], ros2: none}
 models:
   - {format: [urdf], shows: Upkie, url: "https://github.com/upkie/upkie_description/tree/main/urdf", license: Apache-2.0}
   - {format: [mjcf], shows: "Upkie, for training", url: "https://github.com/MarcDcls/mjlab_upkie/tree/main/src/mjlab_upkie/robot/upkie", license: Apache-2.0}

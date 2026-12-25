@@ -63,7 +63,7 @@ robots.
 | CANopenNode | [CANopenNode](../wiki/software/firmware/canopennode.md) | B |
 | ODrive | [ODrive](../wiki/components/motor-drivers/odrive.md) | B |
 | VESC | [VESC](../wiki/components/motor-drivers/vesc.md), with a row for the VESC 6 MkVI; documents and program read, nothing run | B |
-| Moteus | [mjbots moteus](../wiki/components/motor-drivers/mjbots-moteus.md), with three rows; its Python package run without a motor | B |
+| Moteus | [mjbots moteus](../wiki/components/motor-drivers/mjbots-moteus.md), with five rows; its Python package run without a motor | B |
 | Simple FOC | [SimpleFOCmini and a small brushless motor](../wiki/components/motor-drivers/dfrobot-simplefocmini.md#using-it), a line: it stood there already; 2.4.0 now compiled for an Arduino Uno, not run on a motor | line |
 
 ## Waiting for a page

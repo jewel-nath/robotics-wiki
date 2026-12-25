@@ -1,0 +1,711 @@
+# Faults of robots: one row for one thing that somebody sees, in the words of the one who has it. The guide find-a-fault.md is made from them.
+# docs/frontmatter.md#faults explains the fields, tools/lint.py checks them, and tools/build_index.py writes the page.
+# Every row comes from the pages and skills that it names. Causes stand in the order in which to check them: what costs nothing comes first.
+
+# ---- power and start ----
+
+- id: does-not-start
+  group: power
+  symptom: The robot does not start, nothing happens when I switch it on
+  also: [dead, no lights, does not turn on, no power, will not boot, starting]
+  danger: Look for a warm part or a smell first. Take the battery off before you touch a wire
+  causes:
+    - {cause: "The emergency stop is still pressed, or the pack has switched itself off", check: "Turn the red button until it comes out. Measure the pack at its plug: 0 V means that its protection is open", fix: "Charge the pack; many protections wake up only on the charger"}
+    - {cause: "A fuse has blown", check: "Battery off, then measure through the fuse with the meter's beeper", fix: "Find the short first, then put in the same size. A larger fuse lets the wire burn"}
+    - {cause: "A plug is loose or its wires are reversed", check: "Compare plus and minus at each board with the meter, before the board is plugged in", fix: "Crimp again. A board without protection that got reversed wires is probably lost"}
+  pages: [wiki/components/power/bms, wiki/components/power/fuse, wiki/guides/size-the-power-and-the-emergency-stop, wiki/components/motor-drivers/odrive]
+
+- id: restarts-when-motors-move
+  group: power
+  symptom: The computer or board restarts when the motors move
+  also: [restart, robot restarts, reset, reboot, brownout, low voltage, raspberry pi resets, cameras vanish, esp32 resets]
+  causes:
+    - {cause: "Motors and computer share one converter, and the start of a motor pulls it down", check: "Lift the wheels or take the load off. If it stops, it is the supply", fix: "Give the computer its own converter, and the servos theirs"}
+    - {cause: "The converter is too small, or gives less than 5 V under load", check: "Measure at the computer's own pins while everything runs", fix: "A converter with more reserve, short thick wires. A Raspberry Pi 5 wants 5 A"}
+    - {cause: "The battery is empty, cold or too weak for the peak", check: "Measure its voltage while the motors start", fix: "Charge it, or take a pack that gives the peak current"}
+  pages: [wiki/components/power/voltage-converter, wiki/components/computers/raspberry-pi, wiki/components/microcontrollers/espressif-esp32-s3, wiki/concepts/battery-run-time-and-peak-current]
+
+- id: switches-off-when-braking
+  group: power
+  symptom: The whole robot goes dark when it brakes or drives downhill
+  also: [shuts down, regeneration, regenerative braking, bms trips, over-voltage, overvoltage]
+  danger: A robot without power may not brake at all. Test on flat ground, with a rope
+  causes:
+    - {cause: "Braking motors push energy into a full battery, and its protection opens", check: "Does it happen only with a full pack? Then it is this", fix: "Charge a little less, brake more gently, or add a brake resistor"}
+    - {cause: "A start or a blocked motor takes more than the protection allows", check: "Does it happen when it speeds up or gets stuck? Compare the peak with the pack's limit", fix: "Lower the current limit in the driver, or take a pack with a higher one"}
+  pages: [wiki/components/power/bms, wiki/guides/size-the-power-and-the-emergency-stop, wiki/components/motors/damiao-dm-j]
+
+- id: fuse-blows
+  group: power
+  symptom: The fuse blows again and again
+  also: [short circuit, blown fuse, breaker]
+  danger: Never bridge a fuse and never put in a larger one. That is how robots burn
+  causes:
+    - {cause: "A short: a strand of wire, a crushed cable, a board that lies on metal or carbon fibre", check: "Battery off, all branches unplugged. Measure each one, then plug in one at a time", fix: "Mend the branch that blows it"}
+    - {cause: "The branch takes more than planned", check: "Add up the motors of this branch, blocked, and compare", fix: "Split the branch, or take a larger wire and then a larger fuse"}
+    - {cause: "The fuse sits in a hot box, where it blows earlier", check: "Feel the box after ten minutes", fix: "Move it into cool air, or count with less"}
+  pages: [wiki/components/power/fuse, wiki/concepts/wire-voltage-drop-and-fuse, wiki/components/mechanical/frame-fastener]
+
+- id: wire-or-plug-hot
+  group: power
+  symptom: A wire, plug or fuse holder gets hot or turns brown
+  also: [melted, burning smell, smoke, connector, crimp]
+  danger: Switch off at once. If the battery smells, hisses, smokes or swells, do not carry it. Leave and call the fire service
+  causes:
+    - {cause: "A bad crimp or a loose blade", check: "Battery off, cool down, then pull at each wire", fix: "New crimp or new holder. A brown one goes into the bin"}
+    - {cause: "The wire is too thin, or lies in a bundle", check: "Run the calculator wire_and_fuse.py with your current and length", fix: "The next thicker wire, or two branches"}
+    - {cause: "The plug is used above what its maker gives", check: "Look up the plug: 35 A for an XT60 with 12 AWG wire", fix: "A larger plug"}
+  pages: [wiki/concepts/wire-voltage-drop-and-fuse, wiki/components/power/fuse, wiki/components/power/power-connector]
+
+- id: battery-empty-too-soon
+  group: power
+  symptom: The battery is empty much too soon
+  also: [run time, short battery life, runtime]
+  causes:
+    - {cause: "Arms that hold themselves up, or a computer that never rests, take more than thought", check: "A watt meter in the battery lead, over an hour of real work", fix: "Rest the arms on a stand, dim what is not needed, or a larger pack"}
+    - {cause: "The protection opens early because one cell is lower than the others", check: "Measure the cells at the balance plug, one after the other", fix: "Charge with a balance charger. A cell that stays low means a new pack"}
+    - {cause: "The voltage sags under load, most of all when the pack is cold or old", check: "Compare the voltage at rest and while driving", fix: "Warm it up, or plan with less"}
+  pages: [wiki/concepts/battery-run-time-and-peak-current, wiki/components/power/bms, wiki/components/power/battery]
+
+- id: board-starts-only-sometimes
+  group: power
+  symptom: The ESP32 does not start, or only with something unplugged
+  also: [esp32 will not boot, boot loop, strapping pin, joystick, download mode, waiting for download]
+  causes:
+    - {cause: "A part on a pin that is read at reset: 0, 3, 45 or 46 on the S3; 0, 2, 5, 12 or 15 on the old ESP32", check: "Unplug everything from these pins and start again", fix: "Move the part to another pin"}
+    - {cause: "On the S3 an analog pin lies between 1.4 and 2.0 V at the start: a joystick or a battery divider", check: "Start with it unplugged", fix: "Power that part from a pin after the start"}
+    - {cause: "The supply rises too slowly from the battery, though USB works", check: "Press reset once the battery is on. Now it runs?", fix: "A voltage supervisor on the pin EN"}
+  pages: [wiki/components/microcontrollers/espressif-esp32-s3, wiki/components/microcontrollers/espressif-esp32, skills/pcb-esp32-board]
+
+# ---- the computer does not find it ----
+
+- id: board-not-found
+  group: connection
+  symptom: The computer does not find the board
+  also: [esp32 not found, no serial port, no com port, usb device not recognized, esp32 not detected, arduino not found, ttyUSB0 missing]
+  causes:
+    - {cause: "The cable only charges", check: "Try a cable that has moved files before", fix: "Mark the good ones"}
+    - {cause: "The driver of its USB chip is missing: CP210x, FTDI or CH340", check: "Unplug and plug in: does the list of devices change, or `sudo dmesg` say something?", fix: "Install the driver of the chip that stands on the board"}
+    - {cause: "The program on the chip has taken over the USB port", check: "Hold BOOT, press and release RESET: does the port appear?", fix: "Flash it in this state"}
+  pages: [wiki/components/microcontrollers/espressif-esp32, skills/pcb-esp32-board, skills/fw-mcu]
+
+- id: permission-denied-port
+  group: connection
+  symptom: '"Permission denied" when a program opens the port or camera'
+  also: [dialout, ttyACM0, ttyUSB0, video group, access denied]
+  causes:
+    - {cause: "Your user is not in the group: dialout for ports, video for cameras", check: "`id` shows your groups", fix: "Add the group, then log out and in"}
+    - {cause: "It works in the terminal but not in the service, which started before the group was added", check: "Compare `id robot` with when the service started", fix: "Restart the service"}
+  pages: [skills/ops-bringup, skills/perception-camera]
+
+- id: port-name-changes
+  group: connection
+  symptom: After a restart the left arm is the right one, or a device has another name
+  also: [ttyACM0 becomes ttyACM1, ttyUSB order, arms swapped, udev]
+  danger: Two swapped arms move into each other. Keep your hand at the switch at the first start
+  causes:
+    - {cause: "Linux gives the number to whoever is found first", check: "`ls -l /dev/serial/by-id` shows the lasting names", fix: "Use these names, or a udev rule with the serial number of each adapter"}
+  pages: [wiki/components/motor-drivers/servo-adapter, skills/ops-bringup, skills/fw-mcu]
+
+- id: board-resets-on-connect
+  group: connection
+  symptom: The board starts anew each time my program connects
+  also: [arduino resets when serial opens, dtr, auto-reset]
+  causes:
+    - {cause: "Opening the port pulls the board's reset line", check: "Open it with a terminal program: the board says hello again?", fix: "Wait for its first message before you send, or switch the automatic reset off in the hardware"}
+  pages: [skills/fw-serial-can, skills/fw-mcu]
+
+- id: serial-garbage
+  group: connection
+  symptom: Rubbish or lost messages on the serial line
+  also: [crc error, garbled, baud rate, wrong characters, uart]
+  causes:
+    - {cause: "Both ends have different speeds", check: "Compare the baud rate in both programs", fix: "The same number on both sides"}
+    - {cause: "No common ground between the boards", check: "Battery off: is there a wire from ground to ground?", fix: "Join the grounds"}
+    - {cause: "Two programs write on one line, such as a debug print on the port of micro-ROS", check: "Search the firmware for prints on this port", fix: "Debug on another port"}
+    - {cause: "The receiver is too slow and drops bytes", check: "Lower the speed: does it get better?", fix: "Receive by interrupt or DMA into a ring buffer"}
+  pages: [skills/fw-serial-can, skills/fw-rtos-micro-ros]
+
+- id: can-bus-silent
+  group: connection
+  symptom: The CAN bus is silent, or goes to "bus off"
+  also: [canbus, error-passive, no can messages, can0, socketcan, no buffer space available]
+  causes:
+    - {cause: "Only one device is on the bus, so nobody confirms its messages", check: "Count what is switched on and wired: at least two?", fix: "Switch on the second one"}
+    - {cause: "Different bit rates", check: "`ip -details link show can0`, and the setting of the motor", fix: "One number for all"}
+    - {cause: "The ends have no resistor, or there are too many", check: "Power off, measure between the two wires: 60 ohm is right, 120 means one is missing, 40 means one too many", fix: "One of 120 ohm at each end, none in the middle"}
+    - {cause: "The adapter is no real SocketCAN device, or the board's crystal is entered wrongly", check: "Read the number on the crystal: 8 or 12 MHz", fix: "The right number in config.txt, or another adapter"}
+  pages: [skills/fw-serial-can, wiki/components/communication/can]
+
+- id: rs485-no-answer
+  group: connection
+  symptom: A motor or sensor on RS485 does not answer
+  also: [modbus, a and b, no reply, hub motor driver]
+  causes:
+    - {cause: "The two wires A and B are swapped; makers do not agree on the names", check: "Swap them; it does no harm", fix: "Leave them so, and mark them"}
+    - {cause: "Two devices have the same number, as new ones do", check: "Connect one alone", fix: "Give each its own number, one by one"}
+    - {cause: "It speaks another protocol, or the check sum is of the wrong kind", check: "Look in its manual for Modbus and the kind of CRC", fix: "Use a Modbus library in place of your own frames"}
+  pages: [wiki/components/communication/rs485, skills/fw-serial-can]
+
+# ---- motors and wheels ----
+
+- id: motor-hums
+  group: motors
+  symptom: The motor hums or twitches but does not turn
+  also: [buzzing, stalled, does not spin, stuck]
+  danger: Switch off within seconds. A blocked motor burns
+  causes:
+    - {cause: "Something blocks it: gear, rubbing part, hair round the axle", check: "Power off, then turn the wheel or joint by hand", fix: "Free it"}
+    - {cause: "It gets too little power: a weak battery, or a driver that eats the voltage. An L298N leaves about 4 V of 6", check: "Measure at the motor while it hums", fix: "A better driver, or a fuller battery"}
+    - {cause: "The load is more than it can move", check: "Try it without load, then run drive_motor.py or arm_joint.py", fix: "More gear ratio or a larger motor"}
+  pages: [wiki/components/motors/dc-gear-motor, wiki/components/motor-drivers/dc-motor-driver, wiki/concepts/size-a-drive-motor, wiki/concepts/size-an-arm-joint]
+
+- id: motor-gets-hot
+  group: motors
+  symptom: A motor or servo gets hot
+  also: [overheats, too hot to touch, overheating, burning smell]
+  danger: Do not touch it to find out. Switch off and wait
+  causes:
+    - {cause: "It holds a load without a rest, such as an arm stretched out or a gripper that presses too hard", check: "Is it hot after standing still? Then it is the holding", fix: "Rest pose, a spring or brake; let the gripper aim just below the width of the thing"}
+    - {cause: "It runs above its rated torque; the big number in the shop is only for seconds", check: "Read its current and compare with the rated one, or run motor_heat.py", fix: "Set the driver's limit to the rated current, or take a larger motor"}
+    - {cause: "It rubs, or sits in a closed plastic body", check: "Turn it by hand without power; look for air holes", fix: "Free it, give it air or a metal plate"}
+  pages: [wiki/concepts/motor-heat, skills/manip-grasping, wiki/components/motors/damiao-dm-j]
+
+- id: wheel-turns-wrong-way
+  group: motors
+  symptom: One wheel turns the wrong way, or the robot spins instead of driving straight
+  also: [drives backwards, reversed, turns on the spot, circles, inverted]
+  danger: Put the robot on a block, wheels in the air, until every direction is right
+  causes:
+    - {cause: "The motor sits mirrored or its two wires are swapped", check: "Command each wheel alone, forwards", fix: "Turn the sign at one place only: in the driver, or by swapping the two wires"}
+    - {cause: "The axis of one wheel is turned round in the robot model", check: "In the URDF both wheels need the same axis", fix: "Mend the `axis`"}
+    - {cause: "The encoder counts backwards, so the control pushes the wrong way", check: "Turn the wheel forwards by hand: do the counts go up?", fix: "Swap A and B of the encoder, or its sign"}
+  pages: [skills/ros2-robot-description, skills/ros2-control, wiki/concepts/pid-control]
+
+- id: wheel-runs-away
+  group: motors
+  symptom: A wheel goes to full speed by itself
+  also: [runaway, full power, out of control, uncontrolled]
+  danger: Hit the emergency stop. Test again only with the wheels in the air
+  causes:
+    - {cause: "The encoder counts the wrong way, so the control adds power to every error", check: "Without power, turn by hand and compare the sign with the command", fix: "Turn one of the two signs"}
+    - {cause: "The encoder gives nothing: a wire is off", check: "Turn by hand and watch the counts", fix: "Mend the plug, and let the program stop at full power without counts"}
+    - {cause: "The program stands at a breakpoint while the timers go on", check: "Does it happen only while debugging?", fix: "Motor power off when you debug"}
+  pages: [wiki/concepts/pid-control, wiki/components/motors/dc-gear-motor, skills/fw-mcu]
+
+- id: keeps-driving
+  group: motors
+  symptom: The robot keeps moving after the program or connection stops
+  also: [does not stop, last command, watchdog, timeout, tab closed, wifi lost]
+  danger: This is the fault that hurts people. Do not use the robot before it is mended
+  causes:
+    - {cause: "The motor board keeps the last command and has no time limit", check: "Wheels in the air, drive slowly, pull the plug of the computer: it must stop by itself", fix: "A time limit in the firmware or motor driver, fed only by valid commands"}
+    - {cause: "The controller's time limit is switched off", check: "`ros2 param get /diff_drive_controller cmd_vel_timeout`: 0.0 means off", fix: "Set it, such as 0.5 s, and test it"}
+    - {cause: "The stop is a topic or a button in an app", check: "Switch the computer off: does the button still stop it?", fix: "A switch that cuts the motors' power, whatever the computer does"}
+  pages: [skills/arch-safety, skills/fw-mcu, skills/ros2-web-bridge, wiki/components/power/emergency-stop]
+
+- id: twitches-at-power-on
+  group: motors
+  symptom: Motors or servos jump when I switch on
+  also: [jerks, twitch, jumps at startup, moves by itself]
+  danger: Keep hands and faces away from the arm when the power comes on
+  causes:
+    - {cause: "The pin that switches the motor on floats while the board starts", check: "Does it also twitch while you flash the board?", fix: "A resistor that pulls the pin to off, and a pin that is not read at reset"}
+    - {cause: "A hobby servo runs to whatever the first pulse says", check: "Switch on the servo power a second after the board", fix: "Send the resting angle first, then switch its power on"}
+    - {cause: "The controller starts with an old target", check: "Print the first command after activation", fix: "Set the command to the measured position in `on_activate`"}
+  pages: [skills/fw-mcu, wiki/components/motors/pwm-servo, skills/ros2-control, skills/pcb-esp32-board]
+
+- id: speed-swings
+  group: motors
+  symptom: The wheel swings around its speed or buzzes
+  also: [oscillates, pid, hunting, vibrates, tuning]
+  causes:
+    - {cause: "The gain P is too high", check: "Halve it", fix: "Raise it again slowly until it just does not buzz; add the rest with feed forward"}
+    - {cause: "Two loops fight, one in the motor and one in your program", check: "Does the motor driver control the speed already?", fix: "Keep one"}
+    - {cause: "Too few counts of the encoder at low speed", check: "Print the counts of each step: only 0, 1 and 2?", fix: "A slower loop, a finer encoder, or no crawling"}
+  pages: [wiki/concepts/pid-control, wiki/components/motors/hoverboard-hub-motor, skills/ros2-control]
+
+- id: does-not-drive-straight
+  group: motors
+  symptom: The robot drives a curve when it should go straight
+  also: [drifts to one side, veers, pulls left, pulls right]
+  causes:
+    - {cause: "The two wheels differ in size, pressure or load", check: "Push it straight by hand and compare the counts of both wheels", fix: "Measure each wheel by driving 3 m and enter its real size"}
+    - {cause: "No control of speed: both get the same power, not the same speed", check: "Do the counts per second differ while it drives?", fix: "Close the loop with the encoders"}
+    - {cause: "A caster drags or has hair in it", check: "Turn it by hand", fix: "Clean it or change it"}
+  pages: [wiki/concepts/wheels-and-odometry, wiki/components/mechanical/wheel-caster, wiki/concepts/pid-control]
+
+- id: tips-over
+  group: motors
+  symptom: The robot tips over when it brakes, turns or reaches out
+  also: [falls over, unstable, tilt]
+  danger: Two people hold it, or a rope catches it, until this is mended
+  causes:
+    - {cause: "Its mass is too high for its width in the worst pose: lift up, arm out, load in the hand", check: "Run tipping.py for this pose, in each direction", fix: "Battery low and in the middle, wider wheels, a limit for the lift while driving"}
+    - {cause: "It brakes too hard", check: "Compare the braking with the limit from the calculator", fix: "A lower limit for the acceleration. Test the emergency stop apart: it does not ask the software"}
+  pages: [wiki/concepts/tipping-and-braking, wiki/guides/choose-a-base-and-its-motors]
+
+# ---- arms, hands and servos ----
+
+- id: servo-not-found
+  group: arms
+  symptom: No servo answers, or some are missing
+  also: [feetech, dynamixel, servo id, scan finds nothing, sts3215, motor not found]
+  causes:
+    - {cause: "The servo supply is off; USB alone feeds only the adapter", check: "Does a servo's light blink when you switch on?", fix: "Switch on the 12 V or 7.4 V supply"}
+    - {cause: "All new servos have the same number", check: "Connect one alone", fix: "Give each its own number, one by one"}
+    - {cause: "The jumpers of the adapter are wrong, or the speed differs", check: "Waveshare's adapter wants its jumpers on B", fix: "Set the jumpers, then the same speed for all"}
+    - {cause: "A USB hub lies between", check: "Plug the adapter into the computer itself", fix: "Leave out the hub"}
+  pages: [wiki/components/motor-drivers/servo-adapter, wiki/components/motors/feetech-sts3215]
+
+- id: arm-shakes
+  group: arms
+  symptom: The arm shakes or trembles
+  also: [jitter, vibrates, wobbles, oscillation, trembling]
+  causes:
+    - {cause: "The supply sags when several joints work", check: "Measure the servo voltage while it shakes; six blocked STS3215 ask for 16 A", fix: "A supply for each arm, and thicker wires"}
+    - {cause: "The control asks too seldom or too irregularly", check: "Time a thousand rounds of the bus and look at the slowest one", fix: "Read all servos in one message, set the latency of an FTDI adapter to 1 ms"}
+    - {cause: "Gains too high, or play in the gears", check: "Hold the hand of the arm, power off: how far does it move?", fix: "Lower P, tighten the screws, or accept it: cheap gears have play"}
+  pages: [wiki/components/motors/feetech-sts3215, wiki/concepts/how-fast-a-bus-is, skills/ros2-control]
+
+- id: arm-sags
+  group: arms
+  symptom: The arm sinks, or does not reach the height it should
+  also: [droops, falls, weak, cannot lift, too heavy]
+  causes:
+    - {cause: "The load or the reach is too much for the shoulder", check: "Run arm_joint.py with the arm stretched out", fix: "A lighter hand, a shorter reach, a spring, or a larger motor"}
+    - {cause: "The servo runs at the wrong voltage: 7.4 V in place of 12 V", check: "Read the label and measure", fix: "The supply that the label asks for; the other way round destroys it"}
+    - {cause: "The control has no push against gravity", check: "Is the error always downwards?", fix: "Add gravity compensation or a little I"}
+  pages: [wiki/concepts/size-an-arm-joint, wiki/components/motors/feetech-sts3215, wiki/concepts/pid-control]
+
+- id: arm-falls-at-power-off
+  group: arms
+  symptom: The arm falls when the power goes off
+  also: [drops, collapses, no brake, emergency stop, arm drops]
+  danger: Hold the arm, or put it on its rest, before you switch off
+  causes:
+    - {cause: "Most servos and joint motors have no brake", check: "Power off, held by hand: does it turn easily?", fix: "A rest position before every stop, a spring, or a brake at the shoulder"}
+    - {cause: "The emergency stop cuts arm and all at once", check: "Ask what the arm holds and over whom", fix: "Plan it: what moves after the stop?"}
+  pages: [wiki/components/motors/robotis-dynamixel-x, wiki/components/motors/damiao-dm-j, wiki/guides/size-the-power-and-the-emergency-stop]
+
+- id: joints-off-after-restart
+  group: arms
+  symptom: All joint angles are wrong after a restart
+  also: [offset, calibration lost, wrong zero, lerobot, homing]
+  danger: Do not start a policy or a saved motion with wrong angles
+  causes:
+    - {cause: "Another name for the robot, so another calibration file is read", check: "Compare `--robot.id` with the one used at the calibration", fix: "The same id at calibration, recording, training and running"}
+    - {cause: "The servo was turned by more than its sensor sees, or its horn was put on again", check: "Bring the arm into the middle pose and read the numbers", fix: "Calibrate again"}
+  pages: [skills/learn-robot-learning]
+
+- id: misses-the-object
+  group: arms
+  symptom: The hand always lands a few centimetres beside the thing
+  also: [grasp offset, hand-eye calibration, misses, wrong position]
+  causes:
+    - {cause: "The error is always the same: the camera's place or the size of the printed tag is wrong", check: "Touch a known point five times and note the miss", fix: "Measure the tag where black meets white, then calibrate hand and eye again"}
+    - {cause: "The picture's frame is mixed up with the camera's body", check: "Is the point turned by 90° in RViz?", fix: "Use the optical frame"}
+    - {cause: "The thing moves, or the picture is old", check: "Does the miss grow with the speed?", fix: "Slow down near the thing, and measure the delay"}
+  pages: [skills/manip-grasping, skills/perception-camera, wiki/concepts/delay-from-policy-to-motor]
+
+- id: gripper-fails-when-closing
+  group: arms
+  symptom: The gripper reports an error each time it closes on something
+  also: [grasp aborted, stall, gripper action aborts, does not hold]
+  causes:
+    - {cause: "The controller takes the stop at the thing for a failure", check: "Does it succeed when it closes on nothing?", fix: "`allow_stalling: true`, and judge the grasp by the position"}
+    - {cause: "The tolerance is too wide or too narrow for the travel", check: "Compare `goal_tolerance` with the travel in metres; 0.01 is a lot", fix: "A few percent of the travel"}
+    - {cause: "The hardware gives no speed to the controller", check: "Look for \"Expected 1 velocity state interface\"", fix: "Give out the speed from the difference of positions"}
+  pages: [skills/manip-grasping]
+
+- id: planning-fails
+  group: arms
+  symptom: MoveIt finds no plan, or every plan fails
+  also: [moveit, no motion plan found, start state in collision, unable to plan, planning failed]
+  causes:
+    - {cause: "No limit for the acceleration is set", check: "Read the first error: \"No acceleration limit was defined\"", fix: "Set one for each joint in joint_limits.yaml"}
+    - {cause: "The arm touches itself or a thing in the scene, by the model", check: "Look at the red parts in RViz", fix: "Mend the list of allowed contacts, or move the thing"}
+    - {cause: "The goal is out of reach, or asks a turn of the hand that an arm of five joints cannot make", check: "Run inverse_kinematics.py, or ask for the place alone", fix: "Another goal, or a goal without the full direction"}
+  pages: [skills/manip-moveit2, wiki/concepts/forward-and-inverse-kinematics, wiki/guides/choose-an-arm-motion-planner]
+
+- id: arm-plans-but-does-not-move
+  group: arms
+  symptom: MoveIt plans, but the arm does not move
+  also: [execute fails, controller, unable to identify any set of controllers, trajectory rejected]
+  causes:
+    - {cause: "The names of the controllers or joints differ between two files", check: "Compare moveit_controllers.yaml with ros2_controllers.yaml", fix: "The same names in both"}
+    - {cause: "The controller is not active", check: "`ros2 control list_controllers`", fix: "Start it, and read the first error of the controller manager"}
+    - {cause: "The arm has sunk since the plan was made", check: "Look for \"start point deviates\"", fix: "Plan just before you move"}
+  pages: [skills/manip-moveit2, skills/ros2-control]
+
+# ---- cameras, lidar and other sensors ----
+
+- id: camera-not-found
+  group: sensors
+  symptom: The camera is not found or gives no picture
+  also: [no image, black image, v4l2, webcam, realsense not detected, csi camera]
+  causes:
+    - {cause: "Another program has it", check: "Close all others, or restart", fix: "One program opens it, the others listen to the topic"}
+    - {cause: "The wrong number: one camera makes several `/dev/video`", check: "`v4l2-ctl --list-devices`", fix: "The name under /dev/v4l/by-id"}
+    - {cause: "A depth camera on a USB 2 port or cable, or without its udev rules", check: "`lsusb -t` shows the speed", fix: "A USB 3 port and cable, then the maker's rules"}
+    - {cause: "A new Raspberry Pi Camera Module 2 has another sensor since November 2026", check: "Read the name on the board: IMX355?", fix: "Update the system fully"}
+  pages: [skills/perception-camera, wiki/components/sensors/raspberry-pi-camera]
+
+- id: camera-stutters
+  group: sensors
+  symptom: The camera stutters or gives few pictures a second
+  also: [low fps, lag, slow video, dropped frames, frame rate]
+  causes:
+    - {cause: "Raw pictures are too much for USB", check: "Try 640 x 480: does it run?", fix: "Let the camera send MJPEG, or give each camera its own USB controller"}
+    - {cause: "Raw pictures go over Wi-Fi", check: "Look at it on the robot itself: is it smooth there?", fix: "Send the compressed topic"}
+    - {cause: "It is dark, and the camera takes longer for each picture", check: "Put a lamp on it", fix: "More light, or a fixed short exposure"}
+    - {cause: "The computer is busy or too hot", check: "`htop`, or `tegrastats` on a Jetson", fix: "Smaller pictures, a fan, the right power mode"}
+  pages: [skills/perception-camera, skills/learn-edge-deployment, wiki/components/computers/nvidia-jetson-orin]
+
+- id: picture-is-late
+  group: sensors
+  symptom: The picture or detection is seconds behind
+  also: [latency, delay, lagging, old images, queue]
+  causes:
+    - {cause: "Old pictures wait in a queue before a slow program", check: "`ros2 topic delay` on the picture and on the result", fix: "Keep only the newest: best effort, depth 1"}
+    - {cause: "The model is too slow for this computer", check: "Time it alone, then with everything running", fix: "A smaller model, or run it on another computer"}
+  pages: [skills/perception-camera, skills/learn-edge-deployment, wiki/concepts/delay-from-policy-to-motor]
+
+- id: depth-has-holes
+  group: sensors
+  symptom: The depth picture has holes or wrong distances
+  also: [depth camera, noisy depth, missing depth, glass, point cloud holes]
+  causes:
+    - {cause: "Blank walls, dark cloth, glass or shiny things give the camera nothing to match", check: "Hold a newspaper there: does the hole close?", fix: "Another angle, or a second sensor"}
+    - {cause: "Sunlight drowns the camera's dots", check: "Close the curtain", fix: "Shade, or a camera made for outdoors"}
+    - {cause: "The numbers are in millimetres and are read as metres", check: "Is everything wrong by the same factor?", fix: "Divide by 1000"}
+  pages: [wiki/components/sensors/realsense-d400, skills/perception-camera, wiki/concepts/what-a-camera-sees]
+
+- id: lidar-no-scan
+  group: sensors
+  symptom: The lidar turns, but RViz shows no scan
+  also: [laser scan missing, rplidar, no points, scan topic empty]
+  causes:
+    - {cause: "RViz asks for a safer delivery than the driver gives", check: "`ros2 topic hz /scan` runs while RViz is empty", fix: "Set Reliability to Best Effort in RViz"}
+    - {cause: "The frame of the lidar is not in the robot model", check: "RViz says \"No transform from [laser]\"", fix: "One name in both: the driver's frame and the link"}
+    - {cause: "The driver from apt is too old for an RPLIDAR C1, S2, S3 or T1", check: "Does the driver stop at its start?", fix: "Build Slamtec's branch ros2"}
+  pages: [skills/perception-lidar, skills/ros2-core]
+
+- id: heading-drifts
+  group: sensors
+  symptom: The robot thinks that it turns while it stands still
+  also: [imu drift, gyro drift, yaw drift, creeps at rest]
+  causes:
+    - {cause: "The gyro still warms up or was not zeroed", check: "Let it lie still for some minutes and watch", fix: "Zero it at each start, standing still"}
+    - {cause: "The filter takes the pull of the earth for a movement", check: "Leave the acceleration out: is it quiet now?", fix: "Use only the turning rate of the IMU until its axes are tested"}
+    - {cause: "Two sources of the heading disagree", check: "Switch one off", fix: "One gives the angle, the other only its change"}
+  pages: [skills/perception-slam, wiki/components/sensors/imu, wiki/concepts/kalman-filter]
+
+# ---- ROS 2 ----
+
+- id: topic-is-empty
+  group: ros2
+  symptom: The topic is there, but nothing arrives
+  also: [ros2 topic echo shows nothing, subscriber gets no data, empty topic, incompatible qos]
+  causes:
+    - {cause: "Sender and receiver ask for different quality of delivery", check: "`ros2 topic info -v /name`: compare Reliability and Durability", fix: "The receiver on best effort, or both the same"}
+    - {cause: "The names differ by a slash or a namespace", check: "`ros2 node info` on both nodes", fix: "The same full name, by a remap"}
+    - {cause: "Nobody sends: the node waits for its start, or for somebody who listens", check: "`ros2 topic hz`, and `ros2 lifecycle get` for the node", fix: "Activate the node"}
+    - {cause: "In Docker the list works but no data comes", check: "Does it run with `--ipc host`?", fix: "Add `ipc: host`, or send by UDP only"}
+  pages: [skills/ros2-core, skills/perception-lidar, skills/ops-docker-ci]
+
+- id: computers-do-not-see-each-other
+  group: ros2
+  symptom: My laptop does not see the robot's topics
+  also: [ros2 topic list empty, discovery, wifi, two machines, domain id, vpn]
+  causes:
+    - {cause: "Different domain number or middleware", check: "`printenv | grep -E 'ROS|RMW'` on both", fix: "The same ROS_DOMAIN_ID and RMW_IMPLEMENTATION"}
+    - {cause: "The command line remembers an old state", check: "`ros2 daemon stop`, then ask again", fix: "Do so after each change"}
+    - {cause: "The network does not pass on the search messages: guest Wi-Fi, VPN, firewall", check: "Does `ping` work while topics do not?", fix: "Name the other computer in ROS_STATIC_PEERS, or use Zenoh"}
+    - {cause: "The robot's programs started before the network was up", check: "Restart them now: do they appear?", fix: "Let the service wait for the network"}
+  pages: [skills/ros2-core, skills/ops-fleet, skills/ops-bringup, wiki/guides/choose-a-ros2-middleware]
+
+- id: no-transform
+  group: ros2
+  symptom: RViz says "No transform" or shows the robot in pieces
+  also: [tf, frame does not exist, lookup would require extrapolation, robot model white, transform error]
+  causes:
+    - {cause: "Nobody tells the angles of the wheels or joints", check: "`ros2 topic echo --once /joint_states`", fix: "Start the joint state broadcaster, or its publisher with a window"}
+    - {cause: "The name of a frame differs between driver and model", check: "`ros2 run tf2_tools view_frames` draws the tree", fix: "One name"}
+    - {cause: "The clocks differ: two computers, or simulated and real time mixed", check: "Does the message speak of the future or the past?", fix: "chrony on all computers; `use_sim_time` on all nodes or none"}
+  pages: [skills/ros2-robot-description, skills/ros2-core, skills/ops-bringup]
+
+- id: robot-flickers-in-rviz
+  group: ros2
+  symptom: The robot jumps between two places in RViz
+  also: [flicker, two poses, tf jumps, two parents]
+  causes:
+    - {cause: "Two programs send the same transform, such as the wheels' controller and the filter", check: "`ros2 topic info -v /tf`: who sends?", fix: "One owner for each edge; switch it off in the other"}
+    - {cause: "The IMU's or camera's driver sends its place as well", check: "Look for `publish_tf` among its settings", fix: "Set it to false, or take the frame out of the model"}
+  pages: [skills/perception-slam, skills/arch-robot-architecture, skills/perception-camera]
+
+- id: node-freezes
+  group: ros2
+  symptom: A node freezes after it calls a service
+  also: [deadlock, hangs, callback, stuck, spin]
+  causes:
+    - {cause: "It waits for the answer inside its own callback, so nobody can receive the answer", check: "Look for a waiting call in a callback", fix: "Call without waiting, or a callback group of its own and several threads"}
+    - {cause: "All callbacks are in one group, so they still run one by one", check: "Is a MultiThreadedExecutor there, but no group?", fix: "A group for the slow one"}
+  pages: [skills/ros2-core, skills/arch-robot-architecture]
+
+- id: my-change-does-nothing
+  group: ros2
+  symptom: I changed the code or a setting, and nothing changes
+  also: [parameter ignored, yaml ignored, old version runs, rebuild, symlink-install]
+  causes:
+    - {cause: "The installed copy runs, not your file", check: "Was it built with `--symlink-install`?", fix: "Build again, then `source install/setup.bash`"}
+    - {cause: "The name in the YAML file is not the node's full name", check: "`ros2 param get` shows the value that it really has", fix: "The full name, or `/**/name:`"}
+    - {cause: "An old copy of the program still runs", check: "`ros2 node list` shows it twice", fix: "Stop the old one"}
+  pages: [skills/ros2-core, skills/arch-robot-architecture, skills/manip-moveit2]
+
+- id: controller-does-not-start
+  group: ros2
+  symptom: The controller manager waits for ever, or a controller does not start
+  also: [ros2_control, spawner, waiting for controller_manager, plugin not found]
+  causes:
+    - {cause: "The control node died before", check: "Read its log from the top and mend the first error", fix: "Mostly the robot model, or a joint that is not in it"}
+    - {cause: "The plugin's name differs in one of three places", check: "Compare the XML, the URDF and the build file", fix: "The same name, build again, source again"}
+    - {cause: "The settings went only to the control node", check: "Does the spawner have `--param-file`?", fix: "Give them to the spawner"}
+  pages: [skills/ros2-control]
+
+- id: base-ignores-commands
+  group: ros2
+  symptom: The base ignores /cmd_vel
+  also: [does not move, teleop does nothing, twist, twiststamped, joystick]
+  causes:
+    - {cause: "It wants TwistStamped and gets Twist, or the other way round", check: "`ros2 topic info -v /cmd_vel` shows two types", fix: "`-p stamped:=true` for the keyboard program, or a node between"}
+    - {cause: "The controller listens on another name", check: "`ros2 topic list | grep cmd_vel`", fix: "Remap it"}
+    - {cause: "The emergency stop, a lock or the collision guard holds it", check: "Is the button out? Does the collision monitor lack a sensor?", fix: "Release it, or give the guard its sensor back"}
+  pages: [skills/ros2-control, skills/nav-nav2, skills/arch-safety]
+
+- id: works-by-hand-not-at-boot
+  group: ros2
+  symptom: It works in my terminal but not as a service at start-up
+  also: [systemd, autostart, boot, ros2 command not found]
+  causes:
+    - {cause: "The service does not read your .bashrc", check: "`journalctl -u` says \"command not found\"", fix: "Source the ROS files in the start line of the service"}
+    - {cause: "Network or USB are not ready yet", check: "Start it by hand after the boot: does it run?", fix: "Let it wait for the network, and use lasting device names"}
+    - {cause: "A node died but the service still counts as running", check: "Is each node in `ros2 node list`?", fix: "`respawn=True`, or end all when one ends"}
+  pages: [skills/ops-bringup]
+
+# ---- maps and driving ----
+
+- id: drifts-on-the-map
+  group: driving
+  symptom: The robot drifts away from its place on the map
+  also: [localization lost, odometry drift, wrong position, amcl, lost]
+  causes:
+    - {cause: "The wheels tell wrong distances", check: "Drive 3 m and turn ten times on the spot, then compare with the tape", fix: "Correct the wheel's size, then the width between the wheels"}
+    - {cause: "The wheels slip, or it turns on four fixed wheels", check: "Does the error come with turning?", fix: "Add a gyro for the heading"}
+    - {cause: "The lidar's place or angle in the model is wrong", check: "Do walls bend or double while it turns?", fix: "Measure the mount, mend the joint"}
+    - {cause: "The first place on the map was wrong", check: "Set it again by hand in RViz", fix: "Give a start pose"}
+  pages: [wiki/concepts/wheels-and-odometry, skills/perception-slam, skills/ros2-control, skills/nav-nav2]
+
+- id: walls-double
+  group: driving
+  symptom: The map has double or bent walls
+  also: [slam, bad map, distorted map, ghost walls]
+  causes:
+    - {cause: "Bad distances from the wheels", check: "Drive a square and see where it thinks it ended", fix: "Calibrate the wheels"}
+    - {cause: "The lidar is turned or tilted against the model", check: "Turn on the spot: does the scan smear?", fix: "Mend the angle, and use the robot's own clock for the stamps"}
+    - {cause: "It was driven too fast", check: "Make the map again at walking pace", fix: "Slow turns, and end where you began"}
+  pages: [skills/perception-slam, skills/perception-lidar]
+
+- id: navigation-does-not-start
+  group: driving
+  symptom: Nav2 does not start, or stops after a minute
+  also: [failed to bring up, timed out waiting for transform, lifecycle, nav2 aborts]
+  causes:
+    - {cause: "Nobody has said where the robot is", check: "Is there a frame from map to odom?", fix: "Set the first pose in RViz within a minute, or `set_initial_pose: true`"}
+    - {cause: "The map is not loaded", check: "`ros2 lifecycle get /map_server`", fix: "The full path to the map file"}
+    - {cause: "A part of the settings file was cut away", check: "Read the first error; often it is the docking server", fix: "Keep the section, or take the node out"}
+  pages: [skills/nav-nav2]
+
+- id: sees-obstacles-that-are-not-there
+  group: driving
+  symptom: The robot sees obstacles that are not there
+  also: [ghost obstacles, costmap, does not clear, stuck, phantom]
+  causes:
+    - {cause: "Old obstacles are never taken away", check: "Clear the costmap: is it free now?", fix: "`clearing: true`, and a ray that reaches further than the marks"}
+    - {cause: "The lidar sees the robot itself", check: "Do the points move along with the robot?", fix: "Cut these angles out of the scan"}
+    - {cause: "The camera sees the floor as a wall", check: "Does it come with bumps or a tilted camera?", fix: "Set the lowest height, and mend the camera's angle"}
+  pages: [skills/nav-nav2, skills/perception-lidar]
+
+- id: drives-into-things
+  group: driving
+  symptom: The robot brushes corners or drives into things
+  also: [collision, hits walls, cuts corners, does not see table]
+  danger: No lidar or camera in this wiki's lists is a safety device. Keep people away while you test
+  causes:
+    - {cause: "The thing is above or below the lidar's plane, such as a table top", check: "Kneel down and look along the lidar", fix: "A depth camera for what lies outside the plane"}
+    - {cause: "The shape of the robot in the settings is too small", check: "Show the footprint in RViz and compare, arms too", fix: "The real shape, and a wider soft border"}
+    - {cause: "Glass or black things do not reflect", check: "Look at the scan in front of it", fix: "Mark them on the map as closed"}
+  pages: [skills/nav-nav2, wiki/guides/choose-a-lidar-and-a-depth-camera, wiki/components/sensors/2d-lidar]
+
+- id: wobbles-on-its-path
+  group: driving
+  symptom: The robot swings left and right on its way, or creeps at the goal
+  also: [oscillates, zigzag, wobble, spins at goal, controller]
+  causes:
+    - {cause: "It looks too short a way ahead for its speed", check: "Half the speed: is it quiet?", fix: "A longer look-ahead that grows with the speed"}
+    - {cause: "The goal asks for an angle finer than the robot can hold", check: "Does it turn to and fro only at the end?", fix: "A wider `yaw_goal_tolerance`"}
+    - {cause: "The computer does not keep up", check: "Look for warnings about the missed rate", fix: "For MPPI a smaller `batch_size` first"}
+  pages: [skills/nav-planning]
+
+# ---- learned policies ----
+
+- id: policy-does-nonsense
+  group: learning
+  symptom: The trained policy moves strangely or does nonsense
+  also: [lerobot, act, smolvla, vla, strange motion, policy fails, imitation learning]
+  danger: First run slowly, with a hand at the switch and nobody in reach
+  causes:
+    - {cause: "The cameras have other names, another order or another place than at the recording", check: "Put a recorded picture beside a live one", fix: "The same settings as at the recording; put the camera back"}
+    - {cause: "The joints are calibrated differently", check: "Play a recorded episode back: does the arm do the same?", fix: "The same `--robot.id` as at the recording"}
+    - {cause: "Light, table or thing differ from what it has seen", check: "Rebuild the scene of the recording", fix: "Record more, with more variety, where it fails"}
+  pages: [skills/learn-robot-learning, wiki/guides/choose-a-robot-learning-policy]
+
+- id: good-loss-bad-robot
+  group: learning
+  symptom: The training looks good, but the robot fails
+  also: [low loss, overfitting, success rate, does not generalize]
+  causes:
+    - {cause: "It has learned the way by heart", check: "Move the thing by a hand's width", fix: "Demonstrations from more places, and mistakes that are put right"}
+    - {cause: "The loss does not measure success", check: "Try several saved states on the robot, each many times", fix: "Choose by success on the robot"}
+  pages: [skills/learn-robot-learning]
+
+- id: policy-pauses
+  group: learning
+  symptom: The arm stops for a moment again and again while the policy runs
+  also: [jerky, pauses between chunks, slow inference, stutter]
+  causes:
+    - {cause: "The arm waits for the next answer of a slow model", check: "Time one answer and compare it with the length of a chunk", fix: "Compute ahead while it moves (`--inference.type=rtc`), or a computer with a faster card"}
+    - {cause: "The computer throttles in the heat", check: "Is it well for the first minutes only?", fix: "A fan, or a lower but steady clock"}
+  pages: [skills/learn-robot-learning, skills/learn-edge-deployment, wiki/concepts/delay-from-policy-to-motor]
+
+- id: works-in-simulation-only
+  group: learning
+  symptom: It works in simulation but not on the robot
+  also: [sim to real, sim2real, reality gap, falls over, walking policy]
+  danger: Hang a walking robot on a rope for its first steps
+  causes:
+    - {cause: "Order or sign of the joints, or the order of the quaternion, differ", check: "Move each joint alone by name and compare", fix: "Map them by name. MuJoCo writes w first, ROS writes w last"}
+    - {cause: "The real motors are slower and weaker, and the answers come later", check: "Give both the same step and lay the curves over each other", fix: "Model delay, motor curve and voltage, then train again"}
+    - {cause: "Floor and masses differ", check: "Weigh the robot; tilt a plate until it slides", fix: "Set the values, and train with a range around them"}
+  pages: [skills/sim-to-real, wiki/concepts/frames-units-and-rotations, wiki/papers/sim-to-real]
+
+- id: out-of-memory
+  group: learning
+  symptom: Training or the model stops with "out of memory"
+  also: [cuda out of memory, oom, killed, gpu memory, vram]
+  causes:
+    - {cause: "The batch or the number of simulated robots is too large", check: "Halve it", fix: "Go down until it runs"}
+    - {cause: "The model is too large for the card", check: "Compare with the memory on the model's page", fix: "A smaller model, or a rented card"}
+    - {cause: "On a Jetson everything shares one memory", check: "`tegrastats` with all programs running", fix: "FP16, a smaller model, fewer programs"}
+  pages: [wiki/guides/train-a-robot-to-walk-or-balance, wiki/guides/choose-a-robot-learning-policy, skills/learn-edge-deployment]
+
+# ---- simulation and robot models ----
+
+- id: simulation-explodes
+  group: simulation
+  symptom: The robot explodes, shakes or flies away in simulation
+  also: [unstable, jitters, blows up, nan, flies off, mujoco, gazebo]
+  causes:
+    - {cause: "Two parts overlap at the start", check: "Show the collision shapes; lift the robot a little", fix: "Simpler shapes, start just above the ground, no contact between neighbours"}
+    - {cause: "Mass or inertia in the wrong unit, or impossible", check: "Compare the total mass with the scale; look for inertias of 0 or 1", fix: "Take them from the CAD, in kg and kg·m²"}
+    - {cause: "Gains or end stops are too hard for the time step", check: "Halve the time step: is it quiet?", fix: "Lower gains, softer stops, or keep the smaller step"}
+  pages: [skills/ros2-robot-description, skills/sim-mujoco, skills/sim-gazebo, wiki/guides/get-from-cad-to-a-robot-model]
+
+- id: falls-through-the-floor
+  group: simulation
+  symptom: The robot falls through the floor in simulation
+  also: [no collision, sinks, spawn, gazebo, ground plane]
+  causes:
+    - {cause: "The parts have only a look and no collision shape", check: "Show the collision shapes in the viewer", fix: "Add a box, cylinder or sphere to each part that touches"}
+    - {cause: "In Gazebo one plugin in the world file replaced the usual ones", check: "Does the world name a plugin, but not Physics?", fix: "List Physics, UserCommands and SceneBroadcaster as well"}
+    - {cause: "The mesh is 1000 times too small", check: "Look at its size in the viewer", fix: "`scale=\"0.001 0.001 0.001\"` for millimetres, none for metres"}
+  pages: [skills/sim-gazebo, skills/sim-mujoco, skills/ros2-robot-description]
+
+- id: meshes-missing
+  group: simulation
+  symptom: The robot is invisible, huge or tiny in the viewer
+  also: [mesh not found, no visual, wrong scale, package path, stl, rviz]
+  causes:
+    - {cause: "The path to the meshes does not fit", check: "Read the first error: which path does it look for?", fix: "Install the folder of meshes and source again; in Gazebo set GZ_SIM_RESOURCE_PATH"}
+    - {cause: "Millimetres are read as metres", check: "Zoom far out: is it 1000 times too large?", fix: "Set the scale, or export in metres"}
+  pages: [skills/ros2-robot-description, skills/sim-mujoco]
+
+- id: simulated-robot-does-not-move
+  group: simulation
+  symptom: The simulated robot does not move
+  also: [gazebo paused, clock, use_sim_time, controllers, stands still]
+  causes:
+    - {cause: "The simulation is paused", check: "Does the time count? `ros2 topic echo --once /clock`", fix: "Press play, or start with `-r`"}
+    - {cause: "The clock does not reach ROS", check: "Is /clock empty while Gazebo runs?", fix: "Bridge /clock, and `use_sim_time` on all nodes"}
+    - {cause: "The controllers did not start", check: "`ros2 control list_controllers`", fix: "Read the first error above it"}
+  pages: [skills/sim-gazebo, skills/ros2-control]
+
+- id: slides-while-parked
+  group: simulation
+  symptom: The parked robot creeps, or slips on the simulated floor
+  also: [friction, slides, slip, mujoco, wheels slip]
+  causes:
+    - {cause: "MuJoCo's soft friction creeps", check: "Does it creep evenly, without wheels turning?", fix: "`noslip_iterations = 20`"}
+    - {cause: "The wheel is a mesh or a cylinder and scrubs", check: "Try a sphere for a caster", fix: "Keep the simple shape"}
+    - {cause: "In Gazebo the speed jumps at once", check: "Lower the acceleration: does it grip?", fix: "A limit for the acceleration in the controller"}
+  pages: [skills/sim-mujoco, skills/sim-gazebo]
+
+- id: simulation-is-slow
+  group: simulation
+  symptom: The simulation runs much slower than real time
+  also: [real time factor, rtf, low fps, lag]
+  causes:
+    - {cause: "Contacts are computed on full CAD meshes", check: "Count the triangles of the collision shapes", fix: "Boxes, cylinders and spheres in their place"}
+    - {cause: "Too many lidar rays or cameras", check: "Switch the sensors off", fix: "Fewer rays, smaller pictures, lower rate"}
+    - {cause: "The picture is drawn by the processor", check: "Is the graphics card idle?", fix: "Run without a window, or mend the graphics driver"}
+  pages: [skills/sim-gazebo, skills/sim-mujoco]
+
+# ---- printed parts and circuit boards ----
+
+- id: printed-part-breaks
+  group: parts
+  symptom: A printed part breaks, bends or gets soft
+  also: [3d print breaks, cracks, layer, pla, warps, screw hole]
+  causes:
+    - {cause: "The pull goes across the layers", check: "Look at the break: is it flat and smooth along a layer?", fix: "Turn the part on the bed, so that the layers run along the force"}
+    - {cause: "PLA in the heat of a motor or of a car in the sun", check: "Did it bend slowly and not snap?", fix: "PETG or ASA there"}
+    - {cause: "Thread locker has made ABS or polycarbonate crack", check: "Are there fine cracks round the screws?", fix: "Lock nuts or spring washers in plastic"}
+  pages: [skills/cad-design-for-printing, wiki/lab-tools/3d-printing/fdm-printer, wiki/components/mechanical/frame-fastener]
+
+- id: screws-come-loose
+  group: parts
+  symptom: Screws come loose, and the robot rattles
+  also: [vibration, loose bolts, rattle, play]
+  causes:
+    - {cause: "Motors shake every screw", check: "Power off, then go over all of them after the first hour of driving", fix: "Thread locker for metal in metal, lock nuts for plastic"}
+  pages: [wiki/components/mechanical/frame-fastener]
+
+- id: own-board-dead
+  group: parts
+  symptom: My own circuit board does not work
+  also: [pcb, first power-up, prototype, bring-up, kicad]
+  danger: First power from a bench supply with a low current limit, never from the battery
+  causes:
+    - {cause: "A short or a part the wrong way round", check: "Without power: measure each supply rail against ground, and look at pin 1 of each chip", fix: "Take the part off and turn it"}
+    - {cause: "A chip gets no power", check: "Measure the supply at the pins of each chip, not at the plug", fix: "Bridge it with a wire, and mend the drawing"}
+    - {cause: "The drawing of the footprint is not the one of the chip", check: "Lay the chip on a 1:1 print; compare the datasheet's last page", fix: "The right footprint in the next version"}
+  pages: [skills/pcb-freeze-gate, skills/pcb-kicad-checks, skills/pcb-esp32-board]
+
+- id: wifi-weak-in-the-case
+  group: parts
+  symptom: Wi-Fi is good on the desk and bad in the robot
+  also: [antenna, range, connection drops, weak signal, bluetooth]
+  causes:
+    - {cause: "Metal, carbon fibre, the battery or a cable lies near the antenna", check: "Take the board out of the case: is it good again?", fix: "15 mm of free space round the antenna, or an antenna outside"}
+    - {cause: "The regulator cannot give the peak of the radio", check: "Does the board restart when Wi-Fi begins?", fix: "A stronger regulator, and 22 µF at the module"}
+  pages: [skills/pcb-esp32-board, wiki/components/communication/radio-module, wiki/components/mechanical/frame-fastener]

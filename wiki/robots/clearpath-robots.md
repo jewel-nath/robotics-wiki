@@ -13,7 +13,10 @@ year:
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/clearpathrobotics/clearpath_common", docs: "https://docs.clearpathrobotics.com/docs/ros/", cad: , paper: , site: "https://clearpathrobotics.com/", shop: "https://www.generationrobots.com/en/404267-husky-a300-ugv-mobile-base-1809.html"}
 specs: {dof: 4, payload_kg: 100, reach_mm: , mass_kg: 80, size_mm: "990 x 698 x 381", speed_mps: 2.0, runtime_h: 4}
-stack: {actuators: "four brushless motors, skid steer (Husky A300)", mcu: , compute: "Intel Core i3-13100TE (standard) or i7-13700TE (performance) PC, GPU optional", sensors: ["wheel odometry", "motor current and battery monitoring", "e-stop status"], sim_models: ["URDF/xacro for A200, A300, J100, Dingo-D and -O, R100, W200 (clearpath_common)", "Gazebo (clearpath_simulator)"], ros2: official}
+stack: {actuators: "four brushless motors, skid steer (Husky A300)", mcu: , compute: "Intel Core i3-13100TE (standard) or i7-13700TE (performance) PC, GPU optional", sensors: ["wheel odometry", "motor current and battery monitoring", "e-stop status"], ros2: official}
+models:
+  - {format: [urdf], shows: "A200, A300, J100, Dingo-D and -O, R100, W200", url: "https://github.com/clearpathrobotics/clearpath_common/tree/jazzy/clearpath_platform_description/urdf", license: BSD-3-Clause}
+  - {format: [sim], shows: Gazebo, url: "https://github.com/clearpathrobotics/clearpath_simulator/tree/jazzy/clearpath_gz", license: BSD-3-Clause}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-09, stars: 64, active: true}

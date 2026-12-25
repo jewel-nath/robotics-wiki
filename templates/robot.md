@@ -13,7 +13,8 @@ year:
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: , site: , shop: }
 specs: {arms: , dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: , mcu: , compute: , sensors: [], sim_models: [], ros2: }
+stack: {actuators: , mcu: , compute: , sensors: [], ros2: }
+models: []       # for a simulator: [{format: [urdf, mjcf, sdf, usd, sim], shows: , url: , license: }], and loads_as: [] for names of robot_descriptions
 cost: {type: , usd: , as_of: , source: }   # type: bom | kit | retail
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }

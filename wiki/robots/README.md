@@ -7,6 +7,8 @@ and each type starts with the cheapest. A robot can have two types; the main one
 **Build** says how hard it is to build, by our own judgement: 1 is a kit for hand tools, 3 takes soldering, custom boards or much setting up,
 5 means developing missing parts yourself. A dash means that nobody can build it from what is published and sold.
 
+**Simulate one:** [Robot models](models/README.md) has the URDF, MJCF, SDF and USD files of a hundred robots with their licences.
+
 <!-- index:start -->
 ## All robots
 

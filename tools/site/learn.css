@@ -133,3 +133,46 @@ html:not(.js) .try { display: none; } /* the worked example stays */
 @media print { .try, .turn { display: none; } .entry { break-inside: avoid; } }
 @media (forced-colors: active) { .calc, .chips li { border: 1px solid CanvasText; } .answers button { border: 1px solid ButtonText; } }
 .top .begin { max-width: 42em; margin-top: 14px; }
+
+/* ---- the robot models: a robot with its files ---- */
+
+.kits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); list-style: none; }
+.kits > li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 20px; align-content: start; padding: 20px 0 22px; border-top: 1px solid var(--line); }
+.kits .shot { width: 92px; aspect-ratio: 1; border-radius: 10px; }
+.kits h3 { font-size: 1.24rem; }
+.kits h3 a { text-decoration: none; }
+.kits h3 a:hover { color: inherit; text-decoration: underline 3px var(--accent); text-underline-offset: 4px; }
+.kits dl { margin-top: 6px; line-height: 1.5; }
+.kits dl div { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); gap: 4px 10px; }
+.kits dl div + div { margin-top: 5px; }
+.kits dt { color: var(--muted); font-size: .95rem; }
+.kits dd { overflow-wrap: anywhere; }
+.kits dd a { color: var(--press); }
+.kits code { font-size: .9rem; }
+.kits > li:target .shot { outline: 3px solid var(--accent); }
+
+/* ---- the faults: a symptom that opens to its causes ---- */
+
+.faults { max-width: 900px; list-style: none; }
+.faults > li { border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.faults summary { padding: 14px 0; font-size: 1.12rem; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.faults summary:hover { color: var(--press); }
+.faults details[open] { padding-bottom: 20px; }
+.faults ol { padding-left: 1.5em; }
+.faults ol li { padding-left: 4px; line-height: 1.5; }
+.faults ol li + li { margin-top: 13px; }
+.faults ol p { margin-top: 3px; }
+.faults ol i { display: inline-block; min-width: 3.4em; color: var(--muted); font-style: normal; font-size: .95rem; }
+.faults .danger { margin: 0 0 14px; padding: 11px 15px; border-left: 4px solid var(--accent); background: var(--tint); line-height: 1.45; }
+.faults .note { margin-top: 14px; }
+.first { max-width: 900px; margin-top: 18px; line-height: 1.5; }
+.first summary { padding: 6px 0; font-weight: 600; cursor: pointer; }
+.first ol { padding: 4px 0 8px 1.5em; }
+.first li + li { margin-top: 6px; }
+
+@media (max-width: 47.5em) {
+  .kits { grid-template-columns: minmax(0, 1fr); }
+  .kits > li { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; }
+  .kits .shot { width: 64px; }
+  .kits dl div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

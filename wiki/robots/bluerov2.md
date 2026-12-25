@@ -13,7 +13,11 @@ year:
 license: {hardware: , software: "AGPL-3.0-only or a custom licence (BlueOS, Cockpit); GPL-3.0 (ArduSub)", docs: }
 links: {repo: "https://github.com/bluerobotics/BlueOS", docs: "https://bluerobotics.com/learn/bluerov2-assembly/", cad: "https://bluerobotics.com/store/rov/bluerov2/", paper: , site: "https://bluerobotics.com/store/rov/bluerov2/", shop: "https://bluerobotics.com/store/rov/bluerov2/"}
 specs: {arms: , dof: 5, payload_kg: 1.2, reach_mm: , mass_kg: 11.5, size_mm: "457 x 338 x 254", speed_mps: 1.5, runtime_h: 2}
-stack: {actuators: "6 x Blue Robotics T200 thrusters with Basic ESCs (8 in the Heavy version)", mcu: , compute: [raspberry-pi, "Raspberry Pi 4 (2 GB) under a Blue Robotics Navigator board"], sensors: ["IMU and compass on the Navigator", "Bar30 depth and temperature sensor", "leak sensor", "1080p low-light camera on a tilt", "current and voltage sensor"], sim_models: ["Gazebo Harmonic (bluerov2_gz, orca4)"], ros2: community}
+stack: {actuators: "6 x Blue Robotics T200 thrusters with Basic ESCs (8 in the Heavy version)", mcu: , compute: [raspberry-pi, "Raspberry Pi 4 (2 GB) under a Blue Robotics Navigator board"], sensors: ["IMU and compass on the Navigator", "Bar30 depth and temperature sensor", "leak sensor", "1080p low-light camera on a tilt", "current and voltage sensor"], ros2: community}
+models:
+  - {format: [sdf], shows: "BlueROV2 and Heavy, Gazebo Harmonic", url: "https://github.com/clydemcqueen/bluerov2_gz/tree/main/models", license: MIT}
+  - {format: [sdf], shows: "robot with sonar and camera, Gazebo Harmonic", url: "https://github.com/clydemcqueen/orca4/tree/main/orca_description/models/orca4", license: MIT}
+  - {format: [urdf], shows: "BlueROV2 and Heavy, ROS 2", url: "https://github.com/Robotic-Decision-Making-Lab/blue/tree/main/blue_description/description", license: MIT}
 cost: {type: kit, usd: 5200, as_of: 2026-12-25, source: "https://bluerobotics.com/store/rov/bluerov2/"}
 build: {difficulty: 1, hours: 8, print_hours: }
 maturity: {last_commit: 2026-12-21, stars: 482, active: true}

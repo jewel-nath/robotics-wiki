@@ -12,7 +12,15 @@ year:
 license: {hardware: , software: , docs: }
 links: {repo: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4", docs: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/blob/main/allegro_hand_bringup/getting_started_v4.md", cad: , paper: , site: "https://www.allegrohand.com/", shop: "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4"}
 specs: {dof: 16, payload_kg: 5, reach_mm: , mass_kg: 1.08, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "16 geared DC motors (1:369), one per joint", mcu: , compute: "host PC over CAN (for example a PEAK PCAN-USB adapter)", sensors: ["joint potentiometers (16)"], sim_models: ["MJCF (MuJoCo Menagerie, wonik_allegro, Allegro V3)", "URDF (Wonikrobotics-git/allegro_hand_model_v4)", "URDF/Xacro with Gazebo Harmonic plugin (allegro_hand_ros2_v4)", "URDF (RobotLocomotion/models, allegro_hand_description)", "Isaac Gym task (IsaacGymEnvs, AllegroHand)", "USD for Isaac Sim (allegro_hand_ros2_v5, V5 only)"], ros2: official}
+stack: {actuators: "16 geared DC motors (1:369), one per joint", mcu: , compute: "host PC over CAN (for example a PEAK PCAN-USB adapter)", sensors: ["joint potentiometers (16)"], ros2: official}
+models:
+  - {format: [mjcf], shows: V3, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/wonik_allegro", license: BSD-2-Clause}
+  - {format: [urdf], shows: V4, url: "https://github.com/Wonikrobotics-git/allegro_hand_model_v4/tree/main/src/allegro_hand_model/urdf", license: MIT}
+  - {format: [urdf], shows: "V4, with a plugin for Gazebo Harmonic", url: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v4/tree/main/allegro_hand_hardwares/v4/description/urdf", license: BSD}
+  - {format: [urdf], shows: "left and right hand, for Drake", url: "https://github.com/RobotLocomotion/models/tree/master/allegro_hand_description", license: BSD-3-Clause}
+  - {format: [usd], shows: V5, url: "https://github.com/Wonikrobotics-git/allegro_hand_ros2_v5/tree/master-4finger/src/allegro_hand_isaacsim/usd", license: BSD-2-Clause}
+  - {format: [sim], shows: Isaac Gym task, url: "https://github.com/isaac-sim/IsaacGymEnvs/blob/main/isaacgymenvs/cfg/task/AllegroHand.yaml", license: BSD-3-Clause}
+loads_as: [allegro_hand_description, allegro_hand_mj_description]
 cost: {type: retail, usd: 9450, as_of: 2026-12-24, source: "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-10-29, stars: 0, active: true}

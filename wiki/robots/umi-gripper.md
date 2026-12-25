@@ -12,7 +12,9 @@ year: 2024
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/real-stanford/universal_manipulation_interface", docs: "https://docs.google.com/document/d/1TPYwV9sNVPAi0ZlAupDMkXZ4CA1hsZx7YDMSmcEy6EU/edit", cad: "https://cad.onshape.com/documents/a8a98201374f5cc9c6538790", paper: "https://arxiv.org/abs/2402.10329", site: "https://umi-gripper.github.io/"}
 specs: {dof: 1, payload_kg: , reach_mm: , mass_kg: 0.78, size_mm: "310 x 175 x 210", speed_mps: , runtime_h: }
-stack: {actuators: "none; a hand trigger drives both fingers through printed gears and linkages on two MGN9C linear rails", mcu: "none", compute: "offline workstation for SLAM and training; RTX 3090 24 GB tested for training", sensors: ["GoPro Hero 9 with Max Lens Mod 1.0 (155° fisheye)", "GoPro built-in IMU", "two side mirrors for implicit stereo", "printed ArUco tags for gripper width"], sim_models: ["MJCF (MuJoCo Menagerie, umi_gripper)"], ros2: none}
+stack: {actuators: "none; a hand trigger drives both fingers through printed gears and linkages on two MGN9C linear rails", mcu: "none", compute: "offline workstation for SLAM and training; RTX 3090 24 GB tested for training", sensors: ["GoPro Hero 9 with Max Lens Mod 1.0 (155° fisheye)", "GoPro built-in IMU", "two side mirrors for implicit stereo", "printed ArUco tags for gripper width"], ros2: none}
+models:
+  - {format: [mjcf], shows: gripper, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/umi_gripper", license: MIT}
 cost: {type: bom, usd: 371, as_of: 2024-03-06, source: "https://arxiv.org/abs/2402.10329"}
 build: {difficulty: 2, hours: , print_hours: }
 maturity: {last_commit: 2026-05-26, stars: 1645, active: true}

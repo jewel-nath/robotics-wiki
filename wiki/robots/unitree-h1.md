@@ -13,7 +13,14 @@ year: 2023
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/unitreerobotics/unitree_ros2", docs: "https://support.unitree.com/main/en", cad: , paper: , site: "https://www.unitree.com/h1", shop: "https://www.generationrobots.com/en/404154-h1-humanoid-robot.html"}
 specs: {arms: 2, dof: 19, payload_kg: , reach_mm: , mass_kg: 47, size_mm: "1805 x 570 x 220", speed_mps: 1.5, runtime_h: }
-stack: {actuators: "Unitree joint motors and gearing; about 360 N·m at the knee, 220 N·m hip, 59 N·m ankle, 75 N·m arm (maker's claims)", mcu: , compute: [nvidia-jetson-orin, "Intel Core i5 for motion control and Intel Core i7 for user development; Core i7 or NVIDIA Jetson Orin NX as options"], sensors: ["3D lidar", "depth camera"], sim_models: ["URDF and MJCF (unitree_ros h1_description, h1_2_description, with or without hands)", "MJCF (MuJoCo Menagerie unitree_h1)", "URDF and MJCF (unitree_rl_gym: h1, h1_2)"], ros2: official}
+stack: {actuators: "Unitree joint motors and gearing; about 360 N·m at the knee, 220 N·m hip, 59 N·m ankle, 75 N·m arm (maker's claims)", mcu: , compute: [nvidia-jetson-orin, "Intel Core i5 for motion control and Intel Core i7 for user development; Core i7 or NVIDIA Jetson Orin NX as options"], sensors: ["3D lidar", "depth camera"], ros2: official}
+models:
+  - {format: [urdf, mjcf], shows: H1, url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/h1_description", license: BSD-3-Clause}
+  - {format: [urdf, mjcf], shows: "H1-2, with or without hands", url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/h1_2_description", license: BSD-3-Clause}
+  - {format: [mjcf], shows: H1, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_h1", license: BSD-3-Clause}
+  - {format: [usd], shows: "H1, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/unitree.py", license: }
+  - {format: [urdf, mjcf], shows: "H1, for training", url: "https://github.com/unitreerobotics/unitree_rl_gym/tree/main/resources/robots/h1", license: BSD-3-Clause}
+loads_as: [h1_description, h1_mj_description, h1_2_description, h1_2_mj_description]
 cost: {type: retail, usd: 90000, as_of: 2024-05-15, source: "https://www.therobotreport.com/unitree-robotics-unveils-g1-humanoid-for-16k/"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-07-02, stars: 899, active: true}

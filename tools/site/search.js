@@ -3,6 +3,8 @@
 
 const SHOWN = 9;
 const CARD = 0.7; // a card in a list, such as a tool of the AI toolbox, counts less than a page of its own
+const FAULT = 2; // a fault counts more when somebody writes that something is wrong
+const TROUBLE = /\b(not|no|cannot|can't|won't|doesn't|wrong|broken|fails?|stuck|never)\b/;
 
 // ---- what fits ----
 
@@ -54,6 +56,8 @@ export function find({ entries, related }, question) {
   const telling = typed.filter((word) => !SMALL.has(word));
   const words = (telling.length ? telling : typed).map(one);
   const joined = words.join("");
+  const trouble = TROUBLE.test(question.toLowerCase());
+  const weight = ({ url, number }) => (trouble && number === "fault" ? FAULT : url.includes("#") ? CARD : 1);
   const each = words.map((word) => {
     const others = related[word] ?? [];
     return entries.map((entry) => points(entry, word) + 0.7 * Math.max(0, ...others.map((other) => points(entry, other))));
@@ -63,7 +67,7 @@ export function find({ entries, related }, question) {
   const found = entries.map(({ page, ends }, at) => ({
     page,
     hits: each.filter((list) => list[at]).length,
-    sum: (page.url.includes("#") ? CARD : 1) * each.reduce((sum, list, word) => sum + weights[word] * list[at], words.length > 1 && ends.includes(joined) ? 30 : 0),
+    sum: weight(page) * each.reduce((sum, list, word) => sum + weights[word] * list[at], words.length > 1 && ends.includes(joined) ? 30 : 0),
   }));
   const most = Math.max(1, ...found.map(({ hits }) => hits));
   return found

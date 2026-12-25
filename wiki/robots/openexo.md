@@ -13,7 +13,8 @@ year: 2024
 license: {hardware: CERN-OHL-P-2.0, software: LGPL-3.0, docs: }
 links: {repo: "https://github.com/naubiomech/OpenExo", docs: "https://wiki.theopenexo.org/", cad: "https://wiki.theopenexo.org/hardware/hip-device/hip-device-files", paper: "https://doi.org/10.1126/scirobotics.adt1591", site: "https://theopenexo.nau.edu/", shop: }
 specs: {arms: , dof: 2, payload_kg: , reach_mm: , mass_kg: 2.9, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "CubeMars AK series motors on CAN (AK60-6, AK70-10, AK80-9), or Maxon motors, direct or through Bowden cables", mcu: [pjrc-teensy-4-1, "Teensy 4.1 for control, Arduino Nano 33 BLE for Bluetooth, on the project's own board"], compute: "none; a PC or iOS app shows data over Bluetooth", sensors: ["force-sensing resistors under heel and toes", "torque sensor (ankle and elbow)", "motor encoders"], sim_models: [], ros2: none}
+stack: {actuators: "CubeMars AK series motors on CAN (AK60-6, AK70-10, AK80-9), or Maxon motors, direct or through Bowden cables", mcu: [pjrc-teensy-4-1, "Teensy 4.1 for control, Arduino Nano 33 BLE for Bluetooth, on the project's own board"], compute: "none; a PC or iOS app shows data over Bluetooth", sensors: ["force-sensing resistors under heel and toes", "torque sensor (ankle and elbow)", "motor encoders"], ros2: none}
+models: []
 cost: {type: bom, usd: 2500, as_of: 2024-10-03, source: "https://doi.org/10.1101/2024.10.02.616295"}
 build: {difficulty: 4, hours: , print_hours: }
 maturity: {last_commit: 2026-12-15, stars: 412, active: true}

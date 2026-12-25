@@ -13,7 +13,8 @@ year:
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: , site: "https://www.auxivo.com/eduexo-pro", shop: "https://www.auxivo.com/eduexo-pro"}
 specs: {arms: , dof: 3, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "one elbow motor, about 5 Nm; a spring with adjustable tension lifts at the shoulder", mcu: "Arduino Nano 33 IoT", compute: , sensors: ["force sensor in the forearm cuff", "angle sensor at the elbow", "IMU on the Arduino", "electromyography (muscle) sensor"], sim_models: [], ros2: }
+stack: {actuators: "one elbow motor, about 5 Nm; a spring with adjustable tension lifts at the shoulder", mcu: "Arduino Nano 33 IoT", compute: , sensors: ["force sensor in the forearm cuff", "angle sensor at the elbow", "IMU on the Arduino", "electromyography (muscle) sensor"], ros2: }
+models: []
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 2, hours: 4, print_hours: }
 maturity: {last_commit: , stars: , active: }

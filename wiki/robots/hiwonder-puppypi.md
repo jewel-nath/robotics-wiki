@@ -13,7 +13,8 @@ year:
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/Hiwonder/PuppyPi-ROS", docs: "https://docs.hiwonder.com/projects/PuppyPi/en/latest/", cad: , paper: , site: "https://www.hiwonder.com/products/puppypi", shop: "https://www.hiwonder.com/products/puppypi"}
 specs: {arms: , dof: 8, payload_kg: , reach_mm: , mass_kg: 0.72, size_mm: "226 x 149 x 190", speed_mps: , runtime_h: }
-stack: {actuators: "8 x Hiwonder HPS-0618SG coreless servos", mcu: "Hiwonder's expansion board on the Raspberry Pi", compute: [raspberry-pi-4-4gb, "Raspberry Pi 4B (4 GB), or Pi 5 (2 to 16 GB)"], sensors: ["wide-angle camera", "lidar as an extra"], sim_models: [], ros2: official}
+stack: {actuators: "8 x Hiwonder HPS-0618SG coreless servos", mcu: "Hiwonder's expansion board on the Raspberry Pi", compute: [raspberry-pi-4-4gb, "Raspberry Pi 4B (4 GB), or Pi 5 (2 to 16 GB)"], sensors: ["wide-angle camera", "lidar as an extra"], ros2: official}
+models: []
 cost: {type: kit, usd: 589.99, as_of: 2026-12-25, source: "https://www.hiwonder.com/products/puppypi"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-14, stars: 25, active: true}

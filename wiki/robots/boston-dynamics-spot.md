@@ -13,7 +13,12 @@ year: 2020
 license: {hardware: , software: MIT AND BSD-3-Clause, docs: }
 links: {repo: "https://github.com/rai-opensource/spot_ros2", docs: "https://dev.bostondynamics.com", cad: , paper: , site: "https://bostondynamics.com/products/spot/"}
 specs: {dof: 12, payload_kg: 20.43, reach_mm: , mass_kg: 33.8, size_mm: "1100 x 500 x 610", speed_mps: 1.6, runtime_h: 1.5}
-stack: {actuators: "12 joint actuators: two in each hip, one in each knee", mcu: , compute: "on-board computer; optional Spot CORE payload computer", sensors: ["5 stereo camera pairs (projected stereo, 360°, 4 m range)", "joint position, velocity and load"], sim_models: ["URDF/Xacro (spot_description, used by spot_ros2)", "MJCF (MuJoCo Menagerie boston_dynamics_spot, with and without arm)", "USD (Isaac Lab Spot velocity task)"], ros2: community}
+stack: {actuators: "12 joint actuators: two in each hip, one in each knee", mcu: , compute: "on-board computer; optional Spot CORE payload computer", sensors: ["5 stereo camera pairs (projected stereo, 360°, 4 m range)", "joint position, velocity and load"], ros2: community}
+models:
+  - {format: [urdf], shows: with and without arm, url: "https://github.com/rai-opensource/spot_description/tree/main/spot_description/urdf", license: BSD-3-Clause}
+  - {format: [mjcf], shows: with and without arm, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot", license: BSD-3-Clause}
+  - {format: [usd], shows: "robot, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/spot.py", license: }
+loads_as: [spot_mj_description]
 cost: {type: retail, usd: 74500, as_of: 2020-06-16, source: "https://spectrum.ieee.org/boston-dynamics-spot-robot-dog-now-available"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-10-14, stars: 297, active: true}

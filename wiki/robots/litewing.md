@@ -13,7 +13,8 @@ year:
 license: {hardware: CC-BY-NC-SA-4.0, software: CC-BY-NC-SA-4.0, docs: }
 links: {repo: "https://github.com/Circuit-Digest/LiteWing", docs: "https://circuitdigest.com/wiki/litewing/", cad: "https://github.com/Circuit-Digest/LiteWing/tree/main/hardware", paper: , site: "https://circuitdigest.com/wiki/litewing/", shop: "https://www.elecrow.com/litewing-esp32-based-programmable-drone.html"}
 specs: {arms: , dof: 4, payload_kg: 0.025, reach_mm: , mass_kg: 0.045, size_mm: "100 x 100", speed_mps: , runtime_h: }
-stack: {actuators: "4 x 720 coreless DC motors with 55 or 65 mm propellers", mcu: [espressif-esp32-s3, "ESP32-S3 at 240 MHz"], compute: "none; a phone or PC steers it over Wi-Fi", sensors: [imu, "MPU6050 IMU", "optional VL53L1X height sensor, MS5611 barometer and PMW3901 optical flow"], sim_models: [], ros2: }
+stack: {actuators: "4 x 720 coreless DC motors with 55 or 65 mm propellers", mcu: [espressif-esp32-s3, "ESP32-S3 at 240 MHz"], compute: "none; a phone or PC steers it over Wi-Fi", sensors: [imu, "MPU6050 IMU", "optional VL53L1X height sensor, MS5611 barometer and PMW3901 optical flow"], ros2: }
+models: []
 cost: {type: retail, usd: 49, as_of: 2026-12-25, source: "https://www.elecrow.com/litewing-esp32-based-programmable-drone.html"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-09-28, stars: 100, active: true}

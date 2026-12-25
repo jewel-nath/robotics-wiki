@@ -13,7 +13,16 @@ year: 2019
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/ANYbotics/anymal_c_simple_description", docs: , cad: , paper: , site: "https://www.anybotics.com/"}
 specs: {dof: 12, payload_kg: 10, reach_mm: , mass_kg: 50, size_mm: , speed_mps: 1, runtime_h: 2}
-stack: {actuators: "12 ANYdrive joint actuators (ANYdrive 3.0 on ANYmal C)", mcu: , compute: "two six-core Intel Core i7 computers; optional NVIDIA Jetson Xavier", sensors: ["lidar", "depth cameras", "cameras", "optional thermal camera"], sim_models: ["URDF (ANYbotics anymal_b, anymal_c and anymal_d simple descriptions)", "MJCF (MuJoCo Menagerie: anybotics_anymal_b, anybotics_anymal_c)", "Isaac Gym (legged_gym: anymal_b, anymal_c)", "USD (Isaac Lab: ANYmal B, C and D)"], ros2: none}
+stack: {actuators: "12 ANYdrive joint actuators (ANYdrive 3.0 on ANYmal C)", mcu: , compute: "two six-core Intel Core i7 computers; optional NVIDIA Jetson Xavier", sensors: ["lidar", "depth cameras", "cameras", "optional thermal camera"], ros2: none}
+models:
+  - {format: [urdf], shows: ANYmal B, url: "https://github.com/ANYbotics/anymal_b_simple_description/tree/master/urdf", license: BSD-3-Clause}
+  - {format: [urdf], shows: ANYmal C, url: "https://github.com/ANYbotics/anymal_c_simple_description/tree/master/urdf", license: BSD-3-Clause}
+  - {format: [urdf], shows: ANYmal D, url: "https://github.com/ANYbotics/anymal_d_simple_description/tree/master/urdf", license: BSD-3-Clause}
+  - {format: [mjcf], shows: ANYmal B, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/anybotics_anymal_b", license: BSD-3-Clause}
+  - {format: [mjcf], shows: ANYmal C, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/anybotics_anymal_c", license: BSD-3-Clause}
+  - {format: [usd], shows: "ANYmal B, C and D, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/anymal.py", license: }
+  - {format: [sim], shows: "Isaac Gym: ANYmal B and C", url: "https://github.com/leggedrobotics/legged_gym/tree/master/resources/robots", license: BSD-3-Clause}
+loads_as: [anymal_b_description, anymal_b_mj_description, anymal_c_description, anymal_c_mj_description, anymal_d_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2023-05-12, stars: 75, active: false}

@@ -13,6 +13,8 @@ steered wheels. Versions are given where they matter; the rest was seen on 4.0.1
 - **A hard end stop flipped a robot.** Use a soft one: `solref_limit` of `[0.05, 1.0]`.
 - **A body with no `<inertial>` takes its mass from its shapes,** a mesh as if it were water. A drawn-only shape there needs
   `mass="0"`.
+- **A URDF robot is screwed to the world.** MuJoCo fuses its first link with the ground, so torso and battery are missing from the mass: Upkie weighed 2.545 kg in
+  place of 5.339 kg (4.2.0, 2026-12-25). For a robot that moves give the first body a `<freejoint/>` in the MJCF; to weigh a URDF set `spec.compiler.fusestatic = False`.
 - **A mocap body has mass too** (409 kg for a 3.2 m table), so add up the robot's own bodies, not the whole model.
 - **Contact friction is the larger of the two shapes'** by default.
 

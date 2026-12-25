@@ -13,7 +13,13 @@ year: 2015
 license: {hardware: , software: BSD-3-Clause AND Apache-2.0 AND CC-BY-NC-SA-4.0, docs: }
 links: {repo: "https://github.com/fetchrobotics/fetch_ros", docs: "https://fetchrobotics.github.io/docs/", cad: , paper: , site: }
 specs: {arms: 1, dof: 11, payload_kg: 6, reach_mm: , mass_kg: 113.3, size_mm: , speed_mps: 1.0, runtime_h: 9}
-stack: {actuators: "back-drivable 7-DoF arm; prismatic torso with 400 mm travel; pan-tilt head; parallel gripper; two-wheel differential drive", mcu: , compute: "Intel i5, 8 GB RAM, 120 GB SSD; last docs target Ubuntu 20.04 and ROS Noetic", sensors: [sick-tim571, "SICK TiM571 base laser, 25 m, 220°", "Primesense Carmine 1.09 RGB-D camera in the head", "6-axis IMU in the base", "IMU in the gripper"], sim_models: ["URDF (fetchrobotics/fetch_ros fetch_description, CC BY-NC-SA 4.0)", "Gazebo Classic (fetchrobotics/fetch_gazebo, ROS 1)", "URDF (robot_descriptions fetch_description, copy from OpenAI roboschool)", "Habitat 2.0 (Fetch is its benchmark robot)"], ros2: none}
+stack: {actuators: "back-drivable 7-DoF arm; prismatic torso with 400 mm travel; pan-tilt head; parallel gripper; two-wheel differential drive", mcu: , compute: "Intel i5, 8 GB RAM, 120 GB SSD; last docs target Ubuntu 20.04 and ROS Noetic", sensors: [sick-tim571, "SICK TiM571 base laser, 25 m, 220°", "Primesense Carmine 1.09 RGB-D camera in the head", "6-axis IMU in the base", "IMU in the gripper"], ros2: none}
+models:
+  - {format: [urdf], shows: "robot, ROS 1", url: "https://github.com/fetchrobotics/fetch_ros/tree/ros1/fetch_description/robots", license: CC-BY-NC-SA-4.0}
+  - {format: [urdf], shows: "robot, a copy", url: "https://github.com/openai/roboschool/tree/master/roboschool/models_robot/fetch_description", license: "MIT, but the original is CC-BY-NC-SA-4.0"}
+  - {format: [sim], shows: "Gazebo Classic, ROS 1", url: "https://github.com/fetchrobotics/fetch_gazebo/tree/gazebo9/fetch_gazebo", license: BSD}
+  - {format: [sim], shows: "Habitat, whose test robot it is", url: "https://github.com/facebookresearch/habitat-lab/blob/main/habitat-lab/habitat/articulated_agents/robots/fetch_robot.py", license: MIT}
+loads_as: [fetch_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2024-06-07, stars: 205, active: false}

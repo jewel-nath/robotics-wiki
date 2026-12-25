@@ -13,7 +13,8 @@ year:
 license: {hardware: CERN-OHL-S-2.0, software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/rosmo-robot/rosmo", docs: "https://rosmo-robot.github.io", cad: "https://github.com/rosmo-robot/rosmo", paper: , site: "https://rosmo-robot.github.io"}
 specs: {dof: 4, payload_kg: , reach_mm: , mass_kg: , size_mm: "100 x 80 (circuit board)", speed_mps: 0.22, runtime_h: }
-stack: {actuators: [dc-gear-motor, "4 x N20 gear motors with encoders, 6 V, 150 rpm (2 in the smaller version)"], mcu: [espressif-esp32-s3, "ESP32-S3 dev board, PlatformIO board esp32-s3-devkitc-1"], compute: "none on the robot; a PC runs ROS 2", sensors: [ldrobot-ld19, "LD19 2D lidar (optional)", "wheel encoders", "battery voltage"], sim_models: [], ros2: community}
+stack: {actuators: [dc-gear-motor, "4 x N20 gear motors with encoders, 6 V, 150 rpm (2 in the smaller version)"], mcu: [espressif-esp32-s3, "ESP32-S3 dev board, PlatformIO board esp32-s3-devkitc-1"], compute: "none on the robot; a PC runs ROS 2", sensors: [ldrobot-ld19, "LD19 2D lidar (optional)", "wheel encoders", "battery voltage"], ros2: community}
+models: []
 cost: {type: bom, usd: 80, as_of: 2026-12-14, source: "https://rosmo-robot.github.io"}
 build: {difficulty: 2, hours: , print_hours: }
 maturity: {last_commit: 2024-06-16, stars: 5, active: false}

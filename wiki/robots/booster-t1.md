@@ -13,7 +13,12 @@ year:
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/BoosterRobotics/booster_gym", docs: "https://docs.booster.tech/docs/product-manual/t1/getting-started/specifications", cad: , paper: "https://arxiv.org/abs/2506.15132", site: "https://www.booster.tech/", shop: "https://www.robotshop.com/products/booster-t1-humanoid-robot-standard"}
 specs: {arms: 2, dof: 23, payload_kg: , reach_mm: , mass_kg: 30, size_mm: , speed_mps: 1, runtime_h: 2}
-stack: {actuators: "Booster joint actuators, peak torque 130 N·m (maker's claim)", mcu: , compute: [nvidia-jetson-agx-orin-32gb, nvidia-jetson-orin, "Standard: Intel i7 motion-control board plus NVIDIA Jetson AGX Orin 32GB (200 TOPS); Basic: Jetson AGX Orin only"], sensors: ["camera", "depth camera", "microphone array"], sim_models: ["URDF and MJCF (booster_gym resources/T1)", "URDF and MJCF (booster_assets: T1 23 and 29 DoF)", "MJCF (MuJoCo Menagerie booster_t1)"], ros2: official}
+stack: {actuators: "Booster joint actuators, peak torque 130 N·m (maker's claim)", mcu: , compute: [nvidia-jetson-agx-orin-32gb, nvidia-jetson-orin, "Standard: Intel i7 motion-control board plus NVIDIA Jetson AGX Orin 32GB (200 TOPS); Basic: Jetson AGX Orin only"], sensors: ["camera", "depth camera", "microphone array"], ros2: official}
+models:
+  - {format: [urdf], shows: "robot, for training", url: "https://github.com/BoosterRobotics/booster_gym/tree/main/resources/T1", license: Apache-2.0}
+  - {format: [urdf, mjcf], shows: 23 and 29 joints, url: "https://github.com/BoosterRobotics/booster_assets/tree/main/robots/T1", license: BSD-3-Clause}
+  - {format: [mjcf], shows: robot, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/booster_t1", license: Apache-2.0}
+loads_as: [booster_t1_description, booster_t1_mj_description]
 cost: {type: retail, usd: 41224, as_of: 2026-11-18, source: "https://www.robotshop.com/products/booster-t1-humanoid-robot-standard"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2025-12-23, stars: 308, active: false}

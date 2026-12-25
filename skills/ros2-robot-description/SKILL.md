@@ -169,6 +169,8 @@ Before reporting the description done:
   [inertials.md](references/inertials.md), [frames.md](references/frames.md),
   [simulators.md](references/simulators.md).
 - Formula and calculator: [frames and rotations](../../wiki/concepts/frames-units-and-rotations.md), from angles to a quaternion and back.
+- Guide: [Get from CAD to a robot model](../../wiki/guides/get-from-cad-to-a-robot-model.md), which exporter to take and a check in one minute; [models of 100 robots](../../wiki/robots/models/README.md)
+  that exist already.
 - Wiki: [URDF](../../wiki/software/ros2/urdf.md), [tf2](../../wiki/software/ros2/tf2.md),
   [ros2_control](../../wiki/software/manipulation/ros2-control.md), [ROS 2](../../wiki/software/ros2/ros2.md),
   [Foxglove](../../wiki/software/ros2/foxglove.md).

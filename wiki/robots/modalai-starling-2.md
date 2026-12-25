@@ -13,7 +13,8 @@ year:
 license: {hardware: , software: , docs: }
 links: {repo: , docs: "https://docs.modalai.com/starling-2/", cad: "https://docs.modalai.com/starling-2-datasheet/", paper: , site: "https://docs.px4.io/main/en/complete_vehicles_mc/modalai_starling", shop: }
 specs: {arms: , dof: 4, payload_kg: , reach_mm: , mass_kg: 0.285, size_mm: , speed_mps: , runtime_h: 0.58}
-stack: {actuators: "4 x 1504 3000 KV brushless motors, 120 mm propellers, ModalAI 4-in-1 ESC", mcu: , compute: "ModalAI VOXL 2: flight controller and companion computer in one board", sensors: [gps, "IMX412 colour camera", "time-of-flight depth sensor", "2 or 3 x AR0144 tracking cameras", "u-blox M10 GPS"], sim_models: [], ros2: official}
+stack: {actuators: "4 x 1504 3000 KV brushless motors, 120 mm propellers, ModalAI 4-in-1 ESC", mcu: , compute: "ModalAI VOXL 2: flight controller and companion computer in one board", sensors: [gps, "IMX412 colour camera", "time-of-flight depth sensor", "2 or 3 x AR0144 tracking cameras", "u-blox M10 GPS"], ros2: official}
+models: []
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }

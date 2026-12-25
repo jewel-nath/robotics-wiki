@@ -33,6 +33,7 @@ types:
     required: [types, tier, openness]
     max_items: {types: 2, use_cases: }
     renamed: {category: types}  # an old field, and the one that took its place
+    models: {fields: [format, shows, url, license], required: [format, shows, url]}  # one of `models`; `license` is `none` without a licence file
     enums:
       types: robot_types
       use_cases: uses
@@ -187,6 +188,14 @@ paper:
   enums: {shown_on: shown_on}
   most_in_topic: 12
   no_words: [novel, state-of-the-art, state of the art, framework for, a framework, leverage, leverages, paradigm, seamless, groundbreaking, cutting-edge, we propose, "this paper"]  # they say nothing that a builder can act on
+
+# One row of wiki/guides/faults.yaml.
+fault:
+  required: [id, group, symptom, causes, pages]
+  optional: [also, danger]
+  cause: [cause, check, fix]
+  most_causes: 4
+  letters: {symptom: 85, danger: 120, cause: 120, check: 170, fix: 140}
 
 # One company in sources/makers.yaml.
 maker:

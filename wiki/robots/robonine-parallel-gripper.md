@@ -12,7 +12,10 @@ year: 2025
 license: {hardware: CERN-OHL-P-2.0, software: Apache-2.0, docs: CC-BY-4.0}
 links: {repo: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper", docs: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/tree/main/docs", cad: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/tree/main/models", paper: , site: "https://robonine.com"}
 specs: {dof: 1, payload_kg: 0.3, reach_mm: , mass_kg: 0.17, size_mm: "128 x 130.5 x 109", speed_mps: , runtime_h: }
-stack: {actuators: [feetech-sts3215, "1 x Feetech STS3215 (ST-3215-C018, 12 V)"], mcu: "none; it joins the arm's servo bus", compute: "the arm's host PC", sensors: ["servo encoder", "optional USB or depth camera on the holder"], sim_models: ["URDF/Xacro (SO-101 with this gripper, in the repo's ROS 2 Humble package)"], ros2: "simulation package only (Humble)"}
+stack: {actuators: [feetech-sts3215, "1 x Feetech STS3215 (ST-3215-C018, 12 V)"], mcu: "none; it joins the arm's servo bus", compute: "the arm's host PC", sensors: ["servo encoder", "optional USB or depth camera on the holder"], ros2: "simulation package only (Humble)"}
+models:
+  - {format: [urdf], shows: "SO-101 with this gripper, ROS 2 Humble", url: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/tree/main/simulation/so_arm_101_description/urdf", license: "Apache-2.0, meshes mixed"}
+loads_as: [so_arm101_parallel_gripper_description]
 cost: {type: bom, usd: 50, as_of: 2026-01-01, source: "https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/docs/bom.md"}
 build: {difficulty: 2, hours: 0.75, print_hours: 4}
 maturity: {last_commit: 2026-11-18, stars: 230, active: true}

@@ -13,7 +13,8 @@ year: 2025
 license: {hardware: CC-BY-NC-SA-4.0, software: CC-BY-NC-SA-4.0, docs: }
 links: {repo: "https://github.com/AirExo/AirExo-2", docs: "https://airexo.tech/airexo2/static/pdfs/installation-guide.pdf", cad: "https://github.com/AirExo/AirExo-2/tree/main/assets/models/AirExo-2", paper: "https://arxiv.org/abs/2503.03081", site: "https://airexo.tech/airexo2/", shop: }
 specs: {arms: 2, dof: 14, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "none: the person moves it", mcu: , compute: "PC", sensors: ["an angle encoder at each joint", "Intel RealSense D415 depth camera on the stand"], sim_models: [], ros2: }
+stack: {actuators: "none: the person moves it", mcu: , compute: "PC", sensors: ["an angle encoder at each joint", "Intel RealSense D415 depth camera on the stand"], ros2: }
+models: []
 cost: {type: bom, usd: 600, as_of: 2025-03-05, source: "https://arxiv.org/abs/2503.03081"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-04-03, stars: 45, active: false}

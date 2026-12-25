@@ -12,7 +12,14 @@ year: 2008
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver", docs: "https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/", cad: , paper: , site: "https://www.universal-robots.com", shop: "https://vention.com/parts/universal-robots-ur7e-collaborative-robot-arm-3412"}
 specs: {arms: 1, dof: 6, payload_kg: 5, reach_mm: 850, mass_kg: 20.7, size_mm: , speed_mps: 4, runtime_h: }
-stack: {actuators: "6 revolute joints, ±360° each", mcu: , compute: "UR control box (CB3, CB5 or Gen 7 controller); external Linux PC over Ethernet for ROS 2", sensors: ["joint encoders", "6-axis force/torque sensor at the tool flange (e-Series)"], sim_models: ["URDF/Xacro (Universal_Robots_ROS2_Description, all UR models)", "MJCF (MuJoCo Menagerie, universal_robots_ur5e and universal_robots_ur10e)", "URSim offline controller simulator (Docker images from UR)", "URDF and MJCF (robot_descriptions)"], ros2: official}
+stack: {actuators: "6 revolute joints, ±360° each", mcu: , compute: "UR control box (CB3, CB5 or Gen 7 controller); external Linux PC over Ethernet for ROS 2", sensors: ["joint encoders", "6-axis force/torque sensor at the tool flange (e-Series)"], ros2: official}
+models:
+  - {format: [urdf], shows: all models, url: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/rolling/urdf", license: BSD-3-Clause}
+  - {format: [mjcf], shows: UR5e, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur5e", license: BSD-3-Clause}
+  - {format: [mjcf], shows: UR10e, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/universal_robots_ur10e", license: BSD-3-Clause}
+  - {format: [usd], shows: "UR10, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/universal_robots.py", license: }
+  - {format: [sim], shows: "URSim, the real controller without an arm", url: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_robot_driver/doc/usage/simulation.rst", license: BSD-3-Clause}
+loads_as: [ur3e_description, ur5e_description, ur5e_mj_description, ur7e_description, ur10e_description, ur10e_mj_description, ur12e_description, ur15_description, ur16e_description, ur18_description, ur20_description, ur30_description]
 cost: {type: retail, usd: 38363, as_of: 2026-12-24, source: "https://vention.com/parts/universal-robots-ur7e-collaborative-robot-arm-3412"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-13, stars: 847, active: true}

@@ -7,7 +7,7 @@
 
 Generated: the tables in README.md, in each wiki section's README, in the README of each folder of components and of lab tools and in skills/README.md, the table of
 models on the page of a component or a lab tool (from the models.yaml files), the page of each set of lab tools (from sets.yaml), the path, the ways and the
-courses of wiki/education/, the papers of each topic and those that a page names (from the rows of wiki/papers/), the stages of playbooks/, the AI toolbox and the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
+courses of wiki/education/, the models of robots, the faults, the papers of each topic and those that a page names (from the rows of wiki/papers/), the stages of playbooks/, the AI toolbox and the summary in sources/README.md, and NOTICE (from the registry's distilled and copied entries).
 The text between the markers and the whole of NOTICE are overwritten, so edit the pages, the rows and the registry, never the output.
 
   uv run tools/build_index.py           write whatever changed
@@ -37,11 +37,13 @@ from common import (
     SERIES,
     SHELVES,
     WIKI_SECTIONS,
+    any_page,
     as_list,
     cost_words,
     courses,
     dig,
     dollars,
+    faults,
     fixed_words,
     folders,
     heading_slug,
@@ -181,6 +183,42 @@ def robots_index() -> str:
         f"## By type\n\n{types_table(robots, base)}\n\n"
         f"## By how they move\n\n{drives_table(base)}"
     )
+
+
+# ---- the models of robots, for simulators ----
+
+
+def models_in(data: dict, form: str) -> list[dict]:
+    return [model for model in data.get("models") or [] if form in as_list(model.get("format"))]
+
+
+def robot_model_link(model: dict) -> str:
+    """One model: what it shows, as a link to its folder, then who keeps it and its licence."""
+    owner = re.match(r"https://github\.com/([^/]+)/", model["url"])
+    licence = "no licence file" if model.get("license") == "none" else model.get("license")
+    return f"[{cell(model['shows'])}]({model['url']})" + "".join(f", {cell(word)}" for word in (owner and owner[1], licence) if word)
+
+
+def robots_with_models() -> list[tuple[Path, dict]]:
+    return [(path, d) for path, d in sorted(pages("robots"), key=by("name")) if d.get("models")]
+
+
+def robot_models_index() -> str:
+    """Every robot that names a model in its header, one line each, so that a search for its name gives all that somebody needs."""
+    base = ROOT / "wiki" / "robots" / "models"
+    forms = fixed_words("model_formats")
+    robots = robots_with_models()
+    rows = [
+        [
+            f'<a id="{page_slug(path)}"></a>{name_link(path, d, base)}',
+            *("<br>".join(map(robot_model_link, models_in(d, form))) or "—" for form in forms),
+            " ".join(f"`{name}`" for name in d.get("loads_as") or []) or "—",
+        ]
+        for path, d in robots
+    ]
+    size = ", ".join(f"{sum(bool(models_in(d, form)) for _, d in robots)} {about['name'] if about['name'].isupper() else about['name'].lower()}" for form, about in forms.items())
+    head = f"**{len(robots)} robots** with {sum(len(d['models']) for _, d in robots)} links: {size}. {sum(bool(d.get('loads_as')) for _, d in robots)} load by name."
+    return f"{head}\n\n{table(['Robot', *(about['name'] for about in forms.values()), 'Loads by name'], rows)}"
 
 
 def type_then_cost(order: list[str]) -> Callable:
@@ -700,6 +738,39 @@ def stage_index(stage: str) -> str:
     return "\n\n".join(filter(None, ["## Learn it from", "\n".join(lines), more]))
 
 
+# ---- faults ----
+
+
+def faults_of(group: str) -> list[dict]:
+    return [row for row in faults() if row["group"] == group]
+
+
+def fault_anchor(row: dict) -> str:
+    return heading_slug(row["symptom"])
+
+
+def any_page_link(name: str, base: Path) -> str:
+    """A page or a skill that a fault names, by its own name."""
+    path = any_page(name)
+    data = load_frontmatter(path)[0] or {}
+    return f"[{cell('skill ' + data['name'] if path.name == 'SKILL.md' else short_name(path, data))}]({href(path, base)})"
+
+
+def faults_index() -> str:
+    """The symptoms by group, then each fault with its causes in the order in which to check them."""
+    base = ROOT / "wiki" / "guides"
+    groups = {group: about for group, about in fixed_words("fault_groups").items() if faults_of(group)}
+    rows = [[f"[{about['name']}](#{heading_slug(about['name'])})", cell("; ".join(row["symptom"] for row in faults_of(group)))] for group, about in groups.items()]
+    blocks = [f"**{len(faults())} faults** in {len(groups)} groups.", table(["Group", "What you see"], rows)]
+    for group, about in groups.items():
+        blocks.append(f"## {about['name']}")
+        for row in faults_of(group):
+            causes = [f"{number}. **{one['cause']}.** Check: {one['check']}{'' if one['check'].endswith('?') else '.'} Do: {one['fix']}." for number, one in enumerate(row["causes"], 1)]
+            danger = [f"**Danger:** {row['danger']}."] if row.get("danger") else []
+            blocks += [f"### {row['symptom']}", *danger, "\n".join(causes), f"More: {', '.join(any_page_link(name, base) for name in row['pages'])}."]
+    return "\n\n".join(blocks)
+
+
 # ---- papers ----
 
 
@@ -919,7 +990,7 @@ def front_page() -> str:
     rows = [  # link, how many pages, their name, what you find
         ("[Robots](wiki/robots/README.md)", count["robots"], "robots", "what each one is, how it works and moves, what it costs, what to copy from it"),
         ("[Build with AI](wiki/build-with-ai/README.md)", len(jobs()), f"jobs, {len(toolbox_tools())} AI tools", "every way to do PCB design, 3D CAD, 2D drawings, simulation, firmware and robot software with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps"),
-        ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences"),
+        ("[Guides](wiki/guides/README.md)", count["guides"], "guides", "which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences; from CAD to a robot model; what a robot must meet before it is sold; and what to check when something goes wrong"),
         ("[Components](wiki/components/README.md)", count["components"], f"pages, {rows_in['components']} models", "motors, drivers, sensors, computers, microcontrollers, power, CAN and radio, screens and sound, wheels and frames: figures, traps, today's price, and the robots that use each"),
         ("[Lab Tools](wiki/lab-tools/README.md)", len({row["kind"] for path, row in model_rows() if path.parent.name == "lab-tools"}), f"tools, {rows_in['lab-tools']} models", "what stays on the bench: tools to measure, solder, wire, print and test, a cheap and a better one of each with today's price, and sets that say what a job needs"),
         ("[Software](wiki/software/README.md)", count["software"], "pages", "tools and libraries: CAD, circuit board and slicing programs, simulators, ROS 2 packages, perception, navigation, manipulation and firmware"),
@@ -1072,6 +1143,7 @@ def notice() -> str:
 SECTIONS: dict[str, Callable[[], str]] = {
     "README.md": front_page,
     "wiki/robots/README.md": robots_index,
+    "wiki/robots/models/README.md": robot_models_index,
     "wiki/components/README.md": components_index,
     "wiki/lab-tools/README.md": lab_tools_index,
     "wiki/software/README.md": tools_index("software"),
@@ -1081,6 +1153,7 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "wiki/concepts/README.md": concepts_index,
     "wiki/papers/README.md": papers_index,
     "wiki/guides/README.md": guides_index,
+    "wiki/guides/find-a-fault.md": faults_index,
     "wiki/build-with-ai/README.md": ai_design_index,
     "wiki/build-with-ai/ai-toolbox/README.md": toolbox_index,
     "wiki/applications/README.md": applications_index,

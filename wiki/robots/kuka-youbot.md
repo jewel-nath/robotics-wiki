@@ -13,7 +13,10 @@ year: 2010
 license: {hardware: , software: LGPL-2.1-only OR BSD-3-Clause, docs: }
 links: {repo: "https://github.com/youbot/youbot_driver", docs: , cad: , paper: , site: }
 specs: {arms: 1, dof: 10, payload_kg: 0.5, reach_mm: , mass_kg: 26, size_mm: , speed_mps: 0.8, runtime_h: }
-stack: {actuators: "four wheel motors (mecanum), five arm joint motors and a gripper, all on EtherCAT", mcu: , compute: , sensors: [], sim_models: ["Webots PROTO (Youbot.proto, Webots-only licence)", "CoppeliaSim youBot scene (Modern Robotics capstone)", "URDF/xacro with Gazebo plugins (youbot_description, ROS 1)"], ros2: none}
+stack: {actuators: "four wheel motors (mecanum), five arm joint motors and a gripper, all on EtherCAT", mcu: , compute: , sensors: [], ros2: none}
+models:
+  - {format: [urdf], shows: "robot with plugins for Gazebo, ROS 1", url: "https://github.com/youbot/youbot_description/tree/hydro-devel/robots", license: GPL-3.0}
+  - {format: [sim], shows: Webots, url: "https://github.com/cyberbotics/webots/tree/master/projects/robots/kuka/youbot", license: only for use in Webots}
 cost: {type: retail, usd: 24200, as_of: 2010-06-11, source: "https://spectrum.ieee.org/scoop-kukas-youbot"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2013-10-10, stars: 66, active: false}

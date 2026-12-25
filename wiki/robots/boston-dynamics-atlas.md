@@ -13,7 +13,12 @@ year: 2013
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/osrf/drcsim", docs: , cad: , paper: , site: "https://bostondynamics.com/atlas"}
 specs: {arms: 2, dof: 28, payload_kg: , reach_mm: , mass_kg: 155, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "28 hydraulic actuators fed by an onboard electric pump", mcu: , compute: "onboard real-time computer running Boston Dynamics' proprietary software; team computers off-board over a 10 Gbit/s fibre link", sensors: ["Carnegie Robotics sensor head: lidar and stereo cameras", "LVDT joint position sensors", "actuator pressure sensors for joint force"], sim_models: ["URDF/Xacro and Gazebo (osrf/drcsim atlas_description, Atlas v1 to v5, ROS 1)", "URDF (RobotLocomotion/models atlas, Drake)", "URDF (openai/roboschool atlas_description, Atlas v4)"], ros2: none}
+stack: {actuators: "28 hydraulic actuators fed by an onboard electric pump", mcu: , compute: "onboard real-time computer running Boston Dynamics' proprietary software; team computers off-board over a 10 Gbit/s fibre link", sensors: ["Carnegie Robotics sensor head: lidar and stereo cameras", "LVDT joint position sensors", "actuator pressure sensors for joint force"], ros2: none}
+models:
+  - {format: [urdf], shows: "Atlas v1 to v5, with Gazebo, ROS 1", url: "https://github.com/osrf/drcsim/tree/master/atlas_description", license: Apache-2.0}
+  - {format: [urdf], shows: "Atlas, for Drake", url: "https://github.com/RobotLocomotion/models/tree/master/atlas", license: BSD-3-Clause}
+  - {format: [urdf], shows: Atlas v4, url: "https://github.com/openai/roboschool/tree/master/roboschool/models_robot/atlas_description/urdf", license: MIT}
+loads_as: [atlas_drc_description, atlas_v4_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2016-07-13, stars: 21, active: false}

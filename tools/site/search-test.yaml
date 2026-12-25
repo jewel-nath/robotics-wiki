@@ -97,7 +97,7 @@
 - {ask: train a robot to walk, pages: [wiki/papers/walking.md, "wiki/papers/walking.md#learning-to-walk-in-minutes"]}
 - {ask: humanoid dance motion, pages: ["wiki/papers/walking.md#beyondmimic", "wiki/papers/walking.md#gmr", wiki/papers/walking.md]}
 - {ask: servo friction, pages: ["wiki/papers/sim-to-real.md#servo-friction-models", wiki/papers/sim-to-real.md]}
-- {ask: policy works in simulation but not on the robot, pages: [wiki/papers/sim-to-real.md, "wiki/papers/sim-to-real.md#delay-randomization", skills/sim-to-real/SKILL.md]}
+- {ask: policy works in simulation but not on the robot, pages: ["wiki/guides/find-a-fault.md#it-works-in-simulation-but-not-on-the-robot", wiki/papers/sim-to-real.md, "wiki/papers/sim-to-real.md#delay-randomization", skills/sim-to-real/SKILL.md]}
 - {ask: when should a talking robot answer, pages: ["wiki/papers/people.md#general-turn-taking-models", "wiki/papers/people.md#turn-taking-in-a-shopping-mall", wiki/papers/people.md]}
 - {ask: robot emotions, pages: [wiki/papers/people.md, "wiki/papers/people.md#emotions-of-reachy-mini"]}
 - {ask: feel force while teleoperating, pages: ["wiki/papers/data-collection.md#force-feedback-from-motor-current", "wiki/papers/data-collection.md#factr", wiki/papers/data-collection.md]}
@@ -141,3 +141,21 @@
 - {ask: battery run time, pages: [wiki/concepts/battery-run-time-and-peak-current.md]}
 - {ask: payload of an arm, pages: [wiki/concepts/size-an-arm-joint.md, wiki/guides/choose-a-low-cost-arm.md]}
 - {ask: gear ratio, pages: [wiki/concepts/gears-and-quasi-direct-drive.md, wiki/components/mechanical/bearing-belt-gearbox.md]}
+- {ask: robot restarts when motors move, pages: ["wiki/guides/find-a-fault.md#the-computer-or-board-restarts-when-the-motors-move"]}
+- {ask: robot does not start, pages: ["wiki/guides/find-a-fault.md#the-robot-does-not-start-nothing-happens-when-i-switch-it-on"]}
+- {ask: arm shakes, pages: ["wiki/guides/find-a-fault.md#the-arm-shakes-or-trembles"]}
+- {ask: topic is empty, pages: ["wiki/guides/find-a-fault.md#the-topic-is-there-but-nothing-arrives"]}
+- {ask: camera stutters, pages: ["wiki/guides/find-a-fault.md#the-camera-stutters-or-gives-few-pictures-a-second"]}
+- {ask: motor hums, pages: ["wiki/guides/find-a-fault.md#the-motor-hums-or-twitches-but-does-not-turn"]}
+- {ask: wheel turns wrong way, pages: ["wiki/guides/find-a-fault.md#one-wheel-turns-the-wrong-way-or-the-robot-spins-instead-of-driving-straight"]}
+- {ask: robot drifts on the map, pages: ["wiki/guides/find-a-fault.md#the-robot-drifts-away-from-its-place-on-the-map"]}
+- {ask: simulation explodes, pages: ["wiki/guides/find-a-fault.md#the-robot-explodes-shakes-or-flies-away-in-simulation"]}
+- {ask: esp32 not found, pages: ["wiki/guides/find-a-fault.md#the-computer-does-not-find-the-board"]}
+- {ask: policy does nonsense, pages: ["wiki/guides/find-a-fault.md#the-trained-policy-moves-strangely-or-does-nonsense"]}
+- {ask: servo not found, pages: ["wiki/guides/find-a-fault.md#no-servo-answers-or-some-are-missing"]}
+- {ask: troubleshooting, pages: [wiki/guides/find-a-fault.md]}
+- {ask: ce mark, pages: [wiki/guides/what-a-robot-must-meet-before-it-is-sold.md]}
+- {ask: sell a robot in europe, pages: [wiki/guides/what-a-robot-must-meet-before-it-is-sold.md]}
+- {ask: machinery regulation, pages: [wiki/guides/what-a-robot-must-meet-before-it-is-sold.md]}
+- {ask: cad to urdf, pages: [wiki/guides/get-from-cad-to-a-robot-model.md]}
+- {ask: robot models urdf mjcf, pages: [wiki/robots/models/README.md]}

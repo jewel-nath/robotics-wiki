@@ -92,4 +92,5 @@ Skip: **Robots That Learn**, add it when the robot does by program what a progra
 - **One stage, one short page:** [templates/stage.md](../../templates/stage.md). It picks one course to start with and at most two others.
 - **The ways** are in [ways.yaml](ways.yaml).
 - What waits for a row, and what stays out and why, is in [sources/candidates/education.yaml](../../sources/candidates/education.yaml).
+- Stuck with something that does not work? [Find a fault](../guides/find-a-fault.md).
 - Kits, boards and robots for a school are a page of their own: [Education, learning boards and kits](../applications/education.md).

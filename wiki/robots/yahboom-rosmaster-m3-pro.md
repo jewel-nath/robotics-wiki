@@ -13,7 +13,8 @@ year:
 license: {hardware: , software: , docs: }
 links: {repo: "https://github.com/YahboomTechnology/ROSMASTER-M3PRO", docs: "https://www.yahboom.net/study/ROSMASTER-M3PRO", cad: , paper: , site: "https://www.yahboom.store/products/rosmaster-m3-pro", shop: "https://www.yahboom.store/products/rosmaster-m3-pro"}
 specs: {arms: 1, dof: 10, payload_kg: , reach_mm: , mass_kg: 3.33, size_mm: "277 x 212 x 572", speed_mps: , runtime_h: 6.4}
-stack: {actuators: [dc-gear-motor, "4 x 520 gear motors with encoders; bus servos in the arm"], mcu: "Yahboom's control board", compute: [raspberry-pi-5-8gb, nvidia-jetson-orin-nano-super-kit, "Raspberry Pi 5, Jetson Orin Nano Super or Orin NX"], sensors: [2d-lidar, "two time-of-flight lidars, front left and rear right", "Orbbec Dabai DCW2 depth camera on the arm"], sim_models: ["MoveIt demo (in the course)"], ros2: official}
+stack: {actuators: [dc-gear-motor, "4 x 520 gear motors with encoders; bus servos in the arm"], mcu: "Yahboom's control board", compute: [raspberry-pi-5-8gb, nvidia-jetson-orin-nano-super-kit, "Raspberry Pi 5, Jetson Orin Nano Super or Orin NX"], sensors: [2d-lidar, "two time-of-flight lidars, front left and rear right", "Orbbec Dabai DCW2 depth camera on the arm"], ros2: official}
+models: []
 cost: {type: kit, usd: 1444, as_of: 2026-12-25, source: "https://www.yahboom.store/products/rosmaster-m3-pro"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-11, stars: 1, active: true}

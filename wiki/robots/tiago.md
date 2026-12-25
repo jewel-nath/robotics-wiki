@@ -13,7 +13,14 @@ year: 2015
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/pal-robotics/tiago_robot", docs: , cad: , paper: , site: "https://pal-robotics.com/robots/tiago/"}
 specs: {arms: "1 or 2", dof: 11, payload_kg: 3, reach_mm: 870, mass_kg: 70, size_mm: , speed_mps: 1.5, runtime_h: 4}
-stack: {actuators: "7-DoF arm, standard or series elastic (SEA); prismatic torso with 35 cm lift; pan-tilt head; differential or omnidirectional base; motors with current feedback", mcu: , compute: "Intel i5, 8 GB RAM, 250 GB SSD, or i7, 16 GB, 500 GB; Ubuntu LTS with RT Preempt", sensors: ["base laser, 5.6 m or optional 10 m or 25 m", "RGB-D camera in the head", "rear sonars", "6-DoF IMU in the base", "microphone array", "optional 6-axis wrist force/torque sensor"], sim_models: ["URDF/Xacro and ros2_control (pal-robotics/tiago_robot, ROS 2 Humble)", "Gazebo Classic and new Gazebo (pal-robotics/tiago_simulation, ROS 2 Humble)", "MJCF (MuJoCo Menagerie pal_tiago)", "MJCF of TIAGo++ on the omni base (MuJoCo Menagerie pal_tiago_dual)"], ros2: official}
+stack: {actuators: "7-DoF arm, standard or series elastic (SEA); prismatic torso with 35 cm lift; pan-tilt head; differential or omnidirectional base; motors with current feedback", mcu: , compute: "Intel i5, 8 GB RAM, 250 GB SSD, or i7, 16 GB, 500 GB; Ubuntu LTS with RT Preempt", sensors: ["base laser, 5.6 m or optional 10 m or 25 m", "RGB-D camera in the head", "rear sonars", "6-DoF IMU in the base", "microphone array", "optional 6-axis wrist force/torque sensor"], ros2: official}
+models:
+  - {format: [urdf], shows: "robot, ROS 2 Humble", url: "https://github.com/pal-robotics/tiago_robot/tree/humble-devel/tiago_description", license: Apache-2.0}
+  - {format: [urdf], shows: TIAGo Pro, url: "https://github.com/pal-robotics/tiago_pro_robot/tree/humble-devel/tiago_pro_description", license: Apache-2.0}
+  - {format: [mjcf], shows: robot, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago", license: Apache-2.0}
+  - {format: [mjcf], shows: TIAGo++ on the omni base, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_tiago_dual", license: Apache-2.0}
+  - {format: [sim], shows: "Gazebo, ROS 2 Humble", url: "https://github.com/pal-robotics/tiago_simulation/tree/humble-devel/tiago_gazebo", license: Apache-2.0}
+loads_as: [tiago_description, tiago_official_description, tiago++_mj_description]
 cost: {type: retail, usd: 57000, as_of: 2015-02-04, source: "https://spectrum.ieee.org/pal-robotics-introduces-tiago-mobile-manipulator"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-04-24, stars: 74, active: false}

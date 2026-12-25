@@ -13,7 +13,16 @@ year: 2023
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/unitreerobotics/unitree_ros2", docs: "https://github.com/unitreerobotics/unitree_sdk2", cad: , paper: , site: "https://www.unitree.com/go2/"}
 specs: {dof: 12, payload_kg: , reach_mm: , mass_kg: 15, size_mm: "700 x 310 x 400", speed_mps: 3.7, runtime_h: 2}
-stack: {actuators: "12 Unitree joint motors, about 45 N·m peak on the largest joint", mcu: , compute: [nvidia-jetson-orin, "8-core CPU; EDU: optional compute module such as NVIDIA Jetson Orin (40–100 TOPS)"], sensors: ["Unitree 4D LiDAR L1 (360° x 90°)", "EDU: depth camera", "EDU: foot-end force sensors"], sim_models: ["URDF (unitree_ros: go1_description, go2_description)", "MJCF (MuJoCo Menagerie: unitree_go1, unitree_go2)", "MJCF (unitree_mujoco: go2, with an SDK2 bridge)", "Isaac Gym (unitree_rl_gym: go2)", "USD (Isaac Lab: Go1 and Go2 velocity tasks)"], ros2: official}
+stack: {actuators: "12 Unitree joint motors, about 45 N·m peak on the largest joint", mcu: , compute: [nvidia-jetson-orin, "8-core CPU; EDU: optional compute module such as NVIDIA Jetson Orin (40–100 TOPS)"], sensors: ["Unitree 4D LiDAR L1 (360° x 90°)", "EDU: depth camera", "EDU: foot-end force sensors"], ros2: official}
+models:
+  - {format: [urdf], shows: Go2, url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/go2_description", license: BSD-3-Clause}
+  - {format: [urdf], shows: Go1, url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/go1_description", license: BSD-3-Clause}
+  - {format: [mjcf], shows: Go2, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2", license: BSD-3-Clause}
+  - {format: [mjcf], shows: Go1, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go1", license: BSD-3-Clause}
+  - {format: [mjcf], shows: "Go2, speaks the robot's own SDK", url: "https://github.com/unitreerobotics/unitree_mujoco/tree/main/unitree_robots/go2", license: BSD-3-Clause}
+  - {format: [usd], shows: "Go1 and Go2, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/unitree.py", license: }
+  - {format: [sim], shows: "Isaac Gym: Go2", url: "https://github.com/unitreerobotics/unitree_rl_gym/tree/main/resources/robots/go2", license: BSD-3-Clause}
+loads_as: [go1_description, go1_mj_description, go2_description, go2_mj_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-07-02, stars: 899, active: true}

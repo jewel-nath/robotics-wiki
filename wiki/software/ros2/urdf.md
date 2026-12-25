@@ -85,7 +85,7 @@ QoS [7]. It publishes fixed joints once on `/tf_static` and movable joints on `/
 does (see [ros2_control](../manipulation/ros2-control.md)). In a launch file, wrap the xacro call as
 `ParameterValue(Command(['xacro ', path]), value_type=str)` [5].
 
-**Inertia from CAD.** Export from the CAD model, not by hand. Common exporters:
+**Inertia from CAD.** Export from the CAD model, not by hand; [the guide](../../guides/get-from-cad-to-a-robot-model.md) compares the ways. Common exporters:
 [onshape-to-robot](../design/onshape-to-robot.md), [RobotCAD](../design/robotcad.md) for FreeCAD, those for
 [SolidWorks](../design/solidworks.md#files-for-a-robot),
 [fusion2urdf-ros2](https://github.com/dheena2k2/fusion2urdf-ros2),
@@ -95,7 +95,7 @@ aligned with the inertial `<origin>` [4]. CAD reports often use g, mm and g·mm�
 origin; 1 g·mm² is 1e-9 kg·m². Compare each link with a box or cylinder of the same mass and size
 (the formulas are linked from [4]).
 
-**Starting points.** Before modelling a common robot, look in
+**Starting points.** Before modelling a common robot, look in our [robot models](../../robots/models/README.md), then in
 [awesome-robot-descriptions](https://github.com/robot-descriptions/awesome-robot-descriptions)
 (URDF, xacro and MJCF models with their licences),
 [robot_descriptions.py](https://github.com/robot-descriptions/robot_descriptions.py) (loads them

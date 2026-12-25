@@ -13,7 +13,13 @@ year: 2017
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/pal-robotics/talos_robot", docs: , cad: , paper: "https://doi.org/10.1109/HUMANOIDS.2017.8246947", site: "https://pal-robotics.com/robots/talos/"}
 specs: {arms: 2, dof: 32, payload_kg: 6, reach_mm: , mass_kg: 95, size_mm: , speed_mps: 0.83, runtime_h: 1.5}
-stack: {actuators: "32 motorised joints, torque-controllable; joint torque sensors in all but the head, wrists and grippers", mcu: , compute: "onboard computers running Ubuntu LTS with a real-time OS", sensors: ["joint torque sensors", "force/torque sensors in wrists and ankles", "IMU", "high-resolution motor and joint encoders"], sim_models: ["URDF/Xacro and ros2_control (pal-robotics/talos_robot, ROS 2 Humble)", "Gazebo Classic (pal-robotics/talos_simulation, ROS 2 Humble)", "URDF and SRDF (stack-of-tasks/talos-data)", "MJCF (MuJoCo Menagerie pal_talos)"], ros2: official}
+stack: {actuators: "32 motorised joints, torque-controllable; joint torque sensors in all but the head, wrists and grippers", mcu: , compute: "onboard computers running Ubuntu LTS with a real-time OS", sensors: ["joint torque sensors", "force/torque sensors in wrists and ankles", "IMU", "high-resolution motor and joint encoders"], ros2: official}
+models:
+  - {format: [urdf], shows: "robot, ROS 2 Humble", url: "https://github.com/pal-robotics/talos_robot/tree/humble-devel/talos_description", license: Apache-2.0}
+  - {format: [urdf], shows: "robot, for Pinocchio", url: "https://github.com/stack-of-tasks/talos-data/tree/master/urdf", license: LGPL-3.0}
+  - {format: [mjcf], shows: robot, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/pal_talos", license: Apache-2.0}
+  - {format: [sim], shows: "Gazebo Classic, ROS 2 Humble", url: "https://github.com/pal-robotics/talos_simulation", license: Apache-2.0}
+loads_as: [talos_description, talos_mj_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-02-19, stars: 26, active: false}

@@ -40,7 +40,7 @@ from [Mechanics](mechanics.md).
 
 ## Build this
 
-**First a robot that others made.** Load one from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), move its joints, and push it with
+**First a robot that others made.** Take one from the [100 robots with a model](../robots/models/README.md), such as those in [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), move its joints, and push it with
 the mouse.
 
 **Then your own.** A box of 0.8 kg, two wheels of 66 mm with a motor each, and a ball as a caster, 1 kg together. Tilt gravity by 10 degrees, so the floor

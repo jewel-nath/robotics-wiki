@@ -13,7 +13,9 @@ year:
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/PX4/PX4-Autopilot", docs: "https://docs.px4.io/main/en/frames_multicopter/holybro_x500v2_pixhawk6c", cad: , paper: , site: "https://docs.holybro.com/drone-development-kit/px4-development-kit-x500v2", shop: "https://newbeedrone.com/products/holybro-x500-v2-full-kit-pixhawk-6c915mhz-telemetry-radio"}
 specs: {arms: , dof: 4, payload_kg: 1, reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: 0.3}
-stack: {actuators: "4 x Holybro 2216 KV920 brushless motors with 1045 propellers and 20 A BLHeli_S ESCs", mcu: "Pixhawk 6C flight controller (or 6X)", compute: "none in the kit; mounting holes for a Raspberry Pi 4 or Jetson Nano", sensors: [gps, imu, "GPS module (M8N or M10, by listing)"], sim_models: ["Gazebo (gz_x500 in PX4)"], ros2: official}
+stack: {actuators: "4 x Holybro 2216 KV920 brushless motors with 1045 propellers and 20 A BLHeli_S ESCs", mcu: "Pixhawk 6C flight controller (or 6X)", compute: "none in the kit; mounting holes for a Raspberry Pi 4 or Jetson Nano", sensors: [gps, imu, "GPS module (M8N or M10, by listing)"], ros2: official}
+models:
+  - {format: [sdf], shows: "X500, which PX4 starts as gz_x500", url: "https://github.com/PX4/PX4-gazebo-models/tree/main/models/x500", license: BSD-3-Clause}
 cost: {type: kit, usd: 999.99, as_of: 2026-12-25, source: "https://newbeedrone.com/products/holybro-x500-v2-full-kit-pixhawk-6c915mhz-telemetry-radio"}
 build: {difficulty: 1, hours: 0.5, print_hours: }
 maturity: {last_commit: 2026-12-24, stars: 13316, active: true}

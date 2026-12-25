@@ -13,7 +13,10 @@ year: 2016
 license: {hardware: , software: MIT, docs: CC-BY-NC-SA-4.0}
 links: {repo: https://github.com/f1tenth/f1tenth_system, docs: https://f1tenth.readthedocs.io/en/main/, cad: https://drive.google.com/drive/folders/1NU4FZzvMEGKCOFzDBvnjyePnnSMvsZPG, paper: https://arxiv.org/abs/1901.08567, site: https://roboracer.ai/}
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: stock Traxxas brushless drive motor and steering servo (Fiesta ST Rally VXL chassis), mcu: VESC 6 MkVI motor controller and the RoboRacer power board, compute: [nvidia-jetson-orin, "NVIDIA Jetson Orin Nano Super with a 500 GB NVMe SSD"], sensors: [hokuyo-ust-10lx, realsense-d400, Hokuyo UST-10LX 2D lidar, IMU read through the VESC driver, Intel RealSense D435i depth camera (optional)], sim_models: [f1tenth_gym (Python 2D racing simulator), xacro car model (f1tenth_gym_ros repo)], ros2: official}
+stack: {actuators: stock Traxxas brushless drive motor and steering servo (Fiesta ST Rally VXL chassis), mcu: VESC 6 MkVI motor controller and the RoboRacer power board, compute: [nvidia-jetson-orin, "NVIDIA Jetson Orin Nano Super with a 500 GB NVMe SSD"], sensors: [hokuyo-ust-10lx, realsense-d400, Hokuyo UST-10LX 2D lidar, IMU read through the VESC driver, Intel RealSense D435i depth camera (optional)], ros2: official}
+models:
+  - {format: [sim], shows: "racing in 2D, in Python", url: "https://github.com/f1tenth/f1tenth_gym", license: MIT}
+  - {format: [urdf], shows: "simple car, to show in RViz", url: "https://github.com/f1tenth/f1tenth_gym_ros/blob/main/launch/ego_racecar.xacro", license: MIT}
 cost: {type: bom, usd: 3022.29, as_of: 2026-05-15, source: https://docs.google.com/spreadsheets/d/e/2PACX-1vRuF3GM3UmTwcYbOtr3AtgkkBH2fq1R16bCkxm6pkRqP4Z7zXDOd5xkseBmqETPhQ/pubhtml}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-09-11, stars: 129, active: true}

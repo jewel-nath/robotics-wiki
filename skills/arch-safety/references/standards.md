@@ -53,6 +53,9 @@ ISO 13849-1 itself says it does not set the safety functions or the PLr for a gi
 come from the type-C standard or from the risk assessment. Any table that maps "emergency stop" or
 "protective stop" to a fixed PL or SIL is invented.
 
+**In the EU,** the Machinery Regulation applies from 20 January 2027, and only standards that are listed for it give a presumption that you meet it. Which robot standards are on that list, and
+what they leave out: [What a robot must meet before it is sold](../../../wiki/guides/what-a-robot-must-meet-before-it-is-sold.md#the-standards).
+
 Regional law decides which standards a product must meet (machinery regulation, workplace rules); a
 national adoption of an ISO standard can lag the ISO edition. Check both with the assessor.
 

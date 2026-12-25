@@ -1,7 +1,8 @@
 # The groups in the list of guides, in their order. A guide stands in the first group that fits it, so a new guide finds its place by its
-# own header: `options_in` are the sections where most of its `options` have their pages, `tags` are words of its `tags`. The last group
+# own header: `pages` names guides themselves, `options_in` are the sections where most of its `options` have their pages, `tags` are words of its `tags`. The last group
 # takes the rest.
 
+- {id: something-is-wrong, name: Something is wrong, pages: [find-a-fault]}
 - {id: robots-and-components, name: Robots and components, options_in: [wiki/robots, wiki/components]}
 - {id: software-and-learning, name: Software and learning, options_in: [wiki/software, wiki/robot-learning], tags: [ros2, deployment]}
 - {id: making-buying-and-selling, name: "Making, buying and selling"}

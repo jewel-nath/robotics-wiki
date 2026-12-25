@@ -13,7 +13,12 @@ year: 2025
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/Vector-Wangel/XLeRobot", docs: "https://xlerobot.readthedocs.io", cad: "https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware", paper: , site: }
 specs: {arms: 2, dof: 17, payload_kg: 0.6, reach_mm: 400, mass_kg: 12, size_mm: , speed_mps: 0.27, runtime_h: 8}
-stack: {actuators: [feetech-sts3215, hoverboard-hub-motor, odrive, "Feetech STS3215, 12 V: 17 on version 0.3 (12 in the arms, 2 in the head, 3 on omni wheels), 16 on 0.4 (2 driven wheels); two hub motors on an ODrive in the unfinished brushless 0.4"], mcu: [waveshare-bus-servo-driver-board, "none; two Waveshare bus servo boards (USB to serial bus)"], compute: [raspberry-pi, "a laptop or PC; an optional Raspberry Pi 5 only relays over WiFi"], sensors: [innomaker-u20cam-1080p, logitech-c920, realsense-d400, "head camera: RGB, stereo or RealSense", "2 USB wrist cameras", "servo encoders"], sim_models: ["MJCF (repo, simulation/mujoco, omni base)", "URDF for ManiSkill (repo, simulation/Maniskill)", "URDF of version 0.4 (repo, simulation/xlerobot)", "Isaac Sim archive (repo, simulation/Isaac_sim)"], ros2: community}
+stack: {actuators: [feetech-sts3215, hoverboard-hub-motor, odrive, "Feetech STS3215, 12 V: 17 on version 0.3 (12 in the arms, 2 in the head, 3 on omni wheels), 16 on 0.4 (2 driven wheels); two hub motors on an ODrive in the unfinished brushless 0.4"], mcu: [waveshare-bus-servo-driver-board, "none; two Waveshare bus servo boards (USB to serial bus)"], compute: [raspberry-pi, "a laptop or PC; an optional Raspberry Pi 5 only relays over WiFi"], sensors: [innomaker-u20cam-1080p, logitech-c920, realsense-d400, "head camera: RGB, stereo or RealSense", "2 USB wrist cameras", "servo encoders"], ros2: community}
+models:
+  - {format: [mjcf], shows: robot on the omni base, url: "https://github.com/Vector-Wangel/XLeRobot/tree/main/simulation/mujoco", license: Apache-2.0}
+  - {format: [urdf], shows: "robot, for ManiSkill", url: "https://github.com/Vector-Wangel/XLeRobot/tree/main/simulation/Maniskill/assets/xlerobot", license: Apache-2.0}
+  - {format: [urdf], shows: version 0.4, url: "https://github.com/Vector-Wangel/XLeRobot/tree/main/simulation/xlerobot", license: Apache-2.0}
+  - {format: [usd], shows: "robot, as a zip file for Isaac Sim", url: "https://github.com/Vector-Wangel/XLeRobot/tree/main/simulation/Isaac_sim", license: Apache-2.0}
 cost: {type: bom, usd: 660, as_of: 2026-12-18, source: "https://xlerobot.readthedocs.io/en/latest/hardware/getting_started/material.html"}
 build: {difficulty: 2, hours: 4, print_hours: }
 maturity: {last_commit: 2026-12-08, stars: 5979, active: true}

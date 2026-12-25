@@ -12,7 +12,10 @@ year: 2019
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: , docs: , cad: , paper: "https://arxiv.org/abs/2212.06817", site: "https://x.company/projects/everyday-robots/"}
 specs: {arms: 1, dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: , mcu: , compute: , sensors: ["RGB camera (256 x 320 images in the RT-1 dataset)"], sim_models: ["MJCF (MuJoCo Menagerie, google_robot)", "SAPIEN / ManiSkill2 (SimplerEnv Google Robot environments)"], ros2: none}
+stack: {actuators: , mcu: , compute: , sensors: ["RGB camera (256 x 320 images in the RT-1 dataset)"], ros2: none}
+models:
+  - {format: [mjcf], shows: robot, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/google_robot", license: Apache-2.0}
+  - {format: [sim], shows: "tasks in SAPIEN, SimplerEnv", url: "https://github.com/simpler-env/SimplerEnv/tree/main/simpler_env", license: MIT}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }

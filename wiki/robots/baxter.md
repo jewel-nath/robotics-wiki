@@ -12,7 +12,13 @@ year: 2012
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/RethinkRobotics/baxter_common", docs: "https://web.archive.org/web/20230610211612/https://sdk.rethinkrobotics.com/wiki/Main_Page", cad: , paper: , site: }
 specs: {arms: 2, dof: 15, payload_kg: 2.2, reach_mm: 1210, mass_kg: 75, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "series elastic actuators with brushless DC motors, 7 per arm", mcu: "ARM-based motor controller boards in the arms", compute: "Intel Core i7-3770 PC in the torso, 4 GB RAM, 128 GB SSD", sensors: ["head camera", "camera in each hand", "IR range sensor in each hand", "sonar ring in the head", "14-bit joint position sensors", "joint torque from spring deflection"], sim_models: ["URDF (RethinkRobotics/baxter_common)", "Gazebo (RethinkRobotics/baxter_simulator, ROS 1)", "URDF, ROS 2 port (CentraleNantesRobotics/baxter_common_ros2)", "MJCF (robosuite Baxter)"], ros2: community}
+stack: {actuators: "series elastic actuators with brushless DC motors, 7 per arm", mcu: "ARM-based motor controller boards in the arms", compute: "Intel Core i7-3770 PC in the torso, 4 GB RAM, 128 GB SSD", sensors: ["head camera", "camera in each hand", "IR range sensor in each hand", "sonar ring in the head", "14-bit joint position sensors", "joint torque from spring deflection"], ros2: community}
+models:
+  - {format: [urdf], shows: "robot, ROS 1", url: "https://github.com/RethinkRobotics/baxter_common/tree/master/baxter_description/urdf", license: BSD-3-Clause}
+  - {format: [urdf], shows: "robot, port to ROS 2", url: "https://github.com/CentraleNantesRobotics/baxter_common_ros2/tree/master/baxter_description/urdf", license: BSD-3-Clause}
+  - {format: [mjcf], shows: "robot, for robosuite", url: "https://github.com/ARISE-Initiative/robosuite/tree/master/robosuite/models/assets/robots/baxter", license: Apache-2.0}
+  - {format: [sim], shows: "Gazebo, ROS 1", url: "https://github.com/RethinkRobotics/baxter_simulator/tree/master/baxter_gazebo", license: BSD-3-Clause}
+loads_as: [baxter_description]
 cost: {type: retail, usd: 22000, as_of: 2012-09-18, source: "https://spectrum.ieee.org/rethink-robotics-baxter-robot-factory-worker"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2015-12-30, stars: 60, active: false}

@@ -12,7 +12,12 @@ year: 2019
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/Kinovarobotics/ros2_kortex", docs: "https://github.com/Kinovarobotics/kortex", cad: , paper: , site: "https://www.kinovarobotics.com/product/gen3-robots", shop: "https://www.robotshop.com/products/kinova-gen3-robot-7dof-l53"}
 specs: {arms: 1, dof: 7, payload_kg: 2, reach_mm: 902, mass_kg: 8.2, size_mm: , speed_mps: 0.5, runtime_h: }
-stack: {actuators: "7 Kinova actuators with integrated torque sensors and infinite rotation", mcu: , compute: "controller inside the arm base; external PC over Ethernet with the Kortex API", sensors: [realsense-d400, "joint position", "joint torque", "current, voltage and temperature", "accelerometer and gyroscope", "optional wrist vision module: colour camera and Intel RealSense depth sensor"], sim_models: ["URDF/Xacro (ros2_kortex kortex_description: Gen3 6 and 7 DoF, Gen3 lite)", "Gazebo Harmonic (ros2_kortex simulation packages)", "MJCF (MuJoCo Menagerie, kinova_gen3)", "URDF and MJCF (robot_descriptions: Gen3, Gen3 lite, Gen2 and JACO2 variants)"], ros2: official}
+stack: {actuators: "7 Kinova actuators with integrated torque sensors and infinite rotation", mcu: , compute: "controller inside the arm base; external PC over Ethernet with the Kortex API", sensors: [realsense-d400, "joint position", "joint torque", "current, voltage and temperature", "accelerometer and gyroscope", "optional wrist vision module: colour camera and Intel RealSense depth sensor"], ros2: official}
+models:
+  - {format: [urdf], shows: "Gen3 with 6 and 7 joints, Gen3 lite", url: "https://github.com/Kinovarobotics/ros2_kortex/tree/main/kortex_description", license: BSD-3-Clause}
+  - {format: [mjcf], shows: Gen3, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kinova_gen3", license: BSD-3-Clause}
+  - {format: [usd], shows: "Gen3 with 7 joints and JACO2, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/kinova.py", license: }
+loads_as: [gen3_description, gen3_mj_description, gen3_lite_description, gen2_description, j2n6s300_description, j2n7s300_description]
 cost: {type: retail, usd: 35792.91, as_of: 2026-12-24, source: "https://www.robotshop.com/products/kinova-gen3-robot-7dof-l53"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-09-18, stars: 135, active: true}

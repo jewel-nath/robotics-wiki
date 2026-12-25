@@ -44,7 +44,7 @@ joint, one with `frame_` a frame [4]. All other mates are ignored [4].
 ## How an agent works with it
 
 It is a command with a text file beside it, so an agent needs no more. **Not tried here.** Let the agent compare the total mass with the weighed robot, and move
-each joint in the viewer. [How to check a description](../../../skills/ros2-robot-description/SKILL.md).
+each joint in the viewer. [The check in one minute](../../guides/get-from-cad-to-a-robot-model.md#check-it), and [how to check a description](../../../skills/ros2-robot-description/SKILL.md).
 
 ## Traps
 

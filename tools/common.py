@@ -155,6 +155,17 @@ def papers() -> dict[str, list[dict]]:
     return {topic: load_yaml(path) or [] for topic in fixed_words("paper_topics") if (path := ROOT / "wiki" / "papers" / f"{topic}.yaml").is_file()}
 
 
+@functools.cache
+def faults() -> list[dict]:
+    """The rows of wiki/guides/faults.yaml, in the order of the file."""
+    return load_yaml(ROOT / "wiki" / "guides" / "faults.yaml") or []
+
+
+def any_page(name: str) -> Path | None:
+    """The file of a page or a skill, named from the root and without its ending: "skills/fw-mcu" or "wiki/concepts/motor-heat"."""
+    return next((path for path in (ROOT / f"{name}.md", ROOT / name / "SKILL.md", ROOT / name / "README.md") if path.is_file()), None)
+
+
 def calculators() -> list[Path]:
     """The scripts of tools/calc/, without what they share."""
     return sorted(path for path in (ROOT / "tools" / "calc").glob("*.py") if path.name != "calculator.py")

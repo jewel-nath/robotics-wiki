@@ -22,4 +22,6 @@ that names the skills, wiki pages and tools the stage uses, and says what "done"
 A stage without a link has no page yet.
 <!-- index:end -->
 
+Something does not work? [Find a fault](../wiki/guides/find-a-fault.md). To be sold? [What a robot must meet](../wiki/guides/what-a-robot-must-meet-before-it-is-sold.md) belongs into the first stage, not into the last.
+
 New to all of this? [Education](../wiki/education/README.md) says what to learn first. The template is [templates/playbook.md](../templates/playbook.md).

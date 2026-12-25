@@ -14,7 +14,7 @@ last_verified: 2026-12-24
 # Choose a licence for an open robot
 
 For builders who start from somebody else's robot, or who publish their own. It says what the common licences ask in
-plain words. It is not legal advice: before you sell, let somebody who knows the law read the licence texts themselves.
+plain words. What the law asks of the robot itself stands in [What a robot must meet before it is sold](what-a-robot-must-meet-before-it-is-sold.md). It is not legal advice: before you sell, let somebody who knows the law read the licence texts themselves.
 
 ## Short answer
 

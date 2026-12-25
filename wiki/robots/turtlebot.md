@@ -13,7 +13,10 @@ year: 2010
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/turtlebot/turtlebot4", docs: "https://turtlebot.github.io/turtlebot4-user-manual/", cad: "https://github.com/turtlebot/turtlebot4-hardware", paper: , site: "https://www.turtlebot.com/", shop: "https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot"}
 specs: {dof: 2, payload_kg: 9, reach_mm: , mass_kg: 3.945, size_mm: "342 x 339 x 351", speed_mps: 0.46, runtime_h: 2.5}
-stack: {actuators: "iRobot Create 3 two-wheel differential drive", mcu: "iRobot Create 3 base", compute: [raspberry-pi-4-4gb, "Raspberry Pi 4B 4GB"], sensors: [slamtec-rplidar, luxonis-oak-d, "RPLIDAR A1M8 2D lidar", "OAK-D-Pro stereo depth camera (OAK-D-Lite on the Lite)", "Create 3 base sensors"], sim_models: ["URDF/xacro (turtlebot4_description)", "Gazebo Harmonic on Jazzy, Ignition Fortress on Humble (turtlebot4_simulator)"], ros2: official}
+stack: {actuators: "iRobot Create 3 two-wheel differential drive", mcu: "iRobot Create 3 base", compute: [raspberry-pi-4-4gb, "Raspberry Pi 4B 4GB"], sensors: [slamtec-rplidar, luxonis-oak-d, "RPLIDAR A1M8 2D lidar", "OAK-D-Pro stereo depth camera (OAK-D-Lite on the Lite)", "Create 3 base sensors"], ros2: official}
+models:
+  - {format: [urdf], shows: TurtleBot 4 and 4 Lite, url: "https://github.com/turtlebot/turtlebot4/tree/jazzy/turtlebot4_description/urdf", license: Apache-2.0}
+  - {format: [sim], shows: Gazebo, url: "https://github.com/turtlebot/turtlebot4_simulator/tree/jazzy/turtlebot4_gz_bringup", license: Apache-2.0}
 cost: {type: retail, usd: 2884.00, as_of: 2026-12-24, source: "https://www.robotshop.com/products/clearpath-robotics-turtlebot-4-mobile-robot"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2025-09-09, stars: 168, active: false}

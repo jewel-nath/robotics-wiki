@@ -12,7 +12,12 @@ year:
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: , site: "https://rainbow-robotics.com/en/products/rb-y1/"}
 specs: {arms: 2, dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: , mcu: , compute: , sensors: [], sim_models: ["URDF and MuJoCo models, RB-Y1 only (RainbowRobotics/rby1-sdk)", "MJCF of RB-Y1, versions A and M (MuJoCo Menagerie, rainbow_robotics_rby1)"], ros2: }
+stack: {actuators: , mcu: , compute: , sensors: [], ros2: }
+models:
+  - {format: [urdf, mjcf], shows: "RB-Y1 only, version A", url: "https://github.com/RainbowRobotics/rby1-sdk/tree/main/models/rby1a", license: Apache-2.0}
+  - {format: [urdf, mjcf], shows: "RB-Y1 only, version M", url: "https://github.com/RainbowRobotics/rby1-sdk/tree/main/models/rby1m", license: Apache-2.0}
+  - {format: [mjcf], shows: "RB-Y1 only, versions A and M", url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/rainbow_robotics_rby1", license: Apache-2.0}
+loads_as: [rby1_description, rby1_mj_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }

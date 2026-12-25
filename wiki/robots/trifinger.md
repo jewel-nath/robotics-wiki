@@ -12,7 +12,14 @@ year: 2020
 license: {hardware: BSD-3-Clause, software: BSD-3-Clause, docs: BSD-3-Clause}
 links: {repo: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware", docs: "https://open-dynamic-robot-initiative.github.io/robot_fingers/", cad: "https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/tree/master/mechanics/tri_finger_edu_v1", paper: "https://arxiv.org/abs/2008.03596", site: "https://sites.google.com/view/trifinger"}
 specs: {dof: 9, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "9 brushless modules: T-Motor Antigravity 4004 300kV motors with a two-stage 9:1 timing-belt reduction", mcu: "TI LAUNCHXL-F28069M LaunchPads with BOOSTXL-DRV8305EVM motor drivers", compute: "real-time PC with a CAN interface, 1 kHz", sensors: [broadcom-aedt-9810-z00, "optical motor encoders (Broadcom AEDT-9810)", "3 x Basler acA720-520uc cameras"], sim_models: ["PyBullet environment (trifinger_simulation)", "URDF/Xacro for FingerOne, FingerEdu, FingerPro and their tri versions (robot_properties_fingers)", "Isaac Gym task (IsaacGymEnvs, Trifinger)", "URDF (Gepetto example-robot-data, finger_edu_description)", "URDF (facebookresearch differentiable-robot-model, trifinger_edu_description)"], ros2: official}
+stack: {actuators: "9 brushless modules: T-Motor Antigravity 4004 300kV motors with a two-stage 9:1 timing-belt reduction", mcu: "TI LAUNCHXL-F28069M LaunchPads with BOOSTXL-DRV8305EVM motor drivers", compute: "real-time PC with a CAN interface, 1 kHz", sensors: [broadcom-aedt-9810-z00, "optical motor encoders (Broadcom AEDT-9810)", "3 x Basler acA720-520uc cameras"], ros2: official}
+models:
+  - {format: [urdf], shows: "FingerOne, FingerEdu and FingerPro, one and three", url: "https://github.com/open-dynamic-robot-initiative/robot_properties_fingers/tree/master/xacro_files", license: BSD-3-Clause}
+  - {format: [urdf], shows: "FingerEdu, for Pinocchio", url: "https://github.com/Gepetto/example-robot-data/tree/devel/robots/finger_edu_description", license: BSD-2-Clause}
+  - {format: [urdf], shows: TriFinger Edu, url: "https://github.com/facebookresearch/differentiable-robot-model/tree/main/diff_robot_data/trifinger_edu_description", license: MIT}
+  - {format: [sim], shows: PyBullet, url: "https://github.com/open-dynamic-robot-initiative/trifinger_simulation/tree/master/trifinger_simulation", license: BSD-3-Clause}
+  - {format: [sim], shows: Isaac Gym task, url: "https://github.com/isaac-sim/IsaacGymEnvs/blob/main/isaacgymenvs/cfg/task/Trifinger.yaml", license: BSD-3-Clause}
+loads_as: [trifinger_edu_description, finger_edu_description]
 cost: {type: bom, usd: 5000, as_of: 2020-08-08, source: "https://arxiv.org/abs/2008.03596"}
 build: {difficulty: 4, hours: , print_hours: }
 maturity: {last_commit: 2022-09-06, stars: 1531, active: false}

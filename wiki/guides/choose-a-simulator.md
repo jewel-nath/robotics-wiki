@@ -96,7 +96,7 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
 
 ## Combining simulators
 
-- **One robot description.** Generate every simulator's model from one URDF
+- **One robot description.** [Get from CAD to a robot model](get-from-cad-to-a-robot-model.md) says how, and which format each simulator reads. Generate every simulator's model from one URDF
   ([ros2-robot-description](../../skills/ros2-robot-description/SKILL.md)); Isaac Sim imports URDF and MJCF [5].
 - **Split by job.** The ROS 2 stack (Nav2, ros2_control, sensors) in Gazebo; policy training in
   MuJoCo or Isaac Lab; synthetic images in Isaac Sim.

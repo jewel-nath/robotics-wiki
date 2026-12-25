@@ -13,7 +13,11 @@ year: 2024
 license: {hardware: , software: GPL-3.0-only AND MIT, docs: }
 links: {repo: "https://github.com/Nate711/pupperv3-monorepo", docs: "https://pupper-v3-documentation.readthedocs.io/en/latest/", cad: "https://cad.onshape.com/documents/97a1bc3e752ec66822dbb5bb/w/c7f9232ccbc53a2e3f6ee909/e/74c0b3caf828b9fd1994bcd6", paper: , site: , shop: "https://www.present-perfection.com/product-page/pupper-v3-full-kit"}
 specs: {dof: 12, payload_kg: , reach_mm: , mass_kg: 3, size_mm: "250 x 220 x 200", speed_mps: , runtime_h: }
-stack: {actuators: "12 Steadywin GIM4305 brushless motors with 10:1 planetary gearbox and driver (about 3.5 N·m peak, 1.0 N·m continuous)", mcu: [ceva-bno085, "custom Raspberry Pi HAT control board with BNO086 IMU"], compute: [raspberry-pi, "Raspberry Pi 5 (8 GB); M.2 slot for an AI accelerator"], sensors: [ceva-bno085, "BNO086 IMU", "IMX296 global-shutter fisheye camera (222° field of view)", "microphone", "joint angle, velocity and effort from the motor drivers", "battery voltage"], sim_models: ["URDF and MJCF, MJX-ready (pupper_v3_description)", "MuJoCo simulator package (pupperv3_mujoco_sim)"], ros2: official}
+stack: {actuators: "12 Steadywin GIM4305 brushless motors with 10:1 planetary gearbox and driver (about 3.5 N·m peak, 1.0 N·m continuous)", mcu: [ceva-bno085, "custom Raspberry Pi HAT control board with BNO086 IMU"], compute: [raspberry-pi, "Raspberry Pi 5 (8 GB); M.2 slot for an AI accelerator"], sensors: [ceva-bno085, "BNO086 IMU", "IMX296 global-shutter fisheye camera (222° field of view)", "microphone", "joint angle, velocity and effort from the motor drivers", "battery voltage"], ros2: official}
+models:
+  - {format: [urdf], shows: robot, url: "https://github.com/Nate711/pupperv3-monorepo/tree/main/ros2_ws/src/pupper_v3_description/description/urdf", license: MIT}
+  - {format: [mjcf], shows: "robot, ready for MJX", url: "https://github.com/Nate711/pupperv3-monorepo/tree/main/ros2_ws/src/pupper_v3_description/description/mujoco_xml", license: MIT}
+  - {format: [sim], shows: MuJoCo with ROS 2, url: "https://github.com/Nate711/pupperv3-monorepo/tree/main/ros2_ws/src/pupperv3_mujoco_sim", license: GPL-3.0}
 cost: {type: bom, usd: 2158.91, as_of: 2026-11-18, source: "https://docs.google.com/spreadsheets/d/1e6Hyhc8V6_9mfPMaPCI1v3W4uGBJp4r0xIzH3rUtAeI/edit?usp=sharing"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-07-25, stars: 77, active: true}

@@ -172,7 +172,7 @@ license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: }
 drive: []                # how it moves: differential, omni, swerve, legs …
 specs: {arms: , dof: , payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: , mcu: , compute: , sensors: [], sim_models: [], ros2: }
+stack: {actuators: , mcu: , compute: , sensors: [], ros2: }
 cost: {type: bom, usd: , as_of: , source: }   # type: bom | kit | retail
 build: {difficulty: , hours: , print_hours: }  # difficulty 1–5
 maturity: {last_commit: , stars: , active: }

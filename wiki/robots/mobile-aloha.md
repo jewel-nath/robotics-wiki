@@ -13,7 +13,8 @@ year: 2024
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/MarkFzp/mobile-aloha", docs: , cad: , paper: "https://arxiv.org/abs/2401.02117", site: "https://mobile-aloha.github.io"}
 specs: {arms: 2, dof: 16, payload_kg: 0.75, reach_mm: 1000, mass_kg: 75, size_mm: "1350 x 900 x 1400", speed_mps: 1.42, runtime_h: 12}
-stack: {actuators: "Dynamixel servos in two ViperX 300 and two WidowX 250 arms; AgileX Tracer differential-drive base", mcu: , compute: "laptop on board: Intel i7-12800H, NVIDIA RTX 3070 Ti with 8 GB", sensors: [logitech-c922, "3 x Logitech C922x webcams (two wrist, one front)", "2 Dynamixel wheel-odometry units", "servo encoders"], sim_models: [], ros2: none}
+stack: {actuators: "Dynamixel servos in two ViperX 300 and two WidowX 250 arms; AgileX Tracer differential-drive base", mcu: , compute: "laptop on board: Intel i7-12800H, NVIDIA RTX 3070 Ti with 8 GB", sensors: [logitech-c922, "3 x Logitech C922x webcams (two wrist, one front)", "2 Dynamixel wheel-odometry units", "servo encoders"], ros2: none}
+models: []
 cost: {type: bom, usd: 31757.86, as_of: 2024-01-04, source: "https://mobile-aloha.github.io"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2024-01-03, stars: 4495, active: false}

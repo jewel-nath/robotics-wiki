@@ -13,7 +13,12 @@ year: 2023
 license: {hardware: Apache-2.0, software: Apache-2.0 AND GPL-3.0, docs: }
 links: {repo: "https://github.com/makerspet/makerspet_mini", docs: "https://makerspet.com/blog/bld-120mm-pack/", cad: "https://github.com/makerspet/store", paper: , site: "https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/", shop: "https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/"}
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: "124 (round base)", speed_mps: 0.4, runtime_h: }
-stack: {actuators: [dc-gear-motor, "2 x N20 gear motors with encoders, 12 V, 200 rpm"], mcu: [espressif-esp32, "ESP32 DevKit (30-pin) on Makerspet's BDC-30P carrier board"], compute: "none on the robot; a PC runs ROS 2", sensors: [ldrobot-ld19, "LDROBOT LD14P 2D lidar", "wheel encoders"], sim_models: ["URDF with Gazebo Sim plugins (Mini)", "URDF with Gazebo Classic plugins (Loki, Fido, Snoopy)"], ros2: official}
+stack: {actuators: [dc-gear-motor, "2 x N20 gear motors with encoders, 12 V, 200 rpm"], mcu: [espressif-esp32, "ESP32 DevKit (30-pin) on Makerspet's BDC-30P carrier board"], compute: "none on the robot; a PC runs ROS 2", sensors: [ldrobot-ld19, "LDROBOT LD14P 2D lidar", "wheel encoders"], ros2: official}
+models:
+  - {format: [urdf], shows: "Mini, for Gazebo Sim", url: "https://github.com/makerspet/makerspet_mini/tree/jazzy/urdf", license: Apache-2.0}
+  - {format: [urdf], shows: "Loki, for Gazebo Classic", url: "https://github.com/makerspet/makerspet_loki/tree/iron/urdf", license: Apache-2.0}
+  - {format: [urdf], shows: "Fido, for Gazebo Classic", url: "https://github.com/makerspet/makerspet_fido/tree/iron/urdf", license: Apache-2.0}
+  - {format: [urdf], shows: "Snoopy, for Gazebo Classic", url: "https://github.com/makerspet/makerspet_snoopy/tree/iron/urdf", license: Apache-2.0}
 cost: {type: kit, usd: 150, as_of: 2026-12-14, source: "https://makerspet.com/product/arduino-ros2-self-driving-robot-120mm-build-pack/"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-08-17, stars: 9, active: true}

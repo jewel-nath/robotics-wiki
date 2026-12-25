@@ -13,7 +13,13 @@ year: 2017
 license: {hardware: , software: ISC, docs: }
 links: {repo: "https://github.com/osudrl/cassie-mujoco-sim", docs: "https://github.com/agilityrobotics/cassie-doc", cad: , paper: , site: }
 specs: {dof: 10, payload_kg: , reach_mm: , mass_kg: 31, size_mm: , speed_mps: 4.0, runtime_h: 5}
-stack: {actuators: "10 brushless DC motors with custom transmissions, 5 per leg; knee and heel springs", mcu: "custom microcontroller boards in the legs and pelvis (Medulla firmware)", compute: "Intel Atom real-time control computer; optional Intel NUC i5 for user code", sensors: ["MEMS IMU", "absolute and incremental joint encoders"], sim_models: ["MJCF (MuJoCo Menagerie agility_cassie, supplied by Agility, MIT)", "MJCF and C/Python simulation library (osudrl/cassie-mujoco-sim)", "URDF (robot-descriptions/cassie_description, MIT)"], ros2: none}
+stack: {actuators: "10 brushless DC motors with custom transmissions, 5 per leg; knee and heel springs", mcu: "custom microcontroller boards in the legs and pelvis (Medulla firmware)", compute: "Intel Atom real-time control computer; optional Intel NUC i5 for user code", sensors: ["MEMS IMU", "absolute and incremental joint encoders"], ros2: none}
+models:
+  - {format: [mjcf], shows: "robot, by its maker", url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/agility_cassie", license: MIT}
+  - {format: [mjcf], shows: "robot, with a library in C and Python", url: "https://github.com/osudrl/cassie-mujoco-sim/tree/master/model", license: none}
+  - {format: [urdf], shows: robot, url: "https://github.com/robot-descriptions/cassie_description/tree/master/urdf", license: MIT}
+  - {format: [usd], shows: "robot, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/cassie.py", license: }
+loads_as: [cassie_description, cassie_mj_description]
 cost: {type: retail, usd: 250000, as_of: 2017-05-04, source: "https://oregonbusiness.com/?p=18182"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2023-04-13, stars: 309, active: false}

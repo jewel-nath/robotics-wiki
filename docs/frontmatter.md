@@ -50,11 +50,28 @@ The lint checks the numbers, the links, the dates and that every citation has it
 | `license` | `{hardware, software, docs}`, SPDX ids where they exist |
 | `links` | `{repo, docs, cad, paper, site, shop}`; `shop` is the maker's own shop, or a shop that sells this robot or its kit |
 | `specs` | `{arms, dof, payload_kg, reach_mm, mass_kg, size_mm, speed_mps, runtime_h}`; `arms` is empty when it has none |
-| `stack` | `{actuators, mcu, compute, sensors, sim_models, ros2}`; part slugs where pages exist |
+| `stack` | `{actuators, mcu, compute, sensors, ros2}`; part slugs where pages exist |
+| `models` | list of `{format, shows, url, license}`: see [Models for a simulator](#models-for-a-simulator). `[]` when none can be had |
+| `loads_as` | the robot's names in [robot_descriptions](https://github.com/robot-descriptions/robot_descriptions.py), such as `so_arm101_mj_description`. Leave it out when it has none |
 | `cost` | `{type: bom \| kit \| retail, usd, as_of, source}` |
 | `build` | `{difficulty, hours, print_hours}`; `difficulty` is a whole number from 1 to 5, or empty: see [How hard a robot is to build](#how-hard-a-robot-is-to-build) |
 | `maturity` | `{last_commit, stars, active: true \| false}` for `links.repo`; `active` means a push in the last 180 days and not archived. `check_sources.py --pages --record-pages` fills it |
 | `use_cases` | list of words from `uses` in [tools/words.yaml](../tools/words.yaml), for example `teleop`, `education`, `research` |
+
+### Models for a simulator
+
+```yaml
+models:
+  - {format: [urdf, mjcf], shows: SO-101, url: "https://github.com/TheRobotStudio/SO-ARM100/tree/main/Simulation/SO101", license: Apache-2.0}
+loads_as: [so_arm101_description, so_arm101_mj_description]
+```
+
+[wiki/robots/models/](../wiki/robots/models/README.md) is made from these lines, so that somebody finds a model without opening the robot's page.
+
+- `format`: one or more of `model_formats` in [tools/words.yaml](../tools/words.yaml): `urdf` (Xacro too), `mjcf`, `sdf`, `usd`, or `sim` for a world, a package or a program in which the robot runs already.
+- `shows`: which version, in a few words, and what a reader must know, such as "masses are placeholders".
+- `url`: the folder or file itself, not the front page of the repository. The robot's own makers come first.
+- `license`: of the licence file nearest to the model, or what its ROS package declares; `none` when there is neither; empty when nobody read it.
 
 ### How hard a robot is to build
 
@@ -358,6 +375,19 @@ One page for each stage from the idea to the robot, in `playbooks/`, named like 
 | `question` | the decision, as a question |
 | `options` | list of slugs compared |
 | `recommendation` | one line, with its condition |
+
+### Faults
+
+**One fault, one row,** in [wiki/guides/faults.yaml](../wiki/guides/faults.yaml). The guide [Find a fault](../wiki/guides/find-a-fault.md) is made from them, and the website's search finds each symptom.
+
+| Field | Values |
+|---|---|
+| `id`, `group` | a short id, and one word of `fault_groups` in [tools/words.yaml](../tools/words.yaml) |
+| `symptom` | what somebody sees, in their own words, not the name of the cause |
+| `also` | other words that they may type: an error message, a program, a part |
+| `danger` | only where somebody or something can get hurt |
+| `causes` | one to four of `{cause, check, fix}`. What can be checked for nothing comes first, then what is likely |
+| `pages` | where it comes from, written from the root: `skills/fw-mcu`, `wiki/concepts/motor-heat`. A row without a page or a skill behind it does not get in |
 
 ## `type: ai-design`
 

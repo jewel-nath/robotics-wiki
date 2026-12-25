@@ -12,7 +12,8 @@ year: 2017
 license: {hardware: , software: , docs: }
 links: {repo: , docs: , cad: , paper: , site: "https://hri2024.jibo.media.mit.edu/"}
 specs: {dof: 3, payload_kg: , reach_mm: , mass_kg: 2.7, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "3 DC motors with belt drives turning the base, torso and head sections", mcu: , compute: "ARM-based embedded processor running Linux; speech and skills through Jibo's cloud", sensors: ["stereo cameras", "six microphones", "touch screen", "touch sensors"], sim_models: [], ros2: none}
+stack: {actuators: "3 DC motors with belt drives turning the base, torso and head sections", mcu: , compute: "ARM-based embedded processor running Linux; speech and skills through Jibo's cloud", sensors: ["stereo cameras", "six microphones", "touch screen", "touch sensors"], ros2: none}
+models: []
 cost: {type: retail, usd: 899, as_of: 2017-10-25, source: "https://prnewswire.com/news-releases/meet-jibo-your-new-best-friend-introducing-the-first-social-robot-for-the-home-300542856.html"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: , stars: , active: }

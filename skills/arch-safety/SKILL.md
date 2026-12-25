@@ -202,6 +202,7 @@ Before reporting a robot's safety and security layers done:
   [Cyclone DDS](../../wiki/software/ros2/cyclone-dds.md), [rmw_zenoh](../../wiki/software/ros2/rmw-zenoh.md),
   [rosbridge suite](../../wiki/software/ros2/rosbridge-suite.md), [Foxglove](../../wiki/software/ros2/foxglove.md),
   [choose a ROS 2 middleware](../../wiki/guides/choose-a-ros2-middleware.md).
+- Law: [What a robot must meet before it is sold](../../wiki/guides/what-a-robot-must-meet-before-it-is-sold.md).
 - Skills: [ros2-control](../ros2-control/SKILL.md), [nav-nav2](../nav-nav2/SKILL.md),
   [manip-moveit2](../manip-moveit2/SKILL.md), [manip-grasping](../manip-grasping/SKILL.md),
   [ros2-core](../ros2-core/SKILL.md), [ros2-web-bridge](../ros2-web-bridge/SKILL.md),

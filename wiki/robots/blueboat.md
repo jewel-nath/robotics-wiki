@@ -13,7 +13,8 @@ year:
 license: {hardware: , software: "AGPL-3.0-only or a custom licence (BlueOS); GPL-3.0 (ArduRover)", docs: }
 links: {repo: "https://github.com/bluerobotics/BlueOS", docs: "https://bluerobotics.com/store/boat/blueboat/blueboat/", cad: "https://bluerobotics.com/store/boat/blueboat/blueboat/", paper: , site: "https://bluerobotics.com/store/boat/blueboat/blueboat/", shop: "https://bluerobotics.com/store/boat/blueboat/blueboat/"}
 specs: {arms: , dof: 2, payload_kg: 15, reach_mm: , mass_kg: 14.5, size_mm: "1200 x 930 x 460", speed_mps: 3, runtime_h: 18}
-stack: {actuators: "2 x Blue Robotics M200 motors with weedless propellers and Basic ESC 500", mcu: , compute: [raspberry-pi, "Raspberry Pi 4 (2 GB) under a Blue Robotics Navigator board"], sensors: [gps, "u-blox NEO-M9N GPS", "two compasses and IMU on the Navigator", "current and voltage sensor"], sim_models: [], ros2: }
+stack: {actuators: "2 x Blue Robotics M200 motors with weedless propellers and Basic ESC 500", mcu: , compute: [raspberry-pi, "Raspberry Pi 4 (2 GB) under a Blue Robotics Navigator board"], sensors: [gps, "u-blox NEO-M9N GPS", "two compasses and IMU on the Navigator", "current and voltage sensor"], ros2: }
+models: []
 cost: {type: kit, usd: 4650, as_of: 2026-12-25, source: "https://bluerobotics.com/store/boat/blueboat/blueboat/"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-21, stars: 482, active: true}

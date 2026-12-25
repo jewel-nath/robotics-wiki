@@ -13,7 +13,8 @@ year:
 license: {hardware: , software: , docs: }
 links: {repo: "https://github.com/YahboomTechnology/ROSMASTERX3", docs: "https://github.com/YahboomTechnology/ROSMASTERX3", cad: , paper: , site: "https://www.yahboom.store/products/rosmaster-x3", shop: "https://www.yahboom.store/products/rosmaster-x3"}
 specs: {arms: , dof: 4, payload_kg: , reach_mm: , mass_kg: 3.2, size_mm: , speed_mps: , runtime_h: 1.5}
-stack: {actuators: [dc-gear-motor, "4 x 520 gear motors with encoders"], mcu: [yahboom-ros-control-board-v4, "Yahboom ROS robot expansion board"], compute: [raspberry-pi-5-8gb, "Raspberry Pi 5 (8 GB), or Jetson Nano, Orin Nano or Orin NX"], sensors: [slamtec-rplidar-a1m8, "RPLIDAR A1 (S2L in the largest kit)", "Orbbec Astra Pro Plus depth camera"], sim_models: [], ros2: official}
+stack: {actuators: [dc-gear-motor, "4 x 520 gear motors with encoders"], mcu: [yahboom-ros-control-board-v4, "Yahboom ROS robot expansion board"], compute: [raspberry-pi-5-8gb, "Raspberry Pi 5 (8 GB), or Jetson Nano, Orin Nano or Orin NX"], sensors: [slamtec-rplidar-a1m8, "RPLIDAR A1 (S2L in the largest kit)", "Orbbec Astra Pro Plus depth camera"], ros2: official}
+models: []
 cost: {type: kit, usd: 659, as_of: 2026-12-25, source: "https://www.yahboom.store/products/rosmaster-x3"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-06-11, stars: 105, active: false}

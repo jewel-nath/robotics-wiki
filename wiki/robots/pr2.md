@@ -13,7 +13,11 @@ year: 2010
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/PR2/pr2_common", docs: "https://www.clearpathrobotics.com/assets/downloads/pr2/pr2_manual_r321.pdf", cad: "https://docs.clearpathrobotics.com/docs_robots/legacy/pr2", paper: , site: }
 specs: {arms: 2, dof: 19, payload_kg: , reach_mm: , mass_kg: 220, size_mm: , speed_mps: 1.0, runtime_h: 2}
-stack: {actuators: "Maxon motors on every joint; spring-counterbalanced 7-DoF arms; prismatic torso; four steered casters with two driven wheels each", mcu: "one motor controller board per joint, on EtherCAT", compute: "two computers, each with two quad-core Nehalem processors and 24 GB RAM", sensors: [hokuyo-utm-30lx, "Hokuyo UTM-30LX base laser", "Hokuyo UTM-30LX tilting laser", "wide and narrow stereo cameras", "Prosilica GC2450C 5 MP camera", "texture projector", "Microsoft Kinect in the head", "IMU", "gripper accelerometers", "fingertip pressure sensors"], sim_models: ["URDF/Xacro with Gazebo extensions (PR2/pr2_common pr2_description, ROS 1)", "URDF for ROS 2 (moveit/moveit_resources pr2_description, MoveIt test model)", "URDF (robot_descriptions pr2_description)"], ros2: none}
+stack: {actuators: "Maxon motors on every joint; spring-counterbalanced 7-DoF arms; prismatic torso; four steered casters with two driven wheels each", mcu: "one motor controller board per joint, on EtherCAT", compute: "two computers, each with two quad-core Nehalem processors and 24 GB RAM", sensors: [hokuyo-utm-30lx, "Hokuyo UTM-30LX base laser", "Hokuyo UTM-30LX tilting laser", "wide and narrow stereo cameras", "Prosilica GC2450C 5 MP camera", "texture projector", "Microsoft Kinect in the head", "IMU", "gripper accelerometers", "fingertip pressure sensors"], ros2: none}
+models:
+  - {format: [urdf], shows: "robot, ROS 1, with Gazebo", url: "https://github.com/PR2/pr2_common/tree/melodic-devel/pr2_description", license: BSD}
+  - {format: [urdf], shows: "robot, for ROS 2, MoveIt's test model", url: "https://github.com/moveit/moveit_resources/tree/ros2/pr2_description/urdf", license: BSD}
+loads_as: [pr2_description]
 cost: {type: retail, usd: 400000, as_of: 2010-09-08, source: "https://www.engadget.com/2010-09-08-willow-garage-now-selling-the-pr2-for-400k-a-pop.html"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2025-01-14, stars: 45, active: false}

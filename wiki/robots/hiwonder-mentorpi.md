@@ -13,7 +13,9 @@ year:
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/Hiwonder/MentorPi-ROS", docs: "https://docs.hiwonder.com/projects/MentorPi/en/latest/", cad: , paper: , site: "https://www.hiwonder.com/products/mentorpi-m1", shop: "https://www.hiwonder.com/products/mentorpi-m1"}
 specs: {arms: , dof: 4, payload_kg: , reach_mm: , mass_kg: 1.2, size_mm: "212 x 171 x 147", speed_mps: , runtime_h: }
-stack: {actuators: [dc-gear-motor, "4 x 310 gear motors with encoders"], mcu: [hiwonder-rrc-lite, "Hiwonder RRC Lite (STM32)"], compute: [raspberry-pi, "Raspberry Pi 5 (2 to 16 GB)"], sensors: [2d-lidar, "COIN-D6 lidar", "Nuwa-HP60C depth camera, or a plain camera on two servos"], sim_models: ["In the repository's folder simulations"], ros2: official}
+stack: {actuators: [dc-gear-motor, "4 x 310 gear motors with encoders"], mcu: [hiwonder-rrc-lite, "Hiwonder RRC Lite (STM32)"], compute: [raspberry-pi, "Raspberry Pi 5 (2 to 16 GB)"], sensors: [2d-lidar, "COIN-D6 lidar", "Nuwa-HP60C depth camera, or a plain camera on two servos"], ros2: official}
+models:
+  - {format: [urdf], shows: robot, url: "https://github.com/Hiwonder/MentorPi-ROS/tree/MentorPi-M1/simulations/mentorpi_description/urdf", license: MIT}
 cost: {type: kit, usd: 299.99, as_of: 2026-12-25, source: "https://www.hiwonder.com/products/mentorpi-m1"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-14, stars: 35, active: true}

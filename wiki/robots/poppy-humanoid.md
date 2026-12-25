@@ -13,7 +13,13 @@ year: 2013
 license: {hardware: CC-BY-SA-4.0, software: GPL-3.0-only, docs: }
 links: {repo: "https://github.com/poppy-project/poppy-humanoid", docs: , cad: "https://github.com/poppy-project/poppy-humanoid/releases", paper: "https://inria.hal.science/hal-01096338", site: }
 specs: {arms: 2, dof: 25, payload_kg: , reach_mm: , mass_kg: 3.5, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [robotis-mx-28, robotis-mx-64, robotis-ax-12a, "25 Robotis Dynamixel servos: 19 MX-28, 4 MX-64, 2 AX-12"], mcu: , compute: [raspberry-pi, xevelabs-usb2ax, "Raspberry Pi 3 or 4 with Poppy's system image, or a PC through a USB2Dynamixel or USB2AX adapter"], sensors: [], sim_models: ["URDF (poppy-humanoid repo, hardware/URDF)", "V-REP scene (poppy-humanoid repo, software)", "URDF for Poppy Torso and Ergo Jr (robot_descriptions)"], ros2: none}
+stack: {actuators: [robotis-mx-28, robotis-mx-64, robotis-ax-12a, "25 Robotis Dynamixel servos: 19 MX-28, 4 MX-64, 2 AX-12"], mcu: , compute: [raspberry-pi, xevelabs-usb2ax, "Raspberry Pi 3 or 4 with Poppy's system image, or a PC through a USB2Dynamixel or USB2AX adapter"], sensors: [], ros2: none}
+models:
+  - {format: [urdf], shows: Humanoid, url: "https://github.com/poppy-project/poppy-humanoid/tree/master/hardware/URDF", license: CC-BY-SA-4.0}
+  - {format: [urdf], shows: Torso, url: "https://github.com/poppy-project/poppy-torso/tree/master/hardware/URDF", license: none}
+  - {format: [urdf], shows: Ergo Jr, url: "https://github.com/poppy-project/poppy-ergo-jr/tree/master/software/poppy_ergo_jr", license: GPL-3.0}
+  - {format: [sim], shows: "scene for V-REP, now CoppeliaSim", url: "https://github.com/poppy-project/poppy-humanoid/tree/master/software/poppy_humanoid/vrep-scene", license: GPL-3.0}
+loads_as: [poppy_humanoid_description, poppy_torso_description, poppy_ergo_jr_description]
 cost: {type: bom, usd: 8000, as_of: 2015-02-16, source: "https://github.com/poppy-project/poppy-humanoid#build-your-own-poppy-humanoid"}
 build: {difficulty: 3, hours: 7, print_hours: }
 maturity: {last_commit: 2026-12-03, stars: 1120, active: false}

@@ -12,7 +12,14 @@ year: 2012
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/robotiq/robotiq-ros", docs: "https://github.com/robotiq/robotiq-sdk/tree/main/grippers", cad: "https://blog.robotiq.com/hubfs/support-files/2F85_Opened_20190924-Sep-06-2024-02-25-46-4707-PM.step", paper: , site: "https://robotiq.com/products/adaptive-grippers", shop: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85"}
 specs: {dof: 1, payload_kg: 5, reach_mm: , mass_kg: 0.9, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "one electric drive; both fingers coupled through linkages", mcu: "built-in gripper controller, Modbus RTU over RS-485", compute: "host PC or robot controller", sensors: ["finger position", "motor current", "object-detection status", "optional TSF-85 tactile fingertips"], sim_models: ["URDF/Xacro (robotiq/robotiq-ros robotiq_description, 2F-85 and 2F-140)", "MJCF (MuJoCo Menagerie, robotiq_2f85)", "MJCF (MuJoCo Menagerie, robotiq_2f85_v4)", "USD (robotiq/isaacsim_assets, PhysX and Newton variants)", "MJCF (robosuite Robotiq85Gripper and Robotiq140Gripper)"], ros2: official}
+stack: {actuators: "one electric drive; both fingers coupled through linkages", mcu: "built-in gripper controller, Modbus RTU over RS-485", compute: "host PC or robot controller", sensors: ["finger position", "motor current", "object-detection status", "optional TSF-85 tactile fingertips"], ros2: official}
+models:
+  - {format: [urdf], shows: 2F-85 and 2F-140, url: "https://github.com/robotiq/robotiq-ros/tree/main/grippers/robotiq_description/urdf", license: BSD-3-Clause}
+  - {format: [mjcf], shows: 2F-85, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotiq_2f85", license: BSD-2-Clause}
+  - {format: [mjcf], shows: "2F-85, version 4", url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotiq_2f85_v4", license: BSD-2-Clause}
+  - {format: [usd], shows: 2F-85 and 2F-140, url: "https://github.com/robotiq/isaacsim_assets/tree/main/grippers", license: CC-BY-4.0}
+  - {format: [mjcf], shows: "2F-85 and 2F-140, for robosuite", url: "https://github.com/ARISE-Initiative/robosuite/tree/master/robosuite/models/assets/grippers", license: Apache-2.0}
+loads_as: [robotiq_2f85_description, robotiq_2f85_mj_description, robotiq_2f85_v4_description, robotiq_2f85_v4_mj_description]
 cost: {type: retail, usd: 9271.41, as_of: 2026-12-24, source: "https://automationdistribution.com/robotiq-agc-grp-2f85-2f-85"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-17, stars: 13, active: true}

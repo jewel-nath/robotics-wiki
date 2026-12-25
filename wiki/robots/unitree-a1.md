@@ -13,7 +13,15 @@ year: 2020
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/unitreerobotics/unitree_ros", docs: , cad: , paper: , site: "https://www.unitree.com/a1/", shop: "https://www.mybotshop.de/Unitree-A1-Quadruped_1"}
 specs: {dof: 12, payload_kg: 5, reach_mm: , mass_kg: 12, size_mm: "500 x 300 x 400", speed_mps: 3.3, runtime_h: 1}
-stack: {actuators: "12 Unitree joint motors, 33.5 N·m and 21 rad/s each (reseller listing)", mcu: , compute: "Raspberry Pi (Basic) or NVIDIA TX2 / NX (Explorer) for perception, per a reseller listing", sensors: [realsense-d400, "Intel RealSense depth camera", "optional 2D lidar"], sim_models: ["URDF (unitree_ros: a1, aliengo, laikago)", "MJCF (MuJoCo Menagerie unitree_a1)", "Isaac Gym (legged_gym a1 task)", "USD (Isaac Lab A1 velocity task)"], ros2: none}
+stack: {actuators: "12 Unitree joint motors, 33.5 N·m and 21 rad/s each (reseller listing)", mcu: , compute: "Raspberry Pi (Basic) or NVIDIA TX2 / NX (Explorer) for perception, per a reseller listing", sensors: [realsense-d400, "Intel RealSense depth camera", "optional 2D lidar"], ros2: none}
+models:
+  - {format: [urdf], shows: A1, url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/a1_description", license: BSD-3-Clause}
+  - {format: [urdf], shows: AlienGo, url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/aliengo_description", license: BSD-3-Clause}
+  - {format: [urdf], shows: Laikago, url: "https://github.com/unitreerobotics/unitree_ros/tree/master/robots/laikago_description", license: BSD-3-Clause}
+  - {format: [mjcf], shows: A1, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_a1", license: BSD-3-Clause}
+  - {format: [usd], shows: "A1, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/unitree.py", license: }
+  - {format: [sim], shows: "Isaac Gym: A1", url: "https://github.com/leggedrobotics/legged_gym/tree/master/resources/robots/a1", license: BSD-3-Clause}
+loads_as: [a1_description, a1_mj_description, aliengo_description, aliengo_mj_description, laikago_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-13, stars: 1650, active: true}

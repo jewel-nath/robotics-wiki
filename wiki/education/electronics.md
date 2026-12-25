@@ -22,7 +22,7 @@ lithium cells: read [the rules that prevent a fire](../components/power/battery.
 ## What to know
 
 - **Voltage, current, resistance:** voltage pushes, current flows, resistance holds it back. Volts divided by ohms gives amperes.
-- **Ground:** all parts share one common line back. A missing ground is the first thing to look for when nothing works.
+- **Ground:** all parts share one common line back. A missing ground is the first thing to look for when nothing works. [What to check then](../guides/find-a-fault.md).
 - **3.3 V and 5 V:** the pins of an ESP32 are made for 3.3 V. A sensor that answers with 5 V needs two resistors between.
 - **Input and output:** a pin reads a button or a sensor, or it switches something small, such as an LED.
 - **PWM:** switched on and off very fast, a pin dims a light, tells a servo its angle, or sets the speed of a motor.

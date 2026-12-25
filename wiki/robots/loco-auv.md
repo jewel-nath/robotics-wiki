@@ -13,7 +13,9 @@ year: 2020
 license: {hardware: CC-BY-SA-4.0, software: GPL-3.0, docs: CC-BY-SA-4.0}
 links: {repo: "https://github.com/LoCO-AUV/loco_config", docs: "https://github.com/LoCO-AUV/loco_config/wiki", cad: , paper: "https://arxiv.org/abs/2003.09041", site: "https://loco-auv.github.io/", shop: }
 specs: {arms: , dof: 3, payload_kg: , reach_mm: , mass_kg: 12.47, size_mm: , speed_mps: 1.5, runtime_h: }
-stack: {actuators: "3 x Blue Robotics T100 thrusters; the authors name the T200 for new builds", mcu: "Pixhawk with ArduSub; Adafruit Trinket Pro for the small display", compute: [raspberry-pi-4-4gb, "NVIDIA Jetson TX2 for neural networks", "Raspberry Pi 4 (4 GB) for control"], sensors: [usb-camera, "two cameras, one in each tube", "Bar30 depth sensor", "BNO055 IMU"], sim_models: ["Gazebo (loco_gazebo, loco_description)"], ros2: none}
+stack: {actuators: "3 x Blue Robotics T100 thrusters; the authors name the T200 for new builds", mcu: "Pixhawk with ArduSub; Adafruit Trinket Pro for the small display", compute: [raspberry-pi-4-4gb, "NVIDIA Jetson TX2 for neural networks", "Raspberry Pi 4 (4 GB) for control"], sensors: [usb-camera, "two cameras, one in each tube", "Bar30 depth sensor", "BNO055 IMU"], ros2: none}
+models:
+  - {format: [sim], shows: "Gazebo, ROS 1", url: "https://github.com/LoCO-AUV/loco_gazebo", license: GPL-3.0}
 cost: {type: bom, usd: 4000, as_of: 2026-12-25, source: "https://loco-auv.github.io/"}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2025-07-01, stars: 16, active: false}

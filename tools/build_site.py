@@ -41,8 +41,8 @@ from markdown_it.token import Token
 
 import site_pictures
 from calc_to_js import to_javascript
-from build_index import FIGURES, PRICES, SUMS, ToolSet, course_by, course_facts, course_price, course_robot, courses_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, paper_anchor, piece_name, ready_sets, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_skill, tried_version, way_page
-from common import KEBAB, ROOT, ROW_PAGES, SERIES, SHELVES, SKIP_DIRS, as_list, calculators, cost_words, courses, dig, dollars, fixed_words, folders, heading_slug, is_empty, kinds, load_calculator, load_frontmatter, load_yaml, makers, model_rows, page_file, page_slug, papers, read_text, rel, section_of, strip_frontmatter, utf8_output, ways, write_text
+from build_index import FIGURES, PRICES, SUMS, ToolSet, any_page_link, course_by, course_facts, course_price, course_robot, courses_of, fault_anchor, faults_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, models_in, paper_anchor, piece_name, ready_sets, robot_model_link, robots_with_models, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_skill, tried_version, way_page
+from common import KEBAB, ROOT, ROW_PAGES, SERIES, SHELVES, SKIP_DIRS, as_list, calculators, cost_words, courses, dig, dollars, faults, fixed_words, folders, heading_slug, is_empty, kinds, load_calculator, load_frontmatter, load_yaml, makers, model_rows, page_file, page_slug, papers, read_text, rel, section_of, strip_frontmatter, utf8_output, ways, write_text
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
@@ -59,6 +59,8 @@ FIRST_BUDGET = 1000  # in US dollars, where the slider of the front page stands 
 AGENTS = {"claude": "Claude Code", "codex": "Codex"}  # the first word of a line that installs the plugin: whose line it is
 
 COURSES = "wiki/education/courses/README.md"  # made from courses.yaml
+MODELS = "wiki/robots/models/README.md"  # made from the headers of the robots
+FAULTS = "wiki/guides/find-a-fault.md"  # made from faults.yaml
 
 # The sections of the site: their folder and their name. In the order in which the search shows them before somebody types.
 SECTIONS = [
@@ -236,7 +238,7 @@ def about_page(readme: Page) -> Page:
 def is_alone(page: Page, pages: dict[str, Page]) -> bool:
     """A list with no page under its folder: its section stays out of the site until the first one is written. A list made from rows stands
     alone too."""
-    made = {TOOLBOX, COURSES, *(f"wiki/{about['section']}/{folder}/README.md" for folder, about in folders().items() if folder_kinds(folder)), *(rel(set_page(one)) for one in ready_sets())}
+    made = {TOOLBOX, COURSES, MODELS, *(f"wiki/{about['section']}/{folder}/README.md" for folder, about in folders().items() if folder_kinds(folder)), *(rel(set_page(one)) for one in ready_sets())}
     return page.path not in made and not any(path != page.path and path.startswith(posixpath.join(page.folder, "")) for path in pages)
 
 
@@ -273,6 +275,9 @@ def html_link(page: Page, target: str, pages: dict[str, Page]) -> str:
     if kind == "page" and anchor and (choice := filter_of_heading(file, anchor[1:])):  # the site has one table with a filter, and no heading for each kind
         anchor = f"?{choice}"
     return relative(page.address, pages[file].address) + anchor if kind == "page" else on_github(file, anchor)
+
+
+LINK_PARTS = re.compile(r"\[([^\]]*)\]\(([^)]*)\)")
 
 
 def filter_of_heading(file: str, anchor: str) -> str:
@@ -518,7 +523,8 @@ def small(text) -> str:
     return f"<small>{esc(text)}</small>" if text else ""
 
 
-def robot_facts(data: dict) -> list[tuple[str, str]]:
+def robot_facts(page: Page) -> list[tuple[str, str]]:
+    data = page.data
     specs = data.get("specs") or {}
     cost, kind = re.fullmatch(r"(\S*) ?(.*)", cost_words(data.get("cost"))).groups()
     as_of = dig(data, "cost", "as_of")
@@ -531,7 +537,15 @@ def robot_facts(data: dict) -> list[tuple[str, str]]:
         ("Moves by", esc(moves_words(data))),
         ("To build", esc(dig(fixed_words("build_difficulty"), dig(data, "build", "difficulty"), "name") or "")),
         ("Open", OPENNESS.get(data.get("openness"), "")),
+        ("Model files", model_files_fact(page)),
     ]
+
+
+def model_files_fact(page: Page) -> str:
+    """The formats in which a simulator can load this robot, as a link to its line in the list of all models."""
+    forms = [about["name"] for form, about in fixed_words("model_formats").items() if models_in(page.data, form)]
+    names = ", ".join([*(name for name in forms if name.isupper()), *(name.lower() if any(map(str.isupper, forms)) else name for name in forms if not name.isupper())])
+    return f'<a href="models/index.html#{page_slug(ROOT / page.path)}">{esc(names)}</a>' if forms else ""
 
 
 def part_facts(page: Page) -> list[tuple[str, str]]:
@@ -595,7 +609,7 @@ def facts(page: Page) -> str:
     elif page.is_skill:
         rows.append(("Tested with", tested_with(page)))
     if kind == "robot":  # its licence and links stand in the head of its page
-        rows += robot_facts(data)
+        rows += robot_facts(page)
     else:
         rows += [("Licence", licence_fact(data.get("license"))), ("Links", ", ".join(links_of(data, LINK_NAMES)))]
     weights = str(data.get("weights_license") or "")
@@ -826,7 +840,8 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
 
 def styles_of(page: Page) -> tuple[str, ...]:
     learns = page.section[0] in ("wiki/education", "wiki/papers") or page.data.get("calculator")
-    return (*(["list.css"] if page.is_list else []), *(["learn.css"] if learns else []))
+    filtered = page.path in (MODELS, FAULTS)
+    return (*(["list.css"] if page.is_list or filtered else []), *(["learn.css"] if learns or filtered else []))
 
 
 def crumbs(page: Page, pages: dict[str, Page]) -> str:
@@ -850,6 +865,87 @@ def first_paragraph(text: str) -> tuple[str, str]:
     """What stands in the first paragraph, with its links, and the text after it."""
     first = FIRST_PARAGRAPH.match(text)
     return (first.group(1), text[first.end() :]) if first else ("", text)
+
+
+FILTER = (
+    '<form class="filters" aria-label="Filter the list"><div class="found"><label class="word">{label} <input type="search" name="find" autocomplete="off" spellcheck="false"></label>\n'
+    '<p role="status" data-all="{size}">{size}</p></div></form>'
+)
+
+
+def filtered_page(page: Page, pages: dict[str, Page], versions: dict[str, str], title: str, lead: str, label: str, size: str, parts: list[tuple[str, str, list[str]]], look: str, above: str, rest: str) -> str:
+    """A page whose entries hold more than one link: a field that filters them by words, then the entries in groups (anchor, name, entries).
+    names.js filters. `above` stands before the entries and `rest` after them."""
+    links = "".join(f'<a href="#{anchor}">{esc(name)} <b>{len(entries)}</b></a>' for anchor, name, entries in parts)
+    return template("names.html").substitute(
+        crumbs=crumbs(page, pages),
+        title=title,
+        lead=f'<p class="lead">{lead}</p>{above}',
+        jump=f'<nav class="jump" aria-label="Groups of this list">{links}</nav>',
+        filters=FILTER.format(label=label, size=size),
+        to_table="",
+        groups="\n".join(f'<section id="{anchor}"><h2>{esc(name)}</h2>\n<ul class="{look}">\n{chr(10).join(entries)}\n</ul></section>' for anchor, name, entries in parts),
+        none='<div class="none" hidden><p>No entry has these words.</p><button type="button" class="do">Show all again</button></div>',
+        table="",
+        rest=f'<div class="read wide"><div class="text">{rest}</div></div>',
+        scripts=f'<script src="{root_of(page)}names.js?{versions["names.js"]}" defer></script>',
+    )
+
+
+def without_made(text: str, first: str, after: str) -> tuple[str, str]:
+    """What a person wrote before and after the part that build_index.py makes: `first` is how that part starts, `after` the id of the heading behind it."""
+    start = text.index(first)
+    return text[:start], text[text.index(f'<h2 id="{after}">', start) :]
+
+
+def models_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
+    """Every robot that a simulator can load, by its type, with its files, whose they are and their licence."""
+    title, end, text = body.partition("</h1>")
+    lead, text = first_paragraph(text)
+    md = MarkdownIt("commonmark")
+    forms = fixed_words("model_formats")
+
+    def one(path, data: dict) -> str:
+        slug = page_slug(path)
+        lines = "".join(
+            f"<div><dt>{about['name']}</dt><dd>{'<br>'.join(outside_links(md.renderInline(robot_model_link(model))) for model in own)}</dd></div>" for form, about in forms.items() if (own := models_in(data, form))
+        )
+        if names := data.get("loads_as"):
+            lines += f"<div><dt>Loads by name</dt><dd>{', '.join(f'<code>{esc(name)}</code>' for name in names)}</dd></div>"
+        words = " ".join(map(str, [slug, data.get("maker") or "", *(data.get("keywords") or [])]))
+        shown = site_pictures.show(f"robots/{slug}", data["types"][0], root_of(page), copy="small")
+        return f'<li id="{slug}" data-words="{esc(words)}">{shown}<div><h3><a href="../{slug}.html">{esc(robot_name(pages[rel(path)]))}</a></h3>\n<dl>{lines}</dl></div></li>'
+
+    robots = robots_with_models()
+    parts = [(word, about["name"], [one(path, data) for path, data in robots if data["types"][0] == word]) for word, about in fixed_words("robot_types").items()]
+    _, rest = without_made(text, "<p><strong>", "how-to-use-it")
+    return filtered_page(page, pages, versions, title + end, lead, "Robot, maker or format", counted(len(robots), "robot"), [part for part in parts if part[2]], "kits", "", rest)
+
+
+def outside_links(text: str) -> str:
+    return text.replace("<a href=", '<a rel="noopener" href=')
+
+
+def faults_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
+    """The guide to faults: each symptom opens to its causes. Without a script the browser opens them too."""
+    title, end, text = body.partition("</h1>")
+    lead, text = first_paragraph(text)
+    md = MarkdownIt("commonmark")
+    show = md.renderInline
+
+    def one(row: dict) -> str:
+        danger = f'<p class="danger"><b>Danger:</b> {show(row["danger"])}.</p>' if row.get("danger") else ""
+        causes = "".join(
+            f"<li><b>{show(one['cause'])}.</b><p><i>Check</i> {show(one['check'])}{'' if one['check'].endswith('?') else '.'}</p><p><i>Do</i> {show(one['fix'])}.</p></li>" for one in row["causes"]
+        )
+        more = ", ".join(f'<a href="{html_link(page, link[1], pages)}">{esc(link[0])}</a>' for name in row["pages"] for link in [LINK_PARTS.fullmatch(any_page_link(name, ROOT / page.folder)).groups()])
+        words = " ".join([*(row.get("also") or []), "robot"])
+        return f'<li id="{fault_anchor(row)}" data-words="{esc(words)}"><details><summary>{esc(row["symptom"])}</summary>\n{danger}<ol>{causes}</ol>\n<p class="note">More: {more}</p></details></li>'
+
+    parts = [(heading_slug(about["name"]), about["name"], [one(row) for row in faults_of(group)]) for group, about in fixed_words("fault_groups").items() if faults_of(group)]
+    before, rest = without_made(text, "<p><strong>", "where-this-comes-from")
+    before = f'<details class="first" open><summary>{re.search(r"<h2[^>]*>(.*?)</h2>", before)[1]}</summary>{re.sub(r"<h2.*?</h2>", "", before, count=1)}</details>'
+    return filtered_page(page, pages, versions, title + end, lead, "What do you see?", counted(len(faults()), "fault"), parts, "faults", before, rest)
 
 
 def article(page: Page, body: str, pages: dict[str, Page], under: str = "", entries: list[tuple[str, str]] | None = None) -> str:
@@ -925,7 +1021,7 @@ def robot_card(robot: Page, root: str, in_sight: bool = False, in_list: bool = T
 
 def robot_entry(robot: Page) -> dict:
     """What robots.js filters, sorts and compares by."""
-    data, known = robot.data, dict(robot_facts(robot.data))
+    data, known = robot.data, dict(robot_facts(robot))
     evidence = EVIDENCE.get(data.get("evidence"), ("", ""))[0]
     facts = {
         "Cost": known.pop("Cost") or "No public price",
@@ -1503,6 +1599,8 @@ def by_group(section: str, own: list[Page], pages: dict[str, Page]) -> list[tupl
 def guide_group(page: Page, chosen: list[dict], pages: dict[str, Page]) -> str:
     where = Counter(found.page.section[0] for option in page.data.get("options") or [] if (found := option_of(option, pages)))
     for group in chosen:
+        if page_slug(ROOT / page.path) in (group.get("pages") or []):
+            return group["id"]
         sections = group.get("options_in") or []
         if where and 2 * sum(where[section] for section in sections) > where.total():
             return group["id"]
@@ -2381,6 +2479,8 @@ def found_lists(pages: dict[str, Page]) -> list[Found]:
             picture = found_picture(next(filter(site_pictures.find, map(picture_key, rows)), ""), folder)
             found.append(Found(f"{address}?kind={kind}", kind_name(kind), section, sentence_case(kinds()[kind]["about"]), kind, picture, counted(len(rows), "model")))
     found.append(Found(pages[COURSES].address, pages[COURSES].title, "Education", pages[COURSES].summary, "course book video tutorial competition learn", section_picture("wiki/education"), counted(len(courses()), "course")))
+    model_words = "urdf mjcf sdf usd xacro robot model file simulation mujoco gazebo isaac description download"
+    found.append(Found(pages[MODELS].address, pages[MODELS].title, "Robots", pages[MODELS].summary, model_words, section_picture("wiki/robots"), counted(len(robots_with_models()), "robot")))
     toolbox_words = "mcp server skill set plugin ai app agent tools"
     found.append(Found(pages[TOOLBOX].address, pages[TOOLBOX].title, "Build with AI", pages[TOOLBOX].summary, toolbox_words, section_picture("wiki/build-with-ai"), counted(len(toolbox_tools()), "tool")))
     return found
@@ -2435,12 +2535,28 @@ def found_papers(pages: dict[str, Page]) -> list[Found]:
     ]
 
 
+def found_faults(pages: dict[str, Page]) -> list[Found]:
+    """The faults: the search leads to the symptom, which opens."""
+    return [
+        Found(
+            f"{pages[FAULTS].address}#{fault_anchor(row)}",
+            row["symptom"],
+            "Guides",
+            f"Look first: {in_a_line(plain(row['causes'][0]['cause']))}",
+            " ".join(["fault problem trouble", *(row.get("also") or []), *(one["cause"] for one in row["causes"])]),
+            section_picture("wiki/guides"),
+            "fault",
+        )
+        for row in faults()
+    ]
+
+
 def found_page(page: Page, common: set[str]) -> Found:
     """A page. `common` are the headings that many pages share: nobody finds a page by them."""
     data, own, number = page.data, picture_of(page), ""
     names = [fixed_words("tags")[tag]["name"] for tag in data.get("tags") or [] if tag in fixed_words("tags")]
     words = [str(word) for key in ("types", "tags", "keywords", "drive") for word in data.get(key) or []]
-    words += names + [text for level, _, text in page.headings if 1 < level < 4 and text not in common]
+    words += names + [text for level, _, text in page.headings if 1 < level < 4 and text not in common and page.path != FAULTS]  # each fault is found by itself
     if data.get("type") == "robot":
         usd = dig(data, "cost", "usd")
         picture = found_picture(own, data["types"][0])
@@ -2488,7 +2604,7 @@ def search_data(pages: dict[str, Page]) -> str:
     about = {folder for folder, _, _ in SECTION_ROW.findall(pages["README.md"].body)}
     listed = {one.address for one in lists}
     order = [name for _, name in SECTIONS]  # of two results that fit alike, the one whose section stands first there comes first
-    others = [found_page(page, common) for page in pages.values() if page.address not in listed] + found_models(pages) + found_tools(pages) + found_courses(pages) + found_papers(pages)
+    others = [found_page(page, common) for page in pages.values() if page.address not in listed] + found_models(pages) + found_tools(pages) + found_courses(pages) + found_papers(pages) + found_faults(pages)
     found = lists + sorted(others, key=lambda one: order.index(one.section) if one.section in order else len(order))
     sections = list(dict.fromkeys(one.section for one in found))
     pictures = list(dict.fromkeys(one.picture for one in found))
@@ -2617,6 +2733,10 @@ def build() -> tuple[dict[str, Page], list[str]]:
                 main = courses_page(page, body, pages, versions)
             elif page.path == "wiki/papers/README.md":
                 main = papers_page(page, body, pages)
+            elif page.path == MODELS:
+                main = models_page(page, body, pages, versions)
+            elif page.path == FAULTS:
+                main = faults_page(page, body, pages, versions)
             elif page.path == TOOLBOX:
                 main = toolbox_page(page, body, pages, versions)
             elif page.is_list and above == "wiki" and folder in SHELVES:

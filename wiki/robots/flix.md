@@ -13,7 +13,9 @@ year: 2023
 license: {hardware: , software: , docs: }
 links: {repo: "https://github.com/okalachev/flix", docs: "https://github.com/okalachev/flix/blob/master/docs/usage.md", cad: "https://github.com/okalachev/flix/tree/master/docs/assets", paper: , site: "https://quadcopter.dev", shop: }
 specs: {arms: , dof: 4, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "4 x 8520 brushed motors, 3.7 V, each switched by a MOSFET, with 65 mm propellers", mcu: [espressif-esp32, "ESP32 Mini board; ESP32-S3 and C3 boards work too"], compute: "none; a phone or PC steers it over Wi-Fi", sensors: [imu, "GY-91, ICM-20948 or MPU-6050 board"], sim_models: ["Gazebo (in the repository, runs the drone's own code)"], ros2: none}
+stack: {actuators: "4 x 8520 brushed motors, 3.7 V, each switched by a MOSFET, with 65 mm propellers", mcu: [espressif-esp32, "ESP32 Mini board; ESP32-S3 and C3 boards work too"], compute: "none; a phone or PC steers it over Wi-Fi", sensors: [imu, "GY-91, ICM-20948 or MPU-6050 board"], ros2: none}
+models:
+  - {format: [sdf], shows: "drone, runs its own flight code", url: "https://github.com/okalachev/flix/tree/master/gazebo/models/flix", license: none}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-12-23, stars: 2641, active: true}

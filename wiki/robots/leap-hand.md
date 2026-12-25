@@ -12,7 +12,13 @@ year: 2023
 license: {hardware: CC-BY-SA-4.0, software: CC-BY-NC-4.0, docs: }
 links: {repo: "https://github.com/leap-hand/LEAP_Hand_API", docs: "https://v1.leaphand.com/assembly", cad: "https://v1.leaphand.com/cad_request", paper: "https://arxiv.org/abs/2309.06440", site: "https://leaphand.com"}
 specs: {dof: 16, payload_kg: , reach_mm: , mass_kg: 0.595, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [robotis-xc330-m288, robotis-xl330-m288, robotis-dynamixel-x, "16 x Dynamixel XC330-M288-T serial-bus servos (XL330-M288-T in the Lite build)"], mcu: [robotis-u2d2, "none; a Dynamixel U2D2 USB adapter"], compute: "host PC over USB", sensors: ["servo encoders (16), with velocity and current readback"], sim_models: ["URDF (LEAP_Hand_Sim)", "Isaac Gym environment (LEAP_Hand_Sim)", "USD and Isaac Lab environment (LEAP_Hand_Isaac_Lab)", "MJCF (MuJoCo Menagerie, leap_hand)"], ros2: official}
+stack: {actuators: [robotis-xc330-m288, robotis-xl330-m288, robotis-dynamixel-x, "16 x Dynamixel XC330-M288-T serial-bus servos (XL330-M288-T in the Lite build)"], mcu: [robotis-u2d2, "none; a Dynamixel U2D2 USB adapter"], compute: "host PC over USB", sensors: ["servo encoders (16), with velocity and current readback"], ros2: official}
+models:
+  - {format: [urdf], shows: hand, url: "https://github.com/leap-hand/LEAP_Hand_Sim/tree/master/assets/leap_hand", license: MIT}
+  - {format: [mjcf], shows: hand, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/leap_hand", license: MIT}
+  - {format: [usd], shows: "right hand, with an Isaac Lab task", url: "https://github.com/leap-hand/LEAP_Hand_Isaac_Lab/tree/main/source/LEAP_Isaaclab/LEAP_Isaaclab/assets/leap_hand_v1_right", license: none}
+  - {format: [sim], shows: Isaac Gym, url: "https://github.com/leap-hand/LEAP_Hand_Sim/tree/master/leapsim", license: MIT}
+loads_as: [leap_hand_v1_description, leap_hand_mj_description]
 cost: {type: bom, usd: 1771.74, as_of: 2023-08-01, source: "https://v1.leaphand.com/parts"}
 build: {difficulty: 2, hours: 4, print_hours: 24}
 maturity: {last_commit: 2025-10-20, stars: 179, active: false}

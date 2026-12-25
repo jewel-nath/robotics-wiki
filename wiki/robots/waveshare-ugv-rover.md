@@ -13,7 +13,10 @@ year:
 license: {hardware: , software: "Apache-2.0 (ROS 2 workspace); GPL-3.0 (Raspberry Pi program and ESP32 firmware)", docs: }
 links: {repo: "https://github.com/waveshareteam/ugv_ws", docs: "https://github.com/waveshareteam/ugv_rpi", cad: , paper: , site: "https://www.waveshare.com/ugv-rover.htm", shop: "https://www.waveshare.com/ugv-rover.htm"}
 specs: {arms: , dof: 4, payload_kg: , reach_mm: , mass_kg: 2.19, size_mm: "230 x 252 x 255", speed_mps: 1.3, runtime_h: }
-stack: {actuators: [feetech-sts3215-12v, "4 driven wheels; the pan-tilt has ST3215 bus servos"], mcu: [espressif-esp32, "ESP32 on the driver board"], compute: [raspberry-pi, "Raspberry Pi 4B or 5 (4 GB); other kits have a Jetson Orin Nano"], sensors: [luxonis-oak-d-lite, ldrobot-ld19, "5 MP camera with 175 degrees", "ROS 2 kits: D500 lidar and OAK-D Lite depth camera"], sim_models: ["Gazebo and URDF (ugv_gazebo, ugv_description)"], ros2: official}
+stack: {actuators: [feetech-sts3215-12v, "4 driven wheels; the pan-tilt has ST3215 bus servos"], mcu: [espressif-esp32, "ESP32 on the driver board"], compute: [raspberry-pi, "Raspberry Pi 4B or 5 (4 GB); other kits have a Jetson Orin Nano"], sensors: [luxonis-oak-d-lite, ldrobot-ld19, "5 MP camera with 175 degrees", "ROS 2 kits: D500 lidar and OAK-D Lite depth camera"], ros2: official}
+models:
+  - {format: [urdf], shows: "UGV Rover, Beast and RaspRover", url: "https://github.com/waveshareteam/ugv_ws/tree/ros2-humble-develop/src/ugv_main/ugv_description/urdf", license: Apache-2.0}
+  - {format: [sim], shows: Gazebo, url: "https://github.com/waveshareteam/ugv_ws/tree/ros2-humble-develop/src/ugv_main/ugv_gazebo", license: Apache-2.0}
 cost: {type: kit, usd: 244.99, as_of: 2026-12-25, source: "https://www.waveshare.com/ugv-rover.htm"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-11-26, stars: 77, active: true}

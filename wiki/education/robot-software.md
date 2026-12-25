@@ -24,7 +24,7 @@ some Python from [Computer](computer.md).
 - **Frames:** where each part is, seen from the others. [tf2](../software/ros2/tf2.md) keeps count. [Which way x points, and what a
   quaternion is](../concepts/frames-units-and-rotations.md).
 - **URDF:** the file that describes [links and joints](../software/ros2/urdf.md). Viewer, simulator and planner read the same one.
-- **Record and replay:** a bag keeps every message of a run, so you look for a fault without the robot.
+- **Record and replay:** a bag keeps every message of a run, so you look for a fault without the robot. [The usual ones](../guides/find-a-fault.md#ros-2): an empty topic, a missing frame, two computers that do not see each other.
 - **One version for all:** ROS 2 has a release each year, and each belongs to an Ubuntu. This wiki takes
   [Jazzy on Ubuntu 24.04](../software/ros2/ros2.md). ROS 1 is over: leave guides with `roscore` or `catkin_make` alone.
 

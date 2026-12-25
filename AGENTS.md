@@ -8,6 +8,7 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | You want | Open first |
 |---|---|
 | a robot to copy or compare: arms, cost, openness, how it moves | [wiki/robots/README.md](wiki/robots/README.md) |
+| a robot's model for a simulator: URDF, MJCF, SDF or USD, with link and licence | `grep "so-101" wiki/robots/models/README.md` gives one line with all of them ([the list](wiki/robots/models/README.md)); your own from CAD, and how to check one: [the guide](wiki/guides/get-from-cad-to-a-robot-model.md) |
 | to choose or size: an arm, base, motor, lidar, computer, battery, board, server, voice, licence, simulator, SLAM, policy, a way to record data or to teach walking | [wiki/guides/README.md](wiki/guides/README.md), every guide with its answer |
 | to make a circuit board, 3D model, drawing, simulation, firmware or robot software with AI | [wiki/build-with-ai/README.md](wiki/build-with-ai/README.md): for each job the ways compared, `steps.md` and `tests.md` |
 | an MCP server, skill set, plugin or AI app for a job: price, licence, proof, last check | [wiki/build-with-ai/ai-toolbox/README.md](wiki/build-with-ai/ai-toolbox/README.md) |
@@ -17,6 +18,8 @@ agent does the work. All of it is plain Markdown, so open and search the files d
 | to learn robotics: which course, in which order, what to build | [wiki/education/README.md](wiki/education/README.md): nine stages and four ways through them; [every course](wiki/education/courses/README.md) with level, price and the robot it needs |
 | an idea from research: how others taught, built or moved a robot, and whether their code may be used | [wiki/papers/README.md](wiki/papers/README.md), then the one page of the topic |
 | to compute something: torque of a drive motor or an arm's joint, gears, motor heat, battery run time, wire and fuse, PID gains, wheel speeds and odometry, quaternions, inverse kinematics, tipping, sensor fusion, bus speed, a camera's view, delay | [wiki/concepts/README.md](wiki/concepts/README.md); run its calculator with the robot's own numbers, `python tools/calc/<name>.py --help` |
+| what is wrong with a robot: it restarts, shakes, a topic is empty, a policy does nonsense | [wiki/guides/find-a-fault.md](wiki/guides/find-a-fault.md): causes in the order to check them. To read less: `grep -i -B3 -A9 "camera" wiki/guides/faults.yaml` |
+| what a robot must meet before it is sold in the EU, with dates and article numbers | [wiki/guides/what-a-robot-must-meet-before-it-is-sold.md](wiki/guides/what-a-robot-must-meet-before-it-is-sold.md). It is no legal advice: say so when you use it |
 | to do a task: commands, settings, known traps | [skills/README.md](skills/README.md), then that skill's `SKILL.md` before you start |
 | to connect an agent to FreeCAD or KiCad | [mcp/README.md](mcp/README.md) |
 | an idea: problems, products and gaps in farming, health, industry, schools and more | [wiki/applications/README.md](wiki/applications/README.md) |
@@ -59,6 +62,8 @@ Each robot is a git repository of its own: inside the wiki (`projects/<name>/`),
 | More to say about it: traps, wiring, how it compares | a page `wiki/components/<folder>/<maker>-<family>.md`, which its rows name | `templates/part.md` |
 | A tool that stays on the bench | a row in `wiki/lab-tools/<folder>/models.yaml` with its level, and a page only where a reader must choose or can get hurt | [Lab tools](docs/frontmatter.md#lab-tools), `templates/lab-tool.md` |
 | What one job on the bench needs | an entry in `wiki/lab-tools/sets.yaml` | [Sets](docs/frontmatter.md#sets) |
+| A model of a robot for a simulator | a line under `models` in the header of the robot's page | [Models for a simulator](docs/frontmatter.md#models-for-a-simulator) |
+| A fault with its causes, the check for each and the fix | a row in `wiki/guides/faults.yaml` | [Faults](docs/frontmatter.md#faults) |
 | A picture of a robot, component, lab tool or program | `pictures/<folder>/<its page or row>.webp` and its entry in `pictures/credits.yaml` | [Pictures](docs/frontmatter.md#pictures) |
 | A company that makes components or lab tools | an entry in `sources/makers.yaml`, before a row names it | |
 | A tool, library, framework, policy, model or dataset | `wiki/software/<group>/` or `wiki/robot-learning/<folder>/` | `templates/tool.md` |

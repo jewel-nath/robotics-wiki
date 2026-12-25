@@ -13,7 +13,12 @@ year: 2017
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3", docs: "https://emanual.robotis.com/docs/en/platform/op3/introduction/", cad: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP-Series-Data/tree/master/ROBOTIS-OP3", paper: , site: , shop: "https://www.generationrobots.com/en/402897-robotis-op-3.html"}
 specs: {arms: 2, dof: 20, payload_kg: , reach_mm: , mass_kg: 3.5, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [robotis-xm430-w350, robotis-dynamixel-x, "Dynamixel XM430-W350-R servos"], mcu: [robotis-opencr, "OpenCR sub-controller"], compute: [mini-pc, "Intel NUC with Core i3, 8 GB DDR4, 250 GB SSD (2025 version)"], sensors: [logitech-c920, "Logitech C920 HD Pro webcam (1920 x 1080)", "3-axis gyroscope, accelerometer and magnetometer"], sim_models: ["URDF/Xacro (ROBOTIS-OP3-Common: op3_description)", "Gazebo Classic (ROBOTIS-OP3-Common: op3_gazebo, ROS 1 branch)", "MJCF (MuJoCo Menagerie: robotis_op3)"], ros2: official}
+stack: {actuators: [robotis-xm430-w350, robotis-dynamixel-x, "Dynamixel XM430-W350-R servos"], mcu: [robotis-opencr, "OpenCR sub-controller"], compute: [mini-pc, "Intel NUC with Core i3, 8 GB DDR4, 250 GB SSD (2025 version)"], sensors: [logitech-c920, "Logitech C920 HD Pro webcam (1920 x 1080)", "3-axis gyroscope, accelerometer and magnetometer"], ros2: official}
+models:
+  - {format: [urdf], shows: robot, url: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3-Common/tree/master/op3_description/urdf", license: Apache-2.0}
+  - {format: [mjcf], shows: robot, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotis_op3", license: Apache-2.0}
+  - {format: [sim], shows: Gazebo Classic, url: "https://github.com/ROBOTIS-GIT/ROBOTIS-OP3-Common/tree/master/op3_gazebo", license: Apache-2.0}
+loads_as: [op3_mj_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2024-12-13, stars: 165, active: false}

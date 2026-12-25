@@ -12,7 +12,16 @@ year:
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/shadow-robot/sr_common", docs: "https://shadow-robot-company-dexterous-hand.readthedocs-hosted.com/en/latest/", cad: , paper: , site: "https://shadowrobot.com/dexterous-hand-series/"}
 specs: {dof: 20, payload_kg: , reach_mm: , mass_kg: 4.3, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "20 DC motors in the forearm, each pulling a pair of tendons (16 small Maxon motors with 131:1 gearheads, 4 large)", mcu: "PIC32 with an ET1200 EtherCAT chip in the palm", compute: "host PC over EtherCAT (Shadow supplies a NUC and a laptop)", sensors: ["Hall-effect joint angle sensors", "tendon load sensors (40)", "tactile fingertips", "IMU"], sim_models: ["MJCF (MuJoCo Menagerie, shadow_hand, E3M5)", "MJCF (MuJoCo Menagerie, shadow_dexee)", "URDF/Xacro (sr_common, sr_description)", "MJCF of the hand on a UR10 (sr_description, mujoco_models)", "Gazebo (official ROS 1 stack)", "Gymnasium Robotics hand tasks", "Isaac Gym task (IsaacGymEnvs, ShadowHand)"], ros2: none}
+stack: {actuators: "20 DC motors in the forearm, each pulling a pair of tendons (16 small Maxon motors with 131:1 gearheads, 4 large)", mcu: "PIC32 with an ET1200 EtherCAT chip in the palm", compute: "host PC over EtherCAT (Shadow supplies a NUC and a laptop)", sensors: ["Hall-effect joint angle sensors", "tendon load sensors (40)", "tactile fingertips", "IMU"], ros2: none}
+models:
+  - {format: [urdf], shows: hand, url: "https://github.com/shadow-robot/sr_common/tree/noetic-devel/sr_description", license: BSD-3-Clause}
+  - {format: [mjcf], shows: hand on a UR10, url: "https://github.com/shadow-robot/sr_common/tree/noetic-devel/sr_description/mujoco_models", license: BSD-3-Clause}
+  - {format: [mjcf], shows: hand E3M5, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_hand", license: Apache-2.0}
+  - {format: [mjcf], shows: DEX-EE, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/shadow_dexee", license: Apache-2.0}
+  - {format: [usd], shows: "hand, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/shadow_hand.py", license: }
+  - {format: [sim], shows: hand tasks in Gymnasium, url: "https://github.com/Farama-Foundation/Gymnasium-Robotics/tree/main/gymnasium_robotics/envs/shadow_dexterous_hand", license: MIT}
+  - {format: [sim], shows: Isaac Gym task, url: "https://github.com/isaac-sim/IsaacGymEnvs/blob/main/isaacgymenvs/cfg/task/ShadowHand.yaml", license: BSD-3-Clause}
+loads_as: [shadow_hand_mj_description, shadow_dexee_mj_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2025-01-09, stars: 36, active: false}

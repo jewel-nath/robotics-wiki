@@ -13,7 +13,10 @@ year: 2016
 license: {hardware: , software: BSD-2-Clause, docs: }
 links: {repo: "https://github.com/AutoRally/autorally", docs: "https://github.com/AutoRally/autorally/wiki", cad: "https://github.com/AutoRally/autorally_platform_instructions", paper: "https://arxiv.org/abs/1806.00678", site: "https://autorally.github.io/"}
 specs: {dof: 3, payload_kg: , reach_mm: , mass_kg: 21, size_mm: "1000 x 600 x 400", speed_mps: 27, runtime_h: 1}
-stack: {actuators: "Castle Creations 2028 brushless motor with Mamba XL-X ESC; Savox steering servo; Savox servo on Mecatech front hydraulic brakes", mcu: "Teensy LC boards (parts list)", compute: "Mini-ITX PC: quad-core Intel i7, 32 GB RAM, Nvidia GTX 750 Ti", sensors: [gps, "MicroStrain 3DM-GX5-25 IMU", "Hemisphere P307 RTK GPS, 20 Hz", "Hall-effect wheel speed sensors, 70 Hz", "two FLIR Blackfly S global-shutter cameras, 1280 x 1024"], sim_models: ["URDF/xacro (autorally_description)", "Gazebo 9 vehicle and track (autorally_gazebo)"], ros2: none}
+stack: {actuators: "Castle Creations 2028 brushless motor with Mamba XL-X ESC; Savox steering servo; Savox servo on Mecatech front hydraulic brakes", mcu: "Teensy LC boards (parts list)", compute: "Mini-ITX PC: quad-core Intel i7, 32 GB RAM, Nvidia GTX 750 Ti", sensors: [gps, "MicroStrain 3DM-GX5-25 IMU", "Hemisphere P307 RTK GPS, 20 Hz", "Hall-effect wheel speed sensors, 70 Hz", "two FLIR Blackfly S global-shutter cameras, 1280 x 1024"], ros2: none}
+models:
+  - {format: [urdf], shows: car, url: "https://github.com/AutoRally/autorally/tree/melodic-devel/autorally_description/urdf", license: Apache-2.0}
+  - {format: [sim], shows: Gazebo 9 car and track, url: "https://github.com/AutoRally/autorally/tree/melodic-devel/autorally_gazebo", license: Apache-2.0}
 cost: {type: bom, usd: 14635.25, as_of: 2018-03-01, source: "https://github.com/AutoRally/autorally_platform_instructions/blob/V1.4/autorally_platform_parts_list.xlsx"}
 build: {difficulty: 4, hours: 100, print_hours: }
 maturity: {last_commit: 2021-08-16, stars: 793, active: false}

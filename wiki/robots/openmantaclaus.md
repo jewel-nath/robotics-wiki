@@ -13,7 +13,8 @@ year: 2026
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/kushagra77/OpenMantaClaus", docs: "https://github.com/kushagra77/OpenMantaClaus/blob/HEAD/docs/architecture.md", cad: "https://grabcad.com/library/mantaclaus-auv-1", paper: "https://github.com/kushagra77/OpenMantaClaus/blob/HEAD/docs/paper/paper.pdf", site: , shop: }
 specs: {arms: , dof: 5, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "5 thrusters: 2 forward, 3 upward, with ESCs; one underwater servo that drops a ball", mcu: , compute: [raspberry-pi, "Raspberry Pi 4B (8 GB) under a Blue Robotics Navigator board"], sensors: [usb-camera, "eMeet USB webcam", "OpenMV H7 camera for the floor (optional)", "depth sensor", "IMU on the Navigator"], sim_models: [], ros2: official}
+stack: {actuators: "5 thrusters: 2 forward, 3 upward, with ESCs; one underwater servo that drops a ball", mcu: , compute: [raspberry-pi, "Raspberry Pi 4B (8 GB) under a Blue Robotics Navigator board"], sensors: [usb-camera, "eMeet USB webcam", "OpenMV H7 camera for the floor (optional)", "depth sensor", "IMU on the Navigator"], ros2: official}
+models: []
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-11-29, stars: 31, active: true}

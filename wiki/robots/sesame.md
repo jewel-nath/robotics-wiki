@@ -13,7 +13,11 @@ year: 2026
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: https://github.com/dorianborian/sesame-robot, docs: https://github.com/dorianborian/sesame-robot/tree/main/docs, cad: https://github.com/dorianborian/sesame-robot/tree/main/hardware/cad, paper: , site: https://www.doriantodd.com/sesame}
 specs: {dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: "135 x 131 x 92", speed_mps: , runtime_h: }
-stack: {actuators: [pwm-servo, "8x MG90S 180-degree metal-gear micro servos (PWM)"], mcu: [espressif-esp32-s3, "ESP32-S2 (Lolin S2 Mini) or ESP32-S3 (Sesame Distro Board V3.1)"], compute: , sensors: [], sim_models: ["URDF (Sesame Simulator, one-for-all)", "MJCF (lukehollis/sesame-ml)", "URDF (lukehollis/sesame-ml)"], ros2: none}
+stack: {actuators: [pwm-servo, "8x MG90S 180-degree metal-gear micro servos (PWM)"], mcu: [espressif-esp32-s3, "ESP32-S2 (Lolin S2 Mini) or ESP32-S3 (Sesame Distro Board V3.1)"], compute: , sensors: [], ros2: none}
+models:
+  - {format: [mjcf], shows: "robot, by the community", url: "https://github.com/lukehollis/sesame-ml/tree/main/src/sesame_ml/assets/mjcf", license: Apache-2.0}
+  - {format: [urdf], shows: "robot, by the community", url: "https://github.com/lukehollis/sesame-ml/tree/main/src/sesame_ml/assets/urdf", license: Apache-2.0}
+  - {format: [sim], shows: "in the browser, by the community", url: "https://one-for-all.github.io/sesame-robot-sim/", license: }
 cost: {type: bom, usd: 60, as_of: 2026-11-17, source: https://github.com/dorianborian/sesame-robot}
 build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-11-08, stars: 5086, active: true}

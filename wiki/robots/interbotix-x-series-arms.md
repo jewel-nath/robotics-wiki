@@ -12,7 +12,14 @@ year:
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/Interbotix/interbotix_ros_manipulators", docs: "https://docs.trossenrobotics.com/interbotix_xsarms_docs", cad: , paper: , site: "https://trossenrobotics.com/viperx-300"}
 specs: {arms: 1, dof: 7, payload_kg: 0.75, reach_mm: 750, mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [robotis-xm540-w270, robotis-xm430-w350, robotis-dynamixel-x, "Dynamixel XM540-W270 (7) and XM430-W350 (2) smart servos"], mcu: [robotis-u2d2, "none on the arm; ROBOTIS U2D2 USB-to-TTL adapter and a 12 V power hub"], compute: "host PC over USB", sensors: ["servo encoders"], sim_models: ["URDF and Gazebo configs (interbotix_xsarm_descriptions, interbotix_xsarm_gazebo)", "MJCF (MuJoCo Menagerie, trossen_vx300s and trossen_wx250s)", "MJCF (MuJoCo Menagerie, aloha)"], ros2: official}
+stack: {actuators: [robotis-xm540-w270, robotis-xm430-w350, robotis-dynamixel-x, "Dynamixel XM540-W270 (7) and XM430-W350 (2) smart servos"], mcu: [robotis-u2d2, "none on the arm; ROBOTIS U2D2 USB-to-TTL adapter and a 12 V power hub"], compute: "host PC over USB", sensors: ["servo encoders"], ros2: official}
+models:
+  - {format: [urdf], shows: all X-Series arms, url: "https://github.com/Interbotix/interbotix_ros_manipulators/tree/main/interbotix_ros_xsarms/interbotix_xsarm_descriptions/urdf", license: BSD-3-Clause}
+  - {format: [mjcf], shows: ViperX 300 S, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_vx300s", license: BSD-3-Clause}
+  - {format: [mjcf], shows: WidowX 250 S, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/trossen_wx250s", license: BSD-3-Clause}
+  - {format: [mjcf], shows: the ALOHA 2 cell, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/aloha", license: BSD-3-Clause}
+  - {format: [sim], shows: Gazebo, url: "https://github.com/Interbotix/interbotix_ros_manipulators/tree/main/interbotix_ros_xsarms/interbotix_xsarm_gazebo", license: BSD-3-Clause}
+loads_as: [viper_mj_description, widow_mj_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2024-07-10, stars: 184, active: false}

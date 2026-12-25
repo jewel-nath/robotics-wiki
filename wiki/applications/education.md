@@ -14,7 +14,7 @@ last_verified: 2026-12-24
 
 # Education, learning boards and kits
 
-Want to learn robotics yourself? [Education](../education/README.md) has the stages, the courses and what to build. This page is about the products.
+Want to learn robotics yourself? [Education](../education/README.md) has the stages, the courses and what to build. This page is about the products. A kit for children is a toy by law or it is not: [what it must meet in the EU](../guides/what-a-robot-must-meet-before-it-is-sold.md#machine-or-toy).
 
 For teachers, students and builders who want to teach robotics, or to make the thing it is taught with. Prices keep
 their source's currency and year, and were read between 2026-12-14 and 2026-12-24. Robots with a page of their own here

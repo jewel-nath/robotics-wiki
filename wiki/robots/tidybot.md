@@ -13,7 +13,10 @@ year: 2023
 license: {hardware: , software: MIT, docs: CC-BY-4.0}
 links: {repo: "https://github.com/jimmyyhwu/tidybot2", docs: "https://tidybot2.github.io/docs/", cad: "https://github.com/jimmyyhwu/tidybot2-resources", paper: "https://arxiv.org/abs/2412.10447", site: "https://tidybot2.github.io/"}
 specs: {arms: 1, dof: 16, payload_kg: , reach_mm: , mass_kg: 34, size_mm: "540 x 500 x 375", speed_mps: 1, runtime_h: 8}
-stack: {actuators: "8 CTRE Kraken X60 motors in 4 SDS MK4 swerve modules used as powered casters (steer and drive per caster); Kinova Gen3 arm in the reference design", mcu: , compute: [beelink-mini-s12-pro, "onboard mini PC for real-time control (Intel NUC 7 or Beelink Mini S12 Pro used); CTRE CANivore USB-to-CAN adapter; GPU laptop for policy training and inference"], sensors: [ctr-electronics-cancoder, usb-camera, "CTRE CANcoder steering encoder per caster", "Logitech USB base camera", "Kinova Gen3 wrist camera"], sim_models: ["MJCF, base with Kinova Gen3 and Robotiq 2F-85 (tidybot2 models/)", "MJCF (MuJoCo Menagerie, stanford_tidybot)"], ros2: none}
+stack: {actuators: "8 CTRE Kraken X60 motors in 4 SDS MK4 swerve modules used as powered casters (steer and drive per caster); Kinova Gen3 arm in the reference design", mcu: , compute: [beelink-mini-s12-pro, "onboard mini PC for real-time control (Intel NUC 7 or Beelink Mini S12 Pro used); CTRE CANivore USB-to-CAN adapter; GPU laptop for policy training and inference"], sensors: [ctr-electronics-cancoder, usb-camera, "CTRE CANcoder steering encoder per caster", "Logitech USB base camera", "Kinova Gen3 wrist camera"], ros2: none}
+models:
+  - {format: [mjcf], shows: base with Kinova Gen3 and Robotiq 2F-85, url: "https://github.com/jimmyyhwu/tidybot2/tree/main/models", license: MIT}
+  - {format: [mjcf], shows: robot, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/stanford_tidybot", license: MIT}
 cost: {type: bom, usd: 5379.63, as_of: 2024-10-01, source: "https://tidybot2.github.io/docs/bom/"}
 build: {difficulty: 3, hours: 10, print_hours: }
 maturity: {last_commit: 2025-03-27, stars: 626, active: false}

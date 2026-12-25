@@ -13,7 +13,9 @@ year: 2008
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/ros-naoqi/naoqi_driver2", docs: "http://doc.aldebaran.com/2-8/family/nao_technical/index_dev_naov6.html", cad: , paper: "https://doi.org/10.1109/ROBOT.2009.5152516", site: "https://maxtronics.com/en/nao", shop: "https://www.robotlab.com/store/nao-v6-standard-edition/"}
 specs: {arms: 2, dof: 25, payload_kg: , reach_mm: , mass_kg: 5.48, size_mm: , speed_mps: , runtime_h: 1.5}
-stack: {actuators: "DC motors with reduction gears (five motor types)", mcu: , compute: "Intel Atom E3845 quad-core 1.91 GHz, 4 GB DDR3, 32 GB eMMC; NAOqi OS (Gentoo-based Linux)", sensors: ["two 5 MP cameras", "four microphones", "sonar", "IMU (gyroscope and accelerometer)", "force sensors in each foot", "tactile sensors on head, hands and feet"], sim_models: ["URDF/Xacro (ros-naoqi/nao_robot nao_description, ROS 1)", "meshes (ros-naoqi/nao_meshes2, CC-BY-NC-ND-4.0)"], ros2: community}
+stack: {actuators: "DC motors with reduction gears (five motor types)", mcu: , compute: "Intel Atom E3845 quad-core 1.91 GHz, 4 GB DDR3, 32 GB eMMC; NAOqi OS (Gentoo-based Linux)", sensors: ["two 5 MP cameras", "four microphones", "sonar", "IMU (gyroscope and accelerometer)", "force sensors in each foot", "tactile sensors on head, hands and feet"], ros2: community}
+models:
+  - {format: [urdf], shows: "V3.2 to V5, ROS 1; meshes apart, not for business", url: "https://github.com/ros-naoqi/nao_robot/tree/master/nao_description/urdf", license: BSD-3-Clause}
 cost: {type: retail, usd: 16990, as_of: 2026-12-24, source: "https://www.robotlab.com/store/nao-v6-standard-edition/"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-06-22, stars: 21, active: true}

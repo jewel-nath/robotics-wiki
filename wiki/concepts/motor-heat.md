@@ -3,7 +3,7 @@ type: concept
 name: Motor heat
 summary: Why a motor gives three times its rated torque for a second and burns after a minute, how long an overload may last, and how much of the time a joint may work that hard; with a calculator that errs on the careful side.
 tags: [safety, torque-control]
-keywords: [motor, heat, hot, overheating, overload, thermal, time-constant, i2t, rated-torque, peak-torque, stall, duty-cycle, winding, temperature, burn, calculator]
+keywords: [motor-gets-hot, motor, heat, hot, overheating, overload, thermal, time-constant, i2t, rated-torque, peak-torque, stall, duty-cycle, winding, temperature, burn, calculator]
 area: control
 calculator: tools/calc/motor_heat.py
 prerequisites: [size-an-arm-joint]

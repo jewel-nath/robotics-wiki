@@ -13,7 +13,8 @@ year: 2020
 license: {hardware: MIT, software: MIT, docs: MIT}
 links: {repo: https://github.com/ob-f/OpenBot, docs: https://github.com/ob-f/OpenBot/tree/master/body, cad: https://github.com/ob-f/OpenBot/tree/master/body, paper: https://arxiv.org/abs/2008.10631, site: https://www.openbot.org}
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: 0.7, size_mm: "240 x 150 x 120", speed_mps: 1.5, runtime_h: 0.75}
-stack: {actuators: [dc-gear-motor, "4x TT gear motors driven as a left pair and a right pair"], mcu: [espressif-esp32, "Arduino Nano (ATmega328P) or ESP32 dev kit"], compute: Android smartphone (iOS app in beta) linked over USB serial or Bluetooth, sensors: [distance-sensor, phone camera, phone IMU and GPS, LM393 optical wheel speed sensors (optional), ultrasonic distance sensor (optional), battery voltage divider], sim_models: [], ros2: none}
+stack: {actuators: [dc-gear-motor, "4x TT gear motors driven as a left pair and a right pair"], mcu: [espressif-esp32, "Arduino Nano (ATmega328P) or ESP32 dev kit"], compute: Android smartphone (iOS app in beta) linked over USB serial or Bluetooth, sensors: [distance-sensor, phone camera, phone IMU and GPS, LM393 optical wheel speed sensors (optional), ultrasonic distance sensor (optional), battery voltage divider], ros2: none}
+models: []
 cost: {type: bom, usd: 50, as_of: 2021-03-10, source: https://arxiv.org/abs/2008.10631}
 build: {difficulty: 2, hours: , print_hours: 23}
 maturity: {last_commit: 2026-11-16, stars: 3671, active: true}

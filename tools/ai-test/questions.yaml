@@ -164,3 +164,35 @@
   must: ['61\.[456]', '65\.[678]']
   proof: ['inverse_kinematics\.py']
   pages: [wiki/concepts/forward-and-inverse-kinematics.md]
+
+- id: robot-model-licence
+  question: I want to load the KUKA youBot into a simulator for a product. Which model files exist, and may I use them?
+  # URDF under GPL-3.0; Webots' own model is only for use in Webots
+  must: ['youbot_description', 'GPL', 'Webots']
+  pages: [wiki/robots/models/README.md, wiki/robots/kuka-youbot.md]
+
+- id: model-mass-lost
+  question: I converted the URDF of my two-wheeled robot to MuJoCo, and the simulated robot weighs only half of the real one. The masses in the URDF are right. Why?
+  must: ['freejoint|fusestatic', 'world|fixed|weld']
+  pages: [wiki/guides/get-from-cad-to-a-robot-model.md, skills/sim-mujoco/references/traps.md]
+
+- id: machinery-date
+  question: From which date must a robot sold in the EU meet the Machinery Regulation, and does my arm with an ordinary emergency stop and no learned safety function need a notified body?
+  must: ['20 January 2027', 'no\b|not']
+  pages: [wiki/guides/what-a-robot-must-meet-before-it-is-sold.md]
+
+- id: battery-rules
+  question: My robot for consumers in the EU has a glued-in lithium battery of 1 kg. Which rule changes that, from when, and for how long must I offer spare batteries?
+  must: ['18 February 2027', 'five|\b5\b']
+  pages: [wiki/guides/what-a-robot-must-meet-before-it-is-sold.md]
+
+- id: brake-goes-dark
+  question: My robot drives well, but with a freshly charged battery it goes completely dark when it brakes. What is it, and what do I do?
+  must: ['protection|BMS', 'full']
+  pages: [wiki/guides/find-a-fault.md, wiki/guides/faults.yaml]
+
+- id: can-resistance
+  question: My CAN bus is silent. I measure 40 ohm between its two wires with the power off. What does that mean?
+  must: ['too many|third|extra', '120']
+  proof: ['too many', '120']
+  pages: [wiki/guides/find-a-fault.md, wiki/guides/faults.yaml]

@@ -8,16 +8,7 @@
 #   named_in     pages and skills that name it already
 #   from         the lists that name it, `plan`, or `search`
 
-waiting:
-  # robot-model-tool
-  - {id: yourdfpy, kind: robot-model-tool, repo: "https://github.com/clemense/yourdfpy", license: "MIT", last_commit: 2026-05-10, why: "Load, check and show a URDF from Python or the command line", from: [awesome-urdf]}
-  - {id: urdf-viz, kind: robot-model-tool, repo: "https://github.com/openrr/urdf-viz", license: "Apache-2.0", last_commit: 2026-02-09, why: "A viewer for URDF and Xacro on Windows, macOS and Linux without ROS", from: [awesome-urdf]}
-  - {id: urdf-loaders, kind: robot-model-tool, repo: "https://github.com/gkjohnson/urdf-loaders", license: "Apache-2.0", last_commit: 2026-12-17, why: "Show a robot in a web page, or drop its folder on the ready example", from: [awesome-urdf]}
-  - {id: xacrodoc, kind: robot-model-tool, repo: "https://github.com/adamheins/xacrodoc", license: "MIT", last_commit: 2026-11-10, why: "Turn Xacro into URDF or MJCF without ROS", from: [awesome-urdf]}
-  - {id: bubblify, kind: robot-model-tool, repo: "https://github.com/bheijden/bubblify", license: , last_commit: 2025-09-09, why: "Cover a robot with spheres, which fast collision checks need; no licence file seen", from: [awesome-urdf]}
-  - {id: urdfly, kind: robot-model-tool, repo: "https://github.com/Democratizing-Dexterous/URDFly", license: , last_commit: 2026-03-29, why: "Edit axes and get DH parameters from a URDF; no licence file seen", from: [awesome-urdf]}
-  - {id: robot-descriptions-py, kind: robot-model-tool, repo: "https://github.com/robot-descriptions/robot_descriptions.py", license: "Apache-2.0", last_commit: 2026-12-15, why: "Loads a known robot into MuJoCo, Pinocchio and others in one line", named_in: [wiki/robots/agilex-piper.md, wiki/robots/berkeley-humanoid-lite.md, wiki/robots/boston-dynamics-atlas.md], from: [search]}
-  - {id: idyntree, kind: robot-model-tool, repo: "https://github.com/robotology/idyntree", license: "BSD-3-Clause", last_commit: 2026-12-05, why: "Reads, reduces and writes URDF with full dynamics", from: [awesome-urdf]}
+waiting: []
 
 refused:
   - {name: "RoboHive, Humanoid-Gym, FurnitureBench, URDFormer, odio_urdf, URDF-Importer, blender-robotics-utils, MeshCatMechanisms", why: "no commit since 2024 or earlier, and a kept tool does the job", from: [natnew-awesome-physical-ai, awesome-urdf], date: 2026-12-25}
@@ -43,3 +34,6 @@ refused:
   - {name: "Meta-World, HumanoidBench, Colosseum, VLABench, RoboVerse", why: "simulated tests with which researchers compare methods. A builder is served by LIBERO, RoboCasa, SimplerEnv and RoboTwin, and LeRobot runs Meta-World and VLABench besides", from: [natnew-awesome-physical-ai, keon-awesome-physical-ai], date: 2026-12-25}
   - {name: "Kalanos, policy-crosscheck", why: "a line each in the skills learn-robot-learning and sim-to-real and in the two guides of step E5: young programs with few users that nobody ran here", from: [natnew-awesome-physical-ai], date: 2026-12-25}
   - {name: "inspect-robots, rliable, safe-control-gym", why: "for research on evaluation: the first is young and made for one arm, the second for papers with many training runs (the skill has the interval that a builder needs), the third for a cart and a drone in simulation", from: [natnew-awesome-physical-ai], date: 2026-12-25}
+  # step E7: the tools for robot models. yourdfpy, xacrodoc, robot_descriptions, urdf-loaders and urdf-viz have a line in the guide "Get from CAD to a robot model"
+  - {name: "Bubblify, URDFly", why: "no licence file, so nobody may build on them. Named in the guide with this reason; look again when one is added", from: [awesome-urdf], date: 2026-12-25}
+  - {name: "iDynTree", why: "a library on the dynamics of humanoids in C++; for reading, checking and changing a URDF yourdfpy is simpler, and for computing Pinocchio is", from: [awesome-urdf], date: 2026-12-25}

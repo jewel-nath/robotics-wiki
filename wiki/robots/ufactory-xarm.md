@@ -12,7 +12,13 @@ year: 2018
 license: {hardware: , software: BSD-3-Clause, docs: }
 links: {repo: "https://github.com/xArm-Developer/xarm_ros2", docs: "https://docs.xarm.ufactory.cc", cad: , paper: , site: "https://www.ufactory.cc", shop: "https://www.shop.ufactory.cc/products/xarm-6"}
 specs: {arms: 1, dof: 6, payload_kg: 5, reach_mm: 700, mass_kg: 12.5, size_mm: , speed_mps: 1, runtime_h: }
-stack: {actuators: "6 joint drives; motor and reducer types not published", mcu: , compute: "AC or DC control box; host PC over Ethernet", sensors: ["joint position sensing", "optional 6-axis force/torque sensor at the wrist"], sim_models: ["URDF/Xacro and Gazebo (xarm_ros2 xarm_description: xArm5, xArm6, xArm7, Lite 6, 850)", "MJCF (MuJoCo Menagerie: ufactory_xarm7, ufactory_lite6)", "URDF and MJCF (robot_descriptions: xarm6, xarm7)"], ros2: official}
+stack: {actuators: "6 joint drives; motor and reducer types not published", mcu: , compute: "AC or DC control box; host PC over Ethernet", sensors: ["joint position sensing", "optional 6-axis force/torque sensor at the wrist"], ros2: official}
+models:
+  - {format: [urdf], shows: "xArm 5, 6 and 7, Lite 6, 850", url: "https://github.com/xArm-Developer/xarm_ros2/tree/humble/xarm_description/urdf", license: BSD-3-Clause}
+  - {format: [mjcf], shows: xArm 7, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_xarm7", license: BSD-3-Clause}
+  - {format: [mjcf], shows: Lite 6, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/ufactory_lite6", license: BSD-3-Clause}
+  - {format: [sim], shows: Gazebo, url: "https://github.com/xArm-Developer/xarm_ros2/tree/humble/xarm_gazebo", license: BSD-3-Clause}
+loads_as: [xarm6_description, xarm7_description, xarm7_mj_description]
 cost: {type: retail, usd: 8399, as_of: 2026-12-24, source: "https://www.shop.ufactory.cc/products/xarm-6"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-10-20, stars: 284, active: true}

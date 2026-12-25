@@ -12,7 +12,15 @@ year: 2013
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/lbr-stack/lbr_fri_ros2_stack", docs: "https://lbr-stack.readthedocs.io/en/latest", cad: , paper: , site: "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/lbr-iiwa"}
 specs: {arms: 1, dof: 7, payload_kg: 14, reach_mm: 820, mass_kg: 29.9, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: "7 joints, each with an integrated joint torque sensor", mcu: , compute: "KUKA Sunrise Cabinet (quad-core, Sunrise.OS, Java); external PC over FRI for real-time control", sensors: ["joint position sensing", "joint torque sensors in all 7 axes"], sim_models: ["URDF/Xacro and Gazebo (lbr_fri_ros2_stack: iiwa7, iiwa14, med7, med14)", "URDF and SDF (Drake models repository, iiwa_description: iiwa 14 and dual iiwa 14)", "MJCF (MuJoCo Menagerie, kuka_iiwa_14, from Drake)", "URDF and MJCF (robot_descriptions: iiwa7, iiwa14)"], ros2: community}
+stack: {actuators: "7 joints, each with an integrated joint torque sensor", mcu: , compute: "KUKA Sunrise Cabinet (quad-core, Sunrise.OS, Java); external PC over FRI for real-time control", sensors: ["joint position sensing", "joint torque sensors in all 7 axes"], ros2: community}
+models:
+  - {format: [urdf], shows: iiwa 7, url: "https://github.com/lbr-stack/lbr_iiwa7_r800_description/tree/main/urdf", license: Apache-2.0}
+  - {format: [urdf], shows: iiwa 14, url: "https://github.com/lbr-stack/lbr_iiwa14_r820_description/tree/main/urdf", license: Apache-2.0}
+  - {format: [urdf], shows: med 7, url: "https://github.com/lbr-stack/lbr_med7_r800_description/tree/main/urdf", license: Apache-2.0}
+  - {format: [urdf], shows: med 14, url: "https://github.com/lbr-stack/lbr_med14_r820_description/tree/main/urdf", license: Apache-2.0}
+  - {format: [urdf, sdf], shows: "iiwa 14, one and two arms, for Drake", url: "https://github.com/RobotLocomotion/models/tree/master/iiwa_description", license: BSD-3-Clause}
+  - {format: [mjcf], shows: iiwa 14, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/kuka_iiwa_14", license: BSD-3-Clause}
+loads_as: [iiwa7_description, iiwa14_description, iiwa14_mj_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2026-11-06, stars: 277, active: true}

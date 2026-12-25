@@ -13,7 +13,10 @@ year:
 license: {hardware: , software: MIT AND GPL-3.0-or-later AND BSD-2-Clause, docs: MIT}
 links: {repo: "https://github.com/legalaspro/fastbot_ros2", docs: "https://github.com/legalaspro/fastbot_ros2/tree/main/docs", cad: "https://cad.onshape.com/documents/b0b371ba1d3a5a7dc9377afc/w/c05bdd60c2cf92ba7ce8d44b/e/d3e2768fac589891cdd620be", paper: , site: "https://www.theconstruct.ai/fastbot/"}
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [dc-gear-motor, dc-motor-driver, "2 DC gear motors with encoders (6 V TT motors in the open build, 12 V in the kit) on an L298N driver"], mcu: "Arduino Nano running ros_arduino_bridge", compute: [raspberry-pi, "Raspberry Pi 4 or 5"], sensors: [lslidar-n10, raspberry-pi-camera, "Leishen N10 2D lidar", "Raspberry Pi camera", "wheel encoders"], sim_models: ["URDF with Gazebo Classic plugins (fastbot_ros2)", "URDF with Gazebo Classic plugins (fastbot)"], ros2: community}
+stack: {actuators: [dc-gear-motor, dc-motor-driver, "2 DC gear motors with encoders (6 V TT motors in the open build, 12 V in the kit) on an L298N driver"], mcu: "Arduino Nano running ros_arduino_bridge", compute: [raspberry-pi, "Raspberry Pi 4 or 5"], sensors: [lslidar-n10, raspberry-pi-camera, "Leishen N10 2D lidar", "Raspberry Pi camera", "wheel encoders"], ros2: community}
+models:
+  - {format: [urdf], shows: "robot with plugins for Gazebo Classic, ROS 2", url: "https://github.com/legalaspro/fastbot_ros2/tree/main/fastbot_description/models/urdf", license: MIT}
+  - {format: [urdf], shows: "robot with plugins for Gazebo Classic, ROS 1", url: "https://github.com/legalaspro/fastbot/tree/main/fastbot_description/models/urdf", license: MIT}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 2, hours: , print_hours: }
 maturity: {last_commit: 2025-12-23, stars: 2, active: false}

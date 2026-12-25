@@ -13,7 +13,9 @@ year:
 license: {hardware: , software: AGPL-3.0, docs: }
 links: {repo: "https://github.com/waveshareteam/roarm_m2", docs: "https://docs.waveshare.com/RoArm-M2-GA", cad: , paper: , site: "https://www.waveshare.com/roarm-m2-s.htm", shop: "https://www.waveshare.com/roarm-m2-s.htm"}
 specs: {arms: 1, dof: 4, payload_kg: 0.5, reach_mm: 508, mass_kg: 0.93, size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [feetech-sts3215-12v, "5 bus servos: ST3215 in the M2-S, ST3235 in the M2-Pro"], mcu: [espressif-esp32, "ESP32 on its own driver board"], compute: "none needed; a PC or Raspberry Pi for ROS 2", sensors: ["12-bit encoder in each servo"], sim_models: ["URDF for RViz and MoveIt 2 (roarm_ws_em0)"], ros2: official}
+stack: {actuators: [feetech-sts3215-12v, "5 bus servos: ST3215 in the M2-S, ST3235 in the M2-Pro"], mcu: [espressif-esp32, "ESP32 on its own driver board"], compute: "none needed; a PC or Raspberry Pi for ROS 2", sensors: ["12-bit encoder in each servo"], ros2: official}
+models:
+  - {format: [urdf], shows: "arm, with MoveIt 2", url: "https://github.com/waveshareteam/roarm_ws_em0/tree/ros2-humble/src/roarm_main/roarm_description/urdf", license: MIT}
 cost: {type: kit, usd: 179.99, as_of: 2026-12-25, source: "https://www.waveshare.com/roarm-m2-s.htm"}
 build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2025-01-13, stars: 43, active: false}

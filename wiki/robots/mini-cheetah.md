@@ -13,7 +13,11 @@ year: 2019
 license: {hardware: , software: MIT, docs: }
 links: {repo: "https://github.com/mit-biomimetics/Cheetah-Software", docs: , cad: , paper: "https://ieeexplore.ieee.org/document/8793865", site: "https://biomimetics.mit.edu/"}
 specs: {dof: 12, payload_kg: , reach_mm: , mass_kg: 9, size_mm: , speed_mps: 3.7, runtime_h: }
-stack: {actuators: "12 custom actuators: small drone and RC-plane motors with 6:1 planetary gearboxes; 9.33:1 at the knee in the software model", mcu: "one 3-phase motor driver with integrated position sensor per actuator (bgkatz/3phase_integrated)", compute: , sensors: ["motor position sensor on each driver", "orientation estimate for the body"], sim_models: ["Cheetah-Software simulator (C++, Qt) with OBJ meshes", "URDF (third-party mini_cheetah_urdf, via robot_descriptions)"], ros2: none}
+stack: {actuators: "12 custom actuators: small drone and RC-plane motors with 6:1 planetary gearboxes; 9.33:1 at the knee in the software model", mcu: "one 3-phase motor driver with integrated position sensor per actuator (bgkatz/3phase_integrated)", compute: , sensors: ["motor position sensor on each driver", "orientation estimate for the body"], ros2: none}
+models:
+  - {format: [urdf], shows: "robot, by somebody else", url: "https://github.com/Derek-TH-Wang/mini_cheetah_urdf/tree/master/urdf", license: "own terms: name its author"}
+  - {format: [sim], shows: "MIT's own simulator in C++", url: "https://github.com/mit-biomimetics/Cheetah-Software/tree/master/sim", license: MIT}
+loads_as: [mini_cheetah_description]
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2019-11-21, stars: 3336, active: false}

@@ -18,6 +18,7 @@ metadata:
 A simulation is a **cross-check on your calculations, never evidence.** It rests on assumed grip and masses, so say so in
 every result, and let tests on the robot decide. The helpers were run on MuJoCo 3.14.0 and 4.0.1; the lessons come from
 three private robots simulated in 2026. What MuJoCo is and how to install it: [MuJoCo](../../wiki/software/simulation/mujoco.md).
+A model of a known robot: [robot models](../../wiki/robots/models/README.md). From CAD or a URDF: [the guide](../../wiki/guides/get-from-cad-to-a-robot-model.md).
 
 ## When to use
 

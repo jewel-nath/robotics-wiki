@@ -4,7 +4,7 @@
 # dependencies = ["pyyaml>=6"]
 # ///
 """Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the sets of lab tools, the
-courses and the ways through them, the papers, the examples of the calculators, the lists of candidates, the pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
+courses and the ways through them, the faults, the models of the robots, the papers, the examples of the calculators, the lists of candidates, the pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
@@ -38,11 +38,13 @@ from common import (
     SERIES,
     SHELVES,
     WIKI_SECTIONS,
+    any_page,
     as_date,
     as_list,
     calculators,
     courses,
     dig,
+    faults,
     fixed_words,
     folders,
     heading_slug,
@@ -443,6 +445,7 @@ def check_pages(report: Report, schema: dict) -> None:
 
             if kind == "robot":
                 check_difficulty(report, where, data.get("build"))
+                check_robot_models(report, where, data, rules["models"])
             if kind in ROW_PAGES:
                 check_row_page(report, where, path, data, schema)
             if section == "software":
@@ -451,6 +454,33 @@ def check_pages(report: Report, schema: dict) -> None:
                     report.error(where, "E005", f"software goes in one of: {', '.join(software_folders)}")
                 elif data.get("area") and data["area"] not in software_folders[folder]:
                     report.error(where, "E005", f"area '{data['area']}' does not match folder '{folder}/'")
+
+
+def check_robot_models(report: Report, where: str, data: dict, rules: dict) -> None:
+    """The models of a robot in its header, from which wiki/robots/models/ is made."""
+    if "sim_models" in (data.get("stack") or {}):
+        report.error(where, "E031", "'stack.sim_models' is now 'models', with a link for each: see docs/frontmatter.md")
+    if not isinstance(data.get("models"), list):
+        report.error(where, "E031", "'models' is missing; write [] when no model can be had")
+        return
+    seen = set()
+    for number, model in enumerate(data["models"], 1):
+        if not isinstance(model, dict) or set(model) != set(rules["fields"]):
+            report.error(where, "E031", f"model {number} needs the fields {', '.join(rules['fields'])}")
+            continue
+        for field in rules["required"]:
+            if is_empty(model[field]):
+                report.error(where, "E031", f"model {number}: '{field}' is empty")
+        check_enum(report, where, "format", model["format"], list(fixed_words("model_formats")))
+        if not re.match(r"https?://", str(model["url"])):
+            report.error(where, "E031", f"model {number}: 'url' must be a link")
+        key = (model["url"], model["shows"])
+        if key in seen:
+            report.error(where, "E031", f"'{model['url']}' stands here twice")
+        seen.add(key)
+    for name in data.get("loads_as") or []:
+        if not str(name).endswith("_description"):
+            report.error(where, "E031", f"'loads_as' names '{name}'; the names of robot_descriptions end with _description")
 
 
 def check_job(report: Report, where: str, path: Path, name: str, names: list[str]) -> None:
@@ -544,6 +574,51 @@ def check_courses(report: Report, schema: dict) -> None:
             report.error(where, "E028", "every stage stands once, under 'take' or under 'skip'")
         if way.get("page") and not page_file(way["page"]):
             report.error(where, "E028", f"page 'wiki/{way['page']}' does not exist")
+
+
+FAULTS = "wiki/guides/faults.yaml"
+
+
+def check_faults(report: Report, schema: dict) -> None:
+    """The rows of wiki/guides/faults.yaml, from which the guide "Find a fault" is made."""
+    rules, seen = schema["fault"], set()
+
+    def length(where: str, field: str, text) -> None:
+        if is_empty(text) or not isinstance(text, str):
+            report.error(where, "E030", f"'{field}' is empty or no text")
+        elif len(text) > rules["letters"][field]:
+            report.error(where, "E030", f"'{field}' has {len(text)} letters; at most {rules['letters'][field]}")
+        elif text.endswith("."):
+            report.error(where, "E030", f"'{field}' ends with a full stop: the page sets it itself")
+
+    for number, row in enumerate(rows_in(report, FAULTS, "E030", faults), 1):
+        where = f"{FAULTS} [{row.get('id') or number}]"
+        if set(rules["required"]) - set(row) or set(row) - set(rules["required"] + rules["optional"]):
+            report.error(where, "E030", f"a fault has the fields {', '.join(rules['required'])}, and may have {', '.join(rules['optional'])}")
+            continue
+        if not KEBAB.fullmatch(str(row["id"])):
+            report.error(where, "E030", "the id must be kebab-case")
+        for key in (row["id"], str(row["symptom"]).lower()):
+            if key in seen:
+                report.error(where, "E030", f"'{key}' stands here twice")
+            seen.add(key)
+        check_enum(report, where, "group", row["group"], list(fixed_words("fault_groups")))
+        check_list(report, where, "also", row.get("also"), None)
+        length(where, "symptom", row["symptom"])
+        if "danger" in row:
+            length(where, "danger", row["danger"])
+        causes = row["causes"] if isinstance(row["causes"], list) else []
+        if not 1 <= len(causes) <= rules["most_causes"]:
+            report.error(where, "E030", f"a fault has one to {rules['most_causes']} causes, the one that is checked for nothing first")
+        for cause in causes:
+            if not isinstance(cause, dict) or set(cause) != set(rules["cause"]):
+                report.error(where, "E030", f"a cause has the fields {', '.join(rules['cause'])}, in quotes when it has a comma")
+                continue
+            for field in rules["cause"]:
+                length(where, field, cause[field])
+        for name in as_list(row["pages"]):
+            if not any_page(str(name)):
+                report.error(where, "E030", f"page '{name}' does not exist; write it from the root, such as skills/fw-mcu")
 
 
 def check_picks(report: Report, kind: str, known: dict[str, set]) -> None:
@@ -1175,6 +1250,7 @@ def main() -> int:
     check_pages(report, schema)
     check_courses(report, schema)
     check_papers(report, schema)
+    check_faults(report, schema)
     check_calculators(report)
     check_source_notes(report, schema, registry)
     check_candidates(report, schema, registry)

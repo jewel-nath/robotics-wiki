@@ -358,6 +358,25 @@ playbook_stages:  # the files of playbooks/, in the order of the path from the i
   deployment: {name: Deployment, about: "daily use, updates, several robots"}
   showing: {name: Showing it, about: "documents and films"}
 
+model_formats:  # `format` of a model in the header of a robot. In the order of the columns of wiki/robots/models/
+  urdf: {name: URDF, about: "links and joints for ROS, as URDF or as Xacro, which becomes URDF"}
+  mjcf: {name: MJCF, about: "MuJoCo's own file"}
+  sdf: {name: SDF, about: "Gazebo's own file"}
+  usd: {name: USD, about: "for Isaac Sim and Isaac Lab"}
+  sim: {name: Ready simulation, about: "a world, a package or a program in which the robot runs already"}
+
+fault_groups:  # `group` of a fault in wiki/guides/faults.yaml, in the order of the guide "Find a fault"
+  power: {name: Power and start, about: "it does not start, restarts, blows a fuse or gets hot"}
+  connection: {name: Computer and cables, about: "the board is not found, or a serial line, CAN or RS485 is silent"}
+  motors: {name: Motors and wheels, about: "it hums, runs the wrong way, runs away or tips"}
+  arms: {name: "Arms, hands and servos", about: "it shakes, sinks, misses or finds no plan"}
+  sensors: {name: "Cameras, lidar and sensors", about: "no picture, late, holes or drift"}
+  ros2: {name: "ROS 2", about: "no data, no transform, no start"}
+  driving: {name: Maps and driving, about: "it is lost, sees ghosts or hits things"}
+  learning: {name: Learned policies, about: "it moves strangely, pauses or works in simulation only"}
+  simulation: {name: Simulation and models, about: "it explodes, falls through the floor or is slow"}
+  parts: {name: Printed parts and circuit boards, about: "it breaks, comes loose or stays dead"}
+
 tags:  # `tags` of any page: at most six topics that cut across the sections. Every other word goes into `keywords`
   # robot software
   ros2: {name: ROS 2, about: "works with ROS 2 or is about it"}

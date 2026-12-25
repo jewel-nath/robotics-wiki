@@ -75,7 +75,8 @@ print(d.time, d.qpos)                           # fields are views: .copy() what
   `actuatorfrcrange`; for URDF the compiler discards visuals, fuses links on fixed joints and reads
   radians; mistyped attributes are silently ignored [5][6]. Load it once with a
   `<mujoco><compiler meshdir="..." discardvisual="false"/></mujoco>` block, save as MJCF, add
-  actuators and sensors there, and edit the MJCF from then on [5]. Writing the URDF:
+  actuators and sensors there, and edit the MJCF from then on [5]. A robot that moves needs a `<freejoint/>` there, or its first
+  link stays fixed to the world and its mass is lost ([seen here](../../guides/get-from-cad-to-a-robot-model.md#check-it)). Writing the URDF:
   [ros2-robot-description](../../../skills/ros2-robot-description/SKILL.md), [URDF](../ros2/urdf.md).
 - **Headless rendering.** Set `MUJOCO_GL` before `import mujoco`: `egl` (GPU, no display), `osmesa`
   (CPU software) or the default `glfw`, which needs a display; `MUJOCO_EGL_DEVICE_ID` picks the GPU.

@@ -13,7 +13,9 @@ year: 2020
 license: {hardware: CC-BY-NC-SA-4.0, software: MIT, docs: CC-BY-NC-ND-4.0}
 links: {repo: https://github.com/rnanosaur/nanosaur, docs: https://nanosaur.ai/docs/, cad: https://github.com/rnanosaur/nanosaur/tree/master/nanosaur_description/meshes, paper: , site: https://nanosaur.ai}
 specs: {dof: 2, payload_kg: , reach_mm: , mass_kg: , size_mm: , speed_mps: , runtime_h: }
-stack: {actuators: [dc-gear-motor, "2x Pololu micro metal gearmotors (6 V, 150 RPM)"], mcu: none; the Jetson drives an Adafruit motor FeatherWing over I2C, compute: NVIDIA Jetson Nano developer kit (2 GB or 4 GB), sensors: [raspberry-pi-camera-module-2, waveshare-imx219-160, realsense-d400, stereolabs-zed, MIPI CSI camera (Raspberry Pi Camera v2 or Waveshare IMX219-160), optional depth camera (Stereolabs ZED mini or Intel RealSense D435i)], sim_models: ["URDF (rnanosaur/nanosaur, master branch, tracked v1)", "URDF (rnanosaur/nanosaur, nanosaur2 branch, mecanum redesign)"], ros2: official}
+stack: {actuators: [dc-gear-motor, "2x Pololu micro metal gearmotors (6 V, 150 RPM)"], mcu: none; the Jetson drives an Adafruit motor FeatherWing over I2C, compute: NVIDIA Jetson Nano developer kit (2 GB or 4 GB), sensors: [raspberry-pi-camera-module-2, waveshare-imx219-160, realsense-d400, stereolabs-zed, MIPI CSI camera (Raspberry Pi Camera v2 or Waveshare IMX219-160), optional depth camera (Stereolabs ZED mini or Intel RealSense D435i)], ros2: official}
+models:
+  - {format: [urdf], shows: version 1 with tracks, url: "https://github.com/rnanosaur/nanosaur/tree/nanosaur2/nanosaur_description/urdf", license: MIT}
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 3, hours: , print_hours: 15}
 maturity: {last_commit: 2026-06-19, stars: 276, active: true}

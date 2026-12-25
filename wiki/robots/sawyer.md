@@ -12,7 +12,15 @@ year: 2015
 license: {hardware: , software: Apache-2.0, docs: }
 links: {repo: "https://github.com/RethinkRobotics/intera_sdk", docs: "https://rethinkrobotics.github.io/intera_sdk_docs/", cad: , paper: , site: }
 specs: {arms: 1, dof: 8, payload_kg: 4, reach_mm: 1260, mass_kg: 19, size_mm: , speed_mps: 1.5, runtime_h: }
-stack: {actuators: "series elastic actuators, 7 arm joints", mcu: , compute: "separate robot controller with I/O and fieldbus ports", sensors: ["head camera", "Cognex wrist camera with built-in light", "torque sensing in every joint"], sim_models: ["URDF (RethinkRobotics/sawyer_robot sawyer_description)", "Gazebo (RethinkRobotics/sawyer_simulator, ROS 1 Noetic)", "MJCF (MuJoCo Menagerie, rethink_robotics_sawyer)", "MJCF (robosuite Sawyer)", "MJCF (Meta-World Sawyer)"], ros2: none}
+stack: {actuators: "series elastic actuators, 7 arm joints", mcu: , compute: "separate robot controller with I/O and fieldbus ports", sensors: ["head camera", "Cognex wrist camera with built-in light", "torque sensing in every joint"], ros2: none}
+models:
+  - {format: [urdf], shows: "robot, ROS 1", url: "https://github.com/RethinkRobotics/sawyer_robot/tree/master/sawyer_description/urdf", license: Apache-2.0}
+  - {format: [mjcf], shows: robot, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/rethink_robotics_sawyer", license: Apache-2.0}
+  - {format: [mjcf], shows: "robot, for robosuite", url: "https://github.com/ARISE-Initiative/robosuite/tree/master/robosuite/models/assets/robots/sawyer", license: Apache-2.0}
+  - {format: [mjcf], shows: robot in the tasks of Meta-World, url: "https://github.com/Farama-Foundation/Metaworld/tree/main/metaworld/assets/sawyer_xyz", license: MIT}
+  - {format: [usd], shows: "robot, loaded from NVIDIA's server", url: "https://github.com/isaac-sim/IsaacLab/blob/main/source/isaaclab_assets/isaaclab_assets/robots/sawyer.py", license: }
+  - {format: [sim], shows: "Gazebo, ROS 1", url: "https://github.com/RethinkRobotics/sawyer_simulator/tree/master/sawyer_gazebo", license: Apache-2.0}
+loads_as: [sawyer_mj_description]
 cost: {type: retail, usd: 29000, as_of: 2015-03-19, source: "https://www.roboticstomorrow.com/news/2015/03/19/automate-2015--rethink-robotics-unveils-its-newest-smart-collaborative-robot-/5757/"}
 build: {difficulty: , hours: , print_hours: }
 maturity: {last_commit: 2021-08-09, stars: 44, active: false}

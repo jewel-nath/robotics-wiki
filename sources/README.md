@@ -343,7 +343,7 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [Awesome Robotics](awesome-robotics.md) | 2026-11-18 | 147 | 7 | 0 | 107 | 0 | 33 |
 | [awesome-ros-mobile-robot](awesome-ros-mobile-robot.md) | 2026-11-17 | 191 | 30 | 4 | 128 | 0 | 29 |
 | [Awesome Social Robots](awesome-social-robots.md) | 2026-11-17 | 92 | 11 | 0 | 45 | 0 | 36 |
-| [Awesome URDF](awesome-urdf.md) | 2026-12-25 | 26 | 4 | 7 | 0 | 0 | 15 |
+| [Awesome URDF](awesome-urdf.md) | 2026-12-25 | 26 | 4 | 0 | 4 | 0 | 18 |
 | [Cool Code CAD](cool-code-cad.md) | 2026-11-26 | 205 | 0 | 4 | 86 | 0 | 115 |
 | [FreeCAD Addon Index](freecad-addons-index.md) | 2026-11-26 | 182 | 0 | 5 | 88 | 0 | 89 |
 | [Awesome Physical AI (keon)](keon-awesome-physical-ai.md) | 2026-12-25 | 465 | 30 | 43 | 0 | 0 | 392 |

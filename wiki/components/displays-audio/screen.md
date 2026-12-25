@@ -29,6 +29,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 4inch 720x720 LCD | Waveshare | 4 | 720 × 720 | — | 1.8 | 4.75-5.25 | — | 126 × 126 × 17 | HDMI, USB C | [$89.99](https://www.waveshare.com/4inch-720x720-lcd.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/wiki/4inch_720x720_LCD) | Needs an HDMI and a USB cable. Its frame is 126 mm wide for a picture of 102 mm. Up to ten fingers on a PC and on Raspberry Pi OS, one on a Jetson Nano |
 | Touch Display 2, 7-inch | Raspberry Pi | 7 | 720 × 1280 | — | 2.4 | — | — | 120.2 × 189.3 | DSI | [$60](https://www.raspberrypi.com/products/touch-display-2/), 2026-12-25 | [2026-12-25](https://pip.raspberrypi.com/documents/RP-010429-MM-touch-display-2-7-inch-product-brief.pdf) | Upright by nature. Not for the Pi Zero line. Five fingers. A 5-inch one for $40 and a 10-inch one for $80 exist |
 | 7inch HDMI LCD (H) | Waveshare | 7 | 1024 × 600 | — | — | 4-5.5 | — | — | HDMI, VGA, USB | [$47.99](https://www.waveshare.com/7inch-hdmi-lcd-h.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/7inch-hdmi-lcd-h.htm) | Up to five fingers, one on a Jetson Nano. Has a plug for a loudspeaker |
+| OLED 0.96 inch, 128x64, I2C, blue (DSP-8) | ProtoSupplies | 0.96 | 128 × 64 | 3.3-5 | — | 3.3-5 | — | 28 × 28 | I2C | [$3.49](https://protosupplies.com/product/oled-0-96-128x64-i2c-blue-display/), 2026-12-25 | [2026-12-25](https://protosupplies.com/product/oled-0-96-128x64-i2c-blue-display/) | Chip SSD1306, address 0x3C, about 10 mA. Feed it with the voltage of your microcontroller |
 
 **LED**
 

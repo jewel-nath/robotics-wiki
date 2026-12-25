@@ -23,7 +23,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Maker | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Rated current (A) | Stall current (A) | Gear ratio | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | SG90 | TowerPro | — | 0.18 | 100 | 4.8 | — | — | — | 9 | 23 × 12.2 × 29 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/sg90-7/) | Torque at 4.8 V; 0.10 s for 60°. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25 |
-| MG90S | TowerPro | — | 0.18 | 100 | 4.8 | — | — | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | [$3.06](https://www.readymaderc.com/products/details/86506-towerpro-mg90s-metal-gear-servo-90-degree-rotation), 2026-12-25 | [2026-12-24](https://towerpro.com.tw/product/mg90s-3/) | Torque at 4.8 V; 0.10 s for 60° |
+| MG90S | TowerPro | — | 0.18 | 100 | 4.8 | — | — | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | [$3.06](https://www.readymaderc.com/products/details/86506-towerpro-mg90s-metal-gear-servo-90-degree-rotation), 2026-12-25 | [2026-12-24](https://towerpro.com.tw/product/mg90s-3/) | Torque at 4.8 V; 0.10 s for 60°. The shop of this price sells it as turning 90°, so it is not for legs that need 180° |
 | MG996R | TowerPro | — | 1.08 | 53 | 4.8-6.6 | — | 1.4 | — | 55 | 40.7 × 19.7 × 42.9 | PWM | — | [2026-12-24](https://towerpro.com.tw/product/mg996r/) | Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25 |
 | SG92R | TowerPro | — | 0.25 | 100 | 3-6 | — | — | — | 9 | 23 × 11 × 29 | PWM | [$5.95](https://www.adafruit.com/product/169), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/169), a seller's figures | Speed at 4.8 V; 0.1 s for 60° |
 | MG90D | TowerPro | — | 0.21 | 100 | 4.8-6 | — | — | — | 13.4 | 22.8 × 12.2 × 28.5 | PWM | [$9.95](https://www.adafruit.com/product/1143), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1143), a seller's figures | Torque and speed at 4.8 V; 0.1 s for 60° |
@@ -31,6 +31,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | FS90-FB | Feetech | — | 0.15 | 100 | 4.8-6 | — | 0.6 | — | 13 | 23.2 × 12.5 × 22 | PWM, analog | [$12.26](https://www.pololu.com/product/3436), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/3436), a seller's figures | Torque and speed at 6 V; 0.10 s for 60° |
 | FS5115M-FB | Feetech | — | 1.52 | 50 | 4.8-6 | — | — | — | 62 | 40.8 × 20.1 × 39 | PWM, analog | [$35.77](https://www.pololu.com/product/3443), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/3443), a seller's figures | Torque and speed at 6 V; 0.20 s for 60° |
 | 25 kg digital servo with magnetic encoder (SER0066) | DFRobot | 0.83 | 2.45 | 66 | 5-8.4 | 1.2 | 3.5 | 275 | — | — | PWM | [$21.90](https://www.dfrobot.com/product-2789.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-2789.html) | Torque and speed at 7.4 V. The encoder works inside only: it reports nothing |
+| MG90S servo, 180° (15024) | Waveshare | — | 0.2 | 91 | 4.8-6 | — | — | — | 12.2 | 22.8 × 12.2 × 28.5 | PWM | [$2.59](https://www.waveshare.com/mg90s-servo.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/mg90s-servo.htm) | Torque and speed at 4.8 V; 0.11 s for 60°. Other shops sell an MG90S that turns 90° or without end: read the angle before you buy |
 
 **Servo adapter**
 
@@ -70,6 +71,9 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 
 - **You never know where the joint is.** From a normal one nothing comes back, so a blocked leg looks like a good one to your code.
 - **They jump at power-on** to whatever the first pulse says. Send the resting angle first, then switch their power on.
+- **One name, three servos.** An MG90S is sold as turning 180°, 90° or without end, and they look the same. The price beside the name tells nothing: read the angle.
+- **Blocked, a small one takes about 0.7 A** (a shop's measurement on a generic MG90S [11]), three to five times what it takes on the way. Eight of them ask for 5.6 A. Start them one
+  after the other, as [Sesame](../../robots/sesame.md) does.
 - **Many are copies.** TowerPro itself warns of fakes [1]. A copy often has less torque and other end stops: test each one.
 - **Not for an arm that learns.** Imitation learning needs the joint's measured angle:
   [Feetech STS3215](feetech-sts3215.md) is the cheapest servo that gives it.
@@ -92,3 +96,4 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 8. [Pololu: Feetech FS90-FB with position feedback](https://www.pololu.com/product/3436), accessed 2026-12-24
 9. [DFRobot: 25 kg digital servo with magnetic encoder](https://www.dfrobot.com/product-2789.html), accessed 2026-12-24
 10. [Pololu: Micro Maestro](https://www.pololu.com/product/1350), accessed 2026-12-24
+11. [ProtoSupplies: a generic MG90S, 180°](https://protosupplies.com/product/servo-motor-micro-mg90s/), accessed 2026-12-25

@@ -370,3 +370,16 @@
   checked: 2026-12-25
   page: espressif-esp32
   note: "The ESP32 is sold apart. It makes 12 V for the motors, 3 A for both. Swapped battery wires can destroy it, and so can more than 10 V. With a jumper opened it takes up to 21 V, and the motors get 24 V"
+
+- id: electropeak-s2-mini
+  maker: electropeak
+  model: "S2 Mini V1.0 with ESP32-S2FN4R2 (DEV-02-001)"
+  kind: board
+  does: A tiny board with USB-C and Wi-Fi, in the shape of LOLIN's S2 Mini
+  specs: {cores: 1, flash_kb: 4096, psram_mb: 2, logic_v: 3.3, voltage_v: 5}
+  interfaces: [usb, i2c, uart, spi, wifi]
+  price: {usd: 2.33, as_of: 2026-12-25, url: "https://electropeak.com/esp32-s2fn4r2-s2-mini-v1-0-wifi-development-board", at: maker}
+  docs: "https://electropeak.com/esp32-s2fn4r2-s2-mini-v1-0-wifi-development-board"
+  checked: 2026-12-25
+  page:
+  note: "The shop does not say that LOLIN makes it. Its 5 V pin is the USB plug itself, without a diode: never feed it there with a cable in"

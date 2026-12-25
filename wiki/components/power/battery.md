@@ -4,7 +4,7 @@ name: Batteries
 summary: "Which battery a robot should carry, from one flat cell to a 24 V box: ready packs with protection first, bare cells last, with the rules for charging, storing, a damaged pack and the plane, each from an official body or a maker."
 tags: [power-design, safety]
 keywords: [battery, lipo, li-ion, lifepo4, lfp, nimh, 18650, 21700, battery-pack, power-bank, power-station, power-tool-battery, 3s, 4s, 8s, 12v, 24v, molicel, murata, vtc6, bioenno, litime, ryobi, dewalt, anker, solix, talentcell, gens-ace, charger, charging, storage, flight, air-transport]
-kind: battery
+kind: [battery, power-supply]
 alternatives: [bms]
 evidence: researched
 last_verified: 2026-12-24
@@ -18,6 +18,8 @@ peak current. This page helps to choose the thing itself.
 
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Battery**
 
 | Model | Maker | Voltage (V) | Capacity (Ah) | Energy (Wh) | Rated current (A) | Peak current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -36,6 +38,13 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | VTC6 | Murata | 3.6-3.7 | 3 | — | 15 | — | — | — | — | [$13.14](https://www.batteryjunction.com/products/sony-vtc6-18650-3000-flat), 2026-12-24 | [2026-12-24](https://www.batteryjunction.com/products/sony-vtc6-18650-3000-flat), a seller's figures | A bare cell without protection |
 | INR-21700-P45B | Molicel | 3.6 | 4.5 | — | 45 | — | 69 | Ø21.6 × 70.2 | — | [$8.75](https://www.batteryjunction.com/products/molicel-inr21700-p45b), 2026-12-24 | [2026-12-24](https://www.molicel.com/product/inr-21700-p45b/) | A bare cell without protection. The shop named a wait until 15 February |
 | 3x2 AA battery holder | Maker's Pet | 9 | — | — | — | — | 15 | 58 × 47.5 × 28.5 | — | [$3.50](https://makerspet.com/product/3x2-aa-battery-holder/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/3x2-aa-battery-holder/) | The cells are not in it, and the mass is without them. Open wires of 26 AWG: look twice which one is plus |
+| 14500 7.4 V 800 mAh Li-ion battery (PC003) | Bambu Lab | 7.4 | 0.8 | — | 3 | — | 50 | — | — | [$4.59](https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs), 2026-12-25 | [2026-12-25](https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs) | It switches off below 5.8 V. Charge with 0.16 A as a rule and 0.8 A at most. Plug XH2.54 with 2 pins |
+
+**Power supply**
+
+| Model | Maker | Supply (V) | Output (V) | Rated current (A) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|
+| 7.4 V lithium battery charger, XH2.54 (XB003) | Bambu Lab | 5 | 7.4 | 0.5 | USB | [$5.49](https://us.store.bambulab.com/products/7-4v-lithium-battery-charger-with-xh2-54-connector-1pcs), 2026-12-25 | [2026-12-25](https://us.store.bambulab.com/products/7-4v-lithium-battery-charger-with-xh2-54-connector-1pcs) | Only on a plain USB socket of 5 V and 1 to 2 A. The maker warns of fire with a fast charger |
 <!-- models:end -->
 
 ## Which one

@@ -32,3 +32,18 @@ parts-for-a-small-driving-robot:
   not_in_sum: >-
     six alkaline AA cells; a micro-USB cable that carries data, to load the program; and a PC with 2.4 GHz Wi-Fi, which runs ROS 2: with Windows and 8 GB of
     memory, or with Linux and 4 GB
+
+parts-for-a-small-walking-robot:
+  parts:
+    - {id: waveshare-mg90s, count: 10, why: "Two for each of the four legs, and two spare ones, as the robot's maker advises"}
+    - {id: electropeak-s2-mini, count: 1, why: "The brain. It moves the servos and opens a web page to steer the robot"}
+    - {id: proto-supplies-oled-0-96, count: 1, why: "The face"}
+    - {id: pololu-s13v30f5, count: 1, why: "Makes 5 V for servos and brain from the battery, full or nearly empty"}
+    - {id: bambu-lab-14500-7-4v, count: 1, why: "The pack for which the printed frame has its room"}
+    - {id: bambu-lab-xb003, count: 1, why: "Charges this pack, by its own plug"}
+    - {id: proto-supplies-xh-2-pin-header, count: 1, why: "The socket for the battery's plug, so that you never cut the plug off. Five in a bag"}
+    - {id: proto-supplies-rocker-switch, count: 1, why: "On and off. Two in a bag"}
+  not_in_sum: >-
+    a board with holes of 5 x 7 cm; 24 pins of 2.54 mm, cut from a strip; silicone wire of 22 AWG for the power and of 30 AWG for the signals; heat-shrink tube and small cable ties;
+    40 self-tapping screws M2 x 5 and 10 machine screws M2.5 x 5; a USB-C cable that carries data; PLA for 11 parts; and the
+    [tools to solder](../lab-tools/sets/first-soldering-bench/README.md) and to print

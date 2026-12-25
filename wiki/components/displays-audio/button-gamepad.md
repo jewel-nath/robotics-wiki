@@ -23,10 +23,11 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **Button**
 
-| Model | Maker | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|
-| 16 mm lit pushbutton, red (1439) | Adafruit | 4.6 | 18.1 × 18 × 29.4 | contact | [$1.50](https://www.adafruit.com/product/1439), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1439) | Closed only while it is pressed. The LED needs a resistor of 220 to 1,000 Ω. It is no emergency stop |
-| Qwiic Button, red LED | SparkFun | — | — | I2C | [$5.50](https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html), 2026-12-25 | [2026-12-25](https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html) | No soldering. The switch itself is 12 mm wide and rated for 50 mA |
+| Model | Maker | Rated current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|
+| 16 mm lit pushbutton, red (1439) | Adafruit | — | 4.6 | 18.1 × 18 × 29.4 | contact | [$1.50](https://www.adafruit.com/product/1439), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1439) | Closed only while it is pressed. The LED needs a resistor of 220 to 1,000 Ω. It is no emergency stop |
+| Qwiic Button, red LED | SparkFun | — | — | — | I2C | [$5.50](https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html), 2026-12-25 | [2026-12-25](https://www.sparkfun.com/sparkfun-qwiic-button-red-led.html) | No soldering. The switch itself is 12 mm wide and rated for 50 mA |
+| Miniature rocker switch, 2 pieces (SWT-12) | ProtoSupplies | 1 | — | 15 × 10 × 18 | contact | [$0.69](https://protosupplies.com/product/miniature-rocker-switch-spst/), 2026-12-25 | [2026-12-25](https://protosupplies.com/product/miniature-rocker-switch-spst/) | 3 A stands on it, but the shop found that it sticks at higher current and advises 1 A. For an opening of 13.5 x 8.5 mm. The price is for two |
 
 **Joystick**
 

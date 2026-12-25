@@ -736,3 +736,42 @@
   checked: 2026-12-25
   page: power-connector
   note: "JST GH with 4 pins to single sockets of 2.54 mm. The one of 20 cm costs more"
+
+- id: bambu-lab-14500-7-4v
+  maker: bambu-lab
+  model: "14500 7.4 V 800 mAh Li-ion battery (PC003)"
+  kind: battery
+  does: Two small lithium cells with their protection, for a robot that fits on a hand
+  specs: {battery_v: 7.4, capacity_ah: 0.8, rated_current_a: 3, mass_g: 50}
+  interfaces: []
+  price: {usd: 4.59, as_of: 2026-12-25, url: "https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs", at: maker}
+  docs: "https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs"
+  checked: 2026-12-25
+  page: battery
+  note: "It switches off below 5.8 V. Charge with 0.16 A as a rule and 0.8 A at most. Plug XH2.54 with 2 pins"
+
+- id: bambu-lab-xb003
+  maker: bambu-lab
+  model: "7.4 V lithium battery charger, XH2.54 (XB003)"
+  kind: power-supply
+  does: Charges Bambu Lab's small 7.4 V packs from a USB socket
+  specs: {voltage_v: 5, output_v: 7.4, rated_current_a: 0.5}
+  interfaces: [usb]
+  price: {usd: 5.49, as_of: 2026-12-25, url: "https://us.store.bambulab.com/products/7-4v-lithium-battery-charger-with-xh2-54-connector-1pcs", at: maker}
+  docs: "https://us.store.bambulab.com/products/7-4v-lithium-battery-charger-with-xh2-54-connector-1pcs"
+  checked: 2026-12-25
+  page: battery
+  note: "Only on a plain USB socket of 5 V and 1 to 2 A. The maker warns of fire with a fast charger"
+
+- id: proto-supplies-xh-2-pin-header
+  maker: proto-supplies
+  model: "JST XH2.54 header, 2 pins, 5 pieces (CON-20)"
+  kind: connector-wire
+  does: The other half of the plug on many small batteries, to solder on a board
+  specs: {rated_current_a: 3, size_mm: "7.4 x 5.75 x 7"}
+  interfaces: []
+  price: {usd: 0.59, as_of: 2026-12-25, url: "https://protosupplies.com/product/jst-xh2-54-2-pin-male-connector/", at: maker}
+  docs: "https://protosupplies.com/product/jst-xh2-54-2-pin-male-connector/"
+  checked: 2026-12-25
+  page: power-connector
+  note: "A copy of the JST part, says the shop. Which pin is plus is not fixed: measure at the battery"

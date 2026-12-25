@@ -13,7 +13,7 @@ year: 2026
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: https://github.com/dorianborian/sesame-robot, docs: https://github.com/dorianborian/sesame-robot/tree/main/docs, cad: https://github.com/dorianborian/sesame-robot/tree/main/hardware/cad, paper: , site: https://www.doriantodd.com/sesame}
 specs: {dof: 8, payload_kg: , reach_mm: , mass_kg: , size_mm: "135 x 131 x 92", speed_mps: , runtime_h: }
-stack: {actuators: [pwm-servo, "8x MG90S 180-degree metal-gear micro servos (PWM)"], mcu: [espressif-esp32-s3, "ESP32-S2 (Lolin S2 Mini) or ESP32-S3 (Sesame Distro Board V3.1)"], compute: , sensors: [], ros2: none}
+stack: {actuators: [pwm-servo, "8x MG90S 180-degree metal-gear micro servos (PWM)"], mcu: [espressif-esp32-s3, "ESP32-S2 (Lolin S2 Mini) or ESP32-S3 (Sesame Distro Board V3.2)"], compute: , sensors: [], ros2: none}
 models:
   - {format: [mjcf], shows: "robot, by the community", url: "https://github.com/lukehollis/sesame-ml/tree/main/src/sesame_ml/assets/mjcf", license: Apache-2.0}
   - {format: [urdf], shows: "robot, by the community", url: "https://github.com/lukehollis/sesame-ml/tree/main/src/sesame_ml/assets/urdf", license: Apache-2.0}
@@ -38,7 +38,7 @@ cheap, well-documented, Apache-licensed platform for gaits, expressive faces and
 |---|---|---|
 | Degrees of freedom | 8: two servos per leg, one hip and one leg joint | 1, 3 |
 | Actuators | 8x MG90S metal-gear micro servos, 180-degree type (not continuous rotation) | 2 |
-| Controller | Lolin ESP32-S2 Mini (hand-wired), or Sesame Distro Board V3.1 with an ESP32-S3 | 1, 5 |
+| Controller | Lolin ESP32-S2 Mini (hand-wired), or Sesame Distro Board V3.2 with an ESP32-S3 | 1, 5 |
 | Display | 0.96 in SSD1306 I2C [OLED](../components/displays-audio/screen.md), 128x64 | 2 |
 | Sensors | None in the stock build | 2 |
 | Power | Needs 5 V at 3 A on the servo rail; USB-C PD when tethered, or a battery through a 5 V buck converter. The recommended pack is a Bambu Lab 14500 7.4 V 800 mAh Li-ion | 2 |
@@ -63,10 +63,11 @@ There are three wiring paths [4, 5]:
 
 - **Lolin S2 Mini, hand-wired:** a protoboard with eight 3-pin headers, a 5 V and a ground rail,
   and a buck converter for battery use. This is the cheapest path and the one the maker recommends for DIY.
-- **Sesame Distro Board V3.1:** an all-SMD board with an ESP32-S3, USB-C PD input and a connector for
-  the Bambu Lab battery. You order it assembled from PCBway, or buy it ready-made in small batches.
-- **Legacy boards:** V2 browns out on battery, so use it on USB only. V1 stacks on an
-  ESP32-DevKitC-32E and cannot run on USB power.
+- **Sesame Distro Board V3.2:** an all-SMD board with an ESP32-S3 and a connector for the Bambu Lab
+  battery. You order it assembled from PCBWay, and the kits come with it.
+- **Older boards, which the maker tells you not to order:** V3.0 and V3.1 "non-functional / experimental",
+  because battery and USB-C feed each other. V2 browns out on battery, so use it on USB only. V1 stacks
+  on an ESP32-DevKitC-32E and cannot run on USB power.
 
 The firmware is one Arduino sketch plus headers for faces, movement sequences and the web page [8].
 It drives the servos at 50 Hz with hardware PWM timers, mapping 0 to 180 degrees to 732 to 2929 µs.
@@ -111,7 +112,7 @@ maker's estimate from the README, not a summed BOM (type `bom`, as of 2026-11-17
 | Item | Qty | Note | Source |
 |---|---|---|---|
 | MG90S 180-degree metal-gear servos | 8 (10 suggested) | Must be the 180-degree type | 2 |
-| ESP32 board: Lolin S2 Mini, or a Distro Board | 1 | The V3.1 board is ordered assembled from PCBway or bought ready-made | 2, 5 |
+| ESP32 board: Lolin S2 Mini, or a Distro Board | 1 | The V3.2 board is ordered assembled from PCBWay | 2, 5 |
 | SSD1306 0.96 in OLED | 1 | | 2 |
 | Buck converter 5 V 3 A, rocker switch, wire, heat shrink, zip ties | — | The buck converter is only needed on battery with the S2 Mini | 2 |
 | Bambu Lab 14500 7.4 V 800 mAh battery and charger | 1 | Optional, for untethered use | 2 |
@@ -119,8 +120,10 @@ maker's estimate from the README, not a summed BOM (type `bom`, as of 2026-11-17
 | PLA | 11 parts | | 6 |
 
 **Kits:** pre-flashed Sesame Build Kits sell through Full Contact Engineering in production rounds.
-On 2026-12-24 round 2 was still sold out and no kit price was shown [9, 10]. Ready-made V3 boards are
-listed at the same shop when in stock [5].
+On 2026-12-25 round 2 was still sold out and no kit price was shown [9, 10]. The shop sells left-over V2
+boards [10]: leave them, for they fail on battery [5].
+
+**One list with prices,** and why the parts fit: [Parts for a small walking robot](../guides/parts-for-a-small-walking-robot.md).
 
 ## Building it
 
@@ -141,8 +144,8 @@ the flashing step [3].
   - Pin ESP32Servo to v3.0.9; newer releases let one servo command leak to others [8].
   - Erratic or reversed motion almost always means a servo is in the wrong header [3].
   - On battery, the robot may crash when it moves. Raise the motor current delay or use a LiPo [3].
-  - Original V3 boards had PD-chip interference on USB data and a reversed battery connector,
-    fixed in V3.1; the README explains a manual fix [5].
+  - V3.0 and V3.1 can push the battery into USB, or 12 V from a USB-C charger into the battery. Never
+    connect both. V3.0 also has a reversed battery connector [5]. V3.2 mends this.
   - Open issues report that V3 vias exceed JLCPCB's free limits, that PCBway ordering was disabled,
     and that femur walls are too thin for resin printing [16].
   - The access point ships with a default password, `12345678`. Change it in the code before using
@@ -154,7 +157,7 @@ the flashing step [3].
 |---|---|---|---|
 | Mechanical CAD | STEP and Fusion 360 archive (`.f3z`); the README suggests FreeCAD or Onshape for STEP edits | `hardware/cad/` | Apache-2.0 [1, 7] |
 | Printable parts | STL | `hardware/printing/stl/` | Apache-2.0 [1] |
-| Distro Boards V1, V2, V3.1 | EasyEDA JSON (schematic; PCB for V3.1), Gerber, BOM and pick-and-place CSVs | `hardware/pcb/` | Apache-2.0 [1, 5] |
+| Distro Boards V1 to V3.2 | EasyEDA files (V3.2 as `.epro2`), Gerber, BOM and pick-and-place CSVs | `hardware/pcb/` | Apache-2.0 [1, 5] |
 | Firmware | Arduino C++ | `firmware/` | Apache-2.0 [1] |
 | Animation tool | Python (PySide6) | `dorianborian/sesame-studio` | See that repo [13] |
 | Sim models | MJCF, URDF | `lukehollis/sesame-ml` | Apache-2.0 [15] |
@@ -197,15 +200,15 @@ selling kits are allowed with attribution [1].
 ## Sources
 
 1. [Sesame Robot Project repository README](https://github.com/dorianborian/sesame-robot), accessed 2026-11-17
-2. [Sesame bill of materials](https://github.com/dorianborian/sesame-robot/blob/main/hardware/bom/README.md), accessed 2026-11-17
+2. [Sesame bill of materials](https://github.com/dorianborian/sesame-robot/blob/main/hardware/bom/README.md), accessed 2026-12-25
 3. [Sesame build guide](https://github.com/dorianborian/sesame-robot/blob/main/docs/build-guide/README.md), accessed 2026-11-17
 4. [Sesame wiring guide](https://github.com/dorianborian/sesame-robot/blob/main/docs/wiring-guide/README.md), accessed 2026-11-17
-5. [Sesame Distro Board (PCB) README](https://github.com/dorianborian/sesame-robot/blob/main/hardware/pcb/README.md), accessed 2026-11-17
+5. [Sesame Distro Board (PCB) README](https://github.com/dorianborian/sesame-robot/blob/main/hardware/pcb/README.md), accessed 2026-12-25
 6. [Sesame 3D printing guide](https://github.com/dorianborian/sesame-robot/blob/main/hardware/printing/README.md), accessed 2026-11-17
 7. [Sesame CAD files README](https://github.com/dorianborian/sesame-robot/blob/main/hardware/cad/README.md), accessed 2026-11-17; the assembly `Sesame-ESP32-v122.step` measured 2026-12-24
 8. [Sesame firmware README](https://github.com/dorianborian/sesame-robot/blob/main/firmware/README.md), accessed 2026-11-17
 9. [Sesame project page on doriantodd.com](https://www.doriantodd.com/sesame), accessed 2026-11-17
-10. [Sesame build kit page](https://www.doriantodd.com/sesame/kit), accessed 2026-12-24
+10. [Sesame build kit page](https://www.doriantodd.com/sesame/kit), accessed 2026-12-25
 11. [Hackaday, Building A Little Quadruped Robot (2026-01-24)](https://hackaday.com/2026/01/24/building-a-little-quadruped-robot), accessed 2026-11-17
 12. [Circuit Digest, Sesame Robot open-source quadruped (2026-01-19)](https://circuitdigest.com/news/sesame-robot-open-source-quadruped-for-every-maker), accessed 2026-11-17
 13. [Sesame Studio repository](https://github.com/dorianborian/sesame-studio), accessed 2026-11-17

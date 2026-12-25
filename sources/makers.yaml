@@ -240,6 +240,13 @@ engineer:
   country:
   last_checked:
 
+electropeak:
+  name: ElectroPeak
+  website: "https://electropeak.com/"
+  shop: "https://electropeak.com/"
+  country:
+  last_checked: 2026-12-25
+
 espressif:
   name: Espressif
   website: "https://www.espressif.com/"
@@ -594,6 +601,13 @@ polymaker:
   name: Polymaker
   website: "https://shop.polymaker.com/"
   shop: "https://shop.polymaker.com/"
+  country:
+  last_checked: 2026-12-25
+
+proto-supplies:
+  name: ProtoSupplies
+  website: "https://protosupplies.com/"
+  shop: "https://protosupplies.com/"
   country:
   last_checked: 2026-12-25
 

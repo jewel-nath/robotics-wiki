@@ -297,3 +297,29 @@
   checked: 2026-12-25
   page: button-gamepad
   note: Reduced from $64.99. Two AA batteries, up to 40 hours, says the maker. Microsoft names no Linux; the free driver xpadneo is for it
+
+- id: proto-supplies-oled-0-96
+  maker: proto-supplies
+  model: "OLED 0.96 inch, 128x64, I2C, blue (DSP-8)"
+  kind: screen
+  does: The common small face of a desk robot, with four pins
+  specs: {screen_in: 0.96, resolution_px: "128 x 64", logic_v: "3.3-5", voltage_v: "3.3-5", size_mm: "28 x 28"}
+  interfaces: [i2c]
+  price: {usd: 3.49, as_of: 2026-12-25, url: "https://protosupplies.com/product/oled-0-96-128x64-i2c-blue-display/", at: maker}
+  docs: "https://protosupplies.com/product/oled-0-96-128x64-i2c-blue-display/"
+  checked: 2026-12-25
+  page: screen
+  note: "Chip SSD1306, address 0x3C, about 10 mA. Feed it with the voltage of your microcontroller"
+
+- id: proto-supplies-rocker-switch
+  maker: proto-supplies
+  model: "Miniature rocker switch, 2 pieces (SWT-12)"
+  kind: button
+  does: Switches a small battery robot on and off
+  specs: {rated_current_a: 1, size_mm: "15 x 10 x 18"}
+  interfaces: [contact]
+  price: {usd: 0.69, as_of: 2026-12-25, url: "https://protosupplies.com/product/miniature-rocker-switch-spst/", at: maker}
+  docs: "https://protosupplies.com/product/miniature-rocker-switch-spst/"
+  checked: 2026-12-25
+  page: button-gamepad
+  note: "3 A stands on it, but the shop found that it sticks at higher current and advises 1 A. For an opening of 13.5 x 8.5 mm. The price is for two"

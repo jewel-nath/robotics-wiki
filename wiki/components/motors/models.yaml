@@ -584,7 +584,7 @@
   docs: "https://towerpro.com.tw/product/mg90s-3/"
   checked: 2026-12-24
   page: pwm-servo
-  note: Torque at 4.8 V; 0.10 s for 60°
+  note: Torque at 4.8 V; 0.10 s for 60°. The shop of this price sells it as turning 90°, so it is not for legs that need 180°
 
 - id: towerpro-mg996r
   maker: towerpro
@@ -1167,3 +1167,16 @@
   checked: 2026-12-25
   page: dc-gear-motor
   note: "Counts as the maker's firmware takes them. The shop puts a question mark behind its torques, so none stand here"
+
+- id: waveshare-mg90s
+  maker: waveshare
+  model: "MG90S servo, 180° (15024)"
+  kind: pwm-servo
+  does: The size of the SG90 with metal gears, sold as turning 180°
+  specs: {stall_torque_nm: 0.2, no_load_speed_rpm: 91, voltage_v: "4.8-6", mass_g: 12.2, size_mm: "22.8 x 12.2 x 28.5"}
+  interfaces: [pwm]
+  price: {usd: 2.59, as_of: 2026-12-25, url: "https://www.waveshare.com/mg90s-servo.htm", at: maker}
+  docs: "https://www.waveshare.com/mg90s-servo.htm"
+  checked: 2026-12-25
+  page: pwm-servo
+  note: "Torque and speed at 4.8 V; 0.11 s for 60°. Other shops sell an MG90S that turns 90° or without end: read the angle before you buy"

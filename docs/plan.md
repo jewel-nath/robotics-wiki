@@ -63,7 +63,6 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 
 ## Small gaps
 
-- **No row in the components** for a relay with a 12 V coil, a start button for it, and a diode for a coil or motor. The [electronics playbook](../playbooks/electronics.md) needs all three for its red button.
 - **Cameras in a home:** no page on privacy: what a robot may record, where it goes, who must be asked.
 - **Recordings of a driving robot:** the [script](../skills/learn-robot-learning/references/ros2.md) that makes a LeRobot dataset is for joints. For a base it has one line of advice.
 - **35 of 396 components have no price,** mostly because none in dollars could be read.

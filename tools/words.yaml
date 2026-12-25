@@ -71,7 +71,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   bms: {folder: power, name: BMS, about: "protects and balances the cells of a battery"}
   converter: {folder: power, name: Voltage converter, about: "makes one voltage from another"}
   fuse: {folder: power, name: Fuse, about: "cuts a circuit when the current is too high"}
-  emergency-stop: {folder: power, name: Emergency stop, about: "the button, and the relay or contactor that cuts the power"}
+  emergency-stop: {folder: power, name: Emergency stop, about: "the red and the green button, and the relay or contactor that cuts the power"}
   connector-wire: {folder: power, name: Connector and wire, about: "carries the current from one part to the next"}
   # communication
   can: {folder: communication, name: CAN, about: "adapters and transceivers for the CAN bus"}

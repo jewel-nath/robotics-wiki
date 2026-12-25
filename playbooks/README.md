@@ -57,9 +57,13 @@ One robot runs through all pages as an example: a round one on two wheels, 1.2 k
 | 1 | [ATOF 15 A (0287015.PXCN)](../wiki/components/power/fuse.md), Littelfuse | Buy the 7.5 A one of this series: the price is that of 15 A | [$0.45](https://www.digikey.com/en/products/detail/littelfuse-inc/0287015-PXCN/2519816), 2026-12-24 |
 | 1 | [FHAC0002ZXJ](../wiki/components/power/fuse.md), Littelfuse | Holds the fuse, right at the battery's plus | [$12.58](https://www.digikey.com/en/products/detail/littelfuse-commercial-vehicle-products/FHAC0002ZXJ/2004063), 2026-12-24 |
 | 1 | [GCX3131](../wiki/components/power/emergency-stop.md), AutomationDirect | The red button. It opens the coil of the relay | [$12](https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/emergency_stop_pushbuttons/gcx3131), 2026-12-24 |
-|  | **Sum** |  | **$452.46, 2026-12-23 to 2026-12-25** |
+| 1 | [782-2C-12D](../wiki/components/power/emergency-stop.md), AutomationDirect | The relay. One contact feeds the motors, the other keeps it closed | [$7.50](https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/electro-mechanical_relays/782-2c-12d), 2026-12-25 |
+| 1 | [782-2C-SKT](../wiki/components/power/emergency-stop.md), AutomationDirect | Its socket, with screws for the wires | [$5](https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/relay_-a-_timer_sockets/782-2c-skt), 2026-12-25 |
+| 1 | [GCX3102](../wiki/components/power/emergency-stop.md), AutomationDirect | The green button. It closes the relay | [$5.75](https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/pushbuttons/gcx3102), 2026-12-25 |
+| 1 | [1N4001 diodes, 10 pieces (755)](../wiki/components/power/emergency-stop.md), Adafruit | One of the ten lies across the relay's coil | [$1.50](https://www.adafruit.com/product/755), 2026-12-25 |
+|  | **Sum** |  | **$472.21, 2026-12-23 to 2026-12-25** |
 
-**Not in the sum:** what the wiki has no price for: a relay with a 12 V coil and two contacts for at least 10 A direct current, a diode for its coil, a push button to start, the plug that fits the battery, 18 AWG wire, screws and brass inserts, filament, a memory card, a fan for the computer. And the [charger](../wiki/lab-tools/measuring/battery-charger.md) for 3 lithium cells and the tools, which stay on your bench.
+**Not in the sum:** what the wiki has no price for: the plug that fits the battery, 18 AWG wire, screws and brass inserts, filament, a memory card, a fan for the computer. And the [charger](../wiki/lab-tools/measuring/battery-charger.md) for 3 lithium cells and the tools, which stay on your bench.
 <!-- models:end -->
 
 ## More

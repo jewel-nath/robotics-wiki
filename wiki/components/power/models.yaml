@@ -565,6 +565,58 @@
   page: emergency-stop
   note: 24 V is the nominal voltage of its contact. The coil takes 1.8 W and closes at 14.4 V
 
+- id: automationdirect-782-2c-12d
+  maker: automationdirect
+  model: 782-2C-12D
+  kind: emergency-stop
+  does: "A relay with a 12 V coil and two contacts: one for the motors, one that keeps the relay closed"
+  specs: {max_voltage_v: 28, rated_current_a: 15}
+  interfaces: []
+  price: {usd: 7.5, as_of: 2026-12-25, url: "https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/electro-mechanical_relays/782-2c-12d", at: maker}
+  docs: "https://cdn.automationdirect.com/static/specs/78relays.pdf"
+  checked: 2026-12-25
+  page: emergency-stop
+  note: 15 A at 28 V DC is for a load without a coil. Its own coil has 177 Ω and closes from 9.6 V, 80 % of 12 V. It goes into the socket 782-2C-SKT
+
+- id: automationdirect-782-2c-skt
+  maker: automationdirect
+  model: 782-2C-SKT
+  kind: emergency-stop
+  does: "The socket of the relay 782-2C-12D: screws for the wires, and the relay comes out without a tool"
+  specs: {}
+  interfaces: [screw-terminal]
+  price: {usd: 5, as_of: 2026-12-25, url: "https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/relay_-a-_timer_sockets/782-2c-skt", at: maker}
+  docs: "https://cdn.automationdirect.com/static/specs/78relays.pdf"
+  checked: 2026-12-25
+  page: emergency-stop
+  note: For wire of 12 to 20 AWG, on a 35 mm rail or screwed down. The clips that hold the relay come with it
+
+- id: automationdirect-gcx3102
+  maker: automationdirect
+  model: GCX3102
+  kind: emergency-stop
+  does: The green button that closes the relay again, after somebody has looked
+  specs: {}
+  interfaces: [screw-terminal]
+  price: {usd: 5.75, as_of: 2026-12-25, url: "https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/pushbuttons/gcx3102", at: maker}
+  docs: "https://cdn.automationdirect.com/static/specs/cutsheet/GCX3102_cutsheet.pdf"
+  checked: 2026-12-25
+  page: emergency-stop
+  note: One normally open contact, closed only while it is pressed. 22 mm hole, IP65
+
+- id: adafruit-1n4001-755
+  maker: adafruit
+  model: 1N4001 diodes, 10 pieces (755)
+  kind: emergency-stop
+  does: Lies across the coil of a relay and takes the voltage peak when it opens
+  specs: {max_voltage_v: 50, rated_current_a: 1}
+  interfaces: []
+  price: {usd: 1.5, as_of: 2026-12-25, url: "https://www.adafruit.com/product/755", at: maker}
+  docs: "https://www.adafruit.com/product/755"
+  checked: 2026-12-25
+  page: emergency-stop
+  note: Adafruit names it for coils, relays and DC motors. The ring on it points to plus
+
 # ---- plugs and wire ----
 
 - id: gobilda-xt30-pack

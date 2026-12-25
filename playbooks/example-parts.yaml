@@ -13,7 +13,10 @@ parts:
   - {id: littelfuse-0287015, count: 1, why: "Buy the 7.5 A one of this series: the price is that of 15 A"}
   - {id: littelfuse-fhac0002zxj, count: 1, why: "Holds the fuse, right at the battery's plus"}
   - {id: automationdirect-gcx3131, count: 1, why: "The red button. It opens the coil of the relay"}
+  - {id: automationdirect-782-2c-12d, count: 1, why: "The relay. One contact feeds the motors, the other keeps it closed"}
+  - {id: automationdirect-782-2c-skt, count: 1, why: "Its socket, with screws for the wires"}
+  - {id: automationdirect-gcx3102, count: 1, why: "The green button. It closes the relay"}
+  - {id: adafruit-1n4001-755, count: 1, why: "One of the ten lies across the relay's coil"}
 not_in_sum: >-
-  what the wiki has no price for: a relay with a 12 V coil and two contacts for at least 10 A direct current, a diode for its coil, a push button to start,
-  the plug that fits the battery, 18 AWG wire, screws and brass inserts, filament, a memory card, a fan for the computer. And
+  what the wiki has no price for: the plug that fits the battery, 18 AWG wire, screws and brass inserts, filament, a memory card, a fan for the computer. And
   the [charger](../wiki/lab-tools/measuring/battery-charger.md) for 3 lithium cells and the tools, which stay on your bench

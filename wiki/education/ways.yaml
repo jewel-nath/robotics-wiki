@@ -1,5 +1,6 @@
 # Four ways through the nine stages of tools/words.yaml. Each stage stands once in every way: under `take`, in the order of the way,
-# or under `skip` with the reason. `page` is a page of the wiki that belongs to the way.
+# or under `skip` with the reason. `page` is a page of the wiki that belongs to the way. `build` says where to begin in the playbooks, once
+# somebody builds a robot of their own.
 
 - id: hobby
   name: A pupil, or somebody who builds for fun
@@ -15,6 +16,7 @@
     robot-software: come back when one board is no longer enough
     simulation: the stages that you take begin with small simulated builds already
     driving: it needs ROS 2; a robot that follows a line does not
+  build: "begin with [the first playbook](../../playbooks/requirements.md), and copy a small robot or take a kit: [then most stages are short](../../playbooks/README.md#which-stages-you-need)"
 
 - id: programmer
   name: A programmer
@@ -30,6 +32,7 @@
   skip:
     computer: you know it; look only at Linux if you never used it
     mechanics: take a design that others have tested
+  build: "[a robot in simulation only](../../playbooks/README.md#which-stages-you-need) needs at most five of the twelve stages and no money"
 
 - id: engineer
   name: An engineer for mechanics or electronics
@@ -45,6 +48,7 @@
     - {stage: arms, how: "if it shall grasp"}
   skip:
     robot-learning: a machine that repeats one motion does not need it
+  build: "[Requirements](../../playbooks/requirements.md) and [Architecture](../../playbooks/architecture.md) will feel familiar; read the gates of [Firmware](../../playbooks/firmware.md) and [Software](../../playbooks/software.md) with care"
 
 - id: agent
   name: Somebody who builds with an AI agent
@@ -61,3 +65,4 @@
   skip:
     robot-learning: add it when the robot does by program what a program can do
   page: build-with-ai
+  build: "give the agent [the first playbook](../../playbooks/requirements.md) and let it ask you step by step. Each page says what it must not do"

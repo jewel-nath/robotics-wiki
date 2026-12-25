@@ -34,7 +34,7 @@ and fleets in [ops-fleet](../ops-fleet/SKILL.md); E-stops, watchdogs and safe st
 [arch-robot-architecture](../arch-robot-architecture/SKILL.md); launch-file syntax, QoS and
 lifecycle nodes in [ros2-core](../ros2-core/SKILL.md); controllers and hardware interfaces in
 [ros2-control](../ros2-control/SKILL.md). The person's first power-on checklist (power, fuses,
-wiring) is the integration and bringup playbook (stage 8 in [playbooks](../../playbooks/README.md)).
+wiring) is the playbook [First power-on](../../playbooks/bringup.md), stage 8 of twelve.
 
 ## Quick start
 

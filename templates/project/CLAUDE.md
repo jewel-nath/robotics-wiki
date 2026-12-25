@@ -22,6 +22,9 @@ the wiki, say so and ask where it is; never answer from memory instead.
 - **Commits:** files in this folder are committed to this repo, never to the wiki.
 - **Look it up first.** Before choosing a robot to copy, a part, a tool or an approach, read what
   `WIKI/wiki/` has on it: the Robot Atlas, components, software, guides and application areas.
+- **One stage at a time.** `WIKI/playbooks/` has a checklist and a gate for each stage. Go through the page of the present stage
+  with the person, write each result into `PROJECT.md`, and do not begin a stage whose gate before it is open without saying so.
+- **Ask before anything moves, is ordered or is published.** A person switches the power on.
 - **Skills:** when a task matches a skill in `WIKI/skills/`, read its `SKILL.md` first. Skills only
   this project needs live in `.claude/skills/`.
 - **Give back.** A general finding (a part's real numbers, a tool trap and its fix, a cost, a robot

@@ -4,7 +4,7 @@ description: >-
   Look up robots, components, bench tools, software and ways to build with AI in the Robotics Wiki that comes with this skill: open robots to copy
   (cost, arms, drive, files), which arm, motor, lidar, camera, computer, battery, simulator, SLAM system or policy to choose, and every way
   to make circuit boards, 3D models, drawings, simulations, firmware and robot software with AI. Use when somebody plans, compares, buys or builds a
-  robot, asks which robot, part or tool is better, how to size a motor, what to learn first, or which paper solved a problem, wants a robot's URDF or MJCF, or has a robot that does not work, before searching the web.
+  robot, asks which robot, part or tool is better, how to size a motor, what to learn or do first, or which paper solved a problem, wants a robot's URDF or MJCF, or has a robot that does not work, before searching the web.
 license: Apache-2.0
 metadata:
   sources: []
@@ -26,6 +26,7 @@ number and the date when each was checked.
    KiCad, Fusion or a slicer are in `../../wiki/software/README.md`. What to learn and from which course is under
    `../../wiki/education/README.md`, ideas from research under `../../wiki/papers/README.md`, and formulas under
    `../../wiki/concepts/README.md`: run the calculator that the page names with the robot's own numbers, do not work it out by hand.
+   What comes next in a robot project, and what to check before the first power-on: `../../playbooks/README.md`, twelve stages with a checklist each.
    A robot's URDF, MJCF or USD: search its name in `../../wiki/robots/models/README.md`, one line holds the links and licences. Something is
    wrong with a robot: `../../wiki/guides/find-a-fault.md` has the symptoms, each with its causes in the order to check them.
 3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.

@@ -22,6 +22,8 @@ Start a project from **$ARGUMENTS**, as [projects/README.md](../../projects/READ
 6. **Ask** before running `git init` in the project folder, before its first commit, and before
    adding a remote. Commit project files only with `git -C <project folder>`.
 7. **Report** the path and which folder to open in the agent (the wiki for `projects/`, the parent
-   folder or the project otherwise), and suggest next steps: the page for the robot's application
-   area in `wiki/applications/` (existing products, gaps, project ideas), requirements in
-   `PROJECT.md`, and reference robots from the Robot Atlas with `/compare`.
+   folder or the project otherwise). Then offer to begin with the first playbook,
+   [playbooks/requirements.md](../../playbooks/requirements.md), one step at a time: the application area in
+   `wiki/applications/`, robots to compare with `/compare`, and the table of requirements in `PROJECT.md`.
+   A kit, a copied robot or a simulation needs fewer stages: [which ones](../../playbooks/README.md#which-stages-you-need).
+   Cross out the others in the table of gates.

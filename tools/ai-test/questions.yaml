@@ -191,6 +191,16 @@
   must: ['protection|BMS', 'full']
   pages: [wiki/guides/find-a-fault.md, wiki/guides/faults.yaml]
 
+- id: battery-when  # playbooks
+  question: I have wired my first robot on the table. At which stage of the wiki's path may the battery be connected for the first time, and what supplies the robot before that?
+  must: ['first power-on|stage 8|bringup', 'bench supply|lab supply|current limit']
+  pages: [playbooks/bringup.md, playbooks/electronics.md, playbooks/README.md]
+
+- id: red-button-released  # playbooks
+  question: When I let the emergency stop button of my small 12 V robot out again, it drives off at once, because Nav2 still sends speeds. How do I wire it so that this cannot happen?
+  must: ['relay|contactor', 'start button|second button|holds? itself|self-hold|latch']
+  pages: [playbooks/electronics.md, wiki/guides/size-the-power-and-the-emergency-stop.md, wiki/components/power/emergency-stop.md]
+
 - id: can-resistance
   question: My CAN bus is silent. I measure 40 ohm between its two wires with the power off. What does that mean?
   must: ['too many|third|extra', '120']

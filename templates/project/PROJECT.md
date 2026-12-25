@@ -19,11 +19,33 @@ uses: {wiki: [], skills: []}
 
 ## Requirements
 
-<!-- The few numbers that drive the design: payload, reach, speed, runtime, budget. -->
+<!-- The few numbers that drive the design: payload, reach, speed, runtime, budget. How to find them: WIKI/playbooks/requirements.md -->
+
+| It must | Number | Measured, wished or by law | How it is tested | Passed |
+|---|---|---|---|---|
+
+**Not in the first version:**
 
 ## Status
 
 <!-- Where the project stands, and what is next. -->
+
+The gates of WIKI/playbooks/. A gate that failed sends you back to an earlier stage: write that down too, and cross out the stages that this robot does not need.
+
+| # | Stage | Playbook | Gate passed on | Numbers, or why it failed |
+|---|---|---|---|---|
+| 1 | Idea and requirements | requirements.md | | |
+| 2 | Architecture | architecture.md | | |
+| 3 | Mechanics | mechanics.md | | |
+| 4 | Electronics | electronics.md | | |
+| 5 | Firmware | firmware.md | | |
+| 6 | Software | software.md | | |
+| 7 | Simulation | simulation.md | | |
+| 8 | First power-on | bringup.md | | |
+| 9 | Testing | testing.md | | |
+| 10 | Learning | learning.md | | |
+| 11 | Deployment | deployment.md | | |
+| 12 | Showing it | showing.md | | |
 
 ## Open questions
 

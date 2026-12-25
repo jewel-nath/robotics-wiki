@@ -4,7 +4,7 @@
 # dependencies = ["pyyaml>=6"]
 # ///
 """Check the wiki: page frontmatter, file names, links, the source registry, the makers, the models, the sets of lab tools, the
-courses and the ways through them, the faults, the models of the robots, the papers, the examples of the calculators, the lists of candidates, the pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
+courses and the ways through them, the faults, the models of the robots, the papers, the examples of the calculators, the example robot of the playbooks, the lists of candidates, the pictures, skills, the generated sections and the pages of the search test. Errors exit 1; warnings, such as stale pages, do not.
 
   uv run tools/lint.py
   uv run tools/lint.py --warnings-as-errors
@@ -722,6 +722,38 @@ def check_calculators(report: Report) -> None:
             report.error(rel(path), "E030", "no page of wiki/concepts/ names this calculator")
 
 
+SHOWN_CALL = re.compile(r"`(?:python|uv run) tools/calc/(\w+)\.py([^`]*)`(.*?)(?=`(?:python|uv run) tools/calc/|\n\n|\n[-|]|\Z)", re.S)
+
+
+def check_playbooks(report: Report) -> None:
+    """The example robot of the playbooks: its parts are models of the wiki, and each result in bold behind a call of a calculator is what the calculator says."""
+    where = "playbooks/example-parts.yaml"
+    prices = {row["id"]: row.get("price") for _, row in model_rows()}
+    for part in load_yaml(ROOT / where)["parts"]:
+        if not prices.get(part["id"]):
+            report.error(where, "E032", f"'{part['id']}' is no model with a price in wiki/components/")
+    for path in sorted((ROOT / "playbooks").glob("*.md")):
+        for name, words, after in SHOWN_CALL.findall(read_text(path)):
+            shown = [" ".join(result.split()) for result in re.findall(r"\*\*(.+?)\*\*", after, re.S)]
+            script = ROOT / "tools" / "calc" / f"{name}.py"
+            if script not in calculators() or not shown:
+                report.error(rel(path), "E032", f"'{name}.py{words}': no such calculator, or no result in bold behind the call")
+                continue
+            module = load_calculator(script)
+            import calculator  # tools/calc/calculator.py, which load_calculator has made known
+
+            try:
+                with contextlib.redirect_stderr(io.StringIO()) as said:
+                    answer = calculator.answer(module, words.split())
+            except (Exception, SystemExit) as exc:
+                report.error(rel(path), "E032", f"'{name}.py{words}' does not run: {said.getvalue().strip().rpartition('error: ')[2] or exc}")
+                continue
+            lines = {" ".join(line.split()) for line in answer.splitlines()}
+            for result in shown:
+                if result not in lines:
+                    report.error(rel(path), "E032", f"'{name}.py{words}' does not answer '{result}'. It answers:\n{answer}")
+
+
 CREDITS = "pictures/credits.yaml"
 TILES = "tools/site/tiles.yaml"
 MODEL_FILES = (".glb", ".json", ".txt")  # of a 3D model in pictures/3d/
@@ -1252,6 +1284,7 @@ def main() -> int:
     check_papers(report, schema)
     check_faults(report, schema)
     check_calculators(report)
+    check_playbooks(report)
     check_source_notes(report, schema, registry)
     check_candidates(report, schema, registry)
     check_skills(report, schema, registry)

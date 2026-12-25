@@ -208,7 +208,7 @@ Before reporting a robot's safety and security layers done:
   [ros2-core](../ros2-core/SKILL.md), [ros2-web-bridge](../ros2-web-bridge/SKILL.md),
   [sim-to-real](../sim-to-real/SKILL.md), [ops-bringup](../ops-bringup/SKILL.md),
   [ops-fleet](../ops-fleet/SKILL.md), [ops-docker-ci](../ops-docker-ci/SKILL.md),
-  [arch-robot-architecture](../arch-robot-architecture/SKILL.md); lifecycle stages in
+  [arch-robot-architecture](../arch-robot-architecture/SKILL.md); when each check is due in the
   [playbooks](../../playbooks/README.md).
 - Upstream: iso.org and webstore.iec.ch catalogue pages; A3's ISO 10218 FAQ; the `jazzy` branches of
   ros2_controllers, ros2_control, navigation2 (`nav2_collision_monitor/README.md`), moveit2

@@ -52,7 +52,7 @@ skills/  mcp/  sources/  tools/  templates/  projects/                   stay wh
 ```
 
 - **`skills/` and `mcp/` do not move:** agents and the installed plugin find them there. The website shows them under Build with AI.
-- **`concepts/` and `playbooks/` are empty.** They stay in git and leave the website and the front page until they have a first page.
+- **`concepts/` and `playbooks/` were empty** and stayed off the website and the front page. Since 2026-12-25 both are full, and both are there.
 - **One folder for a circuit and its board.** A circuit says which parts connect to which. The PCB is the real board of that circuit. They are
   two steps of one job, with the same program, MCP servers and skills, so both are in `pcb-design/`, shown as **PCB Design**.
 
@@ -273,7 +273,7 @@ The wiki's rules hold for all of it: a source and a date for every number, a mak
 |---|---|
 | 2026-12-24 | The fixed lists of words stand in `tools/words.yaml`, each word once |
 | 2026-12-24 | The robots stay in one table, sorted by type and then by cost, because the website filters that table. A second table names every robot of a type |
-| 2026-12-24 | A section without a page is left off the website by rule, so `concepts/` and `playbooks/` come back with their first page |
+| 2026-12-24 | A section without a page is left off the website by rule, so `concepts/` and `playbooks/` come back with their first page. Both did on 2026-12-25, and no section is empty now |
 | 2026-12-24 | A robot without `build.difficulty` cannot be built from what is published: it is only sold finished, or key files are missing. 49 of 103 are such robots |
 | 2026-12-24 | A component's header loses maker, model, figures and price to its rows in `models.yaml`. The page shows them in a table that the script writes. The guides keep the dated prices of their own sums |
 | 2026-12-24 | The figures of a row are the maker's own; `figures_from` names anybody else. What a row's `docs` or `url` links to was opened, never guessed |

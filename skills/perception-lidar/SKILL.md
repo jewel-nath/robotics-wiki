@@ -207,6 +207,6 @@ Before reporting the lidar working:
   [lidar-odometry.md](../perception-slam/references/lidar-odometry.md)),
   [ros2-robot-description](../ros2-robot-description/SKILL.md), [ros2-core](../ros2-core/SKILL.md),
   [sim-gazebo](../sim-gazebo/SKILL.md), [nav-nav2](../nav-nav2/SKILL.md),
-  [ops-bringup](../ops-bringup/SKILL.md); later the sensor calibration playbook (Phase 6).
+  [ops-bringup](../ops-bringup/SKILL.md); the day itself: [First power-on](../../playbooks/bringup.md).
 - Upstream: the `perception_pcl`, `laser_filters`, `pointcloud_to_laserscan`, `octomap_mapping` and
   driver repos on their Jazzy branches; REP 103, 105 and 117; pointclouds.org and open3d.org docs.

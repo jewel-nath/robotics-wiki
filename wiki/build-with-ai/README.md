@@ -16,6 +16,8 @@ the steps with the faults to look for, and what was really built and measured.
 
 **The tools for these jobs** and for others, such as ROS 2, robot learning and films, are in one list: the [AI toolbox](ai-toolbox/README.md).
 
+**In which order the jobs come,** from the idea to the first power-on and further: the twelve [playbooks](../../playbooks/README.md). Each has a line on what an agent gets there, and what it must not do.
+
 **The programs for drawings, parts and circuit boards,** with the limits of their free plans: [FreeCAD, KiCad, Fusion, Onshape, EasyEDA and others](../software/README.md).
 For the AI companies' own plugins for hardware, see [Choose AI tools for robot hardware](../guides/choose-ai-tools-for-robot-hardware.md).
 

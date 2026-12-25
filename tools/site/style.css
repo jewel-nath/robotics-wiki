@@ -311,6 +311,8 @@ html:not(.js) .ask-search { display: none; }
 .text ul, .text ol { padding-left: 1.35em; }
 .text li::marker { color: var(--muted); }
 .text li + li, .text li > * + * { margin-top: 6px; }
+.text .tick + .tick { margin-top: 16px; }
+.tick input { width: 1.3em; height: 1.3em; margin: 0 .5em 0 .1em; vertical-align: -.25em; accent-color: var(--press); cursor: pointer; }
 blockquote { padding-left: 18px; border-left: 3px solid var(--accent); }
 blockquote > * + * { margin-top: 10px; }
 li:target { background: var(--tint); box-shadow: 0 0 0 6px var(--tint); }

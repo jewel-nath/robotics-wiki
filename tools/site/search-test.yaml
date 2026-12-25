@@ -159,3 +159,9 @@
 - {ask: machinery regulation, pages: [wiki/guides/what-a-robot-must-meet-before-it-is-sold.md]}
 - {ask: cad to urdf, pages: [wiki/guides/get-from-cad-to-a-robot-model.md]}
 - {ask: robot models urdf mjcf, pages: [wiki/robots/models/README.md]}
+- {ask: first power-on, pages: [playbooks/bringup.md]}
+- {ask: robot requirements, pages: [playbooks/requirements.md, playbooks/README.md]}
+- {ask: playbook, pages: [playbooks/README.md, playbooks/requirements.md, playbooks/bringup.md]}
+- {ask: test plan for a robot, pages: [playbooks/testing.md]}
+- {ask: robot documentation, pages: [playbooks/showing.md]}
+- {ask: robot power budget, pages: [playbooks/architecture.md, wiki/guides/size-the-power-and-the-emergency-stop.md]}

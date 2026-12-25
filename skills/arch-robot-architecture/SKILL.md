@@ -214,7 +214,7 @@ Before reporting an architecture done:
   [Open-RMF](../../wiki/software/navigation/open-rmf.md), [choose a middleware](../../wiki/guides/choose-a-ros2-middleware.md).
 - Skills: those named above, plus [manip-moveit2](../manip-moveit2/SKILL.md), [sim-gazebo](../sim-gazebo/SKILL.md),
   [ops-docker-ci](../ops-docker-ci/SKILL.md), [fw-mcu](../fw-mcu/SKILL.md), [fw-serial-can](../fw-serial-can/SKILL.md),
-  [fw-rtos-micro-ros](../fw-rtos-micro-ros/SKILL.md). Stage 2 of the [playbooks](../../playbooks/README.md).
+  [fw-rtos-micro-ros](../fw-rtos-micro-ros/SKILL.md). Stage 2 of the playbooks: [Architecture](../../playbooks/architecture.md).
 - Upstream: docs.ros.org/en/jazzy (composition, launch for large projects, node arguments), REP 105, REP 144,
   `navigation2`, `launch_ros`, `rclcpp`, `ros2_controllers` `jazzy` branches, behaviortree.dev, the YASMIN, SMACC2
   and FlexBE repositories, `ros/rosdistro`.

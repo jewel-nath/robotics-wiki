@@ -344,6 +344,25 @@ function contents() {
   fit();
 }
 
+// ---- the checklists of the playbooks: a tick stays in this browser and goes nowhere ----
+
+function ticks() {
+  const boxes = document.querySelectorAll(".tick input");
+  if (!boxes.length) return;
+  const key = `ticks ${location.pathname}`;
+  const name = (box) => box.getAttribute("aria-label");
+  try {
+    const kept = JSON.parse(localStorage.getItem(key) ?? "[]");
+    for (const box of boxes) box.checked = kept.includes(name(box));
+  } catch {} // the browser keeps nothing: ticking still works until the page is closed
+  addEventListener("change", ({ target }) => {
+    if (!target.closest(".tick")) return;
+    try {
+      localStorage.setItem(key, JSON.stringify([...boxes].filter((box) => box.checked).map(name)));
+    } catch {}
+  });
+}
+
 // ---- code and tables ----
 
 function copyButtons() {
@@ -493,6 +512,7 @@ travel();
 search();
 sources();
 contents();
+ticks();
 copyButtons();
 sideways();
 growBars();

@@ -25,7 +25,7 @@ what the stage [Computer and Python](computer.md) says. Rather see something mov
 
 ## Four ways through it
 
-Take the stages in the order of your way. Nobody needs all nine.
+Take the stages in the order of your way. Nobody needs all nine. When you build a robot of your own, the twelve [playbooks](../../playbooks/README.md) say what comes next; the last line of each way says where to begin.
 
 ### A pupil, or somebody who builds for fun
 
@@ -40,6 +40,8 @@ You have little money and want to see something move soon. Build first, and read
 
 Skip: **Robot Software with ROS 2**, come back when one board is no longer enough; **Simulation**, the stages that you take begin with small simulated builds already; **Driving**, it needs ROS 2; a robot that follows a line does not.
 
+**Then build:** begin with [the first playbook](../../playbooks/requirements.md), and copy a small robot or take a kit: [then most stages are short](../../playbooks/README.md#which-stages-you-need).
+
 ### A programmer
 
 You write software already. Learn on simulated robots, and buy or print a finished design when you need a real one.
@@ -53,6 +55,8 @@ You write software already. Learn on simulated robots, and buy or print a finish
 7. **[Electronics](electronics.md):** before you touch a battery: voltage, current, a fuse
 
 Skip: **Computer and Python**, you know it; look only at Linux if you never used it; **Mechanics**, take a design that others have tested.
+
+**Then build:** [a robot in simulation only](../../playbooks/README.md#which-stages-you-need) needs at most five of the twelve stages and no money.
 
 ### An engineer for mechanics or electronics
 
@@ -69,6 +73,8 @@ You can build the machine. What you lack is the software that makes it a robot.
 
 Skip: **Robots That Learn**, a machine that repeats one motion does not need it.
 
+**Then build:** [Requirements](../../playbooks/requirements.md) and [Architecture](../../playbooks/architecture.md) will feel familiar; read the gates of [Firmware](../../playbooks/firmware.md) and [Software](../../playbooks/software.md) with care.
+
 ### Somebody who builds with an AI agent
 
 The agent writes the code and the drawings. You decide, build, measure and say when it is wrong, so learn to judge. Its own part of the wiki: [Build with AI](../build-with-ai/README.md).
@@ -83,6 +89,8 @@ The agent writes the code and the drawings. You decide, build, measure and say w
 8. **[Arms](arms.md):** if it shall grasp
 
 Skip: **Robots That Learn**, add it when the robot does by program what a program can do.
+
+**Then build:** give the agent [the first playbook](../../playbooks/requirements.md) and let it ask you step by step. Each page says what it must not do.
 <!-- index:end -->
 
 ## How this list is kept

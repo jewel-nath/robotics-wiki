@@ -425,7 +425,7 @@ them at commit `099fb17`. What nobody has rewritten yet:
 | [gpio-i2c-spi](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/gpio-i2c-spi/SKILL.md) | 1,265 | the skill `fw-peripherals` | 5, sensors |
 | [sensor-actuator-drivers](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/sensor-actuator-drivers/SKILL.md) | 1,267 | the skill `fw-drivers` | 5, sensors |
 | [mujoco](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/skills/mujoco/SKILL.md) | 988 | what `sim-mujoco` still lacks: MPC, learning, system identification | 5, CAD to simulation |
-| The guides on [bringup](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/robot-bringup.md), [hardware integration](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/hardware-integration.md), [calibration](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/sensor-calibration.md), [deployment](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/production-deployment.md) and [testing](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/testing-strategy.md), and the [testing rules](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/rules/robotics-testing.md) | 3,200 | playbooks | 6 |
+| The guides on [bringup](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/robot-bringup.md), [hardware integration](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/hardware-integration.md), [calibration](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/sensor-calibration.md), [deployment](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/production-deployment.md) and [testing](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/guides/testing-strategy.md), and the [testing rules](https://github.com/jewel-nath/robotics-wiki/blob/099fb17/legacy/rules/robotics-testing.md) | 3,200 | playbooks, done 2026-12-25 | 6 |
 
 They were never checked line by line, mix ROS 2 versions and use one robot as their example, so rewrite them and copy nothing.
 
@@ -464,7 +464,7 @@ repo from `orbibot-workspace` to `orbibot` is optional.
 | **3. Robot Atlas** ✅ 2026-11-18 | The robot entries of awesome-robot-descriptions, robotics-projects, ros-mobile-robot and social-robots | Every robot entry triaged; tier A/B profiles with generated comparison tables |
 | **4. Software and learning** ✅ 2026-11-25 | robotics-libraries, robotic-tooling, robot-learning, foundation models, datasets, robotics-3D, mobile-robotics, manipulation, the general awesome-robotics list, and the non-robot sections of the Phase 3 lists; ROS 2 from its official docs; rewrite the 21 old ROS 2, simulation, perception, navigation, manipulation, learning and operations skills ([Phase 4 plan](#phase-4-plan)) | Every Phase 4 list triaged; software and learning pages with a decision guide per topic; those old skills rewritten |
 | **5. Gaps** | Firmware and MCUs, motors and controllers, sensor, compute and power parts, control, FreeCAD and KiCad skills, CAD-to-MuJoCo, known-good combinations; rewrite the old firmware, control and MuJoCo skills ([Phase 5 plan](#phase-5-plan)) | Every deferred row and new list triaged; each batch's pages, guide and skills written |
-| **6. Playbooks** | The idea-to-robot lifecycle with a checklist per stage | A new project can follow it end to end |
+| **6. Playbooks** ✅ 2026-12-25 | The idea-to-robot lifecycle with a checklist per stage | A new project can follow it end to end |
 | **7. Distribution** — brought forward 2026-12-23 | Less to read, a fixed test, a plugin for Claude Code and Codex, a website, contributor guide ([Phase 7 plan](#phase-7-plan)) | Others can install and contribute |
 | **8. Restructure** — approved 2026-12-24 | New names and groups, components and lab tools with prices, one list of AI tools, a check before use ([plan](robotics-wiki-restructure.md)) | Its eleven steps are done |
 | **9. Website redesign** — approved 2026-12-24 | A bright look with a picture of every robot, cards and filters, a search window, a robot that turns in 3D ([plan](robotics-wiki-website-redesign.md)) | Its steps W0 to W10 are done |
@@ -720,7 +720,8 @@ All dated 2026-11-12.
 - **2026-11-26: part pages are written in their topic batch,** not in one catalogue batch, so
   each Phase 5 guide has its options as pages. A part earns a page when two or more Atlas robots
   use it or a guide compares it; robot pages link to it by slug in `stack`.
-- **2026-11-26: the old guides wait for Phase 6,** which turns them into playbooks.
+- **2026-11-26: the old guides wait for Phase 6,** which turns them into playbooks. Done on 2026-12-25: what was good in them, checks in an order
+  and a sheet of numbers, is in the twelve [playbooks](../playbooks/README.md); no text or value was copied.
 - **2026-11-29: application research lives in `wiki/applications/`,** one page per application
   area: the problems with sourced local numbers, the products and projects that exist, where the
   area is crowded or thin, the gaps, and project ideas in three budget tiers

@@ -685,12 +685,12 @@ def education_index() -> str:
     if len(written) < len(rows):
         blocks.append("A stage without a link has no page yet.")
     blocks.append(f"**[All {len(courses())} courses](courses/README.md)** in one list: books, videos, tutorials and competitions, with level, price and the robot that each needs.")
-    blocks += ["## Four ways through it" if len(ways()) == 4 else "## Ways through it", "Take the stages in the order of your way. Nobody needs all nine."]
+    blocks += ["## Four ways through it" if len(ways()) == 4 else "## Ways through it", "Take the stages in the order of your way. Nobody needs all nine. When you build a robot of your own, the twelve [playbooks](../../playbooks/README.md) say what comes next; the last line of each way says where to begin."]
     for way in ways():
         steps = [f"{number}. **{series_link('stage', step['stage'], base)}:** {step['how']}" for number, step in enumerate(way["take"], 1)]
         skip = "; ".join(f"**{fixed_words('stages')[stage]['name']}**, {why}" for stage, why in way["skip"].items())
         own = f" Its own part of the wiki: [{way_page(way)}]({href(page_file(way['page']), base)})." if way.get("page") else ""
-        blocks += [f"### {way['name']}", f"{way['about']}.{own}", "\n".join(steps), f"Skip: {skip}."]
+        blocks += [f"### {way['name']}", f"{way['about']}.{own}", "\n".join(steps), f"Skip: {skip}.", f"**Then build:** {way['build']}."]
     return "\n\n".join(blocks)
 
 
@@ -849,7 +849,24 @@ def playbooks_index() -> str:
         [str(number), series_link("playbook", word, ROOT / "playbooks"), cell(about["about"]), cell(dig(written, word, "done"))]
         for number, (word, about) in enumerate(fixed_words("playbook_stages").items(), 1)
     ]
-    return table(["#", "Stage", "Covers", "Done when"], rows) + ("" if len(written) == len(rows) else "\n\nA stage without a link has no page yet.")
+    missing = "" if len(written) == len(rows) else "\n\nA stage without a link has no page yet."
+    return f"{table(['#', 'Stage', 'Covers', 'Done when'], rows)}{missing}"
+
+
+def example_parts() -> str:
+    """The parts of the robot that is the example of the playbooks, with their sum."""
+    base = ROOT / "playbooks"
+    listed = load_yaml(base / "example-parts.yaml")
+    by_id, by_slug = {row["id"]: row for _, row in model_rows()}, row_pages()
+    rows, bought = [], []
+    for part in listed["parts"]:
+        row = by_id[part["id"]]
+        page = by_slug.get(row.get("page"))
+        name = f"[{cell(row['model'])}]({href(page, base) if page else row['docs']})"
+        rows.append([str(part["count"]), f"{name}, {maker_name(row)}", cell(part["why"]), price_text(row.get("price"))])
+        bought += [row] * part["count"]
+    rows.append(["", "**Sum**", "", f"**{sum_text(bought)}**"])
+    return f"{table(['Pieces', 'Part', 'Why', 'Price of one'], rows)}\n\n**Not in the sum:** {listed['not_in_sum']}."
 
 
 def guides_index() -> str:
@@ -1179,6 +1196,10 @@ def render_all() -> dict[Path, str]:
         if text is None:
             raise SystemExit(f"{rel(path)}: the index markers are missing")
         rendered[path] = text
+    playbooks = ROOT / "playbooks" / "README.md"
+    rendered[playbooks] = replace_index(rendered[playbooks], example_parts(), MODELS_START, MODELS_END)
+    if rendered[playbooks] is None:
+        raise SystemExit(f"{rel(playbooks)}: the markers {MODELS_START} and {MODELS_END} are missing")
     for kind, index in (("stage", stage_index), ("paper-topic", topic_index)):
         for word in series_pages(kind):
             path = SERIES[kind].path(word)

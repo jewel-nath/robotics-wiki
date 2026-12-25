@@ -2,8 +2,8 @@
 
 Part of [ops-bringup](../SKILL.md). This is the software side: commands an agent runs on the robot
 computer over SSH, each with what "pass" looks like. The hands-on side (power rails, fuses,
-E-stop, wiring) is a person's checklist and belongs to the integration and bringup playbook
-(stage 8 in [playbooks](../../../playbooks/README.md)).
+E-stop, wiring) is a person's checklist and stands in the playbook
+[First power-on](../../../playbooks/bringup.md), stage 8 of twelve.
 
 ## Rules for the agent
 

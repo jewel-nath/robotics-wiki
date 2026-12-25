@@ -314,6 +314,9 @@ def markdown_copy(page: Page, pages: dict[str, Page]) -> str:
 # ---- Markdown to HTML ----
 
 
+TICK = re.compile(r"\[ \] ")
+
+
 def markdown() -> MarkdownIt:
     md = MarkdownIt("commonmark", {"html": False, "linkify": True}).enable(["table", "strikethrough", "linkify"])
     md.linkify.set({"fuzzy_link": False, "fuzzy_email": False})
@@ -344,6 +347,9 @@ def render(md: MarkdownIt, page: Page, pages: dict[str, Page]) -> str:
         elif token.type == "list_item_open" and in_sources and token.level == 1:
             number += 1
             token.attrSet("id", f"source-{number}")
+        elif token.type == "list_item_open" and tokens[index + 2].type == "inline" and TICK.match(tokens[index + 2].content):  # "[ ] " as on GitHub
+            token.attrSet("class", "tick")
+            tick_box(tokens[index + 2])
         elif token.type == "inline" and token.content in EVIDENCE:  # a cell of a list
             token.children = [raw_token(f'<span class="whole"><span class="sure {token.content}"></span>{token.content}</span>')]
         elif token.type == "inline":
@@ -354,6 +360,13 @@ def render(md: MarkdownIt, page: Page, pages: dict[str, Page]) -> str:
                 children = [raw_token(f'<span class="usd" style="--share:{shares[index]:.3g}%">'), *children, raw_token("</span>")]
             token.children = children
     return md.renderer.render(tokens, md.options, {})
+
+
+def tick_box(line: Token) -> None:
+    """Turn the "[ ] " at the start of a line into a box to tick, named by the words in bold behind it. site.js keeps the ticks."""
+    line.children[0].content = TICK.sub("", line.children[0].content)
+    words = "".join(child.content for child in line.children if child.type in ("text", "code_inline", "softbreak"))
+    line.children.insert(0, raw_token(f'<input type="checkbox" aria-label="{esc(in_short(words))}">'))
 
 
 def inline_links(children: list[Token], page: Page, pages: dict[str, Page]) -> list[Token]:
@@ -944,7 +957,7 @@ def faults_page(page: Page, body: str, pages: dict[str, Page], versions: dict[st
 
     parts = [(heading_slug(about["name"]), about["name"], [one(row) for row in faults_of(group)]) for group, about in fixed_words("fault_groups").items() if faults_of(group)]
     before, rest = without_made(text, "<p><strong>", "where-this-comes-from")
-    before = f'<details class="first" open><summary>{re.search(r"<h2[^>]*>(.*?)</h2>", before)[1]}</summary>{re.sub(r"<h2.*?</h2>", "", before, count=1)}</details>'
+    before = f'<details class="first" id="{heading_slug(re.search(r"<h2[^>]*>(.*?)</h2>", before)[1])}" open><summary>{re.search(r"<h2[^>]*>(.*?)</h2>", before)[1]}</summary>{re.sub(r"<h2.*?</h2>", "", before, count=1)}</details>'
     return filtered_page(page, pages, versions, title + end, lead, "What do you see?", counted(len(faults()), "fault"), parts, "faults", before, rest)
 
 
@@ -1574,10 +1587,10 @@ def listed_pages(section: str, pages: dict[str, Page]) -> list[Page]:
 
 
 def one_line(page: Page) -> str:
-    """What the list says of a page: the question of a guide, the first words of a skill's description, else the start of the summary."""
+    """What the list says of a page: the question of a guide, what is true at the end of a playbook, the first words of a skill's description, else the start of the summary."""
     if page.is_skill:
         return plain(headline(page.data["description"]))
-    return str(page.data.get("question") or in_short(plain(str(page.data.get("scope") or page.summary))))
+    return str(page.data.get("question") or page.data.get("done") or in_short(plain(str(page.data.get("scope") or page.summary))))
 
 
 def by_group(section: str, own: list[Page], pages: dict[str, Page]) -> list[tuple[str, str, list[Page]]]:
@@ -1618,7 +1631,8 @@ def entry_picture(page: Page, pages: dict[str, Page]) -> str:
 def entry(page: Page, base: Page, picture: str) -> str:
     words = [fixed_words("tags")[tag]["name"] for tag in page.data.get("tags") or [] if tag in fixed_words("tags")] + (page.data.get("keywords") or [])
     shown = site_pictures.show(picture, "", root_of(base), copy="small") if picture else ""
-    return f'<li data-words="{esc(" ".join(map(str, words)))}">{shown}<div><a href="{relative(base.address, page.address)}">{esc(page.title)}</a><p>{esc(one_line(page))}</p></div></li>'
+    number = f"{[*fixed_words('playbook_stages')].index(page_slug(ROOT / page.path)) + 1}. " if page.data.get("type") == "playbook" else ""
+    return f'<li data-words="{esc(" ".join(map(str, words)))}">{shown}<div><a href="{relative(base.address, page.address)}">{number}{esc(page.title)}</a><p>{esc(one_line(page))}</p></div></li>'
 
 
 def names_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
@@ -1847,11 +1861,12 @@ def education_page(page: Page, body: str, pages: dict[str, Page]) -> str:
         return f'<a href="{stage}.html">{name}</a>' if stage in written else f"<b>{name}</b>"
 
     blocks = []
-    for way in ways():
+    builds = re.findall(r"<p><strong>Then build:</strong> .*?</p>", text, re.S)  # one for each way, with its links
+    for way, build in zip(ways(), builds, strict=True):
         taken = "\n".join(f"<li>{stop(step['stage'])} <span>{esc(step['how'])}</span></li>" for step in way["take"])
         left_out = "".join(f"<li><b>{esc(fixed_words('stages')[stage]['name'])}:</b> {esc(why)}</li>" for stage, why in way["skip"].items())
         own = f' <a href="{relative(page.address, pages[rel(page_file(way["page"]))].address)}">{esc(way_page(way))}</a> has the steps.' if way.get("page") else ""
-        blocks.append(f'<section id="{way["id"]}"><h3>{esc(way["name"])}</h3>\n<p>{esc(way["about"])}.{own}</p>\n<ol>\n{taken}\n</ol>\n<details><summary>Skip {counted(len(way["skip"]), "stage")}</summary><ul>{left_out}</ul></details></section>')
+        blocks.append(f'<section id="{way["id"]}"><h3>{esc(way["name"])}</h3>\n<p>{esc(way["about"])}.{own}</p>\n<ol>\n{taken}\n</ol>\n<details><summary>Skip {counted(len(way["skip"]), "stage")}</summary><ul>{left_out}</ul></details>\n{build}</section>')
     rest = text[text.index('<h2 id="how-this-list-is-kept">') :]
     links = "".join(f'<a href="#{way["id"]}">{esc(way["name"])}</a>' for way in ways())
     return (

@@ -208,7 +208,7 @@ Before reporting a fleet setup done:
   [Rerun](../../wiki/software/ros2/rerun.md), [PlotJuggler](../../wiki/software/ros2/plotjuggler.md),
   [choose a ROS 2 middleware](../../wiki/guides/choose-a-ros2-middleware.md),
   [choose a deployment method](../../wiki/guides/choose-a-deployment-method.md).
-- Lifecycle: [playbooks](../../playbooks/README.md) (stage 11, Deployment).
+- Lifecycle: the playbook [Deployment](../../playbooks/deployment.md), stage 11 of twelve.
 - Upstream: ROS 2 docs (Domain ID, Improved Dynamic Discovery, Discovery Server, Logging, custom
   deb packages), `ros/diagnostics`, `ros2/rosbag2`, `ros2/rmw_zenoh`, `ros2/domain_bridge`,
   Grafana Alloy docs, Ansible docs, and each OTA and VPN project's own documentation.

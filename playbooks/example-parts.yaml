@@ -1,0 +1,19 @@
+# The parts of the example robot that runs through the playbooks. tools/build_index.py makes the list in README.md from them, with the price of
+# each row of wiki/components/ and the sum. `id` is a row there, `count` how often it is bought, `why` the reason for it, without a full stop.
+parts:
+  - {id: raspberry-pi-5-8gb, count: 1, why: "Runs ROS 2, the map and the driving"}
+  - {id: waveshare-general-driver-for-robots, count: 1, why: "Its ESP32 turns the motors, counts the wheels, feels the turning and stops when nobody commands"}
+  - {id: waveshare-dcgm-n20-200rpm, count: 2, why: "One for each driven wheel, with an encoder"}
+  - {id: pololu-wheel-90x10-1439, count: 1, why: "One pack is a pair. It pushes onto the 3 mm shaft of a small gear motor"}
+  - {id: pololu-ball-caster-955, count: 1, why: "The third foot"}
+  - {id: slamtec-rplidar-c1, count: 1, why: "Sees walls and legs all round, and plugs into USB"}
+  - {id: innomaker-u20cam-720p, count: 1, why: "Only for stage 10. Leave it out at first"}
+  - {id: robotis-lb-012, count: 1, why: "3 lithium cells with protection inside, 9 A"}
+  - {id: pololu-d36v50f5, count: 1, why: "5 V for the computer and nothing else"}
+  - {id: littelfuse-0287015, count: 1, why: "Buy the 7.5 A one of this series: the price is that of 15 A"}
+  - {id: littelfuse-fhac0002zxj, count: 1, why: "Holds the fuse, right at the battery's plus"}
+  - {id: automationdirect-gcx3131, count: 1, why: "The red button. It opens the coil of the relay"}
+not_in_sum: >-
+  what the wiki has no price for: a relay with a 12 V coil and two contacts for at least 10 A direct current, a diode for its coil, a push button to start,
+  the plug that fits the battery, 18 AWG wire, screws and brass inserts, filament, a memory card, a fan for the computer. And
+  the [charger](../wiki/lab-tools/measuring/battery-charger.md) for 3 lithium cells and the tools, which stay on your bench

@@ -28,6 +28,7 @@ search and a slider that shows which robots you can build for your money.
 | [Concepts](wiki/concepts/README.md) | 16 concepts | how things work, with formula, example and a calculator for your own numbers: drive motors, arm joints, gears, motor heat, batteries, wire and fuse, PID, wheels and odometry, quaternions, inverse kinematics, tipping, Kalman filter, bus speed, cameras, delay |
 | [Papers](wiki/papers/README.md) | 120 papers | ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used |
 | [Applications](wiki/applications/README.md) | 9 areas | problems, products, gaps and project ideas, from farming to schools |
+| [Playbooks](playbooks/README.md) | 12 stages | the path from an idea to a working robot |
 | [Skills](skills/README.md) | 39 skills | steps an agent follows, many of them with tested scripts |
 | [Connections](mcp/README.md) | FreeCAD, KiCad | how to let an agent work in the real program |
 <!-- index:end -->

@@ -174,7 +174,7 @@ course:
 
 # One way through the stages in wiki/education/ways.yaml.
 way:
-  required: [id, name, about, take, skip]  # `take`: a list of {stage, how} in the order of the way; `skip`: stage and why
+  required: [id, name, about, take, skip, build]  # `take`: a list of {stage, how} in the order of the way; `skip`: stage and why; `build`: where to begin in playbooks/
   optional: [page]
 
 # One row of wiki/papers/<topic>.yaml.

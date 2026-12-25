@@ -327,7 +327,7 @@ Every row has these fields. What is unknown stays empty.
 ### Ways
 
 [wiki/education/ways.yaml](../wiki/education/ways.yaml) holds the ways through the stages, one for each kind of learner. `take` is a list of
-`{stage, how}` in the order of the way, and `skip` names each other stage with the reason. Every stage stands once in every way.
+`{stage, how}` in the order of the way, and `skip` names each other stage with the reason. Every stage stands once in every way. `build` leads to the playbook to begin with.
 
 ## `type: paper-topic`
 
@@ -367,6 +367,11 @@ One page for each stage from the idea to the robot, in `playbooks/`, named like 
 | Field | Values |
 |---|---|
 | `done` | what is true when the stage is done, in one line |
+
+- **The checklist:** a step begins with `1. [ ] `. GitHub shows a box, and so does the website, where the tick stays in the visitor's browser.
+- **The example robot** is the same in all stages. Its parts are `{id, count, why}` in [playbooks/example-parts.yaml](../playbooks/example-parts.yaml), where `id` is a row with a price in `wiki/components/`;
+  the script writes the list and its sum into `playbooks/README.md`.
+- **Its numbers are proved:** a call such as `python tools/calc/battery.py ...` stands in the text, and each result behind it in bold as the calculator prints it, name, number and unit. The lint runs the call and compares.
 
 ## `type: guide`
 

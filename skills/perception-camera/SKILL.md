@@ -34,8 +34,8 @@ Elsewhere: lidar, point-cloud processing and lidar-camera extrinsics in
 [ros2-robot-description](../ros2-robot-description/SKILL.md); simulated cameras in
 [sim-gazebo](../sim-gazebo/references/sensors.md); video to a browser in
 [ros2-web-bridge](../ros2-web-bridge/references/camera-streaming.md); hand-eye calibration of arm
-cameras in [manip-grasping](../manip-grasping/references/hand-eye.md) and the sensor calibration
-playbook (Phase 6); TensorRT and Jetsons in
+cameras in [manip-grasping](../manip-grasping/references/hand-eye.md) and the day of the
+first calibration in [First power-on](../../playbooks/bringup.md); TensorRT and Jetsons in
 [learn-edge-deployment](../learn-edge-deployment/SKILL.md).
 
 ## Quick start

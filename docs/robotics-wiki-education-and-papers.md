@@ -60,7 +60,7 @@ wiki/
 ├─ concepts/           how it works: idea, formula, example, calculator     (empty today)
 ├─ robot-learning/     the new models, frameworks, datasets and benchmarks
 └─ guides/             five new guides
-playbooks/             from the idea to the robot                           (empty today)
+playbooks/             from the idea to the robot, twelve stages              (filled in E8)
 tools/calc/            one small script for each formula                    (new)
 ```
 
@@ -343,6 +343,15 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 | 2026-12-25 | **E7, the list of standards for the new Machinery Regulation is preliminary.** The Commission prints it on 31 December 2026 as (EU) 2026/2813. Whoever checks the guide next compares it, and looks whether ISO 13482 has its new edition |
 | 2026-12-25 | **E7, 68 faults in ten groups,** written from the traps of the skills and component pages. The causes stand in the order in which to check them, because a cheap check beats a likely cause. No row without a page or a skill behind it |
 | 2026-12-25 | **E7, the search puts faults first when a question says that something is wrong,** by words such as not, wrong, broken or fails. Without it "robot does not start" led to the page on how to start learning |
+| 2026-12-25 | **E8, one page a stage, all of one build:** result, who can do it, before you start, checklist, gate, example, what goes wrong, and where to go back. The template asked for "Steps" and "Done when"; it follows now |
+| 2026-12-25 | **E8, the example is a round robot on two wheels,** 1.2 kg, ESP32, Raspberry Pi 5, lidar, linorobot2. All its parts are rows of the wiki, its driver board is on linorobot2's list, and both together take it from the sums to navigation. Each page says that nobody built it |
+| 2026-12-25 | **E8, its first try fails on purpose:** with a wheelchair ramp the motors have nothing left, so stage 2 sends the reader back to stage 1. That shows the loop better than a rule about it |
+| 2026-12-25 | **E8, the lint runs each calculator call in the playbooks** and compares the bold results behind it. The list of parts and its sum come from `example-parts.yaml` and the prices of the components, so no price is typed |
+| 2026-12-25 | **E8, the sums and the order of parts belong to stage 2, the wiring to stage 4, and the battery stays in its box until stage 8.** The parts must lie on the table before a body can be drawn round them |
+| 2026-12-25 | **E8, the red button works through a relay that holds itself,** with a start button. The motor power alone must not come back when the button is let out, because the programs may still be sending an order |
+| 2026-12-25 | **E8, a tick on the website stays in the visitor's browser** (`localStorage`), without account or server. It took a dozen lines |
+| 2026-12-25 | **E8, a project begins with a table of twelve gates** in its `PROJECT.md`, and its agent goes through one stage at a time. The word `stage` in its header stays as it is, because existing projects use it |
+| 2026-12-25 | **E8, the sentence that a section without a page stays off the website is history:** no section is empty. The rule itself stays in the builder for the next new section |
 
 ## 11. What waits for the owner
 

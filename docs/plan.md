@@ -51,7 +51,7 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 | # | Step | Done when |
 |---|---|---|
 | 1 | **Run the [AI test](../tools/ai-test/README.md) as a whole.** **Done on 2026-12-25,** with 40 questions | two runs each with a small model of both companies stand in its table, and what they could not find is mended. Codex has also answered once from the installed plugin |
-| 2 | **Close the small gaps** that the playbooks showed, [listed below](#small-gaps) | each has its row, page or answer, or the reason why not |
+| 2 | **Close the small gaps** that the playbooks showed. **Done on 2026-12-25;** what is still open is [listed below](#small-gaps) with the reason | each has its row, page or answer, or the reason why not |
 | 3 | **Build the example robot** of the [playbooks](../playbooks/README.md), or another one by them. Nobody has yet, and 25 of 39 skills were only read together, not run | its measured numbers stand beside the computed ones, and the skills it used say `built` |
 | 4 | **Four skills that others name already:** `fw-motor-control`, `fw-peripherals`, `fw-drivers`, `control-systems` | each was run on a real board, and no skill says "later" |
 | 5 | **Parts that work together,** a guide each for a desk arm, a small driving robot and a small walking one, from what the robots here use | a beginner can order one list without choosing |
@@ -63,7 +63,7 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 
 ## Small gaps
 
-- **Recordings of a driving robot:** the [script](../skills/learn-robot-learning/references/ros2.md) that makes a LeRobot dataset is for joints. For a base it has one line of advice.
+- **A policy that drives:** the [script](../skills/learn-robot-learning/references/ros2.md) makes a dataset from a driving base now, checked with made recordings. The node that runs a policy on the robot still sends joint positions only, and no real robot's recording went through the script.
 - **21 of 400 components have no price.** Fourteen got one on 2026-12-25. The note of each row that is left says why: no longer sold, made to a drawing, sold in euros only, or a shop that refuses to be read by a script.
 
 **Old texts for step 4 of the roadmap:** the first version of this repository had long texts on the subjects of those four skills and on MuJoCo: `git show 099fb17:legacy/skills/control-systems/SKILL.md`,

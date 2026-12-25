@@ -2,7 +2,9 @@
 
 Part of [learn-robot-learning](../SKILL.md). For ROS 2 Jazzy. Checked against LeRobot 0.7.0 sources and docs,
 `rosidl_python` (`jazzy`) and `vision_opencv` sources, `ros/rosdistro` (2026-11-25) and `mcap-ros2-support` 0.6.0.
-The scripts were not run.
+The converter ran on 2026-12-25 with LeRobot 0.7.0 on
+recordings made by a program, for an arm, a driving base and both together, and gave the values that were put in. No real robot's bag
+went through it yet, and the two scripts for running a policy were not run.
 
 LeRobot, openpi, Isaac-GR00T, Isaac Lab and ManiSkill are not ROS packages and have no rosdistro release. A ROS 2
 robot reaches them in one of four ways:
@@ -39,7 +41,13 @@ ros2 bag record -s mcap -o bags/ep_017 --topics /joint_states /leader/joint_stat
   /camera/top/image_raw/compressed /camera/wrist/image_raw/compressed
 ```
 
-Then convert in the LeRobot environment, which needs no `rclpy` (`pip install mcap-ros2-support`):
+A driving base, with or without an arm, adds its measured and its ordered speed:
+
+```bash
+ros2 bag record -s mcap -o bags/ep_017 --topics /odom /cmd_vel /camera/top/image_raw/compressed
+```
+
+Then convert in the LeRobot environment, which needs no `rclpy` (`pip install 'lerobot[dataset]' mcap-ros2-support`):
 
 ```python
 """bag_to_lerobot.py - rosbag2 MCAP episodes (one bag folder each) to a LeRobotDataset v3.0.
@@ -54,9 +62,13 @@ from lerobot.datasets import LeRobotDataset
 from mcap_ros2.reader import read_ros2_messages
 
 FPS = 30
-JOINTS = ["joint1", "joint2", "joint3", "joint4", "joint5", "gripper"]  # training order, from the URDF
+JOINTS = ["joint1", "joint2", "joint3", "joint4", "joint5", "gripper"]  # training order, from the URDF; [] without an arm
 STATE_TOPIC = "/joint_states"            # follower, measured
 ACTION_TOPIC = "/leader/joint_states"    # what the operator commanded
+BASE = []                                # ["x.vel", "theta.vel"] on two driven wheels; with "y.vel" when it moves sideways
+ODOM_TOPIC = "/odom"                     # nav_msgs/Odometry, measured
+CMD_TOPIC = "/cmd_vel"                   # Twist or TwistStamped: the topic that the base obeys, behind any twist_mux
+CMD_TIMEOUT = 0.5                        # s without a command until the base stops: the value of its own controller
 CAMERAS = {"top": "/camera/top/image_raw/compressed", "wrist": "/camera/wrist/image_raw/compressed"}
 HEIGHT, WIDTH = 480, 640
 
@@ -66,20 +78,30 @@ def joints(msg) -> np.ndarray:
     return np.array([msg.position[index[j]] for j in JOINTS], dtype=np.float32)
 
 
+def velocity(msg) -> np.ndarray:
+    while hasattr(msg, "twist"):   # Odometry holds two, TwistStamped one, Twist none
+        msg = msg.twist
+    speed = {"x.vel": msg.linear.x, "y.vel": msg.linear.y, "theta.vel": msg.angular.z}   # m/s, m/s, rad/s
+    return np.array([speed[name] for name in BASE], dtype=np.float32)
+
+
 def rgb(msg) -> np.ndarray:
     bgr = cv2.imdecode(np.frombuffer(bytes(msg.data), np.uint8), cv2.IMREAD_COLOR)
     return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
 
 
 def read_bag(bag: Path) -> dict[str, list]:
-    topics = [STATE_TOPIC, ACTION_TOPIC, *CAMERAS.values()]
+    topics = [*([STATE_TOPIC, ACTION_TOPIC] if JOINTS else []), *([ODOM_TOPIC, CMD_TOPIC] if BASE else []), *CAMERAS.values()]
     streams = {t: [] for t in topics}
     for path in sorted(bag.glob("*.mcap")):
         for m in read_ros2_messages(str(path), topics=topics):
-            stamp = m.ros_msg.header.stamp  # sensor time; use m.log_time_ns for header-less topics
-            streams[m.channel.topic].append((stamp.sec * 1_000_000_000 + stamp.nanosec, m.ros_msg))
+            header = getattr(m.ros_msg, "header", None)   # sensor time; a Twist has none, so the time it was recorded
+            ns = header.stamp.sec * 1_000_000_000 + header.stamp.nanosec if header else m.log_time_ns
+            streams[m.channel.topic].append((ns, m.ros_msg))
     for samples in streams.values():
         samples.sort(key=lambda s: s[0])
+    if empty := [topic for topic, samples in streams.items() if not samples]:
+        raise SystemExit(f"{bag}: nothing recorded on {empty}")
     return streams
 
 
@@ -91,7 +113,8 @@ def main() -> None:
     parser.add_argument("--root", default=None)
     args = parser.parse_args()
 
-    vector = {"dtype": "float32", "shape": (len(JOINTS),), "names": JOINTS}
+    names = JOINTS + BASE
+    vector = {"dtype": "float32", "shape": (len(names),), "names": names}
     image = {"dtype": "video", "shape": (HEIGHT, WIDTH, 3), "names": ["height", "width", "channels"]}
     features = {"observation.state": vector, "action": vector,
                 **{f"observation.images.{c}": image for c in CAMERAS}}
@@ -101,19 +124,29 @@ def main() -> None:
     period = 1_000_000_000 // FPS
     for bag in args.bags:
         streams = read_bag(bag)
-        start = max(s[0][0] for s in streams.values())   # every stream has data
-        end = min(s[-1][0] for s in streams.values())
+        commands = CMD_TOPIC if BASE else None   # they may begin late, pause and end early
+        steady = [samples for topic, samples in streams.items() if topic != commands]
+        start = max(s[0][0] for s in steady)   # every other stream has data
+        end = min(s[-1][0] for s in steady)
         cursor = dict.fromkeys(streams, 0)
         stale = 0
         for tick in range(start, end, period):
-            latest = {}
+            latest, age = {}, {}
             for topic, samples in streams.items():   # newest sample at or before the tick
                 while cursor[topic] + 1 < len(samples) and samples[cursor[topic] + 1][0] <= tick:
                     cursor[topic] += 1
                 stamp, latest[topic] = samples[cursor[topic]]
-                stale += tick - stamp > 2 * period
-            frame = {"observation.state": joints(latest[STATE_TOPIC]),
-                     "action": joints(latest[ACTION_TOPIC]), "task": args.task}
+                age[topic] = tick - stamp
+                stale += topic != commands and age[topic] > 2 * period
+            state, action = [], []
+            if JOINTS:
+                state.append(joints(latest[STATE_TOPIC]))
+                action.append(joints(latest[ACTION_TOPIC]))
+            if BASE:   # a joystick let go sends nothing: the base has stopped, and the last speed no longer holds
+                obeyed = 0 <= age[CMD_TOPIC] <= CMD_TIMEOUT * 1e9
+                state.append(velocity(latest[ODOM_TOPIC]))
+                action.append(velocity(latest[CMD_TOPIC]) if obeyed else np.zeros(len(BASE), dtype=np.float32))
+            frame = {"observation.state": np.concatenate(state), "action": np.concatenate(action), "task": args.task}
             for name, topic in CAMERAS.items():
                 frame[f"observation.images.{name}"] = rgb(latest[topic])
             dataset.add_frame(frame)
@@ -129,8 +162,20 @@ if __name__ == "__main__":
 - Timestamps in a LeRobotDataset come from the frame index, so the converter resamples to a fixed rate. Many
   stale samples mean a topic ran slower than `FPS` or stopped: fix the source rather than the converter.
 - Units stay as in ROS (radians, metres). Deployment must feed the policy the same units and joint order.
-- A mobile base: add `geometry_msgs/Twist` commands as action dimensions (header-less: use `log_time_ns`). Then
-  check the dataset as usual ([dataset-checks.md](dataset-checks.md)).
+- Check the dataset as usual ([dataset-checks.md](dataset-checks.md)).
+
+**For a driving base,** set `BASE` and, without an arm, `JOINTS = []`. The names are those that LeRobot's own LeKiwi uses, but LeKiwi turns
+in degrees a second and ROS in radians: never mix the two in one dataset.
+
+- **Record the topic that the base obeys.** Behind a `twist_mux` or a speed limiter that is another one than the joystick's.
+- **Silence means stop.** A joystick that was let go sends nothing, and the base stops after its timeout. The converter writes zero from then on.
+  Without this the dataset would teach the last speed for as long as the robot stood still. Take `CMD_TIMEOUT` from the base's controller:
+  `cmd_vel_timeout` in [ros2_control](../../ros2-control/references/urdf-yaml-launch.md).
+- **Speed, not place.** The place in `/odom` drifts and begins anew at each start, so it is no input for a policy.
+- **A `Twist` has no time of its own,** so the converter takes the time at which it was recorded. In simulation record with `--use-sim-time`, or the
+  pictures and the commands have two different clocks.
+- **Lidar and map** do not go into the dataset. For driving to a place on a map, [Nav2](../../nav-nav2/SKILL.md) needs no learning.
+- **On the robot** the node below sends joint positions only. For a base it must send a speed, held to your limits, on the same topic; nobody wrote that part here yet.
 
 ## Run a policy on a ROS 2 robot
 

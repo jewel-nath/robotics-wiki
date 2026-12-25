@@ -53,7 +53,7 @@ Task: park in front of the blue letter box, 10 cm away, from five places in the 
 - **How fast it may go:** `python tools/calc/command_delay.py --picture-rate 30 --picture-delay 30 --thinking 370 --motor-delay 50 --hand-speed 0.1 --command-rate 30 --allowed-error 50` gives **delay 483 ms** and
   **moved blind 48.3 mm**. The times are assumed; measure yours. So 0.1 m/s for the last metre, a third of its speed.
 - **Where it runs:** on a PC over Wi-Fi. The Pi stops the robot when the answer is late.
-- **Data:** each recording holds the picture, the counted speed and the order from the joystick. The script in the skill is written for joints: change its two topics and the names.
+- **Data:** each recording holds the picture, the counted speed and the order from the joystick. In the [script of the skill](../skills/learn-robot-learning/references/ros2.md#record-with-rosbag2-and-convert) set `JOINTS = []` and `BASE = ["x.vel", "theta.vel"]`.
 
 ## What goes wrong most
 

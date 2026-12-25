@@ -24,7 +24,7 @@
   does: More torque in nearly the same size as the DM-J4310, but slow and stiff
   specs: {rated_torque_nm: 9, peak_torque_nm: 27, rated_speed_rpm: 36, voltage_v: "15-32", rated_current_a: 3, peak_current_a: 8, gear_ratio: 40, mass_g: 362, size_mm: "Ø57 x 53.3"}
   interfaces: [can]
-  price:
+  price: {usd: 155, as_of: 2026-12-25, url: "https://aifitlab.com/products/damiao-dm-j4340-2ec-servo-motor", at: distributor}
   docs: "https://wiki.seeedstudio.com/damiao_series/"
   figures_from: seller
   checked: 2026-12-24
@@ -52,7 +52,7 @@
   does: The strong one of the family, for shoulders and legs
   specs: {rated_torque_nm: 20, peak_torque_nm: 40, rated_speed_rpm: 100, voltage_v: "24-48", rated_current_a: 20, peak_current_a: 40, gear_ratio: 9, mass_g: 963, size_mm: "Ø98 x 61.7"}
   interfaces: [can]
-  price:
+  price: {usd: 395, as_of: 2026-12-25, url: "https://aifitlab.com/products/damiao-dm-j8009p-2ec-servo-motor", at: distributor}
   docs: "https://www.mdmbot.com/index.php?c=show&id=105"
   checked: 2026-12-24
   page: damiao-dm-j
@@ -311,11 +311,11 @@
   does: A stronger servo in the size of the STS3215, with an aluminium case
   specs: {rated_torque_nm: 1.57, stall_torque_nm: 4.90, no_load_speed_rpm: 75, voltage_v: "6-12", stall_current_a: 4.2, encoder_counts: 4096, mass_g: 74.5, size_mm: "45.22 x 24.72 x 35"}
   interfaces: [ttl-bus]
-  price:
+  price: {usd: 88, as_of: 2026-12-25, url: "https://aifitlab.com/products/feetech-sts3250-servo-motor", at: distributor}
   docs: "https://www.feetechrc.com/562636.html"
   checked: 2026-12-24
   page: feetech-sts3215
-  note: 0.133 s for 60°
+  note: "0.133 s for 60°. The parts list of SO-ARM 102 names $45 to $63 for it"
 
 - id: feetech-sts3235
   maker: feetech
@@ -389,7 +389,7 @@
   does: A strong brushless servo on the RS485 bus, for a large joint on 12 V
   specs: {rated_torque_nm: 2.75, stall_torque_nm: 8.34, no_load_speed_rpm: 60, voltage_v: 12, stall_current_a: 7.9, encoder_counts: 4096, mass_g: 215, size_mm: "62 x 34 x 47"}
   interfaces: [rs485]
-  price:
+  price: {usd: 212, as_of: 2026-12-25, url: "https://aifitlab.com/products/feetech-sm8512bl-servo-motor", at: distributor}
   docs: "https://www.feetechrc.com/12v-85-kgcm-serial-rs485-bus-steering-gear"
   checked: 2026-12-24
   page: feetech-sts3215
@@ -415,7 +415,7 @@
   does: A small aluminium one for stronger fingers and wrists
   specs: {rated_torque_nm: 0.44, stall_torque_nm: 1.39, no_load_speed_rpm: 100, voltage_v: "4-14", rated_current_a: 0.5, stall_current_a: 1.5, gear_ratio: 320, encoder_counts: 4096, mass_g: 35.8, size_mm: "20 x 34 x 23"}
   interfaces: [ttl-bus]
-  price:
+  price: {usd: 65, as_of: 2026-12-25, url: "https://rcdrone.top/products/feetech-hl-3915-servo-motor", at: distributor}
   docs: "https://www.feetechrc.com/532111"
   checked: 2026-12-24
   page: feetech-hls
@@ -432,7 +432,7 @@
   docs: "https://www.feetechrc.com/705193"
   checked: 2026-12-24
   page: feetech-hls
-  note: Torque and speed at 12 V. Waveshare's CF35-12 has the same figures
+  note: "Torque and speed at 12 V. Waveshare's CF35-12 has the same figures. No shop with a price was found on 2026-12-25"
 
 # ---- Hiwonder and Yahboom: bus servos ----
 
@@ -530,7 +530,7 @@
   figures_from: user
   checked: 2026-12-23
   page: hoverboard-hub-motor
-  note: Speed constant is about; the counts are those of its Hall sensors
+  note: "Speed constant is about; the counts are those of its Hall sensors. No price in USD was found on 2026-12-25"
 
 # ---- hobby servos ----
 
@@ -545,7 +545,7 @@
   docs: "https://towerpro.com.tw/product/sg90-7/"
   checked: 2026-12-24
   page: pwm-servo
-  note: Torque at 4.8 V; 0.10 s for 60°
+  note: "Torque at 4.8 V; 0.10 s for 60°. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25"
 
 - id: towerpro-mg90s
   maker: towerpro
@@ -554,7 +554,7 @@
   does: The size of the SG90 with metal gears
   specs: {stall_torque_nm: 0.18, no_load_speed_rpm: 100, voltage_v: 4.8, mass_g: 13.4, size_mm: "22.8 x 12.2 x 28.5"}
   interfaces: [pwm]
-  price:
+  price: {usd: 3.06, as_of: 2026-12-25, url: "https://www.readymaderc.com/products/details/86506-towerpro-mg90s-metal-gear-servo-90-degree-rotation", at: distributor}
   docs: "https://towerpro.com.tw/product/mg90s-3/"
   checked: 2026-12-24
   page: pwm-servo
@@ -571,7 +571,7 @@
   docs: "https://towerpro.com.tw/product/mg996r/"
   checked: 2026-12-24
   page: pwm-servo
-  note: Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V
+  note: "Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25"
 
 - id: towerpro-sg92r
   maker: towerpro

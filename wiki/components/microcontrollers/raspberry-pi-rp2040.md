@@ -22,7 +22,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Cores | Clock (MHz) | Memory (KB) | Pins | Logic (V) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|
-| RP2040 | 2 | 133 | 264 | 30 | 3.3 | UART, I2C, SPI, USB | — | [2026-11-27](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf) | No flash inside; it takes up to 16 MB beside it |
+| RP2040 | 2 | 133 | 264 | 30 | 3.3 | UART, I2C, SPI, USB | [$0.92](https://www.digikey.com/en/products/detail/raspberry-pi/SC0914-7/14306009), 2026-12-25 | [2026-11-27](https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf) | No flash inside; it takes up to 16 MB beside it |
 
 **Microcontroller board**
 

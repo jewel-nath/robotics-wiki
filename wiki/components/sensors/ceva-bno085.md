@@ -20,8 +20,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Maker | Rate (Hz) | Axes | Angle error (°) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| BNO085 | CEVA | — | 9 | 2.0-3.5 | 3.3 | — | I2C, SPI, UART | — | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | Error at rest and in motion, with the compass |
-| BNO086 | CEVA | up to 1000 | — | — | — | — | — | — | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | — |
+| BNO085 | CEVA | — | 9 | 2.0-3.5 | 3.3 | — | I2C, SPI, UART | [$15.38](https://www.digikey.com/en/products/detail/ceva-technologies-inc/BNO085/9445940), 2026-12-25 | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | The price is that of the bare chip. Error at rest and in motion, with the compass |
+| BNO086 | CEVA | up to 1000 | — | — | — | — | — | [$15.79](https://www.digikey.com/en/products/detail/ceva-technologies-inc/BNO086/14114190), 2026-12-25 | [2026-12-23](https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf) | — |
 | BNO085 board (4754) | Adafruit | — | 9 | — | 3.3-5 | — | I2C, SPI, UART | [$29.50](https://www.adafruit.com/product/4754), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/4754) | — |
 | BNO055 board (2472) | Adafruit | — | — | — | — | — | — | [$34.95](https://www.adafruit.com/product/2472), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/2472) | — |
 | LSM6DSOX board (4438) | Adafruit | — | 6 | — | 3.3-5 | 25.6 × 17.8 × 4.6 | I2C, SPI | [$11.95](https://www.adafruit.com/product/4438), 2026-12-23 | [2026-12-24](https://www.adafruit.com/product/4438) | Out of stock at the maker's shop on 2026-12-24 |

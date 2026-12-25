@@ -374,11 +374,11 @@
   does: Works out its own orientation and gives a ready angle
   specs: {axes: 9, error_deg: "2.0-3.5", voltage_v: 3.3}
   interfaces: [i2c, spi, uart]
-  price:
+  price: {usd: 15.38, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/detail/ceva-technologies-inc/BNO085/9445940", at: distributor}
   docs: "https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf"
   checked: 2026-12-23
   page: ceva-bno085
-  note: Error at rest and in motion, with the compass
+  note: The price is that of the bare chip. Error at rest and in motion, with the compass
 
 - id: ceva-bno086
   maker: ceva
@@ -387,7 +387,7 @@
   does: The BNO085 with faster gyroscope angles, for balancing
   specs: {rate_hz: "up to 1000"}
   interfaces: []
-  price:
+  price: {usd: 15.79, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/detail/ceva-technologies-inc/BNO086/14114190", at: distributor}
   docs: "https://www.ceva-ip.com/wp-content/uploads/BNO080_085-Datasheet.pdf"
   checked: 2026-12-23
   page: ceva-bno085
@@ -1138,11 +1138,11 @@
   does: Six axes at the wrist of an industrial arm
   specs: {force_n: 300, rate_hz: 100, mass_g: 440}
   interfaces: [rs485]
-  price:
+  price: {usd: 10643, as_of: 2026-12-25, url: "https://www.roboticscenter.ai/store/product/robotiq-ft-300s-force-torque-sensor", at: distributor}
   docs: "https://blog.robotiq.com/hubfs/Product-sheets/FT%20300/ur/Product_sheet-FT300S_FC_EN.pdf"
   checked: 2026-12-24
   page: force-sensor
-  note: "30 N·m too. IP65. No price on the maker's page"
+  note: "30 N·m too. IP65. The price is a dealer's, on back order: the maker names none"
 
 - id: paxini-px6d-75a
   maker: paxini

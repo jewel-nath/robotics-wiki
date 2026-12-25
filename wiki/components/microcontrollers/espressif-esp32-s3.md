@@ -22,7 +22,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Cores | Clock (MHz) | Memory (KB) | Pins | Logic (V) | Supply (V) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
-| ESP32-S3 | 2 | 240 | 512 | 45 | 3.3 | 3.0-3.6 | UART, I2C, SPI, CAN, USB, Wi-Fi, bluetooth, SDIO | — | [2026-11-27](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf) | Some variants have flash or PSRAM in the package |
+| ESP32-S3 | 2 | 240 | 512 | 45 | 3.3 | 3.0-3.6 | UART, I2C, SPI, CAN, USB, Wi-Fi, bluetooth, SDIO | [$1.85](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3/15822445), 2026-12-25 | [2026-11-27](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf) | The price is that of the bare chip without flash. Some variants have flash or PSRAM in the package |
 
 **Microcontroller board**
 

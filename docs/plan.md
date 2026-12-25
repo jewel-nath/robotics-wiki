@@ -64,7 +64,7 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 ## Small gaps
 
 - **Recordings of a driving robot:** the [script](../skills/learn-robot-learning/references/ros2.md) that makes a LeRobot dataset is for joints. For a base it has one line of advice.
-- **35 of 396 components have no price,** mostly because none in dollars could be read.
+- **21 of 400 components have no price.** Fourteen got one on 2026-12-25. The note of each row that is left says why: no longer sold, made to a drawing, sold in euros only, or a shop that refuses to be read by a script.
 - **Two pages promised:** ESP-SR and RoboEyes, for robots with a voice and a face.
 
 **Old texts for step 4 of the roadmap:** the first version of this repository had long texts on the subjects of those four skills and on MuJoCo: `git show 099fb17:legacy/skills/control-systems/SKILL.md`,

@@ -120,11 +120,11 @@
   does: The open-hardware adapter that many guides and copies are based on
   specs: {bit_rate_mbps: "up to 1", channels: 1}
   interfaces: [usb-c, can, screw-terminal]
-  price:
+  price: {usd: 35, as_of: 2026-12-25, url: "https://openlightlabs.com/products/canable-2-0", at: maker}
   docs: "https://openlightlabs.com/products/canable-2-0"
   checked: 2026-12-25
   page: can
-  note: Sold out on 2026-12-25, and the shop showed no dollars. SocketCAN only through slcand. CAN FD is called beta. A switch turns the resistor on. Its 5 V pin is an output
+  note: Sold out on 2026-12-25. SocketCAN only through slcand. CAN FD is called beta. A switch turns the resistor on. Its 5 V pin is an output
 
 - id: ctr-electronics-canivore
   maker: ctr-electronics

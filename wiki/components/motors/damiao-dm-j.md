@@ -22,9 +22,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Rated torque (N·m) | Peak torque (N·m) | Rated speed (rpm) | Supply (V) | Rated current (A) | Peak current (A) | Gear ratio | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DM-J4310-2EC V1.1 | 3 | 7 | 120 | 15-32 | 3.7 | 7.2 | 10 | 300 | Ø57 × 46 | CAN | [$120](https://www.seeedstudio.com/Damiao-4310-Actuator-Motor-p-6823.html), 2026-12-24 | [2026-12-24](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
-| DM-J4340-2EC | 9 | 27 | 36 | 15-32 | 3 | 8 | 40 | 362 | Ø57 × 53.3 | CAN | — | [2026-12-24](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
+| DM-J4340-2EC | 9 | 27 | 36 | 15-32 | 3 | 8 | 40 | 362 | Ø57 × 53.3 | CAN | [$155](https://aifitlab.com/products/damiao-dm-j4340-2ec-servo-motor), 2026-12-25 | [2026-12-24](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
 | DM-J4340P-2EC | 9 | 27 | 36 | 15-32 | 3 | 8 | 40 | 375 | Ø57 × 56.5 | CAN | [$175](https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html), 2026-12-24 | [2026-12-24](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
-| DM-J8009P-2EC | 20 | 40 | 100 | 24-48 | 20 | 40 | 9 | 963 | Ø98 × 61.7 | CAN | — | [2026-12-24](https://www.mdmbot.com/index.php?c=show&id=105) | One version for 24 and 48 V |
+| DM-J8009P-2EC | 20 | 40 | 100 | 24-48 | 20 | 40 | 9 | 963 | Ø98 × 61.7 | CAN | [$395](https://aifitlab.com/products/damiao-dm-j8009p-2ec-servo-motor), 2026-12-25 | [2026-12-24](https://www.mdmbot.com/index.php?c=show&id=105) | One version for 24 and 48 V |
 <!-- models:end -->
 
 ## Specs

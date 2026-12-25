@@ -21,8 +21,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Rated torque (N·m) | Stall torque (N·m) | No-load speed (rpm) | Supply (V) | Rated current (A) | Stall current (A) | Gear ratio | Counts a turn | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | HLS3606M (HL-3606-C001) | 0.15 | 0.59 | 111 | 4.5-7.4 | 0.35 | 1.3 | — | 4,096 | 20.6 | 23 × 12 × 27.5 | TTL bus | [$50](https://aifitlab.com/products/feetech-hl-3606-servo-motor), 2026-12-24 | [2026-12-24](https://www.feetechrc.com/720955) | Torque and speed at 6 V |
-| HLS3915M (HL-3915-C001) | 0.44 | 1.39 | 100 | 4-14 | 0.5 | 1.5 | 320 | 4,096 | 35.8 | 20 × 34 × 23 | TTL bus | — | [2026-12-24](https://www.feetechrc.com/532111) | Torque and speed at 12 V |
-| HLS3930M (HL-3930-C001) | 0.85 | 3.43 | 45 | 9-12.6 | 0.8 | 2.8 | 345 | 4,096 | 70.5 | 45.22 × 24.72 × 35 | TTL bus | — | [2026-12-24](https://www.feetechrc.com/705193) | Torque and speed at 12 V. Waveshare's CF35-12 has the same figures |
+| HLS3915M (HL-3915-C001) | 0.44 | 1.39 | 100 | 4-14 | 0.5 | 1.5 | 320 | 4,096 | 35.8 | 20 × 34 × 23 | TTL bus | [$65](https://rcdrone.top/products/feetech-hl-3915-servo-motor), 2026-12-25 | [2026-12-24](https://www.feetechrc.com/532111) | Torque and speed at 12 V |
+| HLS3930M (HL-3930-C001) | 0.85 | 3.43 | 45 | 9-12.6 | 0.8 | 2.8 | 345 | 4,096 | 70.5 | 45.22 × 24.72 × 35 | TTL bus | — | [2026-12-24](https://www.feetechrc.com/705193) | Torque and speed at 12 V. Waveshare's CF35-12 has the same figures. No shop with a price was found on 2026-12-25 |
 <!-- models:end -->
 
 ## Which one

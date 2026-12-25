@@ -25,11 +25,11 @@
   does: The usual chip for a small wireless robot, with Wi-Fi, Bluetooth LE and native USB
   specs: {cores: 2, clock_mhz: 240, sram_kb: 512, gpio: 45, logic_v: 3.3, voltage_v: "3.0-3.6"}
   interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth, sdio]
-  price:
+  price: {usd: 1.85, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3/15822445", at: distributor}
   docs: "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf"
   checked: 2026-11-27
   page: espressif-esp32-s3
-  note: Some variants have flash or PSRAM in the package
+  note: The price is that of the bare chip without flash. Some variants have flash or PSRAM in the package
 
 - id: espressif-esp32-s3-devkitc-1-n32r16v
   maker: espressif
@@ -64,11 +64,11 @@
   does: The classic ESP32, for Bluetooth Classic, wired Ethernet or firmware written for it
   specs: {cores: 2, clock_mhz: 240, sram_kb: 520, gpio: 34, logic_v: 3.3, voltage_v: "3.0-3.6"}
   interfaces: [uart, i2c, spi, can, ethernet, wifi, bluetooth]
-  price:
+  price: {usd: 1.84, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/result?keywords=ESP32-D0WD-V3", at: distributor}
   docs: "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf"
   checked: 2026-12-24
   page: espressif-esp32
-  note: Six of the pins can only read. The first versions of the chip are not recommended for new designs
+  note: The price is that of the ESP32-D0WD-V3. Six of the pins can only read. The first versions of the chip are not recommended for new designs
 
 - id: espressif-esp32-wroom-32e-n4
   maker: espressif
@@ -157,7 +157,7 @@
   does: A cheap chip whose small state machines drive many servos and read encoders
   specs: {cores: 2, clock_mhz: 133, sram_kb: 264, gpio: 30, logic_v: 3.3}
   interfaces: [uart, i2c, spi, usb]
-  price:
+  price: {usd: 0.92, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/detail/raspberry-pi/SC0914-7/14306009", at: distributor}
   docs: "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf"
   checked: 2026-11-27
   page: raspberry-pi-rp2040

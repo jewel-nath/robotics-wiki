@@ -34,11 +34,11 @@
   does: The old chip on many cheap boards; it wastes much of the voltage as heat, so take a newer one
   specs: {voltage_v: "up to 46", channels: 2, rated_current_a: 2, peak_current_a: 3}
   interfaces: [pwm]
-  price:
+  price: {usd: 15.19, as_of: 2026-12-25, url: "https://www.digikey.com/en/products/detail/stmicroelectronics/L298N/585918", at: distributor}
   docs: "https://www.st.com/resource/en/datasheet/l298.pdf"
   checked: 2026-12-23
   page: dc-motor-driver
-  note: Loses 1.8 to 3.2 V at 1 A
+  note: The bare chip costs more than a whole board with a newer one. Loses 1.8 to 3.2 V at 1 A
 
 - id: pololu-drv8874
   maker: pololu
@@ -235,6 +235,7 @@
   docs: "https://github.com/openAMRobot/openamr-platform-hw/tree/main/datasheets/ZLTech/drivers/ZLAC8015D_Manuals"
   checked: 2026-12-23
   page: zltech-zlac8015d
+  note: "No price in USD for the driver alone was found on 2026-12-25, only sets with motors"
 
 # ---- servo adapters ----
 

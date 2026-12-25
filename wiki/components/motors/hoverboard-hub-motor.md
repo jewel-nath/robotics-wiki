@@ -20,7 +20,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Speed constant (rpm/V) | Counts a turn | Wheel (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|
-| 6.5 inch hoverboard wheel | 16 | 90 | 165 | hall | — | [2026-12-23](https://docs.odriverobotics.com/v/0.5.6/hoverboard.html), a user's figures | Speed constant is about; the counts are those of its Hall sensors |
+| 6.5 inch hoverboard wheel | 16 | 90 | 165 | hall | — | [2026-12-23](https://docs.odriverobotics.com/v/0.5.6/hoverboard.html), a user's figures | Speed constant is about; the counts are those of its Hall sensors. No price in USD was found on 2026-12-25 |
 <!-- models:end -->
 
 ## Specs

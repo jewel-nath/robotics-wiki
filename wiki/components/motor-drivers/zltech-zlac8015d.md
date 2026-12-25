@@ -18,9 +18,9 @@ The driver that belongs to [ZLTECH's hub motors](../motors/zltech-zllg.md): two 
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Supply (V) | Channels | Rated current (A) | Peak current (A) | Bus or plug | Price | Read |
-|---|---|---|---|---|---|---|---|
-| ZLAC8015D | 24-48 | 2 | 15 | 30 | CAN, RS485 | — | [2026-12-23](https://github.com/openAMRobot/openamr-platform-hw/tree/main/datasheets/ZLTech/drivers/ZLAC8015D_Manuals) |
+| Model | Supply (V) | Channels | Rated current (A) | Peak current (A) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|
+| ZLAC8015D | 24-48 | 2 | 15 | 30 | CAN, RS485 | — | [2026-12-23](https://github.com/openAMRobot/openamr-platform-hw/tree/main/datasheets/ZLTech/drivers/ZLAC8015D_Manuals) | No price in USD for the driver alone was found on 2026-12-25, only sets with motors |
 <!-- models:end -->
 
 ## Specs

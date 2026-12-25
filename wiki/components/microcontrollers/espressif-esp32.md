@@ -32,7 +32,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 | Model | Maker | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ESP32 | Espressif | 2 | 240 | 520 | — | 34 | 3.3 | 3.0-3.6 | — | UART, I2C, SPI, CAN, ethernet, Wi-Fi, bluetooth | — | [2026-12-24](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) | Six of the pins can only read. The first versions of the chip are not recommended for new designs |
+| ESP32 | Espressif | 2 | 240 | 520 | — | 34 | 3.3 | 3.0-3.6 | — | UART, I2C, SPI, CAN, ethernet, Wi-Fi, bluetooth | [$1.84](https://www.digikey.com/en/products/result?keywords=ESP32-D0WD-V3), 2026-12-25 | [2026-12-24](https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf) | The price is that of the ESP32-D0WD-V3. Six of the pins can only read. The first versions of the chip are not recommended for new designs |
 | ESP32-WROOM-32E-N4 | Espressif | 2 | 240 | 520 | 4,096 | 26 | 3.3 | 3.0-3.6 | 18 × 25.5 × 3.1 | UART, I2C, SPI, CAN, ethernet, Wi-Fi, bluetooth, SDIO | [$4.99](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-WROOM-32E-N4/11613125), 2026-12-24 | [2026-12-24](https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf) | — |
 
 **Robot controller**

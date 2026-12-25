@@ -25,4 +25,4 @@ benchmarks/<id>/
 
 | Benchmark | Tests | Status |
 |---|---|---|
-| [pid-60s](pid-60s/) | explainroo with video-director: a 60-second narrated PID explainer | planned: the first step of [the plan for videos](../awesome-claude-video-skills.md#the-plan-for-videos) |
+| [pid-60s](pid-60s/) | explainroo with video-director: a 60-second narrated PID explainer | first run on 2026-12-25, its score still open: the first step of [the plan for videos](../awesome-claude-video-skills.md#the-plan-for-videos) |

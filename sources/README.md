@@ -200,16 +200,21 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 | [awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | research-source | video | referenced | CC0-1.0 | — | 2026-11-19 | A catalogue of 526 agent video skills, regenerated every 8 hours by its maintainer's Agent Skills Hub, so partly self-promotion. |
 | [blender](https://projects.blender.org/blender/blender) | tool | video | installed | GPL-3.0-or-later | 5.3.1 | 2026-12-24 | Run without a window, for lighter web models and for stills and films. |
 
-### Planned (6)
+### Trial (2)
+
+| Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
+|---|---|---|---|---|---|---|---|
+| [explainroo](https://github.com/vincentsch/explainroo) | app | video | installed | MIT | 0.6.2 | 2026-12-24 | Core video tool for narrated explainers and tutorials. |
+| [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | 4ea7a14 | 2026-12-24 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
+
+### Planned (4)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
 | [claude-video](https://github.com/bradautomates/claude-video) | skill | video | installed | MIT | — | 2026-12-24 | Later, so an agent can watch a video, for a visual check of our renders and for reading robot demo videos as sources. |
 | [earshot](https://github.com/Leonxlnx/earshot) | app | video | installed | MIT | — | 2026-12-24 | Later, for sound checks and code-made sound effects; has an MCP server. |
-| [explainroo](https://github.com/vincentsch/explainroo) | app | video | installed | MIT | — | 2026-12-24 | Core video tool for narrated explainers and tutorials. |
 | [huashu-motion](https://github.com/alchaincyf/huashu-motion) | app | video | installed | MIT | — | 2026-12-24 | Trial for promo and 3D showcase films. |
 | [hyperframes](https://github.com/heygen-com/hyperframes) | app | video | installed | Apache-2.0 | — | 2026-12-24 | Trial as the renderer for video-cad-exploded. |
-| [video-director](https://github.com/win4r/video-director) | skill | video | installed | MIT | — | 2026-12-24 | Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. |
 
 ### Watching (84)
 

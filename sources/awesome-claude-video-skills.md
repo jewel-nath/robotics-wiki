@@ -54,7 +54,8 @@ huashu-motion and earshot are not.
 
 ## The plan for videos
 
-Made on 2026-11-12, before any film; nothing of it is installed. Versions, install lines, what each tool sends out and its licence are in the
+Made on 2026-11-12, before any film. The first film was made and measured on 2026-12-25 ([what it showed](benchmarks/pid-60s/run.md#what-the-first-run-showed));
+nothing is installed for good. Versions, install lines, what each tool sends out and its licence are in the
 [registry](registry.yaml), area `video`. When it begins, look at each tool anew: they change every week.
 
 **In this order:** 1. a 60-second film on PID with explainroo and video-director, [the test](benchmarks/README.md); 2. a teaser with
@@ -169,7 +170,7 @@ with earshot. claude-video later, to let an agent look at a film.
 | heygen-com/hyperframes | HTML + GSAP/Three.js compositions rendered to deterministic MP4; CLI, skills, catalogue | V3, exploded views | `hyperframes` (planned, trial) |
 | MakeMyClip/editor | Local editor: silence/retake removal, transcript cuts, captions, NLE export | Builders' footage | `makemyclip-editor` (watching) |
 | gmpetrov/agent-screenplay | Scripted, re-recordable screen recordings of web and desktop apps with zooms and callouts | ROS 2 tutorials | `agent-screenplay` (watching) |
-| vincentsch/explainroo | Narrated explainers: Kokoro voice, Whisper timing, canvas renderer | V1, PID pilot | `explainroo` (planned, core) |
+| vincentsch/explainroo | Narrated explainers: Kokoro voice, Whisper timing, canvas renderer | V1, PID pilot | `explainroo` (trial, core) |
 | sunxiayi/make-blender-education-video-skill | Fact-checked cinematic explainers in Blender with Kokoro narration | V3, if Three.js looks too plain | `make-blender-education-video-skill` (watching) |
 | artemnovitckii/claude-animation-skills | Reel animation skills incl. /breakdown, a labelled 3D exploded view | V3, exploded views | `claude-animation-skills` (watching) |
 | awesome-skills/manim-skill | Manim CE skill: scene authoring, preview, inspection; uv-pinned | Control explainers, after V1 | `manim-skill` (watching) |

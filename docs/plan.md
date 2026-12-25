@@ -3,7 +3,7 @@
 What this wiki is for, what comes next, and why things are as they are. **Two minutes take you through the roadmap; the rest is there to look things
 up.** How to use the wiki stands in the [README](../README.md), how to change it in [AGENTS.md](../AGENTS.md). The long plan of November and December 2026, with every phase and list, is in Git: `git show 5193158:docs/plan.md`.
 
-**State on 2026-12-25:** all that was planned so far is written, on the branch `restructure`. The website still shows the state of `main`.
+**State on 2026-12-25:** all that was planned so far is written, and the website shows it. New work goes to the branch `restructure` first; a push to `main` publishes it, on the owner's word.
 
 ## What it is for
 
@@ -51,13 +51,12 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 | # | Step | Done when |
 |---|---|---|
 | 1 | **Run the [AI test](../tools/ai-test/README.md) as a whole.** It has 38 questions now, and its last full runs had 20 | two runs each with a small model of both companies stand in its table, and what they could not find is mended. Codex has also answered once from the installed plugin, which nobody has tried |
-| 2 | **Publish the branch,** on the owner's word | the website shows it, and old addresses lead to the new pages |
-| 3 | **Close the small gaps** that the playbooks showed, [listed below](#small-gaps) | each has its row, page or answer, or the reason why not |
-| 4 | **Build the example robot** of the [playbooks](../playbooks/README.md), or another one by them. Nobody has yet, and 25 of 39 skills were only read together, not run | its measured numbers stand beside the computed ones, and the skills it used say `built` |
-| 5 | **Four skills that others name already:** `fw-motor-control`, `fw-peripherals`, `fw-drivers`, `control-systems` | each was run on a real board, and no skill says "later" |
-| 6 | **Parts that work together,** a guide each for a desk arm, a small driving robot and a small walking one, from what the robots here use | a beginner can order one list without choosing |
-| 7 | **The 23 pages that wait** in the [notes on lists](../sources/README.md#triage-notes): helpers for KiCad and FreeCAD, solvers for control, three motor controllers, exporters | each is a page or a row, or is refused with its reason. Several may be a line on a page that stands |
-| 8 | **Films,** by [the plan for videos](../sources/awesome-claude-video-skills.md#the-plan-for-videos) | the first film on PID is made and measured |
+| 2 | **Close the small gaps** that the playbooks showed, [listed below](#small-gaps) | each has its row, page or answer, or the reason why not |
+| 3 | **Build the example robot** of the [playbooks](../playbooks/README.md), or another one by them. Nobody has yet, and 25 of 39 skills were only read together, not run | its measured numbers stand beside the computed ones, and the skills it used say `built` |
+| 4 | **Four skills that others name already:** `fw-motor-control`, `fw-peripherals`, `fw-drivers`, `control-systems` | each was run on a real board, and no skill says "later" |
+| 5 | **Parts that work together,** a guide each for a desk arm, a small driving robot and a small walking one, from what the robots here use | a beginner can order one list without choosing |
+| 6 | **The 23 pages that wait** in the [notes on lists](../sources/README.md#triage-notes): helpers for KiCad and FreeCAD, solvers for control, three motor controllers, exporters | each is a page or a row, or is refused with its reason. Several may be a line on a page that stands |
+| 7 | **Films,** by [the plan for videos](../sources/awesome-claude-video-skills.md#the-plan-for-videos) | the first film on PID is made and measured |
 
 **Again and again,** when somebody asks for it: the [check of the sources](../sources/README.md#checking-sources) each week, and prices older than
 90 days with `uv run tools/lint.py --old-prices`.
@@ -65,15 +64,12 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 ## Small gaps
 
 - **No row in the components** for a relay with a 12 V coil, a start button for it, and a diode for a coil or motor. The [electronics playbook](../playbooks/electronics.md) needs all three for its red button.
-- **Waveshare's General Driver:** its row does not say the current of each motor output, what works on USB alone, and whether it measures the battery.
-- **linorobot2:** does its firmware stop the motors when no command comes? Its [page](../wiki/software/navigation/linorobot2.md) does not say. Until somebody
-  has read the code, test it yourself with the wheels in the air.
 - **Cameras in a home:** no page on privacy: what a robot may record, where it goes, who must be asked.
 - **Recordings of a driving robot:** the [script](../skills/learn-robot-learning/references/ros2.md) that makes a LeRobot dataset is for joints. For a base it has one line of advice.
 - **35 of 396 components have no price,** mostly because none in dollars could be read.
 - **Two pages promised:** ESP-SR and RoboEyes, for robots with a voice and a face.
 
-**Old texts for step 5 of the roadmap:** the first version of this repository had long texts on the subjects of those four skills and on MuJoCo: `git show 099fb17:legacy/skills/control-systems/SKILL.md`,
+**Old texts for step 4 of the roadmap:** the first version of this repository had long texts on the subjects of those four skills and on MuJoCo: `git show 099fb17:legacy/skills/control-systems/SKILL.md`,
 and beside it `realtime-motor-control`, `gpio-i2c-spi`, `sensor-actuator-drivers`, `mujoco`. Nobody checked them, so take ideas from them and copy nothing.
 
 ## Decisions
@@ -105,5 +101,5 @@ Those that still hold and that the wiki itself does not explain. The other plans
 
 - **Films:** English, Bangla or both? No voice that runs on one's own computer was found for Bangla.
 - **GitHub token** for the weekly check: whose account? Without one it stops after 60 calls an hour and goes on next time.
-- **What only the owner can do:** [three things from the education plan](robotics-wiki-education-and-papers.md#11-what-waits-for-the-owner), and from the
+- **What only the owner can do:** [two things from the education plan](robotics-wiki-education-and-papers.md#11-what-waits-for-the-owner), and from the
   [website's checks](robotics-wiki-website-redesign.md#10-checks) a look in Firefox and Safari, and at the 3D robots on a real phone.

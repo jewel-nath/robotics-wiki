@@ -22,29 +22,27 @@ last_verified: 2026-12-25
 CAD, drawings, CNC paths and small circuit boards in one program, with your projects in Autodesk's cloud. It was called Fusion 360, and many hobby
 robots share their files in its format.
 
-**Read second hand:** Autodesk's own pages refused our script, so the terms below come from a company that read them on 2026-12-14 and shows
-pictures of them [1]. It sells an AI CAD service itself. Read [Autodesk's page](https://www.autodesk.com/products/fusion-360/personal) before you
-decide.
-
 ## When to use it
 
 - **You make parts on a CNC machine as well as on a printer,** or you want to change a robot whose files are `.f3d` or `.f3z`.
-- **Not on Linux:** there is no version for it [1].
+- **Not on Linux:** there is no version for it [2].
 - **Not for a product on the free plan.**
 
 ## Price and terms
 
-| Question | Free plan, "personal use" [1] |
-|---|---|
-| Who | projects at home that are not commercial, and under $1,000 of income a year from them; not at work |
-| How long | one year at a time |
-| Documents | any number stored, 10 editable at once |
-| Files out | STEP, STL, OBJ, F3D and others; DXF only from a sketch |
-| Circuit boards | 2 sheets of schematic, 4 signal layers |
-| Left out | stress analysis, CNC with more than 3 axes, tool changes |
+Read on Autodesk's own pages on 2026-12-25.
 
-Paid Fusion costs $680 a year [1]. **In January 2027 the plans change:** the free one is then called Fusion Starter and keeps what it can do, and the
-plan for today's paying users is listed at $1,150 a year [1].
+| Question | Free plan, "personal use" |
+|---|---|
+| Who | your own projects at home that are not commercial, with less than $1,000 of revenue a year; not at your job, not in a company, not for paid training [1] |
+| How long | one year at a time [1] |
+| Documents | any number stored, 10 editable at once [3] |
+| Files out | STEP, STL, OBJ, F3D and others; DXF only from a sketch [3] |
+| Circuit boards | 2 sheets of schematic, 4 signal layers [2] |
+| Left out | stress analysis, CNC with more than 3 axes, tool changes [2] |
+
+Paid Fusion costs $680 a year [1]. **In January 2027 the plans change** [4]: the free one is then called Fusion Starter and keeps what it can do. A new
+plan, Standard, costs $680 a year. Today's paying users move to Professional, which is listed at $1,150.
 
 ## Setup
 
@@ -53,18 +51,19 @@ Make an Autodesk account and install Fusion for Windows or macOS.
 ## Files for a robot
 
 STEP for other CAD programs and STL for the printer. For a URDF there are add-ins by volunteers, such as
-[fusion360-urdf-ros2](https://github.com/runtimerobotics/fusion360-urdf-ros2) (MIT), which had its last change on 2025-11-11 [2]. Check the result
+[fusion360-urdf-ros2](https://github.com/runtimerobotics/fusion360-urdf-ros2) (MIT), which had its last change on 2025-11-11 [5]. Check the result
 with [the skill](../../../skills/ros2-robot-description/SKILL.md): the URDF of [LeKiwi](../../robots/lekiwi.md) is a raw export with wrong masses.
 
 ## How an agent works with it
 
 **Not tried here.** [Autodesk's own MCP servers](../../build-with-ai/ai-toolbox/README.md#fusion-mcp) are the way. The one on your computer needs no
-sign-in, works in the open window, and is switched on under Preferences > General > API [3]. The one that runs Fusion in the cloud needs a Fusion licence
-and is a public beta [4]. The pages do not say if the free plan has them.
+sign-in, works in the open window, and is switched on under Preferences > General > API [6]. The one that runs Fusion in the cloud needs a Fusion licence
+and is a public beta [7]. The pages do not say if the free plan has them.
 
 ## Traps
 
-- **The licence follows the income, not the hobby.** Our source reads the $1,000 as all money that comes in from what you make, not as profit [1].
+- **The licence follows the income, not the hobby.** Autodesk speaks of revenue: all the money that comes in, not the profit. Above $1,000 a year, or with
+  a commercial project, you must stop using the free plan [1].
 - **Keep a STEP of every finished part** outside the cloud, so that your robot does not depend on one plan.
 - **Others cannot open `.f3d` without Fusion.** Share a STEP beside it.
 
@@ -77,7 +76,10 @@ Robots drawn in it: [LeKiwi](../../robots/lekiwi.md), [Sesame](../../robots/sesa
 
 ## Sources
 
-1. [TechDraw AI: Fusion 360 personal use, 7 limits, and what changes in 2027](https://techdrawai.com/blog/fusion-360-personal-use), 2026-12-14, accessed 2026-12-25
-2. [fusion360-urdf-ros2](https://github.com/runtimerobotics/fusion360-urdf-ros2), accessed 2026-12-25
-3. [Autodesk: Fusion's MCP servers](https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm), accessed 2026-12-25
-4. [Autodesk: Fusion Compute MCP](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionComputeMcp/files/ADSKMCP_FusionComputeMcp_autodesk_fusion_compute_mcp_html.html), accessed 2026-12-25
+1. [Autodesk: Fusion for personal use, with its special terms](https://www.autodesk.com/products/fusion-360/personal), accessed 2026-12-25
+2. [Autodesk: personal use and paid Fusion side by side](https://www.autodesk.com/products/fusion-360/personal/compare), accessed 2026-12-25
+3. [Autodesk support: changes to Fusion for personal use](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Fusion-360-Free-License-Changes.html), 2026-10-05, accessed 2026-12-25
+4. [Autodesk: the new Fusion plans](https://www.autodesk.com/campaigns/fusion-plans), accessed 2026-12-25
+5. [fusion360-urdf-ros2](https://github.com/runtimerobotics/fusion360-urdf-ros2), accessed 2026-12-25
+6. [Autodesk: Fusion's MCP servers](https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm), accessed 2026-12-25
+7. [Autodesk: Fusion Compute MCP](https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-FusionComputeMcp/files/ADSKMCP_FusionComputeMcp_autodesk_fusion_compute_mcp_html.html), accessed 2026-12-25

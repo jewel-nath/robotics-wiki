@@ -357,6 +357,7 @@ The owner sleeps while this is done and asked for decisions, not questions. What
 
 | What | Why it needs you |
 |---|---|
-| Read [Autodesk's page on Fusion for personal use](https://www.autodesk.com/products/fusion-360/personal) in your browser and compare it with [our page](../wiki/software/design/fusion.md) | Autodesk refused our script, so the terms there are second hand: income under $1,000 a year, 10 editable documents, new plans in January 2027 |
-| Look up the price and mass of [OpenExo](../wiki/robots/openexo.md) in its [preprint](https://www.biorxiv.org/content/10.1101/2024.10.02.616295v1) | read once; the second reading was refused |
 | Compare the standards in [the guide on rules](../wiki/guides/what-a-robot-must-meet-before-it-is-sold.md) with the Official Journal of 31 December 2026 | The list for the Machinery Regulation was preliminary when we read it. And before anybody sells by this page, a lawyer or a test house should look at the product |
+| Let somebody who knows electronics look at the [stop of the example robot](../playbooks/electronics.md#the-example-robot) before anybody builds it | On 2026-12-25 it was compared with the circuit diagram of its driver board and the code of its firmware. That found the [danger after a restart](../wiki/software/navigation/linorobot2.md#traps), but nobody has built the circuit |
+
+**Done on 2026-12-25, in a normal browser:** Autodesk's own pages say what our page on [Fusion](../wiki/software/design/fusion.md) said, and the price and mass of [OpenExo](../wiki/robots/openexo.md) stand in its preprint as on our page.

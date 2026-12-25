@@ -576,7 +576,7 @@
   docs: "https://cdn.automationdirect.com/static/specs/78relays.pdf"
   checked: 2026-12-25
   page: emergency-stop
-  note: 15 A at 28 V DC is for a load without a coil. Its own coil has 177 Ω and closes from 9.6 V, 80 % of 12 V. It goes into the socket 782-2C-SKT
+  note: Keep the door of its test button open, or the red button does nothing. 15 A is for a load without a coil. Its coil has 177 Ω and closes from 9.6 V
 
 - id: automationdirect-782-2c-skt
   maker: automationdirect

@@ -311,11 +311,11 @@
   does: A stronger servo in the size of the STS3215, with an aluminium case
   specs: {rated_torque_nm: 1.57, stall_torque_nm: 4.90, no_load_speed_rpm: 75, voltage_v: "6-12", stall_current_a: 4.2, encoder_counts: 4096, mass_g: 74.5, size_mm: "45.22 x 24.72 x 35"}
   interfaces: [ttl-bus]
-  price: {usd: 88, as_of: 2026-12-25, url: "https://aifitlab.com/products/feetech-sts3250-servo-motor", at: distributor}
+  price: {usd: 97, as_of: 2026-12-25, url: "https://aifitlab.com/products/feetech-sts3250-servo-motor", at: distributor}
   docs: "https://www.feetechrc.com/562636.html"
   checked: 2026-12-24
   page: feetech-sts3215
-  note: "0.133 s for 60°. The parts list of SO-ARM 102 names $45 to $63 for it"
+  note: "0.133 s for 60°. Without its bracket, as C002, $88. The parts list of SO-ARM 102 names $45 to $63 for it"
 
 - id: feetech-sts3235
   maker: feetech

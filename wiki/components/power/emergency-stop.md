@@ -32,7 +32,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Harmony XB4BS8442 | Schneider Electric | 125 | 0.55 | screw terminal | [$91.51](https://www.digikey.com/en/products/detail/schneider-electric/XB4BS8442/17177727), 2026-12-24 | [2026-12-24](https://www.digikey.com/en/products/detail/schneider-electric/XB4BS8442/17177727), a seller's figures | One normally closed contact, 22 mm hole, IP66 and more. 0.55 A is at 125 V DC |
 | SW80 | Albright International | 48 | 100 | M8 stud | — | [2026-12-24](https://www.albrightinternational.com/products/sw80/) | Breaks 600 A at 48 V. The coil is ordered for 6 to 240 V. The version with blowouts goes to 96 V. In USD only copies by others were found |
 | V23134-J1053-D642 (1-1393304-1) | TE Connectivity | 24 | 70 | faston | [$12.09](https://www.digikey.com/en/products/detail/te-connectivity-potter-brumfield-relays/1-1393304-1/5338685), 2026-12-24 | [2026-12-24](https://www.digikey.com/en/products/detail/te-connectivity-potter-brumfield-relays/1-1393304-1/5338685), a seller's figures | 24 V is the nominal voltage of its contact. The coil takes 1.8 W and closes at 14.4 V |
-| 782-2C-12D | AutomationDirect | 28 | 15 | — | [$7.50](https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/electro-mechanical_relays/782-2c-12d), 2026-12-25 | [2026-12-25](https://cdn.automationdirect.com/static/specs/78relays.pdf) | 15 A at 28 V DC is for a load without a coil. Its own coil has 177 Ω and closes from 9.6 V, 80 % of 12 V. It goes into the socket 782-2C-SKT |
+| 782-2C-12D | AutomationDirect | 28 | 15 | — | [$7.50](https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/electro-mechanical_relays/782-2c-12d), 2026-12-25 | [2026-12-25](https://cdn.automationdirect.com/static/specs/78relays.pdf) | Keep the door of its test button open, or the red button does nothing. 15 A is for a load without a coil. Its coil has 177 Ω and closes from 9.6 V |
 | 782-2C-SKT | AutomationDirect | — | — | screw terminal | [$5](https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/relay_-a-_timer_sockets/782-2c-skt), 2026-12-25 | [2026-12-25](https://cdn.automationdirect.com/static/specs/78relays.pdf) | For wire of 12 to 20 AWG, on a 35 mm rail or screwed down. The clips that hold the relay come with it |
 | GCX3102 | AutomationDirect | — | — | screw terminal | [$5.75](https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/pushbuttons/gcx3102), 2026-12-25 | [2026-12-25](https://cdn.automationdirect.com/static/specs/cutsheet/GCX3102_cutsheet.pdf) | One normally open contact, closed only while it is pressed. 22 mm hole, IP65 |
 | 1N4001 diodes, 10 pieces (755) | Adafruit | 50 | 1 | — | [$1.50](https://www.adafruit.com/product/755), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/755) | Adafruit names it for coils, relays and DC motors. The ring on it points to plus |
@@ -82,10 +82,13 @@ Lines without a source number are the wiki's own advice.
 
 ## Traps
 
+- **The relay's own test button defeats the red one.** The 782-2C-12D has a small button that closes its contacts by hand, without any power on the coil, and a little door that holds the
+  button down [9]. With that door shut the motors stay on, whatever the red button does. Leave it open, look at it before each test of the stop, and never press the
+  button while the wheels stand on the floor.
 - **A 12 V relay on an almost empty battery.** The 782-2C-12D closes from 80 % of 12 V, which is 9.6 V, and may have 13.2 V at most [9]. Three lithium cells give 12.6 V
   full and 9 to 10 V when empty: then it no longer closes, though a closed one stays closed. Charge, and do not look for a fault in the wiring.
-- **15 A on the relay is not 15 A of motor.** The 782-2C-12D bears that at 28 V DC with a load without a coil. For motors its maker names a rating for alternating current only [9].
-  Stay well below: about 10 A is our own judgement.
+- **15 A on the relay is not 15 A of motor.** The 782-2C-12D bears that at 28 V DC with a load without a coil. For motors its maker names a rating for alternating current only, and 1,000 switchings [9].
+  Stay well below: about 10 A is our own judgement. Look at how it wears in the weekly test.
 - **Car relays for 12 V.** At 24 V their contacts can weld shut, and then nothing stops. Take one that is made for 24 V.
 - **A stop in an app or a ROS topic** fails with the program, the network or the battery of the phone. [OhhO Omnibot](../../robots/ohho-omnibot.md) has
   only that.

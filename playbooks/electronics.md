@@ -34,7 +34,7 @@ alone,** and leave everything on mains voltage to an electrician.
 4. [ ] **Make the cables.** Crimp what moves, and pull at each joint: it holds. Plus and minus cannot be plugged the wrong way round. [Plugs and wire](../wiki/components/power/power-connector.md).
 5. [ ] **Put the main fuse right at the battery's plus,** before anything else, in a holder with a cap. [Fuses](../wiki/components/power/fuse.md).
 6. [ ] **Test the converter alone** on the bench supply: 5.0 to 5.2 V, without the computer. Mark its plus. [Voltage converters](../wiki/components/power/voltage-converter.md#using-it).
-7. [ ] **Test the red button alone,** with the bench supply at the battery's voltage and 0.5 A, and no motor board connected. The relay closes at the start button, opens at the red one, and stays open when you let it out. [Emergency stop parts](../wiki/components/power/emergency-stop.md#using-it).
+7. [ ] **Test the red button alone,** with the bench supply at the battery's voltage and 0.5 A, and no motor board connected. The door of the relay's test button is open. The relay closes at the start button, opens at the red one, and stays open when you let it out. [Emergency stop parts](../wiki/components/power/emergency-stop.md#using-it).
 8. [ ] **Connect everything on the table, without battery and supply, and measure:** no beep from plus to minus, and at each plug plus is plus. [Before the first power-on](../wiki/guides/size-the-power-and-the-emergency-stop.md#before-the-first-power-on).
 
    *With an AI agent:* it compares your photo and your measurements with the drawing. It cannot see a loose wire, and it does not say "it is safe to switch on".
@@ -66,6 +66,7 @@ fuse 7.5 A
 ```
 
 - **How it holds itself:** the start button feeds the coil, and contact 2 keeps feeding it. The red button breaks both, so letting it out changes nothing. A diode lies across the coil, its band towards plus. [The four parts](../wiki/components/power/emergency-stop.md#which-one).
+- **Leave the relay's little door open.** Shut, it holds the relay's test button down, and then the motors stay on whatever the red button does. [More](../wiki/components/power/emergency-stop.md#traps).
 - **The relay closes from 9.6 V,** so the start button does nothing on an empty battery. The robot stops itself at 10.5 V, well before.
 - **Stop the programs before you press start.** It gives the motors power again, and if a program went on sending a speed, the robot [races off](../wiki/software/navigation/linorobot2.md#traps), faster than it was told.
 - **What stays on:** the Pi, the lidar, and the driver board, which gets 5 V from the Pi's USB. Its motors have no power then: [USB does not reach them](../wiki/components/microcontrollers/espressif-esp32.md#the-general-driver-for-robots). **What rolls on:** the robot, up to 0.3 m on a hard floor (computed with 1.5 % rolling resistance, as in the [guide](../wiki/guides/size-the-power-and-the-emergency-stop.md#9-what-moves-after-the-stop)), and further down a ramp. Its gears may hold it sooner.

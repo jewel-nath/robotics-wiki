@@ -5,7 +5,7 @@ registry: list-of-robot-electronics
 url: https://github.com/cajt/list_of_robot_electronics
 commit: "e26414b"
 read_on: 2026-11-26
-counts: {entries: 66, pages: 2, waiting: 3, index_only: 39, deferred: 0, rejected: 22}
+counts: {entries: 66, pages: 5, waiting: 0, index_only: 39, deferred: 0, rejected: 22}
 ---
 
 # A list of robot electronics: what it gives the wiki
@@ -62,14 +62,14 @@ robots.
 |---|---|---|
 | CANopenNode | [CANopenNode](../wiki/software/firmware/canopennode.md) | B |
 | ODrive | [ODrive](../wiki/components/motor-drivers/odrive.md) | B |
+| VESC | [VESC](../wiki/components/motor-drivers/vesc.md), with a row for the VESC 6 MkVI; documents and program read, nothing run | B |
+| Moteus | [mjbots moteus](../wiki/components/motor-drivers/mjbots-moteus.md), with three rows; its Python package run without a motor | B |
+| Simple FOC | [SimpleFOCmini and a small brushless motor](../wiki/components/motor-drivers/dfrobot-simplefocmini.md#using-it), a line: it stood there already; 2.4.0 now compiled for an Arduino Uno, not run on a motor | line |
 
 ## Waiting for a page
 
 | Entry | Page | Tier | Batch | Why it matters |
 |---|---|---|---|---|
-| VESC | `components/motor-drivers/vesc-project-vesc` | B | actuators | Open BLDC controller line with maintained GPL-3.0 firmware; drives F1TENTH and many wheeled builds, and the actuator guide compares it |
-| Simple FOC | `software/simplefoc` | B | actuators | Maintained MIT Arduino library for field-oriented control on cheap boards; the low-cost end of the guide's BLDC comparison |
-| Moteus | `components/motor-drivers/mjbots-moteus` | B | actuators | Maintained Apache-2.0 joint controller for quasi-direct-drive legs, used by Upkie; the actuator guide compares it |
 
 ## Index only
 

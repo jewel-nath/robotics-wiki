@@ -66,7 +66,7 @@ holes must face the right way [23].
 
 ### Electronics and firmware
 
-- **VESC:** an open-source brushless motor controller [17]. It drives the motor from battery power
+- **[VESC](../components/motor-drivers/vesc.md):** an open-source brushless motor controller [17]. It drives the motor from battery power
   and drives the steering servo through a cable on its PPM port [7][8]. You flash its stock firmware
   with VESC Tool, enable servo output, load the motor configuration file the docs provide and run
   motor detection [8].

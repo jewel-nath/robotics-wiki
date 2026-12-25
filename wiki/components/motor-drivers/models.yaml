@@ -198,6 +198,58 @@
   page: odrive
   note: Supply 31 V at the very most
 
+- id: mjbots-moteus-r4-11
+  maker: mjbots
+  model: moteus r4.11
+  kind: bldc-driver
+  does: Turns one brushless motor into a joint that takes position, speed and torque together, for legs and arms
+  specs: {voltage_v: "10-44", channels: 1, rated_current_a: 12, peak_current_a: 100, mass_g: 14.2, size_mm: "46 x 53"}
+  interfaces: [can]
+  price: {usd: 94, as_of: 2026-12-25, url: "https://mjbots.com/collections/moteus-r4", at: maker}
+  docs: "https://mjbots.github.io/moteus/reference/hardware/"
+  checked: 2026-12-25
+  page: mjbots-moteus
+  note: 44 V is the very most. 12 A uncooled, 32 A cooled; at most 900 W, and less above 30 V
+
+- id: mjbots-moteus-c1
+  maker: mjbots
+  model: moteus-c1
+  kind: bldc-driver
+  does: The small and cheapest moteus, for wrists, grippers and small wheels
+  specs: {voltage_v: "10-51", channels: 1, rated_current_a: 5, peak_current_a: 20, mass_g: 8.9, size_mm: "38 x 38 x 9"}
+  interfaces: [can]
+  price: {usd: 69, as_of: 2026-12-25, url: "https://mjbots.com/collections/moteus-c1", at: maker}
+  docs: "https://mjbots.github.io/moteus/reference/hardware/"
+  checked: 2026-12-25
+  page: mjbots-moteus
+  note: 51 V is the very most. 5 A uncooled, 14 A cooled; at most 250 W, and less above 28 V
+
+- id: mjbots-moteus-n1
+  maker: mjbots
+  model: moteus-n1
+  kind: bldc-driver
+  does: The moteus for up to 54 V and for encoders outside the board
+  specs: {voltage_v: "10-54", channels: 1, rated_current_a: 9, peak_current_a: 100, mass_g: 14.6, size_mm: "46 x 46 x 8"}
+  interfaces: [can]
+  price: {usd: 149, as_of: 2026-12-25, url: "https://mjbots.com/collections/moteus-n1", at: maker}
+  docs: "https://mjbots.github.io/moteus/reference/hardware/"
+  checked: 2026-12-25
+  page: mjbots-moteus
+  note: Sold out on 2026-12-25. 54 V is the very most. 9 A uncooled, 26 A cooled; at most 1333 W, and less above 36 V
+
+- id: trampa-vesc-6-mkvi
+  maker: trampa
+  model: VESC 6 MkVI
+  kind: bldc-driver
+  does: Drives one strong brushless motor, such as that of a model car or a hub wheel, by speed or current
+  specs: {voltage_v: "11.1-60", channels: 1, rated_current_a: 80, peak_current_a: 120}
+  interfaces: [can, usb, uart, spi, i2c, ppm, analog]
+  price:
+  docs: "https://trampaboards.com/vesc-6-mkvi--12s-c-1630.html"
+  checked: 2026-12-25
+  page: vesc
+  note: The maker sells it in pounds only, £185 plus tax for one. For 3 to 12 lithium cells; the currents depend on cooling
+
 - id: dfrobot-dri0058
   maker: dfrobot
   model: SimpleFOCmini (DRI0058)

@@ -65,7 +65,7 @@ to take radial load off the hip and knee actuators [11][13].
 
 All electronics are mjbots boards. The pi3hat sits on the Raspberry Pi and provides the CAN-FD ports
 and the IMU; the power dist board feeds the actuators from the 18 V battery through XT30 cables [3][7][18].
-Every motor must be driven by a moteus controller over CAN-FD; that, not the qdd100 itself, is what
+Every motor must be driven by a [moteus](../components/motor-drivers/mjbots-moteus.md) controller over CAN-FD; that, not the qdd100 itself, is what
 the software requires [18]. mjbots publishes the moteus firmware, hardware and software [1].
 
 ### Software and control

@@ -64,7 +64,7 @@ In this order. One step at a time, each with the checks of `AGENTS.md` and one c
 ## Small gaps
 
 - **A policy that drives:** the [script](../skills/learn-robot-learning/references/ros2.md) makes a dataset from a driving base now, checked with made recordings. The node that runs a policy on the robot still sends joint positions only, and no real robot's recording went through the script.
-- **21 of 420 components have no price.** Fourteen got one on 2026-12-25. The note of each row that is left says why: no longer sold, made to a drawing, sold in euros only, or a shop that refuses to be read by a script.
+- **22 of 424 components have no price.** Fourteen got one on 2026-12-25. The note of each row that is left says why: no longer sold, made to a drawing, sold in euros or pounds only, or a shop that refuses to be read by a script.
 
 **Old texts for step 4 of the roadmap:** the first version of this repository had long texts on the subjects of those four skills and on MuJoCo: `git show 099fb17:legacy/skills/control-systems/SKILL.md`,
 and beside it `realtime-motor-control`, `gpio-i2c-spi`, `sensor-actuator-drivers`, `mujoco`. Nobody checked them, so take ideas from them and copy nothing.

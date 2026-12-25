@@ -5,7 +5,7 @@ summary: A credit-card-sized controller that turns one bare brushless motor into
 tags: [can-bus, torque-control]
 keywords: [odrive, odrive-s1, odrive-pro, odrive-micro, foc, bldc, motor-controller, can, usb, hoverboard, brake-resistor]
 kind: bldc-driver
-alternatives: [zltech-zlac8015d, damiao-dm-j, dc-motor-driver]
+alternatives: [mjbots-moteus, vesc, zltech-zlac8015d, damiao-dm-j]
 evidence: researched
 last_verified: 2026-12-23
 ---
@@ -54,8 +54,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 - [ZLTECH ZLAC8015D](zltech-zlac8015d.md): two wheels from one box, with an emergency-stop input, if you take ZLTECH's motors.
 - [Damiao DM-J](../motors/damiao-dm-j.md): motor, gears and driver in one, with nothing to tune, for joints.
-- mjbots moteus (10 to 54 V by model, CAN FD) and VESC (from electric skateboards) do the same job; [Upkie](../../robots/upkie.md) and
-  [F1TENTH](../../robots/f1tenth.md) use them.
+- [mjbots moteus](mjbots-moteus.md): smaller and lighter, for the joints of legs and arms, on CAN-FD.
+- [VESC](vesc.md): from electric skateboards, for wheels that run fast.
 
 ## Sources
 

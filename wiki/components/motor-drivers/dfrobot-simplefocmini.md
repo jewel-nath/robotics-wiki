@@ -5,7 +5,7 @@ summary: "The cheapest way to learn smooth brushless control: a thumb-sized driv
 tags: [arduino, esp32]
 keywords: [simplefoc, simplefocmini, foc, brushless, bldc, gimbal-motor, drv8313, drv8316, as5600, dfrobot, dri0058, fit1034, 2804]
 kind: bldc-driver
-alternatives: [odrive]
+alternatives: [odrive, mjbots-moteus]
 evidence: researched
 last_verified: 2026-12-24
 ---
@@ -43,6 +43,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 - **Wiring:** three PWM pins and one enable pin to the driver [2], and I2C to the AS5600 encoder [3]. Join the grounds.
 - **In the code** SimpleFOC wants the number of pole pairs, 7 for the 2804 [3]. Its resistance and its 220 rpm/V help the control [4].
+- **The library is free and kept up:** [SimpleFOC](https://github.com/simplefoc/Arduino-FOC) 2.4.0 of 2026-02-19, under MIT, for Arduino, ESP32, STM32, Teensy and RP2040. A program for one motor with an AS5600 was compiled here on 2026-12-25, not run on a motor: it fills
+  71 % of an Arduino Uno's flash and 53 % of its memory, so an ESP32 leaves more room for your own code.
 - **Set a voltage limit first,** a volt or two, and raise it while you feel how warm the motor gets (the wiki's own advice).
 
 ## Traps

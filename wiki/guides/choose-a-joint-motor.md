@@ -5,7 +5,7 @@ summary: Which motor to put in the joints of an arm, hand, head or leg - hobby s
 tags: [can-bus, torque-control]
 keywords: [joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, qdd, can, torque, sizing, arm, hand, leg, brake]
 question: Which motor should turn my robot's joints?
-options: [pwm-servo, feetech-sts3215, robotis-dynamixel-x, damiao-dm-j, odrive]
+options: [pwm-servo, feetech-sts3215, robotis-dynamixel-x, damiao-dm-j, odrive, mjbots-moteus]
 recommendation: "Feetech STS3215 bus servos for arms that lift up to about 300 g; Dynamixel XL330 or XC330 where fingers need force control; Damiao DM-J motors on CAN for one to three kilograms; RobStride 03 or 04 for shoulders, waists and legs that need 20 to 40 N·m all day; hobby servos only for things that carry nothing."
 evidence: researched
 last_verified: 2026-12-23
@@ -97,7 +97,7 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
   [Choose a low-cost arm](choose-a-low-cost-arm.md) compares them.
 - **A shoulder is a little too weak:** two servos on one axle, as in [AhaRobot](../robots/aharobot.md), or a spring, before a new kind of motor.
 - **Legs that jump:** peak torque and speed count, not rated torque. Look at the motors of [legged robots](../robots/README.md).
-- **You have a good bare motor:** an [ODrive S1](../components/motor-drivers/odrive.md) or a moteus turns it into a joint, with work.
+- **You have a good bare motor:** an [ODrive S1](../components/motor-drivers/odrive.md) or a [moteus](../components/motor-drivers/mjbots-moteus.md) turns it into a joint, with work.
 
 ## Sources
 

@@ -505,6 +505,17 @@ function movedHeadings() {
   go();
 }
 
+// ---- how often a page is opened, to see which pages help. GoatCounter gets the page's address and title and where the visitor came from. It sets no cookie
+// and keeps nothing on who it was: https://www.goatcounter.com/help/privacy. Only the published site is counted, not a copy on somebody's computer ----
+
+function count() {
+  if (location.host !== "robotics-wiki.jewelnath.dev" || navigator.webdriver) return;
+  const address = location.pathname.replace(/index\.html$/, "");
+  const from = document.referrer.startsWith(location.origin) ? "" : document.referrer;
+  const size = [screen.width, screen.height, devicePixelRatio].join();
+  navigator.sendBeacon(`https://robotics-wiki.goatcounter.com/count?${new URLSearchParams({ p: address, t: document.title.replace(" | Robotics Wiki", ""), r: from, s: size })}`);
+}
+
 movedHeadings();
 sections();
 stage();
@@ -517,3 +528,4 @@ copyButtons();
 sideways();
 growBars();
 for (const table of document.querySelectorAll(".wide table")) if (table.rows.length > 6) sortable(table); // the lists
+count();

@@ -46,7 +46,7 @@ from common import KEBAB, ROOT, ROW_PAGES, SERIES, SHELVES, SKIP_DIRS, as_list, 
 
 SITE = ROOT / "site"
 LOOK = ROOT / "tools" / "site"
-SITE_URL = "https://jewel-nath.github.io/robotics-wiki/"
+SITE_URL = "https://robotics-wiki.jewelnath.dev/"
 REPO_URL = "https://github.com/jewel-nath/robotics-wiki"
 PORT = 8765
 WIDE = 1440  # pixels: the screen on which the robots of the front page stand in one row

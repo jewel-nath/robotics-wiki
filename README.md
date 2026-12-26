@@ -7,7 +7,7 @@ simulator. This wiki does that work once, with a source behind every number, and
 use it. Beside the pages are skills: steps that let an agent help you with CAD, circuit boards, firmware, ROS 2, simulation and
 robot learning.
 
-**Read it on the web: [jewel-nath.github.io/robotics-wiki](https://jewel-nath.github.io/robotics-wiki/).** The same pages, with a
+**Read it on the web: [robotics-wiki.jewelnath.dev](https://robotics-wiki.jewelnath.dev/).** The same pages, with a
 search and a slider that shows which robots you can build for your money.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)

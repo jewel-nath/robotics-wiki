@@ -312,7 +312,8 @@ tools/site/
 └─ three/         three.js as one file, its licence, and the command that made it
 ```
 
-- **Nothing comes from another server:** no font, no script, no cookie, no counting of visitors.
+- **Nothing comes from another server:** no font, no script, no cookie. Since 2026-12-26 `site.js` tells GoatCounter which page was opened, so that
+  one sees which pages help: its address and title and where the visitor came from, and nothing on who it was.
 - **Font:** from the variable files of [github/mona-sans](https://github.com/github/mona-sans) 2.0.27, cut down to Latin letters and the signs the
   pages use (such as ², °, µ, Ω, ×, ≤), at most 120 KB. `font-display: swap`, with a system font of the same width behind it.
 - **three.js:** one fixed release, bundled once by hand with only the parts the stage needs.

@@ -32,7 +32,7 @@ number and the date when each was checked.
 3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.
 4. **Answer with the page's name, its `evidence` and its date.** `built` means that somebody built or ran it, `researched` that it was
    read in the repository, the documents or the paper, and `vendor-claim` that only the maker says so. Link a page on the
-   website, never by its path on this computer: `https://jewel-nath.github.io/robotics-wiki/` and the path with `.html` in place of
+   website, never by its path on this computer: `https://robotics-wiki.jewelnath.dev/` and the path with `.html` in place of
    `.md`, such as `wiki/robots/mabel.html`. A `README.md` or a `SKILL.md` is its folder there: `wiki/robots/`, `skills/sim-mujoco/`.
 5. **Look prices and versions up again** at the maker's page before anybody buys: they are as old as `last_verified`.
 6. **Not in the wiki? Say so,** and only then search the web.

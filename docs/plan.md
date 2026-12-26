@@ -93,6 +93,7 @@ Those that still hold and that the wiki itself does not explain. The other plans
 | 2026-12-23 | No `llms.txt`; each page is served as Markdown too | [97 % of such files got no request in a month](https://ahrefs.com/blog/llmstxt-study/) (read 2026-12-23) |
 | 2026-12-24 | A cloud service gets a row in a guide, and in the AI toolbox when it is made for agents, but no page | its price changes often, and the question is "which way" |
 | 2026-12-24 | Nothing checks or updates by itself | it would use up tokens unseen, and a person decides |
+| 2026-12-26 | The website has an address of its own, `robotics-wiki.jewelnath.dev`, and counts how often a page is opened, with GoatCounter | links hold wherever the pages are hosted, and one sees which pages help. No cookie, no name, no script from another server |
 
 ## Open questions
 

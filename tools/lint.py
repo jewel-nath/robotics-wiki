@@ -1021,8 +1021,9 @@ def check_toolbox(report: Report, schema: dict, registry: dict[str, dict]) -> No
         care = row.get("care")
         if "care" in row and (not isinstance(care, str) or not 0 < len(care) <= rules["care_letters"]):
             report.error(where, "E024", f"'toolbox.care' has {len(str(care or ''))} letters; it needs 1 to {rules['care_letters']}")
-        if row.get("proof") not in (None, "claimed") and not any(str(path).startswith("skills/") for path in entry.get("used_in") or []):
-            report.error(where, "E024", f"'{row['proof']}' needs a skill in 'used_in' that says what was tried here; otherwise it is 'claimed'")
+        in_a_skill = any(str(path).startswith("skills/") for path in entry.get("used_in") or [])
+        if row.get("proof") not in (None, "claimed") and not in_a_skill and dig(entry, "benchmark", "status") != "run":
+            report.error(where, "E024", f"'{row['proof']}' needs a skill in 'used_in', or a 'benchmark' that was run, which says what was tried here; otherwise it is 'claimed'")
         if not re.match(r"https?://", str(entry.get("url"))):
             report.error(where, "E024", "'url' must be a link")
 

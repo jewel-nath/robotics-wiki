@@ -932,9 +932,12 @@ def tool_name(entry: dict) -> str:
     return entry["toolbox"].get("name") or entry["id"]
 
 
-def tried_skill(entry: dict) -> str:
-    """The skill of this wiki that says what was tried with the tool, for one with more than the maker's word."""
-    return "" if entry["toolbox"]["proof"] == "claimed" else next(path for path in entry["used_in"] if path.startswith("skills/"))
+def tried_page(entry: dict) -> str:
+    """The file that says what was tried here with the tool, for one with more than the maker's word: a skill, or the test that was run."""
+    if entry["toolbox"]["proof"] == "claimed":
+        return ""
+    skill = next((path for path in entry["used_in"] if path.startswith("skills/")), None)
+    return f"{skill}/SKILL.md" if skill else f"sources/{entry['benchmark']['path'].strip('/')}/run.md"
 
 
 def tried_version(entry: dict) -> str:
@@ -945,7 +948,7 @@ def toolbox_index() -> str:
     base = ROOT / "wiki" / "build-with-ai" / "ai-toolbox"
 
     def line(job: str, entry: dict) -> list[str]:
-        row, skill = entry["toolbox"], tried_skill(entry)
+        row, tried = entry["toolbox"], tried_page(entry)
         name, proof = tool_name(entry), fixed_words("proofs")[row["proof"]]["name"]
         anchor = f'<a id="{entry["id"]}"></a>' if job == next(one for one in fixed_words("toolbox_jobs") if one in row["job"]) else ""  # in its first table
         return [
@@ -955,7 +958,7 @@ def toolbox_index() -> str:
             cell(row["works_with"]),
             fixed_words("toolbox_prices")[row["price"]]["name"],
             cell(entry["license"]),
-            f"[{proof}]({href(ROOT / skill / 'SKILL.md', base)})" if skill else proof,
+            f"[{proof}]({href(ROOT / tried, base)})" if tried else proof,
             cell(entry["last_checked"]),
             cell(tried_version(entry)),
         ]

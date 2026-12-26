@@ -21,8 +21,10 @@ benchmarks/<id>/
   attach them to a release if they are worth sharing.
 - **Columns may change only before the first row.** After that, add a column at the end and leave
   it empty in older rows.
-- After a run, add a `history` line to each source's registry entry naming the benchmark result.
+- After a run, add a `history` line to each source's registry entry naming the benchmark result, and set `benchmark.status` to `run`. Did the
+  tool do its job? Then its `proof` is `checked` as long as only programs looked at the result, and `made` when a person has seen that it is good.
+  The AI toolbox links the word to `run.md`.
 
 | Benchmark | Tests | Status |
 |---|---|---|
-| [pid-60s](pid-60s/) | explainroo with video-director: a 60-second narrated PID explainer | first run on 2026-12-25, its score still open: the first step of [the plan for videos](../awesome-claude-video-skills.md#the-plan-for-videos) |
+| [pid-60s](pid-60s/) | explainroo with video-director: a 60-second narrated PID explainer | first run on 2026-12-25: the first step of [the plan for videos](../awesome-claude-video-skills.md#the-plan-for-videos) |

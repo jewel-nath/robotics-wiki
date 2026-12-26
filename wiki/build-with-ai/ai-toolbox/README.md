@@ -8,7 +8,7 @@ Which way of working is better for whom is on the page of each job: [PCB design]
 
 ## How to read it
 
-"Proof" says how far a result was proved. Where the word is a link, it leads to the skill that says what was tried here:
+"Proof" says how far a result was proved. Where the word is a link, it leads to the skill or the test that says what was tried here:
 
 | Proof | Means |
 |---|---|
@@ -220,11 +220,12 @@ version tested here until somebody has tried the new one. For a tool that nobody
 
 | Tool | What it is | What it does | Works with | Price | Licence | Proof | Last check | Tested here |
 |---|---|---|---|---|---|---|---|---|
+| <a id="explainroo"></a>[explainroo](https://github.com/vincentsch/explainroo) | AI app | Turns a script by the agent into a narrated explainer film with drawings; voice, timing and pictures are made on your computer | Claude Code, Codex | Free with paid parts | MIT | [Checked](../../../sources/benchmarks/pid-60s/run.md) | 2026-12-24 | 0.6.2 |
+| <a id="video-director"></a>[video-director](https://github.com/win4r/video-director) | Skill set | Teaches an agent to plan a short film in numbers and write it as code; two scripts check the plan and the finished film | Claude Code | Free | MIT | [Checked](../../../sources/benchmarks/pid-60s/run.md) | 2026-12-24 | 4ea7a14 |
 | <a id="claude-animation-skills"></a>[claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) | Skill set | Fifteen commands, each for one style of short upright film, among them a device that comes apart with every part labelled | Claude Code, macOS, Linux | Free | MIT | Claimed | 2026-12-24 | — |
 | <a id="claude-video-vision"></a>[claude-video-vision](https://github.com/jordanrendric/claude-video-vision) | MCP server | Lets Claude watch a video: it picks the frames for your question and gets the speech as text, on your computer or in the cloud | Claude Code | Free with paid parts | MIT | Claimed | 2026-12-24 | — |
 | [CLI-Anything](https://github.com/HKUDS/CLI-Anything) `cli-anything` | Skill set | Gives desktop programs a command line that an agent can use, with a ready skill for each: FreeCAD, Blender, draw.io, 3MF files | FreeCAD, Blender, draw.io, Claude Code | Free | Apache-2.0 | Claimed | 2026-12-24 | — |
 | <a id="earshot"></a>[earshot](https://github.com/Leonxlnx/earshot) | AI app | Makes sound effects for films from an agent's words, and listens to a sound file and describes what is in it | Claude Code, any MCP client, Python | Free | MIT | Claimed | 2026-12-24 | — |
-| <a id="explainroo"></a>[explainroo](https://github.com/vincentsch/explainroo) | AI app | Turns a script by the agent into a narrated explainer film with drawings; voice, timing and pictures are made on your computer | Claude Code, Codex | Free with paid parts | MIT | Claimed | 2026-12-24 | — |
 | <a id="huashu-motion"></a>[huashu-motion](https://github.com/alchaincyf/huashu-motion) | AI app | The agent makes a product film with music from your words, and you click on a frame and write what to change | Claude Code, Codex, macOS | Free | MIT | Claimed | 2026-12-24 | — |
 | <a id="hyperframes"></a>[HyperFrames](https://github.com/heygen-com/hyperframes) `hyperframes` | AI app | Renders a web page with moving text, pictures or 3D models to an MP4, frame by frame; the agent writes the page | Claude Code, Codex, Cursor, Three.js | Free with paid parts | Apache-2.0 | Claimed | 2026-12-24 | — |
 | <a id="make-blender-education-video-skill"></a>[Make Blender Education Video](https://github.com/sunxiayi/make-blender-education-video-skill) `make-blender-education-video-skill` | Skill set | Leads an agent through a film in Blender about how a machine works: facts with sources, one approved frame, then the film | Blender, Claude Code, Codex | Free | MIT | Claimed | 2026-12-24 | — |
@@ -232,7 +233,6 @@ version tested here until somebody has tried the new one. For a tool that nobody
 | <a id="manim-skill"></a>[manim-skill](https://github.com/awesome-skills/manim-skill) | Skill set | Teaches an agent to animate formulas, graphs, processes and turning 3D axes with Manim, and to look at drafts first | Manim, Claude Code, Codex | Free | MIT | Claimed | 2026-12-24 | — |
 | <a id="mcp-for-blender"></a>[MCP for Blender](https://github.com/ahujasid/mcp-for-blender) `mcp-for-blender` | MCP server | Lets an agent build and light a scene in the open Blender, fetch models and materials, and look at the result | Blender, Claude, Codex, Cursor, VS Code | Free with paid parts | GPL-3.0 | Claimed | 2026-12-24 | — |
 | <a id="agent-screenplay"></a>[Screenplay](https://github.com/gmpetrov/agent-screenplay) `agent-screenplay` | AI app | Films a website or a desktop program from a short list of steps, and adds zooms, pointers, captions and a voice | Claude Code, Codex, Cursor | Free with paid parts | MIT | Claimed | 2026-12-24 | — |
-| <a id="video-director"></a>[video-director](https://github.com/win4r/video-director) | Skill set | Teaches an agent to plan a short film in numbers and write it as code; two scripts check the plan and the finished film | Claude Code | Free | MIT | Claimed | 2026-12-24 | — |
 | <a id="video-use"></a>[video-use](https://github.com/browser-use/video-use) | Skill set | Cuts your own footage by its words: takes out pauses and slips, adds subtitles and evens the colours, then checks each cut | Claude Code, Codex, ElevenLabs | Free with paid parts | MIT | Claimed | 2026-12-24 | — |
 | <a id="claude-video"></a>[Watch (claude-video)](https://github.com/bradautomates/claude-video) `claude-video` | Skill set | Lets an agent look at a video, from a link or a file: single frames with their time, and what is said as text | Claude Code, Codex | Free with paid parts | MIT | Claimed | 2026-12-24 | — |
 <!-- index:end -->

@@ -31,7 +31,7 @@ sources/
 | `package` | `{pypi: <name>}` or `{npm: <name>}`, when people install it from there. Its version then counts as the newest one, not the release on GitHub. Open the package's page first: another project may have the same name |
 | `baseline` | `{as_of, commit, commit_date, release, stars, archived}` read when last recorded |
 | `used_in` | Paths in this repo that depend on it |
-| `benchmark` | `{path, status}` of its fixed test, for sources in `trial` or `in-use` |
+| `benchmark` | `{path, status}` of its fixed test, for sources in `trial` or `in-use`. `status` is `planned` or `run` |
 | `install` | How to install it, when we install it |
 | `last_checked` | Date of the last check |
 | `notes` | Why it is here, and anything a reviewer must know |
@@ -69,7 +69,7 @@ The block `toolbox` makes an entry's row in [the AI toolbox](../wiki/build-with-
 | `does` | what it does, in our own words, 60 to 140 letters |
 | `works_with` | the programs and agents it works with, as readers write them |
 | `price` | `free`, `free-paid-parts`, `paid` or `not-stated`: of the tool alone, without the AI agent |
-| `proof` | `measured`, `made` or `checked` only for what was tried here and stands in a skill that `used_in` names. All else is `claimed` |
+| `proof` | `measured`, `made` or `checked` only for what was tried here and stands in a skill that `used_in` names, or in a `benchmark` that was run. All else is `claimed` |
 | `name` | only when readers know it by another name than its `id` |
 | `care` | only for a tool that can move real hardware, write to a chip, put voltage on a board, or train on your design on its free plan: what a builder must know before use, at most 90 letters, from `notes`. It shows on its card and in its row |
 

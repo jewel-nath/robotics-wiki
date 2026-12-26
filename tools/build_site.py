@@ -41,7 +41,7 @@ from markdown_it.token import Token
 
 import site_pictures
 from calc_to_js import to_javascript
-from build_index import FIGURES, PRICES, SUMS, ToolSet, any_page_link, bought, course_by, course_facts, course_price, course_robot, courses_of, fault_anchor, faults_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, models_in, paper_anchor, parts_lists, piece_name, ready_sets, robot_model_link, robots_with_models, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_skill, tried_version, way_page
+from build_index import FIGURES, PRICES, SUMS, ToolSet, any_page_link, bought, course_by, course_facts, course_price, course_robot, courses_of, fault_anchor, faults_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, models_in, paper_anchor, parts_lists, piece_name, ready_sets, robot_model_link, robots_with_models, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_page, tried_version, way_page
 from common import KEBAB, ROOT, ROW_PAGES, SERIES, SHELVES, SKIP_DIRS, as_list, calculators, cost_words, courses, dig, dollars, faults, fixed_words, folders, heading_slug, is_empty, kinds, load_calculator, load_frontmatter, load_yaml, makers, model_rows, page_file, page_slug, papers, read_text, rel, section_of, strip_frontmatter, utf8_output, ways, write_text
 
 SITE = ROOT / "site"
@@ -2180,10 +2180,12 @@ def tool_key(tool: dict) -> str:
 
 
 def tool_proof(tool: dict, page: Page, pages: dict[str, Page]) -> str:
-    """The word with its mark, and for a tool that was tried here a link to the skill that says how."""
-    proof, skill = tool["toolbox"]["proof"], tried_skill(tool)
-    name = fixed_words("proofs")[proof]["name"]
-    word = f'<a href="{relative(page.address, pages[f"{skill}/SKILL.md"].address)}">{name}</a>' if skill else name
+    """The word with its mark, and for a tool that was tried here a link to the skill or the test that says how."""
+    proof, tried = tool["toolbox"]["proof"], tried_page(tool)
+    word = fixed_words("proofs")[proof]["name"]
+    if tried:  # a skill has a page here, a test stands only on GitHub
+        address = relative(page.address, pages[tried].address) if tried in pages else on_github(tried)
+        word = f'<a href="{address}">{word}</a>'
     return f'<span class="whole"><span class="sure {PROOF_MARKS[proof]}"></span>{word}</span>'
 
 
@@ -2231,7 +2233,7 @@ def toolbox_page(page: Page, body: str, pages: dict[str, Page], versions: dict[s
     lead, text = first_paragraph(text)
     text = text.partition(f"<p><strong>{len(tools)} tools.</strong>")[0]  # from here on it is the tables of the Markdown
     empty = [about["name"] for job, about in fixed_words("toolbox_jobs").items() if not toolbox()[job]]
-    tried = sum(bool(tried_skill(tool)) for tool in tools)
+    tried = sum(bool(tried_page(tool)) for tool in tools)
 
     def chosen(words: str, of: Callable[[dict], str]) -> str:
         """The choices of one filter: only the words that a tool has."""

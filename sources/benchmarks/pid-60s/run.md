@@ -57,10 +57,18 @@ first run on 2026-12-25.
   The curve of the first tuning step, where P is too high, swings nearly as far and as fast in both (94 to 143 rpm, against 93 to 146), but
   not in step: the film computes in steps of 1 ms, which is coarse for it.
 - **That smoothing makes the film's point.** Without it this motor does not overshoot at all with the same gains, and D has nothing to damp.
-- **explainroo's check passed with nothing to say; video-director's found more.** Its small spike at 30.67 s is real: the number under the wheel
-  jumps from 81 to 0 to 85 within a tenth of a second. Its five "frozen" stretches, the longest 2.7 s, are short holds that explainroo counts
-  only from 3 s on. With the film's plan (`--beats timeline.json`) it also fails one text, "PID controller", for a contrast of 6.6:1 where it
-  wants 7:1.
-- **Neither check sees a wrong word on the picture.** "overshoot 143" names the highest speed; the overshoot is 23 RPM. Only somebody who
-  reads the stills finds that.
+  What a filter on the speed does to a loop stands on [the page on PID](../../../wiki/concepts/pid-control.md#common-mistakes).
+- **explainroo's check passed with nothing to say; video-director's found more.** Its small spike at 30.67 s is real: the run begins
+  again, and the number under the wheel jumps from 81 to 0 to 85 within a tenth of a second. The same jump at 38.33 s, from 119 to 0 to 76, it
+  missed. Of its five "frozen" stretches only the first is one: for 2.3 s the wheel stands and waits for the voice. In the other four a curve is
+  being drawn, and only then the picture stands, for 0.6 s: a thin line on a dark ground is too little movement for this check. With the film's
+  plan (`--beats timeline.json`) it also fails one text, "PID controller", for a contrast of 6.6:1 where it wants 7:1.
+- **Neither check sees what is wrong in the picture itself.** Somebody who looks at the stills finds it:
+  - "overshoot 143" names the highest speed; the overshoot is 23 RPM.
+  - The big letter I is a plain bar in the font Inter: its heading looks like a stripe beside "removes the error left over". Take a font whose I
+    has feet.
+  - The tuning scene does not say how far to back off. Its P falls from 3 to 0.12 V per RPM, 25 times less. This motor begins to swing without
+    end at about 2.5, and with half of that, as our page on PID advises, it would rest at 115 RPM and not at 81 (computed).
+  - explainroo mixes six pictures into one for motion blur. When a number changes among the six, both numbers stand on top of each other in that
+    picture. `"motionBlur": false` in `video.json` leaves the blur out, says its documentation; it was not tried.
 - **Scenes changed after the stills were approved,** by the agent's own review. Compare the model's code and the changed scenes again at the end.

@@ -909,7 +909,7 @@ sources:
     relation: installed
     status: trial
     license: MIT
-    toolbox: {job: [pictures], does: "Turns a script by the agent into a narrated explainer film with drawings; voice, timing and pictures are made on your computer", works_with: [Claude Code, Codex], price: free-paid-parts, proof: claimed}
+    toolbox: {job: [pictures], does: "Turns a script by the agent into a narrated explainer film with drawings; voice, timing and pictures are made on your computer", works_with: [Claude Code, Codex], price: free-paid-parts, proof: checked}
     pinned: {version: 0.6.2, commit: "5dbd3af"}
     package: {npm: explainroo}
     baseline: {as_of: 2026-12-25, commit: "5dbd3af", commit_date: 2026-11-26, release: 0.6.2, stars: 1735, archived: false}
@@ -920,7 +920,7 @@ sources:
     notes: Core video tool for narrated explainers and tutorials. Node 20.11+, ffmpeg, Chrome. The first film was made on Windows without a key. Since 0.6.2 the voice runtime is fetched on first use into its cache folder, which EXPLAINROO_CACHE moves. Adds an explainroo.com corner mark unless "watermark" is false.
     history:
       - {date: 2026-11-12, event: planned, note: core; video track V1 pilot}
-      - {date: 2026-12-25, event: tried, note: "benchmark pid-60s on 0.6.2: 13.2 minutes, 60.0 s, its own check found nothing; score open"}
+      - {date: 2026-12-25, event: tried, note: "benchmark pid-60s on 0.6.2: 13.2 minutes, 60.0 s, its own check found nothing"}
       - {date: 2026-12-25, event: rebaselined, note: upstream state recorded as the new baseline}
 
   - id: video-director
@@ -930,7 +930,7 @@ sources:
     relation: installed
     status: trial
     license: MIT
-    toolbox: {job: [pictures], does: Teaches an agent to plan a short film in numbers and write it as code; two scripts check the plan and the finished film, works_with: [Claude Code], price: free, proof: claimed}
+    toolbox: {job: [pictures], does: Teaches an agent to plan a short film in numbers and write it as code; two scripts check the plan and the finished film, works_with: [Claude Code], price: free, proof: checked}
     pinned: {version: , commit: "4ea7a14"}
     baseline: {as_of: 2026-12-25, commit: "4ea7a14", commit_date: 2026-12-01, release: , stars: 626, archived: false}
     used_in: []
@@ -940,7 +940,7 @@ sources:
     notes: Core directing method and QA scripts (check_timeline.py, qa_video.py), for any renderer. From 02d1912 to 4ea7a14 only its README changed.
     history:
       - {date: 2026-11-12, event: planned, note: core; video track V1 pilot}
-      - {date: 2026-12-25, event: tried, note: "benchmark pid-60s at 4ea7a14: 0 FAIL and 6 WARN, one of them a real small jump; 1 FAIL more with the plan; score open"}
+      - {date: 2026-12-25, event: tried, note: "benchmark pid-60s at 4ea7a14: 0 FAIL and 6 WARN, two of them real, a small jump and a hold; 1 FAIL more with the plan"}
       - {date: 2026-12-25, event: rebaselined, note: upstream state recorded as the new baseline}
 
   - id: huashu-motion

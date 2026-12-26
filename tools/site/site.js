@@ -1,5 +1,5 @@
 // Every page works without this script. It adds the panel under the bar, the search window, the sources on hover, the mark in the contents, the copy buttons
-// the bars behind prices and the 3D stage, for which it loads arm.js. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
+// the bars behind prices, the box for feedback and the 3D stage, for which it loads arm.js. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
 // filters have listing.js, with robots.js or components.js, and the lists of text pages names.js. A concept with a calculator has calculator.js.
 const root = document.body.dataset.root;
 
@@ -516,6 +516,49 @@ function count() {
   navigator.sendBeacon(`https://robotics-wiki.goatcounter.com/count?${new URLSearchParams({ p: address, t: document.title.replace(" | Robotics Wiki", ""), r: from, s: size })}`);
 }
 
+// ---- a word to whoever keeps the wiki: the button in the foot opens a box. The server at jewelnath.dev keeps the words with the address and title of the page,
+// and nobody's name. Without this script the button leads to GitHub, and so does the box when that server does not answer ----
+
+function tell() {
+  const link = document.querySelector(".tell a");
+  const box = make("dialog", { className: "note", ariaLabel: "Tell us about this page" });
+  box.innerHTML = `<form><label>What is wrong on this page, or not clear?<textarea rows="4" maxlength="1000" required></textarea></label>
+<input name="more" tabindex="-1" autocomplete="off" aria-hidden="true"><p role="status"></p><div><button class="do">Send</button><button type="button">Close</button></div></form>`;
+  const [form, field, trap, said, go, leave] = ["form", "textarea", "input", "p", "button", "[type=button]"].map((one) => box.querySelector(one));
+  document.body.append(box);
+  const send = () =>
+    fetch("https://jewelnath.dev/api/feedback", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ page: location.pathname + location.hash, title: document.title.replace(" | Robotics Wiki", ""), words: field.value, more: trap.value, screen: `${innerWidth}x${innerHeight}` }),
+    }).then((answer) => answer.ok, () => false);
+
+  link.setAttribute("role", "button");
+  link.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return; // to GitHub, in a new tab
+    event.preventDefault();
+    box.classList.remove("sent");
+    said.textContent = "";
+    box.showModal();
+    field.focus();
+  });
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!field.value.trim()) return;
+    go.disabled = true;
+    const arrived = await send();
+    go.disabled = false;
+    if (!arrived) return said.replaceChildren("It did not get through. Try again in a moment, or ", make("a", { href: link.href, textContent: "write it on GitHub" }), ".");
+    field.value = "";
+    said.textContent = "It has arrived. Thank you!";
+    box.classList.add("sent");
+    leave.focus();
+  });
+  leave.addEventListener("click", () => box.close());
+  box.addEventListener("click", (event) => event.target === box && box.close());
+  box.addEventListener("keydown", (event) => event.stopPropagation()); // "/" is a letter here, and Escape closes only the box
+}
+
 movedHeadings();
 sections();
 stage();
@@ -527,5 +570,6 @@ ticks();
 copyButtons();
 sideways();
 growBars();
+tell();
 for (const table of document.querySelectorAll(".wide table")) if (table.rows.length > 6) sortable(table); // the lists
 count();

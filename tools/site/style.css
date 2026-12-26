@@ -439,8 +439,8 @@ pre code { padding: 0; background: none; }
 .by { margin-top: 8px; font-size: .92rem; line-height: 1.4; }
 .by span { -webkit-line-clamp: 2; }
 .by a { position: relative; color: var(--press); font-weight: 560; }
-:is(.compare, .find)::backdrop { background: rgb(20 32 49 / .45); }
-html:has(:is(.compare, .find)[open]) { overflow: hidden; scrollbar-gutter: stable; }
+:is(.compare, .find, .note)::backdrop { background: rgb(20 32 49 / .45); }
+html:has(:is(.compare, .find, .note)[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .text > details { max-width: none; }
 .text > details + details { margin-top: 10px; }
@@ -462,6 +462,18 @@ footer nav, footer p { display: flex; flex-wrap: wrap; align-items: center; gap:
 footer nav a { color: var(--ink); font-weight: 540; }
 footer nav a:hover { color: var(--press); }
 footer .licence { flex-wrap: nowrap; gap: 9px; }
+footer .tell { flex-basis: 100%; margin-bottom: 8px; color: var(--ink); font-size: 1.05rem; }
+.note { width: min(520px, calc(100vw - 32px)); margin: auto; padding: 24px 26px 26px; border: 0; border-radius: var(--round); background: var(--page); color: var(--ink); }
+.note label { font-weight: 600; }
+.note textarea { display: block; width: 100%; margin-top: 10px; padding: 11px 14px; border: 1px solid var(--muted); border-radius: 8px; background: var(--page); color: inherit; font: inherit; font-weight: 400; resize: vertical; }
+.note input { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; clip-path: inset(50%); }
+.note p { margin-top: 12px; }
+.note p:empty { display: none; }
+.note a { color: var(--press); }
+.note div { display: flex; align-items: center; gap: 22px; margin-top: 16px; }
+.note [type="button"] { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.note.sent :is(label, .do) { display: none; }
+.note.sent p { margin: 0; font-weight: 600; }
 footer svg { flex: none; }
 
 /* ---- motion ---- */
@@ -495,7 +507,7 @@ footer svg { flex: none; }
   .sure.researched { background: linear-gradient(90deg, CanvasText 50%, transparent 0); }
   .usd { background-image: none; }
   .contents a:not([aria-current]) { border-color: Canvas; }
-  .panel, .find, .source, .compare, .tray { border: 1px solid CanvasText; }
+  .panel, .find, .note, .source, .compare, .tray { border: 1px solid CanvasText; }
 }
 
 /* ---- print ---- */

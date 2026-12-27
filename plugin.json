@@ -26,7 +26,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Robotics Wiki",
-        "shortDescription": "Build robots with tested skills and a researched wiki",
+        "shortDescription": "Build robots with skills and a researched wiki",
         "longDescription": "Skills for building robots with an AI agent (CAD, circuit boards, firmware, ROS 2, simulation, robot learning), and the wiki behind them: researched pages about open robots, components, software and every way to build with AI.",
         "developerName": "Jewel Nath",
         "category": "Developer Tools",

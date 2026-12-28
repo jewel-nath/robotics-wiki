@@ -130,3 +130,20 @@ Rules for off-board inference:
   to an untrusted network.
 - Weights carry their own terms: GR00T N1.7 under the NVIDIA Open Model License, openpi's base models under the
   Gemma terms ([GR00T](../../../wiki/robot-learning/models/gr00t.md), [pi0](../../../wiki/robot-learning/models/pi0.md)).
+
+## A network on an ESP32
+
+Small networks need no Linux. Read on 2026-12-28, nothing run:
+
+| Network: 13 inputs, two layers of 64, 4 outputs | One pass |
+|---|---|
+| ESP32, Espressif's vector library | 279 µs |
+| ESP32, the code of RLtools | 333 µs |
+| ESP32, written plainly | 4,282 µs |
+| ESP32-C3, which has no floating-point unit, at best | 6,645 µs |
+
+From [RLtools, table 1](https://arxiv.org/abs/2306.03530). So the library decides as much as the chip.
+
+- **Two were flown on an ESP32-S3 drone,** the [StampFly](../../../wiki/robots/stampfly.md): RAPTOR with 2,084 numbers, its speed and place from motion capture ([paper](https://arxiv.org/abs/2509.11481), [firmware](https://github.com/rl-tools/m5stampfly), no
+  licence file), and a hobby project with 7,684 numbers on the drone's own sensors ([code](https://github.com/stanimeros/stampfly-neural-pilot), MIT; by its README, no film).
+- **Habits of both to copy:** one known input with its known output is tested at every start; the old controller takes over at too much tilt, a wrong height, a silent sensor, or an output that sticks at its limit.

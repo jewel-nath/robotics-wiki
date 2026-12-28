@@ -29,6 +29,8 @@ You want to teach a robot by showing, and must decide what you hold in your hand
 - **Do you have the robot, and is it free?** A leader arm, a headset and a phone need it beside you. A gripper in the hand and an exoskeleton do not, but then some recordings are out of the robot's reach.
 - **What does your robot have at its end?** Two fingers: all ways work. Five fingers: a headset or a glove.
 - **How many people will record?** New users did best with a leader arm in the one test that compared: 92 % against 72 % with a VR controller ([where](../papers/data-collection.md#where-they-agree-and-where-not)).
+- **Phone against headset:** 12 people in a simulation, each with two of the four devices, needed 30 s with a phone, 26 s with a VR headset, 31 s with a 3D mouse and 46 s with a keyboard for a task. They had to start again in 29 % of the tries with the phone and 42 % with the headset, and
+  hit a wanted pose best with the phone [9]. **A short training lesson helped with every device:** less time and fewer restarts. No leader arm was in that test.
 - **Does the task need force?** Cheap ways do not let you feel it. Two papers add it to a leader arm: [FACTR](../papers/data-collection.md#factr) and
   [force from motor current](../papers/data-collection.md#force-feedback-from-motor-current).
 - **What will be trained?** [ACT](../robot-learning/policies/act.md) and most models of LeRobot want joint angles and camera pictures of the robot itself. A leader arm gives both without extra work.
@@ -50,6 +52,22 @@ Costs are for parts or for the device alone, without the robot, its cameras and 
 | Worn arms with gloves (HOMIE) | about $500 for all, by the paper (2025) [4] | Steers a humanoid's arms and hands while pedals move the legs | work without the robot | a humanoid with fingers |
 | Gloves with motion capture (DexCap) | under $4,000, by the paper (2024) [5] | Fingers without a robot, about three times as fast as steering it | feel force; run longer than about 40 minutes on its battery | a robot hand with many fingers |
 | Worn hand made for one robot hand (DexUMI) | not stated | Your fingers can only do what the robot's can; about 3.2 times the speed of steering, by its authors [6] | fit another robot hand: each needs its own | one robot hand, much data |
+
+## A leader arm that is easy to hold
+
+The hand gets tired before the robot does. What was measured:
+
+| What | Result | Source |
+|---|---|---|
+| Springs and pulleys that carry the leader, against motors that do it by computation | 1.38 against 0.97 parts put into their holes a minute, six people. The motors felt jerky, which better tuning may cure, say its authors; and a fault in them can move the arm in your hand | [ALOHA 2](../robots/aloha.md) [10] |
+| A light trigger or gripper on the leader | from 14.7 N down to 0.84 N to open it, by a rail with little friction and another motor | ALOHA 2 [10] |
+| No spring at all on a small copy arm | about 1.9 N in the hand all the time, and the elbow drops when you let go | [GELLO](../papers/data-collection.md#gello) [2] |
+| Force passed back from the current of the working arm's servos | 91 % of obstacles felt, but also something in 8 of 40 tries without one; its author suspects the arm's own weight | [paper](../papers/data-collection.md#force-feedback-from-motor-current) |
+
+**So: a spring or friction, no motor power in the leader, and a trigger that one finger moves without thinking.** The [SO-101](../robots/so-101.md) does it with gears: three of its leader's servos have a high ratio and stay where they are left, three a low
+one. A leader without power in its motors cannot move by itself.
+
+**An arm with five joints and a phone or a headset:** your hand turns in ways that the arm [cannot follow](../concepts/forward-and-inverse-kinematics.md#what-five-joints-cannot-do), and the program has to drop part of the turn. A leader with the same joints has no such trouble.
 
 ## How much to record
 
@@ -78,3 +96,5 @@ Costs are for parts or for the device alone, without the robot, its cameras and 
 6. [DexUMI (arXiv 2505.21864)](https://arxiv.org/abs/2505.21864), accessed 2026-12-25
 7. [Kalanos repository: README, and its releases on PyPI](https://github.com/KalanosAI/kalanos), accessed 2026-12-25
 8. [AgiBot World repository: README with its licence, CC BY-NC-SA 4.0](https://github.com/OpenDriveLab/AgiBot-World), accessed 2026-12-25
+9. [Agarwal and others: COBALT, tables II and III (arXiv 2605.19138)](https://arxiv.org/abs/2605.19138), accessed 2026-12-27
+10. [ALOHA 2 (arXiv 2405.02292), figure 4 and the test of gravity compensation](https://arxiv.org/abs/2405.02292), accessed 2026-12-27

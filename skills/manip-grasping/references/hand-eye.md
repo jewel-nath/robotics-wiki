@@ -28,6 +28,25 @@ The solver never needs to know where the target is; it cancels out. It needs pai
   parent: if the URDF already joins `tool0` to `camera_link`, the calibration's transform clashes
   with it. The driver keeps publishing `camera_link` -> `camera_color_optical_frame`.
 
+## A small arm needs its own zeros first
+
+On a low-cost arm the joint zeros are worse than the camera. LeRobot puts zero in the middle of a joint's range, which is wrong where the range does not lie evenly round the model's zero. On one SO-101 the elbow's true zero lay **7.3°** beside it, about 4 cm at the hand when the arm
+is stretched, and calibrating again would have given the same
+([so101-calib](https://github.com/hujunhan/so101-calib), read 2026-12-27, not run by us). What that project measured:
+
+| Step | Error before → after |
+|---|---|
+| Fit camera pose and **one offset for the elbow** together, from about 35 views in two runs | 19.4 → 4.7 px on a run that was left out; board centre 8.5 → 1.5 mm |
+| Fit offsets for shoulder and wrist too | no better: they only trade against each other. Keep the smallest model that predicts a run it has not seen |
+| Touch points by hand on a limp arm instead of a camera | stopped: 3.5 mm left over, the hand bends the arm and the pointer slides |
+| Shift the goals against [sag and friction](../../../wiki/concepts/why-a-servo-arm-sags.md) before sampling, at P = 32 | largest joint error of the arm at rest 0.93 → 0.15 to 0.23° |
+| All together, near the calibrated place | 1 to 2 mm for each part of the chain; 5 to 9 mm in poses far from it |
+
+- **Read the measured joint angles, not the goals,** and take each view when the arm stands still.
+- **Five joints are enough:** base turn, wrist bend and wrist roll give turns about different axes. Use all three, widely. Views only around one pose fit well and predict badly.
+- **A tablet can be the board:** a ChArUco pattern shown pixel for pixel is flat and exactly sized. Dim it to about half and avoid slanted views, since the glass mirrors.
+- **Calibrate where you will grasp.** Then the errors of zeros, lens and mount cancel in part.
+
 ## Option A: easy_handeye2 (LGPL-3.0, Python, rqt GUI)
 
 ```bash

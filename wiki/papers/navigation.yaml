@@ -126,3 +126,45 @@
   license: {code: MIT}
   pages: [robots/crazyflie]
   checked: 2026-12-25
+
+- id: mavp
+  name: MAVP
+  title: "MAVP: Map-Aware Visuomotor Policies for Mobile Manipulation"
+  by: Jinhe Tang and others, University of Sydney
+  year: 2026
+  idea: "Let a policy for wheels and arm say where on the map the base should stand, not how fast it should drive, and let a small controller bring it there"
+  when: a learned policy drives the base too, and the hand misses because small errors of the wheels add up
+  care: "Two tasks, 50 tries each: speed 38 and 44 %, place on the map 84 and 76 %. Places counted from the start of each run: 16 %. One robot, a map from cameras"
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2609.26378", site: "https://123qwedsa123.github.io/mavp/"}
+  license: {}
+  pages: [robot-learning/frameworks/lerobot, software/navigation/nav2]
+  checked: 2026-12-28
+
+- id: vlalign
+  name: VLAlign
+  title: "VLAlign: Bridging Navigation and Manipulation through a Learned Alignment Model"
+  by: Xinyu He and others, Shanghai Jiao Tong University
+  year: 2026
+  idea: "Learn from the recordings you already have where the robot and its arm stand just before a grasp, and bring them there before the policy starts"
+  when: the robot arrives, and a policy that worked at the desk misses because it stands a little wrong
+  care: "Real robot, seen room: 70 % against 37 % when a person parks it by eye; unseen rooms 40 %. Base alone, without the arm: 30 %. A wheeled humanoid"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2612.20474"}
+  license: {}
+  pages: [software/navigation/nav2]
+  checked: 2026-12-28
+
+- id: taskslam-bench
+  name: TaskSLAM-Bench
+  title: "Task-driven SLAM Benchmarking for Robot Navigation"
+  by: Yanwei Du and others, Georgia Tech
+  year: 2024
+  idea: "Judge a map by how exactly the robot comes back to the same places, seen by cheap cameras from above, not by the error of a replayed path"
+  when: you want to know which SLAM brings your robot back to its goal, without a motion-capture hall
+  care: One TurtleBot 2 in an office, five rounds. SLAM Toolbox and a stereo method reached every goal. The figure is in robot diameters, not in millimetres
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2409.16573"}
+  license: {}
+  pages: [software/perception/slam-toolbox, software/navigation/nav2]
+  checked: 2026-12-28

@@ -13,7 +13,7 @@ year: 2014
 license: {hardware: , software: GPL-3.0-only, docs: }
 links: {repo: "https://github.com/bitcraze/crazyflie-firmware", docs: "https://www.bitcraze.io/documentation/repository/crazyflie-firmware/master/", cad: , paper: "https://doi.org/10.1109/ICRA.2017.7989376", site: "https://www.bitcraze.io/products/crazyflie-2-1-plus/", shop: "https://www.robotshop.com/products/bitcraze-crazyflie-21"}
 specs: {dof: 4, payload_kg: 0.015, reach_mm: , mass_kg: 0.029, size_mm: "92 x 92 x 29", speed_mps: , runtime_h: 0.12}
-stack: {actuators: "four motors with 47-17 propellers (2.1+); four 08028-10000KV brushless motors (2.1 Brushless)", mcu: "STM32F405 (application) and nRF51822 (radio and power)", compute: , sensors: [imu, "BMI088 accelerometer and gyroscope", "BMP388 pressure sensor"], ros2: community}
+stack: {actuators: [bitcraze-7mm-dc-motor, "with 47-17 propellers (2.1+)", bitcraze-08028-10000kv, "(2.1 Brushless)"], mcu: "STM32F405 (application) and nRF51822 (radio and power)", compute: , sensors: [imu, "BMI088 accelerometer and gyroscope", "BMP388 pressure sensor"], ros2: community}
 models:
   - {format: [mjcf], shows: Crazyflie 2, url: "https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2", license: MIT}
   - {format: [urdf], shows: drone, url: "https://github.com/IMRCLab/crazyswarm2/tree/main/crazyflie_description/urdf", license: MIT}
@@ -66,13 +66,15 @@ motion capture [8]. MuJoCo Menagerie has an MJCF model with a 27 g mass, derived
 | Crazyflie 2.0 | Released December 2014 | | | | 10 |
 | Crazyflie 2.1 | Discontinued, replaced by the 2.1+ | 29 g | 15 g | 7 min | 3 |
 | Crazyflie 2.1+ | Current; new battery and propellers, up to 15% better flight performance (maker's claim) | 29 g | 15 g | 7 min | 1 |
-| Crazyflie 2.1 Brushless | Current; 100 mm frame, 08028 brushless motors of up to 30 g thrust each | 34 g with legs | 40 g | 10 min | 2 |
+| Crazyflie 2.1 Brushless | Current; 100 mm frame, 08028 brushless motors of up to 30 g thrust each | 34 g with legs, 37 g with guards [11] | 40 g | 10 min | 2 |
 
 ## What it is used for
 
 - **Swarms:** Crazyswarm flew 49 Crazyflies at once; Crazyswarm2 carries this work to ROS 2 [7][8].
 - **Control and learning research:** the firmware-in-the-loop simulator and the MuJoCo model let
   controllers and policies be tested before flight [7][9].
+- **A testing ground for sensors:** what drones of 27 to 44 g have done with a matrix distance sensor, a camera or a gas sensor is in [the guide on parts](../guides/choose-parts-for-a-small-indoor-drone.md#start-from-what-it-should-do).
+- **Holding a place** with the Flow deck: about 10 cm to each side in a hover, measured from outside by a user of the Brushless [12].
 - **Indoor flight labs:** at 29 g it flies indoors, tracked by motion capture, Lighthouse or LPS [1][8].
 
 ## Cost and BOM
@@ -92,6 +94,7 @@ store refused automated reads, so its price was not checked.
 
 ## Strengths and limits
 
+- **Legs and guards of the Brushless snap off in a hard hit,** so that the arms of the board do not break [11]. Copy that idea.
 - **Strengths:** open firmware with a firmware-in-the-loop simulator [5][7]; a maintained ROS 2 swarm
   stack [7]; a Menagerie model [9]; a retail price under $300 [4].
 - **Limits:** 15 g payload and about 7 min flight on the 2.1+ [1]; editable hardware files are not
@@ -99,6 +102,7 @@ store refused automated reads, so its price was not checked.
 
 ## Related robots
 
+- [ESP-Drone](esp-drone.md): its flight code on an ESP32. [StampFly](stampfly.md): flow and place hold for a fifth of the price.
 - [LiteWing](litewing.md): a much cheaper ESP32 drone that the Crazyflie's Python tools can steer.
 - [Flix](flix.md): to build one of this size from loose parts, with code written to be read.
 - [Holybro X500 V2](holybro-x500-v2.md): a large kit with PX4 that carries a computer.
@@ -123,3 +127,5 @@ store refused automated reads, so its price was not checked.
 8. [Crazyswarm (version 1) documentation, citing Preiss et al., ICRA 2017](https://crazyswarm.readthedocs.io/en/latest/), accessed 2026-11-18
 9. [MuJoCo Menagerie: bitcraze_crazyflie_2](https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2), accessed 2026-11-18
 10. [Wikipedia: Crazyflie 2.0](https://en.wikipedia.org/wiki/Crazyflie_2.0), accessed 2026-11-18
+11. [Bitcraze: propeller guards for the 2.1 Brushless](https://www.bitcraze.io/2024/05/the-crazyflie-2-1-brushless-is-getting-optional-propeller-guards/), accessed 2026-12-28
+12. [Bitcraze discussion 2118: hover with the Flow deck v2 against motion capture](https://github.com/orgs/bitcraze/discussions/2118), accessed 2026-12-28

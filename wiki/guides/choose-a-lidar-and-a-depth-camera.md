@@ -8,7 +8,7 @@ question: Which lidar and which depth camera should my robot have?
 options: [slamtec-rplidar, ldrobot-ld19, livox-mid-360, realsense-d400, orbbec-gemini-330, stereolabs-zed, luxonis-oak-d]
 recommendation: "A 2D lidar to map and find the way (RPLIDAR C1 at $80, an S2 for large or sunny places) and one depth camera at the front for everything outside its plane (Orbbec Gemini 335 at $264 or RealSense D435i at $399); a RealSense D405 or a plain wide camera on the wrist; a Livox Mid-360 only when the robot must see table tops and shelves all round."
 evidence: researched
-last_verified: 2026-12-23
+last_verified: 2026-12-28
 ---
 
 # Choose a lidar and a depth camera
@@ -76,6 +76,28 @@ width of the view and the error of the depth at your distance. Prices on
 - **Write down each place to the millimetre** in the robot's model. A camera that is 1° off puts an object at 1 m 17 mm beside itself
   (computed).
 
+## A lidar beside an arm
+
+An arm hides part of the view, and it can hit the lidar. So look where others put it (heights of the lidar's origin over the floor, from their URDF files):
+
+| Robot | Lidar | What it gives up |
+|---|---|---|
+| [TurtleBot3 with an arm](../robots/turtlebot3.md) | 132 mm, before the arm's foot | the wedge behind it |
+| [Innate MARS](../robots/innate-mars.md) | 172 mm, behind the arm, which stands low | nothing is filtered |
+| [LoCoBot](../robots/locobot.md) | about 0.5 m, on a tower over the arm's shoulder | low things |
+| [LanderPi](../robots/hiwonder-jetrover.md) | 93 mm, in front, under the arm | the view to the back |
+| [AlohaMini EDU](../robots/alohamini.md) | in front | half the circle; it does not reverse by itself |
+| [ROSMASTER M3 Pro](../robots/yahboom-rosmaster-m3-pro.md) | two at opposite corners | a second lidar and its joining |
+| [Stretch 3](../robots/hello-robot-stretch.md) | 166 mm, near the middle | 32° for its mast |
+
+- **Keep it out of the arm's swing first,** then out of its shadow. A post hides little when it stands far away: one of 30 mm at 150 mm hides 11° (computed), at 50 mm 35°.
+- **Losing the back is bearable.** The robot drives forward, and maps well with 200° and more. A narrow window is not: Nav2's maintainer writes that some hiding is fine, "just don't give it a little tiny window" [5].
+- **Low sees more:** the feet of chairs stand below 100 mm. A lidar at 170 mm sees only the four legs, and Hello Robot's staff say that this cannot be solved with it alone [6].
+- **Mask the robot's own parts** with [laser_filters](../../skills/perception-lidar/references/filters.md): a fixed sector for a post, a box in the frame of a link for the arm. **Fold the arm before you drive:** that is simpler than any filter.
+- **We found no package that cuts a moving arm out of a flat scan** and is released for ROS 2 Jazzy.
+
+**Is depth worth it?** For driving yes: it sees table edges, bags and open drawers. For a learned grasp not yet: over five tasks of 20 tries each on a real arm, plain colour had 43 % success, colour with depth 41 %, two colour pictures side by side 59 % [7].
+
 ## Traps
 
 - **Many robots mount a depth camera and never give it to the obstacle map.** Add it to [Nav2's](../software/navigation/nav2.md) cost map, and test with
@@ -102,3 +124,6 @@ width of the view and the error of the depth at your distance. Prices on
 2. [RealSense: stereo depth cameras](https://www.realsenseai.com/stereo-depth-cameras/), accessed 2026-12-23
 3. [Orbbec: Gemini 335 and 335L compared](https://www.orbbec.com/products/stereo-vision-camera/gemini-335/), accessed 2026-12-23
 4. [Livox: Mid-360 specifications](https://www.livoxtech.com/mid-360/specs), accessed 2026-12-23
+5. [Open Robotics Discourse: where to put a lidar, with Nav2's maintainer (January 2026)](https://discourse.openrobotics.org/t/51703), accessed 2026-12-28
+6. [Hello Robot forum: obstacles that the lidar does not see](https://forum.hello-robot.com/t/834), accessed 2026-12-28
+7. [StereoPolicy, table 1 of version 3](https://arxiv.org/abs/2605.09989), accessed 2026-12-28

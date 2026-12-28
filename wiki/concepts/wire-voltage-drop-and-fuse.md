@@ -89,6 +89,7 @@ At 12 V the length decides. 5 A over 3 m needs 14 AWG too, though 18 AWG would b
   electronics.
 - **Warm air weakens fuses too.** A fuse in a hot box blows earlier than printed.
 - **Silicone wire** bears more heat than PVC. The calculator gives no credit for it, because the plug and the wire beside it do not bear more.
+- **Count the copper on the circuit board too.** A track 0.3 mm wide has 1.6 mΩ for each millimetre on an outer layer of 35 µm, and 3.8 on an inner one of 15 µm (computed with the ρ above). 40 mm of it, there and back, can lose more than the battery's plug.
 - **Check it:** after ten minutes at full load the wire may be warm in your hand, never hot. Feel the plugs too; a bad crimp is worse than a thin wire.
 
 **What the sum leaves out:** the surge when a motor starts or capacitors fill, how much a short circuit of your pack gives, the plugs and crimps, a wire wound up on a reel, copper-clad aluminium sold as copper, moving cables that break

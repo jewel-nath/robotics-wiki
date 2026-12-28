@@ -12,7 +12,7 @@ maker: Yahboom
 year:
 license: {hardware: , software: , docs: }
 links: {repo: "https://github.com/YahboomTechnology/ROSMASTER-M3PRO", docs: "https://www.yahboom.net/study/ROSMASTER-M3PRO", cad: , paper: , site: "https://www.yahboom.store/products/rosmaster-m3-pro", shop: "https://www.yahboom.store/products/rosmaster-m3-pro"}
-specs: {arms: 1, dof: 10, payload_kg: , reach_mm: , mass_kg: 3.33, size_mm: "277 x 212 x 572", speed_mps: , runtime_h: 6.4}
+specs: {arms: 1, dof: 10, payload_kg: 0.41, reach_mm: 300, mass_kg: 3.33, size_mm: "277 x 212 x 572", speed_mps: , runtime_h: 6.4}
 stack: {actuators: [dc-gear-motor, "4 x 520 gear motors with encoders; bus servos in the arm"], mcu: "Yahboom's control board", compute: [raspberry-pi-5-8gb, nvidia-jetson-orin-nano-super-kit, "Raspberry Pi 5, Jetson Orin Nano Super or Orin NX"], sensors: [2d-lidar, "two time-of-flight lidars, front left and rear right", "Orbbec Dabai DCW2 depth camera on the arm"], ros2: official}
 models: []
 cost: {type: kit, usd: 1444, as_of: 2026-12-25, source: "https://www.yahboom.store/products/rosmaster-m3-pro"}
@@ -20,7 +20,7 @@ build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-11, stars: 1, active: true}
 use_cases: [education, manipulation, navigation, research]
 evidence: vendor-claim
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # Yahboom ROSMASTER M3 Pro
@@ -39,7 +39,9 @@ licence for the code, as with the maker's other robots.
 | Battery | 12.6 V, 9600 mAh; 6.4 hours, "varies" (maker's claim) | [1] |
 | Lidar | Two, front left and rear right, put together to one scan all round | [1][2] |
 | ROS 2 | Humble; in a container on the Raspberry Pi | [1] |
-| Load and reach of the arm | Not found | |
+| Load and reach of the arm | At most 410 g; takes things within 300 mm of the arm's axis. At which reach it holds the 410 g is not said (maker's claims) | [4] |
+| Highest point of the gripper | 552 mm over `base_link` with the arm straight up, so a table of 740 mm is out of reach or nearly so (the height of `base_link` is not given) | [5] |
+| At power-up | The arm is limp on purpose until a program holds it | [5] |
 
 A robot of this size with a Jetson does not run 6.4 hours of real work on about 120 Wh (computed from 12.6 V and 9.6 Ah): that would be 19 W on average.
 Take it for standing still.
@@ -72,7 +74,7 @@ Learn from it, write your own code for anything you pass on.
 ## Strengths and limits
 
 - **Strengths:** base, arm, two lidars and depth camera that already fit together [1]; a long, ordered course [2].
-- **Limits:** no licence [3]; the load of the arm is not told; the arm cannot lift much, as with all arms on hobby servos.
+- **Limits:** no licence [3]; works on the floor and on low boxes, not on a table [5]; no LeRobot in the course [2].
 - **Safety:** the arm swings over a moving base. Keep hands and faces out of its circle, and lift the wheels off the table for the first tests.
 
 ## What to reuse
@@ -90,3 +92,5 @@ Two small lidars at opposite corners in place of one on top: nothing on the robo
 1. [Yahboom: ROSMASTER M3 Pro, shop page with drawing and options](https://www.yahboom.store/products/rosmaster-m3-pro), accessed 2026-12-25
 2. [Yahboom: ROSMASTER M3 Pro course](https://www.yahboom.net/study/ROSMASTER-M3PRO), accessed 2026-12-25
 3. [ROSMASTER-M3PRO repository: README, no licence file, last push](https://github.com/YahboomTechnology/ROSMASTER-M3PRO), accessed 2026-12-25
+4. [Yahboom on Hackster: unboxing ROSMASTER M3 Pro, with parts and arm](https://www.hackster.io/yahboomtechnology/unboxing-and-reviewing-rosmaster-m3-pro-ros2-robot-with-d7e89a), accessed 2026-12-28
+5. [ROSMASTER-M3PRO repository: PDF lessons, arm solution and questions](https://github.com/YahboomTechnology/ROSMASTER-M3PRO), accessed 2026-12-28

@@ -101,6 +101,8 @@ length  1
 - **A robot on a floor only has yaw:** x = y = 0, z = sin(yaw / 2), w = cos(yaw / 2).
 - **q and −q are the same rotation.** Never subtract two quaternions to compare them.
 - **Between two angles there are two ways.** Bring a difference into −180° to 180° before you steer by it.
+- **From a drone's autopilot to ROS:** MAVLink counts north, east, down. World: ROS (x, y, z) = MAVLink (y, x, −z). Body: (x, −y, −z). Heading: 90° − MAVLink's. As turns that is 180° about x, then **90°** about z. The drawing in mavros' document writes 180° for the second one; the text beside it is
+  right [4]. A drone without a compass starts `odom` at its own nose and needs the changes of sign only.
 - **What the calculators leave out:** they turn, they do not move. A place seen from another frame needs the way between the frames too, which tf2 adds.
 
 ## Common mistakes
@@ -115,3 +117,4 @@ length  1
 1. [REP 103: standard units of measure and coordinate conventions](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst), accessed 2026-12-25
 2. [REP 105: coordinate frames for mobile platforms](https://github.com/ros-infrastructure/rep/blob/master/rep-0105.rst), accessed 2026-12-25
 3. [Lynch and Park: Modern Robotics, preprint of 2017, appendix B](https://hades.mech.northwestern.edu/images/7/7f/MR.pdf), accessed 2026-12-25
+4. [mavros: frames](https://github.com/mavlink/mavros/blob/ros2/docs/frames.md), accessed 2026-12-28

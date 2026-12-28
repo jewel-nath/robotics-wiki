@@ -33,8 +33,7 @@ arm:
 ```
 
 Numeric, seeded from the current state, restarts with random seeds until the timeout. Obeys URDF joint limits.
-For a 4- or 5-DOF hobby arm, full-pose goals usually have no solution: use `position_only_ik: true` or plan with
-joint goals.
+For a 4- or 5-DOF hobby arm, full-pose goals usually have no solution: see [five joints](#five-joints).
 
 ## TRAC-IK
 
@@ -100,6 +99,29 @@ colcon build --packages-select my_robot_arm_ikfast_plugin
 - If generation hangs, round the Collada file with `ros2 run moveit_kinematics round_collada_numbers.py in.dae
   out.dae 5` (the tutorial suggests 5 decimals) and re-run the script on the `.dae`.
 - Regenerate (`update_ikfast_plugin.sh` in the generated package) whenever the URDF kinematics change.
+
+## Five joints
+
+An arm that turns on its base, bends three times and rolls its hand (SO-100, SO-101, most hobby arms) can choose the place, the pitch and the
+roll. The yaw of the hand follows from the place. So a full pose asks for six things and the arm has five: a pose typed in by hand or taken
+from a camera almost never has a solution, while one read from the arm itself always does. That is why the marker in RViz seems broken and joint goals work.
+
+What the open SO-100 and SO-101 packages do about it (read in their files on 2026-12-27, not run; [the packages](../../../wiki/robots/so-101.md#ros-2)):
+
+| Way | Setting | What you get | What fails |
+|---|---|---|---|
+| Joint goals | none | always works | you need the angles: work them out with [the formula](../../../wiki/concepts/forward-and-inverse-kinematics.md), which takes place, pitch and roll |
+| KDL, position only | `position_only_ik: true` (SO-ARM 102) | the hand comes to the place | the pitch is whatever the solver finds: no use for a grasp from above unless you check it |
+| KDL, full pose | the default (one SO-101 and one SO-100 package) | works for named and joint goals | nearly every typed or camera pose: `NO_IK_SOLUTION` |
+| pick_ik, position first | `rotation_scale: 0.01`, `position_threshold: 0.002`, `orientation_threshold: 3.15` | the place within 2 mm, the direction as near as it can. Its author found that a larger weight gives up the place and fails | pick_ik is deprecated |
+| pick_ik, approximate | `approximate: true`, `rotation_scale: 0.5` | never fails | it may stop beside the place: compare the result with the goal |
+| IKFast for five joints | generated with `--iktype TranslationDirection5D` | exact, every solution: the place and the direction of the tool's z axis, which is all that five joints can do | the turn about the tool's z axis stays open, so look in the URDF how that axis stands: in this one it lies across the roll axis, so the roll is set too. One solver fits one URDF: that of the SO-100 is wrong for an SO-101 |
+
+**For a pick, ask for five numbers and not for six:** place, tilt and roll. Work out the joints yourself and send MoveIt a joint goal; it still plans round the
+scene. On a model of the SO-101 we tried 40 places that the arm can reach (computed, 2026-12-27, simple numeric solver, 5 starts each): place, tilt and roll were
+solved in 95 % of them, the same pose written as six numbers with the yaw from `atan2(y, x)` in 18 %, and a free direction in none. The yaw fails so often because the
+jaws sit 7 mm beside the arm's plane: the true yaw is 1 to 2.5° off, far more than KDL's tolerance. Straight lines of the hand (Pilz `LIN`, `computeCartesianPath`)
+work only in the arm's own upright plane, up and down for example; sideways the hand has to turn, and the line breaks off.
 
 ## Prove the solver
 

@@ -98,7 +98,7 @@ over WiFi with ZeroMQ at up to 30 Hz and keep only the newest command [6]. If no
 **ROS 2** comes from the community. Aditya Kamath runs [Nav2](../software/navigation/nav2.md) on a LeKiwi base with
 the Pi 5 on board [13][15]. That build adds an LDROBOT LD19 lidar, fuses a BNO055 IMU with wheel odometry
 at 50 Hz, maps with [slam_toolbox](../software/perception/slam-toolbox.md) and drives with Nav2's MPPI controller
-[12][13]. This is the builder's own account. The arm was set aside for it, and the repository supports the
+[12][13]. Since December 2026 it needs ROS 2 Lyrical, changes between mapping and localization while it runs, and sends a person's and Nav2's commands through the same collision monitor [15]. This is the builder's own account. The arm was set aside for it, and the repository supports the
 base without an arm and has no hardwired emergency stop [12][15].
 
 ### Simulation
@@ -199,6 +199,6 @@ connectors; the harder part is setting up a Raspberry Pi over SSH [3][7].
 12. [Kamath: Upgrading the LeKiwi into a LiDAR-equipped explorer (February 2026)](https://foxglove.dev/blog/upgrading-the-lekiwi-into-a-lidar-equipped-explorer), accessed 2026-12-18
 13. [Kamath: Autonomous Navigation with LeKiwi (June 2026)](https://foxglove.dev/blog/autonomous-navigation-with-lekiwi-and-nav2), accessed 2026-12-18
 14. [Kamath: Autonomous Navigation with LeKiwi, Part 2 (July 2026)](https://foxglove.dev/blog/autonomous-navigation-with-lekiwi-part-2), accessed 2026-12-18
-15. [lekiwi_ros2 repository README](https://github.com/adityakamath/lekiwi_ros2), accessed 2026-12-18
+15. [lekiwi_ros2 repository README](https://github.com/adityakamath/lekiwi_ros2), accessed 2026-12-28
 16. [XLeRobot issue tracker (issue #45)](https://github.com/Vector-Wangel/XLeRobot/issues), accessed 2026-12-18
 17. [LeRobot 0.7.2 docs: Bring Your Own Hardware](https://github.com/huggingface/lerobot/blob/main/docs/source/integrate_hardware.mdx), accessed 2026-12-18

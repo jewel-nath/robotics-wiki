@@ -96,7 +96,7 @@ propellers with a silver mark belong on the motors with the same mark [3].
 ## Related robots
 
 - [ModalAI Starling 2](modalai-starling-2.md): small enough for indoors, with cameras and computer in it, and sold ready to fly.
-- [Flix](flix.md) and [LiteWing](litewing.md): palm-sized, to learn how flight control works.
+- [StampFly](stampfly.md), [Flix](flix.md) and [LiteWing](litewing.md): palm-sized, to learn how flight control works. [What decides their parts](../guides/choose-parts-for-a-small-indoor-drone.md).
 - [Crazyflie](crazyflie.md): the small one for swarms.
 
 ## Sources

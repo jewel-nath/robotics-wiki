@@ -39,8 +39,8 @@ $230 to $480 for a pair. All but the Koch and Hiwonder's kit use Feetech servos 
 ## What decides it
 
 - **LeRobot support.** The SO-101 and the Koch are native, and the kits run as an SO-101. The SO-ARM
-  102's plugin is pinned to LeRobot 0.6.1 [5]; the AM-ARM200 and the seven-servo arm live in forks
-  of 0.6.1 and 0.6.2 [10][11]; LeRobot itself is at 0.7.2 [4]. The STS3250 build needs its own motor
+  102's plugin takes LeRobot from 0.6.1 up to 0.7 since its version 0.1.0a4 of 2026-12-18 [20]; the AM-ARM200 and the seven-servo arm live in forks
+  of 0.6.1 and 0.6.2 [10][11]; LeRobot itself is at 0.7.1, of 10 December 2026 [4]. The STS3250 build needs its own motor
   table: the SO follower expects six `sts3215` and refuses to connect if a servo reports another
   model number [4].
 - **Shared data.** Recordings and trained policies belong to one set of joints. The SO-101 shares
@@ -90,9 +90,24 @@ between the two.
 | Hiwonder SO-ARM101 | $419.99 assembled; $269.99 unassembled, without a camera [3] | One 12 V 5 A supply for both arms; follower servos also 30 kg·cm | Its own [HX servos and board](../components/motors/hiwonder-yahboom-bus-servo.md), no rated torque given [3]; one user ran it as an SO-101 in LeRobot but saw the follower drop out within seconds [14] | You already use Hiwonder parts |
 | SO-ARM101, seven servos (Juxi) | Not checked | A wrist yaw of about ±90° for one more STS3215; a small change over LeRobot 0.6.2 [11] | The printed part is not published; the weight goes to the wrist, while a 12 V SO-101's shoulder already uses 88% of its rated torque on the bare arm (computed from [1][13]) | You will design the part yourself |
 | SO-ARM101 on STS3250 (Fyrby Additive) | Six servos alone cost about $268 to $379 at the prices in [7], plus a leader | STEP files and print plates; metal-cased servos in the SO-101's shape [12] | Untouched since August 2025; no URDF, parts list or software [12] | You can write the LeRobot side |
-| [SO-ARM 102](../robots/so-arm-102.md) | $342.40 in parts, $388.40 with filament [7]; $389 kit, unassembled [8] | Stiffer; parallel jaws; published tests; ROS 2; works with an SO-101 leader [5] | Alpha plugin on an old LeRobot; carbon-filled filament and 52.5 h of printing if you build it | Less flex, 300 g loads, ROS 2 |
+| [SO-ARM 102](../robots/so-arm-102.md) | $342.40 in parts, $388.40 with filament [7]; $389 kit, unassembled [8] | Stiffer; parallel jaws; published tests; ROS 2; works with an SO-101 leader [5] | Alpha plugin; carbon-filled filament and 52.5 h of printing if you build it | Less flex, 300 g loads, ROS 2 |
 | [AM-ARM200](../robots/am-arm200.md) | $387.77 in parts [9] | Six joints; longest reach; strongest here | Fork, no shared data, wrong URDF, kits sold only in China | Heavier or awkward objects |
 | [Koch v1.1](../robots/koch-v1-1.md) | About $477 in parts, 2024 prices | Dynamixel servos; native in LeRobot | No published reach or payload; idle since 2024 | You own Dynamixel tools |
+
+## How much work it is to build
+
+For a leader and a follower together. Hours are what somebody wrote, not a test.
+
+| Arm | Printing | Pieces | Screws and nuts | Tools | Putting together |
+|---|---|---|---|---|---|
+| [SO-101](../robots/so-101.md) | 8 to 16 h, says [a guide](https://roboticscenter.ai/hardware/so-101/setup) | 23, counted from its files | **145 screws of 2 kinds,** no nuts (counted in LeRobot's guide [4]) | one screwdriver, two tips | 3.5 h, with the parts printed before [17]; about 4 h, somebody else's estimate [18]; a shop says 3 to 6 h for one arm [19] |
+| [SO-ARM 102](../robots/so-arm-102.md) | 52.5 h, carbon-filled plastic and PLA [7] | more, with bearings and steel rods | 144 screws of 5 kinds, 48 nuts, 68 screws from the servos' boxes, thread lock [7] | two hex keys, a screwdriver | not stated |
+| [AM-ARM200](../robots/am-arm200.md) | about 20 h [9] | not counted | not counted | not counted | "about 60 minutes" for the pair, says its maker [9] |
+| Seeed's and others' assembled kits | none | none | table clamps | none | plug in, set up, calibrate |
+
+- **None of them needs solder;** the AM-ARM200 has heat-set inserts, which need a hot iron. The time goes into two things: screws, and setting the number of twelve servos one by one with the cable moved each time.
+- **Where first builders lose their evening:** the wrong servo in the wrong joint, since the leader's three kinds look alike; a number set twice; 12 V in the leader; a cable that slips out while the arm moves. [Find a fault](find-a-fault.md) has them.
+- **No printer?** Printed parts can be bought with the kits, or ordered for about $95 for both arms ([SO-101](../robots/so-101.md#cost-and-bom)).
 
 ## Add-ons for an SO-101
 
@@ -142,3 +157,7 @@ between the two.
 14. [LeRobot issue 3131: a Hiwonder SO-ARM101 follower disconnecting](https://github.com/huggingface/lerobot/issues/3131), accessed 2026-12-18
 15. [UMI-101 repository: README and docs](https://github.com/walterjansma/umi-101), accessed 2026-12-18
 16. [Panbot technical article](https://ispaik06.github.io/Panbot/), accessed 2026-12-18
+17. [Classmethod: assembling the SO-ARM101 and teleoperation with LeRobot](https://dev.classmethod.jp/en/articles/lerobot-so-arm101-assembly-teleop/), accessed 2026-12-27
+18. [LAplust: SO-101 arm setup](https://note.com/laplust/n/n1ce78dcea58b?hl=en), accessed 2026-12-27
+19. [ThinkRobotics: review of the SO-101](https://thinkrobotics.com/blogs/product-reviews-buying-guides/thinkrobotics-lerobot-so-101-6-axis-robotic-arm-review-ai-ready-open-source-and-built-for-learning), accessed 2026-12-27
+20. [SO-ARM 102 LeRobot plugin: pyproject.toml of 0.1.0a4](https://github.com/roboninecom/SO-ARM-102-Lerobot), accessed 2026-12-27

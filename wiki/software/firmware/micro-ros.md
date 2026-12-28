@@ -124,6 +124,8 @@ DDS the agent joins that domain [5]; nodes on [rmw_zenoh](../ros2/rmw-zenoh.md) 
 - **Reliable publishing blocks** for the agent's acknowledgement, up to 1000 ms by default
   (`RMW_UXRCE_PUBLISH_RELIABLE_TIMEOUT`) [8]. Publish fast sensor data best effort, as the Wi-Fi
   examples do [10], keep motor loops in another task, and subscribe best effort on the computer.
+- **Wi-Fi is uneven.** One builder got 6 of 20 reliable messages a second with the defaults, and 16 to 19 without the
+  wait: [the measurements](../../../skills/fw-rtos-micro-ros/references/memory-qos.md#measured-over-wi-fi).
 - **Time since boot.** The Arduino port's clock counts `micros()` from power-on [9]. Once
   connected, call `rmw_uros_sync_session(timeout_ms)`; stamp with `rmw_uros_epoch_millis()` [10].
 - **Agent restarts.** The firmware must rebuild its entities: the Arduino example pings with

@@ -79,8 +79,8 @@ the gripper [3].
 ### Software and control
 
 Robonine maintains a separate LeRobot plugin for the follower's mixed servo set; the leader uses
-LeRobot's standard SO-101 leader type [6][10]. The plugin is an alpha release pinned to LeRobot
-0.6.1 [6][10]. Servo IDs, calibration and lessons are on Robonine's lab site [1].
+LeRobot's standard SO-101 leader type [6][10]. The plugin is an alpha release; since 0.1.0a4 of 2026-12-18 it takes
+LeRobot from 0.6.1 up to 0.7 [15]. Servo IDs, calibration and lessons are on Robonine's lab site [1].
 
 ### Simulation
 
@@ -190,3 +190,4 @@ The NOTICE says no SO-101 geometry was copied; all parts are new designs [8].
 12. [Parallel gripper relicensing record](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/RELICENSING.md), accessed 2026-11-17
 13. [SO-ARM100 repository README (SO-101)](https://github.com/TheRobotStudio/SO-ARM100), accessed 2026-11-17
 14. [SO-ARM 102 repository at c5acaa5: ROS 2 packages, MuJoCo model, booklet](https://github.com/roboninecom/SO-ARM102/tree/c5acaa5), accessed 2026-12-18
+15. [SO-ARM 102 LeRobot plugin: pyproject.toml of 0.1.0a4](https://github.com/roboninecom/SO-ARM-102-Lerobot), accessed 2026-12-27

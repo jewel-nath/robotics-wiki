@@ -30,7 +30,8 @@ With an AI agent: [write firmware with AI](../build-with-ai/firmware/README.md).
   [linorobot2](../software/navigation/linorobot2.md) does.
 - **Fast loops, many encoders, CAN joints** (legged robots, arms on your own motor drivers): a
   Teensy 4.1 or an STM32 Nucleo, with a framed serial or CAN link into ros2_control.
-- **Drones, outdoor GNSS rovers and boats:** [PX4](../software/firmware/px4.md) or
+- **A drone under 100 g:** its ESP32-S3 is the flight controller: [which firmware](choose-a-flight-firmware-for-an-esp32.md), [which parts](choose-parts-for-a-small-indoor-drone.md).
+- **Larger drones, outdoor GNSS rovers and boats:** [PX4](../software/firmware/px4.md) or
   [ArduPilot](../software/firmware/ardupilot.md) on a flight controller, joined to ROS 2 through their DDS
   bridges or [MAVROS](../software/ros2/mavros.md). Dynamixel robots: OpenCR or a U2D2.
 - **On any board** the firmware stops the motors when valid commands stop: a command timeout in
@@ -104,6 +105,26 @@ Firmware stack and link to ROS 2:
 | CAN: [ros2_canopen](../software/firmware/ros2-canopen.md), [CANopenNode](../software/firmware/canopennode.md), SocketCAN | Free; 402 driver LGPL-3.0, CANopenNode Apache-2.0 | Many nodes on one pair with arbitration; CiA 402 drives as ros2_control joints | ros2_canopen calls itself not yet ready for production [14]; its ros2_control plugin fails on Lyrical | CAN drives; several boards in a legged robot |
 | [PX4](../software/firmware/px4.md), [ArduPilot](../software/firmware/ardupilot.md) | Free; BSD-3-Clause, GPL-3.0 | Tested estimation, modes, missions, failsafes; DDS bridges and MAVROS | Flight-controller hardware; ArduPilot's DDS needs an H7 [13]; `px4_msgs` must match the firmware [10] | Drones; ArduPilot Rover for outdoor bases and boats |
 
+## Which ESP32
+
+Espressif sells a whole family under similar names. From its data sheets [15], read on 2026-12-28:
+
+| Property | S3 | P4 (v3.x) | C3 | C6 | C5 | S31, new |
+|---|---|---|---|---|---|---|
+| Cores, MHz | 2 at 240 | 2 at 400 | 1 at 160 | 1 at 160 | 1 at 240 | 2 at 320 |
+| Floating point in hardware | yes | yes | no | no | no | yes |
+| Radio on the chip | Wi-Fi 4, BLE | **none** | Wi-Fi 4, BLE | Wi-Fi 6 | Wi-Fi 6, 2.4 and 5 GHz | Wi-Fi 6 |
+| Pins on the module | 39 (MINI-1), 36 (WROOM-1), 33 with 8 MB PSRAM | 55 on the chip | 15 | 22 | 22 | 54 |
+| Camera | parallel, 14 pins | MIPI, video encoder | none | none | none | parallel |
+| Current when it sends, peak | 355 mA | — | 350 mA | 382 mA | 338 mA, 426 at 5 GHz | 375 mA |
+| Both cores busy, radio off | 66 to 108 mA | 97 to 150 mA | 23 to 28 mA | 27 to 38 mA | — | — |
+
+- **The S3 is still the one to start with:** two cores, a floating-point unit and the radio in one part. The S31 is its heir; its data sheet is preliminary.
+- **A control loop with an estimator wants the floating-point unit.** On an ESP32-S2, which has none, a drone's Kalman filter ran [11 instead of 100 times a second](../robots/esp-drone.md#know-before-you-use-it).
+- **A P4 needs a second chip for the radio.** Take it for a MIPI camera or video. It is no small Linux computer: finding markers with OpenCV at 320 x 240 took it a quarter to a third of a second a picture [17].
+- **micro-ROS** names the ESP32, S2, S3, C3, C6 and P4 as tested, not the C5 [16].
+- **An S3 with a camera is short of pins.** With octal PSRAM 33 are left, and the [camera](../components/sensors/esp32-camera.md) takes 14.
+
 ## Distros and agents
 
 - micro-ROS's per-board routes (PlatformIO, Arduino, ESP-IDF, STM32Cube, Zephyr) cover Humble to
@@ -148,3 +169,6 @@ Firmware stack and link to ROS 2:
 12. [ArduPilot Tools/ros2 README (master)](https://github.com/ArduPilot/ardupilot/blob/master/Tools/ros2/README.md), accessed 2026-11-27
 13. [ArduPilot dev docs: ROS 2 on Raspberry Pi](https://ardupilot.org/dev/docs/ros2-pi.html), accessed 2026-11-27
 14. [ros2_canopen README, package.xml and LICENSE files (master)](https://github.com/ros-industrial/ros2_canopen), accessed 2026-11-27
+15. Espressif's data sheets: [ESP32-S3 v2.2](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf), [ESP32-P4 v0.7](https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf), [ESP32-C3-MINI-1 v2.3](https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf), [ESP32-C6-MINI-1 v1.5](https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_datasheet_en.pdf), and those of the ESP32-S3-MINI-1 v1.7, the ESP32-C5-MINI-1 v1.4 and the ESP32-S31 v0.7 (preliminary), accessed 2026-12-28
+16. [micro_ros_espidf_component 24.0.0, README](https://components.espressif.com/components/micro-ros/micro_ros_espidf_component/versions/24.0.0/readme), accessed 2026-12-28
+17. [MachMind: five drones with an ESP32-P4 as their eye](https://github.com/machmind-dev/drone-swarm-challenge-2026/blob/744dbd501804a44e294bcb4d3fa7de376c310e0e/drone-firmware/v2.0/drone-vision-esp32p4/README.md), accessed 2026-12-28

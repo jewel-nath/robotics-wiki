@@ -18,11 +18,12 @@
 - id: restarts-when-motors-move
   group: power
   symptom: The computer or board restarts when the motors move
-  also: [restart, robot restarts, reset, reboot, brownout, low voltage, raspberry pi resets, cameras vanish, esp32 resets]
+  also: [restart, robot restarts, reset, reboot, brownout, low voltage, raspberry pi resets, cameras vanish, esp32 resets, drone restarts]
   causes:
     - {cause: "Motors and computer share one converter, and the start of a motor pulls it down", check: "Lift the wheels or take the load off. If it stops, it is the supply", fix: "Give the computer its own converter, and the servos theirs"}
     - {cause: "The converter is too small, or gives less than 5 V under load", check: "Measure at the computer's own pins while everything runs", fix: "A converter with more reserve, short thick wires. A Raspberry Pi 5 wants 5 A"}
     - {cause: "The battery is empty, cold or too weak for the peak", check: "Measure its voltage while the motors start", fix: "Charge it, or take a pack that gives the peak current"}
+    - {cause: "One cell and a linear regulator: the cell sags below what the regulator needs", check: "Does it restart only at high power? Log the reason of the reset", fix: "A buck-boost converter for the 3.3 V. Do not switch the reset off"}
   pages: [wiki/components/power/voltage-converter, wiki/components/computers/raspberry-pi, wiki/components/microcontrollers/espressif-esp32-s3, wiki/concepts/battery-run-time-and-peak-current]
 
 - id: switches-off-when-braking
@@ -216,6 +217,28 @@
     - {cause: "The controller starts with an old target", check: "Print the first command after activation", fix: "Set the command to the measured position in `on_activate`"}
   pages: [skills/fw-mcu, wiki/components/motors/pwm-servo, skills/ros2-control, skills/pcb-esp32-board]
 
+- id: motor-runs-on-usb-charger
+  group: motors
+  symptom: The motors of a drone start when I plug in a charger or a second board
+  also: [propeller spins, usb, motors spin at power up, drone starts by itself, brushed motor, mosfet]
+  danger: Propellers off, or the battery unplugged, before any cable goes in
+  causes:
+    - {cause: "The program holds its motors still only when it sees a computer on USB, and a charger is none", check: "Does it stay still on the computer and start on the charger?", fix: "Unplug the battery first. Arm only by a command, never by the kind of supply"}
+    - {cause: "A board that was plugged on pulls the motor pin up", check: "Take it off. Measure the gate of the transistor: more than 0.5 V is too much", fix: "1 kΩ instead of 10 kΩ from that gate to ground"}
+  pages: [wiki/components/motors/small-drone-motor, wiki/robots/sparrowflight, wiki/guides/test-a-small-drone]
+
+- id: drone-shakes-or-flips
+  group: motors
+  symptom: The drone flips over at take-off or shakes in the air
+  also: [quadcopter, oscillation, wobble, crash at takeoff, tips over, unstable, pid]
+  danger: Glasses on. Do the first tests on four short strings, not in the free air
+  causes:
+    - {cause: "A motor or a propeller sits at the wrong corner or turns the wrong way", check: "Propellers off: turn on one motor at a time and compare with the drawing. Then compare each propeller", fix: "Swap the propellers, or the two wires of the motor"}
+    - {cause: "The motion sensor is read too slowly, or its axes are turned", check: "Print the real readings a second. Tilt the drone by hand: do the right two motors speed up?", fix: "Correct the setting or the axes before any gain"}
+    - {cause: "Loose motors, or a derivative without a filter", check: "Move each motor in its seat. Look at the log for a fast tremble", fix: "A piece of tape in the seat; a low-pass filter on the D part"}
+    - {cause: "The gains are too high for the lag of the motors", check: "Halve P and D: does it get calmer?", fix: "Tune one axis on a rod, then in the air"}
+  pages: [wiki/guides/test-a-small-drone, wiki/concepts/pid-control, wiki/robots/flix]
+
 - id: speed-swings
   group: motors
   symptom: The wheel swings around its speed or buzzes
@@ -286,8 +309,9 @@
   causes:
     - {cause: "The load or the reach is too much for the shoulder", check: "Run arm_joint.py with the arm stretched out", fix: "A lighter hand, a shorter reach, a spring, or a larger motor"}
     - {cause: "The servo runs at the wrong voltage: 7.4 V in place of 12 V", check: "Read the label and measure", fix: "The supply that the label asks for; the other way round destroys it"}
-    - {cause: "The control has no push against gravity", check: "Is the error always downwards?", fix: "Add gravity compensation or a little I"}
-  pages: [wiki/concepts/size-an-arm-joint, wiki/components/motors/feetech-sts3215, wiki/concepts/pid-control]
+    - {cause: "The servo's P is low: LeRobot sets 16, half of what Feetech delivers", check: "Is the error always downwards? Run servo_sag.py", fix: "Raise P step by step until the arm shakes, then go back one step; or shift the goal by the sag"}
+    - {cause: "The control has no push against gravity", check: "Is the error still downwards with a high P?", fix: "Add gravity compensation or a little I"}
+  pages: [wiki/concepts/why-a-servo-arm-sags, wiki/concepts/size-an-arm-joint, wiki/components/motors/feetech-sts3215, wiki/concepts/pid-control]
 
 - id: arm-falls-at-power-off
   group: arms
@@ -315,6 +339,7 @@
   also: [grasp offset, hand-eye calibration, misses, wrong position]
   causes:
     - {cause: "The error is always the same: the camera's place or the size of the printed tag is wrong", check: "Touch a known point five times and note the miss", fix: "Measure the tag where black meets white, then calibrate hand and eye again"}
+    - {cause: "The zero of a joint is wrong. LeRobot takes the middle of the range that your hand recorded; an elbow was found 7° off", check: "Set all joints to zero: does the arm stand as in the drawing of its model, forearm level?", fix: "Fit one offset for that joint together with the camera's place"}
     - {cause: "The picture's frame is mixed up with the camera's body", check: "Is the point turned by 90° in RViz?", fix: "Use the optical frame"}
     - {cause: "The thing moves, or the picture is old", check: "Does the miss grow with the speed?", fix: "Slow down near the thing, and measure the delay"}
   pages: [skills/manip-grasping, skills/perception-camera, wiki/concepts/delay-from-policy-to-motor]
@@ -411,6 +436,27 @@
     - {cause: "The filter takes the pull of the earth for a movement", check: "Leave the acceleration out: is it quiet now?", fix: "Use only the turning rate of the IMU until its axes are tested"}
     - {cause: "Two sources of the heading disagree", check: "Switch one off", fix: "One gives the angle, the other only its change"}
   pages: [skills/perception-slam, wiki/components/sensors/imu, wiki/concepts/kalman-filter]
+
+- id: height-wrong-when-motors-run
+  group: sensors
+  symptom: A drone sinks, climbs or misjudges its height as soon as the motors run
+  also: [altitude, hover, accelerometer, vibration, clipping, good in the hand bad in flight, drift, aliasing]
+  danger: Fly over foam and below a net until the height is right
+  causes:
+    - {cause: "Vibration goes beyond the range of the accelerometer", check: "Hover for ten seconds: is the mean of the vertical axis the same as on the floor?", fix: "Set the range to 16 g or more"}
+    - {cause: "The sensor is read too seldom, so fast shaking looks like slow movement", check: "Compare the speed of the motors with the readings a second", fix: "Let the chip sample fast, switch on its own low-pass filter and take every reading"}
+    - {cause: "The height comes from a barometer in the wind of the propellers", check: "Log it with the motors off and on, without flying", fix: "A distance sensor that looks down"}
+  pages: [wiki/components/sensors/imu, wiki/components/sensors/barometer]
+
+- id: drone-does-not-stay
+  group: sensors
+  symptom: A drone wanders although it should hold its place
+  also: [optical flow, pmw3901, position hold, drift, hover, wanders, tiles, dark floor]
+  causes:
+    - {cause: "The floor gives the flow sensor nothing to see: plain, glossy or dark", check: "Lay a patterned cloth under it. Read its quality number", fix: "A mat with a pattern, and more light"}
+    - {cause: "It is too low, or tilts too fast for the sensor", check: "Does it get better at 50 cm?", fix: "Switch the hold on from about 30 cm, and limit the tilt"}
+    - {cause: "The scale of the sensor was never measured", check: "Carry it 2 m along a tape measure and compare", fix: "Put the factor into the settings"}
+  pages: [wiki/components/sensors/optical-flow, wiki/guides/choose-an-indoor-positioning-system]
 
 # ---- ROS 2 ----
 

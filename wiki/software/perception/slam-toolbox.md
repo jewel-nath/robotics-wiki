@@ -148,6 +148,12 @@ mapping workflow. The [TurtleBot3](../../robots/turtlebot3.md) is Nav2's test ro
 - 3D lidar: [KISS-ICP](kiss-icp.md), [LIO-SAM](lio-sam.md); see
   [Choose a SLAM system](../../guides/choose-a-slam-system.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[TaskSLAM-Bench](../../papers/navigation.md#taskslam-bench),** 2024: Judge a map by how exactly the robot comes back to the same places, seen by cheap cameras from above, not by the error of a replayed path.
+<!-- papers:end -->
+
 ## Sources
 
 1. [slam_toolbox jazzy branch: README, LICENSE, package.xml, config, launch and source files](https://github.com/SteveMacenski/slam_toolbox/tree/jazzy), accessed 2026-11-23

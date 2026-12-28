@@ -3,7 +3,7 @@ type: guide
 name: Choose a robot simulator
 summary: Which simulator to run a robot in (Gazebo, MuJoCo, Isaac Sim, Webots, CoppeliaSim, CARLA, Genesis, PyBullet or Habitat), decided by ROS 2 support, contact physics, sensors, GPU-parallel learning, hardware, licence and maintenance.
 tags: [mujoco, isaac-sim, gazebo, ros2, sim-to-real, nvidia-gpu]
-keywords: [simulation, simulator, webots, coppeliasim, carla, genesis, pybullet, habitat, reinforcement-learning, synthetic-data]
+keywords: [simulation, simulator, webots, coppeliasim, carla, genesis, pybullet, habitat, reinforcement-learning, synthetic-data, drone, quadcopter, crazyflow, gym-pybullet-drones, rotorpy, pyflyt, crazysim, aerial-gym]
 question: Which simulator should I use for my robot?
 options: [gazebo, mujoco, isaac-sim, webots, coppeliasim, carla, genesis, pybullet, habitat]
 recommendation: "Gazebo (Harmonic on Jazzy, Jetty on Lyrical) for a ROS 2 robot; MuJoCo for contact-rich control and learning; Isaac Sim only for photoreal sensors on an RTX GPU; CARLA for cars, Webots for teaching, Habitat only for embodied-AI navigation benchmarks."
@@ -35,6 +35,7 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
   that comes with it, because `pip install carla` still gives the 0.9.16 client [9].
 - **Indoor navigation research:** Habitat for embodied-AI benchmarks, frozen at v0.3.4 [14]. To test
   a real robot's Nav2 stack, use Gazebo.
+- **A drone:** the motors matter more than contact physics: [the simulators for it](#a-drone).
 - **Not for new work:** PyBullet; keep it for running old projects [12][13].
 
 ## What decides it
@@ -94,6 +95,44 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
 | PyBullet | Free, zlib [12] | Small CPU Python API; used by many older RL repos and tutorials | Issue tracker closed [12]; PyPI wheels only for Linux x86-64 up to Python 3.11 [13] | Running an existing PyBullet project |
 | Habitat | Code MIT; MP3D and Gibson task data non-commercial [14] | Fast indoor scenes; navigation and rearrangement tasks; Habitat 3.0 humanoids; RL baselines [14] | Not maintained beyond v0.3.4; grasps snap, humanoids kinematic; no official ROS bridge [14] | Embodied-AI navigation and rearrangement benchmarks |
 
+## A robot that drives and grasps
+
+*Read on 2026-12-28 in the files that each project uses by default; nothing was run.* **Ask first how the base moves,** because the pictures do not show it:
+
+| Base | How it works | Good for | Wrong for | Seen in |
+|---|---|---|---|---|
+| **Slides** | a joint or a speed moves the body, the wheels are paint | recordings for a grasping policy, first tests of Nav2 | slip, sills, tipping, odometry. With a forced speed a wall does not even stop it [16] | [Innate MARS](../robots/innate-mars.md), [XLeRobot](../robots/xlerobot.md), [MOSS](../robots/moss.md), LeIsaac's [LeKiwi](../robots/lekiwi.md), whose arm has no weight either [17] |
+| **Rolls** | motors turn wheels that touch the floor | braking, ramps, odometry, `ros2_control` | grasping data in bulk: slower and touchier | [LLMy](../robots/llmy.md), cleanroom's LeKiwi [18], roqsim's [TurtleBot 4](../robots/turtlebot.md) [19] |
+
+- **We found no tested public model with two driven wheels, casters, an SO-101, a lidar and cameras together.** Nearest base: roqsim's TurtleBot 4 in MuJoCo, with lidar and Nav2 on Jazzy [19]. Nearest whole: cleanroom, a LeKiwi in Gazebo Harmonic with Nav2, MoveIt and an export for LeRobot; it does not model the rollers of
+  its wheels, and says so [18].
+- **A caster has to be told that it is one.** A smooth ball in MuJoCo takes the floor's friction unless it has `priority="1" condim="1"`; roqsim's authors found 13.3 N of false drag on each caster of a similar robot [19]. A swivel caster also twists the real robot as it turns over; a ball does not show that.
+- **Wheels that sink give false odometry:** [the trap and its cure](../../skills/sim-mujoco/references/traps.md).
+- **A lidar for MuJoCo in ROS 2** is `Mujoco3dLidarPlugin` in `mujoco_ros2_control`; the older rangefinder plugin is marked as deprecated [16].
+- **Fit it to the real robot, then believe it.** On a car-like robot the path error over a figure of eight that was not used for fitting fell from 0.85 to 0.11 m once slip and friction were fitted [20]. We found nobody who fitted a robot with casters on carpet.
+- **From simulation to a real driving robot with arms:** SimVLA, trained on simulated data alone, did 6 of 10 and 3 of 10 whole tasks in a real home and 8 to 9 of 20 in a pantry, with two arms on wheels that go sideways [21]. For a small arm on two wheels we found no such test.
+
+## A drone
+
+*Read on 2026-12-28 in the code or documents of each; nothing was run.* A flying body touches nothing. What decides is the model of the motors: how late they follow, how they turn the body when they speed up, and the drag of the air.
+
+| Simulator | Licence, last change | Motor lag | Air drag | Ground effect | Windows, no graphics card |
+|---|---|---|---|---|---|
+| Crazyflow 0.4 [22] | MIT, 2026-12-14 | yes, up and down differ | yes, measured | an example | Python and JAX on the processor; its set-up lists Linux and macOS only |
+| gym-pybullet-drones [23] | MIT, 2026-12-27 | no | yes | yes | PyBullet must be compiled |
+| RotorPy 3.0 [24] | MIT, 2026-09-07 | yes | the most detailed | no | plain Python |
+| PyFlyt 0.30 [25] | MIT, 2026-12-10 | yes | not checked | not checked | PyBullet must be compiled |
+| CrazySim [26] | GPL-3.0, 2026-12-20 | yes | yes | yes | Ubuntu; runs the Crazyflie's real firmware |
+| Menagerie's Crazyflie 2 in MuJoCo [27] | MIT | **no:** four forces without lag | simple | no | yes |
+| Gazebo's MulticopterMotorModel [28] | Apache-2.0 | yes, up and down apart | of the rotors | no | Ubuntu |
+| Aerial Gym [29] | BSD-3-Clause | | | | needs Isaac Gym, which NVIDIA has given up |
+
+- **How near they come:** a Crazyflie 2.1 flew a slow circle really and in four simulators. The paths differed by 18 mm for Crazyflow, 47 for gym-pybullet-drones, 88 for the simulator of Learning to Fly in Seconds and 104 for CrazySim [22]. The authors made the winner.
+- **Their tests say why.** Measured drag alone brought gym-pybullet-drones from 47 to 14 mm. In CrazySim, a common clock for simulator and firmware halved the error, and without the turning force of rotors that speed up the circles failed [22].
+- **On a small brushed drone add the battery.** Motors on a cell that sags lose a quarter of their thrust. Only the StampFly's own simulator was found to have it.
+- **To try flying now:** tinyflight runs its real firmware in a web page, with nothing to install [30].
+- **Before a learned pilot leaves the simulator:** [what small drones taught](../../skills/sim-to-real/references/reality-gap.md#7-a-robot-that-flies).
+
 ## Combining simulators
 
 - **One robot description.** [Get from CAD to a robot model](get-from-cad-to-a-robot-model.md) says how, and which format each simulator reads. Generate every simulator's model from one URDF
@@ -138,3 +177,18 @@ data, teaching, cars and indoor navigation. First-class here: [Gazebo](../softwa
 13. [pybullet on PyPI: release history and wheel files](https://pypi.org/project/pybullet/#files), accessed 2026-11-19
 14. [habitat-lab repository: README, LICENSE, requirements, rearrange grasp manager, kinematic humanoid](https://github.com/facebookresearch/habitat-lab), accessed 2026-11-19
 15. [PyPI: mujoco release history](https://pypi.org/project/mujoco/), accessed 2026-12-25
+16. [mujoco_ros2_control: its plugins](https://github.com/ros-controls/mujoco_ros2_control/blob/main/mujoco_ros2_control_plugins/doc/plugins.rst), accessed 2026-12-28
+17. [LeIsaac: LeKiwi's settings](https://github.com/LightwheelAI/leisaac/blob/main/source/leisaac/leisaac/tasks/template/lekiwi_env_cfg.py), accessed 2026-12-28
+18. [cleanroom: LeKiwi in Gazebo with Nav2 and MoveIt, README](https://github.com/robotmindio/cleanroom), accessed 2026-12-28
+19. [roqsim: the TurtleBot 4 model](https://github.com/cps-test-lab/roqsim/blob/main/roqsim_mobile/src/roqsim_mobile/models/turtlebot4/turtlebot4.xml) and [its Nav2 example](https://github.com/cps-test-lab/roqsim/blob/main/docs/nav2_example.rst), accessed 2026-12-28
+20. [Fitting slip and friction of a simulated vehicle, Table IV](https://arxiv.org/abs/2609.28969), accessed 2026-12-28
+21. [SimVLA, Table 17](https://arxiv.org/abs/2610.11248), accessed 2026-12-28
+22. [Crazyflow: paper, tables 1, 4 and 5](https://arxiv.org/abs/2606.01478) and [repository](https://github.com/learnsyslab/crazyflow), accessed 2026-12-28
+23. [gym-pybullet-drones](https://github.com/learnsyslab/gym-pybullet-drones), accessed 2026-12-28
+24. [RotorPy](https://github.com/spencerfolk/rotorpy), accessed 2026-12-28
+25. [PyFlyt](https://github.com/jjshoots/PyFlyt), accessed 2026-12-28
+26. [CrazySim](https://github.com/gtfactslab/CrazySim), accessed 2026-12-28
+27. [MuJoCo Menagerie: Crazyflie 2](https://github.com/google-deepmind/mujoco_menagerie/tree/main/bitcraze_crazyflie_2), accessed 2026-12-28
+28. [Gazebo: MulticopterMotorModel](https://github.com/gazebosim/gz-sim/tree/main/src/systems/multicopter_motor_model), accessed 2026-12-28
+29. [Aerial Gym](https://github.com/ntnu-arl/aerial_gym_simulator), accessed 2026-12-28
+30. [StampFly Ecosystem: simulator](https://github.com/M5Fly-kanazawa/stampfly_ecosystem/tree/527d736ca04ba65fb7afea937fea37074400c05b/simulator) and [tinyflight's in the browser](https://tinyflight.app/), accessed 2026-12-28

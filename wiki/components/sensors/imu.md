@@ -1,13 +1,13 @@
 ---
 type: part
 name: Motion sensors (IMU)
-summary: "A plain chip that you filter yourself, a chip that gives ready angles, or a closed module on CAN or serial: which motion sensor for a balancing robot, a legged one or a base, and what to do with the old MPU-6050."
+summary: "A plain chip that you filter yourself, a chip that gives ready angles, or a closed module on CAN or serial: which motion sensor for a balancing robot, a legged one, a base or a small drone, what vibration does to it, and what to do with the old MPU-6050."
 tags: [sensor-fusion, flight-control, can-bus]
-keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, icm-42688, dm-imu-l1, wt901c, witmotion, damiao, grove, ahrs, drift, balance, madgwick]
+keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, bmi270, lsm6dsv16x, icm-45686, icm-42688, vibration, aliasing, clipping, whoami, drone, tokmas, dm-imu-l1, wt901c, witmotion, damiao, grove, ahrs, drift, balance, madgwick]
 kind: imu
 alternatives: [ceva-bno085]
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-28
 ---
 
 # Motion sensors (IMU)
@@ -24,6 +24,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Grove 6-Axis (BMI088) | Seeed Studio | — | 6 | — | — | 3.3-5 | — | — | I2C | [$28.15](https://www.seeedstudio.com/Grove-6-Axis-Accelerometer-Gyroscope-BMI088.html), 2026-12-24 | [2026-12-24](https://wiki.seeedstudio.com/Grove-6-Axis_Accelerometer%26Gyroscope_BMI088/) | Up to 24 g and 2,000° a second. Two addresses, 0x19 and 0x69. Shown as a sale price |
 | DM-IMU-L1 | Damiao | 100-1000 | 6 | — | 0.47 | 5-28 | 11.5 | 36 × 26 × 9 | CAN, RS485, USB | [$35](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), 2026-12-24 | [2026-12-24](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), a seller's figures | Its heading drifts 12.7° in an hour, tilt less than 0.1°. Without cables. It heats itself: 2.5 W while it warms up |
 | WT901C-TTL | WitMotion | up to 200 | 9 | 0.2 | — | 5 | 14.25 | 51.3 × 36 × 15 | UART | [$40](https://aifitlab.com/products/witmotion-wt901c-sensor), 2026-12-24 | [2026-12-24](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/WitMotion-WT901C-TTL-Datasheet.pdf?v=1783331314) | Error of the tilt, lying level. The mass is the shop's. The RS232 and RS485 versions look the same and take up to 36 V: never feed this one with their supply |
+| BMI270 | Bosch Sensortec | up to 6400 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.83 | SPI, I2C | [$2.26](https://www.lcsc.com/product-detail/C2836813.html), 2026-12-28 | [2026-12-28](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf) | Up to 16 g and 2,000° a second. Needs a file of 8 KB written into it at every start |
+| LSM6DSV16XTR | STMicroelectronics | up to 7680 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.83 | SPI, I2C | [$2.88](https://www.lcsc.com/product-detail/C5267406.html), 2026-12-28 | [2026-12-28](https://datasheet.lcsc.com/datasheet/pdf/7d66556bb254f99e058243c7371e051d.pdf?productCode=C5267406) | Up to 16 g |
+| ICM-42688-P | TDK InvenSense | up to 32000 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.91 | SPI, I2C | [$22.38](https://www.lcsc.com/product-detail/C1850418.html), 2026-12-28 | [2026-12-28](https://datasheet.lcsc.com/datasheet/pdf/d5f9e170444ac167b391a8574fc574ca.pdf?productCode=C1850418) | Up to 16 g. Another maker sells a different chip under this name: order by the shop's number |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -36,6 +39,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | Walks, jumps, shakes | BMI088 | Bosch's chip measures up to 24 g and is made to stand vibration [1]. [Crazyflie](../../robots/crazyflie.md) and [Microban](../../robots/microban.md) have it |
 | Has Damiao motors, or a long cable | DM-IMU-L1 | the same chip in a case, on the CAN bus or RS485, from a supply of 5 to 28 V |
 | Needs a closed box on a serial line | WT901C | sends angles 200 times a second at most |
+| A small drone, or a circuit board of your own | a bare LSM6DSV16X or BMI270 on SPI | cheap, quiet, and read thousands of times a second: [the chips compared](#bare-chips-for-your-own-board) |
 | Follows an old tutorial | MPU-6050 | it still works. For a new design take a newer chip |
 | Has a depth camera or 3D lidar | the IMU inside it | in step with its pictures or points |
 
@@ -53,6 +57,38 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **Check the axes:** tip the robot forward, and the pitch in ROS must follow with the right sign.
 - **In ROS 2** give angle and turning speed to [robot_localization](../../software/perception/robot-localization.md). The steps are in
   [perception-slam](../../../skills/perception-slam/SKILL.md).
+
+## Bare chips for your own board
+
+Typical figures from the makers' data sheets. All four small ones run from 3.3 V.
+
+| Chip | Gyro noise (thousandths of °/s per √Hz) | Gyro offset with heat (°/s per °C) | Up to | Bus | Size (mm) | Sheet |
+|---|---|---|---|---|---|---|
+| MPU-6050 | 5 at 10 Hz | ±20 °/s over −40 to 85 °C | 16 g | I2C at 400 kHz only | 4 x 4 | [8] |
+| BMI270 | 7 | ±0.015 | 16 g | SPI 10 MHz | 2.5 x 3 | [4] |
+| BMI088 | 14 | ±0.015 | 24 g | SPI 10 MHz | 3 x 4.5 | [5] |
+| ICM-42688-P | 2.8 | ±0.005 | 16 g | SPI 24 MHz | 2.5 x 3 | [6] |
+| LSM6DSV16X | 2.8 | ±0.006 | 16 g | SPI 10 MHz | 2.5 x 3 | [7] |
+
+- **Look at the heat before the noise.** Gravity corrects tilt, nothing corrects the heading. A chip that warms by 20 °C loses 18° of heading in a minute with 0.015, and 7° with 0.006 (computed). Calibrate when it is warm, motors off. If 16 g is not enough, TDK's
+  ICM-45686 measures up to 32 g in the same size.
+- **The three of 2.5 x 3 mm share their working pins** for supply, SPI and interrupts. A board can be laid out so that another one fits when the first is sold out. Compare pins 2, 3, 7, 10 and 11 in both sheets first.
+- **The BMI270 needs a file of 8 KB at every start** [4]. It is in Bosch's driver, under BSD-3-Clause: keep the notice [14].
+
+## What a drone's vibration does
+
+Four small motors shake a sensor more than its own noise ever does. In two public logs of a 37 g drone the hover adds 0.5 to 1.3 °/s above 20 Hz, 6 to 40 times the chip's own noise (computed from the logs [11]). So range, filter and mounting come before the choice of the chip.
+
+1. **Clipping.** At ±8 g the peaks are cut off, and the height goes wrong. Two projects on the same drone found that apart from each other and cured it with ±16 g [9][10]. The log shows only 2 g, because the chip clips before its filter.
+   **Test:** in ten seconds of steady hover the mean of the vertical axis must be what it was on the floor. In the two logs it is 0.88 of it, and 0.89 to 0.93 (computed [11]).
+2. **Aliasing.** A motor that turns some 560 times a second, read 400 times a second, looks like a slow movement at about 160 Hz (computed). No filter in the program takes that out again. Let the chip sample fast, use its own low-pass, and take every sample. On a Crazyflie
+   the chip's 42 Hz filter cured a gyroscope that was good in the hand and bad in flight [12].
+3. **Loose motors.** Fix them before you tune anything.
+
+## Look-alike chips
+
+- **"ICM-42688-P(TOKMAS)"** is listed at an eighth of the price of TDK's chip. Its data sheet is that of another one: 9 instead of 2.8 for the gyro noise, SPI at 10 instead of 24 MHz, other data rates [13]. **Order by the shop's part number, not by the name.**
+- **An "MPU-6050" that answers 0x70 or 0x98** when asked for its name (WHO_AM_I) is another chip; the true one answers 0x68. Users report it from cheap boards [15].
 
 ## Traps
 
@@ -72,3 +108,15 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 1. [Seeed Studio: Grove BMI088](https://www.seeedstudio.com/Grove-6-Axis-Accelerometer-Gyroscope-BMI088.html), accessed 2026-12-24
 2. [AIFITLAB: Damiao DM-IMU-L1](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), accessed 2026-12-24
 3. [WitMotion: WT901C-TTL data sheet](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/WitMotion-WT901C-TTL-Datasheet.pdf?v=1783331314), accessed 2026-12-24
+4. [Bosch Sensortec: BMI270 data sheet, DS000-08, 2026-03](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf), accessed 2026-12-28
+5. [Bosch Sensortec: BMI088 data sheet, 2024-01](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf), accessed 2026-12-28
+6. [TDK InvenSense: ICM-42688-P data sheet r1.2, 2020, at LCSC](https://datasheet.lcsc.com/datasheet/pdf/d5f9e170444ac167b391a8574fc574ca.pdf?productCode=C1850418), accessed 2026-12-28
+7. [STMicroelectronics: LSM6DSV16X data sheet DS13510 r4, 2023, at LCSC](https://datasheet.lcsc.com/datasheet/pdf/7d66556bb254f99e058243c7371e051d.pdf?productCode=C5267406), accessed 2026-12-28
+8. [TDK InvenSense: MPU-6000 and MPU-6050 data sheet r3.4, 2013, on its page at LCSC](https://www.lcsc.com/product-detail/C24112.html), accessed 2026-12-28
+9. [tinyflight: settings of the StampFly board, with notes from its flights](https://github.com/hybridgroup/tinyflight/blob/34d20854c11f0a6f933d54c3404d0c26d5c4dade/boards/stampfly/stampfly.go), accessed 2026-12-28
+10. [yuiseki: a StampFly with a camera, notes on flying](https://github.com/yuiseki/m5-stampfly-fpv-autonomy/blob/7bd02fc290d93fd557a224eb3cec774bed1e9279/docs/flying.md), accessed 2026-12-28
+11. [StampFly Ecosystem: flight logs](https://github.com/M5Fly-kanazawa/stampfly_ecosystem/tree/527d736ca04ba65fb7afea937fea37074400c05b/analysis/datasets/flightlog), accessed 2026-12-28
+12. [TinySense: a lighter sensor set for a Crazyflie](https://arxiv.org/abs/2501.03416), accessed 2026-12-28
+13. [LCSC: "ICM-42688-P(TOKMAS)", C54308212, with its data sheet](https://www.lcsc.com/product-detail/C54308212.html), accessed 2026-12-28
+14. [Bosch Sensortec: BMI270 driver](https://github.com/boschsensortec/BMI270_SensorAPI), accessed 2026-12-28
+15. [Arduino forum: an MPU-6050 that reports 0x98](https://forum.arduino.cc/t/mpu-6050-a-module-problems-who-am-i-reports-0x98-not-0x68-as-it-should-fake-mpu-6050/861956), accessed 2026-12-28

@@ -48,6 +48,12 @@ Read first. *Delay Randomization Widens the Delay Margin of Learned Humanoid Mot
 
 *Diagnosing and Characterizing Actuator Latency and Estimation Mismatch in Low-Cost Servo-Actuated Quadruped Locomotion*, Chaitanya Parate and others, MIT World Peace University, Pune, 2026. [Paper](https://arxiv.org/abs/2612.01882). Shown in simulation and on a real robot. Checked on 2026-12-25.
 
+### Computed torque on any chain
+
+**Let the arm move on its own for a while, learn which power each motion took, and send that power in advance beside the usual correction.** Use it when your cheap arm lags behind its path and the servos have a PWM or current mode. **Care:** Shown on an SO-101 with the gripper fixed. Each arm needs its own recordings, and PWM mode takes away the servo's own position loop.
+
+*Computed Torque Controls Any Chain Through Implicit Force-Sensorless Actuation Models*, Da Long and others, University of British Columbia and MIT, 2026. [Paper](https://arxiv.org/abs/2612.23672). Shown on a real robot. In this wiki: [Why a servo arm sags](../concepts/why-a-servo-arm-sags.md), [SO-101](../robots/so-101.md). Checked on 2026-12-27.
+
 ### Static friction
 
 **Compare the friction at rest of a joint with its strongest torque before you buy it, and put that friction into the training.** Use it when joints are sealed or highly geared, and the robot hardly moves its legs. **Care:** One six-legged robot of 32 kg. With this friction the training fails at first; the authors describe a trick against it.

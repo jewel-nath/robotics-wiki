@@ -160,6 +160,12 @@ commands as step 4. The Gazebo side as a whole comes in a later simulation skill
 | Odometry drifts or turns the wrong way | Wrong `wheel_separation`/`wheel_radius`, a reversed wheel | Measure; fix direction at its source (URDF joint axis or motor sign in the plugin) |
 | `gains` in the trajectory controller do nothing | Gains apply only to velocity- or effort-only command interfaces | Remove them for `position` commands |
 | Limits from the URDF not applied | `enforce_command_limits` is `false` on Jazzy | Set it `true` on the controller manager, or clamp in the plugin |
+| Trajectory starts with a jump, though position is right | Velocity state with a wrong sign: Feetech sends the sign in bit 15, and `feetech_ros2_driver` 0.2.2 reads it as a large forward speed | Build the driver from source (mended 2026-12-27, shown on simulated servos); echo `/joint_states` while you turn a joint backwards by hand |
+| Servos stay stiff after `inactive` | Not known for `feetech_ros2_driver`. Asking each servo and reading 0 back did not cure it: one was still stiff in 4 of 73 tries | Do not trust the register: push each joint by hand, or cut the servo power |
+| `feetech_ros2_driver` stops at the start with an STS3235 or STS3250 | Their numbers, 2057 and 2825, are not in its table | Add both to `kModels` in `common.hpp` and build it yourself |
+| Angles differ from LeRobot's by some degrees | This driver's zero is count 2,048, LeRobot's the middle of the recorded range | Work out each joint's offset from `range_min` and `range_max` of LeRobot's calibration file |
+| Driver fails at its first start, works at the second | Servo answers only after it has stored a gain in its EEPROM, later than the timeout | Read first and write only what differs; wait 100 ms for these answers |
+| MoveIt refuses every plan from the real pose | A loaded servo rests a few counts beyond a URDF limit | Hold commands about 0.03 rad inside the limits |
 | Gazebo robot does not move, TF stale | Missing `/clock` bridge or `use_sim_time` | Bridge the clock; sim time on every node |
 
 ## Checks

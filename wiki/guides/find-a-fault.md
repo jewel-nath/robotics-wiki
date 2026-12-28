@@ -1,14 +1,14 @@
 ---
 type: guide
 name: Find a fault
-summary: "What to check when a robot does not do what it should: 68 faults in the words of the one who sees them, each with its likely causes in order, the check for each, and what to do."
+summary: "What to check when a robot does not do what it should: 73 faults in the words of the one who sees them, each with its likely causes in order, the check for each, and what to do."
 tags: [safety, ros2, power-design, beginner-friendly]
 keywords: [troubleshooting, troubleshoot, debug, problem, not-working, broken, error, symptom, diagnosis, repair, help, why, fault, does-not-work]
 question: My robot does not do what it should. What do I check first?
 options: []
 recommendation: "Look for your symptom below and check its causes from the top: the check that costs nothing comes first. Before you touch anything, take the power off and put the wheels in the air."
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # Find a fault
@@ -24,15 +24,15 @@ What you see, what it is likely to be, and how to find out. For your own robot a
 5. **Ask what was changed last.** It is the likeliest cause of all.
 
 <!-- index:start -->
-**69 faults** in 10 groups.
+**73 faults** in 10 groups.
 
 | Group | What you see |
 |---|---|
 | [Power and start](#power-and-start) | The robot does not start, nothing happens when I switch it on; The computer or board restarts when the motors move; The whole robot goes dark when it brakes or drives downhill; The fuse blows again and again; A wire, plug or fuse holder gets hot or turns brown; The battery is empty much too soon; The ESP32 does not start, or only with something unplugged |
 | [Computer and cables](#computer-and-cables) | The computer does not find the board; "Permission denied" when a program opens the port or camera; After a restart the left arm is the right one, or a device has another name; The board starts anew each time my program connects; Rubbish or lost messages on the serial line; The CAN bus is silent, or goes to "bus off"; A motor or sensor on RS485 does not answer |
-| [Motors and wheels](#motors-and-wheels) | The motor hums or twitches but does not turn; A motor or servo gets hot; One wheel turns the wrong way, or the robot spins instead of driving straight; A wheel goes to full speed by itself; The robot keeps moving after the program or connection stops; Motors or servos jump when I switch on; The wheel swings around its speed or buzzes; The robot drives a curve when it should go straight; The robot tips over when it brakes, turns or reaches out |
+| [Motors and wheels](#motors-and-wheels) | The motor hums or twitches but does not turn; A motor or servo gets hot; One wheel turns the wrong way, or the robot spins instead of driving straight; A wheel goes to full speed by itself; The robot keeps moving after the program or connection stops; Motors or servos jump when I switch on; The motors of a drone start when I plug in a charger or a second board; The drone flips over at take-off or shakes in the air; The wheel swings around its speed or buzzes; The robot drives a curve when it should go straight; The robot tips over when it brakes, turns or reaches out |
 | [Arms, hands and servos](#arms-hands-and-servos) | No servo answers, or some are missing; One servo blinks red, or the program says "Input voltage error"; The arm shakes or trembles; The arm sinks, or does not reach the height it should; The arm falls when the power goes off; All joint angles are wrong after a restart; The hand always lands a few centimetres beside the thing; The gripper reports an error each time it closes on something; MoveIt finds no plan, or every plan fails; MoveIt plans, but the arm does not move |
-| [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; The robot thinks that it turns while it stands still |
+| [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; The robot thinks that it turns while it stands still; A drone sinks, climbs or misjudges its height as soon as the motors run; A drone wanders although it should hold its place |
 | [ROS 2](#ros-2) | The topic is there, but nothing arrives; My laptop does not see the robot's topics; RViz says "No transform" or shows the robot in pieces; The robot jumps between two places in RViz; A node freezes after it calls a service; I changed the code or a setting, and nothing changes; The controller manager waits for ever, or a controller does not start; The base ignores /cmd_vel; It works in my terminal but not as a service at start-up |
 | [Maps and driving](#maps-and-driving) | The robot drifts away from its place on the map; The map has double or bent walls; Nav2 does not start, or stops after a minute; The robot sees obstacles that are not there; The robot brushes corners or drives into things; The robot swings left and right on its way, or creeps at the goal |
 | [Learned policies](#learned-policies) | The trained policy moves strangely or does nonsense; The training looks good, but the robot fails; The arm stops for a moment again and again while the policy runs; It works in simulation but not on the robot; Training or the model stops with "out of memory" |
@@ -56,6 +56,7 @@ More: [BMS boards](../components/power/bms.md), [Fuses and fuse boxes](../compon
 1. **Motors and computer share one converter, and the start of a motor pulls it down.** Check: Lift the wheels or take the load off. If it stops, it is the supply. Do: Give the computer its own converter, and the servos theirs.
 2. **The converter is too small, or gives less than 5 V under load.** Check: Measure at the computer's own pins while everything runs. Do: A converter with more reserve, short thick wires. A Raspberry Pi 5 wants 5 A.
 3. **The battery is empty, cold or too weak for the peak.** Check: Measure its voltage while the motors start. Do: Charge it, or take a pack that gives the peak current.
+4. **One cell and a linear regulator: the cell sags below what the regulator needs.** Check: Does it restart only at high power? Log the reason of the reset. Do: A buck-boost converter for the 3.3 V. Do not switch the reset off.
 
 More: [Voltage converters](../components/power/voltage-converter.md), [Raspberry Pi 5](../components/computers/raspberry-pi.md), [Espressif ESP32-S3](../components/microcontrollers/espressif-esp32-s3.md), [Battery, run time and peak current](../concepts/battery-run-time-and-peak-current.md).
 
@@ -224,6 +225,26 @@ More: [skill arch-safety](../../skills/arch-safety/SKILL.md), [skill fw-mcu](../
 
 More: [skill fw-mcu](../../skills/fw-mcu/SKILL.md), [Hobby PWM servos](../components/motors/pwm-servo.md), [skill ros2-control](../../skills/ros2-control/SKILL.md), [skill pcb-esp32-board](../../skills/pcb-esp32-board/SKILL.md).
 
+### The motors of a drone start when I plug in a charger or a second board
+
+**Danger:** Propellers off, or the battery unplugged, before any cable goes in.
+
+1. **The program holds its motors still only when it sees a computer on USB, and a charger is none.** Check: Does it stay still on the computer and start on the charger? Do: Unplug the battery first. Arm only by a command, never by the kind of supply.
+2. **A board that was plugged on pulls the motor pin up.** Check: Take it off. Measure the gate of the transistor: more than 0.5 V is too much. Do: 1 kΩ instead of 10 kΩ from that gate to ground.
+
+More: [Motors for small drones](../components/motors/small-drone-motor.md), [SparrowFlight](../robots/sparrowflight.md), [Test a small drone before it flies free](test-a-small-drone.md).
+
+### The drone flips over at take-off or shakes in the air
+
+**Danger:** Glasses on. Do the first tests on four short strings, not in the free air.
+
+1. **A motor or a propeller sits at the wrong corner or turns the wrong way.** Check: Propellers off: turn on one motor at a time and compare with the drawing. Then compare each propeller. Do: Swap the propellers, or the two wires of the motor.
+2. **The motion sensor is read too slowly, or its axes are turned.** Check: Print the real readings a second. Tilt the drone by hand: do the right two motors speed up? Do: Correct the setting or the axes before any gain.
+3. **Loose motors, or a derivative without a filter.** Check: Move each motor in its seat. Look at the log for a fast tremble. Do: A piece of tape in the seat; a low-pass filter on the D part.
+4. **The gains are too high for the lag of the motors.** Check: Halve P and D: does it get calmer? Do: Tune one axis on a rod, then in the air.
+
+More: [Test a small drone before it flies free](test-a-small-drone.md), [PID control](../concepts/pid-control.md), [Flix](../robots/flix.md).
+
 ### The wheel swings around its speed or buzzes
 
 1. **The gain P is too high.** Check: Halve it. Do: Raise it again slowly until it just does not buzz; add the rest with feed forward.
@@ -281,9 +302,10 @@ More: [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md),
 
 1. **The load or the reach is too much for the shoulder.** Check: Run arm_joint.py with the arm stretched out. Do: A lighter hand, a shorter reach, a spring, or a larger motor.
 2. **The servo runs at the wrong voltage: 7.4 V in place of 12 V.** Check: Read the label and measure. Do: The supply that the label asks for; the other way round destroys it.
-3. **The control has no push against gravity.** Check: Is the error always downwards? Do: Add gravity compensation or a little I.
+3. **The servo's P is low: LeRobot sets 16, half of what Feetech delivers.** Check: Is the error always downwards? Run servo_sag.py. Do: Raise P step by step until the arm shakes, then go back one step; or shift the goal by the sag.
+4. **The control has no push against gravity.** Check: Is the error still downwards with a high P? Do: Add gravity compensation or a little I.
 
-More: [Size the joint of an arm](../concepts/size-an-arm-joint.md), [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md), [PID control](../concepts/pid-control.md).
+More: [Why a servo arm sags](../concepts/why-a-servo-arm-sags.md), [Size the joint of an arm](../concepts/size-an-arm-joint.md), [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md), [PID control](../concepts/pid-control.md).
 
 ### The arm falls when the power goes off
 
@@ -306,8 +328,9 @@ More: [skill learn-robot-learning](../../skills/learn-robot-learning/SKILL.md).
 ### The hand always lands a few centimetres beside the thing
 
 1. **The error is always the same: the camera's place or the size of the printed tag is wrong.** Check: Touch a known point five times and note the miss. Do: Measure the tag where black meets white, then calibrate hand and eye again.
-2. **The picture's frame is mixed up with the camera's body.** Check: Is the point turned by 90° in RViz? Do: Use the optical frame.
-3. **The thing moves, or the picture is old.** Check: Does the miss grow with the speed? Do: Slow down near the thing, and measure the delay.
+2. **The zero of a joint is wrong. LeRobot takes the middle of the range that your hand recorded; an elbow was found 7° off.** Check: Set all joints to zero: does the arm stand as in the drawing of its model, forearm level? Do: Fit one offset for that joint together with the camera's place.
+3. **The picture's frame is mixed up with the camera's body.** Check: Is the point turned by 90° in RViz? Do: Use the optical frame.
+4. **The thing moves, or the picture is old.** Check: Does the miss grow with the speed? Do: Slow down near the thing, and measure the delay.
 
 More: [skill manip-grasping](../../skills/manip-grasping/SKILL.md), [skill perception-camera](../../skills/perception-camera/SKILL.md), [Delay from the policy to the motor](../concepts/delay-from-policy-to-motor.md).
 
@@ -385,6 +408,24 @@ More: [skill perception-lidar](../../skills/perception-lidar/SKILL.md), [skill r
 3. **Two sources of the heading disagree.** Check: Switch one off. Do: One gives the angle, the other only its change.
 
 More: [skill perception-slam](../../skills/perception-slam/SKILL.md), [Motion sensors](../components/sensors/imu.md), [Joining sensors with a Kalman filter](../concepts/kalman-filter.md).
+
+### A drone sinks, climbs or misjudges its height as soon as the motors run
+
+**Danger:** Fly over foam and below a net until the height is right.
+
+1. **Vibration goes beyond the range of the accelerometer.** Check: Hover for ten seconds: is the mean of the vertical axis the same as on the floor? Do: Set the range to 16 g or more.
+2. **The sensor is read too seldom, so fast shaking looks like slow movement.** Check: Compare the speed of the motors with the readings a second. Do: Let the chip sample fast, switch on its own low-pass filter and take every reading.
+3. **The height comes from a barometer in the wind of the propellers.** Check: Log it with the motors off and on, without flying. Do: A distance sensor that looks down.
+
+More: [Motion sensors](../components/sensors/imu.md), [Barometers for height](../components/sensors/barometer.md).
+
+### A drone wanders although it should hold its place
+
+1. **The floor gives the flow sensor nothing to see: plain, glossy or dark.** Check: Lay a patterned cloth under it. Read its quality number. Do: A mat with a pattern, and more light.
+2. **It is too low, or tilts too fast for the sensor.** Check: Does it get better at 50 cm? Do: Switch the hold on from about 30 cm, and limit the tilt.
+3. **The scale of the sensor was never measured.** Check: Carry it 2 m along a tape measure and compare. Do: Put the factor into the settings.
+
+More: [Optical flow sensors](../components/sensors/optical-flow.md), [Choose an indoor positioning system](choose-an-indoor-positioning-system.md).
 
 ## ROS 2
 

@@ -39,6 +39,8 @@ Start from a 0.4 mm nozzle, 0.42 mm lines, 0.20 mm layers and PETG at 1.27 g/cm�
 - **Make a wall a whole number of lines.** At 0.42 mm, 2.4 to 3 mm is six or seven lines, so the lines fill it and there
   is no infill (design). Tell the slicer to fill walls with lines.
 - Below about two lines a wall is a skin, not structure (general).
+- **More walls beat more infill.** On the arms of an XLeRobot in PLA, 4 walls with 15 % infill bore 18.5 N before the joint gave way, 2 walls with 50 % infill 12.0 N and 2 walls with 15 % 11.1 N, five tries each; the
+  4 walls weighed 16 % less than the 50 % infill. All three bent by about 2 mm: more walls made the part stronger, not measurably stiffer (measured, [Shaw and others, fig. 7](https://arxiv.org/abs/2603.09051)).
 - A solid block prints hollow. Weigh it by its skins, walls and infill, not by volume times density.
 
 ### Layer direction
@@ -50,6 +52,16 @@ Start from a 0.4 mm nozzle, 0.42 mm lines, 0.20 mm layers and PETG at 1.27 g/cm�
 - **Write each part's printing direction beside its dimensions** and design to it.
 - Overhangs past about 45° need support (general). A chamfer beats a flat underside.
 - PETG warps less than ABS but still lifts large flat parts: round the corners (general).
+
+### Thin, light parts
+
+For a drone's arm or guard, where each gram counts. Read on 2026-12-28, nothing printed.
+
+- **A print service raises the thinnest wall with the size of the part.** [JLC3DP](https://jlc3dp.com/help/article/3d-printing-design-guideline) asks for nylon walls of 1.0 mm at 5 x 5 mm, 1.5 at 50 x 50 and 2.0 at 100 x 100. The "1 mm" on the material's own page holds for small
+  parts. Ask before you count the grams.
+- **Stiffness by the data sheets:** PLA 2.2 to 2.4 GPa, PETG 1.5 GPa, TPU 95A 9 MPa. TPU bends some 250 times more than PLA: good for a bumper, never for an arm.
+- **Work out how an arm swings.** 5 x 5 mm, 45 mm long, with a motor of 6 g at its end: 129 Hz in PLA, 104 in PETG, 8 in TPU (computed: f = √(3·E·b·h³ / (12·L³·m)) / 2π). Height counts three times: 6 wide and 8 high in PETG gives 231 Hz.
+- **Leave the seat of a small motor open at the bottom.** In a closed one a blow on the shaft drives it into the motor.
 
 ### Fastening into plastic
 

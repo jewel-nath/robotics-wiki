@@ -85,6 +85,7 @@ No price stands here: the maker's shop refused our script. PX4's page links to i
 
 - [Holybro X500 V2](holybro-x500-v2.md): larger, a kit, with a computer and cameras of your choice.
 - [Crazyflie](crazyflie.md): a tenth of the mass and far more open.
+- [StampFly](stampfly.md): a small one on an ESP32-S3, to learn how height and place are held.
 
 ## Sources
 

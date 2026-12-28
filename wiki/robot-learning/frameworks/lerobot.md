@@ -112,7 +112,10 @@ lerobot-rollout --strategy.type=base --policy.path=$HF_USER/act_pick_cube \
   `lerobot-policy-server --config_path=server.yaml` there and `lerobot-rollout
   --inference.type=remote --inference.endpoint=tcp/<ip>:7447` on the robot computer (Zenoh); the
   robot keeps executing buffered actions while the server predicts. ACT, SmolVLA, X-VLA, EVO1 and
-  LaWAM have run on real robots this way [8].
+  LaWAM have run on real robots this way [8]. Pictures go raw unless you say `--inference.encoding=jpeg`.
+- **Remote inference wants a robot that can wait** [16]. When actions run out it repeats the last target for 1 s, then ends;
+  it does not reconnect. Repeating a wheel speed is no waiting, so **LeKiwi is refused**. A robot class of your own may set
+  `supports_command_hold = True` and write `hold()`: wheels to zero, arm where it is.
 - **ROS 2: no bridge in LeRobot itself.** Community plugins [10]: leros2 (Apache-2.0; Jazzy via
   RoboStack; pins `lerobot>=0.6.0,<0.7.0`) [14], Rosetta (Apache-2.0; tested only on Lyrical;
   needs `lerobot<0.6.2` for the removed async inference) [13], and ROBOTIS'
@@ -150,6 +153,12 @@ lerobot-rollout --strategy.type=base --policy.path=$HF_USER/act_pick_cube \
 [robosuite](robosuite.md), [Stable-Baselines3](stable-baselines3.md); openpi for pi0 itself. Skill:
 [skills/learn-robot-learning/SKILL.md](../../../skills/learn-robot-learning/SKILL.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[MAVP](../../papers/navigation.md#mavp),** 2026: Let a policy for wheels and arm say where on the map the base should stand, not how fast it should drive, and let a small controller bring it there.
+<!-- papers:end -->
+
 ## Sources
 
 1. [LeRobot repository: README, LICENSE, pyproject.toml, docs/source (cheat sheet, ACT, SmolVLA, GR00T, pi0 pages), docker/README, source tree at v0.7.0 and main, history, issues](https://github.com/huggingface/lerobot), accessed 2026-11-25
@@ -167,3 +176,4 @@ lerobot-rollout --strategy.type=base --policy.path=$HF_USER/act_pick_cube \
 13. [Rosetta repository: README status, LICENSE, pixi.toml](https://github.com/iblnkn/rosetta), accessed 2026-11-25
 14. [leros2 repository: README, LICENSE, pyproject.toml](https://github.com/ngres/leros2), accessed 2026-11-25
 15. [LeRobot v0.7.1 release notes](https://github.com/huggingface/lerobot/releases/tag/v0.7.1), accessed 2026-12-25
+16. [LeRobot docs: integrate hardware, waiting between predictions](https://github.com/huggingface/lerobot/blob/main/docs/source/integrate_hardware.mdx), accessed 2026-12-28

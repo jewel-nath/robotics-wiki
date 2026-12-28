@@ -12,7 +12,7 @@ last_verified: 2026-12-24
 
 # Feetech STS3215 and its family
 
-A smart servo: motor, steel gears, driver and a 12-bit absolute encoder in one 55 g case [1]. Many of them share one
+A smart servo: motor, metal gears, driver and a 12-bit absolute encoder in one 55 g case [1]. Many of them share one
 three-wire bus, and each reports its position, speed, load, voltage and current. It suits arms that lift up to about half a
 kilogram, and the wheels of light robots.
 
@@ -40,8 +40,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|
 | a face, a finger, a small head | SCS0009: 13 g, 300° only |
 | a desk arm | **STS3215** |
-| the same, with less flex in the case | STS3235, in aluminium |
-| an elbow that is a little too weak | STS3250, in the same size |
+| the same, with less play and a cooler motor, by one test of one servo | STS3235, in aluminium with steel gears |
+| a shoulder or elbow that is too weak | STS3250, in the same size, with the least play of all |
 | a shoulder: [AlohaMini](../../robots/alohamini.md), [AM-ARM200](../../robots/am-arm200.md) | STS3095, 12 V |
 | fast wheels | STS3025BL, brushless |
 | a big joint on a long cable | SM8512BL on RS485 |
@@ -64,6 +64,21 @@ The torques above are converted from kg·cm (1 kg·cm = 0.0981 N·m). Feetech se
 All have 4,096 counts a turn, no end stop, and a bus speed of 38,400 baud to 1 Mbaud [1][4] and IDs from 0 to 253 [2].
 The no-load speed of the 12 V one is Waveshare's figure [2]. What the STS3215 costs there depends on the version [2].
 
+**Measured by somebody else.** Robonine put one servo of each kind on a bench at 12 V, with a hanging scale on a 10 cm lever [13]:
+
+| Test | STS3215 | STS3235 | STS3250 | HLS3930M | HLS3950M |
+|---|---|---|---|---|---|
+| Strongest pull | 33 kg·cm, 2.8 A | 30, 2.4 A | 52, 4.7 A | 28, 2.4 A | 63, 6.0 A |
+| Two minutes at | 22 kg·cm, 0.75 A | 22, 0.75 A | 35, 1.6 A | 22, 0.75 A | 35, 2.4 A |
+| got warmer inside by | 10 °C | 5 °C | **25 °C** | 2 °C | 8 °C |
+| Play, in counts and degrees | **8.75, 0.77°** | 5.0, 0.44° | **3.2, 0.28°** | 4.0, 0.35° | 6.5, 0.57° |
+
+- **The sheets promise 0.5° of play at most.** The STS3215 misses that in each of their tests: 0.77° here, 0.57 and 0.87° in another [14]. Read the row of play as a hint: a single servo of each kind was pushed by hand while it held its place, so some of it is the
+  position loop that gives way.
+- **Full power kills.** Repeating the strongest pull burned the board of the STS3215 and the motor of the STS3250 [13].
+- **How long the STS3215 holds:** 15 kg·cm, half as much again as its rating, for an hour at a steady 48 °C. Swinging back and forth it stayed at 60 °C; made to work harder, it came to 71 °C after
+  110 minutes and ran badly from then on [14]. The sheet has a protection from 70 °C [9]. Do not count on it alone: watch the temperature yourself.
+
 ## Using it
 
 - **Wiring:** one half-duplex serial wire, power and ground, from servo to servo. A PC needs a small bus adapter [3]:
@@ -73,6 +88,19 @@ The no-load speed of the 12 V one is Waveshare's figure [2]. What the STS3215 co
 - **Gears for a leader arm:** the 7.4 V version comes with 1/345 (C001), 1/191 (C044) and 1/147 (C046) gears. The SO-101's leader mixes them, so
   that a hand can move it [3]. [Which joint gets which](../../guides/parts-for-a-desk-arm.md#why-they-fit).
 - **Software:** [LeRobot](../../robot-learning/frameworks/lerobot.md) drives it directly.
+
+**What runs inside** [11]. A position loop with P, I and D that sets the voltage on the motor; as delivered P is 32 and I is 0. Mode 0 holds a place, 1 a speed, 2 gives plain power (PWM), 3 makes steps. **There is no torque mode,** and the "load"
+it reports is the power it gives, not a torque; the current comes in steps of 6.5 mA. Other registers that an arm needs:
+
+| Register | Does | As delivered |
+|---|---|---|
+| 21, 22, 23 | P, D, I | P 32, I 0; [LeRobot writes P = 16](../../concepts/why-a-servo-arm-sags.md) |
+| 26, 27 | dead zone, in counts | 1 |
+| 40 | 0 motor free, 1 on, **2 damped: it gives way slowly** | 0 |
+| 41, 85 | acceleration of the goal inside the servo, in 100 counts/s²; 85 is its upper limit and stands in no table [12] | 0, 50; LeRobot writes 254 to both, 39 rad/s² |
+| 48 | torque limit, in thousandths; from 16 at power-on | 1000 |
+| 28, 34 to 36 | limit of the current; torque after an overload, the time until then and its threshold | 511, 20 %, 2 s, 80 % |
+| 55 | 0 lets a write stay after power-off, 1 does not | 1 |
 
 **What it holds.** Plan with the rated torque, a third of stall, and a quarter for the 7.4 V one: [size a joint](../../concepts/size-an-arm-joint.md). 0.98 N·m holds 0.25 kg at 0.4 m (computed), and the arm's own weight
 counts. [Choose a low-cost arm](../../guides/choose-a-low-cost-arm.md) has a table for whole arms.
@@ -120,3 +148,7 @@ counts. [Choose a low-cost arm](../../guides/choose-a-low-cost-arm.md) has a tab
 8. [Feetech: ST-3095-C001](https://www.feetechrc.com/555959), accessed 2026-12-24
 9. [Feetech: data sheet of the STS3215, 7.4 V, 1/345](https://files.seeedstudio.com/wiki/reComputer-Jetson/lerobot/STS3215-C001-20230624.pdf), accessed 2026-12-25
 10. [Feetech: data sheet of the ST-3215-C044](https://files.seeedstudio.com/products/Feetech/101090141_Feetech_ST-3215-C044_Datasheet.pdf), accessed 2026-12-25; the C046 has the same limits
+11. [Waveshare: memory table of the ST servos](https://docs.waveshare.com/Memory_Map_Explanation/ST_Servo_Memory_Map_Explanation), accessed 2026-12-27; P as delivered from [LeRobot issue 3400](https://github.com/huggingface/lerobot/issues/3400)
+12. [Rhoban: bam, the STS3215's acceleration profile, measured on firmware 3.10](https://bam.readthedocs.io/en/latest/usage/actuators.html), accessed 2026-12-27
+13. [Robonine: practical comparison of smart serial servo motors](https://robonine.com/smart-serial-servo-motor-comparison-robotics/), accessed 2026-12-27
+14. [Robonine: testing of the STS3215, backlash, repeatability and torque](https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/), accessed 2026-12-27

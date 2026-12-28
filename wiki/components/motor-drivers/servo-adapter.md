@@ -62,6 +62,12 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 - **On those pins** connect RX to RX and TX to TX, not crossed as usual [7].
 - **Count the current.** 253 servos may share the wire, but no plug feeds them all. Six stalled STS3215 ask for 16 A (computed from the
   servo's page). Feed a long chain at more than one place.
+- **What is on Waveshare's board** [13]: the USB chip CH343P, two gates that turn the direction of the one wire, a transistor that saves it when plus and minus are swapped, **but only at the green screw terminal, not at the round socket,** and a surge clamp (SMAJ15CA)
+  that guards the board itself: it begins at 16.7 V and lets 24 V through at its full current [18], more than a 12 V servo bears. The drawing says **"MAX: 6A"**. No fuse, no switch, and nothing between the ground of the servos and that of the computer.
+- **The plug is the narrowest place.** The servos' three-pin plug, Molex 5264, is made for 3 A with 22 AWG wire, 2 A with 26 AWG [14], and the first plug of a chain carries the current of all servos behind it. An arm of six
+  STS3250 took 1.26 A on average and 3.28 A at its peak with 300 g [15]. **Use both servo plugs of the board:** base and shoulder on one, the rest of the arm on the other.
+- **Estimate the current** of an STS3215 at 12 V: `0.18 A + 2.52 A · torque / stall torque`. The team that drives two arms on a wagon used this sum to give each servo bus a torque limit that keeps it under its
+  5 or 10 A: a "virtual fuse" [16]. **Take it as an upper bound:** on a bench an STS3215 held 22 kg·cm with 0.75 A, where the sum says 2.0 [19], and 10 kg·cm with "well below 1 A" [17]. A real fuse still belongs in the wire.
 - **Faster answers:** set the USB serial port's `latency_timer` to 1 ms. ROBOTIS asks for it [2] and ALOHA's authors do it in a udev rule [9].
 
 ## Traps
@@ -75,6 +81,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 - **The barrel plug fits and is the wrong one.** Waveshare's jack is 5.5 x 2.1 mm, the plug of a Jetson Orin Nano kit 5.5 x 2.5 mm [10].
 - **Do not mix ST and SC servos** on one board, says Waveshare [11].
 - **OpenRB-150:** all servo plugs together give 3 A, and the USB port only 0.5 A [4]. Its pins bear 3.3 V, no more.
+- **A braking arm feeds back.** The turning motor of one STS3215 holds about 0.3 J at full speed (computed from [the inertia that Rhoban identified](https://github.com/Rhoban/bam)); a supply cannot take it back, and a 12 V STS3215 bears 14 V. The gears
+  eat most of it; the clamp on Waveshare's board begins too late to help. We found nobody who has measured it. An adapter of your own needs a large capacitor (4,700 µF keep half of that energy under 15 V, computed) or a switch that burns the surplus in a resistor.
 - **No emergency stop.** An adapter only passes power on. Put the [switch](../power/emergency-stop.md) in front of it:
   [Size the power and the emergency stop](../../guides/size-the-power-and-the-emergency-stop.md).
 
@@ -99,3 +107,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 10. [Haller hardware inventory](https://github.com/oscardvs/haller_ws/blob/main/docs/hardware_inventory.md), accessed 2026-12-24
 11. [Waveshare: Bus Servo Adapter (A), shop page](https://www.waveshare.com/bus-servo-adapter-a.htm), accessed 2026-12-24
 12. [Waveshare: Bus Servo Driver HAT (A)](https://www.waveshare.com/bus-servo-driver-hat-a.htm), accessed 2026-12-24
+13. [Waveshare: schematic of the Bus Servo Adapter (A)](https://files.waveshare.com/wiki/Bus-Servo-Adapter-(A)/Bus%20Servo%20Adapter%20(A)-Sch.pdf), accessed 2026-12-27
+14. [Molex: Mini-SPOX 5264 catalogue page, current by wire size](https://www.rcscomponents.kiev.ua/datasheets/mx5264-n.pdf), at a distributor, accessed 2026-12-27
+15. [SO-ARM 102: specifications and tests](https://github.com/roboninecom/SO-ARM102/blob/main/docs/specifications.md), accessed 2026-12-27
+16. [Shaw and others: Cutting the Cord, equations 2 and 3 and table III](https://arxiv.org/abs/2603.09051), accessed 2026-12-27
+17. [Robonine: testing of the STS3215](https://robonine.com/testing-of-feetech-sts3215-servomotor-backlash-repeatability-and-torque/), accessed 2026-12-27
+18. [Diodes Incorporated: SMAJ series data sheet](https://www.diodes.com/assets/Datasheets/ds19005.pdf), accessed 2026-12-28
+19. [Robonine: practical comparison of smart serial servo motors](https://robonine.com/smart-serial-servo-motor-comparison-robotics/), accessed 2026-12-27

@@ -23,6 +23,7 @@ For the joints of arms, hands, heads, waists and legs. For wheels see [Choose a 
 | up to 0.2 N·m, with feeling: a finger, a small head | [Dynamixel XL330 or XC330](../components/motors/robotis-dynamixel-x.md) | $27, $103 |
 | up to 1 N·m: a desk arm | [Feetech STS3215](../components/motors/feetech-sts3215.md) | $17 to $22 |
 | up to 1.6 N·m, in the same space | Feetech STS3250 | $45 to $63 |
+| 1.6 to 5 N·m, and it must yield to a push | RobStride EduLite 05, RobStride 00 | $80, $125 |
 | 3 to 9 N·m: wrist and elbow of a kilogram-class arm | [Damiao DM-J4310, DM-J4340P](../components/motors/damiao-dm-j.md) | $120, $175 |
 | 20 N·m: its shoulder | Damiao DM-J8009P or RobStride 03 | $395, $306 |
 | 40 N·m: a waist, a leg | RobStride 04 | $330 |

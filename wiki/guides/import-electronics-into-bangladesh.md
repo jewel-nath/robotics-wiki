@@ -3,17 +3,17 @@ type: guide
 name: Import electronics and robot parts into Bangladesh
 summary: What a student, a maker or a small company pays and needs to bring boards, motors, lidars, batteries and finished robots into Bangladesh - the tax for each kind of part from the customs' own calculator, two customs rulings that matter for robots, express courier against cargo agent against your own import licence, radio permits, battery rules, and paying abroad.
 tags: [bangladesh]
-keywords: [import, customs, import-duty, hs-code, tti, advance-ruling, courier, dhl, fedex, cargo-agent, irc, bin, vat, btrc, noc, lithium-battery, jlcpcb, aliexpress, de-minimis, pcb, robot-parts]
+keywords: [import, customs, import-duty, hs-code, tti, advance-ruling, courier, dhl, fedex, cargo-agent, irc, bin, vat, btrc, noc, lithium-battery, jlcpcb, aliexpress, de-minimis, pcb, robot-parts, drone, caab, civil-aviation-rules]
 question: How do I bring electronics and robot parts into Bangladesh, and what do the taxes, papers and freight cost?
 options: ["buy in Bangladesh", "express courier in your own name", "post", "door-to-door cargo agent", "air cargo with your own import licence", "sea freight"]
 recommendation: "Buy batteries, cables, screws and boxes in Bangladesh: they carry the highest tax. Bring a few boards and parts by express courier and count on 30 to 65 percent tax plus the courier's fee. Use a door-to-door agent for 10 to 100 kg when you need no import papers, and your own import licence with a clearing agent once you sell in quantity and want the VAT back. Ask customs for a ruling before the first large order."
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-28
 ---
 
 # Import electronics and robot parts into Bangladesh
 
-For students, makers and small companies who order parts from China or elsewhere. The tax rates were read on 2026-12-24
+For students, makers and small companies who order parts from China or elsewhere. The part on drones is of 2026-12-28. The tax rates were read on 2026-12-24
 from the customs' own calculator, for the budget year 2026-27. They change every June. This is a builder's guide, not
 legal advice: before a large order ask a clearing agent (C&F agent).
 
@@ -128,9 +128,19 @@ summary (UN 38.3) [17]. Many couriers refuse loose cells. **Buy them here, or or
 
 ### Drones
 
-For drones the tax is the smallest question. A draft rule of 2024 asks for a registration at the aviation authority,
-with the import papers and a no-objection from the Ministry of Defence, for all but toys under 250 g without a camera
-[20]. We found no final text. Ask before you order one, or its parts as a set.
+For drones the tax is the smallest question. Read on 2026-12-28, the rules and the policy in the original Bangla. **This is a builder's reading and no legal advice: ask the aviation authority, CAAB, in writing before you import or fly one.**
+
+| Text | State | What it says |
+|---|---|---|
+| **Civil Aviation Rules 2026** (S.R.O. 377-Law/2026) [20] | gazette of 2026-10-19, in force 21 days later | A drone is an aircraft (rule 2). **No pilotless aircraft that can fly may be flown without the written approval of the authority's chairman** (rule 70). Aircraft and their parts are imported only on the conditions that the authorities set (rule 95). We found no exception for a low weight, a toy or a flight indoors |
+| Drone Registration and Flying Policy 2020 [21] | gazette of 2020-10-05, still published by the ministry and by BTRC | Classes by use. Recreation needs no permit in a green zone, by day and below 100 ft; densely populated places are not green. It needs registration only if the drone can fly above 100 ft or weighs more than 5 kg. **Education and research always need registration and permission.** Drones, and parts of drones, over 5 kg need a no-objection from the Ministry of Defence |
+| Import Policy Order 2026-2029 [22] | gazette of 2026-08-24 | Drones and drone parts may be imported in accordance with that policy (read in an unofficial translation) |
+| Drafts of 2021 and 2024 [23] | drafts only | The limits of 248 and 250 g that shops and forums name stand only here |
+
+- **The two texts pull apart.** The policy lets a hobby pilot fly in a green zone without asking. The rules stand higher and ask for written approval for everything without a pilot. **That is no new demand:** the rules of 1984, in force when the policy was made, said the same in their rule 118 [25], and in 2014 the authority asked for its permission even for toy planes [26]. We found no text that joins rules and policy. Only the authority can say which one it follows.
+- **What is clearly no flight:** a simulator, motors without propellers, and a drone that is fixed to a stand.
+- **Bans for a time:** all civil drones were stopped from 10 to 15 February 2026, for the election [24]. Look at the [authority's site](https://caab.gov.bd/) first.
+- **Motors, propellers and boards alone** are ordinary electrical goods in the tariff. Do not declare a drone as something else.
 
 ## Paying
 
@@ -181,4 +191,10 @@ If customs decides that it is a radio device (64.25 %), the tax becomes $120.79.
 17. [IATA: fact sheet on lithium batteries](https://www.iata.org/en/iata-repository/pressroom/fact-sheets/fact-sheet-lithium-batteries), accessed 2026-12-24
 18. [The Daily Star: the $300 card limit (2026-12-07)](https://www.thedailystar.net/business/news/300-card-limit-applies-only-general-online-purchases-bangladesh-bank-4354996), accessed 2026-12-24
 19. [Dhaka Tribune: imports without a letter of credit (2026-08-25)](https://www.dhakatribune.com/business/418305/imports-allowed-outside-lcs-without-value-limits), accessed 2026-12-24
-20. [The Daily Star: drone regulations in draft (2024)](https://www.thedailystar.net/tech-startup/news/new-drone-regulations-draft-licence-and-clearance-be-mandatory-3751206), accessed 2026-12-24
+20. [Ministry of Civil Aviation and Tourism: Civil Aviation Rules 2026, gazette, in Bangla](https://mocat.gov.bd/pages/notices/%E0%A6%AC%E0%A7%87%E0%A6%B8%E0%A6%BE%E0%A6%AE%E0%A6%B0%E0%A6%BF%E0%A6%95-%E0%A6%AC%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%A8-%E0%A6%9A%E0%A6%B2%E0%A6%BE%E0%A6%9A%E0%A6%B2-%E0%A6%AC%E0%A6%BF%E0%A6%A7%E0%A6%BF%E0%A6%AE%E0%A6%BE%E0%A6%B2%E0%A6%BE-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC-c87j6l-6ad99223e0cf9948293291c4), accessed 2026-12-28
+21. [BTRC: Drone Registration and Flying Policy 2020, gazette, in Bangla](https://btrc.gov.bd/pages/policies/drone-registration-and-flight-policy-2020-uom3v6-6a7b55876ab58a374345835c), accessed 2026-12-28
+22. [Trace Consulting: Import Policy Order 2026-2029, unofficial translation](https://traceconsultingltd.com/storage/958/IPO-2026-29-(English)---Unofficial-Translation.pdf), accessed 2026-12-28
+23. CAAB: [draft order of 2021](https://new.caab.gov.bd/corporate/drone.pdf), and The Daily Star: [regulations in draft, 2024](https://www.thedailystar.net/tech-startup/news/new-drone-regulations-draft-licence-and-clearance-be-mandatory-3751206), accessed 2026-12-28
+24. [Bangla Tribune: drones stopped for the election, 2026](https://www.banglatribune.com/others/933282/), accessed 2026-12-28
+25. [CAAB: Civil Aviation Rules 1984, part VI, rule 118](http://ops.caab.gov.bd/file-manager/p6.pdf), copy of 2009, accessed 2026-12-28
+26. The Daily Star: [the authority on drones without permission, 30 December 2014](https://www.thedailystar.net/no-drone-allowed-in-countrys-airspace-57769), accessed 2026-12-28

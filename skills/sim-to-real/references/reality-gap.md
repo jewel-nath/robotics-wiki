@@ -126,7 +126,24 @@ Run these before any policy:
 Tools for the URDF itself (check_urdf, RViz, `tf2_echo`) are in
 [ros2-robot-description](../../ros2-robot-description/SKILL.md).
 
+## 7. A robot that flies
+
+What small drones taught, read on 2026-12-28. Which simulator models what: [a drone](../../../wiki/guides/choose-a-simulator.md#a-drone).
+
+- **Leave the motor's lag out of training and nothing flies:** 0 of 10 policies on a real Crazyflie, 10 of 10 with it. Without the last commands as an input 5 of 10 hovered (Learning to Fly in Seconds, table II).
+- **Weigh the robot.** A policy trained for 40 g sank on a drone of 46.7 g. Give the throttle as the difference from hover, and measure hover just before the policy takes over (yuiseki's flight log).
+- **A pass mark without motion capture:** feed the logged motor commands and battery voltage of a real flight into the model, and compare the turning acceleration with the gyroscope's. StampFly's authors ask for an error under half of the signal and under
+  8 ms of extra delay. Their model "duty times voltage" failed with 1.04 and 0.97, one measured on a bench passed with 0.31 and 0.29.
+- **Accept a gain only for a family of robots,** with 0.4 to 0.7 of the computed torque and 8 to 15 ms of delay in their case. Gains tuned in simulation alone had a negative phase margin in the air.
+- **Clocks count.** In CrazySim a common clock for simulator and firmware halved the error of the path (Crazyflow, table 4).
+- **Drop broken pictures.** OpenCV returns half a JPEG without an error; 15 % of the pictures of one flight were broken.
+
 ## Sources
+
+- Eschmann et al., "Learning to Fly in Seconds" ([arXiv:2311.13081](https://arxiv.org/abs/2311.13081)); Schuck et al., "Crazyflow"
+  ([arXiv:2606.01478](https://arxiv.org/abs/2606.01478)); StampFly Ecosystem,
+  [simulation policy](https://github.com/M5Fly-kanazawa/stampfly_ecosystem/blob/527d736ca04ba65fb7afea937fea37074400c05b/docs/architecture/simulation-policy.md); yuiseki,
+  [first flights of a trained policy](https://github.com/yuiseki/m5-stampfly-fpv-autonomy/blob/7bd02fc290d93fd557a224eb3cec774bed1e9279/docs/sim/first-flights.md).
 
 - Tan et al., "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots", RSS 2018
   (arXiv:1804.10332): latency spike measurement, DC motor model, randomised parameters.

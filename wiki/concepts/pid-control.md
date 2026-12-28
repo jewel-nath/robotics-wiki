@@ -3,13 +3,13 @@ type: concept
 name: PID control
 summary: What the three gains P, I and D do to the speed of a wheel, how to find them, and why delay and full power make a loop swing; with a simulated motor to try your gains on.
 tags: [beginner-friendly]
-keywords: [pid, controller, gain, kp, ki, kd, tuning, overshoot, settling-time, integral-windup, feedforward, speed-control, encoder, loop, calculator]
+keywords: [pid, controller, gain, kp, ki, kd, tuning, overshoot, settling-time, integral-windup, feedforward, speed-control, encoder, loop, phase-margin, crossover, system-identification, drone, calculator]
 area: control
 calculator: tools/calc/pid.py
 prerequisites: []
 related: [motion, dc-gear-motor, ros2-control, encoder, casadi]
 evidence: built
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # PID control
@@ -89,9 +89,28 @@ It gets there in half a second and stays there under the brake. Now try it yours
 5. **Load it:** brake by hand, change the target, try an empty battery.
 
 **The simulated motor is too kind.** It knows no friction that holds it at the start, no play in the gears, no noise and no sagging battery. So begin on the robot with half the gains found
-here, wheels off the ground, one hand at the switch. The angle of a joint is another loop: an arm needs D, and a push against gravity.
+here, wheels off the ground, one hand at the switch. The angle of a joint is another loop: an arm needs D, and a push against gravity, or [it sags](why-a-servo-arm-sags.md).
 
 In ROS 2 the loop often runs in the motor or in [ros2_control](../../skills/ros2-control/SKILL.md). Do not put a second one round it before you know what the first one does.
+
+## A drone with brushed motors
+
+Here the loop holds a turning speed, and the motor is slow. Seen from the command it behaves like this:
+
+```text
+turning speed / command = K · e^(−s · td) / (s · (τ · s + 1))
+margin with P alone     = 90° − atan(ω · τ) − ω · td
+```
+
+τ is the lag of the motor, td the delay, ω the speed at which the loop crosses over. The builder of a 65 g drone with 8520 motors measured τ = 52 ms and td = 7 ms [3]. **Phase margin** is what is left before the loop swings by itself; 45° or more is a calm one. Computed:
+
+| Crossover | 10 rad/s | 15 | 20 | 25 |
+|---|---|---|---|---|
+| Margin with P alone | 58° | 46° | 36° | 27° |
+
+- **So P alone ends near 15 rad/s.** Faster needs a D part of the right size. The same builder's gains, found by hand, had 9° of margin; the ones worked out from the model had 49° [3].
+- **A faster loop hardly helps.** 1.5 periods of delay (assumed) cost at 25 rad/s 8.6° at 250 Hz, 5.4° at 400 Hz and 2.1° at 1,000 Hz. The motor costs 52°.
+- **Measure the model in the air, the right way.** Add a sweep r to the command, and log r, the command u and the turning speed y. Divide the two answers to the sweep: `H = S_ry / S_ru`. Output over input directly gives a wrong model, because the loop itself ties the two together. The StampFly's tools do it [4].
 
 ## Common mistakes
 
@@ -109,3 +128,5 @@ In ROS 2 the loop often runs in the motor or in [ros2_control](../../skills/ros2
 
 1. [WPILib: introduction to PID](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/introduction-to-pid.html), accessed 2026-12-25
 2. [WPILib: tuning a flywheel velocity controller](https://docs.wpilib.org/en/stable/docs/software/advanced-controls/introduction/tuning-flywheel.html), accessed 2026-12-25
+3. [A 65 g drone with an ESP32-S3, tuned from frequency sweeps, film of 2026-12-24](https://www.youtube.com/watch?v=iN1klabgvAk), accessed 2026-12-28
+4. [StampFly Ecosystem: system identification and tuning tools](https://github.com/M5Fly-kanazawa/stampfly_ecosystem/tree/527d736ca04ba65fb7afea937fea37074400c05b/tools/sysid), accessed 2026-12-28

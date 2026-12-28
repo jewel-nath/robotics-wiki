@@ -78,6 +78,10 @@ on the wire    25.4 %
 
 **Plenty of room.** But look at the last line: three quarters of the round is waiting. Now the same arm, asked `one-by-one` through an adapter that waits 16 ms each time: a round takes 200 ms, five rounds a second. Nothing on the arm has changed.
 
+**Under ros2_control** the open driver for these servos reads 4 bytes (place and speed) and writes 7 from each joint in every round [5]. That makes 2.3 ms with a
+return delay of 0, and 5.3 ms with 500 µs: 435 or 189 rounds a second at best (computed). The open [ROS 2 packages of the SO-101](../robots/so-101.md#ros-2) stay at 50 to 200 a second; 200 fits only with a return delay of 0. We found nobody who
+has measured the limit.
+
 A robot dog in our papers shows it: [reading twelve servos took 240 ms](../papers/sim-to-real.md#latency-of-cheap-servos), 20 ms for each.
 
 **CAN:** seven [Damiao](../components/motors/damiao-dm-j.md) joints, 8 bytes each way at 1 Mbit/s, need 1.9 ms on the wire. 200 rounds a second are comfortable; 500 leave no room for anything else.
@@ -106,3 +110,4 @@ A robot dog in our papers shows it: [reading twelve servos took 240 ms](../paper
 2. [Feetech: Python library for its servos, the packets](https://github.com/ftservo/FTServo_Python/blob/main/scservo_sdk/protocol_packet_handler.py), accessed 2026-12-25
 3. [Davis, Burns, Bril and Lukkien: CAN schedulability analysis, equations 1 to 3](http://profs.ic.uff.br/~julius/stre/CAN_Analysis.pdf), accessed 2026-12-25
 4. [ROBOTIS: XL430-W250, return delay time](https://github.com/ROBOTIS-GIT/emanual/blob/master/docs/en/dxl/x/xl430-w250.md), accessed 2026-12-25
+5. [feetech_ros2_driver: `read()` and `write()`](https://github.com/ros-physical-ai/feetech_ros2_driver/blob/main/src/feetech_ros2_driver.cpp), accessed 2026-12-27

@@ -35,7 +35,7 @@ from [Mechanics](mechanics.md).
 - **Then, or instead: [Gazebo tutorials](https://gazebosim.org/docs/latest/tutorials/)** by Open Robotics. Build a small robot and its world, move it, and give it sensors. Take it when your robot runs ROS 2, and you want its lidar and camera in the simulation. *Tutorial; intermediate; free; a simulated robot; from 2026.* These pages are for the newest Gazebo, Jetty. With ROS 2 Jazzy choose Harmonic at the top.
 - **Then, or instead: [Physical AI Learning](https://docs.nvidia.com/learning/physical-ai/)** by NVIDIA. Isaac Sim and Isaac Lab from the first scene to an SO-101 arm that learned its task in simulation. Take it when you have a strong NVIDIA card, or rent one, and need thousands of robots or pictures that look real. *Course; intermediate; free; a simulated robot; from 2026.* Begin with Getting Started With Isaac Sim. The part with the SO-101 ends on the real arm.
 
-[1 more for this stage](courses/README.md#simulation) in the list of courses.
+[3 more for this stage](courses/README.md#simulation) in the list of courses.
 <!-- index:end -->
 
 ## Build this

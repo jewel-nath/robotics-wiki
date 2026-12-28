@@ -129,6 +129,24 @@ to spare, and set it in the meta for the transport you use.
   subscriber gets nothing. A reliable publisher reaches both. Rules and the
   `ros2 topic info -v` check: [ros2-core](../../ros2-core/SKILL.md).
 
+### Measured over Wi-Fi
+
+By one builder with a first ESP32, Jazzy and a home's mesh network, published in December 2026 at
+[esp32-ros2-robot](https://github.com/sramireddy2/esp32-ros2-robot/tree/06f3990f2f436ed7a7cf6648dd525d52bfca9585) and read on 2026-12-28.
+One set-up: take the pattern, not the numbers.
+
+| Setting | Result |
+|---|---|
+| Reliable, defaults, 20 messages a second asked | 6 a second: each one waits for its answer |
+| Reliable, session timeout 0 | 16 to 19 a second |
+| Best-effort commands to the robot | 89 of 90 arrive |
+| Ping without ROS traffic, and with it | 10 ms, none lost; 25 to 35 ms, 13 to 30 % lost |
+| Agent in Docker Desktop on Windows | up to 384 ms more, by its UDP path; a native program 3 ms at most |
+| New session after the agent's restart | 20 to 30 s |
+| Control loop on the other core | up to 691 µs late; within 7 µs after three cures: network tasks tied to core 0, no flash access while it moves, the loop's timer set up on its own core |
+
+Good for telemetry and slow targets, never for a balance loop.
+
 ## Message memory
 
 The C message structs hold pointers for strings and sequences; the firmware must give them memory.

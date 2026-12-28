@@ -7,7 +7,7 @@ keywords: [wheel, omni-wheel, omniwheel, mecanum, mecanum-wheel, traction-wheel,
 kind: [wheel, caster]
 alternatives: [waveshare-ddsm115, zltech-zllg, rev-maxswerve]
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # Wheels and casters
@@ -25,6 +25,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|---|
 | Mecanum wheel set, 96 mm (3213-3606-0002) | goBILDA | 96 | — | — | 207 | — | — | [$169.99](https://www.gobilda.com/96mm-mecanum-wheel-set-70a-durometer-bearing-supported-rollers/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/96mm-mecanum-wheel-set-70a-durometer-bearing-supported-rollers/) | The price is for all four, the mass for one. The rollers turn in ball bearings |
 | Omni wheel, 96 mm (3624-0014-0096) | goBILDA | 96 | 14 | — | 119 | — | — | [$21.99](https://www.gobilda.com/96mm-omni-wheel-14mm-bore-50a-durometer/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/96mm-omni-wheel-14mm-bore-50a-durometer/) | Screws to goBILDA's hubs on its 16 or 32 mm pattern. Rollers of 50 Shore A |
+| Omni wheel, 72 mm (3624-0014-0072) | goBILDA | 72 | 14 | — | 89 | — | — | [$19.99](https://www.gobilda.com/72mm-omni-wheel-14mm-bore-50a-durometer/), 2026-12-28 | [2026-12-28](https://www.gobilda.com/72mm-omni-wheel-14mm-bore-50a-durometer/) | 28 mm wide by the maker's STEP. To run free it turns on two flanged bearings of 8 x 14 mm |
 | 4" omni-directional wheel (276-8107) | VEX Robotics | 101.6 | — | — | 105 | — | — | — | [2026-12-25](https://www.vexrobotics.com/wheels.html) | Sold in pairs. The shop showed only Hong Kong dollars, HK$255 for two. Made for VEX's square shafts, so another motor needs a printed hub |
 | 100 mm omni wheel (14049) | Nexus Robot | 100 | — | 20 | 290 | Ø100 × 16 | — | [$23.69](https://www.robotshop.com/products/100mm-omnidirectional-wheel-brass-bearing-rollers), 2026-12-25 | [2026-12-25](https://www.robotshop.com/products/100mm-omnidirectional-wheel-brass-bearing-rollers), a seller's figures | 18 rubber rollers on brass tubes. The hub for your shaft is sold apart. The price has the US customs duty in it |
 | Hogback wheel, 96 mm (3626-0014-0096) | goBILDA | 96 | — | — | 82 | — | — | [$9.99](https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/hogback-traction-wheel-96mm-diameter-50a-durometer/) | Silicone rubber of 50 Shore A. Needs a hub for your shaft |
@@ -55,6 +56,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | A heavy base with [swerve modules](../motors/rev-maxswerve.md) | Colson wheel, 4 in | [CMU's Pixel](../../robots/cmu-pixel.md) drives on Colson wheels |
 | The third foot, up to a kilogram or two | a ball caster | small and light |
 | The third foot of anything heavier | a swivel caster | rolls over a sill that stops a ball |
+| Two free feet in front, under an [arm that reaches forward](../../guides/choose-a-base-and-its-motors.md#casters-in-front-or-behind-when-an-arm-reaches-forward) | two 72 mm omni wheels | they need no room to swing and do not kick when the robot backs up |
 
 ## Using it
 
@@ -67,6 +69,25 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **Load:** divide the robot's mass by one wheel less than it has. Of the wheels here only the Nexus one has a figure, 20 kg [2]. Test the others with
   twice the load.
 - **A wheel pushes with torque ÷ radius.** A bigger one is faster and weaker.
+
+## Over a sill
+
+A wheel of radius r climbs a sharp edge of height h when it is pulled with load × √(h · (2r − h)) ÷ (r − h) [3]. From that (computed, slow driving, rigid wheel):
+
+| Free wheel or ball | 10 mm edge | 13 mm | 20 mm |
+|---|---|---|---|
+| ball, 25 mm | 4.6 × its load | never | never |
+| 40 mm | 1.7 × | 2.7 × | never |
+| 50 mm | 1.3 × | 1.8 × | 4.9 × |
+| 60 mm | 1.1 × | 1.5 × | 2.8 × |
+| 75 mm | 0.9 × | 1.2 × | 1.9 × |
+
+**A driven wheel has the same limit in its grip.** Standing before the edge, a 100 mm tyre needs friction of 0.74 for 10 mm and 1.3 for 20 mm; rubber on a clean floor gives 0.6 to 0.9 (assumed). Two things help: **a run-up**, which is worth up to 6 mm at 0.35 m/s,
+and **a bevelled sill**. So 20 mm with a sharp edge is no task for a small robot without sprung or lifting wheels.
+
+**What makers promise:** [TurtleBot3](../../robots/turtlebot3.md) 10 mm [4], Kobuki 12 mm on 70 mm wheels [5], every Roomba 16 mm [6].
+
+**On carpet** a small wheel rolls much harder: a 75 mm wheelchair caster under 10 kg took 0.9 N on tile and 5.6 N on low pile, a 100 mm one 0.6 and 3.4 N (measured by M. Huang [7]). Nobody we found has measured balls, or thick pile.
 
 ## Traps
 
@@ -87,3 +108,8 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 
 1. [LeKiwi: bill of materials](https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/BOM.md), accessed 2026-12-25
 2. [RobotShop: Nexus Robot 100 mm omni wheel](https://www.robotshop.com/products/100mm-omnidirectional-wheel-brass-bearing-rollers), accessed 2026-12-25
+3. [University College Cork: pulling a wheel over a step, problem 7.2.1](https://www.ucc.ie/en/media/electronicjournals/understandingphysics/pdfs/solutions/chapter7solutions/7.2.1Solution.pdf), accessed 2026-12-28
+4. [ROBOTIS: TurtleBot3 features](https://emanual.robotis.com/docs/en/platform/turtlebot3/features/), accessed 2026-12-28
+5. [Kobuki: specifications](https://kobuki.readthedocs.io/en/devel/specifications.html), accessed 2026-12-28
+6. [iRobot: the highest threshold that Roomba crosses](https://homesupport.irobot.com/articles/en_US/Knowledge/5825), accessed 2026-12-28
+7. [M. Huang, Georgia Tech, 2017: rolling resistance of wheelchair casters and wheels, tables 12 and 13](https://repository.gatech.edu/server/api/core/bitstreams/5ccf90db-a8dd-4f49-a172-9ffa98ddcabb/content), accessed 2026-12-28

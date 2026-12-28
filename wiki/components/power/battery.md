@@ -3,11 +3,11 @@ type: part
 name: Batteries
 summary: "Which battery a robot should carry, from one flat cell to a 24 V box: ready packs with protection first, bare cells last, with the rules for charging, storing, a damaged pack and the plane, each from an official body or a maker."
 tags: [power-design, safety]
-keywords: [battery, lipo, li-ion, lifepo4, lfp, nimh, 18650, 21700, battery-pack, power-bank, power-station, power-tool-battery, 3s, 4s, 8s, 12v, 24v, molicel, murata, vtc6, bioenno, litime, ryobi, dewalt, anker, solix, talentcell, gens-ace, charger, charging, storage, flight, air-transport]
+keywords: [battery, lipo, li-ion, lifepo4, lfp, nimh, 18650, 21700, battery-pack, power-bank, power-station, power-tool-battery, 3s, 4s, 8s, 12v, 24v, molicel, murata, vtc6, bioenno, litime, ryobi, dewalt, anker, solix, talentcell, gens-ace, charger, charging, storage, flight, air-transport, 1s, lihv, whoop, drone, internal-resistance, c-rating, swollen]
 kind: [battery, power-supply]
 alternatives: [bms]
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-28
 ---
 
 # Batteries
@@ -39,6 +39,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | INR-21700-P45B | Molicel | 3.6 | 4.5 | — | 45 | — | 69 | Ø21.6 × 70.2 | — | [$8.75](https://www.batteryjunction.com/products/molicel-inr21700-p45b), 2026-12-24 | [2026-12-24](https://www.molicel.com/product/inr-21700-p45b/) | A bare cell without protection. The shop named a wait until 15 February |
 | 3x2 AA battery holder | Maker's Pet | 9 | — | — | — | — | 15 | 58 × 47.5 × 28.5 | — | [$3.50](https://makerspet.com/product/3x2-aa-battery-holder/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/3x2-aa-battery-holder/) | The cells are not in it, and the mass is without them. Open wires of 26 AWG: look twice which one is plus |
 | 14500 7.4 V 800 mAh Li-ion battery (PC003) | Bambu Lab | 7.4 | 0.8 | — | 3 | — | 50 | — | — | [$4.59](https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs), 2026-12-25 | [2026-12-25](https://us.store.bambulab.com/products/14500-7-4v-800mah-li-ion-battery-1pcs) | It switches off below 5.8 V. Charge with 0.16 A as a rule and 0.8 A at most. Plug XH2.54 with 2 pins |
+| BT2.0 550 mAh 1S battery, pack of 4 | BETAFPV | 3.8 | 0.55 | — | 22 | 44 | 14 | 69.5 × 16.2 × 6.5 | bt2.0 | [$15.99](https://betafpv.com/products/bt2-0-550mah-1s-battery-4pcs), 2026-12-28 | [2026-12-28](https://betafpv.com/products/bt2-0-550mah-1s-battery-4pcs) | The price is for four. The currents are the label's 40C and 80C. No protection inside. Full at 4.35 V, which only a charger for LiHV reaches |
 
 **Power supply**
 
@@ -56,11 +57,48 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | A gadget or a desk pet, one cell | a flat pouch with its protection board on it, such as Adafruit's | [Stack-chan](../../robots/stack-chan.md) |
 | Bus servos on 5 V and a Raspberry Pi | a power bank | [LeKiwi](../../robots/lekiwi.md) in its 5 V version |
 | A small robot on 12 V | a 3-cell pack with protection. Check its amps: the TalentCell gives 3 A, less than one arm can ask for | [TurtleBot3](../../robots/turtlebot3.md), LeKiwi in its 12 V version |
+| A drone under 100 g | one light cell of 300 to 750 mAh with a BT2.0 plug: [below](#one-cell-for-a-small-drone) | [StampFly](../../robots/stampfly.md), [Crazyflie](../../robots/crazyflie.md) |
 | A walking or balancing robot of a few kilograms | a power-tool battery, with a holder from its maker or printed | [Upkie](../../robots/upkie.md) on RYOBI, [Pupper v3](../../robots/pupper-v3.md) on DeWalt |
 | Two arms on a cart | a small power station | [XLeRobot](../../robots/xlerobot.md), [XLeRobot-Pro](../../robots/xlerobot-pro.md) |
 | A 24 V base with arms, from about 20 kg | an 8-cell LiFePO4 pack | [YOR](../../robots/yor.md), [OpenAMRobot](../../robots/openamrobot.md) |
 | A fast car | a 3-cell model-car pack, with an alarm for low voltage | [F1TENTH](../../robots/f1tenth.md) |
 | A school or contest whose rules ask for nickel cells | the NiMH pack | goBILDA's kits |
+
+## A power-tool pack
+
+Five cells, 72 to 100 Wh, its own fast charger, a rail that holds it, and a shop in every town. That makes it the easiest removable pack for a robot of 5 to 10 kg on 12 to 24 V. "20 V" and "18 V" are the same thing: 21 V full, about 15 V when it should stop.
+
+**It does not protect itself, or not all of itself.** That is the trap:
+
+| Make | Who stops it when it is empty |
+|---|---|
+| DeWalt | the tool. The poles are always live: "it's up to the equipment to perform a low voltage cutoff" (a teardown [15]) |
+| Makita | the tool; the pack counts deep discharges and may lock itself for ever (a teardown [16]) |
+| Ryobi | the pack, in an old 1.3 Ah one that was opened [17] |
+| Others | not known. Measure it before you trust it |
+
+- **So your robot needs a cut-off of its own,** at about 15 V, best on its power board. [Pupper v3](../../robots/pupper-v3.md) has none, and its makers write: not longer than 40 minutes [18].
+- **Or buy a dock that has one.** goBILDA's Smart Dock for DeWalt's rail opens at 14 V after 5 seconds, at 12 V at once, and when it gets hot [19]. It costs about as much as the pack. It trips on current only at 200 A, so a fuse still belongs behind it. After a cut
+  take the pack out: the dock goes on drawing a little.
+- **No maker we found names the highest current.** 10 to 15 A for seconds are less than any saw takes (our judgement).
+- **Below 100 Wh** a pack flies in the cabin and is easier to send. By air a loose pack goes on cargo planes only, at most 30 % charged; since January 2026 the 30 % hold for packs beside a device too [20].
+
+## One cell for a small drone
+
+Here grams and resistance count, and the label says little. The Czech shop Rotorama measures every cell on one bench; eight of 300 to 550 mAh, labelled 75C to 150C, gave [21]:
+
+| Figure | Measured |
+|---|---|
+| Capacity | 88 to 101 % of the label |
+| Resistance with plug and leads | 39 to 74 mΩ |
+| Voltage at 30C, half empty | 3.19 to 3.44 V |
+| Mass | 8 to 15 g |
+
+- **Work out the drop from the resistance:** 8 A through 75 mΩ of cell, plug and wires are 0.6 V (computed). A drone that hovers at 3.8 V may stand at 3.2 V at full power.
+- **LiHV cells are charged to 4.35 V** and need a charger that knows it. A usual one, such as the TP4056 on many boards, stops at 4.2 V: safe, but not full.
+- **A protection board inside may cut off in the air.** One of Bitcraze's early cells did so above 4 A [22]. A cell without one needs a drone that lands in time: at 3.3 to 3.4 V under load.
+- **A cell for a gadget** gives 1C or 2C. It cannot fly a drone.
+- **Which plug:** [not the small white one](power-connector.md#one-cell-plugs).
 
 ## The rules that prevent a fire
 
@@ -74,6 +112,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | **Cover the poles** whenever nothing is plugged in | bare cells short on keys and coins, warns the U.S. product safety commission [8] |
 | **Stop using it** when it smells, changes its colour or shape, leaks, gets too hot or makes noises | the Fire Administration's list [3] |
 | **Never into the household waste.** Tape the poles and take it to a collection point | U.S. environmental agency [9] |
+
+**A swollen or dented cell:** the environmental agency says to tape its poles and to lay it in sand, cat litter or vermiculite, in a plastic container and not in a metal one [23].
 
 **If it burns:** do not fight it. Get everybody out and call the fire service [10]. What a [bag, a box and an extinguisher](../../lab-tools/safety/lipo-bag-extinguisher.md) can do
 and what not.
@@ -128,3 +168,12 @@ Lines without a source number are the wiki's own advice.
 12. [Adafruit: "RC" type batteries](https://learn.adafruit.com/li-ion-and-lipoly-batteries/rc-type-batteries), accessed 2026-12-24
 13. [Adafruit: multi-battery packs](https://learn.adafruit.com/li-ion-and-lipoly-batteries/multi-battery-packs), accessed 2026-12-24
 14. [CUKTECH: 15 Power Bank SE](https://cuktech.com/collections/frontpage/products/cuktech-15se-power-bank-20000mah-85w-max), accessed 2026-12-24
+15. [Syonyk: DeWalt 20V MAX 6 Ah pack, teardown (2017)](https://sevarg.net/2017/04/22/dewalt-20v-max-60ah-pack-teardown), accessed 2026-12-28
+16. [Syonyk: Makita BL1830 pack, teardown (2020)](https://www.sevarg.net/2020/01/18/makita-and-rayovac-battery-pack/), accessed 2026-12-28
+17. [Syonyk: Ryobi ONE+ packs, teardown (2017)](https://www.sevarg.net/2017/05/21/ryobi-one-lithium-nicd-tool-battery/), accessed 2026-12-28
+18. [Pupper v3: operation](https://pupper-v3-documentation.readthedocs.io/en/latest/using_pupper/operation.html), accessed 2026-12-28
+19. [goBILDA: Smart Dock, manual](https://www.gobilda.com/content/downloads/3104-0020-0001_User-Manual.pdf), accessed 2026-12-28
+20. [IATA: lithium battery guidance document 2026](https://www.iata.org/contentassets/05e6d8742b0047259bf3a700bc9d42b9/lithium-battery-guidance-document.pdf), accessed 2026-12-28
+21. [Rotorama: measured cells, one cell in a row](https://batt.rotorama.cz/en?cells=1), accessed 2026-12-28
+22. [Bitcraze forum: motors tested, and the first cell's cut-off](https://forum.bitcraze.io/viewtopic.php?t=871), accessed 2026-12-28
+23. [U.S. Environmental Protection Agency: collecting damaged small batteries, May 2026](https://www.epa.gov/system/files/documents/2026-05/collecting_household_small_format_damaged_and_defective_batteries.pdf), accessed 2026-12-28

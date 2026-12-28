@@ -61,6 +61,7 @@ python skills/pcb-kicad-checks/scripts/check-esp32s3-pin-map.py pin-map.json
    [AP2112](https://www.diodes.com/assets/Datasheets/AP2112.pdf) typically loses 0.25 V at 600 mA, so under about 3.55 V
    its output sinks with the battery. The module needs 3.0 V. A buck-boost converter such as the
    [TPS63802](https://www.ti.com/product/TPS63802) (1.3 to 5.5 V in, 2 A) holds 3.3 V until the cell is empty.
+   **With motors on the same cell it is a must:** [the sums](../../wiki/components/power/voltage-converter.md#33-v-from-one-cell-beside-motors).
 4. **Reset (EN).** 10 kΩ to 3.3 V and 1 µF to ground, a short trace, never open. **With a battery, a slow or an unstable
    supply that is not enough:** add a voltage supervisor that trips near 3.0 V, such as a
    [TLV803S](https://www.ti.com/product/TLV803) of 2.93 V. Without it the chip may not start, or may fail to erase its
@@ -117,10 +118,25 @@ python skills/pcb-kicad-checks/scripts/check-esp32s3-pin-map.py pin-map.json
 | charges with one cable, not with another | one resistor shared by both CC pins | 5.1 kΩ on each |
 | crashes when PSRAM is used | something is wired to 35, 36 or 37 | free them |
 | a motor twitches at power-up | its transistor's gate floats | a pull-down |
+| a motor runs as soon as another board is plugged in | that board pulls the pin up: 4.7 kΩ against your 10 kΩ leaves 2.2 V at the gate | 1 kΩ to ground on that pin |
+| board on battery takes power from USB's side, or its load switch heats up | a warm Schottky leaks into the gate of the P-MOSFET that shares the load: 60 µA through 100 kΩ (computed from a B5819W's curve at 75 °C) lift the gate and close it halfway | 10 kΩ from that gate to ground |
 | good range on the desk, poor in the case | metal, battery or cable near the antenna | 15 mm free, then test again in the closed case |
 
 An opened reel of modules takes up water (moisture level 3): solder them within 168 hours, or bake them first. An
 assembly service does this for you.
+
+## An ESP32-P4 is another board
+
+It has no radio and no core supply of its own. From Espressif's
+[P4 guidelines](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32p4/index.html) v2.1 (2026-12-04), read on 2026-12-28:
+
+- **Four layers at least,** the second one ground without any signal trace. 3.3 V main trace 25 mil, core supply, VDD_LDO and VDD_DCDCC 20 mil, the other supplies 10 mil.
+- **The core supply needs a converter beside the chip, and only five are allowed:** ETA3485, RY3420, BL8028, LP3219 and TLV62569DBVR. The SY8088 left the list on 2026-12-04. None that empties its output
+  when it is off, and no sister type of a listed one: the chip may not wake from deep sleep.
+- **Chips of revision 3.x** need two resistors of 499 kΩ and 22 pF at that converter, and pin 54 on the core supply. A program built for v1.x
+  [does not run on v3.x](https://documentation.espressif.com/esp32-p4-chip-revision-v3.x_user_guide_en.pdf), which want ESP-IDF 5.5.3 or later.
+- **The crystal** at least 4.5 mm from the chip, without vias in its lines.
+- **Bare chip or module?** The bare chip with its parts and an ESP32-C5-MINI-1 beside it take about 600 mm², a finished module with a C6 625 mm² (computed from their sizes). You save about a gram. Take the module.
 
 ## Checks
 

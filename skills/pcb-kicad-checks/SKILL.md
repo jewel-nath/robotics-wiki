@@ -75,6 +75,8 @@ kicad-cli sch export netlist --format kicadxml -o board.xml board.kicad_sch
 - **An unpowered part is invisible to all of these.** They compare files. Whether a divider feeds a dead chip is step 5 of
   the [gate](../pcb-freeze-gate/SKILL.md).
 - **LCSC's stock is not JLCPCB's.** One buffer read 0 at LCSC and 30,184 at JLCPCB. An assembly order draws from JLCPCB's.
+- **A JLCPCB number that begins with `C99`,** at a few cents and never in stock, is a place for a part that the customer sends in. It is not for sale.
+- **The same name, another chip.** A seller lists its own part as "ICM-42688-P(TOKMAS)". Check maker and number, not the name: [look-alikes](../../wiki/components/sensors/imu.md#look-alike-chips).
 - **KiCad's XML writes a pin's name with its number** (`IO0_27`), so a check that compares names must strip it.
 - **Scripts that read web pages break when the page changes.** Compare one number with the page by eye before trusting a run.
 - **pcbnew scripts have traps of their own:** [references/pcbnew.md](references/pcbnew.md), before writing one.

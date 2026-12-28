@@ -71,6 +71,8 @@ grip                  0.311
 
 ## In practice
 
+- **Which wheels brake?** If the braking wheels are the front ones, the robot tips at `g · d / h`. If they stand behind and casters in front, braking takes the load off them, so they slide first, from `g · µ · d / (L + µ · h)` with L between
+  the axles and d from the centre of mass to the casters (computed, and the same in a MuJoCo run of 2026-12-28). Such a robot stops later, and falls forward only when something holds the casters. Starting, or braking in reverse, lifts the casters instead: `g · d / h` to the drive axle.
 - **Do the sum for the worst pose:** arm out over the front, load in the hand, lift up. And for each side: front, back, left, right.
 - **Find the height of the mass.** Add up the parts from the CAD. Or tilt the robot carefully, held by two people, until it balances: h = d / tan(angle).
 - **A caster counts where its wheel touches,** and that point moves when it swings round. Three wheels make a triangle: the edge runs slantwise and is nearer than it looks.

@@ -10,6 +10,8 @@ steered wheels. Versions are given where they matter; the rest was seen on 4.0.1
 - **A tyre cylinder rolls onto its outer edge,** so the simulated robot stood about 1.3° longer sideways than on paper.
 - **Four rigid wheels on a flat floor are one too many for statics.** The split between diagonals then comes from contact
   stiffness, not physics; only the front-to-back split can be trusted.
+- **Wheels with hardly any mass sink into the floor,** and the odometry is wrong for no real reason. In a 7 kg robot with wheels of 1 g the tyres sank 3.6 mm of 50, rolled on a smaller radius, and four quarter turns ended 12.7° off. With the
+  wheels' real 0.77 kg and `solref=".004 1"` on tyres and floor it was 0.1°. The sign of it: the error stays the same when you halve the friction.
 - **A hard end stop flipped a robot.** Use a soft one: `solref_limit` of `[0.05, 1.0]`.
 - **A body with no `<inertial>` takes its mass from its shapes,** a mesh as if it were water. A drawn-only shape there needs
   `mass="0"`.

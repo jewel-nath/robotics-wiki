@@ -17,19 +17,19 @@ search and a slider that shows which robots you can build for your money.
 <!-- index:start -->
 | Section | Holds | What you find |
 |---|---|---|
-| [Robots](wiki/robots/README.md) | 120 robots | what each one is, how it works and moves, what it costs, what to copy from it |
+| [Robots](wiki/robots/README.md) | 126 robots | what each one is, how it works and moves, what it costs, what to copy from it |
 | [Build with AI](wiki/build-with-ai/README.md) | 6 jobs, 98 AI tools | every way to do PCB design, 3D CAD, 2D drawings, simulation, firmware and robot software with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps |
-| [Guides](wiki/guides/README.md) | 32 guides | which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences; from CAD to a robot model; what a robot must meet before it is sold; and what to check when something goes wrong |
-| [Components](wiki/components/README.md) | 66 pages, 426 models | motors, drivers, sensors, computers, microcontrollers, power, CAN and radio, screens and sound, wheels and frames: figures, traps, today's price, and the robots that use each |
+| [Guides](wiki/guides/README.md) | 42 guides | which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences; from CAD to a robot model; what a robot must meet before it is sold; and what to check when something goes wrong |
+| [Components](wiki/components/README.md) | 70 pages, 453 models | motors, drivers, sensors, computers, microcontrollers, power, CAN and radio, screens and sound, wheels and frames: figures, traps, today's price, and the robots that use each |
 | [Lab Tools](wiki/lab-tools/README.md) | 40 tools, 92 models | what stays on the bench: tools to measure, solder, wire, print and test, a cheap and a better one of each with today's price, and sets that say what a job needs |
 | [Software](wiki/software/README.md) | 87 pages | tools and libraries: CAD, circuit board and slicing programs, simulators, ROS 2 packages, perception, navigation, manipulation and firmware |
 | [Robot Learning](wiki/robot-learning/README.md) | 49 pages | policies, models, datasets, frameworks and benchmarks |
-| [Education](wiki/education/README.md) | 73 courses in 10 stages | how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage, and which mathematics you need for it; with a way through it for a pupil, a programmer, an engineer and somebody who builds with an AI agent |
-| [Concepts](wiki/concepts/README.md) | 16 concepts | how things work, with formula, example and a calculator for your own numbers: drive motors, arm joints, gears, motor heat, batteries, wire and fuse, PID, wheels and odometry, quaternions, inverse kinematics, tipping, Kalman filter, bus speed, cameras, delay |
-| [Papers](wiki/papers/README.md) | 120 papers | ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used |
+| [Education](wiki/education/README.md) | 80 courses in 10 stages | how to learn robotics step by step, from the first program to a robot that learns: what to know, which course to take, what to build at each stage, and which mathematics you need for it; with a way through it for a pupil, a programmer, an engineer and somebody who builds with an AI agent |
+| [Concepts](wiki/concepts/README.md) | 17 concepts | how things work, with formula, example and a calculator for your own numbers: drive motors, arm joints, gears, motor heat, batteries, wire and fuse, PID, wheels and odometry, quaternions, inverse kinematics, tipping, Kalman filter, bus speed, cameras, delay |
+| [Papers](wiki/papers/README.md) | 126 papers | ideas worth borrowing from research, each in one sentence, with when to use it, what to watch out for, and whether its code and drawings may be used |
 | [Applications](wiki/applications/README.md) | 9 areas | problems, products, gaps and project ideas, from farming to schools |
 | [Playbooks](playbooks/README.md) | 12 stages | the path from an idea to a working robot |
-| [Skills](skills/README.md) | 39 skills | steps an agent follows, many of them with tested scripts |
+| [Skills](skills/README.md) | 40 skills | steps an agent follows, many of them with tested scripts |
 | [Connections](mcp/README.md) | FreeCAD, KiCad | how to let an agent work in the real program |
 <!-- index:end -->
 

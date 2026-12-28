@@ -68,6 +68,16 @@ steps to cover    13
 
 **Ten centimetres blind.** Good for a cup that stands still, useless for one that rolls. With [ACT](../robot-learning/policies/act.md) and its 5 ms [1] it would be 24 mm, and then camera and motor are the larger part.
 
+## What others measured
+
+| Part | Time | Source |
+|---|---|---|
+| USB camera, from the thing to the screen, 30 pictures a second | 78 and 112 ms, middle values of two cameras | [USB cameras](../components/sensors/usb-camera.md#using-it) |
+| Feetech STS3215, from the command to the first motion | 48 to 56 ms with P = 16, 40 to 50 ms with 32; halfway at about 70 ms | [why a servo arm sags](why-a-servo-arm-sags.md) |
+| Reading and commanding six of them in one message each | 2 to 5 ms, computed | [how fast a bus is](how-fast-a-bus-is.md) |
+
+So a small arm is blind for about 0.13 to 0.18 s even when the policy takes no time at all. The assumed 30 ms and 50 ms above are kind ones.
+
 ## In practice
 
 - **Measure the whole way at once:** film the hand and a lamp with a phone at 240 pictures a second. Switch the lamp, let the program move at once, count the pictures between.

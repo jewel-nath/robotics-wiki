@@ -61,7 +61,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 The first ESP32 is still the better buy for Bluetooth Classic, wired Ethernet, more than four hardware encoders, or firmware written for
 it: [Classic ESP32](espressif-esp32.md) has the comparison, its boards and its traps. It has 16 LED PWM channels against the S3's 8; both have
-one TWAI [1][4]. The micro-ROS component also lists the newer ESP32-C6 and ESP32-P4 [8].
+one TWAI [1][4]. The micro-ROS component also lists the newer ESP32-C6 and ESP32-P4 [8]. The whole family side by side: [which ESP32](../../guides/choose-an-mcu-and-firmware-stack.md#which-esp32).
 
 ## Traps
 
@@ -72,7 +72,8 @@ one TWAI [1][4]. The micro-ROS component also lists the newer ESP32-C6 and ESP32
 - **Does not always start with a joystick or battery divider connected.** For the first 5 ms an analog pin must be at most
   1.4 V or above 2.0 V; a joystick at rest gives 1.65 V. Espressif wrote this down in November 2026 [9]. Power that part
   from a pin or a switch that the firmware turns on after the start, or lower its voltage.
-- **Resets when servos move.** Give servos their own supply; power the board one way only [2].
+- **Resets when servos or motors move.** Give servos their own supply; power the board one way only [2]. On one lithium cell beside motors it needs a [buck-boost converter](../power/voltage-converter.md#33-v-from-one-cell-beside-motors).
+- **A control loop is slower than expected.** The usual instruction cache of 16 KB is too small for a loop with an estimator: [how to make it fast](../../../skills/fw-mcu/references/esp-idf.md#a-fast-control-loop-on-the-s3).
 - **PSRAM missing in PlatformIO.** `esp32-s3-devkitc-1` describes the N8, with 8 MB flash and no
   PSRAM [5]: set your variant's flash size and octal PSRAM, or that memory goes unused.
 

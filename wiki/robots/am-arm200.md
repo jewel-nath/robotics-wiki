@@ -111,9 +111,9 @@ carry no price, and one Waveshare board counts as $5, the other $12.47 [2]. Kits
   LeRobot 0.7 dropped for the rustypot library; its list of supported servos lacks the STS3095 [7].
   The fork follows LeRobot only when its author merges a release.
 - **The supply is small:** 12 V 4 A [2] for three servos that each stall at about 10 A [8][9][10].
-- **Servo figures conflict.** Feetech gives 35 kg·cm rated at 8.4 V [8], sellers 22.5 [9][10]. At
-  rated torque the shoulder then holds 0.31 kg or only 0.07 kg at the jaw tip (computed). Which one
-  fits the BOM's 12 V, 1/399 servo is open.
+- **At its rated torque the shoulder holds only 0.07 kg** at the jaw tip (computed). Feetech's web page says 35 kg·cm rated at 8.4 V [8], which would
+  make it 0.31 kg, but its own [data sheet](../components/motors/feetech-sts3215.md) says 25 at 8.4 V and 22.5 at 7.4 V, as the sellers do for the 12 V servo
+  [9][10].
 
 ## What to reuse
 

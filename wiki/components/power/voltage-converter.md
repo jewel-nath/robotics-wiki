@@ -3,11 +3,11 @@ type: part
 name: Voltage converters
 summary: "Boards that make a steady 5 V, 12 V or 19 V from a robot's battery: when stepping down is enough and when it must step up too, which one feeds a Raspberry Pi 5, a Jetson or a mini PC, and why the amps in the name are not the amps you get."
 tags: [power-design, raspberry-pi, jetson]
-keywords: [voltage-converter, dc-dc, buck, boost, buck-boost, step-down, step-up, regulator, bec, ubec, 5v, 12v, 19v, pololu, d36v50f5, d36v50f12, d42v110f5, s13v30f5, u3v70a, mini-box, dcdc-usb, powerstream, ups-hat, raspberry-pi-5, nuc, dropout]
+keywords: [voltage-converter, dc-dc, buck, boost, buck-boost, step-down, step-up, regulator, bec, ubec, 5v, 12v, 19v, pololu, d36v50f5, d36v50f12, d42v110f5, s13v30f5, u3v70a, mini-box, dcdc-usb, powerstream, ups-hat, raspberry-pi-5, nuc, dropout, 3.3v, ldo, tps63802, tps63020, ap2112k, brownout, esp32, drone]
 kind: converter
 alternatives: [battery]
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-28
 ---
 
 # Voltage converters
@@ -22,6 +22,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | D36V50F5 (4091) | Pololu | 5.5-50 | 5 | 5.5 | — | — | 25.4 × 25.4 × 9.5 | — | [$44.95](https://www.pololu.com/product/4091), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4091) | 3.5 to 8 A, by the input voltage. Pololu rations its stock and takes back orders |
 | D42V110F5 (5671) | Pololu | 5-60 | 5 | 11 | — | — | 31.8 × 43.2 × 9 | — | [$69.95](https://www.pololu.com/product/5671), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/5671) | 8 to 15 A, by the input voltage. Pololu rations its stock and takes back orders |
+| RSD-60G-12 | MEAN WELL | 9-36 | 12 | 5 | — | 290 | 128 × 60 × 25 | screw terminal | [$43.70](https://www.digikey.com/short/jnnh51), 2026-12-28 | [2026-12-28](https://www.meanwell.com/Upload/PDF/RSD-60/RSD-60-SPEC.PDF) | Holds the current at its limit when it is asked for more. Too much voltage at its output switches it off until the supply is taken away |
+| Buck-boost converter 8-36 V to 12 V, 6 A (COM-18732) | SparkFun | 8-36 | 12 | 6 | — | 290 | 74 × 74 × 32 | — | [$24.95](https://www.sparkfun.com/buck-boost-dc-dc-converter-8-36v-to-12v-6a.html), 2026-12-28 | [2026-12-28](https://www.sparkfun.com/buck-boost-dc-dc-converter-8-36v-to-12v-6a.html) | Made by Wengao as WG8-36S1206: short circuit, overload and heat protection, watertight. SparkFun says 85 % of the power arrives, the maker 94 % |
 | S13V30F5 (4082) | Pololu | 2.8-22 | 5 | 3 | — | — | 22.9 × 22.9 × 9.7 | — | [$17.95](https://www.pololu.com/product/4082), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4082) | 2 to 4 A, by the input voltage. Pololu rations its stock and takes back orders |
 | UBEC 5V 3A (1385) | Adafruit | 6-16 | 5 | 3 | 5 | — | — | — | [$9.95](https://www.adafruit.com/product/1385), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/1385) | In the shop's own test it fell to 4.7 V at 3 A from 9 V |
 | DC-DC power module 25W (DFR0205) | DFRobot | 3.6-25 | 3.3-25 | 5 | — | — | 51.4 × 46.5 × 22 | screw terminal | [$8.50](https://www.dfrobot.com/product-752.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-752.html) | 5 A at 5 V. It only steps down |
@@ -63,6 +65,18 @@ asks for a 4-cell pack: its 12 V converter does not work well from a 12 V batter
 | Jetson Orin Nano developer kit | 3 cells and more | the same as for 19 V. Its plug takes 9 to 20 V [2], so a steady 12 V does it too. A 3-cell pack without a converter is at that lower limit when it is empty. **Never a 24 V pack directly** |
 | Jetson in a robot box | 24 V pack | no converter: Seeed's Robotics J401 board takes 19 to 54 V [3] |
 
+## 3.3 V from one cell, beside motors
+
+The hardest small case: an ESP32 and four motors on one lithium cell, as on a [small drone](../../guides/choose-parts-for-a-small-indoor-drone.md).
+
+- **What the chip asks:** an ESP32-S3 peaks at 340 mA when it sends in the oldest Wi-Fi mode, its supply must give 0.5 A, and it wants 3.0 to 3.6 V [10].
+- **Below 3.0 V nothing warns you.** ESP-IDF resets the chip at 2.44 V by default [11]; in between it runs outside its limits. The level can be raised to 3.3 V.
+- **A linear regulator has nothing left to regulate.** Motors that pull the cell to 3.0 V leave less than that behind an AP2112K, which loses 0.25 V at 0.6 A [12].
+- **A buck-boost holds 3.3 V down to an empty cell:** a TPS63802 gives 2 A from 2.3 V up [13]; SparrowFlight flies with a TPS63020 [14].
+- **Capacitors bridge microseconds, not the sag.** To feed 0.7 A for one millisecond with a drop of 0.3 V takes 2,300 µF (computed).
+- **Builders report** resets from a silicon diode in the supply [15] and from a regulator of 500 mA [16].
+- **Do not cure it by switching the low-voltage reset off.** That hides the fault, and the chip goes on with a voltage at which nothing is promised.
+
 ## Using it
 
 Lines without a source number are the wiki's own advice.
@@ -84,6 +98,9 @@ Lines without a source number are the wiki's own advice.
 - **The PC runs until the pack is half empty.** A 6-cell Li-ion pack goes from 25.2 V to about 18 V and crosses 19 V. That needs both ways.
 - **Know the upper limit.** The DCDC-USB takes 34 V [8]. Eight Li-ion cells have 33.6 V when full, and a braking motor lifts that: too tight. Eight
   LiFePO4 cells leave room.
+- **Servos push back.** An arm that is moved from outside, or stopped, lifts its 12 V. Closed converters such as Mean Well's switch off above about 14 to 16 V and stay off until their supply is taken away [9]: then the arm is dead in the middle
+  of a task. Ask how a converter behaves, or put a shunt regulator beside the servos.
+- **Five lithium cells are too many for an Orin Nano kit:** 21 V when full, and its plug ends at 20 V [2].
 - **Servos on the computer's converter** pull it down when they start. It is the most common reason for a Pi that resets.
 - **Waiting:** Pololu rations these boards and takes back orders (2026-12-24). Look at the stock before you draw one into your own circuit board.
 
@@ -103,3 +120,11 @@ Lines without a source number are the wiki's own advice.
 6. [Adafruit: UBEC 5 V, 3 A, with its own measurements](https://www.adafruit.com/product/1385), accessed 2026-12-24
 7. [Hobbywing: UBEC 10A](https://www.hobbywingdirect.com/products/ubec-10a), accessed 2026-12-24
 8. [Mini-Box: DCDC-USB](https://www.mini-box.com/DCDC-USB), accessed 2026-12-24
+9. [Mean Well: RSD-60 series, data sheet, overload and over-voltage](https://www.meanwell.com/Upload/PDF/RSD-60/RSD-60-SPEC.PDF), accessed 2026-12-28
+10. [ESP32-S3 Series Datasheet v2.2, table 5-7](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf), accessed 2026-12-28
+11. [ESP-IDF v5.4: brown-out levels of the ESP32-S3](https://github.com/espressif/esp-idf/blob/v5.4/components/esp_system/port/soc/esp32s3/Kconfig.system), accessed 2026-12-28
+12. [Diodes: AP2112 data sheet](https://www.diodes.com/assets/Datasheets/AP2112.pdf), accessed 2026-12-28
+13. [Texas Instruments: TPS63802 data sheet](https://www.ti.com/lit/ds/symlink/tps63802.pdf), accessed 2026-12-28
+14. [SparrowFlight: flight controller with a TPS63020](https://github.com/lileetung/SparrowFlight/tree/cf2ccd0670f4630827e3ad017ca45280a8501a91/hardware/flight-controller), accessed 2026-12-28
+15. [ESP-Drone issue 85: resets when the motors start](https://github.com/espressif/esp-drone/issues/85), accessed 2026-12-28
+16. [CircuitDigest: LiteWing, with its readers' comments](https://circuitdigest.com/wiki/litewing/), accessed 2026-12-28

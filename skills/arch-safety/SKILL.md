@@ -34,6 +34,9 @@ twist_mux 4.5.0, sros2 0.13.6) and the official catalogues for standards; the re
 - Securing ROS 2 traffic with SROS2: keystore, enclaves, policies, `Enforce`.
 - Reviewing code or a design that claims to "make the robot safe" in software.
 
+**A small servo arm on a desk?** Its hazards, layers and checks fit on one page: [references/small-desk-arm.md](references/small-desk-arm.md).
+**A small drone?** The speed of the propeller's tip decides: above 25 m/s it grazes, above 60 m/s it cuts (tip speed = π · diameter · rpm / 60). Hazards, states and ten tests: [test a small drone](../../wiki/guides/test-a-small-drone.md).
+
 Elsewhere: arm force guard and grasp limits in [manip-grasping](../manip-grasping/SKILL.md); first
 powered runs of a learned policy in [sim-to-real](../sim-to-real/SKILL.md); web bridge exposure in
 [ros2-web-bridge](../ros2-web-bridge/references/secure-access.md); systemd units and boot order in

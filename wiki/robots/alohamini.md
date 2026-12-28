@@ -1,9 +1,9 @@
 ---
 type: robot
 name: AlohaMini and AlohaMini2
-summary: Open two-armed mobile robot with a motorised lift on three servo-driven omni wheels, run through a LeRobot fork; AlohaMini1 (2025) carries SO-101 arms and AlohaMini2 (2026) larger AM-ARM200 arms, for about $600 and $950 in parts without leader arms.
-tags: [so-101, bimanual, lift, lerobot, low-cost, 3d-printed]
-keywords: [mobile-manipulator, rack-and-pinion, omni-wheels, holonomic, feetech, sts3215, sts3095, am-arm200]
+summary: Open two-armed mobile robot with a motorised lift on three servo-driven omni wheels, run through a LeRobot fork; AlohaMini1 (2025) carries SO-101 arms and AlohaMini2 (2026) larger AM-ARM200 arms, for about $600 and $950 in parts without leader arms. Its EDU version adds a lidar, an IMU, mapping and Nav2.
+tags: [so-101, bimanual, lift, lerobot, nav2, low-cost]
+keywords: [mobile-manipulator, alohamini2-edu, alohamini-framework, 3d-printed, moveit, slam, rplidar-c1, rack-and-pinion, omni-wheels, holonomic, feetech, sts3215, sts3095, am-arm200]
 types: [mobile-manipulator]
 tier: A
 drive: [omni]
@@ -13,17 +13,17 @@ year: 2025
 license: {hardware: Apache-2.0, software: Apache-2.0, docs: Apache-2.0}
 links: {repo: "https://github.com/liyiteng/AlohaMini", docs: "https://github.com/liyiteng/AlohaMini/blob/main/AlohaMini2/docs/assembly_guide.md", cad: "https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini2/hardware/mobile_base2", paper: , site: }
 specs: {arms: 2, dof: 18, payload_kg: 1, reach_mm: 520, mass_kg: , size_mm: , speed_mps: 0.25, runtime_h: }
-stack: {actuators: [feetech-sts3215-12v, feetech-sts3095-12v, feetech-sts3215, "Feetech serial-bus servos, 12 V: AlohaMini2 has 11 x STS3215 (wheels and lighter arm joints) and 7 x STS3095 (lift and heavier arm joints); AlohaMini1 has 16 x STS3215"], mcu: [waveshare-bus-servo-driver-board, "none; two Waveshare bus servo adapters (USB to serial bus)"], compute: [raspberry-pi, "Raspberry Pi 5 on the robot as host; a PC with the leader arms as client"], sensors: [usb-camera, "5 USB cameras, 720p (two enabled by default)", "servo encoders"], ros2: none}
+stack: {actuators: [feetech-sts3215-12v, feetech-sts3095-12v, feetech-sts3215, "Feetech serial-bus servos, 12 V: AlohaMini2 has 11 x STS3215 (wheels and lighter arm joints) and 7 x STS3095 (lift and heavier arm joints); AlohaMini1 has 16 x STS3215"], mcu: [waveshare-bus-servo-driver-board, "none; two Waveshare bus servo adapters (USB to serial bus)"], compute: [raspberry-pi, "Raspberry Pi 5 on the robot as host; a PC with the leader arms as client"], sensors: [usb-camera, "5 USB cameras, 720p (two enabled by default)", "servo encoders", "EDU version: Slamtec C1 lidar and a USB IMU"], ros2: official}
 models:
   - {format: [urdf], shows: "AlohaMini 1, a package for ROS 1 and ROS 2", url: "https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini1/simulation/src/Aloha/urdf", license: Apache-2.0}
   - {format: [urdf], shows: AlohaMini 2 and 2 Pro, url: "https://github.com/liyiteng/AlohaMini/tree/main/AlohaMini2/urdf", license: Apache-2.0}
   - {format: [sim], shows: Isaac Sim scenes and scripted episodes, url: "https://github.com/liyiteng/lerobot_alohamini/tree/main/alohamini_sim", license: Apache-2.0}
 cost: {type: bom, usd: 950, as_of: 2026-12-18, source: "https://github.com/liyiteng/AlohaMini"}
 build: {difficulty: 3, hours: , print_hours: }
-maturity: {last_commit: 2026-12-18, stars: 1138, active: true}
+maturity: {last_commit: 2026-12-27, stars: 1138, active: true}
 use_cases: [teleop, imitation-learning, data-collection, research, hobby]
 evidence: researched
-last_verified: 2026-12-18
+last_verified: 2026-12-28
 ---
 
 # AlohaMini and AlohaMini2
@@ -111,8 +111,14 @@ behind LeRobot, then at 0.7.2 [10]. The Pi is the host and a PC with the leader 
 can drive AlohaMini2 Pro. The host stops after 1 s without a command, obeys one controller at a time, and
 stops on a servo overload after 650 ms, or 80 ms near stall. By default it opens two of the five cameras [10].
 
-- **No autonomy:** no lidar, IMU, bumper or cliff sensor, no ROS 2 driver, no Nav2, and wheel speeds are
-  not added up into a position [5][10]. Visual SLAM is on the to-do list (issue 4) [11].
+- **No autonomy in the LeRobot fork:** no lidar, IMU, bumper or cliff sensor, no ROS 2 driver, no Nav2, and wheel
+  speeds are not added up into a position [5][10]. For that there is the makers' second program:
+- **AlohaMini Framework** (December 2026) runs the same robots under ROS 2 Humble or Jazzy, with MoveIt for the arms [15]. The **EDU** version
+  has a Slamtec C1 lidar and a USB IMU for slam_toolbox, AMCL and [Nav2](../software/navigation/nav2.md), with Nav2's collision monitor between planner and wheels [16].
+  Its page is honest about the limits: Nav2 knows only the base with folded arms, the lidar looks 180° forward and so the robot does not reverse
+  by itself, and mounting, base geometry and stopping distances "still require hardware validation" [16]. We found no published run on the real robot.
+- **One program at a time:** either teleoperation and policies, or ROS 2, holds the motors. A recording from ROS (scan, IMU, wheel speeds) can be
+  joined to an episode of the arms afterwards, by time [16].
 - **Code and CAD disagree on the base.** The code puts the wheels 125 mm (AlohaMini1, LeKiwi's figure) and
   195 mm (AlohaMini2) from the centre, the URDFs 179 and 153 mm [8][9][10]. If the URDFs are right, the
   robots turn at 70% and 127% of the commanded rate. Measure yours and correct `model_specs.py`.
@@ -167,13 +173,14 @@ authors claim about 60 and 120 minutes, with the arms already built [1][2].
 | AlohaMini2's arms | separate repository | [AM-ARM](https://github.com/liyiteng/AM-ARM) | see [AM-ARM200](am-arm200.md) |
 | BOM and guides; models | Markdown; URDF with meshes | [5][6][7]; [8][9] | Apache-2.0; AlohaMini1's ROS package says BSD |
 | Software | Python | [lerobot_alohamini](https://github.com/liyiteng/lerobot_alohamini) | Apache-2.0 |
+| ROS 2, navigation, simulation, policies | Python, ROS 2 | [alohamini-framework](https://github.com/AlohaMini/alohamini-framework) [15] | Apache-2.0 |
 | Pro versions: metal parts, STS3250 servos on the 2 Pro | URDF of the 2 Pro only | [9] | No CAD published |
 
 ## Strengths and limits
 
 - **Strengths:** a whole two-armed robot in open files [1]; one servo family throughout; prints on a
   consumer machine [7]; a maintained fork with a watchdog and overload stops [10].
-- **Limits:** untested load claims [1]; a weak drive on carpet; no obstacle sensing or emergency stop;
+- **Limits:** untested load claims [1]; a weak drive on carpet; no obstacle sensing outside the EDU version, and no emergency stop;
   models that need repair before simulation [8][9]; a fork that trails LeRobot [10].
 
 ## What to reuse
@@ -205,3 +212,5 @@ authors claim about 60 and 120 minutes, with the arms already built [1][2].
 12. [lerobot_alohamini pull requests](https://github.com/liyiteng/lerobot_alohamini/pulls), accessed 2026-12-18
 13. [XLeRobot-Pro servo limits, quoting the STS3215 datasheet](https://github.com/Minko82/xlerobot-pro/blob/main/src/xlerobot_pro/firmware_limits.py), accessed 2026-12-18
 14. [Pi-0.5 on AlohaMini, fine-tuning example](https://github.com/liyiteng/AlohaMini/tree/main/examples/pi0.5_openpi), accessed 2026-12-18
+15. [AlohaMini Framework: ROS 2, MoveIt and Gazebo](https://github.com/AlohaMini/alohamini-framework/blob/main/docs/ros2.md), accessed 2026-12-28
+16. [AlohaMini Framework: AlohaMini2 EDU, sensors, mapping and navigation](https://github.com/AlohaMini/alohamini-framework/blob/main/docs/ros2-navigation.md), accessed 2026-12-28

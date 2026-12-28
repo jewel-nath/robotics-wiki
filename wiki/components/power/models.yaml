@@ -285,6 +285,32 @@
   page: voltage-converter
   note: 8 to 15 A, by the input voltage. Pololu rations its stock and takes back orders
 
+- id: mean-well-rsd-60g-12
+  maker: mean-well
+  model: RSD-60G-12
+  kind: converter
+  does: A closed, potted box that makes 12 V for one servo arm out of 4 to 8 lithium cells, with screw terminals
+  specs: {voltage_v: "9-36", output_v: 12, rated_current_a: 5, size_mm: "128 x 60 x 25", mass_g: 290}
+  interfaces: [screw-terminal]
+  price: {usd: 43.70, as_of: 2026-12-28, url: "https://www.digikey.com/short/jnnh51", at: distributor}
+  docs: "https://www.meanwell.com/Upload/PDF/RSD-60/RSD-60-SPEC.PDF"
+  checked: 2026-12-28
+  page: voltage-converter
+  note: Holds the current at its limit when it is asked for more. Too much voltage at its output switches it off until the supply is taken away
+
+- id: sparkfun-com-18732
+  maker: sparkfun
+  model: Buck-boost converter 8-36 V to 12 V, 6 A (COM-18732)
+  kind: converter
+  does: Makes a steady 12 V, whether the pack stands above or below it
+  specs: {voltage_v: "8-36", output_v: 12, rated_current_a: 6, size_mm: "74 x 74 x 32", mass_g: 290}
+  interfaces: []
+  price: {usd: 24.95, as_of: 2026-12-28, url: "https://www.sparkfun.com/buck-boost-dc-dc-converter-8-36v-to-12v-6a.html", at: distributor}
+  docs: "https://www.sparkfun.com/buck-boost-dc-dc-converter-8-36v-to-12v-6a.html"
+  checked: 2026-12-28
+  page: voltage-converter
+  note: "Made by Wengao as WG8-36S1206: short circuit, overload and heat protection, watertight. SparkFun says 85 % of the power arrives, the maker 94 %"
+
 - id: pololu-s13v30f5
   maker: pololu
   model: S13V30F5 (4082)
@@ -775,3 +801,44 @@
   checked: 2026-12-25
   page: power-connector
   note: "A copy of the JST part, says the shop. Which pin is plus is not fixed: measure at the battery"
+
+# ---- one cell for small drones ----
+
+- id: betafpv-bt20-550mah-1s
+  maker: betafpv
+  model: BT2.0 550 mAh 1S battery, pack of 4
+  kind: battery
+  does: One light cell with a plug for more than 5 A, for a drone of 40 to 70 g
+  specs: {battery_v: 3.8, capacity_ah: 0.55, rated_current_a: 22, peak_current_a: 44, mass_g: 14, size_mm: "69.5 x 16.2 x 6.5"}
+  interfaces: [bt2.0]
+  price: {usd: 15.99, as_of: 2026-12-28, url: "https://betafpv.com/products/bt2-0-550mah-1s-battery-4pcs", at: maker}
+  docs: "https://betafpv.com/products/bt2-0-550mah-1s-battery-4pcs"
+  checked: 2026-12-28
+  page: battery
+  note: "The price is for four. The currents are the label's 40C and 80C. No protection inside. Full at 4.35 V, which only a charger for LiHV reaches"
+
+- id: betafpv-bt20-connector
+  maker: betafpv
+  model: BT2.0 connectors, 5 pairs
+  kind: connector-wire
+  does: The plug for one cell on a small drone, in place of the PH2.0
+  specs: {rated_current_a: 9, peak_current_a: 15, size_mm: "6 x 4.2 x 10.5"}
+  interfaces: [bt2.0]
+  price: {usd: 4.99, as_of: 2026-12-28, url: "https://betafpv.com/products/bt2-0-connectors-10pcs", at: maker}
+  docs: "https://betafpv.com/products/bt2-0-connectors-10pcs"
+  checked: 2026-12-28
+  page: power-connector
+  note: "The size is that of the male half"
+
+- id: jst-ph-2-0
+  maker: jst
+  model: PH series, 2.0 mm, 2 pins
+  kind: connector-wire
+  does: The small white plug on most single cells, for boards that take little current
+  specs: {rated_current_a: 2, max_voltage_v: 100}
+  interfaces: [jst-ph]
+  price:
+  docs: "https://cdn.sparkfun.com/assets/0/e/f/7/2/ePH.pdf"
+  checked: 2026-12-28
+  page: power-connector
+  note: "With 24 AWG wire"

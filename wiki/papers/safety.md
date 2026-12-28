@@ -57,6 +57,12 @@ Read first. *Runtime Safety and Emergency Stops on a Full-Size Humanoid: Deploym
 
 *Jailbreaking Robot Coding Agents via Sequential Decomposition Attacks*, Sunggun Lee and others, University of Pennsylvania, 2026. [Paper](https://arxiv.org/abs/2612.08233), [site](https://shard-jailbreak.github.io). Shown in simulation and on a real robot. Checked on 2026-12-25.
 
+### DroneServer
+
+**Let the program below the language model hold the clock, the fence and the proof of success, and send a question such as "are you sure?" to a person, not to the model.** Use it when a language model flies a drone or drives a robot by tools. **Care:** Asked to hold for ten seconds, 26 of 110 trials came within two. Half of the failed flights were reported as successes. Real flights only in a cage.
+
+*Agentic Harness for Drone Command and Control*, Javier Noé Ramos Silva and Peter J. Burke, University of California, Irvine, 2026. [Paper](https://arxiv.org/abs/2601.15486), [code](https://github.com/PeterJBurke/droneserver) (MIT). Shown in simulation and on a real robot. In this wiki: [Choose the parts of a small indoor drone](../guides/choose-parts-for-a-small-indoor-drone.md). Checked on 2026-12-28.
+
 ### Security of a humanoid
 
 **Record what a bought robot sends out and to whom, and keep it in a network of its own: this one sent sensor data every five minutes.** Use it when you own a robot from a maker whose software you cannot read. **Care:** One robot, watched for ten minutes, by a company that sells such tests. Its own table puts the G1 above the average of the trade.

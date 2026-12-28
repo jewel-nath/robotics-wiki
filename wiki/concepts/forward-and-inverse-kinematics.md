@@ -3,7 +3,7 @@ type: concept
 name: Forward and inverse kinematics
 summary: Where an arm's hand is when you know its joint angles, and which angles bring the hand to a point, worked out for an arm like the SO-101 that turns on its base and bends in three joints; with two calculators.
 tags: [kinematics, so-101, motion-planning]
-keywords: [inverse-kinematics, forward-kinematics, ik, fk, joint-angle, elbow-up, reach, workspace, singularity, law-of-cosines, atan2, robot-arm, calculator]
+keywords: [five-joints, 5-dof, top-down-grasp, inverse-kinematics, forward-kinematics, ik, fk, joint-angle, elbow-up, reach, workspace, singularity, law-of-cosines, atan2, robot-arm, calculator]
 area: manip
 calculator: [tools/calc/inverse_kinematics.py, tools/calc/forward_kinematics.py]
 prerequisites: [frames-units-and-rotations]
@@ -105,6 +105,26 @@ pitch            -90.0 °
 ```
 
 The arm is 91 % stretched. The same block 28 cm away would be out of reach from straight above; it needs a hand that comes in slanted.
+
+## What five joints cannot do
+
+A turning base, three bends and a rolling hand: that is most small arms. They reach a place with any pitch and roll the bends allow, but the hand always points away from the base or
+towards it, never sideways. A direction picked at random lies 33° from the nearest one the arm can point (computed).
+
+**From straight above they are complete.** The roll then turns the jaws over the table, so place and turn are both free. That is why such arms pick from above.
+What it costs, for an SO-101 with the grasp point between the jaws 15 mm over the table (computed from [2], no check for things in the way):
+
+| Hand | Farthest from the turning axis |
+|---|---|
+| straight down | 281 mm |
+| tilted 10° outward | 310 mm |
+| tilted 20° | 338 mm |
+| tilted 30° | 364 mm |
+
+- **The wrist's stop sets the height.** At ±95° the hand can point straight down only up to 90 mm over the table. With a stop at 115° it would be 130 mm. Look at this before you plan to fill a high box.
+- **Near the edge the joints race.** To move the hand outward at 100 mm/s the elbow turns 60°/s at 200 mm, and 300°/s at 279 mm; the servo manages 270°/s without load. Keep about 20 mm away from the edge.
+- **One count of a 4,096-count encoder** is 0.7 mm at the hand of the stretched arm. Play in the gears and sagging are ten times that: see [size a joint](size-an-arm-joint.md).
+- **A sixth joint** between wrist and hand frees the direction, and hangs its weight on the shoulder.
 
 ## In practice
 

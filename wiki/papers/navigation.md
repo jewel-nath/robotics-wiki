@@ -42,11 +42,29 @@ Read first. *Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testi
 
 Read first. *VLFM: Vision-Language Frontier Maps for Zero-Shot Semantic Navigation*, Naoki Yokoyama and others, Boston Dynamics AI Institute and Georgia Tech, 2023. [Paper](https://arxiv.org/abs/2312.03275), [code](https://github.com/bdaiinstitute/vlfm) (MIT). Shown in simulation and on a real robot. In this wiki: [Boston Dynamics Spot](../robots/boston-dynamics-spot.md). Checked on 2026-12-25.
 
+### MAVP
+
+**Let a policy for wheels and arm say where on the map the base should stand, not how fast it should drive, and let a small controller bring it there.** Use it when a learned policy drives the base too, and the hand misses because small errors of the wheels add up. **Care:** Two tasks, 50 tries each: speed 38 and 44 %, place on the map 84 and 76 %. Places counted from the start of each run: 16 %. One robot, a map from cameras.
+
+*MAVP: Map-Aware Visuomotor Policies for Mobile Manipulation*, Jinhe Tang and others, University of Sydney, 2026. [Paper](https://arxiv.org/abs/2609.26378), [site](https://123qwedsa123.github.io/mavp/). Shown on a real robot. In this wiki: [LeRobot](../robot-learning/frameworks/lerobot.md), [Nav2](../software/navigation/nav2.md). Checked on 2026-12-28.
+
+### VLAlign
+
+**Learn from the recordings you already have where the robot and its arm stand just before a grasp, and bring them there before the policy starts.** Use it when the robot arrives, and a policy that worked at the desk misses because it stands a little wrong. **Care:** Real robot, seen room: 70 % against 37 % when a person parks it by eye; unseen rooms 40 %. Base alone, without the arm: 30 %. A wheeled humanoid.
+
+*VLAlign: Bridging Navigation and Manipulation through a Learned Alignment Model*, Xinyu He and others, Shanghai Jiao Tong University, 2026. [Paper](https://arxiv.org/abs/2612.20474). Shown in simulation and on a real robot. In this wiki: [Nav2](../software/navigation/nav2.md). Checked on 2026-12-28.
+
 ### NaVILA
 
 **Let the large model say only short orders, such as turn left 30 degrees, and let a fast walking policy with lidar keep clear of things.** Use it when a legged robot must follow directions in plain words. **Care:** The model answers about once a second on an RTX 4090. It did 88 % of 25 orders, and does not find back after a wrong turn.
 
 *NaVILA: Legged Robot Vision-Language-Action Model for Navigation*, An-Chieh Cheng and others, UC San Diego and NVIDIA, 2024. [Paper](https://arxiv.org/abs/2412.04453), [code](https://github.com/AnjieCheng/NaVILA) (Apache-2.0), weights: none named on the model page. Shown in simulation and on a real robot. In this wiki: [Unitree Go1 and Go2](../robots/unitree-go2.md), [Unitree H1 and H1-2](../robots/unitree-h1.md), [Booster T1](../robots/booster-t1.md). Checked on 2026-12-25.
+
+### TaskSLAM-Bench
+
+**Judge a map by how exactly the robot comes back to the same places, seen by cheap cameras from above, not by the error of a replayed path.** Use it when you want to know which SLAM brings your robot back to its goal, without a motion-capture hall. **Care:** One TurtleBot 2 in an office, five rounds. SLAM Toolbox and a stereo method reached every goal. The figure is in robot diameters, not in millimetres.
+
+*Task-driven SLAM Benchmarking for Robot Navigation*, Yanwei Du and others, Georgia Tech, 2024. [Paper](https://arxiv.org/abs/2409.16573). Shown in simulation and on a real robot. In this wiki: [SLAM Toolbox](../software/perception/slam-toolbox.md), [Nav2](../software/navigation/nav2.md). Checked on 2026-12-28.
 
 ### Regulated Pure Pursuit
 

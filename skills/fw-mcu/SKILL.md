@@ -155,6 +155,7 @@ The same loop for arduino-cli, `idf.py`, STM32 CMake, the Pico SDK and `west`:
 | `HAL_GPIO_EXTI_Callback` never called on G0/U5/H5 | Those HALs split it into Rising and Falling callbacks | Implement `HAL_GPIO_EXTI_Rising_Callback`/`_Falling_` |
 | G4/L4/H7 IWDG resets right after a refresh | `Init.Window` left 0 | `Init.Window = IWDG_WINDOW_DISABLE` |
 | DMA data stale or corrupt on F7/H7 | D-cache, or buffer in DTCM, which H7 DMA cannot reach | Non-cacheable region or cache clean/invalidate; buffer in AXI or SRAM |
+| ESP32-S3 loop with an estimator overruns | Code in flash, 16 KB instruction cache | 32 KB cache, hot code in internal RAM: [esp-idf.md](references/esp-idf.md#a-fast-control-loop-on-the-s3) |
 | ISR misses edges, control tick jitters | Long work or printing inside an ISR | Latch and return; work in the loop |
 | Random crashes after adding code | Stack overflow | `-fstack-usage` and the map file; RTOS high-water mark |
 | `/dev/ttyACM0` becomes `ttyACM1` | Re-enumeration after a reset or hub glitch | udev link on the USB serial number |

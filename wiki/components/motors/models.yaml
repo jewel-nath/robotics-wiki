@@ -1,6 +1,47 @@
 # The motors, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds and the keys of `specs`.
 # After a change run tools/build_index.py: it writes these rows into the pages and into this folder's README.md.
 
+# ---- RobStride: the small ones ----
+
+- id: robstride-05
+  maker: robstride
+  model: RobStride 05
+  kind: joint-motor
+  does: The smallest of its family, for the wrists of an arm that must yield to a push
+  specs: {rated_torque_nm: 1.6, peak_torque_nm: 5.5, no_load_speed_rpm: 480, voltage_v: "15-60", gear_ratio: 7.75, mass_g: 191}
+  interfaces: [can]
+  price: {usd: 110, as_of: 2026-12-27, url: "https://aifitlab.com/products/robstride-05-motor", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-27
+  page:
+  note: Rated at 48 V and 100 rpm, on a metal plate of 70 x 70 mm that takes the heat away
+
+- id: robstride-edulite-05
+  maker: robstride
+  model: EduLite 05
+  kind: joint-motor
+  does: The low-priced one of the family for schools, a little stronger and heavier than the 05
+  specs: {rated_torque_nm: 1.8, peak_torque_nm: 6, no_load_speed_rpm: 430, voltage_v: "15-60", gear_ratio: 9, mass_g: 242}
+  interfaces: [can]
+  price: {usd: 80, as_of: 2026-12-27, url: "https://aifitlab.com/products/robstride-edulite-05-motor", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-27
+  page:
+  note: Rated at 48 V and 100 rpm, on a metal plate of 70 x 70 mm
+
+- id: robstride-00
+  maker: robstride
+  model: RobStride 00
+  kind: joint-motor
+  does: Shoulder or elbow of a light arm that may be pushed by hand
+  specs: {rated_torque_nm: 5, peak_torque_nm: 14, no_load_speed_rpm: 315, voltage_v: "24-60", gear_ratio: 10, mass_g: 310}
+  interfaces: [can]
+  price: {usd: 125, as_of: 2026-12-27, url: "https://aifitlab.com/products/robstride-00-motor", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-27
+  page:
+  note: Rated at 48 V and 100 rpm, on a metal plate of 90 x 85 mm
+
 # ---- Damiao ----
 
 - id: damiao-dm-j4310
@@ -459,6 +500,35 @@
   checked: 2026-12-24
   page: feetech-hls
   note: "Torque and speed at 12 V. Waveshare's CF35-12 has the same figures. No shop with a price was found on 2026-12-25"
+
+- id: feetech-hls3950m
+  maker: feetech
+  model: HLS3950M (HL-3950-C001)
+  kind: bus-servo
+  does: A strong servo in the size of the STS3215, with a torque that you can set
+  specs: {rated_torque_nm: 1.23, stall_torque_nm: 4.9, no_load_speed_rpm: 75, voltage_v: "9-12.6", rated_current_a: 0.6, stall_current_a: 2.4, gear_ratio: 345, encoder_counts: 4096, mass_g: 74.5, size_mm: "45.22 x 24.72 x 35"}
+  interfaces: [ttl-bus]
+  price: {usd: 85, as_of: 2026-12-27, url: "https://aifitlab.com/products/feetech-hl-3950-c001-servo-motor", at: distributor}
+  docs: "https://robonine.com/smart-serial-servo-motor-comparison-robotics/"
+  figures_from: seller
+  checked: 2026-12-28
+  page: feetech-hls
+  note: "Figures as Robonine quotes the maker; the shop page links the maker's sheet. On Robonine's bench it pulled 6.2 N·m and took 6 A, more than twice the listed current. For a load that lasts the STS3250 is rated higher"
+
+# ---- FashionStar: bus servos ----
+
+- id: fashionstar-ra8-u25h-m
+  maker: fashionstar
+  model: RA8-U25H-M
+  kind: bus-servo
+  does: A desk arm's servo with two shafts and a damped stop, on its own serial language
+  specs: {rated_torque_nm: 0.44, stall_torque_nm: 2.45, no_load_speed_rpm: 51, voltage_v: "9-12.6", stall_current_a: 3, gear_ratio: 273, encoder_counts: 4096, mass_g: 63, size_mm: "40 x 40 x 20"}
+  interfaces: [ttl-bus]
+  price:
+  docs: "https://files.seeedstudio.com/products/Fashionstar/Fashion%20Star_U25(H)_Datasheet_EN_V1.1.08.pdf"
+  checked: 2026-12-28
+  page:
+  note: "Its 7.4 V sister with one shaft, HA8-U25-M, costs $30 at aifitlab.com on 2026-12-27. The sheet says 0.44 N·m and 3.4 kg·cm in one line, which is 0.33 N·m. It also names 0.88 N·m as longest torque, and 2,048 steps a turn for angles. The arms Star Arm 102 use this family through a LeRobot plugin"
 
 # ---- Hiwonder and Yahboom: bus servos ----
 
@@ -1180,3 +1250,57 @@
   checked: 2026-12-25
   page: pwm-servo
   note: "Torque and speed at 4.8 V; 0.11 s for 60°. Other shops sell an MG90S that turns 90° or without end: read the angle before you buy"
+
+# ---- small drones ----
+
+- id: bitcraze-7mm-dc-motor
+  maker: bitcraze
+  model: 7 mm DC motor (7 x 16 mm, called 716)
+  kind: coreless-motor
+  does: Turns a 45 to 47 mm propeller of a drone of about 30 g, such as the Crazyflie 2.1+
+  specs: {voltage_v: 4.2, rated_current_a: 1, speed_constant_rpm_per_v: 14000, mass_g: 2.7, size_mm: "Ø7 x 16"}
+  interfaces: []
+  price: {usd: 4, as_of: 2026-12-28, url: "https://store.bitcraze.io/products/7-mm-dc-motor", at: maker}
+  docs: "https://store.bitcraze.io/products/7-mm-dc-motor"
+  checked: 2026-12-28
+  page: small-drone-motor
+  note: "Shaft 0.8 mm, so the propeller needs a hole of 0.8 mm"
+
+- id: bitcraze-7x20mm-dc-motor
+  maker: bitcraze
+  model: 7 x 20 mm DC motor, pack of 4 (thrust upgrade)
+  kind: coreless-motor
+  does: The stronger motor of the same thickness, called 720, for a 51 to 55 mm propeller
+  specs: {voltage_v: 3.4, peak_current_a: 2.6, speed_constant_rpm_per_v: 13000, mass_g: 3.6, size_mm: "Ø7 x 20"}
+  interfaces: []
+  price: {usd: 15, as_of: 2026-12-28, url: "https://store.bitcraze.io/products/4-x-7x20-mm-dc-motor-pack-for-crazyflie-2-x-thrust-upgrade", at: maker}
+  docs: "https://store.bitcraze.io/products/4-x-7x20-mm-dc-motor-pack-for-crazyflie-2-x-thrust-upgrade"
+  checked: 2026-12-28
+  page: small-drone-motor
+  note: "The price is for four. Shaft 1 mm. 0.75 Ω"
+
+- id: bitcraze-08028-10000kv
+  maker: bitcraze
+  model: 08028-10000KV brushless motor
+  kind: bldc-motor
+  does: A brushless motor wound for a slow 55 mm propeller, for a long hover on one cell
+  specs: {voltage_v: 4.2, peak_current_a: 1.8, speed_constant_rpm_per_v: 10000, mass_g: 2.4}
+  interfaces: []
+  price: {usd: 20, as_of: 2026-12-28, url: "https://store.bitcraze.io/products/crazyflie-2-1-brushless-08028-10000kv-brushless-motor", at: maker}
+  docs: "https://www.bitcraze.io/?p=13220"
+  checked: 2026-12-28
+  page: small-drone-motor
+  note: "30 g of thrust at 4 V with a 55 mm propeller. Shaft 1 mm. Needs a speed controller"
+
+- id: betafpv-08028-12000kv
+  maker: betafpv
+  model: 08028 12000KV brushless motors, pack of 4
+  kind: bldc-motor
+  does: The same size from a maker of racing drones, for 40 mm propellers
+  specs: {speed_constant_rpm_per_v: 12000, mass_g: 2.3}
+  interfaces: []
+  price: {usd: 22, as_of: 2026-12-28, url: "https://betafpv.com/products/08028-12000kv-brushless-motors", at: maker}
+  docs: "https://betafpv.com/products/08028-12000kv-brushless-motors"
+  checked: 2026-12-28
+  page: small-drone-motor
+  note: "The price is for four, reduced from $39.99. Sold out on 2026-12-28. Its maker gives no thrust"

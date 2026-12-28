@@ -207,7 +207,7 @@
   model: RPLIDAR C1
   kind: 2d-lidar
   does: Enough to map a flat, and it works in more light than the A1
-  specs: {range_m: 12, range_dark_m: 6, points_per_s: 5000, rate_hz: 10, angle_step_deg: 0.72, sunlight_lux: 40000, power_w: 1.15, voltage_v: 5, mass_g: 110}
+  specs: {range_m: 12, range_dark_m: 6, points_per_s: 5000, rate_hz: 10, angle_step_deg: 0.72, sunlight_lux: 40000, power_w: 1.15, voltage_v: 5, mass_g: 110, size_mm: "55.6 x 55.6 x 41.3"}
   interfaces: [uart, usb]
   price: {usd: 69, as_of: 2026-12-24, url: "https://www.dfrobot.com/product-2803.html", at: distributor}
   docs: "https://www.slamtec.com/en/c1/spec"
@@ -660,7 +660,7 @@
   model: T-mini Plus
   kind: 2d-lidar
   does: The smallest one here, on Yahboom's ESP32 car
-  specs: {range_m: 12, range_dark_m: 4, min_range_m: 0.05, points_per_s: 4000, rate_hz: "6-12", angle_step_deg: 0.54, logic_v: 3.3, error_mm: 20, sunlight_lux: 60000, voltage_v: "4.8-5.2", size_mm: "38.6 x 38.6 x 33.9"}
+  specs: {range_m: 12, range_dark_m: 4, min_range_m: 0.05, points_per_s: 4000, rate_hz: "6-12", angle_step_deg: 0.54, logic_v: 3.3, error_mm: 20, sunlight_lux: 60000, voltage_v: "4.8-5.2", mass_g: 45, size_mm: "38.6 x 38.6 x 33.9"}
   interfaces: [uart]
   price: {usd: 85, as_of: 2026-12-24, url: "https://aifitlab.com/products/ydlidar-t-mini-plus-lidar", at: distributor}
   docs: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/YDLIDAR_T-mini_Plus_Datasheet.pdf?v=1771759127"
@@ -994,6 +994,19 @@
   page: distance-sensor
   note: "4 m only in the dark; the short mode reaches about 1.3 m, stands the most light and gives the 50 Hz, the others 30. Same address for each at the start"
 
+- id: pololu-vl53l7cx-3418
+  maker: pololu
+  model: VL53L7CX carrier (3418)
+  kind: distance-sensor
+  does: Measures 64 distances in a wide square of 60 x 60 degrees, for what lies on the floor before a small robot
+  specs: {range_m: 3.5, min_range_m: 0.02, fov_deg: "60 x 60", resolution_px: "8 x 8", rate_hz: "up to 15", voltage_v: "2.5-5.5"}
+  interfaces: [i2c]
+  price: {usd: 24.95, as_of: 2026-12-28, url: "https://www.pololu.com/product/3418", at: maker}
+  docs: "https://www.pololu.com/file/0J1992/vl53l7cx.pdf"
+  checked: 2026-12-28
+  page: distance-sensor
+  note: "With 8 x 8 zones a grey thing of 17 % is seen to 0.8 m in the dark and to 0.35 m in 5,000 lux; a white one to 2 m and 0.5 m (inner zones, typical)"
+
 - id: sparkfun-vl53l5cx-18642
   maker: sparkfun
   model: Qwiic ToF Imager VL53L5CX
@@ -1050,6 +1063,19 @@
 
 # ---- sensors for a line or an edge, by reflected light ----
 
+- id: sharp-gp2y0a51sk0f
+  maker: sharp
+  model: GP2Y0A51SK0F, sold by Pololu (2450)
+  kind: distance-sensor
+  does: Looks down for the edge of a stair from a few centimetres, with an analog voltage
+  specs: {range_m: 0.15, min_range_m: 0.02, rate_hz: 60, mass_g: 2.7, size_mm: "27 x 13.2 x 14.2"}
+  interfaces: [analog]
+  price: {usd: 11.95, as_of: 2026-12-28, url: "https://www.pololu.com/product/2450", at: distributor}
+  docs: "https://www.pololu.com/product/2450"
+  checked: 2026-12-28
+  page: distance-sensor
+  note: 60 Hz is computed from 16.5 ms. Hello Robot's Stretch 2 and 3 carry four of them
+
 - id: pololu-gp2y0d810-1134
   maker: pololu
   model: GP2Y0D810Z0F carrier (1134)
@@ -1061,7 +1087,7 @@
   docs: "https://www.pololu.com/product/1134"
   checked: 2026-12-24
   page: distance-sensor
-  note: Low means that something is there. 390 Hz is computed from 2.56 ms
+  note: Low means that something is there. 390 Hz is computed from 2.56 ms. Pololu rations it at the end of its life (2026-12-28)
 
 - id: pololu-qtr-md-06a
   maker: pololu
@@ -1480,3 +1506,122 @@
   page: 2d-lidar
   figures_from: seller
   note: "Power computed from its usual 300 mA at 5 V"
+
+# ---- small drones ----
+
+- id: pixart-pmw3901mb
+  maker: pixart
+  model: PMW3901MB-TXQT
+  kind: optical-flow
+  does: The flow sensor of most small drones, for heights from 8 cm up
+  specs: {min_range_m: 0.08, fov_deg: 42, voltage_v: "1.8-2.1"}
+  interfaces: [spi]
+  price: {usd: 6.12, as_of: 2026-12-28, url: "https://www.lcsc.com/product-detail/C43496881.html", at: distributor}
+  docs: "https://datasheet.lcsc.com/datasheet/pdf/40d07b36380aa25561832feed9ecfc9c.pdf?productCode=C43496881"
+  checked: 2026-12-28
+  page: optical-flow
+  note: "The bare chip, 440 in stock. Its lens has an order number of its own, LN03-ZSZ. Needs 110 lux of light"
+
+- id: bitcraze-flow-deck-v2
+  maker: bitcraze
+  model: Flow deck v2
+  kind: optical-flow
+  does: PMW3901 and VL53L1X on one small board, for height and place of a Crazyflie
+  specs: {range_m: 4, mass_g: 1.6, size_mm: "21 x 28 x 4"}
+  interfaces: [spi, i2c]
+  price: {usd: 55, as_of: 2026-12-28, url: "https://store.bitcraze.io/products/flow-deck-v2", at: maker}
+  docs: "https://www.bitcraze.io/documentation/hardware/flow_deck_2/flow_deck_2-datasheet.pdf"
+  checked: 2026-12-28
+  page: optical-flow
+  note: "The range is that of its distance sensor. Out of stock until 2027-01-17, says the shop"
+
+- id: micoair-mtf-02
+  maker: micoair
+  model: MTF-02
+  kind: optical-flow
+  does: Flow and distance with their own chip, which sends finished numbers over one serial line
+  specs: {range_m: 2.5, min_range_m: 0.08, rate_hz: 50, logic_v: 3.3, power_w: 0.2, voltage_v: 5, mass_g: 4.5, size_mm: "25 x 10 x 4.5"}
+  interfaces: [uart]
+  price:
+  docs: "https://micoair.com/optical_range_sensor_mtf-02/"
+  checked: 2026-12-28
+  page: optical-flow
+  note: "Speaks MSP and MAVLink. Flow works from 8 cm, distance from 2 cm. Needs more than 60 lux, says its maker"
+
+- id: pimoroni-paa5100je
+  maker: pimoroni
+  model: PAA5100JE near optical flow breakout (PIM573)
+  kind: optical-flow
+  does: "For robots on wheels: sees the floor from 15 to 35 mm, with a light of its own"
+  specs: {range_m: 0.035, min_range_m: 0.015, fov_deg: 42, voltage_v: "3.3-5", size_mm: "24 x 24.5 x 5"}
+  interfaces: [spi]
+  price:
+  docs: "https://shop.pimoroni.com/products/paa5100je-optical-tracking-spi-breakout"
+  checked: 2026-12-28
+  page: optical-flow
+  note: "Only on pre-order on 2026-12-28. Too short-sighted for a drone"
+
+- id: bosch-sensortec-bmi270
+  maker: bosch-sensortec
+  model: BMI270
+  kind: imu
+  does: The bare chip on StampFly, cheap and flown on small drones
+  specs: {rate_hz: "up to 6400", axes: 6, voltage_v: "1.71-3.6", size_mm: "2.5 x 3 x 0.83"}
+  interfaces: [spi, i2c]
+  price: {usd: 2.26, as_of: 2026-12-28, url: "https://www.lcsc.com/product-detail/C2836813.html", at: distributor}
+  docs: "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf"
+  checked: 2026-12-28
+  page: imu
+  note: "Up to 16 g and 2,000° a second. Needs a file of 8 KB written into it at every start"
+
+- id: stmicroelectronics-lsm6dsv16x
+  maker: stmicroelectronics
+  model: LSM6DSV16XTR
+  kind: imu
+  does: The bare chip with low noise and nine filter steps to choose from
+  specs: {rate_hz: "up to 7680", axes: 6, voltage_v: "1.71-3.6", size_mm: "2.5 x 3 x 0.83"}
+  interfaces: [spi, i2c]
+  price: {usd: 2.88, as_of: 2026-12-28, url: "https://www.lcsc.com/product-detail/C5267406.html", at: distributor}
+  docs: "https://datasheet.lcsc.com/datasheet/pdf/7d66556bb254f99e058243c7371e051d.pdf?productCode=C5267406"
+  checked: 2026-12-28
+  page: imu
+  note: "Up to 16 g"
+
+- id: tdk-invensense-icm-42688-p
+  maker: tdk-invensense
+  model: ICM-42688-P
+  kind: imu
+  does: The bare chip of many racing flight controllers, as quiet as the LSM6DSV16X
+  specs: {rate_hz: "up to 32000", axes: 6, voltage_v: "1.71-3.6", size_mm: "2.5 x 3 x 0.91"}
+  interfaces: [spi, i2c]
+  price: {usd: 22.38, as_of: 2026-12-28, url: "https://www.lcsc.com/product-detail/C1850418.html", at: distributor}
+  docs: "https://datasheet.lcsc.com/datasheet/pdf/d5f9e170444ac167b391a8574fc574ca.pdf?productCode=C1850418"
+  checked: 2026-12-28
+  page: imu
+  note: "Up to 16 g. Another maker sells a different chip under this name: order by the shop's number"
+
+- id: bosch-sensortec-bmp581
+  maker: bosch-sensortec
+  model: BMP581
+  kind: climate-sensor
+  does: The quietest of the common pressure chips, about 2 cm of height on the bench
+  specs: {voltage_v: "1.71-3.6", size_mm: "2 x 2"}
+  interfaces: [i2c, spi]
+  price: {usd: 2.23, as_of: 2026-12-28, url: "https://www.lcsc.com/product-detail/C5362283.html", at: distributor}
+  docs: "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf"
+  checked: 2026-12-28
+  page: barometer
+  note: "A bare chip. In flight the propellers disturb it far more than its own noise"
+
+- id: seeed-studio-ov5640-xiao
+  maker: seeed-studio
+  model: OV5640 camera for the XIAO ESP32-S3 Sense, with heat sinks
+  kind: camera
+  does: A camera on a short flat cable that sends finished JPEG pictures to an ESP32-S3
+  specs: {resolution_px: "2592 x 1944"}
+  interfaces: [dvp]
+  price: {usd: 11.99, as_of: 2026-12-28, url: "https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html", at: maker}
+  docs: "https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html"
+  checked: 2026-12-28
+  page: esp32-camera
+  note: "Two heat sinks are in the pack: the sensor gets hot"

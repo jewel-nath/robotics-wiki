@@ -30,6 +30,19 @@
   page: wheel-caster
   note: Screws to goBILDA's hubs on its 16 or 32 mm pattern. Rollers of 50 Shore A
 
+- id: gobilda-omni-72mm
+  maker: gobilda
+  model: Omni wheel, 72 mm (3624-0014-0072)
+  kind: wheel
+  does: One small wheel with two rows of rubber rollers, driven or free, such as the two free feet of a base
+  specs: {wheel_diameter_mm: 72, bore_mm: 14, mass_g: 89}
+  interfaces: []
+  price: {usd: 19.99, as_of: 2026-12-28, url: "https://www.gobilda.com/72mm-omni-wheel-14mm-bore-50a-durometer/", at: maker}
+  docs: "https://www.gobilda.com/72mm-omni-wheel-14mm-bore-50a-durometer/"
+  checked: 2026-12-28
+  page: wheel-caster
+  note: 28 mm wide by the maker's STEP. To run free it turns on two flanged bearings of 8 x 14 mm
+
 - id: vex-omni-4in-276-8107
   maker: vex
   model: 4" omni-directional wheel (276-8107)

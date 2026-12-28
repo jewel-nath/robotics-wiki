@@ -112,3 +112,17 @@
   license: {code: "MIT, with parts for non-commercial research only"}
   pages: [robots/unitree-g1]
   checked: 2026-12-25
+
+- id: droneserver
+  name: DroneServer
+  title: Agentic Harness for Drone Command and Control
+  by: Javier Noé Ramos Silva and Peter J. Burke, University of California, Irvine
+  year: 2026
+  idea: "Let the program below the language model hold the clock, the fence and the proof of success, and send a question such as \"are you sure?\" to a person, not to the model"
+  when: a language model flies a drone or drives a robot by tools
+  care: "Asked to hold for ten seconds, 26 of 110 trials came within two. Half of the failed flights were reported as successes. Real flights only in a cage"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2601.15486", code: "https://github.com/PeterJBurke/droneserver"}
+  license: {code: MIT}
+  pages: [guides/choose-parts-for-a-small-indoor-drone]
+  checked: 2026-12-28

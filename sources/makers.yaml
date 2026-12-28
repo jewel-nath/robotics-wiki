@@ -142,6 +142,13 @@ benewake:
   country: China  # its data sheet says Beijing
   last_checked: 2026-12-24
 
+betafpv:
+  name: BETAFPV
+  website: "https://betafpv.com/"
+  shop: "https://betafpv.com/"
+  country:
+  last_checked: 2026-12-28
+
 bioenno:
   name: Bioenno Power
   website: "https://www.bioennopower.com/"
@@ -149,12 +156,26 @@ bioenno:
   country: United States
   last_checked: 2026-12-24
 
+bitcraze:
+  name: Bitcraze
+  website: "https://www.bitcraze.io/"
+  shop: "https://store.bitcraze.io/"
+  country:
+  last_checked: 2026-12-28
+
 blue-sea:
   name: Blue Sea Systems
   website: "https://www.bluesea.com/"
   shop:
   country:
   last_checked: 2026-12-24
+
+bosch-sensortec:
+  name: Bosch Sensortec
+  website: "https://www.bosch-sensortec.com/"
+  shop:
+  country:
+  last_checked: 2026-12-28
 
 broadcom:
   name: Broadcom
@@ -253,6 +274,13 @@ espressif:
   shop:
   country: China
   last_checked: 2026-12-24
+
+fashionstar:
+  name: FashionStar
+  website: "https://www.fashionrobo.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-27
 
 feetech:
   name: Feetech
@@ -380,6 +408,13 @@ intel:
   country:
   last_checked: 2026-12-24
 
+jst:
+  name: JST
+  website:
+  shop:
+  country:
+  last_checked:
+
 junsi:
   name: Junsi
   website:
@@ -470,6 +505,13 @@ maxbotix:
   shop: "https://maxbotix.com/"
   country: United States
   last_checked: 2026-12-24
+
+micoair:
+  name: MicoAir
+  website: "https://micoair.com/"
+  shop:
+  country:
+  last_checked: 2026-12-28
 
 microsoft:
   name: Microsoft
@@ -576,12 +618,26 @@ peak-system:
   country:
   last_checked:  # the site did not answer on 2026-12-25
 
+pimoroni:
+  name: Pimoroni
+  website: "https://shop.pimoroni.com/"
+  shop: "https://shop.pimoroni.com/"
+  country:
+  last_checked: 2026-12-28
+
 pine64:
   name: PINE64
   website: "https://wiki.pine64.org/"
   shop: "https://pine64.com/"
   country:
   last_checked: 2026-12-25
+
+pixart:
+  name: PixArt Imaging
+  website:
+  shop:
+  country:
+  last_checked:
 
 pjrc:
   name: PJRC
@@ -723,6 +779,13 @@ robotis:
   country: South Korea
   last_checked: 2026-12-24
 
+robstride:
+  name: RobStride
+  website: "https://www.robstride.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-27
+
 rockler:
   name: Rockler
   website: "https://www.rockler.com/"
@@ -862,6 +925,13 @@ talentcell:
   shop:
   country: China
   last_checked: 2026-12-24
+
+tdk-invensense:
+  name: TDK InvenSense
+  website:
+  shop:
+  country:
+  last_checked:
 
 te-connectivity:
   name: TE Connectivity

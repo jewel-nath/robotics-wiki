@@ -46,6 +46,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   joint-motor: {folder: motors, name: Joint motor, about: "motor, driver and encoder in one housing, for arms and legs"}
   stepper: {folder: motors, name: Stepper motor, about: "turns in fixed steps"}
   bldc-motor: {folder: motors, name: BLDC motor, about: "a brushless motor without a gearbox or a driver"}
+  coreless-motor: {folder: motors, name: Coreless motor, about: "a light brushed motor that turns a small propeller"}
   swerve-module: {folder: motors, name: Swerve module, about: "a wheel that is driven and steered"}
   linear-actuator: {folder: motors, name: Linear actuator, about: "pushes and pulls in a straight line"}
   # motor-drivers
@@ -60,6 +61,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   3d-lidar: {folder: sensors, name: 3D lidar, about: "measures distances in many directions"}
   imu: {folder: sensors, name: IMU, about: "measures turning, acceleration and tilt"}
   distance-sensor: {folder: sensors, name: Distance sensor, about: "one distance, by light or sound"}
+  optical-flow: {folder: sensors, name: Optical flow sensor, about: "sees how fast the floor moves past below it"}
   encoder: {folder: sensors, name: Encoder, about: "measures the angle or the turns of a shaft"}
   force-sensor: {folder: sensors, name: Force sensor, about: "measures weight, force or torque"}
   gps: {folder: sensors, name: GPS receiver, about: "gives the position outdoors, from satellites"}

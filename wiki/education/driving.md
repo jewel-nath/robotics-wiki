@@ -51,6 +51,21 @@ have: [which base and motors](../guides/choose-a-base-and-its-motors.md).
 
 **With an AI agent:** the skills [perception-slam](../../skills/perception-slam/SKILL.md) and [nav-nav2](../../skills/nav-nav2/SKILL.md) hold settings and known faults.
 
+## Then put an arm on it
+
+Driving there and picking a thing up is more than both together: the robot stops a little wrong each time, and the arm moves its balance. Courses that make this their subject, opened on 2026-12-28:
+
+| Course | What one does | Robot | Mind |
+|---|---|---|---|
+| [TurtleBot3 Home Service Challenge](https://emanual.robotis.com/docs/en/platform/turtlebot3/home_service_challenge/) by ROBOTIS | drive to a room, park at a printed marker, take a thing, bring it to another place; first in Gazebo, then for real | [TurtleBot3](../robots/turtlebot3.md) with OpenMANIPULATOR-X | an example to run rather than a course; written for ROS 2 Humble |
+| [16-762 Mobile Manipulation](https://zackory.com/mm2026/) by Zackory Erickson, Carnegie Mellon | fifteen weeks: kinematics, planning, perception, visual servoing, navigation, whole-body control, simulation, robot learning, force; five labs on real robots, a project of one's own | the university's | the page shows the plan; we found no links to the labs or slides |
+| [Mobile Manipulation exercise](https://jderobot.github.io/RoboticsAcademy/exercises/IndustrialRobots/mobile_manipulation) by JdeRobot | program a robot that fetches things and carries them through a warehouse | simulated: [XLeRobot](../robots/xlerobot.md), a Neobotix MMO-500, an Elephant myAGV; free | the true place is given, so arriving wrongly is left out |
+| [Modern Robotics, course 6](https://www.coursera.org/learn/modernrobotics-course6) by Kevin Lynch, Northwestern | the mathematics of moving wheels and arm at once, in four milestones, about 20 hours | KUKA youBot, simulated | wheels that go sideways |
+| [Mastering ROS 2 Mobile Manipulators](https://theconstruct.ai/?p=35378) by The Construct | Nav2, MoveIt 2, grasping, behavior trees, then a real robot from afar | RB-KAIROS+ | live training, paid, was full |
+| [Mobile Robot Full-Stack Development](https://wiki.seeedstudio.com/jetson_mobile_robot_course_overview/) by Seeed Studio | sensors, SLAM, Nav2, vision and language, in eleven modules | base with a Jetson AGX Orin | the modules on the arm and on whole projects were still "planned" |
+
+**None of them measures where the robot stands when it has arrived, and what the grasp forgives.** That is the first thing to find out on your own robot: [join navigation and a learned arm](../guides/join-navigation-and-a-learned-arm.md).
+
 ## Ready when
 
 These marks are our own judgement, not a standard:

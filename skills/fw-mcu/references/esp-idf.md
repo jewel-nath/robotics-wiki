@@ -185,6 +185,30 @@ Or set `CONFIG_ESP_TASK_WDT_PANIC=y` and `CONFIG_ESP_TASK_WDT_TIMEOUT_S` in `sdk
 (the timeout there is whole seconds). Read the cause next boot with `esp_reset_reason()`
 ([debug.md](debug.md)).
 
+## A fast control loop on the S3
+
+For a loop of 400 Hz and more with an estimator, such as a balancing robot or a drone. Read on 2026-12-28 in projects that fly
+([StampFly Ecosystem](https://github.com/M5Fly-kanazawa/stampfly_ecosystem/blob/527d736ca04ba65fb7afea937fea37074400c05b/docs/hardware/mcu-memory.md) unless named otherwise); not run here.
+
+**The slow part is the flash.** Code runs from it through a small cache, and the default instruction cache of 16 KB is too small. One pass of an estimator with 15 states, measured by its
+authors on an S3 at 400 Hz, motors off:
+
+| Setting | One pass |
+|---|---|
+| Default, 16 KB | 1,359 to 1,367 µs |
+| `CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y`, costs 16 KB of RAM | 693 and 701 µs |
+| Hot code in internal RAM through a linker fragment (`LDFRAGMENTS`), costs 19 KB | 483 µs |
+| Both | 344 to 366 µs. At first the console no longer started for want of memory; it did after another module was left out of the build |
+
+- **What stops a loop for milliseconds:** a write to flash (saving a setting in NVS, more than 10 ms), a print to the USB console while the PC is slow (5 to 50 ms), and a task of
+  high priority on the same core that lets a lower one starve. So: no saving, no printing and no memory request in the loop while the motors are on.
+- **Start each pass by the sensor's own interrupt,** and install that interrupt from the loop's core. `esp_timer` runs beside Wi-Fi on core 0; in the project above 13 to 22 % of the passes came late.
+- **Loop on core 1, radio and slow sensors on core 0.** Reading a VL53 distance sensor takes about 5 ms.
+- **The task watchdog counts whole seconds** in `sdkconfig`. To stop motors within 20 to 50 ms take a hardware timer (`gptimer`) that switches the outputs off unless each pass restarts it.
+- **Count the late passes** and show the number. A simulator with one thread shows neither a late pass nor a starving task.
+
+*Check:* the longest pass and the number of late ones after ten minutes with Wi-Fi busy.
+
 ## Arduino-ESP32
 
 | API | 2.x | 3.x (IDF 5.x) | 4.0 (IDF 6.1) |

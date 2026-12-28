@@ -96,8 +96,9 @@ The last two are not in the table above, because their figures have no source ye
 
 ## Alternatives
 
+- **A motor that turns one way only,** such as a propeller or a pump, needs [one transistor](../motors/small-drone-motor.md#one-transistor-for-a-brushed-motor) and no H-bridge.
 - A wheel with the driver inside: [Waveshare DDSM115](../motors/waveshare-ddsm115.md).
-- Brushless motors need another kind of driver: [ODrive S1](odrive.md), or the [SimpleFOCmini](dfrobot-simplefocmini.md) for very small ones.
+- Brushless motors need another kind of driver: [ODrive S1](odrive.md), or the [SimpleFOCmini](dfrobot-simplefocmini.md) for very small ones. Those of [small drones](../motors/small-drone-motor.md#a-speed-controller-for-a-brushless-one) need a speed controller.
 
 ## Sources
 

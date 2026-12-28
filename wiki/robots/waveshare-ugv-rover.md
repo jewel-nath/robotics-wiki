@@ -22,7 +22,7 @@ build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-11-26, stars: 77, active: true}
 use_cases: [education, navigation, teleop, hobby]
 evidence: vendor-claim
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # Waveshare UGV Rover
@@ -44,6 +44,10 @@ All figures are the maker's claims [1].
 | Speed | 1.3 m/s at most by default |
 | Battery | Three 18650 cells, **not in the kit** |
 | ROS 2 | Humble |
+
+**With an arm: UGV Rover M2** [5]. The same rover with a [RoArm-M2](waveshare-roarm-m2.md) in place of the pan-tilt: 3.1 kg, 230 x 252 x 522 mm, Raspberry Pi 4B or 5, Humble with MoveIt for the arm. Three
+joints and a gripper, so the hand's tilt cannot be chosen. In the maker's drawing the shoulder stands about 209 mm over the floor and the tip reaches 519 mm from it (computed from [6]),
+so the arm ends just under a table of 740 mm. It has no lidar and no depth camera; the plate has the holes for a D500 lidar. The maker warns that the 1 m circle of the table arm does not hold on the rover, and gives no load [5].
 
 ## How it works
 
@@ -74,7 +78,7 @@ version with neither. The ROS 2 kits with lidar and depth camera are products of
 ## Strengths and limits
 
 - **Strengths:** licences that allow real use [2-4]; metal body; ROS 2 on Humble by the maker.
-- **Limits:** four driven wheels scrub when it turns, so its odometry drifts; the workspace says how to start it, and little more; load and running
+- **Limits:** four driven wheels scrub when it turns, so its odometry drifts, as two users report [7]; the workspace says how to start it, and little more; load and running
   time are not stated.
 - **Battery:** loose 18650 cells go in by hand. Buy protected ones from a known maker, and see [batteries](../components/power/battery.md).
 
@@ -94,3 +98,6 @@ The plain JSON line between Pi and ESP32: anybody can test the base with a termi
 2. [ugv_ws repository: LICENSE, README and last push](https://github.com/waveshareteam/ugv_ws), accessed 2026-12-25
 3. [ugv_rpi repository: LICENSE and README](https://github.com/waveshareteam/ugv_rpi), accessed 2026-12-25
 4. [ugv_base_ros repository: licence](https://github.com/waveshareteam/ugv_base_ros), accessed 2026-12-25
+5. [Waveshare: UGV Rover M2 documentation](https://docs.waveshare.com/UGV-Rover-M2), accessed 2026-12-28
+6. [Waveshare: UGV Rover M2, drawing](https://files.waveshare.com/wiki/UGV-Rover-M2/Ugv_m2.pdf), accessed 2026-12-28
+7. [ugv_ws issue 20: map drifts, half a turn counted as more than a whole one (July 2025)](https://github.com/waveshareteam/ugv_ws/issues/20), accessed 2026-12-28

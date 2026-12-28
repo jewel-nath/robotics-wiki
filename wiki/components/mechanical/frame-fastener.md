@@ -7,7 +7,7 @@ keywords: [frame, chassis, extrusion, aluminium-profile, 2020, t-slot, v-slot, g
 kind: [extrusion, screw, sheet, frame-part]
 alternatives: [wheel-caster, bearing-belt-gearbox]
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # Frames, sheets, screws and inserts
@@ -65,6 +65,21 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | A thread in a printed part | heat-set inserts M3 | can be opened many times |
 | Hold circuit boards | nylon stand-offs | cannot make a short circuit |
 
+## How thick must a floor be?
+
+A floor of 330 x 300 mm that lies on two wheels 300 mm apart and carries 14 kg in its middle sinks by (computed, simple beam, no holes):
+
+| Floor | Sinks | Weighs |
+|---|---|---|
+| 5052 aluminium, 3 mm, flat | 1.5 mm | 0.80 kg |
+| 5052, 2 mm, flat | 5 mm | 0.53 kg |
+| **5052, 2 mm, two edges bent down by 25 mm** | **0.05 mm** | 0.61 kg |
+| PETG, 6 mm, flat | 7 to 13 mm | 0.75 kg |
+
+- **Bend, do not thicken.** Two bent edges make a 2 mm plate about 29 times as stiff as a flat one of 3 mm. In a printed floor ribs do the same: 3 mm with six ribs of 25 mm is as stiff as 4 mm of aluminium.
+- **PLA gives way under a load that stays.** After a week under 10 N in a bending test it had 56 % of the stiffness in its data sheet left, and was still sinking [3]. Do not hang motors, casters or an arm on it for good.
+- **[LeKiwi](../../robots/lekiwi.md) as a measure:** 55 screws of six kinds for its base (counted from its guide [4]), about two hours by its makers.
+
 ## Using it
 
 - **Triangles or plates make a frame stiff,** corner brackets alone do not. One plate screwed across a rectangle does more than thicker profile.
@@ -96,3 +111,5 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 
 1. [SendCutSend: 5052 aluminium](https://sendcutsend.com/materials/5052-aluminum/), accessed 2026-12-25
 2. [SendCutSend: polycarbonate](https://sendcutsend.com/materials/polycarbonate/), accessed 2026-12-25
+3. [Fischbach and Weinberg: creep of printed PLA in bending, page 13](https://arxiv.org/abs/2302.11240), accessed 2026-12-28
+4. [LeKiwi: assembly guide](https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/Assembly.md), accessed 2026-12-28

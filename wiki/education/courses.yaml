@@ -1139,6 +1139,125 @@
   checked: 2026-12-25
   note: Training wants a graphics card or a rented one; LeRobot's own advice is not to train on a processor
 
+- id: seeed-so-arm-physical-ai
+  name: SO-ARM Physical AI Beginner's Course
+  by: Seeed Studio
+  kind: course
+  stage: [robot-learning]
+  level: beginner
+  teaches: "22 chapters from the parts of an SO-101 pair to assembly, calibration, recording, ACT, two arms and a GR00T model"
+  when: you bought a pair of SO arms and want one guide from the box to the first trained policy
+  needs: [Python, a graphics card or a rented one]
+  robot: robots/so-101
+  price: free
+  year: 2026
+  hours:
+  url: "https://wiki.seeedstudio.com/robotics/soarm_physical_ai_course_chapter_1/"
+  checked: 2026-12-27
+  note: It leaves out kinematics, control, ROS 2 and measuring the arm. It warns against WSL and virtual machines
+
+- id: seeed-rebot-physical-ai
+  name: reBot Arm Physical AI Course
+  by: Seeed Studio
+  kind: course
+  stage: [robot-learning, arms]
+  level: intermediate
+  teaches: "39 chapters on an arm with CAN motors: recording and learning, kinematics, control, hand-eye calibration, ROS 2, MoveIt 2, MuJoCo"
+  when: you have a reBot arm, or want to see how an arm of the next class up is driven
+  needs: [Python, a graphics card or a rented one]
+  robot: real
+  price: free
+  year: 2026
+  hours:
+  url: "https://wiki.seeedstudio.com/robotics/rebot_physical_ai_course_chapter_1/"
+  checked: 2026-12-27
+  note: Chapters 23 to 26 on frames, kinematics and trajectories can be read without the arm. The last chapter is from October 2026
+
+- id: georgia-tech-ece4560-so-101
+  name: "ECE 4560: the SO-101 thread"
+  by: Maegan Tucker, Georgia Tech
+  kind: course
+  stage: [arms, simulation]
+  level: intermediate
+  teaches: Drive an SO-101 from your own Python code, simulate it in MuJoCo, compute both kinematics, check it on a grid, pick and place
+  when: you want to understand and compute an SO-101 yourself, before you let it learn
+  needs: [Python, linear algebra]
+  robot: robots/so-101
+  price: free
+  year: 2025
+  hours:
+  url: "https://maegantucker.com/ECE4560/so101/"
+  checked: 2026-12-27
+  note: New in autumn 2025. The pages of a university course; no one marks your work
+
+- id: jhu-hands-on-robot-learning
+  name: Hands-on Robot Learning
+  by: Krishna Murthy Jatavallabhula, Johns Hopkins University
+  kind: course
+  stage: [robot-learning]
+  level: advanced
+  teaches: Teams build an SO-101 and let it put a cube into a tray, planned once and learned once; then many tasks, judged with intervals
+  when: you know deep learning and want the whole way from the arm to an honest test
+  needs: [deep learning, Python]
+  robot: robots/so-101
+  price: free
+  year: 2026
+  hours:
+  url: "https://hands-on-robot-learning.github.io/"
+  checked: 2026-12-27
+  note: The pages say that it is no beginners' course
+
+- id: hf-robotics-course
+  name: Robotics Course
+  by: Hugging Face
+  kind: course
+  stage: [robot-learning, arms]
+  level: beginner
+  teaches: What LeRobot is, and why classical robotics and its models come to their limits, with small quizzes
+  when: you want an hour of reading and quizzes before you buy an arm
+  needs: [Python]
+  robot: none
+  price: free
+  year: 2025
+  hours:
+  url: "https://huggingface.co/learn/robotics-course/unit0/1"
+  checked: 2026-12-27
+  note: Only the units on LeRobot and classical robotics are out; learning by reward, by showing and large models are "coming soon"
+
+- id: nvidia-so-101-sim-to-real
+  name: Train an SO-101 Robot From Sim-to-Real
+  by: NVIDIA
+  kind: course
+  stage: [robot-learning, simulation]
+  level: intermediate
+  teaches: Teach a GR00T model to put vials into a rack, first in Isaac Lab, then on the real arm, with four ways to close the gap
+  when: you have an SO-101 and a strong NVIDIA card, and want to see where simulation and reality part
+  needs: [Linux, Python, a strong NVIDIA graphics card]
+  robot: robots/so-101
+  price: free
+  year: 2026
+  hours:
+  url: "https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/index.html"
+  checked: 2026-12-27
+  note: NVIDIA names 6 to 10 hours. One step measures joint by joint how far simulation and arm lie apart
+
+- id: ut-dallas-cs6341
+  name: "CS 6341: Robotics"
+  by: Yu Xiang, University of Texas at Dallas
+  kind: course
+  stage: [arms, robot-learning]
+  level: advanced
+  teaches: Kinematics, planning, control, grasping and learning after the book Modern Robotics, with ROS 2 and projects on an SO-101
+  when: you want the theory of arms with slides and homework, and an SO-101 at the end of it
+  needs: [linear algebra, Python]
+  robot: robots/so-101
+  price: free
+  year: 2026
+  hours:
+  url: "https://labs.utdallas.edu/irvl/courses/fall-2026-cs-6341/"
+  checked: 2026-12-28
+  note: The slides of a graduate course; no one marks your work
+
 - id: robot-learning-tutorial
   name: "Robot Learning: A Tutorial"
   by: Francesco Capuano and others, with Hugging Face's LeRobot

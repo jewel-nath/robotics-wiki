@@ -78,6 +78,7 @@ Read a skill's `SKILL.md` before you start the work. `built` means that its comm
 | [learn-edge-deployment](learn-edge-deployment/SKILL.md) | Run trained policies and detectors on the robot's computer | researched | 2026-11-25 |
 | [learn-robot-learning](learn-robot-learning/SKILL.md) | Teach a robot a task from data | researched | 2026-11-25 |
 | [manip-grasping](manip-grasping/SKILL.md) | Pick and place with a ROS 2 Jazzy arm | researched | 2026-11-25 |
+| [manip-measure-an-arm](manip-measure-an-arm/SKILL.md) | Measure a small robot arm with cheap tools | researched | 2026-12-27 |
 | [manip-moveit2](manip-moveit2/SKILL.md) | Set up and use MoveIt 2 on ROS 2 Jazzy for a robot arm | researched | 2026-11-25 |
 | [nav-nav2](nav-nav2/SKILL.md) | Bring up Nav2 on a ROS 2 Jazzy mobile robot | researched | 2026-11-24 |
 | [nav-planning](nav-planning/SKILL.md) | Choose, configure and tune Nav2 global planners, controllers and smoothers per drive type | researched | 2026-11-24 |

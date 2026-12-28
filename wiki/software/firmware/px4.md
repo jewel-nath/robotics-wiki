@@ -64,6 +64,8 @@ topics [5]. WSL2 builds but cannot upload [2].
   bias, sensors that disagree, or EKF innovations from magnetic interference [7]. Recalibrate.
 - **Board choice.** Pixhawk Standard boards (6X, 6C, 5X) are tested by the PX4 maintainers and the
   Dronecode test team [3]. 1 MB `fmu-v2` builds overflow flash [2].
+- **There is a board file for the first ESP32, and it does not fly:** it starts, without an estimator or a
+  multicopter controller in its build ([board](https://github.com/PX4/PX4-Autopilot/tree/main/boards/espressif/esp32), 2026-12-28) [1]. [What does](../../guides/choose-a-flight-firmware-for-an-esp32.md).
 - **The bridge is unauthenticated** and writes into uORB: use a direct serial or Ethernet link [5].
 
 ## Robots that use it

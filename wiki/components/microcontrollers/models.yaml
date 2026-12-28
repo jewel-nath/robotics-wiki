@@ -383,3 +383,16 @@
   checked: 2026-12-25
   page:
   note: "The shop does not say that LOLIN makes it. Its 5 V pin is the USB plug itself, without a diode: never feed it there with a cable in"
+
+- id: seeed-studio-xiao-esp32s3-sense
+  maker: seeed-studio
+  model: XIAO ESP32-S3 Sense (113991115)
+  kind: board
+  does: A thumbnail of an ESP32-S3 board with a camera, a microphone and a card slot on a second board
+  specs: {cores: 2, clock_mhz: 240, flash_kb: 8192, psram_mb: 8, gpio: 11, logic_v: 3.3, voltage_v: 5, size_mm: "21 x 17.8 x 15"}
+  interfaces: [uart, i2c, spi, usb, wifi, bluetooth]
+  price: {usd: 18.9, as_of: 2026-12-28, url: "https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+  checked: 2026-12-28
+  page: esp32-camera
+  note: "New ones carry the OV5640, some still the OV3660. A lithium cell can be soldered to its back"

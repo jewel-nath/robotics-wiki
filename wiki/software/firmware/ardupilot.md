@@ -59,6 +59,8 @@ in `APM/scripts` (`SCR_ENABLE 1`) add drivers [7]; Mission Planner and MAVProxy 
   names Jazzy and ships its repos file [3]. The docs lag the repo: test Jazzy before relying on it.
 - **Board choice.** DDS needs an H7; F4 and F7 boards lack the CPU [4]. Lua needs 2 MB flash and
   about 80 kB RAM, and F4 boards have no scripting [7].
+- **On an ESP32 or ESP32-S3 it flies, for developers.** The [StampFly](../../robots/stampfly.md) runs
+  at 150 Hz, and its default file does nothing for a lost radio or a low battery ([hwdef](https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ESP32/hwdef/esp32s3m5stampfly), 2026-12-28) [1]. [The alternatives](../../guides/choose-a-flight-firmware-for-an-esp32.md).
 - **Parameter files across 4.7.** `ARMING_CHECK` became `ARMING_SKIPCHK`, `ANGLE_MAX` (centidegrees)
   `ATC_ANGLE_MAX` (degrees), `EK3_MAX_FLOW` `EK3_FLOW_MAX`; Copter distances moved to metres [5].
 - **Arming refused.** The GCS shows each failure (calibration, compass near metal, GPS sky view,

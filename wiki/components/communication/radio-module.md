@@ -3,11 +3,11 @@ type: part
 name: Wi-Fi, LoRa and mobile network modules
 summary: "Radio parts that carry a robot's data: Wi-Fi cards and USB adapters, LoRa for a few bytes over kilometres, and 4G boards for a robot far from any Wi-Fi. Which one for which job, which band is allowed where, and what the robot must do when the link is gone."
 tags: [iot, outdoor, raspberry-pi, middleware]
-keywords: [wifi, wi-fi, wi-fi-6e, bluetooth, ax210, awus036axml, alfa, m2, antenna, lora, lorawan, rfm95w, sx1262, sx1276, wio-e5, 868-mhz, 915-mhz, 433-mhz, duty-cycle, lte, 4g, cat-1, cat-4, sim7600, sim7670g, sim-card, modem, telemetry]
+keywords: [wifi, wi-fi, wi-fi-6e, bluetooth, ax210, awus036axml, alfa, m2, antenna, lora, lorawan, rfm95w, sx1262, sx1276, wio-e5, 868-mhz, 915-mhz, 433-mhz, duty-cycle, lte, 4g, cat-1, cat-4, sim7600, sim7670g, sim-card, modem, telemetry, esp-now, esp32, latency, phone, smartphone, iphone, android, access-point, udp, remote-control]
 kind: [wifi-bluetooth, lora, mobile-network]
 alternatives: [rc-receiver, espressif-esp32]
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-28
 ---
 
 # Wi-Fi, LoRa and mobile network modules
@@ -65,6 +65,31 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | 4G Cat-1 | 5 Mbit/s up [4] | state, maps, one small video |
 | 4G Cat-4 | 50 Mbit/s up [5] | video, driving from afar with care |
 
+## ESP-NOW and Wi-Fi to steer a small robot
+
+An [ESP32](../microcontrollers/espressif-esp32-s3.md) needs no module for this. ESP-NOW is Espressif's own radio language between two ESP32: no router, no address, and no phone speaks it.
+
+| Link | Delay | Measured |
+|---|---|---|
+| ESP-NOW there and back, a few metres, through a USB bridge | half within 3.8 ms, 95 % within 7.5, the worst 24.6; none of 200 lost | by a builder [8] |
+| The same beside a camera that sends over Wi-Fi | half within 7 to 12 ms, 95 % within 17 to 35 | the same [8] |
+| ESP-NOW one way, 250 bytes, 54 m outdoors | 2.78 ms on average | a paper [9] |
+| Wi-Fi outdoors, 30 to 150 m | 20 to 35 ms | on Espressif's site [10] |
+| UDP between two ESP32-C5 at 5 GHz | a packet every 1.36 ms, with single gaps up to 19.6 | by a builder [11] |
+
+- **Plan for the longest gap, not for the mean.** The robot must bridge it alone.
+- **Three steps when the link falls silent,** after tinyflight: after 0.2 s treat the sticks as centred, after 0.5 to 2 s stop or land, and give control back only after steady packets [16]. Of fourteen small drone programs that we read, five cut the motors in the air, and one flew on with the last stick for 3 s.
+- **One owner.** With plain UDP or ESP-NOW anybody who knows the address can steer. Give each robot a password of its own, and let the first phone keep it.
+- **ESP-NOW's limits:** 20 partners for each radio, 17 with encryption, all on one channel [15]. Several controllers can share it by time slots: ten of 2 ms, 50 times a second [17].
+
+### A phone on the robot's own Wi-Fi
+
+- **Hand out an address without a gateway and without a DNS server.** An iPhone then stays on the network and keeps its mobile data. With a gateway it takes it for Wi-Fi without internet and may leave [12].
+- **Send the DHCP answer to the phone itself,** not as a broadcast, which nobody repeats when it is lost. An ARP request once a second wakes an iPhone that has stopped sending [12].
+- **Android sends nothing to a Wi-Fi without internet** unless the app binds itself to that network [13].
+- **In a web page, tilt and "keep the screen on" need HTTPS** [14], which a robot's own address can hardly offer. Steer with two thumbs, or write an app.
+- **A robot in the router's network** saves power by default and hears commands late. Switch that off with `esp_wifi_set_ps(WIFI_PS_NONE)`. With Bluetooth on, Wi-Fi still pauses [15].
+
 ## The band
 
 - **LoRa is free of charge, not free of rules.** Europe uses 863 to 870 MHz, the USA 902 to 928, Australia 915 to 928, India 865 to 867, and
@@ -105,3 +130,13 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 5. [Waveshare: SIM7600G-H 4G HAT (B)](https://www.waveshare.com/sim7600g-h-4g-hat-b.htm), accessed 2026-12-25
 6. [The Things Network: frequency plans](https://www.thethingsnetwork.org/docs/lorawan/frequency-plans/), accessed 2026-12-25
 7. [The Things Network: duty cycle](https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/), accessed 2026-12-25
+8. [yuiseki: ESP-NOW and video measured on a small drone, set-up notes](https://github.com/yuiseki/m5-stampfly-fpv-autonomy/tree/7bd02fc290d93fd557a224eb3cec774bed1e9279/docs), accessed 2026-12-28
+9. [Delay of ESP-NOW outdoors, IFIP WONS 2025](https://dl.ifip.org/db/conf/wons/wons2025/1571077625.pdf), accessed 2026-12-28
+10. [Espressif: ESP-NOW for outdoor applications](https://developer.espressif.com/blog/esp-now-for-outdoor-applications/), accessed 2026-12-28
+11. [ESP-IDF issue 15345: gaps between UDP packets on two ESP32-C5](https://github.com/espressif/esp-idf/issues/15345), accessed 2026-12-28
+12. [SparrowFlight: firmware README, part "Link"](https://github.com/lileetung/SparrowFlight/blob/cf2ccd0670f4630827e3ad017ca45280a8501a91/firmware/README.md), accessed 2026-12-28
+13. [Android developers: connecting your app to a Wi-Fi device](https://android-developers.googleblog.com/2016/07/connecting-your-app-to-wi-fi-device.html), accessed 2026-12-28
+14. [MDN: tilt events of a browser](https://developer.mozilla.org/en-US/docs/Web/API/Window/deviceorientation_event) and [keeping the screen on](https://developer.mozilla.org/en-US/docs/Web/API/Screen_Wake_Lock_API), accessed 2026-12-28
+15. [ESP-IDF v5.5.4: Wi-Fi of the ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-guides/wifi.html) and [ESP-NOW](https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/network/esp_now.html), accessed 2026-12-28
+16. [tinyflight: commander, what it does when the sticks fall silent](https://github.com/hybridgroup/tinyflight/tree/34d20854c11f0a6f933d54c3404d0c26d5c4dade/pkg/commander), accessed 2026-12-28
+17. [StampFly Ecosystem: time slots for several controllers](https://github.com/M5Fly-kanazawa/stampfly_ecosystem/blob/527d736ca04ba65fb7afea937fea37074400c05b/docs/architecture/tdma-usage.md), accessed 2026-12-28

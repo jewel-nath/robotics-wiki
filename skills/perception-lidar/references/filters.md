@@ -63,7 +63,18 @@ that sector, `replace_with_nan` optional), `ScanShadowsFilter` (veiling points a
 `LaserScanFootprintFilter` (`inscribed_radius`), `LaserScanPolygonFilter`, `LaserScanMaskFilter`,
 `LaserScanMedianSpatialFilter`, `LaserArrayFilter`, `LaserScanBinningFilter`. Each has an example
 YAML in the package's `examples/` folder; the speckle example there is still in ROS 1 list format,
-so copy the `ros__parameters` layout above instead. `scan_to_cloud_filter_chain` runs a scan chain
+so copy the `ros__parameters` layout above instead.
+
+What the masked beams become decides what happens next (read in the code on 2026-12-28):
+
+- `...InPlace` writes `range_max + 1`, or NaN with `replace_with_nan: true`; the box filter writes NaN. Nav2, AMCL and slam_toolbox
+  skip both: nothing is marked and nothing cleared.
+- **Never write `+inf` for a masked beam** when a costmap has `inf_is_valid: true`: it then clears real things behind the arm.
+- **Keep the number of readings constant.** slam_toolbox prints `LaserRangeScan contains N range readings, expected M` and drops the
+  scan. A lidar whose count changes with its speed needs `LaserScanBinningFilter` first.
+- A box can follow a moving link: set `box_frame` to that link. It then waits for TF, so late joint states cost scans.
+
+`scan_to_cloud_filter_chain` runs a scan chain
 (`scan_filter_chain`), projects to a cloud in `target_frame` (default `base_link`) and runs a cloud
 chain (`cloud_filter_chain`), publishing `cloud_filtered`.
 

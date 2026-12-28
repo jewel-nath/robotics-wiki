@@ -126,3 +126,17 @@
   license: {code: MIT}
   pages: [robots/hello-robot-stretch]
   checked: 2026-12-25
+
+- id: vla-simd
+  name: vla.simd
+  title: "vla.simd: Efficient CPU Inference for Language-Conditioned Manipulation"
+  by: Khanh D. Nguyen and others
+  year: 2026
+  idea: "Run a small policy such as ACT on the robot's own processor: with a program made for it, a Raspberry Pi 5 plans 100 movements in 0.9 s, or 0.4 s with int8"
+  when: the robot has no graphics chip and shall work without a PC
+  care: "Diffusion Policy took 5 s and SmolVLA 8 s on the same board. Warm-up was tested for 90 s only, and int8 not in simulation"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2609.24274"}
+  license: {}
+  pages: [guides/choose-a-robot-computer, robot-learning/policies/act]
+  checked: 2026-12-28

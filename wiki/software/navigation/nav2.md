@@ -157,6 +157,9 @@ walls with inflation, and the robot follows the path to the goal, in simulation 
 
 - **[A driving model against Nav2](../../papers/navigation.md#a-driving-model-against-nav2),** 2026: Where you have a map, keep Nav2: it reached the goal untouched in 77 % of 120 runs, a ready-made driving model in 7 %.
 - **[Contract for behavior trees](../../papers/language.md#contract-for-behavior-trees),** 2026: Let the agent ask the robot over MCP which skills it has, and let the robot check the behavior tree before it runs.
+- **[MAVP](../../papers/navigation.md#mavp),** 2026: Let a policy for wheels and arm say where on the map the base should stand, not how fast it should drive, and let a small controller bring it there.
+- **[VLAlign](../../papers/navigation.md#vlalign),** 2026: Learn from the recordings you already have where the robot and its arm stand just before a grasp, and bring them there before the policy starts.
+- **[TaskSLAM-Bench](../../papers/navigation.md#taskslam-bench),** 2024: Judge a map by how exactly the robot comes back to the same places, seen by cheap cameras from above, not by the error of a replayed path.
 - **[From the desks of ROS maintainers](../../papers/navigation.md#from-the-desks-of-ros-maintainers),** 2023: Choose by the shape and drive of your robot: a round one takes a simple planner, a long or car-like one a planner that knows its turns.
 - **[Regulated Pure Pursuit](../../papers/navigation.md#regulated-pure-pursuit),** 2023: Follow a point ahead on the path, and slow down in curves and close to walls.
 - **[The Marathon 2](../../papers/navigation.md#the-marathon-2),** 2020: Write the order of planning, driving and recovery as a behavior tree in a file, so that each kind of failure gets its own answer.

@@ -22,7 +22,7 @@ what the stage [Computer and Python](computer.md) says. Rather see something mov
 | 9 | [Arms](arms.md) | pick a thing up and put it down where you want it | [Robot Academy](https://robotacademy.net.au/) | Pick up a block with an SO-101 arm, first in simulation and then on the table |
 | 10 | [Robots That Learn](robot-learning.md) | teach a robot a task instead of programming it | [Imitation Learning on Real-World Robots](https://huggingface.co/docs/lerobot/en/il_robots) | Train a policy that pushes a block in simulation, then teach an SO-101 arm to put a thing into a cup |
 
-**[All 73 courses](courses/README.md)** in one list: books, videos, tutorials and competitions, with level, price and the robot that each needs.
+**[All 80 courses](courses/README.md)** in one list: books, videos, tutorials and competitions, with level, price and the robot that each needs.
 
 ## Ways through it
 

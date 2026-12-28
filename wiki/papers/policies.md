@@ -50,6 +50,12 @@ Read first. *SmolVLA: A Vision-Language-Action Model for Affordable and Efficien
 
 *Benchmarking Vision-Language-Action Models on SO-101: Failure and Recovery Analysis*, Yi Yu and Xinchuan Qiu, Hiroshima University, 2026. [Paper](https://arxiv.org/abs/2606.08881). Shown on a real robot. In this wiki: [SO-101](../robots/so-101.md), [SmolVLA](../robot-learning/models/smolvla.md), [π0 family](../robot-learning/models/pi0.md), [ACT](../robot-learning/policies/act.md). Checked on 2026-12-25.
 
+### vla.simd
+
+**Run a small policy such as ACT on the robot's own processor: with a program made for it, a Raspberry Pi 5 plans 100 movements in 0.9 s, or 0.4 s with int8.** Use it when the robot has no graphics chip and shall work without a PC. **Care:** Diffusion Policy took 5 s and SmolVLA 8 s on the same board. Warm-up was tested for 90 s only, and int8 not in simulation.
+
+*vla.simd: Efficient CPU Inference for Language-Conditioned Manipulation*, Khanh D. Nguyen and others, 2026. [Paper](https://arxiv.org/abs/2609.24274). Shown in simulation and on a real robot. In this wiki: [Choose a robot computer](../guides/choose-a-robot-computer.md), [ACT](../robot-learning/policies/act.md). Checked on 2026-12-28.
+
 ### Real-time chunking
 
 **Compute the next run of motion while the last one still moves, and hold fixed the steps that will be over before the answer is ready.** Use it when a large model makes the robot stop or jerk between two runs of motion. **Care:** Works without new training, but only for diffusion and flow policies, and makes each answer slower. The open code is for a simulation.

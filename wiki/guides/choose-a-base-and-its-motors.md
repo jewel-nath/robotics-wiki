@@ -8,7 +8,7 @@ question: Which wheels and motors should my robot's base have?
 options: [dc-gear-motor, feetech-sts3215, waveshare-ddsm115, hoverboard-hub-motor, zltech-zllg, rev-maxswerve]
 recommendation: "Two driven wheels and casters, unless the task needs sideways driving: 37 mm gear motors with encoders up to about 6 kg, two Waveshare DDSM115 wheels up to 12 kg, two ZLTECH hub motors with one ZLAC8015D driver from 12 to 50 kg; three or four swerve modules when a heavy two-armed robot must move in any direction."
 evidence: researched
-last_verified: 2026-12-23
+last_verified: 2026-12-28
 ---
 
 # Choose a base and its motors
@@ -76,10 +76,32 @@ to read from it:
 Models: [Wheels and casters](../components/mechanical/wheel-caster.md).
 
 - **Load:** divide the robot's mass by three, not four. On an uneven floor one caster hangs in the air [2].
-- **Wheel size:** at least three times the height of the step it crosses [2]. A 50 mm caster manages about 15 mm.
+- **Wheel size:** a seller's rule says at least three times the height of the step [2], so 15 mm for a 50 mm caster. By the sum of forces it is less: about 10 mm for 50 mm and 16 mm for 75 mm, on a sharp edge
+  ([the table](../components/mechanical/wheel-caster.md#over-a-sill)).
 - **How many?** One caster gives three points that always touch, and a small stance. Four casters around two fixed drive wheels stand wide,
   but a drive wheel can lose the floor: put springs on the drive wheels, or use two casters.
 - **A swivelling caster kicks the robot sideways** when it reverses. Leave room for its whole circle, and test backing up slowly.
+
+### Casters in front or behind, when an arm reaches forward
+
+An arm that reaches over the front pushes the centre of mass towards the front wheels. Where the casters stand then matters more than how heavy the robot is. Computed for a robot of 7 kg with an [SO-101](../robots/so-101.md), 0.5 kg in its hand, a track
+of 300 mm and a body of 350 x 330 mm; the arm turns to every side, each caster stands where its whole circle fits into the body and touches the floor beside its pivot:
+
+| Layout | Room before it tips, worst direction | Weight on the drive wheels | Contacts |
+|---|---|---|---|
+| Drive wheels in front, one swivel caster behind | 14 mm | 72 % | 3 |
+| Drive wheels behind, **one** swivel caster in front | 16 mm: it falls over the sides of the triangle | 66 % | 3 |
+| Drive wheels 250 mm behind the front edge, **two swivel casters in front,** 50 mm wheels | 53 mm | 66 % | 4 |
+| The same with **two free omni wheels in front,** 72 mm | **55 mm** | 67 % | 4 |
+
+- **Two supports in front hold the arm best.** They take the weight just where the arm brings it, and the robot may brake harder.
+- **The price is grip:** less weight presses on the driven tyres, and what stands in front meets a sill first. From rest and over a 10 mm edge, 50 mm casters need 31 N of the 32 that the tyres hold, 72 mm omni wheels 22 N.
+- **Count a swivel caster where it touches the floor,** not under its pivot: 25 mm beside it for a 50 mm wheel, on the side to which it has swung, and it needs 50 mm of room round the pivot [5]. With 75 mm wheels both grow so much that only 33 mm are left.
+- **Free omni wheels need no circle and do not kick,** and one straight beam carries both. Two driven tyres behind and two omni wheels in front is the first base in the guides of a school league [6]. It turns about its driven axle, so the nose swings wide.
+  Cables, hair and thick carpet are hard on the small rollers (our judgement; we have not tried it).
+- **Four contacts do not all touch an uneven floor.** Hang the front pair on a beam that rocks a few millimetres, or on something soft. iRobot springs its drive wheels
+  ([Create 3](https://iroboteducation.github.io/create3_docs/hw/mechanical/)); a patent of others springs only the casters [4].
+- **A support that hangs just above the floor** catches the robot on a flat floor only: at 1 to 2 mm it hits every sill, at 12 mm the robot has already leaned by 7° (computed, 100 mm before the axle).
 
 ## Keep it standing
 
@@ -117,3 +139,6 @@ computer, and remember that none of these motors holds a slope with the power of
 1. [YAGSL: gear ratios of common swerve modules](https://yagsl.yassrobotics.com/reference/standard-conversion-factors), accessed 2026-12-23
 2. [CasterHQ: casters for uneven floors, a seller's guide](https://casterhq.com/blogs/caster-university/casters-for-uneven-floors), accessed 2026-12-23
 3. [TidyBot++ paper](https://arxiv.org/abs/2412.10447), accessed 2026-11-18
+4. [US 12264051: casters of a robot on a suspension, so that its drive wheels keep their grip](https://patents.google.com/patent/US12264051B2/en), accessed 2026-12-28
+5. [Tente: swivel caster 1470PAO050P40, data sheet](https://docs.rs-online.com/8f55/0900766b8162a528.pdf), accessed 2026-12-28
+6. [Game Manual 0: tank drivetrains](https://gm0.org/en/latest/docs/common-mechanisms/drivetrains/tank.html), accessed 2026-12-28

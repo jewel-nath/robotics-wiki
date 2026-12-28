@@ -53,8 +53,12 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 - **Ask for MJPEG.** Without it a USB 2 camera becomes slow: the U20CAM-720P gives 30 pictures a second at 720p in MJPEG and 10 in YUYV [7].
   In [LeRobot](../../robot-learning/frameworks/lerobot.md) the setting is `fourcc: "MJPG"` [8].
 - **Spread them over the computer's own sockets.** ALOHA's authors allow two cameras on one hub, and no hub at all for the arms [9].
+- **Count on a tenth of a second.** From the thing to the screen a Logitech C930e took 112 ms and a PlayStation Eye 78 ms (middle values, straight over USB with OpenCV at 30 pictures a second, the screen included) [12]. The camera and USB are the
+  largest part of it, also when the picture then goes through the internet [13].
+- **Calibrate the lens** when a program computes places from pictures: the wrist camera of one SO-101 bent straight lines by up to 50 pixels in the corners, and 21 views of a ChArUco board brought the error to 0.24 pixels on new views [14].
 - **Set the focus at the distance of the grasp,** then lock the lens ring and look again: tightening it moves the focus [10].
-- **Lock exposure and white balance** where you can, so that recorded pictures stay alike.
+- **Lock exposure and white balance** where you can, so that recorded pictures stay alike. If you leave them on automatic, leave them so for recording and running: with eleven times less light four policies on an SO-101 then did as well as before
+  (20 of 40 tries against 19 of 40, too few to show a small difference) [15].
 
 ## Traps
 
@@ -89,3 +93,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 9. [ALOHA README: USB ports, hubs and names](https://github.com/tonyzhaozh/aloha), accessed 2026-12-24
 10. [Haller docs: gripper cameras, with measurements](https://github.com/oscardvs/haller_ws/blob/main/docs/setup/gripper-cameras.md), accessed 2026-12-24
 11. [TidyBot++ bill of materials](https://tidybot2.github.io/docs/bom/), accessed 2026-12-24
+12. [LigerBots: Measuring Camera Display Latency, table 1](https://ligerbots.org/docs/whitepapers/LigerBots_Camera_Latency_Whitepaper.pdf), accessed 2026-12-27
+13. [Open Robotics Discourse: where does latency in WebRTC video streaming come from](https://discourse.openrobotics.org/t/where-does-latency-in-webrtc-video-streaming-come-from-an-analysis/54566), accessed 2026-12-27
+14. [Hu: so101-calib, camera intrinsics S3](https://github.com/hujunhan/so101-calib), accessed 2026-12-27
+15. [Cowling: camera equalisation of an 11.5x drop in illuminance](https://arxiv.org/abs/2611.13810), abstract, accessed 2026-12-27

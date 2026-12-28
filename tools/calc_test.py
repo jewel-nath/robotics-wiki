@@ -104,6 +104,20 @@ def gears() -> None:
     assert start(best) > start(best * 1.01) and start(best) > start(best * 0.99)
 
 
+@check("servo_sag: the compliance that so101-calib measured on a real arm, Rhoban's identified motor and gain")
+def servo_sag() -> None:
+    sheet = {"voltage": 12, "stall_current": 2.7, "no_load_speed": 45}
+    # hujunhan/so101-calib, 16 poses with and without a load at P 32: 1.62, 1.79 and 1.81 degrees for each N*m (read 2026-12-27).
+    for measured in (1.62, 1.79, 1.81):
+        near(measured, ask("servo_sag", torque=1, gain=32, lever=0, **sheet)["sag"], 0.13)
+    # Rhoban's bam for the 12 V STS3215: 2.226 N*m/A and 4.062 ohm; 0.166 of full power for each radian and each unit of P.
+    near(2.226 * 12 / 4.062, ask("servo_sag", torque=1, gain=32, lever=0, **sheet)["motor_torque"], 0.06)
+    for gain in (8, 16, 32):
+        found = ask("servo_sag", torque=0.3, gain=gain, lever=0, **sheet)
+        near(found["power"] / 100 / (0.166 * gain), math.radians(found["sag"]), 0.03)
+    assert ask("servo_sag", torque=9, gain=16, lever=100, **sheet)["sag"] == "it falls"
+
+
 @check("motor_heat: never longer than a motor of two heated bodies bears it, with the data sheet of a maxon RE 26")
 def motor_heat() -> None:
     to_housing, to_air, winding_time, motor_time, hottest, room = 4.2, 9.7, 15.9, 728, 125, 25  # K/W, s, °C

@@ -56,7 +56,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 
 - **"Gas sensor" is one number for all.** Adafruit says of the BME688 that it cannot tell gases or alcohols apart [5]. An app that shows "CO" from it guesses.
 - **The DHT22 of old tutorials** gives a value only every 2 seconds, needs a pin for each sensor, and Adafruit no longer stocks it [6]. Take an SHT40.
-- **Height from pressure drifts with the weather.** Good for one flight or one lift ride, not for a day.
+- **Height from pressure drifts with the weather.** Good for one flight or one lift ride, not for a day. [What it is worth on a drone](barometer.md).
 - **The SCD-41 wants a quiet supply** [2]. Do not hang it on the servos' 5 V.
 - **The cable of the DS18B20** stands 100 °C, its chip 125 °C [4]. For a motor's winding take another sensor.
 

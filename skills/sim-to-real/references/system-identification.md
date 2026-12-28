@@ -149,6 +149,20 @@ identifies extended friction models (Stribeck, load-dependent, quadratic terms) 
 recordings and ships fitted models for common Dynamixel, Feetech and eRob actuators, with an API for
 MuJoCo and MuJoCo Warp.
 
+**A first model without any fitting** for a Feetech STS servo in position mode, from its data sheet and its P (checked against BAM's fit and a real
+SO-101, [the sum](../../../wiki/concepts/why-a-servo-arm-sags.md)):
+
+| Simulator's value | Formula | 12 V STS3215, P 16 | P 32 |
+|---|---|---|---|
+| `kp`, N·m/rad | 0.163 · P · U · I_stall / ω_no-load | 18 | 36 |
+| joint `damping`, N·m·s/rad | (U / ω_no-load) · I_stall / ω_no-load, the braking of the motor itself | 1.5; BAM's fit 1.26 | the same |
+| `armature`, kg·m² | from BAM's fit | 0.023 to 0.028 | the same |
+| `frictionloss`, N·m | from BAM's fits; the simplest one stops at 0.20, the edge of its search | 0.14 to 0.17 | the same |
+| `forcerange`, N·m | the sheet's stall torque | ±2.9 | the same |
+| delay of the command | from BAM's fits, beside armature and friction. In a model without those two take 50 to 65 ms, the time until a real joint moves (so101-calib) | 4 to 7 ms | the same |
+
+Published files can be far off: the SO-101's own present model has `kp` 998, and MuJoCo Menagerie has the same. Look before you train.
+
 ## Validate the fit
 
 - Replay the held-out test with the fitted parameters; plot measured against simulated position,

@@ -18,14 +18,14 @@ robot in it and avoid walls and legs of furniture. It sees nothing above or belo
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Range (m) | Range on dark (m) | Points a second | Rate (Hz) | Angle step (°) | Sunlight (lux) | Power (W) | Supply (V) | Mass (g) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| RPLIDAR C1 | 12 | 6 | 5,000 | 10 | 0.72 | 40,000 | 1.15 | 5 | 110 | UART, USB | [$69](https://www.dfrobot.com/product-2803.html), 2026-12-24 | [2026-12-23](https://www.slamtec.com/en/c1/spec) | — |
-| RPLIDAR A1M8 | 12 | — | 8,000 | 5.5 | 1 | — | — | — | 170 | UART, USB | [$99](https://www.dfrobot.com/product-1125.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/lidar/a1spec) | The angle step is up to the figure shown |
-| RPLIDAR A2M12 | 12 | — | 16,000 | — | 0.225 | — | — | — | 190 | UART, USB | [$229](https://www.dfrobot.com/product-1461.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/lidar/a2spec) | — |
-| RPLIDAR S2 | 30 | 10 | 32,000 | — | 0.1125 | 80,000 | — | — | — | UART, USB | [$399](https://www.dfrobot.com/product-2616.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s2) | — |
-| RPLIDAR S2L | 18 | 8 | — | — | — | — | — | — | — | UART, USB | [$299](https://www.dfrobot.com/product-2617.html), 2026-12-24 | [2026-12-23](https://www.slamtec.com/en/s2) | — |
-| RPLIDAR S3 | 40 | 15 | 32,000 | — | — | — | — | — | — | UART, USB | [$549](https://www.dfrobot.com/product-2732.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s3) | — |
+| Model | Range (m) | Range on dark (m) | Points a second | Rate (Hz) | Angle step (°) | Sunlight (lux) | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RPLIDAR C1 | 12 | 6 | 5,000 | 10 | 0.72 | 40,000 | 1.15 | 5 | 110 | 55.6 × 55.6 × 41.3 | UART, USB | [$69](https://www.dfrobot.com/product-2803.html), 2026-12-24 | [2026-12-23](https://www.slamtec.com/en/c1/spec) | — |
+| RPLIDAR A1M8 | 12 | — | 8,000 | 5.5 | 1 | — | — | — | 170 | — | UART, USB | [$99](https://www.dfrobot.com/product-1125.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/lidar/a1spec) | The angle step is up to the figure shown |
+| RPLIDAR A2M12 | 12 | — | 16,000 | — | 0.225 | — | — | — | 190 | — | UART, USB | [$229](https://www.dfrobot.com/product-1461.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/lidar/a2spec) | — |
+| RPLIDAR S2 | 30 | 10 | 32,000 | — | 0.1125 | 80,000 | — | — | — | — | UART, USB | [$399](https://www.dfrobot.com/product-2616.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s2) | — |
+| RPLIDAR S2L | 18 | 8 | — | — | — | — | — | — | — | — | UART, USB | [$299](https://www.dfrobot.com/product-2617.html), 2026-12-24 | [2026-12-23](https://www.slamtec.com/en/s2) | — |
+| RPLIDAR S3 | 40 | 15 | 32,000 | — | — | — | — | — | — | — | UART, USB | [$549](https://www.dfrobot.com/product-2732.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s3) | — |
 <!-- models:end -->
 
 ## Specs

@@ -13,7 +13,12 @@
 #           the note of its list in sources/ gives the reason for each section.
 # robots    robots of the wiki whose page names no paper, or only somebody else's: what was found on 2026-12-25
 
-waiting: []
+waiting:
+  # their topic has its twelve rows already: each would have to take the place of a weaker one
+  - {id: "2509.11481", name: RAPTOR, topic: sim-to-real, title: "RAPTOR: A Foundation Policy for Quadrotor Control", by: Jonas Eschmann, year: 2026, why: "one network of 2,084 numbers, taught by 1,000 teachers, flew ten different drones from 32 g to 2.4 kg", from: [search], code: "https://github.com/rl-tools/raptor", pages: [robots/stampfly, robots/crazyflie]}
+  - {id: "2606.01478", name: Crazyflow, topic: sim-to-real, title: "Crazyflow: An Accurate, GPU-Accelerated, Differentiable Drone Simulator in JAX", by: Martin Schuck, year: 2026, why: "shows by removal which part of a drone model matters: measured drag, a common clock, the turning force of rotors", from: [search], code: "https://github.com/learnsyslab/crazyflow", pages: [guides/choose-a-simulator, robots/crazyflie]}
+  - {id: "2208.12624", topic: navigation, name: Matrix distance sensor, title: "Robust and Efficient Depth-based Obstacle Avoidance for Autonomous Miniaturized UAVs", by: Hanna Müller, year: 2022, why: "one 8 x 8 distance sensor and a few rules of 210 µs keep a 35 g drone off the walls at 0.5 m/s", from: [search], pages: [components/sensors/distance-sensor, robots/crazyflie]}
+  - {id: "2501.03416", topic: navigation, name: TinySense, title: "TinySense: A Lighter Weight and More Power-efficient Avionics System for Flying Insect-scale Robots", by: Zhitao Yu, year: 2025, why: "compares a barometer, a distance sensor and a flow sensor on one nano-drone against motion capture", from: [search], pages: [components/sensors/barometer]}
 
 refused:
   # a whole robot, which belongs on a page of its own; no single idea to borrow that a candidate does not show

@@ -1,7 +1,7 @@
 # The computers, one row for each model. docs/frontmatter.md explains the fields; tools/words.yaml holds the kinds and the keys of `specs`.
 # After a change run tools/build_index.py: it writes these rows into the pages and into this folder's README.md.
 
-# ---- NVIDIA, and boxes with its modules ----
+# ---- NVIDIA ----
 
 - id: nvidia-jetson-orin-nano-super-kit
   maker: nvidia
@@ -133,31 +133,6 @@
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more; one alone cost $5,959 at Waveshare on 2026-12-29. NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins
 
-- id: seeed-studio-recomputer-super-j4012
-  maker: seeed-studio
-  model: reComputer Super J4012
-  kind: gpu-module
-  does: A ready box with an Orin NX 16 GB inside
-  specs: {ram_gb: 16, voltage_v: "12-19", mass_g: 1110, size_mm: "130 x 120 x 66"}
-  interfaces: [usb, ethernet]
-  price: {usd: 1449, as_of: 2026-12-23, url: "https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html", at: maker}
-  docs: "https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html"
-  checked: 2026-12-23
-  page: nvidia-jetson-orin
-
-- id: seeed-studio-recomputer-robotics-j4012
-  maker: seeed-studio
-  model: reComputer Robotics J4012
-  kind: gpu-module
-  does: A ready box with an Orin NX 16 GB inside, which runs straight from a robot battery
-  specs: {ram_gb: 16, voltage_v: "19-54"}
-  interfaces: [ethernet]
-  price: {usd: 1599, as_of: 2026-12-23, url: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html", at: maker}
-  docs: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html"
-  checked: 2026-12-23
-  page: nvidia-jetson-orin
-  note: Two network ports
-
 - id: nvidia-jetson-agx-orin-64gb-kit
   maker: nvidia
   model: Jetson AGX Orin 64 GB kit
@@ -197,6 +172,309 @@
   page: nvidia-jetson-orin
   note: The power is that of its power supply; the chip alone takes up to 140 W. NVIDIA gives 1,000 TFLOPS
 
+# ---- Seeed's boxes with a Jetson ----
+
+- id: seeed-studio-recomputer-j3011
+  maker: seeed-studio
+  model: reComputer Classic J3011
+  kind: gpu-module
+  does: "The cheapest box here with 8 GB: an Orin Nano, two camera plugs and WiFi, for a small robot on 3 or 4 cells"
+  specs: {ram_gb: 8, ai_tops: 67, voltage_v: "9-19", mass_g: 451.9, size_mm: "130 x 120 x 58.5"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, can, uart, i2c, spi, gpio]
+  price: {usd: 749, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-J3011-p-5590.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-J3011-p-5590.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Ships with JetPack 5.1; 67 TOPS only from JetPack 6.2 on, 40 before. SSD of 128 GB, WiFi card and power adapter inside, no power cord. CAN without a transceiver. The mass is from Seeed's product guide, which gives the same one for every Classic with an Orin Nano or NX
+
+- id: seeed-studio-recomputer-j4012
+  maker: seeed-studio
+  model: reComputer Classic J4012
+  kind: gpu-module
+  does: The older box for an Orin NX 16 GB, without its full speed; the Super costs little more
+  specs: {ram_gb: 16, ai_tops: 100, voltage_v: "9-19", mass_g: 451.9, size_mm: "130 x 120 x 58.5"}
+  interfaces: [usb, ethernet, csi, can, uart, i2c, spi, gpio]
+  price: {usd: 1399, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-J4012-p-5586.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-J4012-p-5586.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: "No Super mode: 100 TOPS, not 157, and forcing it may damage the module. Ships with JetPack 5.1. SSD of 128 GB and power adapter inside, no WiFi card. CAN without a transceiver. The mass is from Seeed's product guide"
+
+- id: seeed-studio-recomputer-super-j3011
+  maker: seeed-studio
+  model: reComputer Super J3011
+  kind: gpu-module
+  does: An Orin Nano 8 GB for a robot with four small CSI cameras on a battery of 4 cells
+  specs: {ram_gb: 8, ai_tops: 67, voltage_v: "12-19", mass_g: 1110, size_mm: "130 x 120 x 66"}
+  interfaces: [usb, ethernet, csi, can, uart, i2c, spi, gpio]
+  price: {usd: 769, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Super-J3011-p-6444.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Super-J3011-p-6444.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Four CSI camera plugs, two network ports, SSD of 128 GB. No WiFi card, no power adapter. CAN without a transceiver
+
+- id: seeed-studio-recomputer-super-j4011
+  maker: seeed-studio
+  model: reComputer Super J4011
+  kind: gpu-module
+  does: An Orin NX 8 GB with four CSI cameras on a battery of 4 cells. Faster than the Orin Nano and with a video encoder, but no more memory
+  specs: {ram_gb: 8, ai_tops: 117, voltage_v: "12-19", mass_g: 1110, size_mm: "130 x 120 x 66"}
+  interfaces: [usb, ethernet, csi, can, uart, i2c, spi, gpio]
+  price: {usd: 1049, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Super-J4011-p-6445.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Super-J4011-p-6445.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Four CSI camera plugs, two network ports, SSD of 128 GB. No WiFi card, no power adapter. CAN without a transceiver
+
+- id: seeed-studio-recomputer-super-j4012
+  maker: seeed-studio
+  model: reComputer Super J4012
+  kind: gpu-module
+  does: A ready box with an Orin NX 16 GB at full speed and four CSI cameras, on a battery of 4 cells
+  specs: {ram_gb: 16, ai_tops: 157, voltage_v: "12-19", mass_g: 1110, size_mm: "130 x 120 x 66"}
+  interfaces: [usb, ethernet, csi, can, uart, i2c, spi, gpio]
+  price: {usd: 1449, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Four CSI camera plugs, two network ports, SSD of 128 GB. No WiFi card, no power adapter. CAN without a transceiver
+
+- id: seeed-studio-recomputer-robotics-j3011
+  maker: seeed-studio
+  model: reComputer Robotics J3011
+  kind: gpu-module
+  does: An Orin Nano 8 GB that runs straight from a battery of 7 to 12 cells, with two CAN buses
+  specs: {ram_gb: 8, ai_tops: 67, voltage_v: "19-54", mass_g: 1100, size_mm: "130 x 120 x 66"}
+  interfaces: [usb, ethernet, can, uart, i2c]
+  price: {usd: 789, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Robotics-J3011-p-6503.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-J3011-p-6503.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Two CAN buses with transceivers, two network ports, SSD of 128 GB. No WiFi card, no power adapter. With the board for four GMSL2 cameras it cost $819 on 2026-12-29
+
+- id: seeed-studio-recomputer-robotics-j4011
+  maker: seeed-studio
+  model: reComputer Robotics J4011
+  kind: gpu-module
+  does: An Orin NX 8 GB with two CAN buses on a battery of 7 to 12 cells. Faster than the Orin Nano and with a video encoder, but no more memory
+  specs: {ram_gb: 8, ai_tops: 117, voltage_v: "19-54", mass_g: 1100, size_mm: "130 x 120 x 66"}
+  interfaces: [usb, ethernet, can, uart, i2c]
+  price: {usd: 1119, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Robotics-J4011-p-6504.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-J4011-p-6504.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Two CAN buses with transceivers, two network ports, SSD of 128 GB. No WiFi card, no power adapter. The board for four GMSL2 cameras is extra
+
+- id: seeed-studio-recomputer-robotics-j4012
+  maker: seeed-studio
+  model: reComputer Robotics J4012
+  kind: gpu-module
+  does: A ready box with an Orin NX 16 GB inside, which runs straight from a robot battery of 7 to 12 cells and speaks CAN
+  specs: {ram_gb: 16, ai_tops: 157, voltage_v: "19-54", mass_g: 1100, size_mm: "130 x 120 x 66"}
+  interfaces: [usb, ethernet, can, uart, i2c]
+  price: {usd: 1599, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Two CAN buses with transceivers, two network ports, SSD of 128 GB. No WiFi card, no power adapter. With the board for four GMSL2 cameras it cost $1,639 on 2026-12-29
+
+- id: seeed-studio-recomputer-industrial-j3011
+  maker: seeed-studio
+  model: reComputer Industrial J3011
+  kind: gpu-module
+  does: An Orin Nano 8 GB without a fan, for dry places, on a battery of 4 or 5 cells
+  specs: {ram_gb: 8, ai_tops: 40, voltage_v: "12-24", mass_g: 1570, size_mm: "159 x 155 x 57"}
+  interfaces: [usb, ethernet, csi, can, rs232, rs422, rs485, gpio]
+  price: {usd: 999, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Industrial-J3011-p-5682.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Industrial-J3011-p-5682.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Fanless, IP40. Ships with JetPack 5.1. One of its two network ports feeds a PoE camera. SSD of 128 GB and 19 V adapter inside, no power cord. WiFi only on a custom order
+
+- id: seeed-studio-recomputer-industrial-j4011
+  maker: seeed-studio
+  model: reComputer Industrial J4011
+  kind: gpu-module
+  does: An Orin NX 8 GB without a fan, for dry places. It has a video encoder that the Orin Nano lacks, but no more memory
+  specs: {ram_gb: 8, ai_tops: 70, voltage_v: "12-24", mass_g: 1570, size_mm: "159 x 155 x 57"}
+  interfaces: [usb, ethernet, csi, can, rs232, rs422, rs485, gpio]
+  price: {usd: 1299, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Industrial-J4011-p-5681.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Industrial-J4011-p-5681.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Fanless, IP40. Ships with JetPack 5.1. One of its two network ports feeds a PoE camera. SSD of 128 GB and 19 V adapter inside, no power cord. WiFi only on a custom order
+
+- id: seeed-studio-recomputer-industrial-j4012
+  maker: seeed-studio
+  model: reComputer Industrial J4012
+  kind: gpu-module
+  does: An Orin NX 16 GB without a fan, for dry places, on a battery of 4 or 5 cells
+  specs: {ram_gb: 16, ai_tops: 100, voltage_v: "12-24", mass_g: 1570, size_mm: "159 x 155 x 57"}
+  interfaces: [usb, ethernet, csi, can, rs232, rs422, rs485, gpio]
+  price: {usd: 1749, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Industrial-J4012-p-5684.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Industrial-J4012-p-5684.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Fanless, IP40. Ships with JetPack 5.1. One of its two network ports feeds a PoE camera. SSD of 128 GB and 19 V adapter inside, no power cord. WiFi only on a custom order
+
+- id: seeed-studio-reserver-industrial-j4012
+  maker: seeed-studio
+  model: reServer Industrial J4012
+  kind: gpu-module
+  does: A video recorder by trade, but the only one of Seeed's boxes for a full 24 V battery of 6 cells, with power for four PoE cameras
+  specs: {ram_gb: 16, ai_tops: 100, voltage_v: "12-36", mass_g: 2800, size_mm: "194.33 x 187 x 95.5"}
+  interfaces: [usb, ethernet, can, rs232, rs422, rs485, gpio]
+  price: {usd: 1899, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reServer-industrial-J4012-p-5747.html", at: maker}
+  docs: "https://www.seeedstudio.com/reServer-industrial-J4012-p-5747.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Fanless. Ships with JetPack 5.1. Five network ports, four of them with PoE; two drive bays. No CSI plug. SSD of 128 GB and 24 V adapter inside, no power cord. The J3011 with an Orin Nano 8 GB cost $1,199 on 2026-12-29
+
+- id: seeed-studio-recomputer-rugged-j3011
+  maker: seeed-studio
+  model: reComputer Rugged J3011
+  kind: gpu-module
+  does: An Orin Nano 8 GB for rain and dust, with four PoE cameras
+  specs: {ram_gb: 8, ai_tops: 40, voltage_v: "19-48", mass_g: 3500, size_mm: "210 x 190 x 95"}
+  interfaces: [usb, ethernet, wifi, bluetooth, can, rs232, rs422, rs485, gpio]
+  price: {usd: 1299, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Rugged-J3011-p-6921.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Rugged-J3011-p-6921.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: IP66, fanless, plugs that lock (M12). Five network ports, four of them with PoE; two CAN buses. SSD of 128 GB and WiFi card inside. Its bottom plate is 250 x 210 mm. Seeed has only JetPack 5.1.3 for it
+
+- id: seeed-studio-recomputer-rugged-j4012
+  maker: seeed-studio
+  model: reComputer Rugged J4012
+  kind: gpu-module
+  does: An Orin NX 16 GB for rain and dust, with four PoE cameras
+  specs: {ram_gb: 16, ai_tops: 100, voltage_v: "19-48", mass_g: 3500, size_mm: "210 x 190 x 95"}
+  interfaces: [usb, ethernet, wifi, bluetooth, can, rs232, rs422, rs485, gpio]
+  price: {usd: 2299, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Rugged-J4012-p-6920.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Rugged-J4012-p-6920.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: IP66, fanless, plugs that lock (M12). Five network ports, four of them with PoE; two CAN buses. SSD of 128 GB and WiFi card inside. Its bottom plate is 250 x 210 mm. Seeed has only JetPack 5.1.3 for it
+
+- id: seeed-studio-recomputer-mini-j5011
+  maker: seeed-studio
+  model: reComputer Mini J5011
+  kind: gpu-module
+  does: A small box with an AGX Orin 32 GB, two CAN buses and a wide supply, for a humanoid or another narrow body
+  specs: {ram_gb: 32, ai_tops: 200, voltage_v: "19-48", mass_g: 1315, size_mm: "119 x 119 x 100"}
+  interfaces: [usb, ethernet, can, rs485, gpio]
+  price: {usd: 2859, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Mini-J5011-p-6879.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Mini-J5011-p-6879.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Two CAN-FD buses, 10 Gbit network. The text allows 54 V at most. SSD of 128 GB inside. No WiFi card, no power adapter. With the board for eight GMSL2 cameras it cost $2,959 on 2026-12-29. Seeed gives 200 TOPS; the 241 of JetPack 7.2 are not promised for it
+
+- id: seeed-studio-recomputer-mini-j5012
+  maker: seeed-studio
+  model: reComputer Mini J5012
+  kind: gpu-module
+  does: A small box with an AGX Orin 64 GB, two CAN buses and a wide supply, for a humanoid with small vision-language policies
+  specs: {ram_gb: 64, ai_tops: 275, voltage_v: "19-48", mass_g: 1315, size_mm: "119 x 119 x 100"}
+  interfaces: [usb, ethernet, can, rs485, gpio]
+  price: {usd: 4479, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Mini-J5012-p-6877.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Mini-J5012-p-6877.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Two CAN-FD buses, 10 Gbit network. The text allows 54 V at most. SSD of 128 GB inside. No WiFi card, no power adapter. With the board for eight GMSL2 cameras it cost $4,579 on 2026-12-29
+
+- id: seeed-studio-recomputer-robotics-j5011
+  maker: seeed-studio
+  model: reComputer Robotics J5011 with GMSL
+  kind: gpu-module
+  does: "An AGX Orin 32 GB with all plugs of a large robot: eight cameras, four CAN buses, five network ports"
+  specs: {ram_gb: 32, ai_tops: 200, voltage_v: "19-48", mass_g: 2950, size_mm: "210 x 180 x 87"}
+  interfaces: [usb, ethernet, gmsl, can, rs232, rs422, rs485, i2c, spi, gpio]
+  price: {usd: 3159, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Robotics-J5011-with-GMSL-extension-board-p-6681.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-J5011-with-GMSL-extension-board-p-6681.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Eight GMSL2 cameras, four CAN-FD buses, one network port of 10 Gbit and four of 1 Gbit, two SSD slots, one with 128 GB. No WiFi card, no power adapter
+
+- id: seeed-studio-recomputer-robotics-j5012
+  maker: seeed-studio
+  model: reComputer Robotics J5012 with GMSL
+  kind: gpu-module
+  does: An AGX Orin 64 GB with eight cameras, four CAN buses and five network ports, for a large robot
+  specs: {ram_gb: 64, ai_tops: 275, voltage_v: "19-48", mass_g: 2950, size_mm: "210 x 180 x 87"}
+  interfaces: [usb, ethernet, gmsl, can, rs232, rs422, rs485, i2c, spi, gpio]
+  price: {usd: 4699, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Robotics-J5012-with-GMSL-extension-board-p-6682.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-J5012-with-GMSL-extension-board-p-6682.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Eight GMSL2 cameras, four CAN-FD buses, one network port of 10 Gbit and four of 1 Gbit, two SSD slots, one with 128 GB. No WiFi card, no power adapter
+
+- id: seeed-studio-recomputer-classic-j5011
+  maker: seeed-studio
+  model: reComputer Classic J5011
+  kind: gpu-module
+  does: The cheapest box here with 32 GB, for the desk and for trials; NVIDIA has no kit with this module
+  specs: {ram_gb: 32, ai_tops: 241, voltage_v: "9-20", size_mm: "110 x 110 x 73"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 2699, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Classic-J5011-p-6880.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Classic-J5011-p-6880.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Built like NVIDIA's own kit, with a PCIe slot and a 40-pin header. SSD of 128 GB, WiFi card and 19 V adapter with cords inside. CAN without a transceiver. One year of warranty. 241 TOPS only with JetPack 7.2, 200 as it comes
+
+- id: seeed-studio-recomputer-classic-j5012
+  maker: seeed-studio
+  model: reComputer Classic J5012
+  kind: gpu-module
+  does: NVIDIA's AGX Orin 64 GB kit made by Seeed, with SSD and WiFi card
+  specs: {ram_gb: 64, ai_tops: 275, voltage_v: "9-20", size_mm: "110 x 110 x 73"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 3999, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Classic-J5012-p-6881.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Built like NVIDIA's own kit, with a PCIe slot and a 40-pin header. SSD of 128 GB, WiFi card and 19 V adapter with cords inside. CAN without a transceiver. One year of warranty
+
+- id: seeed-studio-recomputer-j6014
+  maker: seeed-studio
+  model: reComputer J6014
+  kind: gpu-module
+  does: A Thor T4000 with 64 GB for large policies, on a battery of 7 to 11 cells
+  specs: {ram_gb: 64, voltage_v: "19-48", size_mm: "178 x 160 x 98"}
+  interfaces: [usb, ethernet, gmsl, can, rs232, rs422, rs485, i2c, gpio]
+  price: {usd: 5999, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-J6014-p-7069.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-J6014-p-7069.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Two CAN-FD buses, three network ports of 10 Gbit. Eight GMSL2 cameras. Ships with JetPack 7.2, SSD of 1 TB and 24 V adapter. No WiFi card. Seeed's page gives 312 g, which is the mass of its bare board. 1,200 TFLOPS, counted another way than TOPS
+
+- id: seeed-studio-recomputer-j6015
+  maker: seeed-studio
+  model: reComputer J6015
+  kind: gpu-module
+  does: A Thor T5000 with 128 GB and four CAN buses, for a humanoid with large policies
+  specs: {ram_gb: 128, voltage_v: "19-48", size_mm: "178 x 160 x 98"}
+  interfaces: [usb, ethernet, gmsl, can, rs232, rs422, rs485, i2c, gpio]
+  price: {usd: 8499, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-J6015-p-7070.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-J6015-p-7070.html"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: Four CAN-FD buses, four network ports of 10 Gbit. Eight GMSL2 cameras. Ships with JetPack 7.2, SSD of 1 TB and 24 V adapter. No WiFi card. Seeed's page gives 312 g, which is the mass of its bare board. 2,070 TFLOPS, counted another way than TOPS
+
+# ---- other makers' boxes with a Jetson ----
+
+- id: forecr-dsbox-ornx
+  maker: forecr
+  model: DSBOX-ORNX, 16 GB
+  kind: gpu-module
+  does: An Orin NX 16 GB without a fan that takes a 24 V battery of 6 lithium-ion cells, with CAN, at two thirds of the mass of a Super
+  specs: {ram_gb: 16, voltage_v: "9-28", mass_g: 760, size_mm: "126 x 108 x 67"}
+  interfaces: [usb, ethernet, can, rs232, rs422, gpio]
+  price:
+  docs: "https://www.forecr.io/products/jetson-orin-nx-industrial-fanless-pc-dsbox-ornx"
+  checked: 2026-12-29
+  page: seeed-recomputer
+  note: The maker's shop shows euros only, €1,990 with an SSD of 128 GB, without WiFi and power adapter. One network port, no camera plug but USB. Its page says 157 TOPS; its manual says 100 and allows the Super mode only on newer boards. JetPack 5, 6 and, by the manual, 7.2
+
 # ---- carrier boards for a bare Jetson module ----
 
 - id: waveshare-jetson-orin-io-base
@@ -225,6 +503,19 @@
   page: jetson-carrier-board
   note: Without module and cooler. Two CAN buses, two network ports, six USB 3.2 sockets. GMSL2 cameras need an extra board
 
+- id: seeed-studio-recomputer-super-j401-carrier
+  maker: seeed-studio
+  model: reComputer Super J401 carrier board (100090211)
+  kind: carrier-board
+  does: For an Orin Nano or NX with four small CSI cameras, at the full speed of the module, on a battery of 4 cells
+  specs: {voltage_v: "12-19", mass_g: 155.8, size_mm: "109 x 113.2 x 33"}
+  interfaces: [usb, ethernet, csi, can, uart, i2c, spi, gpio, pcie]
+  price: {usd: 159, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Super-J401-Carrier-Board-p-6642.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Super-J401-Carrier-Board-p-6642.html"
+  checked: 2026-12-29
+  page: jetson-carrier-board
+  note: Without module and cooler. Four CSI camera plugs, two network ports. Its CAN plug carries the logic signal only and needs a transceiver
+
 - id: forecr-dsboard-ornx
   maker: forecr
   model: DSBOARD-ORNX
@@ -250,6 +541,19 @@
   checked: 2026-12-29
   page: jetson-carrier-board
   note: For the AGX Orin 32 and 64 GB, without module and cooler. Two CAN-FD buses, 10 Gbit network. One with plugs for GMSL cameras costs more
+
+- id: seeed-studio-reserver-industrial-j501-carrier
+  maker: seeed-studio
+  model: reServer Industrial J501 carrier board (102991854)
+  kind: carrier-board
+  does: For an AGX Orin on a 24 V battery of 6 cells, which the smaller J501 boards do not take
+  specs: {voltage_v: "12-36", mass_g: 225, size_mm: "176 x 163"}
+  interfaces: [usb, ethernet, can, rs232, rs422, rs485, gpio, pcie, sata]
+  price: {usd: 379, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reServer-Industrial-J501-Carrier-board-for-Jetson-AGX-Orin-p-5950.html", at: maker}
+  docs: "https://www.seeedstudio.com/reServer-Industrial-J501-Carrier-board-for-Jetson-AGX-Orin-p-5950.html"
+  checked: 2026-12-29
+  page: jetson-carrier-board
+  note: Without module and cooler, with a 24 V adapter but no cord. One CAN bus, one network port of 1 Gbit and one of 10. An extra board brings eight GMSL2 cameras. Seeed has JetPack 6.2 for it, no 7.2
 
 - id: seeed-studio-recomputer-j601-carrier
   maker: seeed-studio

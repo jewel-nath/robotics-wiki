@@ -5,7 +5,7 @@ summary: What should think on the robot and what on a PC beside it - a microcont
 tags: [nav2, ros2, edge-ai, jetson, esp32, raspberry-pi]
 keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, on-board, off-board, policy-inference, memory, power]
 question: Which computer should my robot carry?
-options: [raspberry-pi, nvidia-jetson-orin, jetson-carrier-board, mini-pc, espressif-esp32-s3]
+options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, jetson-carrier-board, mini-pc, espressif-esp32-s3]
 recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A Jetson only when a network must run on board: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
 evidence: researched
 last_verified: 2026-12-29
@@ -25,8 +25,10 @@ care.
 | ROS 2 with a 2D lidar, SLAM and Nav2 | Raspberry Pi 5, 8 GB | $175 | the same |
 | The same with a depth camera, MoveIt and logging | a [mini PC](../components/computers/mini-pc.md) with an Intel or AMD chip | from $429 [4], without memory and SSD | 15 to 60 W |
 | One network on board: a ZED camera, a detector, ACT | [Jetson Orin Nano Super](../components/computers/nvidia-jetson-orin.md) | $399 [1] | 7 to 25 W |
-| Several at once: visual SLAM, Nav2, a depth network, a small policy | Jetson Orin NX 16 GB, in a ready box | $1,449 to $1,599 [2] | 10 to 40 W |
+| Several at once: visual SLAM, Nav2, a depth network, a small policy | Jetson Orin NX 16 GB, in a [ready box](../components/computers/seeed-recomputer.md): a reComputer Super J4012 for 4 cells, a Robotics J4012 for 7 to 12 cells and motors on CAN | $1,449, $1,599 [2] | 10 to 40 W |
 | A vision-language policy on board | Jetson AGX Orin 64 GB or Thor | $3,499, $5,499 [1] | 15 to 130 W |
+
+**Which box for your battery and your cameras:** [Seeed reComputer](../components/computers/seeed-recomputer.md). The common 24 V pack of 6 lithium-ion cells fits none of its small boxes.
 
 ## Wait for the new Jetsons?
 
@@ -63,6 +65,7 @@ slow may live on a PC:** training, large policies, map building, the user interf
 - **Memory first.** On a Jetson the processor and the graphics chip share it. A stereo camera's network, a map and a policy together do not fit
   into 8 GB; MABEL's makers tell owners of an Orin Nano to leave its depth camera out ([MABEL](../robots/mabel.md)).
 - **How the network was compiled counts as much as the board:** SmolVLA takes 0.12 s or 0.77 s on the same Orin Nano. [The table](#how-fast-a-learned-policy-runs) has the measured figures.
+- **The battery.** Each board takes its own range of volts, and few take a 24 V pack both full and empty: [the table](../components/computers/seeed-recomputer.md#which-battery).
 - **Power.** A robot that runs three hours on 300 Wh loses more than half an hour to a computer that draws 25 W more (computed).
 - **Plugs.** Count what must go in at once: two wrist cameras, a depth camera, a lidar, two arm adapters. Then look how many USB
   controllers the board has, not how many sockets.
@@ -105,7 +108,7 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 
 - **A classroom:** ESP32 robots and the pupils' laptops. [ROSMO](../robots/rosmo.md) and [Makerspet](../robots/makerspet.md) do it that way.
 - **Outdoors or without any network:** everything on board, so one class higher.
-- **You sell it:** NVIDIA's kits are not for products. Plan with a module and a [carrier board](../components/computers/jetson-carrier-board.md), or with an industrial box.
+- **You sell it:** NVIDIA's kits are not for products. Plan with a module and a [carrier board](../components/computers/jetson-carrier-board.md), or with an [industrial box](../components/computers/seeed-recomputer.md).
 - **Microcontroller or not?** [Choose an MCU and firmware stack](choose-an-mcu-and-firmware-stack.md) answers that.
 
 <!-- papers:start -->
@@ -117,7 +120,7 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 ## Sources
 
 1. [NVIDIA: Jetson FAQ, list prices](https://developer.nvidia.com/embedded/faq), accessed 2026-12-29
-2. [Seeed: reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html), accessed 2026-12-23
+2. [Seeed: reComputer Super J4012](https://www.seeedstudio.com/reComputer-Super-J4012-p-6443.html) and [Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html), accessed 2026-12-29
 3. [Raspberry Pi documentation: power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply), accessed 2026-12-23
 4. [ASUS: NUC 15 Pro, technical data and price](https://www.asus.com/us/displays-desktops/nucs/nuc-kits/asus-nuc-15-pro/techspec/), accessed 2026-12-24
 5. [vla.simd: policies on processors, table II](https://arxiv.org/abs/2609.24274), accessed 2026-12-28

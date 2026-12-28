@@ -63,7 +63,7 @@ asks for a 4-cell pack: its 12 V converter does not work well from a 12 V batter
 | **Mini PC on 19 V, 90 to 120 W** | the same | DCDC-USB-200 |
 | **The same from 8 LiFePO4 cells** | 22 to 29 V, always above 19 V | the closed PowerStream box, up to 5 A |
 | Jetson Orin Nano developer kit | 3 cells and more | the same as for 19 V. Its plug takes 9 to 20 V [2], so a steady 12 V does it too. A 3-cell pack without a converter is at that lower limit when it is empty. **Never a 24 V pack directly** |
-| Jetson in a robot box | 7 to 12 cells, or 8 LiFePO4 cells | no converter: Seeed's Robotics J401 board takes 19 to 54 V [3]. A 6-cell pack falls below 19 V before it is empty |
+| Jetson in a robot box | 7 to 12 cells, or 8 LiFePO4 cells | no converter: Seeed's Robotics J401 board takes 19 to 54 V [3]. A 6-cell pack falls below 19 V before it is empty. [Other boxes and their packs](../computers/seeed-recomputer.md#which-battery) |
 
 ## 3.3 V from one cell, beside motors
 

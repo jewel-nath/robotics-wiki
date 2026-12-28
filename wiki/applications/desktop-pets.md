@@ -197,6 +197,7 @@ lives on the device, an expressive face or touch reactions, and collectable drop
    for two weeks improved attention in a 467-person trial ([PNAS Nexus](https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017)).
 3. **No Bangla in open voice stacks:** ESP-SR's commands are Chinese or English, and its wake
    words cover eight languages, none of them Bangla ([ESP-SR](https://github.com/espressif/esp-sr)).
+   The parts exist by December 2026, for a computer beside the pet, not for the chip: [Bangla ears and voices](../guides/give-a-robot-a-voice.md#bangla-and-other-languages). We found nobody who has joined them into a finished stack.
 4. **No open body-doubling device**, though 23% of remote workers name loneliness (Problems).
 5. **No hardware session logger for freelancers;** Upwork protects only its own app's time [5].
 6. **No measured battery runtime for ESP32 voice pets;** one user estimated about an hour on an
@@ -236,7 +237,7 @@ Tier is a design target, not a price: price the parts list before buying.
 | Tasks | Three to five tasks for today, entered on the pet's web page; later synced from Todoist, Google Tasks or TickTick | MVP, then v2 |
 | Companion dashboard | Web app, installable on phones, that holds every report: focus minutes, sessions, tasks, time per project, weekly CSV for freelancers; the pet logs offline and syncs over Wi-Fi | MVP |
 | Voice | Push-to-talk, English first: "plan my day", "split this task", "how long on X?"; the LLM (Claude on the maker's own server, or xiaozhi's) calls the pet's tools, such as start-timer and add-task [1] | v2 |
-| Bangla | Cloud speech recognition and TTS; no open stack offers it on the device (gap 3) | Later |
+| Bangla | Cloud speech recognition and TTS, or [open models on a computer in the house](../guides/give-a-robot-a-voice.md#bangla-and-other-languages); none runs on the device itself (gap 3) | Later |
 | Phone dock | Counts pickups during a session | v3 |
 | Principles | Works offline except voice; no subscription; listening light, no stored audio; guardian consent under 18 ([PDPO](https://www.thedailystar.net/tech-startup/news/bangladeshs-personal-data-protection-ordinance-2025-key-takeaways-4015401)); voice limited to planning topics ([PIRG](https://pirg.org/edfund/resources/trouble-in-toyland-2025-a-i-bots-and-toxics-represent-hidden-dangers/)) | All |
 

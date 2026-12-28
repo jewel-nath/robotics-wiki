@@ -96,6 +96,8 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 
 **Cameras on USB:** say `MJPG`. A camera of 640 x 480 at 30 pictures a second sends 147 Mbit/s without it and 9 with it; three of them on a [LeKiwi](../robots/lekiwi.md) fell to 16 to 19 pictures and then held 30 (measured by its builder [11]). LeRobot does not set it for you.
 
+**Talking:** a Raspberry Pi 5 with 8 GB answers in about 3 s, and the language model keeps the processor busy for that time. With a PC, or on the largest Jetson, it is about a second: [Give a robot a voice](give-a-robot-a-voice.md).
+
 ## Traps
 
 - **Price lists from early 2026.** A Raspberry Pi 5 with 16 GB cost $120 in January 2025 and costs $385 now; an Orin Nano kit went from $249

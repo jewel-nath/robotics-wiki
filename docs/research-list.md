@@ -81,7 +81,7 @@ From the five posts. A tick means that the wiki has it, so do not research it ag
 | S1 | **Depth and 3D from pictures** | Depth Anything (which version is the newest), Depth Pro, FoundationStereo, VGGT, MASt3R, CoTracker, nvblox, Gaussian splatting: licence first, then speed on a Jetson | open |
 | S2 | **NVIDIA's robot software** | Isaac ROS as a page of its own, cuVSLAM, nvblox, DeepStream, Holoscan, Jetson AI Lab: what runs on which module | open |
 | S3 | **Models on small chips** | how a network gets onto Hailo, Rockchip (RKNN), RDK, Grove Vision AI and ESP32; Edge Impulse, SenseCraft | open |
-| S4 | **Voice on the robot** | Whisper and its small relatives, Piper (the voice, not the arm), wake words, llama.cpp and Ollama; goes with H3 | open |
+| S4 | **Voice on the robot** | Whisper and its small relatives, Piper (the voice, not the arm), wake words, llama.cpp and Ollama; goes with H3 | done 2026-12-29 |
 | S5 | **Courses from the posts** | every one in the column "Missing" gets a row or a refusal with its reason. A row must beat one that is there | open |
 | S6 | **Robot learning, small gaps** | gym-hil, LeLab, IR-SIM: a line on the page of LeRobot or of the simulators, or a page | open |
 
@@ -101,6 +101,7 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | RK1820 and RK1828, cards that speed up a Rockchip box | H2 | Seeed names stereo and depth networks that run on them | part of step H9 |
 | [Stereolabs ZED Box 2](https://docs.stereolabs.com/docs/products/embedded/zed-box-series) | H2 | a Jetson box for up to eight GMSL cameras | part of step H13, with the cameras |
 | [introlab/egonoise](https://github.com/introlab/egonoise) and [its paper](https://arxiv.org/abs/2303.00829): takes a robot's own noise out after 90 s of learning | H3 | a robot hears badly because of its own motors | named in the guide on ears; a row in the papers comes with step S5 |
+| [RAI](https://github.com/RobotecAI/rai): agents for ROS 2 | S4 | a language model that calls a robot's actions, with ready tools | named in the guide on voice. Step S6 decides whether it needs a page |
 
 ## 7. To start a step
 

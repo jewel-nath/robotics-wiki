@@ -97,7 +97,7 @@ Those that still hold and that the wiki itself does not explain. The other plans
 
 ## Open questions
 
-- **Films:** English, Bangla or both? No voice that runs on one's own computer was found for Bangla.
+- **Films:** English, Bangla or both? [Three Bangla voices](../wiki/robot-learning/models/piper-tts.md#bangla) that run on one's own computer were found on 2026-12-29. A native speaker has to judge whether one is good enough.
 - **GitHub token** for the weekly check: whose account? Without one it stops after 60 calls an hour and goes on next time.
 - **What only the owner can do:** [two things from the education plan](robotics-wiki-education-and-papers.md#11-what-waits-for-the-owner), and from the
   [website's checks](robotics-wiki-website-redesign.md#10-checks) a look in Firefox and Safari, and at the 3D robots on a real phone.

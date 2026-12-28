@@ -16,7 +16,8 @@ last_verified: 2026-12-24
 For builders of a small robot, toy or gadget with a [microphone, a speaker](../components/displays-audio/microphone-speaker.md) and an ESP32. Which microphones, and how a robot does not hear itself:
 [Choose ears for a robot](choose-ears-for-a-robot.md). The boards are in
 [Choose a desk pet board and parts](choose-a-desk-pet-board-and-parts.md). For motors and sensors under ROS 2 read
-[Choose an MCU and firmware stack](choose-an-mcu-and-firmware-stack.md) instead.
+[Choose an MCU and firmware stack](choose-an-mcu-and-firmware-stack.md) instead. The robot has a Raspberry Pi, a Jetson or a PC beside it?
+[Give a robot a voice](give-a-robot-a-voice.md).
 
 ## Short answer
 
@@ -103,7 +104,7 @@ version 10 [8]. Arabic and Persian work once two [settings](../software/firmware
 - **Test with a native reader** before you promise the language. xiaozhi's way of sending missing letters one by one [9]
   does not join them either.
 
-Speech is another matter: many speech services know Bangla and Hindi even when the screen does not.
+Speech is another matter: many speech services know Bangla and Hindi even when the screen does not, and both now [run on a computer of your own](give-a-robot-a-voice.md#bangla-and-other-languages).
 
 ## When the answer changes
 

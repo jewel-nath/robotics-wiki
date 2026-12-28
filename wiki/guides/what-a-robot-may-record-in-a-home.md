@@ -67,6 +67,7 @@ one of a woman on the toilet [8]. The maker had passed on more than 2 million pi
 |---|---|
 | **A dataset with LeRobot** | it uploads by itself, and in public, unless you say no: `--dataset.push_to_hub=false`, or `--dataset.private=true`. [Local only, or the Hub](../../skills/learn-robot-learning/references/lerobot-recording.md#local-only-or-the-hub) |
 | **A model in the cloud** that gets each picture | the pictures leave the flat all day. Read what the service keeps, tell the people, or take a [model that runs at home](choose-a-robot-computer.md) |
+| **A speech service in the cloud** that gets each word | what people say leaves the flat. Ears and voice also [run at home](give-a-robot-a-voice.md) |
 | **A bag file for finding a fault** | leave the camera's topics out of `ros2 bag record` when the fault is in the driving |
 | **A web page that shows the camera** | a password, and no port open to the internet. [Access from outside](../../skills/ops-fleet/references/remote-access.md) |
 | **The robot itself,** sold, lent or stolen | wipe its card first |

@@ -33,6 +33,7 @@ A light six-axis arm from AgileX Robotics, driven over a CAN bus, with a 1.5 kg 
 reach (maker's claims) [1]. The hardware is closed, but the Python SDK and ROS drivers are MIT, and
 MuJoCo Menagerie has a model of it [3][5][8]. For a builder it is a cheap step up from
 printed servo arms: a real six-axis follower arm that recent learning papers use.
+**Not to be confused** with the speech program [Piper](../robot-learning/models/piper-tts.md). Both have a ROS package called `piper_ros`; the arm's is AgileX's own.
 
 ## Specs
 

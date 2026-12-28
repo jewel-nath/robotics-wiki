@@ -122,6 +122,8 @@ Tutorials still show Seeed's HATs with four and six microphones. Seeed does not 
 
 ## The software behind the ears
 
+- **On a Raspberry Pi, a Jetson or a PC:** [Give a robot a voice](give-a-robot-a-voice.md) has three ready sets with their delay. The parts: [speech to text](../robot-learning/models/whisper.md), [wake words](../robot-learning/models/wake-words.md),
+  a [small language model](../robot-learning/frameworks/llama-cpp.md) and [the voice](../robot-learning/models/piper-tts.md).
 - **On an ESP32:** [Choose the firmware for a talking device](choose-voice-firmware.md), and [ESP-SR](../software/firmware/esp-sr.md) for the wake word and the echo.
 - **Give speech recognition the cleaned channel.** The XVF3800 sends two, one made for people and one for recognition. In Seeed's test neither was always better: try both in your room [5].
 

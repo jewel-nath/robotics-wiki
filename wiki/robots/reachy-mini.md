@@ -65,6 +65,8 @@ ships no ROS 2 package. The repo holds URDF and MJCF models with STL meshes, and
 
 - Human-robot interaction and companion apps: conversation with LLMs, hand tracking, radio [4].
 - Learning to program a robot in Python or JavaScript, with a no-hardware MuJoCo mode [4][8].
+- Talking without a cloud: [Google's sample](https://github.com/google-ai-edge/litert-samples/tree/main/samples/litert_lm/reachy-voice-robot) answers after 2.7 to 3.1 s, measured on a Raspberry Pi 5, not on the slower CM4 in the Wireless;
+  Hugging Face's speech-to-speech does it on a PC. Both are compared in [Give a robot a voice](../guides/give-a-robot-a-voice.md).
 
 ## Cost and BOM
 

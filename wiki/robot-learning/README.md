@@ -20,6 +20,7 @@ weights decide whether a product may use it. What a world model is, and which on
 | [Isaac Lab](frameworks/isaac-lab.md) | framework | learning | — | BSD-3-Clause | — | cli | 2026-11-25 |
 | [LeRobot](frameworks/lerobot.md) | framework | learning | — | Apache-2.0 | — | cli | 2026-11-25 |
 | [LIBERO](benchmarks/libero.md) | framework | learning | — | MIT | — | script | 2026-11-25 |
+| [llama.cpp and Ollama](frameworks/llama-cpp.md) | framework | learning | — | MIT | — | api | 2026-12-29 |
 | [ManiSkill](frameworks/maniskill.md) | framework | learning | — | Apache-2.0 | — | script | 2026-11-25 |
 | [mjlab](frameworks/mjlab.md) | framework | learning | — | Apache-2.0 | — | cli | 2026-12-25 |
 | [MuJoCo Playground](frameworks/mujoco-playground.md) | framework | learning | — | Apache-2.0 | — | cli | 2026-12-25 |
@@ -52,8 +53,11 @@ weights decide whether a product may use it. What a world model is, and which on
 | [FoundationPose](models/foundationpose.md) | model | perception | — | code LicenseRef-NVIDIA-Source-Code-License; weights: non-commercial research and evaluation only | — | script | 2026-11-23 |
 | [Grounding DINO](models/grounding-dino.md) | model | perception | — | code Apache-2.0; weights: Apache-2.0 | — | script | 2026-11-23 |
 | [KITTI and KITTI-360](datasets/kitti.md) | dataset | perception | — | CC-BY-NC-SA-3.0 | — | cli | 2026-11-23 |
+| [Piper TTS and other small voices](models/piper-tts.md) | model | perception | — | code GPL-3.0-or-later; weights: each voice has its own: about 100 are on the project's list for commercial use, the well-known lessac, ryan and amy are not | 1.9.3 | cli | 2026-12-29 |
 | [Segment Anything (SAM, SAM 2, SAM 3)](models/segment-anything.md) | model | perception | — | code LicenseRef-SAM-License; weights: Apache-2.0 for SAM and SAM 2; Meta's SAM License for SAM 3 | — | script | 2026-11-23 |
 | [TUM RGB-D](datasets/tum-rgbd.md) | dataset | perception | — | CC-BY-4.0 | — | cli | 2026-11-23 |
+| [Wake words and the end of a sentence](models/wake-words.md) | model | perception | — | code Apache-2.0; weights: LiveKit WakeWord: Apache-2.0, products allowed. The ready words of openWakeWord: CC BY-NC-SA 4.0, no product | — | cli | 2026-12-29 |
+| [Whisper and smaller speech recognisers](models/whisper.md) | model | perception | — | code MIT; weights: MIT for Whisper; the small ones differ: Moonshine MIT, Parakeet CC BY 4.0, Vosk mostly Apache-2.0, TinyASR GPL-3.0 | — | cli | 2026-12-29 |
 | [YOLO](models/yolo.md) | model | perception | — | code AGPL-3.0-or-later; weights: AGPL-3.0, or a paid licence for closed products | — | cli | 2026-11-23 |
 <!-- index:end -->
 

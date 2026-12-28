@@ -1,0 +1,97 @@
+# Research list: what the wiki does not have yet
+
+**State on 2026-12-28:** a check of what is missing. Nothing on this list is researched yet. One step is one session; do them in order.
+
+How it was made: the 545 rows and all pages of the wiki were searched by script, and compared with five posts that a reader sent, NVIDIA's
+list of modules, the index of Seeed's wiki, and the shops of Yahboom, Hiwonder, DFRobot and M5Stack. Names marked **(seen)** stood
+there on that day. The others are from memory: check first that they exist and are still sold.
+
+## 1. Where the gaps are
+
+| Maker | Rows today | What its own site shows |
+|---|---|---|
+| NVIDIA | 8 | T5000, AGX Orin 64 GB and Industrial, Orin Nano 4 GB have no row, nor do the older Xavier, TX2 and Nano (seen) |
+| Seeed Studio | 9 | over 3,000 pages in its wiki, translations included. reCamera, reComputer RK and R, most ReSpeakers and nearly all XIAO boards have no row (seen) |
+| DFRobot | 10 | HUSKYLENS 2, UNIHIKER, LattePanda, FireBeetle and flash lidar have no row (seen) |
+| Yahboom | 8 | 234 products, cables included; RDK, GMSL cameras, lidars and most robots have none (seen) |
+| Hiwonder | 7 | about 240 products, parts included; most robots have none (seen) |
+| M5Stack | 0 | at least 250 products (seen) |
+| Arduino | 1 | only the Mega 2560: no Uno, Nano or Uno Q |
+| Elephant Robotics, SunFounder, Radxa, Orange Pi, Sipeed, D-Robotics, Hailo | 0 | no row and no page |
+
+**Two kinds were planned and are empty:** the [restructure plan](robotics-wiki-restructure.md) lists stepper motors, linear actuators and
+stepper drivers, and no row of those kinds exists.
+
+## 2. Rules for this work
+
+1. Read [AGENTS.md](../AGENTS.md) and [Where things go](../templates/README.md) first. A model is a row in `models.yaml`, not a page.
+   A page is for a family where a reader must choose or can fall into a trap.
+2. **Read a maker's whole catalogue, but do not copy it.** Every family that a robot builder could use gets a row for each version that
+   differs in more than colour or cable. Cases, cables, chargers and spare parts stay out.
+3. No longer sold? One line on the page of its family, with what replaces it.
+4. Every figure has its source, its date and its mark. Prices are in USD, from the maker's shop if it has one.
+5. Before a row, look whether it is there. Before a course, paper or model, look in [candidates](../sources/candidates/) whether it was refused.
+6. Every new row gets a picture where one can be had.
+7. At the end of a step run `uv run tools/build_index.py` and `uv run tools/lint.py`, make one commit on `restructure`, and set the step to
+   done here. A push needs the owner's word.
+
+## 3. Hardware, in this order
+
+| # | Step | What to research | Done when | State |
+|---|---|---|---|---|
+| H1 | **Every NVIDIA Jetson** | T5000 module, AGX Orin 64 GB module, AGX Orin Industrial, Orin Nano 4 GB (seen). T3000 (32 GB) and T2000 (16 GB), which NVIDIA announced for the first quarter of 2027. Older ones that robots still carry: AGX Xavier, Xavier NX, TX2, Nano: last JetPack, until when supported, what replaces each. Which JetPack, Ubuntu and ROS 2 run on which module. Carrier boards. DGX Spark as the PC beside the robot | one table shows every module; the guide [Choose a robot computer](../wiki/guides/choose-a-robot-computer.md) names T3000 and T2000 | open |
+| H2 | **Seeed reComputer** | with Jetson: Classic J30 and J40, Super, Mini J401 and J501, Industrial, Robotics J401, J501 and J601, Rugged J401 (seen). With Rockchip: RK3576, RK3588 (seen). With a Raspberry Pi module: R1000, R1100, R2000 and their relatives (seen). For each: module inside, supply voltage, camera ports, CAN, mass, price | a reader finds the right box from three questions: which module, which battery, which cameras | open |
+| H3 | **Seeed ReSpeaker and voice** | Lite, Flex, Clip, the 44 mm board, XVF3800 with XIAO, USB Mic Array v2 and v3 (seen); the old 4-mic and 6-mic HATs: do they still work on a Pi 5? Direction, echo, distance, driver, ROS 2. Then other makers' microphone arrays | a guide "Choose ears for a robot" with one pick each for a Pi, a Jetson and an ESP32 | open |
+| H4 | **Cameras that think** | reCamera 2002, Gimbal, HQ PoE and Pro (seen); Grove Vision AI V2 (seen); HUSKYLENS 2 (seen); Hiwonder's K230 and WonderMV (seen); OpenMV; Sipeed MaixCAM; what each runs, how fast, and how a model gets onto it | a new kind for cameras with their own processor, and a guide | open |
+| H5 | **Seeed, the rest** | the whole XIAO family (ESP32-C3, C6, S3, nRF52840, RP2040, RP2350 and newer), Grove as a system, SenseCAP Watcher, reTerminal; the parts of its robotics page: GMSL2 cameras, HEXFELLOW Y200, HighTorque and MyActuator motors (seen) | every XIAO is in one table with pins, radio, power and price | open |
+| H6 | **DFRobot** | UNIHIKER M10 and K10, LattePanda Mu, IOTA and Sigma, FireBeetle 2 family, flash lidar 15 m, 8 x 8 ToF matrix, C4002 presence radar, 10DOF IMU, N20 motors with built-in drive (seen); Romeo boards; Gravity as a system | its catalogue is read group by group, and each group has rows or a reason | open |
+| H7 | **Yahboom** | expansion boards for Pi, Jetson and RDK, lidars, depth and GMSL cameras, IMU, AI vision and voice modules, servos, chassis (seen as groups of its shop) | as H6 | open |
+| H8 | **Hiwonder** | bus servos HX-10HM, HTS-30HM, HPS; controllers LSC-16, 24 and 32; WonderEcho, WonderLLM; chassis; grippers and hands (seen) | as H6 | open |
+| H9 | **Other computers and AI chips** | D-Robotics RDK X5 and S100; Radxa, Orange Pi, Khadas; Qualcomm boards and Arduino Uno Q; AMD Kria; Hailo-8 and newer, AI HAT+ 2, Axera AX8850, MemryX, Coral (is it still made?). For each: does ROS 2 run, and who keeps its Linux up to date | the guide says when a board without NVIDIA is the better choice, and when it costs weeks | open |
+| H10 | **Small boards** | Arduino Uno R4, Nano, Giga, Portenta; ESP32-P4 and C5; STM32G4 and H7, Blue Pill; nRF52840 and nRF54; M5Stack Core, Atom, Stamp and StickS3; LilyGO; Elecrow | the first boards of every beginner's tutorial have a row | open |
+| H11 | **Stepper motors, their drivers, linear actuators** | NEMA 11 to 23, closed-loop steppers, TMC2209 and TMC5160, A4988 and DRV8825; electric cylinders, solenoids, vacuum pumps, slip rings | the two empty kinds have rows, a page each, and a calculator or rule for the size | open |
+| H12 | **Joint motors and drivers** | CubeMars, MyActuator, HighTorque, Steadywin, Encos, Unitree, more of RobStride and Damiao; harmonic, cycloidal and planetary gearboxes to buy; RoboClaw, Cytron, Sabertooth | [Choose a joint motor](../wiki/guides/choose-a-joint-motor.md) compares them by torque, mass and price | open |
+| H13 | **Sensors** | cameras: Orbbec Gemini 2, 305 and 335Lg, RoboSense AC1 (seen), GMSL2, event, global shutter, industrial; lidars: Hesai, Ouster, more of RoboSense and Unitree; IMUs: Xsens, VectorNav, MicroStrain, WHEELTEC; mmWave radar, UWB, colour and line sensors, thermal | each kind has a cheap, a usual and a professional choice | open |
+| H14 | **Waveshare, Adafruit, SparkFun, Pololu, Raspberry Pi** | they have the most rows already: read the catalogue only for families that are missing | a list of what was added and what was left out | open |
+| H15 | **Power** | chargers and charging docks, wireless charging, power stations on a robot, solar, more cells and packs, hot swap | a robot that must charge itself finds its parts here | open |
+
+## 4. Robots
+
+| # | Step | What to research | State |
+|---|---|---|---|
+| R1 | **Open arms and hands** | Seeed reBot B601-DM, B601-RS and T701, StarAI, AmazingHand (seen), OpenArm, Trossen WidowX AI, HopeJr, LeRobot Humanoid (in a post), K-Bot, Inspire, LinkerHand | open |
+| R2 | **Kits that people really buy** | Yahboom: DOFBOT, Dogzilla, Muto, Transbot, JetCobot. Hiwonder: JetArm, JetAuto, JetAcker, ROSOrin, ArmPi, NexArm, TonyPi, AiNex, SpiderPi. Elephant: myCobot, myArm, myAGV, Mercury. SunFounder: PiDog, PiCar-X. Makeblock, JetBot, Donkey Car, Duckietown. One page for a family, not for a kit | open |
+| R3 | **Research bases** | Husarion ROSbot, Leo Rover, Rover Robotics, AgileX Limo, Tracer and Ranger, Unitree Go2-W and B2, Deep Robotics Lite3 | open |
+| R4 | **New humanoids** | Unitree R1, Noetix Bumi, EngineAI, Atom S and X on Seeed's page (seen), StackForce Mini (seen), Fourier N1, 1X NEO, Figure, Optimus, Apptronik. Closed ones: a short page, as `closed-reference` | open |
+
+## 5. Software, models and lessons
+
+From the five posts. A tick means that the wiki has it, so do not research it again.
+
+| Post | Has | Named only | Missing | Refused earlier |
+|---|---|---|---|---|
+| 13 repositories to learn from | ✓ PythonRobotics, Robotics and ROS 2 Essentials, LeRobot; ✓ read as lists: robotics-coursework, awesome-robotics, awesome-robotics-libraries, awesome-humanoid-robot-learning | the code of Modern Robotics (the book is here) | robotics-roadmap-2027, Robotics_CPP_Notes, navigation2_tutorials, visual-slam-roadmap, Awesome-LLM-Robotics | |
+| 16 repositories for eyes | ✓ OpenCV, SAM 3, Grounded SAM 2, Grounding DINO, FoundationPose, ORB-SLAM3, RTAB-Map, Open3D | FoundationStereo, nvblox | Depth Anything V2, Depth Pro, VGGT, MASt3R, CoTracker | DINOv3 |
+| 9 repositories for an arm | ✓ SO-101, LeRobot, ALOHA, ACT, Diffusion Policy, OpenVLA, openpi, GR00T | | gym-hil | |
+| Twelve famous circuits | | | [Famous Circuits](https://iamtechartist.com/famous-circuits/), interactive | |
+| Robotics engineer in 6 months | ✓ most courses and tools | OpenArm, reBot, LeLab | Robotics Lab (boards in 3D), LeRobot Humanoid, IR-SIM, Seeed's KiCad MCP server, MathWorks' course and examples, ETH's robot learning course of 2026, Cornell CS 4756, DroneBot Workshop | CS223A, CS 287, Control Bootcamp, Introduction to Autonomous Robots |
+
+| # | Step | What to research | State |
+|---|---|---|---|
+| S1 | **Depth and 3D from pictures** | Depth Anything (which version is the newest), Depth Pro, FoundationStereo, VGGT, MASt3R, CoTracker, nvblox, Gaussian splatting: licence first, then speed on a Jetson | open |
+| S2 | **NVIDIA's robot software** | Isaac ROS as a page of its own, cuVSLAM, nvblox, DeepStream, Holoscan, Jetson AI Lab: what runs on which module | open |
+| S3 | **Models on small chips** | how a network gets onto Hailo, Rockchip (RKNN), RDK, Grove Vision AI and ESP32; Edge Impulse, SenseCraft | open |
+| S4 | **Voice on the robot** | Whisper and its small relatives, Piper (the voice, not the arm), wake words, llama.cpp and Ollama; goes with H3 | open |
+| S5 | **Courses from the posts** | every one in the column "Missing" gets a row or a refusal with its reason. A row must beat one that is there | open |
+| S6 | **Robot learning, small gaps** | gym-hil, LeLab, IR-SIM: a line on the page of LeRobot or of the simulators, or a page | open |
+
+**The posts are pointers, not sources.** One gives $249 for the Jetson Orin Nano Super; NVIDIA's own list says $399 since July 2026, as the wiki does.
+
+## 6. To start a step
+
+```text
+Read AGENTS.md, templates/README.md and docs/research-list.md. Do step H1 and nothing else, by the rules in section 2.
+Work on the branch restructure. Begin with the maker's own catalogue, and list what you will add and what you leave out, with the reason.
+At the end run both scripts, commit, set the step to done in the list, and report: rows added, pages added, what you could not find.
+Do not push.
+```

@@ -3,12 +3,12 @@ type: guide
 name: Choose a robot computer
 summary: What should think on the robot and what on a PC beside it - a microcontroller alone, a Raspberry Pi 5, a Jetson, a mini PC - decided by the software that must run on board, memory, power and the prices of late 2026.
 tags: [nav2, ros2, edge-ai, jetson, esp32, raspberry-pi]
-keywords: [robot-computer, orin-nano, orin-nx, agx-thor, mini-pc, on-board, off-board, policy-inference, memory, power]
+keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, on-board, off-board, policy-inference, memory, power]
 question: Which computer should my robot carry?
-options: [raspberry-pi, nvidia-jetson-orin, mini-pc, espressif-esp32-s3]
+options: [raspberry-pi, nvidia-jetson-orin, jetson-carrier-board, mini-pc, espressif-esp32-s3]
 recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A Jetson only when a network must run on board: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # Choose a robot computer
@@ -28,6 +28,19 @@ care.
 | Several at once: visual SLAM, Nav2, a depth network, a small policy | Jetson Orin NX 16 GB, in a ready box | $1,449 to $1,599 [2] | 10 to 40 W |
 | A vision-language policy on board | Jetson AGX Orin 64 GB or Thor | $3,499, $5,499 [1] | 15 to 130 W |
 
+## Wait for the new Jetsons?
+
+NVIDIA has announced three modules. On 2026-12-29 none can be bought, and none has a price. Whether to wait is our own judgement.
+
+| Module | Memory | When | Wait for it? |
+|---|---|---|---|
+| **T3000** | 32 GB | first quarter of 2027 [15] | Yes, if a large policy must run on a robot that you finish in the second half of 2027 or later. About half the power of a T5000, but in NVIDIA's own test 1.7 times as slow (computed from [19]). Until then develop on a Thor kit: it can act as a T3000 [15] |
+| **T2000** | 16 GB | first quarter of 2027 [15] | No. Its power and its size are not published. Whoever needs 16 GB now takes an Orin NX |
+| **Orin Nano 2** | 8 GB | first half of 2027 [16] | Only if an Orin Nano is too slow for you. NVIDIA promises twice the speed, but the memory stays at 8 GB |
+
+**The dates are when a module comes, not a robot computer.** It also needs a [carrier board](../components/computers/jetson-carrier-board.md). For the T3000 and T2000 NVIDIA offers no kit so far: it points to the Thor kit [15].
+Every Jetson, new and old, with what replaces it: [the table](../components/computers/nvidia-jetson-orin.md#every-module-in-one-look).
+
 ## On the robot or beside it?
 
 **Keep on board what must work when the network does not:** motor control, watchdogs, the emergency stop, obstacle avoidance. **Everything
@@ -35,6 +48,8 @@ slow may live on a PC:** training, large policies, map building, the user interf
 
 - **A PC with a graphics card beats every Jetson for the money.** Over a good 5 GHz WiFi a policy that sends a short plan of movements at a time
   works well from outside the robot. A cable is better.
+- **A DGX Spark is no faster PC.** NVIDIA's box for the desk costs $6,950 [17] and has 128 GB for very large models. For GR00T with TensorRT it needs 117 ms, a server's graphics card (L40) 35 ms and a Thor kit 77 ms, measured by NVIDIA [18].
+  Buy it for a large language model beside the robot, not to run or train a small policy ([more](../components/computers/nvidia-jetson-orin.md#dgx-spark-the-box-beside-the-robot)).
 - **Test the bad case.** Switch the WiFi off while the robot drives. It must stop within half a second.
 - **The stop belongs into the smallest chip.** Of eight robots with wheels and an arm whose code we read, only two stop their wheels in the motor controller's own program when the computer is dead: Hello Robot's Stretch 1 to 3 after 1 s, and
   [MOSS](../robots/moss.md) after 0.3 s. The others count on a program on the computer, which hangs with it.
@@ -51,7 +66,8 @@ slow may live on a PC:** training, large policies, map building, the user interf
 - **Power.** A robot that runs three hours on 300 Wh loses more than half an hour to a computer that draws 25 W more (computed).
 - **Plugs.** Count what must go in at once: two wrist cameras, a depth camera, a lidar, two arm adapters. Then look how many USB
   controllers the board has, not how many sockets.
-- **Ubuntu.** ROS 2 Jazzy wants Ubuntu 24.04. A Pi 5, a mini PC and any Orin or Thor with JetPack 7.2 have it.
+- **Ubuntu.** ROS 2 Jazzy wants Ubuntu 24.04. A Pi 5, a mini PC and any Orin or Thor with JetPack 7.2 have it. An old Xavier, TX2 or Nano never gets it:
+  [which JetPack runs where](../components/computers/nvidia-jetson-orin.md#which-jetpack-which-ros-2).
 
 ## How fast a learned policy runs
 
@@ -89,7 +105,7 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 
 - **A classroom:** ESP32 robots and the pupils' laptops. [ROSMO](../robots/rosmo.md) and [Makerspet](../robots/makerspet.md) do it that way.
 - **Outdoors or without any network:** everything on board, so one class higher.
-- **You sell it:** NVIDIA's kits are not for products. Plan with a module and a carrier board, or with an industrial box.
+- **You sell it:** NVIDIA's kits are not for products. Plan with a module and a [carrier board](../components/computers/jetson-carrier-board.md), or with an industrial box.
 - **Microcontroller or not?** [Choose an MCU and firmware stack](choose-an-mcu-and-firmware-stack.md) answers that.
 
 <!-- papers:start -->
@@ -100,7 +116,7 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 
 ## Sources
 
-1. [NVIDIA: Jetson FAQ, list prices](https://developer.nvidia.com/embedded/faq), accessed 2026-12-23
+1. [NVIDIA: Jetson FAQ, list prices](https://developer.nvidia.com/embedded/faq), accessed 2026-12-29
 2. [Seeed: reComputer Robotics J4012](https://www.seeedstudio.com/reComputer-Robotics-J4012-p-6505.html), accessed 2026-12-23
 3. [Raspberry Pi documentation: power supply](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#power-supply), accessed 2026-12-23
 4. [ASUS: NUC 15 Pro, technical data and price](https://www.asus.com/us/displays-desktops/nucs/nuc-kits/asus-nuc-15-pro/techspec/), accessed 2026-12-24
@@ -114,3 +130,8 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 12. [LeRobot issue 4087: LeKiwi's pictures over ZMQ, bandwidth and delay](https://github.com/huggingface/lerobot/issues/4087), accessed 2026-12-28
 13. [robot_stream: MJPEG against WebRTC on an Orin Nano](https://discourse.openrobotics.org/t/60233), accessed 2026-12-28
 14. [Transitive Robotics: where the delay of robot video comes from](https://discourse.openrobotics.org/t/54566), accessed 2026-12-28
+15. [NVIDIA: T3000 and T2000 announced, 2026-07-15](https://blogs.nvidia.com/blog/jetson-thor-robotics-edge-ai-agent/), accessed 2026-12-29
+16. [NVIDIA: Jetson Orin Nano 2 announced, 2026-08-25](https://nvidianews.nvidia.com/news/nvidia-announces-jetson-orin-nano-2-robotics-computer-to-redefine-entry-level-edge-ai), accessed 2026-12-29
+17. [NVIDIA Marketplace: DGX Spark](https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/), accessed 2026-12-29
+18. [NVIDIA Isaac GR00T: deployment guide, benchmark results](https://github.com/NVIDIA/Isaac-GR00T/blob/main/scripts/deployment/README.md), accessed 2026-12-29
+19. [NVIDIA: Cosmos 3 Edge policy, speed on each Jetson](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID), accessed 2026-12-29

@@ -9,7 +9,7 @@ area: learning
 support:
 license: Apache-2.0
 links: {repo: "https://github.com/NVIDIA/TensorRT", docs: "https://docs.nvidia.com/deeplearning/tensorrt/latest/", site: "https://developer.nvidia.com/tensorrt"}
-version: {tested: , latest: 11.5.0, as_of: 2026-11-25}
+version: {tested: , latest: 11.5.1, as_of: 2026-12-29}
 platforms: [linux, windows]
 agent_access: cli
 registry:
@@ -23,7 +23,7 @@ TensorRT compiles a trained network, usually ONNX, into an engine tuned for one 
 runs it [1]; builders use it to run detectors and VLA policies at camera rate on a Jetson.
 **Licences:** the GitHub repo (ONNX parser, plugins, samples with `trtexec`, Polygraphy) is
 Apache-2.0 [1]; the core libraries are binaries under NVIDIA's SDK licence, which lets you bundle
-the runtime in your own application, for NVIDIA GPUs only [2]. 11.5 shipped 2026-11-18 [1].
+the runtime in your own application, for NVIDIA GPUs only [2]. 11.5 shipped 2026-11-18 [1]; NVIDIA's documents name 11.5.1 since December [9].
 
 ## When to use it
 
@@ -62,7 +62,8 @@ for FP16, and add quantize and dequantize nodes (NVIDIA's Model Optimizer) for I
   plans fail on JetPack, and any plan holds executable code, so load only your own [5].
 - **TensorRT 10 guides break on 11:** `trtexec --fp16` and `--best`, builder precision flags,
   implicit INT8 calibration and `IPluginV2` are gone; port custom plugins to `IPluginV3` [1].
-- **Jetson lags x86:** no 11.5 for JetPack; JetPack 6.2 has 10.3 and 7.2 has 10.16 [4][6][7].
+- **Jetson lags x86:** JetPack 6.2 has 10.3, 7.2 and 7.2.1 have 10.16, 7.2.2 has 11.4.1 [4][6][7]. NVIDIA's guide names
+  11.5.1 for JetPack 7.3 on AGX Orin and Thor [9], but that JetPack could not be downloaded on 2026-12-29.
 - **Slow ROS start.** `force_engine_update` defaults to true, rebuilding the engine at every
   launch; save a plan and set it false [8].
 
@@ -80,3 +81,4 @@ ONNX Runtime, Torch-TensorRT, OpenVINO; TensorRT-LLM and TensorRT Edge-LLM for l
 6. [NVIDIA JetPack SDK downloads and archive notes (JetPack 7.0, 7.2, 7.2.2)](https://developer.nvidia.com/embedded/jetpack/downloads), accessed 2026-11-25
 7. [NVIDIA JetPack 6.2 components](https://developer.nvidia.com/embedded/jetpack-sdk-62), accessed 2026-11-25
 8. [Isaac ROS docs: isaac_ros_tensor_rt (release 5.1)](https://nvidia-isaac-ros.github.io/repositories_and_packages/isaac_ros_dnn_inference/isaac_ros_tensor_rt/index.html), accessed 2026-11-25
+9. [TensorRT: from 10.x to 11.x on Jetson](https://docs.nvidia.com/deeplearning/tensorrt/latest/api/migration/tensorrt-10x-to-11x-jetson.html), accessed 2026-12-29

@@ -129,8 +129,8 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
   videos of hands) [14]. StarVLA and RLinf are code bases to try parts of such models and to improve them by reward; both are for research groups.
 - **GR00T N2** was previewed at GTC 2026 but is not released; LeRobot supports N1.7 only [7].
 - **A Jetson on the robot.** GR00T's Jetson path needs JetPack 7.2 [5]. TensorRT 11 reaches
-  Jetson only as 11.4.1 on JetPack 7.2.2; the 11.5 that pip installs does not support JetPack
-  [12]. Isaac ROS 4.6 is the Jazzy line on JetPack 7.2, 5.x is Lyrical; the G1 GR00T workflow
+  Jetson as 11.4.1 on JetPack 7.2.2. NVIDIA names 11.5.1 for JetPack 7.3 on AGX Orin and Thor [12],
+  which was not out on 2026-12-29; the 11.5.0 that pip installs does not support JetPack. Isaac ROS 4.6 is the Jazzy line on JetPack 7.2, 5.x is Lyrical; the G1 GR00T workflow
   came in 4.5 and 5.1 restored it on Lyrical [10]. Isaac ROS Deploy runs Isaac Lab policies
   exported with LEAPP through Triton, on Jazzy (4.6) and Lyrical [11].
 - **No NVIDIA GPU.** ACT trains slowly on Apple Silicon (6 to 14 h for 5 epochs on an M-series
@@ -152,6 +152,6 @@ a bimanual rig or a humanoid, and for legged skills learned by RL in simulation.
 9. [ManiSkill repository: README licence section](https://github.com/mani-skill/ManiSkill), accessed 2026-11-25
 10. [Isaac ROS release notes (4.0.0 to 5.1.0)](https://nvidia-isaac-ros.github.io/releases/index.html), accessed 2026-11-25
 11. [Isaac ROS docs: Isaac ROS Deploy (release 4.6, and latest)](https://nvidia-isaac-ros.github.io/v/release-4.6/repositories_and_packages/isaac_ros_deploy/index.html), accessed 2026-11-25
-12. [TensorRT: migrating from 10.x to 11.x on Jetson/JetPack](https://docs.nvidia.com/deeplearning/tensorrt/latest/api/migration/tensorrt-10x-to-11x-jetson.html), accessed 2026-11-25
+12. [TensorRT: migrating from 10.x to 11.x on Jetson/JetPack](https://docs.nvidia.com/deeplearning/tensorrt/latest/api/migration/tensorrt-10x-to-11x-jetson.html), accessed 2026-12-29
 13. [LIBERO repository: README licence table](https://github.com/Lifelong-Robot-Learning/LIBERO), accessed 2026-11-25
 14. [Hugging Face licence fields: InternRobotics/InternVLA-M1 and BeingBeyond/Being-H05-2B](https://huggingface.co/InternRobotics/InternVLA-M1), accessed 2026-12-25

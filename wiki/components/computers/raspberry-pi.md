@@ -80,7 +80,7 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 
 ## Alternatives
 
-- [NVIDIA Jetson Orin](nvidia-jetson-orin.md): when a network must run on board.
+- [NVIDIA Jetson](nvidia-jetson-orin.md): when a network must run on board.
 - **A [mini PC](mini-pc.md)** with an Intel or AMD chip: three to five times as fast, and it eats 19 V and 15 to 60 W.
 - **No computer on board:** an [ESP32-S3](../microcontrollers/espressif-esp32-s3.md) with micro-ROS, and a PC that thinks.
 - Compared in [Choose a robot computer](../../guides/choose-a-robot-computer.md).

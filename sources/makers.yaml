@@ -310,6 +310,13 @@ fnirsi:
   country:
   last_checked: 2026-12-25
 
+forecr:
+  name: Forecr
+  website: "https://www.forecr.io/"
+  shop: "https://www.forecr.io/"
+  country: Estonia  # its site names the company Forecr OÜ with an Estonian number
+  last_checked: 2026-12-29
+
 fpvelite:
   name: FPVELITE
   website:
@@ -574,7 +581,7 @@ nvidia:
   website: "https://www.nvidia.com/"
   shop:
   country: United States
-  last_checked: 2026-12-24
+  last_checked: 2026-12-29
 
 odrive:
   name: ODrive Robotics
@@ -840,7 +847,7 @@ seeed-studio:
   website: "https://www.seeedstudio.com/"
   shop: "https://www.seeedstudio.com/"
   country:
-  last_checked: 2026-12-23
+  last_checked: 2026-12-29
 
 segger:
   name: SEGGER
@@ -1022,7 +1029,7 @@ waveshare:
   website: "https://www.waveshare.com/"
   shop: "https://www.waveshare.com/"
   country: China
-  last_checked: 2026-12-24
+  last_checked: 2026-12-29
 
 wera:
   name: Wera

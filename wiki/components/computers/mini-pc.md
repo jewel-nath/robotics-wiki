@@ -65,7 +65,7 @@ looks cheaper than it is: memory, SSD and system come on top.
 ## Alternatives
 
 - [Raspberry Pi 5](raspberry-pi.md): runs from 5 V, draws less, and has pins.
-- [NVIDIA Jetson Orin](nvidia-jetson-orin.md): when a network must run on board.
+- [NVIDIA Jetson](nvidia-jetson-orin.md): when a network must run on board.
 - **An industrial PC** without a fan and with a wide input, such as the one in [Reachy 2](../../robots/reachy.md): for a product.
 - Compared in [Choose a robot computer](../../guides/choose-a-robot-computer.md).
 

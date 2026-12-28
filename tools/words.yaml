@@ -36,6 +36,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   # computers
   single-board-computer: {folder: computers, name: Single-board computer, about: "a whole Linux computer on one small board"}
   gpu-module: {folder: computers, name: GPU module, about: "a small computer with a graphics chip for neural networks"}
+  carrier-board: {folder: computers, name: Carrier board, about: "gives a bare computer module its plugs and its power"}
   mini-pc: {folder: computers, name: Mini PC, about: "a small desktop PC in its own case"}
   ai-accelerator: {folder: computers, name: AI accelerator, about: "a card or stick that runs neural networks for another computer"}
   # motors

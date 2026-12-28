@@ -43,7 +43,7 @@ do a1, look again, repeat
 
 **Is it quick enough?** Divide the time that the robot moves on one answer by the time the answer takes; below 1 the robot must stop and wait.
 
-- Cosmos 3 Edge on a Jetson AGX Thor gives 32 motions in 1.53 s. At 15 motions a second they last 2.13 s, so 2.13 / 1.53 = 1.4: it keeps up. On the Thor board with 16 GB it takes 5.20 s: 0.41, and the arm stops between answers [1].
+- Cosmos 3 Edge on a Jetson AGX Thor gives 32 motions in 1.53 s. At 15 motions a second they last 2.13 s, so 2.13 / 1.53 = 1.4: it keeps up. On the Thor module with 16 GB, announced for 2027, it takes 5.20 s: 0.41, and the arm stops between answers [1].
 - V-JEPA 2-AC takes 16 s for one move on an RTX 4090. The arm waits every time: good for research, not for work.
 
 ## In practice

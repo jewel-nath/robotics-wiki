@@ -1,6 +1,6 @@
 # Research list: what the wiki does not have yet
 
-**State on 2026-12-28:** a check of what is missing. Nothing on this list is researched yet. One step is one session; do them in order.
+**The list was made on 2026-12-28** as a check of what is missing. The column "State" says which steps are done; the first open one comes next.
 
 How it was made: the 545 rows and all pages of the wiki were searched by script, and compared with five posts that a reader sent, NVIDIA's
 list of modules, the index of Seeed's wiki, and the shops of Yahboom, Hiwonder, DFRobot and M5Stack. Names marked **(seen)** stood
@@ -39,7 +39,7 @@ stepper drivers, and no row of those kinds exists.
 
 | # | Step | What to research | Done when | State |
 |---|---|---|---|---|
-| H1 | **Every NVIDIA Jetson** | T5000 module, AGX Orin 64 GB module, AGX Orin Industrial, Orin Nano 4 GB (seen). T3000 (32 GB) and T2000 (16 GB), which NVIDIA announced for the first quarter of 2027. Older ones that robots still carry: AGX Xavier, Xavier NX, TX2, Nano: last JetPack, until when supported, what replaces each. Which JetPack, Ubuntu and ROS 2 run on which module. Carrier boards. DGX Spark as the PC beside the robot | one table shows every module; the guide [Choose a robot computer](../wiki/guides/choose-a-robot-computer.md) names T3000 and T2000 | open |
+| H1 | **Every NVIDIA Jetson** | T5000 module, AGX Orin 64 GB module, AGX Orin Industrial, Orin Nano 4 GB (seen). T3000 (32 GB) and T2000 (16 GB), which NVIDIA announced for the first quarter of 2027. Older ones that robots still carry: AGX Xavier, Xavier NX, TX2, Nano: last JetPack, until when supported, what replaces each. Which JetPack, Ubuntu and ROS 2 run on which module. Carrier boards. DGX Spark as the PC beside the robot | one table shows every module; the guide [Choose a robot computer](../wiki/guides/choose-a-robot-computer.md) names T3000 and T2000 | done 2026-12-29 |
 | H2 | **Seeed reComputer** | with Jetson: Classic J30 and J40, Super, Mini J401 and J501, Industrial, Robotics J401, J501 and J601, Rugged J401 (seen). With Rockchip: RK3576, RK3588 (seen). With a Raspberry Pi module: R1000, R1100, R2000 and their relatives (seen). For each: module inside, supply voltage, camera ports, CAN, mass, price | a reader finds the right box from three questions: which module, which battery, which cameras | open |
 | H3 | **Seeed ReSpeaker and voice** | Lite, Flex, Clip, the 44 mm board, XVF3800 with XIAO, USB Mic Array v2 and v3 (seen); the old 4-mic and 6-mic HATs: do they still work on a Pi 5? Direction, echo, distance, driver, ROS 2. Then other makers' microphone arrays | a guide "Choose ears for a robot" with one pick each for a Pi, a Jetson and an ESP32 | open |
 | H4 | **Cameras that think** | reCamera 2002, Gimbal, HQ PoE and Pro (seen); Grove Vision AI V2 (seen); HUSKYLENS 2 (seen); Hiwonder's K230 and WonderMV (seen); OpenMV; Sipeed MaixCAM; what each runs, how fast, and how a model gets onto it | a new kind for cameras with their own processor, and a guide | open |
@@ -87,7 +87,17 @@ From the five posts. A tick means that the wiki has it, so do not research it ag
 
 **The posts are pointers, not sources.** One gives $249 for the Jetson Orin Nano Super; NVIDIA's own list says $399 since July 2026, as the wiki does.
 
-## 6. To start a step
+## 6. Found on the way
+
+What turned up during a step and was not on the list. "Would somebody who builds a robot choose better because of it?" A yes becomes a step N1, N2 and so on, done after the others.
+
+| Found | In step | Why it matters | What happens |
+|---|---|---|---|
+| [Jetson Orin Nano 2](https://nvidianews.nvidia.com/news/nvidia-announces-jetson-orin-nano-2-robotics-computer-to-redefine-entry-level-edge-ai), with T3000 and T2000 | H1 | they come in the first half of 2027 | on the Jetson page as announced. Look again when they are sold: price, size and connector were not published on 2026-12-29 |
+| [Isaac ROS 5](https://nvidia-isaac-ros.github.io/releases/index.html) on ROS 2 Lyrical and JetPack 7.2.1 | H1 | the skill for deployment describes only 4.6 | part of step S2 |
+| [IGX Thor](https://www.nvidia.com/en-us/edge-computing/products/igx/) | H1 | a Thor for machines with functional safety | no step: made for industry with a support contract, not for somebody who builds a robot |
+
+## 7. To start a step
 
 ```text
 Read AGENTS.md, templates/README.md and docs/research-list.md. Do step H1 and nothing else, by the rules in section 2.

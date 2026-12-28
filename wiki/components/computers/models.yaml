@@ -10,9 +10,9 @@
   does: "The cheapest computer here that runs CUDA: one depth or detector network, or a small policy"
   specs: {ram_gb: 8, ai_tops: 67, cores: 6, power_w: "7-25", size_mm: "100 x 79 x 21"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-  price: {usd: 399, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 399, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
-  checked: 2026-12-23
+  checked: 2026-12-29
   page: nvidia-jetson-orin
   note: This price holds since the rise of 22 July 2026; older parts lists give a much lower one
 
@@ -21,12 +21,13 @@
   model: Jetson Orin NX 16 GB module
   kind: gpu-module
   does: The same work with SLAM and Nav2 beside it; needs a carrier board
-  specs: {ram_gb: 16, ai_tops: 157, cores: 8, power_w: "10-40", size_mm: "69.6 x 45"}
+  specs: {ram_gb: 16, ai_tops: 157, cores: 8, clock_mhz: 2000, power_w: "10-40", size_mm: "69.6 x 45"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-  price: {usd: 999, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 999, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
-  checked: 2026-12-23
+  checked: 2026-12-29
   page: nvidia-jetson-orin
+  note: The price is for 1,000 and more; one alone cost $1,199.99 at Waveshare on 2026-12-29. Needs a carrier board and a cooler
 
 - id: nvidia-jetson-orin-nano-8gb
   maker: nvidia
@@ -35,11 +36,11 @@
   does: The module of the Super kit, for a product on a carrier board of your own
   specs: {ram_gb: 8, ai_tops: 67, cores: 6, clock_mhz: 1700, power_w: "7-25", size_mm: "69.6 x 45"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-  price: {usd: 399, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 399, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: nvidia-jetson-orin
-  note: The price is for 1,000 and more. Needs a carrier board and a cooler
+  note: The price is for 1,000 and more; one alone cost $497.99 at Waveshare on 2026-12-29. Needs a carrier board and a cooler
 
 - id: nvidia-jetson-orin-nx-8gb
   maker: nvidia
@@ -48,11 +49,11 @@
   does: Faster than the Orin Nano and with a video encoder, but with the same memory
   specs: {ram_gb: 8, ai_tops: 117, cores: 6, clock_mhz: 2000, power_w: "10-40", size_mm: "69.6 x 45"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-  price: {usd: 649, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 649, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: nvidia-jetson-orin
-  note: The price is for 1,000 and more. Needs a carrier board and a cooler
+  note: The price is for 1,000 and more; one alone cost $799.99 at Waveshare on 2026-12-29. Needs a carrier board and a cooler
 
 - id: nvidia-jetson-agx-orin-32gb
   maker: nvidia
@@ -61,11 +62,11 @@
   does: The computer in some finished humanoids
   specs: {ram_gb: 32, ai_tops: 241, cores: 8, clock_mhz: 2200, power_w: "15-60", size_mm: "100 x 87"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-  price: {usd: 1799, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 1799, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: nvidia-jetson-orin
-  note: The price is for 1,000 and more. Needs a carrier board and a cooler. A second table on the same page says 200 TOPS
+  note: The price is for 1,000 and more. Needs a carrier board and a cooler. 241 TOPS only in the Super mode that JetPack 7.2 brought, 200 without it
 
 - id: nvidia-jetson-t4000
   maker: nvidia
@@ -74,11 +75,63 @@
   does: The smaller Thor, for large policies in a robot with less room for heat
   specs: {ram_gb: 64, cores: 12, clock_mhz: 2600, power_w: "40-70", size_mm: "100 x 87"}
   interfaces: [usb, ethernet, csi, pcie, uart, i2c, spi, gpio]
-  price: {usd: 2999, as_of: 2026-12-24, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 2999, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: nvidia-jetson-orin
-  note: The price is for 1,000 and more. NVIDIA gives 1,200 TFLOPS, counted another way than the TOPS of the Orins
+  note: The price is for 1,000 and more; one alone cost $3,749 at Waveshare on 2026-12-29. NVIDIA gives 1,200 TFLOPS, counted another way than the TOPS of the Orins
+
+- id: nvidia-jetson-orin-nano-4gb
+  maker: nvidia
+  model: Jetson Orin Nano 4 GB module
+  kind: gpu-module
+  does: The smallest Orin, for one detector in a product; too little memory for a depth network beside ROS 2
+  specs: {ram_gb: 4, ai_tops: 34, cores: 6, clock_mhz: 1700, power_w: "7-25", size_mm: "69.6 x 45"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 349, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-29
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more; one alone cost $439.99 at Waveshare on 2026-12-29. Its memory is half as fast as that of the 8 GB one. Needs a carrier board and a cooler
+
+- id: nvidia-jetson-agx-orin-64gb
+  maker: nvidia
+  model: Jetson AGX Orin 64 GB module
+  kind: gpu-module
+  does: The module of the AGX Orin kit, for a robot that is sold
+  specs: {ram_gb: 64, ai_tops: 275, cores: 12, clock_mhz: 2200, power_w: "15-60", size_mm: "100 x 87"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 2999, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-29
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more. Needs a carrier board and a cooler
+
+- id: nvidia-jetson-agx-orin-industrial
+  maker: nvidia
+  model: Jetson AGX Orin Industrial module
+  kind: gpu-module
+  does: The AGX Orin for shaking, heat and cold, with memory that corrects its own errors
+  specs: {ram_gb: 64, ai_tops: 248, cores: 12, clock_mhz: 2000, power_w: "15-75", size_mm: "100 x 87"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 3199, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
+  checked: 2026-12-29
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more. From -40 to 85 °C at its cooling plate, made to run for 10 years. Needs a carrier board and a cooler
+
+- id: nvidia-jetson-t5000
+  maker: nvidia
+  model: Jetson T5000 module
+  kind: gpu-module
+  does: The module of the Thor kit, for a humanoid or another large robot that is sold
+  specs: {ram_gb: 128, cores: 14, clock_mhz: 2600, power_w: "40-130", size_mm: "100 x 87"}
+  interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
+  price: {usd: 4999, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
+  checked: 2026-12-29
+  page: nvidia-jetson-orin
+  note: The price is for 1,000 and more; one alone cost $5,959 at Waveshare on 2026-12-29. NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins
 
 - id: seeed-studio-recomputer-super-j4012
   maker: seeed-studio
@@ -112,10 +165,11 @@
   does: For small vision-language policies on the robot
   specs: {ram_gb: 64, ai_tops: 275, cores: 12, power_w: "15-60", size_mm: "110 x 110 x 71.65"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-  price: {usd: 3499, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 3499, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/"
-  checked: 2026-12-23
+  checked: 2026-12-29
   page: nvidia-jetson-orin
+  note: For development only. It can also play the part of every other Orin, to try whether a smaller one is enough
 
 - id: nvidia-jetson-agx-thor-kit
   maker: nvidia
@@ -124,11 +178,91 @@
   does: For large policies and humanoids
   specs: {ram_gb: 128, cores: 14, power_w: "40-130", size_mm: "243.19 x 112.4 x 56.88"}
   interfaces: [usb, ethernet, csi, pcie, can, uart, i2c, spi, gpio]
-  price: {usd: 5499, as_of: 2026-12-23, url: "https://developer.nvidia.com/embedded/faq", at: maker}
+  price: {usd: 5499, as_of: 2026-12-29, url: "https://developer.nvidia.com/embedded/faq", at: maker}
   docs: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/"
-  checked: 2026-12-23
+  checked: 2026-12-29
   page: nvidia-jetson-orin
-  note: NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins
+  note: For development only. NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins
+
+- id: nvidia-dgx-spark
+  maker: nvidia
+  model: DGX Spark, 128 GB, 4 TB
+  kind: gpu-module
+  does: Not for the robot but for the desk beside it, for models that no usual graphics card has the memory for
+  specs: {ram_gb: 128, cores: 20, power_w: "up to 240", mass_g: 1200, size_mm: "150 x 150 x 50.5"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price: {usd: 6950, as_of: 2026-12-29, url: "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/", at: maker}
+  docs: "https://www.nvidia.com/en-us/products/workstations/dgx-spark/"
+  checked: 2026-12-29
+  page: nvidia-jetson-orin
+  note: The power is that of its power supply; the chip alone takes up to 140 W. NVIDIA gives 1,000 TFLOPS
+
+# ---- carrier boards for a bare Jetson module ----
+
+- id: waveshare-jetson-orin-io-base
+  maker: waveshare
+  model: JETSON-ORIN-IO-BASE
+  kind: carrier-board
+  does: The cheap one for an Orin Nano or NX, with nearly the plugs and the size of NVIDIA's own kit
+  specs: {voltage_v: "9-19", size_mm: "103 x 90.5"}
+  interfaces: [usb, ethernet, csi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 89.99, as_of: 2026-12-29, url: "https://www.waveshare.com/jetson-orin-io-base.htm", at: maker}
+  docs: "https://www.waveshare.com/jetson-orin-io-base.htm"
+  checked: 2026-12-29
+  page: jetson-carrier-board
+  note: Without module and cooler. Two camera plugs, two M.2 slots for an SSD. Its page names no CAN
+
+- id: seeed-studio-recomputer-robotics-j401-carrier
+  maker: seeed-studio
+  model: reComputer Robotics J401 carrier board (114110327)
+  kind: carrier-board
+  does: The one for a driving robot with an Orin Nano or NX and a battery of 7 to 12 lithium-ion cells
+  specs: {voltage_v: "19-54", mass_g: 200, size_mm: "115 x 115 x 38"}
+  interfaces: [usb, ethernet, can, uart, i2c, pcie]
+  price: {usd: 189, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Robotics-Carrier-board-p-6442.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-Carrier-board-p-6442.html"
+  checked: 2026-12-29
+  page: jetson-carrier-board
+  note: Without module and cooler. Two CAN buses, two network ports, six USB 3.2 sockets. GMSL2 cameras need an extra board
+
+- id: forecr-dsboard-ornx
+  maker: forecr
+  model: DSBOARD-ORNX
+  kind: carrier-board
+  does: The one for an Orin Nano or NX on a battery of 3 to 6 lithium-ion cells, with CAN and a motion sensor on the board
+  specs: {voltage_v: "9-32", mass_g: 82.8, size_mm: "100 x 100"}
+  interfaces: [usb, ethernet, csi, can, rs232, rs422, i2c, spi, pcie]
+  price:
+  docs: "https://www.forecr.io/products/carrier-board-dsboard-ornx"
+  checked: 2026-12-29
+  page: jetson-carrier-board
+  note: The maker's shop shows euros only, €251 without module and cooler. Its table says 9-32 V, its text 9-28 V
+
+- id: seeed-studio-recomputer-mini-j501-carrier
+  maker: seeed-studio
+  model: reComputer Mini J501 carrier board (100094378)
+  kind: carrier-board
+  does: Hardly larger than the module, for an AGX Orin inside a humanoid or another narrow body
+  specs: {voltage_v: "19-48", mass_g: 90, size_mm: "110 x 110 x 38"}
+  interfaces: [usb, ethernet, can, rs485, uart, gpio, pcie]
+  price: {usd: 279, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Mini-J501-Carrier-Board-without-GMSL-p-6688.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Mini-J501-Carrier-Board-without-GMSL-p-6688.html"
+  checked: 2026-12-29
+  page: jetson-carrier-board
+  note: For the AGX Orin 32 and 64 GB, without module and cooler. Two CAN-FD buses, 10 Gbit network. One with plugs for GMSL cameras costs more
+
+- id: seeed-studio-recomputer-j601-carrier
+  maker: seeed-studio
+  model: reComputer J601 carrier board (100066562)
+  kind: carrier-board
+  does: For a Thor with many joints on CAN and many cameras; only the T5000 uses all its plugs
+  specs: {voltage_v: "19-48", mass_g: 312, size_mm: "168 x 155"}
+  interfaces: [usb, ethernet, gmsl, can, rs485, rs232, i2c, gpio, pcie]
+  price: {usd: 579, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thor-p-6937.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-J601-Carrier-Board-for-Jetson-AGX-Thor-p-6937.html"
+  checked: 2026-12-29
+  page: jetson-carrier-board
+  note: With a T5000 four CAN-FD buses and four network ports of 10 Gbit, with a T4000 two and three. Eight GMSL2 cameras. Without module and cooler. Its text says 168 x 153 mm. Out of stock at the maker's shop on 2026-12-29
 
 # ---- Raspberry Pi ----
 

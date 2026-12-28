@@ -376,7 +376,7 @@ More: [skill perception-camera](../../skills/perception-camera/SKILL.md), [Raspb
 3. **It is dark, and the camera takes longer for each picture.** Check: Put a lamp on it. Do: More light, or a fixed short exposure.
 4. **The computer is busy or too hot.** Check: `htop`, or `tegrastats` on a Jetson. Do: Smaller pictures, a fan, the right power mode.
 
-More: [skill perception-camera](../../skills/perception-camera/SKILL.md), [skill learn-edge-deployment](../../skills/learn-edge-deployment/SKILL.md), [NVIDIA Jetson Orin and Thor](../components/computers/nvidia-jetson-orin.md).
+More: [skill perception-camera](../../skills/perception-camera/SKILL.md), [skill learn-edge-deployment](../../skills/learn-edge-deployment/SKILL.md), [NVIDIA Jetson](../components/computers/nvidia-jetson-orin.md).
 
 ### The picture or detection is seconds behind
 

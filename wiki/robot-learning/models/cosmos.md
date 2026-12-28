@@ -42,7 +42,7 @@ sues over patents or copyright in the model loses the rights [2]. **Last commit 
 
 | Need | By its makers |
 |---|---|
-| Run Edge as a policy, 32 motions at once | Jetson AGX Thor 128 GB: 1.5 s, enough for 15 steps a second. Thor T4000, 64 GB: 2.2 s, a little too slow for 15, enough for 5. Thor T2000, 16 GB: 5.2 s, only for 5 [4] |
+| Run Edge as a policy, 32 motions at once | Jetson AGX Thor 128 GB: 1.5 s, enough for 15 steps a second. Thor T4000, 64 GB: 2.2 s, a little too slow for 15, enough for 5. Thor T2000, 16 GB (announced, not sold before 2027): 5.2 s, only for 5 [4] |
 | Run Edge on a PC card | an RTX Pro 6000 (96 GB): 1.7 s for one answer of 16 motions [4]. A card with 24 GB: not stated |
 | Fine-tune | LeRobot's recipe for Nano uses 8 graphics cards [5]. Memory: not stated |
 

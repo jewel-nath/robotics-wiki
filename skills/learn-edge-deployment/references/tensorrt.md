@@ -222,4 +222,4 @@ not show that a box moved.
 | Builds take minutes at every start | Engine built at run time, no cache | Save the engine and timing cache on a persistent path |
 | FP16 output wrong (NaN, inf, saturation) | Values beyond FP16 range in some layers | AutoCast with real calibration data, `--nodes_to_exclude`; find the layer with Polygraphy (`--trt-outputs '*' --onnx-outputs '*'`) |
 | trtexec latency far below what the node sees | TensorRT 11 trtexec excludes copies and uses CUDA graphs by default | `--includeDataTransfers --noCudaGraph` to match a plain Python node; then time the node itself |
-| `--useDLACore` fails | No DLA on the module, or TensorRT 11 outside AGX Orin on 7.2.2 | GPU only ([targets.md](targets.md#dla-deep-learning-accelerator)) |
+| `--useDLACore` fails | No DLA on the module, or TensorRT 11 outside AGX Orin on 7.2.2 or 7.3 | GPU only ([targets.md](targets.md#dla-deep-learning-accelerator)) |

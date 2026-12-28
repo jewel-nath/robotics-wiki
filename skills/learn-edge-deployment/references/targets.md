@@ -30,8 +30,8 @@ Write the output into the versions file that travels with the model and the engi
 - JetPack 7.0 (L4T 38.2) was Thor-only; JetPack 6.0 to 6.2.2 (L4T 36.3 to 36.5.0) were Orin-only.
 - The Orin Nano developer kit has no SD card image from JetPack 7.2 on: a unified ISO on a USB stick flashes
   it, with the Super configuration by default.
-- **TensorRT 11 on Jetson** (migration guide): only 11.4.1, on JetPack 7.2.2 or later, for AGX Orin and Thor,
-  from the Linux SBSA package. TensorRT 11.0 to 11.4.0 and 11.5.0 do not support JetPack, and Orin on JetPack
+- **TensorRT 11 on Jetson** (migration guide): 11.4.1 on JetPack 7.2.2, and 11.5.1 on JetPack 7.3, which was not out
+  on 2026-12-29; both for AGX Orin and Thor, from the Linux SBSA package. TensorRT 11.0 to 11.4.0 and 11.5.0 do not support JetPack, and Orin on JetPack
   6.x stays on TensorRT 10. The guide names only AGX Orin and Thor; check the support matrix for Orin NX and
   Orin Nano before moving them to 7.2.2.
 - Projects that need JetPack 7.2: Isaac ROS 4.6 (Jazzy) and GR00T's Jetson setup (which no longer supports
@@ -88,7 +88,7 @@ add packages with its `/ros2_install.sh` (see the wiki page).
 
 - Some Orin modules have DLA cores; Orin Nano modules and Thor have none (Thor: TensorRT Jetson migration
   guide). With TensorRT 10 on JetPack 6, `trtexec --useDLACore=0 --allowGPUFallback` builds for it; with
-  TensorRT 11 only 11.4.1 on AGX Orin with JetPack 7.2.2 supports DLA, and DLA builds are strongly typed.
+  TensorRT 11 only AGX Orin has it: 11.4.1 on JetPack 7.2.2, 11.5.1 on 7.3; DLA builds are strongly typed.
 - Layers DLA cannot run fall back to the GPU, with copies between the two. Use DLA when the GPU is busy with
   other work, and check that total latency still fits the budget.
 

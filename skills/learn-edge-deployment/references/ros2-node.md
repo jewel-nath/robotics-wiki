@@ -182,7 +182,7 @@ Python (a C++ node or a ros2_control controller that runs the engine) rather tha
 Isaac ROS 4.6 (2026-08-18) is the Jazzy line: JetPack 7.2 on Thor (T5000, T4000) and Orin, or x86_64 with an
 Ampere or newer GPU, Ubuntu 24.04, CUDA 13.2+ and driver 595+. Packages come from NVIDIA's Isaac ROS apt
 repository, not ros/rosdistro. Its repositories are Apache-2.0; CUDA and TensorRT underneath are under NVIDIA's
-terms. Whether 4.6 runs on JetPack 7.2.2's TensorRT 11.4.1 was not checked.
+terms. NVIDIA lists Isaac ROS as "coming soon" for JetPack 7.2.2 (2026-12-29): stay on 7.2.1.
 
 ```bash
 sudo apt-get install isaac-ros-cli

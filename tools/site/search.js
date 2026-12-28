@@ -3,6 +3,7 @@
 
 const SHOWN = 9;
 const CARD = 0.7; // a card in a list, such as a tool of the AI toolbox, counts less than a page of its own
+const THING = 1.2; // who types jetson wants the computer first, and then the programs for it
 const FAULT = 2; // a fault counts more when somebody writes that something is wrong
 const TROUBLE = /\b(not|no|cannot|can't|won't|doesn't|wrong|broken|fails?|stuck|never)\b/;
 
@@ -57,7 +58,7 @@ export function find({ entries, related }, question) {
   const words = (telling.length ? telling : typed).map(one);
   const joined = words.join("");
   const trouble = TROUBLE.test(question.toLowerCase());
-  const weight = ({ url, number }) => (trouble && number === "fault" ? FAULT : url.includes("#") ? CARD : 1);
+  const weight = ({ url, number }) => (trouble && number === "fault" ? FAULT : url.includes("#") ? CARD : url.startsWith("wiki/components/") ? THING : 1);
   const each = words.map((word) => {
     const others = related[word] ?? [];
     return entries.map((entry) => points(entry, word) + 0.7 * Math.max(0, ...others.map((other) => points(entry, other))));

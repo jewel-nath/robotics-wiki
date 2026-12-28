@@ -11,7 +11,7 @@ robot_types:
   other-walker: robots/upkie
   drone: robots/crazyflie
   companion: robots/stack-chan
-  water-robot: robots/bluerov2
+  water-robot: robots/blueboat  # the photo of the BlueROV2 has the sea behind it, and stands badly among the others
   exoskeleton: robots/openexo
 
 component_folders:

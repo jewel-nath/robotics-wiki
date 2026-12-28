@@ -70,17 +70,10 @@ p, li { text-wrap: pretty; }
 .bar a:hover { color: inherit; }
 .name { display: flex; flex: none; align-items: center; gap: 9px; font-size: 1.14rem; white-space: nowrap; }
 .bar nav { display: flex; align-self: stretch; margin-left: 10px; }
-.bar nav details { position: relative; display: grid; }
-.bar nav :is(button, summary) { display: grid; place-items: center; padding: 0 clamp(11px, 1.2vw, 19px); font-size: 1rem; font-weight: 520; line-height: 1.62; white-space: nowrap; border-block: 3px solid transparent; list-style: none; cursor: pointer; transition: border-color .18s; }
-.bar nav summary { height: calc(var(--bar) - 1px); }
-.bar nav summary::-webkit-details-marker { display: none; }
-.bar nav :is(button, summary):hover, .bar nav [aria-expanded="true"], .bar nav [open] summary { border-bottom-color: var(--floor); }
-.bar nav [aria-current="true"]:is(button), .bar nav .here > summary { border-bottom-color: var(--accent); }
+.bar nav a { display: grid; place-items: center; height: calc(var(--bar) - 1px); padding: 0 clamp(11px, 1.2vw, 19px); font-size: 1rem; font-weight: 520; white-space: nowrap; border-block: 3px solid transparent; transition: border-color .18s; }
+.bar nav a:hover, .bar nav [aria-expanded="true"] { border-bottom-color: var(--floor); }
+.bar nav [aria-current] { border-bottom-color: var(--accent); }
 .bar nav :focus-visible { outline-offset: -4px; }
-/* only without the script: the links of a group under its name */
-.bar nav ul { position: absolute; top: 100%; left: 0; min-width: 190px; padding: 8px; border: 1px solid var(--line); border-radius: 0 0 10px 10px; background: var(--page); box-shadow: 0 20px 30px -14px rgb(20 32 49 / .28); list-style: none; }
-.bar nav ul a { display: block; padding: 9px 12px; border-radius: 7px; white-space: nowrap; }
-.bar nav ul a:hover { background: var(--tint); }
 .menu, .search { display: none; } /* both need the script */
 .js .search { display: flex; }
 
@@ -92,7 +85,7 @@ p, li { text-wrap: pretty; }
   html:not(.js) { scroll-padding-top: 20px; }
   html:not(.js) .bar { position: static; flex-wrap: wrap; gap: 0 14px; padding-top: 10px; }
   html:not(.js) .bar nav { flex-wrap: wrap; flex-basis: 100%; margin: 4px 0 0 -10px; }
-  html:not(.js) .bar nav summary { height: 44px; padding: 0 10px; }
+  html:not(.js) .bar nav a { height: 44px; padding: 0 10px; }
 }
 
 /* ---- pictures: each on a studio tile ---- */
@@ -105,52 +98,38 @@ img.outline { filter: brightness(0); } /* only the shape of the robot that stand
 svg.outline { width: 72%; fill: var(--ink); }
 .outline .l { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---- panel: the sections of a group and what is inside them, from panel.html ---- */
+/* ---- panel: what is inside a group of the bar, from panel.html ---- */
 
-.panel { position: absolute; z-index: 1; left: 0; right: 0; top: 100%; max-height: calc(100vh - var(--bar)); overflow: auto; padding: 24px var(--side) 30px; background: var(--page); border-top: 1px solid var(--line); box-shadow: 0 26px 40px -18px rgb(20 32 49 / .28); animation: drop .2s ease-out; }
-@keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -60px 0); } }
+/* On a wide screen the list of one group, under its name. site.js sets --left. */
+.panel { position: absolute; z-index: 1; top: 100%; left: var(--left, 0); max-width: 100vw; max-height: calc(100vh - var(--bar)); overflow: auto; padding: 10px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--round) var(--round); background: var(--page); box-shadow: 0 26px 40px -18px rgb(20 32 49 / .34); animation: drop .14s ease-out; }
+@keyframes drop { from { opacity: 0; } }
+.panel h2 { display: none; }
+.panel section { display: flex; gap: 6px; }
+.panel section > div { min-width: 236px; }
+.panel h3 { padding: 6px 12px 7px; font-size: 1.04rem; }
+.panel h3 a:hover { color: var(--press); }
 .panel ul { list-style: none; }
-.panel li span, .panel h2 span, .panel summary span { color: var(--muted); }
-.inside { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 26px 36px; }
-.inside h2 { padding-bottom: 7px; border-bottom: 1px solid var(--line); font-size: 1.18rem; line-height: 1.3; }
-.inside h2 a:hover { color: var(--press); }
-.bar :is(.inside h2, nav ul) a[aria-current] { text-decoration: underline 3px var(--accent); text-underline-offset: 6px; }
-.inside h2 span { display: block; margin-top: 9px; font-size: .92rem; font-weight: 400; font-stretch: 100%; letter-spacing: 0; word-spacing: 0; }
-.inside b { font-weight: 520; }
-.inside .part ul { margin-top: 7px; }
-.part li { break-inside: avoid; }
-.part li a { display: block; padding: 5px 0; font-size: .98rem; line-height: 1.35; }
-.part li a:hover b { color: var(--press); text-decoration: underline; }
-.part li span { font-size: .92rem; white-space: nowrap; }
-.inside .tiles, .inside > .part:nth-child(2):last-child:is(.tiles + .part) { grid-column: 1 / -1; } /* pictures go over the whole width, and so does the one section under them */
-.tiles + .part:last-child ul { columns: 210px; column-gap: 36px; }
-.tiles ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 6px; margin-top: 10px; }
-.tiles li a { display: grid; justify-items: center; align-content: start; gap: 2px; height: 100%; padding: 6px 5px 10px; border-radius: 10px; text-align: center; font-size: .95rem; line-height: 1.25; }
-.tiles li a:hover { background: var(--tint); }
-.tiles .shot { max-width: 100px; margin-bottom: 6px; }
-.tiles .shot img { transition: scale .25s; }
-.tiles a:hover .shot img { scale: 1.09; }
-@media (max-width: 73.74em) { .tiles li a { padding-inline: 0; font-size: .9rem; } }
-.panel :focus-visible { outline-offset: -1px; }
+.panel li a { display: flex; justify-content: space-between; gap: 22px; padding: 7px 12px; border-radius: 8px; font-size: .98rem; line-height: 1.4; }
+.panel li a:hover { background: var(--tint); }
+.panel li span { color: var(--muted); }
+.panel [aria-current] { font-weight: 620; }
+.panel :focus-visible { outline-offset: -2px; }
 
-@media (min-width: 60em) { .panel summary { display: none; } }
+/* On a narrow one all groups, over the whole screen */
 @media (max-width: 59.99em) {
   .held { overflow: hidden; }
-  .panel { position: fixed; inset: calc(var(--bar) - 1px) 0 0; max-height: none; padding: 6px var(--side) 60px; overscroll-behavior: contain; box-shadow: none; }
-  .panel summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 62px; padding: 8px 4px; border-bottom: 1px solid var(--line); font-size: 1.2rem; font-weight: 640; line-height: 1.25; list-style: none; cursor: pointer; }
-  .panel summary::-webkit-details-marker { display: none; }
-  .panel summary span { flex: 1; font-size: .92rem; font-weight: 400; text-align: right; }
-  .panel summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -5px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; rotate: 45deg; }
-  .panel [open] summary::after { margin-top: 5px; rotate: 225deg; }
-  .panel [open] summary span { visibility: hidden; }
-  .panel .here summary { border-bottom: 3px solid var(--accent); }
-  .inside { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 4px 4px 20px; }
-  .inside h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 0; border: 0; }
-  .inside h2 a { flex: 1; padding: 14px 0 9px; }
-  .inside section { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-  .inside .part ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; columns: auto; }
-  .part li a { padding: 8px 12px; border-radius: 8px; background: var(--tint); }
+  .panel { position: fixed; inset: calc(var(--bar) - 1px) 0 0; max-width: none; max-height: none; padding: 6px var(--side) 60px; border: 0; border-radius: 0; overscroll-behavior: contain; box-shadow: none; }
+  .panel section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .panel section > div { min-width: 0; }
+  .panel h2 { display: block; font-size: 1.32rem; }
+  .panel h2 a { display: block; padding: 17px 0 9px; }
+  .panel h2 [aria-current] { text-decoration: underline 3px var(--accent); text-underline-offset: 6px; }
+  .panel h3 { padding: 9px 0 3px; color: var(--muted); font-size: 1rem; }
+  .panel ul { columns: 2; column-gap: 28px; }
+  .panel li { break-inside: avoid; }
+  .panel li a { gap: 10px; min-height: 40px; align-items: center; padding: 6px 0; }
 }
+@media (max-width: 19.9em) { .panel ul { columns: 1; } }
 
 /* ---- search: the button in the bar, and the window ---- */
 
@@ -258,7 +237,7 @@ html:not(.js) :is(.joints, .how) { display: none; }
 .brief code { background: var(--page); }
 .lost .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 20px 40px; align-items: center; }
 .lost .do { margin-top: 24px; }
-html:not(.js) .ask-search { display: none; }
+html:not(.js) :is(.ask-search, .by-script) { display: none; }
 .lost .shot { background: none; }
 .lost .text ul { display: flex; flex-wrap: wrap; gap: 10px 30px; max-width: none; padding: 0; list-style: none; }
 .lost .text li + li { margin: 0; }
@@ -493,15 +472,15 @@ footer svg { flex: none; }
 /* ---- the system's high-contrast colours: backgrounds and most colours are gone there, so lines say what is a button, a track or chosen ---- */
 
 @media (forced-colors: active) {
-  .bar nav button { border-top-color: Canvas; }
-  .bar nav button:not([aria-current], [aria-expanded="true"], :hover) { border-bottom-color: Canvas; }
+  .bar nav a { border-top-color: Canvas; }
+  .bar nav a:not([aria-current], [aria-expanded="true"], :hover) { border-bottom-color: Canvas; }
   .do, .menu, .types button, .views button, .jump a, .tabs a, .code button { border: 1px solid ButtonText; }
   html .tabs [aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   html :is(:is(.types, .views) [aria-pressed="true"], .shell [aria-selected="true"], .results [aria-selected="true"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   html .types [aria-pressed="true"] b, .results [aria-selected="true"] * { color: inherit; }
-  :is(.money, .budget input, .joints input)::-webkit-slider-runnable-track { forced-color-adjust: none; background: ButtonText; }
-  :is(.money, .budget input, .joints input)::-moz-range-track { forced-color-adjust: none; background: ButtonText; }
-  .sure, .usd, .edge { forced-color-adjust: none; }
+  :is(.budget input, .joints input)::-webkit-slider-runnable-track { forced-color-adjust: none; background: ButtonText; }
+  :is(.budget input, .joints input)::-moz-range-track { forced-color-adjust: none; background: ButtonText; }
+  .sure, .usd { forced-color-adjust: none; }
   .sure { border-color: CanvasText; }
   .sure.built { background: CanvasText; }
   .sure.researched { background: linear-gradient(90deg, CanvasText 50%, transparent 0); }

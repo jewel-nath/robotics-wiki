@@ -1,29 +1,44 @@
-<section class="stage" aria-labelledby="ask">
-<div class="ask"><h1 id="ask">What robot can <span class="keep">you get for <span class="keep-too"><b>$$$budget</b>?</span></span></h1>
-<p>$summary</p></div>
-<div class="floor"><div class="room" style="--at:$at">
-<div class="metres" aria-hidden="true"><i style="--m:1.5"><span>1.5 m</span></i><i style="--m:1"><span>1 m</span></i><i style="--m:.5"><span>0.5 m</span></i></div>
-<div class="edge"></div>
-<ul class="row" aria-label="Robots by price, the cheapest first">
-$row
+<section class="hero">
+<div class="ask"><h1>Everything for building a robot, in one place</h1>
+<div><p>Look up open robots, parts, software and courses. Compared side by side, with prices, and a source for every number.</p>
+<button type="button" class="ask-search field" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5" stroke-linecap="round"/></svg><span>Search robots, parts, software, courses</span><kbd aria-hidden="true">/</kbd></button>
+<p class="try">Try $tries</p></div></div>
+<ul class="doors">
+$doors
+</ul></section>
+<section class="band"><h2>What do you want to do?</h2>
+<ul class="entries tasks">
+$tasks
+</ul></section>
+<section class="band"><div class="over-band"><h2>Hardware</h2><p>$parts parts that go into a robot, from $part_makers makers. <a href="hardware.html">See all hardware</a></p></div>
+<ul class="tiles nine">
+$components
 </ul>
-</div></div>
-<input class="money" type="range" min="0" max="10000" value="0" autocomplete="off" aria-label="Your budget in US dollars">
-<p class="within"><span>$within of the $priced robots with a public price cost this or less.</span> <a href="wiki/robots/index.html?max=$max">See them all</a></p>
-<script type="application/json">$data</script>
-</section>
-<section class="kinds"><h2>Or start from the kind of robot</h2>
-<ul>
+<p class="bench"><b>Tools for your bench</b> $bench</p></section>
+<section class="band"><div class="over-band"><h2>Robots</h2><p>$robots that you can study or build: what each costs, how it moves, what to copy. <a href="wiki/robots/index.html">See all robots</a></p></div>
+<ul class="tiles six">
 $kinds
 </ul></section>
-<section class="shelf"><h2>Then learn how, and find the parts, the tools and the steps</h2>
-<ul>
-$sections
-</ul></section>
-<section class="proof"><div><h2>Every number says how sure it is</h2>
-<p>A price, a torque or a weight is worth nothing without its source. So each page names its sources and the day it was checked, and carries one of three marks.</p></div>
-<ul>
-$sure
+<section class="band three">
+<div class="broad"><h2><a href="wiki/software/index.html">Software</a></h2>
+<ul class="entries two">
+$software
+</ul>
+<h3><a href="wiki/robot-learning/index.html">Robot Learning</a></h3>
+<ul class="entries two">
+$learning
+</ul></div>
+<div><h2><a href="wiki/build-with-ai/index.html">Build with AI</a></h2>
+<ul class="entries">
+$jobs
+</ul></div>
+<div><h2><a href="learn.html">Learn</a></h2>
+<ul class="entries">
+$learn
+</ul></div></section>
+<section class="band by-script"><div class="over-band"><h2>Parts by company</h2><p>Pick one to see everything of theirs that is in the wiki. <a href="hardware.html#companies">All $makers companies</a></p></div>
+<ul class="titles">
+$companies
 </ul></section>
 <section class="agent" id="use-it"><div><h2>Your AI agent can read it too</h2>
 <p>Install the wiki as a plugin, then ask as you would ask a colleague.</p>

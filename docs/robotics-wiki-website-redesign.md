@@ -1,10 +1,10 @@
 # Robotics Wiki: website redesign
 
 **State:** the look is approved by the owner on 2026-12-24: the mockup "Line-up". The State column in
-[section 9](#9-steps) says how far it is. Work goes on in the branch `restructure`, one step at a time, and never while a step of the
-[restructure](robotics-wiki-restructure.md) is open.
+[section 9](#9-steps) says how far it is. On 2026-12-29 the front page and the bar were made anew, because readers did not see how much the wiki
+holds; the sections 3 and 4 describe the new ones.
 
-**Goal:** a visitor sees at once which robot their money can get, finds the right page in two clicks, and reads it with ease. The makers
+**Goal:** a visitor sees at once what is in the wiki and how much, finds the right page in two clicks, and reads it with ease. The makers
 get something from it too: their robot is shown well, with a link that leads to them.
 
 **The mockup** is a working page with the wiki's real data: the front page, the list of robots and a robot's page. It is not in this
@@ -64,9 +64,8 @@ Text needs 4.5, and a line or a control needs 3. Every pair above has it. There 
 
 | Where | When | How |
 |---|---|---|
-| Front page: the light runs along the row of robots to $1,000 | once, when the page opens | 1.5 s, then only by hand |
-| A robot in the row gets its colours or loses them | the slider passes it | 0.4 s |
-| The panel under the bar | the pointer or the keyboard is on a section | opens in 0.2 s |
+| Front page: the picture of a group | the pointer is on it | rises a little, 0.3 s |
+| The list under the bar | the pointer is on a group, or arrow down | opens in 0.14 s |
 | From a card to its page | a click | the picture moves to its new place, 0.45 s |
 | The cards of a list | a filter changes | 0.28 s |
 | Bars behind prices | they come into view | grow once |
@@ -85,18 +84,16 @@ Every number on a page comes from the wiki's files when the site is built. None 
 
 ### Front page
 
-1. **The line-up.** "What robot can you get for $1,000?" Robots stand on one floor in the order of their price and at their true size, in
-   front of lines at 0.5, 1 and 1.5 m. The slider is the edge of the floor. What the money can get has its colours, the rest is an outline.
-   Below: "27 of the 68 robots with a public price cost this or less", with a link to the list for that budget.
-   - `tools/site/line-up.yaml` names the 8 to 14 robots. The builder sorts them, leaves out one without a price or a picture, and warns
-     when the row is wider than a screen of 1440 px.
-   - Among today's eleven, nothing stands between $784 and $8,056. TurtleBot 4 or ToddlerBot closes that gap as soon as it has a picture.
-   - Between two robots the price grows by equal ratios, rounded to two digits. The heading must not break its line anew while it changes.
-   - On a phone the row is wider than the screen and moves along with the slider.
-2. **Kinds of robot:** a row for each type, with picture, name, one line and number. A type without a robot stays out.
-3. **The other sections:** picture on a tile, name, one line, what is in it.
-4. **"Every number says how sure it is":** the three marks, each with a real example and a link to the page it stands on.
-5. **"Your AI agent can read it too":** the install lines for Claude Code and Codex with copy buttons, taken from the README by the
+Everything that is inside, in sight. Its words, well-known names and pictures are in `tools/site/front.yaml`.
+
+1. **What this is:** "Everything for building a robot, in one place", one sentence, the search as a large field with words to try, and the five
+   groups of the bar on one floor, each with a picture, how much it holds and one line.
+2. **"What do you want to do?":** six things that people come for, each with the page that answers it.
+3. **Hardware:** each folder of components with picture, number and names that people know, then the folders of lab tools in one line.
+4. **Robots:** each type with picture and number, and the robot models for a simulator.
+5. **Software, Robot Learning, Build with AI, Learn:** their groups, jobs and sections, with names that people know.
+6. **Parts by company:** the 24 makers with the most models. Each leads to everything of theirs on the page Hardware.
+7. **"Your AI agent can read it too":** the install lines for Claude Code and Codex with copy buttons, taken from the README by the
    builder, and three of its questions.
 
 The rest of the README becomes a page of its own, **About and use** (`about.html`), linked from part 5 and from the foot. No text is lost.
@@ -129,12 +126,15 @@ The rest of the README becomes a page of its own, **About and use** (`about.html
 
 | Page | What it shows |
 |---|---|
+| Hardware (`hardware.html`) | made by the builder, without a file. A field that finds any model by a word or a maker (`?q=`, `?maker=`, from `hardware.json`); each folder of components and lab tools as a large picture with small ones beside it, a kind each, with number, prices and kinds; eight questions "Which ...?"; the sets; all makers |
+| Learn (`learn.html`) | made by the builder, without a file. Every stage, guide, concept, playbook, topic of papers and area of applications, by name |
+| Software | over the list its groups with names that people know, and those of Robot Learning |
 | Components | the folders as tiles: picture, name, kinds, number of models. An empty folder stays out |
 | A folder of components | cards like those of the robots: picture, model, price, what it does, maker. Models that share a picture share a card ("Raspberry Pi 5, 3 versions, from ..."). The second view is a table from `models.yaml`: small picture, model, maker, key figures, price with date and shop, how many robots use it. Filters: kind, maker, costs at most |
 | A component's page | head as on a robot's page, with picture, maker, price and "Where to buy" from its rows; under the picture its [true size](#components-lab-tools-and-programs). In the table of its models each row has its small picture. Then the robots that use it, as cards |
 | Lab Tools | the ready sets first ("A first soldering bench"), each with the pictures of its tools, then the folders as tiles |
 | A set | its tools, each with its picture, at three levels: budget, good, pro. A level changes every pick and the total. Without a script: the budget level |
-| Build with AI | each job as a wide tile with a picture of a real result and its short answer, then the toolbox: a table with small pictures and filters for job, price and proof |
+| Build with AI | each job as a wide tile with a picture of a real result and its short answer, then the ways into the toolbox, the skills and the connections. The toolbox: a table with small pictures and filters for job, price and proof |
 | Guides, Software, Robot Learning, Skills, Applications | name and one line in two columns, grouped as in their README, with a small picture where there is one. From 20 entries on, a field that filters by a word |
 | A program's page | with a picture in `pictures/programs/`: head as on a component's page. Without one: a page of text |
 | Any page of text | head with path, title, summary, how sure and checked; the text as on a robot's page |
@@ -142,14 +142,14 @@ The rest of the README becomes a page of its own, **About and use** (`about.html
 
 ## 4. The bar and the search
 
-**Bar** (five groups since 2026-12-25): the name, the groups Robots, Hardware, Build with AI, Software and Learn, the search. Each group is a
-button. Point at it, click or tap it, or press Enter or arrow down, and one panel shows its sections with what is inside each: kinds of robot
-and folders of components with picture and number, or the names of jobs, stages and pages, all from the wiki's own lists. Tab goes on into the
-panel and out of it to the next group, the arrows left and right change the group, and Escape or a second click closes it. An orange line marks the
-group you are in, and in the panel the section. A section without a page stays out. `GROUPS` in `tools/build_site.py` says what is in which group.
+**Bar:** the name, the groups Robots, Hardware, Build with AI, Software and Learn, the search. **Each group is a link to its page:** the section of the
+same name, or `hardware.html` and `learn.html`. The pointer, or arrow down, opens a list under it with the names inside and their numbers, all from the
+wiki's own lists. In the list the arrows move, Tab goes on to the next group, and Escape closes it. A finger needs no list: its tap opens the page, which
+shows the same and more. An orange line marks the group you are in, and the path over a title begins with it. `GROUPS` in `tools/build_site.py` says
+what is in which group.
 
-**Narrower than 960 px:** a button "Menu" opens the same content over the whole screen, each group to open and close. Without a script each
-group in the bar opens to plain links, and the foot of every page lists all sections.
+**Narrower than 960 px:** a button "Menu" shows all groups with their lists over the whole screen. Without a script the groups are links all the same,
+and the foot of every page lists all sections.
 
 **Search:** a window, opened by the button, by `/` or by Ctrl+K. A result shows a small picture, the name, one line, and the price or the
 number. Arrow keys and Enter work. The ranking is the one of today's `site.js`. `search.json` learns the picture and is loaded when the window
@@ -303,11 +303,11 @@ is new, for the small copies.
 
 ```
 tools/site/
-├─ page.html, home.html, robots.html, robot.html, list.html, 404.html
+├─ page.html, home.html, hardware.html, learn.html, robots.html, 404.html and more
 ├─ style.css      colours, type and every part
-├─ site.js        bar, search, copy, sort, filters, compare, the line-up
+├─ site.js        bar, search, copy, sort, filters, compare
 ├─ arm.js         the 3D stage, loaded only where there is a model
-├─ line-up.yaml   the robots on the front page
+├─ front.yaml     the words, names and pictures of the front page and of Hardware
 ├─ fonts/         mona-sans.woff2 and its licence
 └─ three/         three.js as one file, its licence, and the command that made it
 ```
@@ -416,6 +416,12 @@ PC.
 | 2026-12-25 | Lab Tools is built with the code of the components: the same tiles, cards, table and pages. A card says the level above the name and "Take it when" below; the list has a filter for the level in place of "most used" |
 | 2026-12-25 | A set shows one level at a time, chosen with three round buttons that need no script. Its tile has the pictures of its tools side by side, one for each tool. In the panel and the search it stands before the folders, with its lowest sum |
 | 2026-12-25 | Products on a dark wall are cut out with a segmentation model (rembg, model isnet-general-use) before `prepare.py`: that leaves no ragged shadow |
+| 2026-12-29 | **The front page has no slider any more,** by the owner's decision. Many visitors did not understand "What robot can you get for $1,000?", took the wiki for a list of robots, and said that there is much in it but that one cannot find it. The slider over the list of robots stays |
+| 2026-12-29 | **A group in the bar is a link again,** with a page that shows what is inside. This takes back the decision of step E2, under which a click only opened a panel |
+| 2026-12-29 | Where a section has the name of its group (Robots, Build with AI, Software), the group leads there and no second page of that name exists. Applications moved from Robots to Learn |
+| 2026-12-29 | The three examples of "Every number says how sure it is" left the front page. What the marks mean stands on About and use |
+| 2026-12-29 | In the search a component counts a little more than another page that fits as well: who types "jetson" gets the computer before the programs for it |
+| 2026-12-29 | BlueBoat stands for the water robots, because the photo of the BlueROV2 has the sea behind it |
 
 ## 10. Checks
 

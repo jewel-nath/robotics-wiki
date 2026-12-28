@@ -1,0 +1,31 @@
+<header class="top hardware">
+<h1>Hardware</h1>
+<p class="lead">$parts parts that go into a robot and $tools tools for your bench, each with its figures, its price and where to buy it.</p>
+<form class="find-part by-script" role="search" data-file="hardware.json?$data"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5" stroke-linecap="round"/></svg><input type="search" name="q" aria-label="Find a part or a maker" placeholder="Find a part or a maker, for example Jetson" autocomplete="off" spellcheck="false"></form>
+<nav class="ways-on" aria-label="On this page">$jump</nav>
+</header>
+<section class="band results-of" hidden><div class="over-band"><h2 role="status"></h2><p><a href="hardware.html">Show all hardware</a></p></div>
+<ul class="tiles found-parts"></ul></section>
+<div class="everything">
+<section class="band"><h2 id="in-the-robot">What goes into the robot</h2>
+<ul class="sheets">
+$components
+</ul></section>
+<section class="band"><h2>Not sure which one?</h2>
+<ul class="entries four">
+$choose
+</ul></section>
+<section class="band"><h2 id="on-the-bench">What stays on your bench</h2>
+<ul class="sheets small">
+$bench
+</ul></section>
+<section class="band"><h2>Everything for one job</h2>
+<ul class="entries tasks">
+$sets
+</ul></section>
+<section class="band by-script"><h2 id="companies">By company</h2>
+<ul class="titles">
+$companies
+</ul></section>
+</div>
+<script src="hardware.js?$script" defer></script>

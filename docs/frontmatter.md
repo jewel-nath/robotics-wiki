@@ -216,8 +216,8 @@ Traps, Sources.
 ## Pictures
 
 A page does not name its picture: the picture has the page's name. The files are in `pictures/`: `robots/<page>.webp`,
-`components/<id of the row>.webp`, `lab-tools/<id of the row>.webp`, `programs/<page, or id in the source registry>.webp`, `courses/<id of the row>.webp`, `papers/<id of the row>.webp`, and `line-up/<page>.webp` for the row of robots on the
-front page, with its measures in `line-up/measures.json`.
+`components/<id of the row>.webp`, `lab-tools/<id of the row>.webp`, `programs/<page, or id in the source registry>.webp`, `courses/<id of the row>.webp`, `papers/<id of the row>.webp`, and `line-up/<page>.webp` for the robots that stand
+without a tile, on the front page and on the picture for links, with their measures in `line-up/measures.json`.
 
 - **Each picture has an entry in [pictures/credits.yaml](../pictures/credits.yaml)** under the same name. The top of that file explains the
   fields. `shows` names the version, where a page is about several. The line under the picture and the lines in `NOTICE` are made from it.

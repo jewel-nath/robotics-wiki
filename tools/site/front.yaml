@@ -1,0 +1,74 @@
+# The words of the front page and of the pages of the bar's groups that no other file holds. Every number there is counted by build_site.py.
+
+# The five things on the first screen, in the order of the bar. `pictures` has one name of pictures/, or two: the one behind, then the one in front.
+doors:
+  Robots: {say: "Open designs to copy, with cost and parts", pictures: [line-up/unitree-go2, line-up/so-101]}
+  Hardware: {say: "Boards, motors, sensors, with today’s price", pictures: [components/slamtec-rplidar-a1m8, components/raspberry-pi-5-8gb]}
+  Build with AI: {say: "Let an agent design boards, parts and code", pictures: [sections/pcb-design]}
+  Software: {say: "ROS 2, simulators, vision, robot learning", pictures: [sections/simulation]}
+  Learn: {say: "From the first program to a robot that learns", pictures: [robots/fastbot]}
+
+# Words to try in the search.
+tries: [Jetson, lidar, robot arm, ESP32, PID]
+
+# What people come for, and the page that answers it.
+tasks:
+  - {want: I want to build my first robot, about: One list of parts that fit together, page: wiki/guides/parts-for-a-small-driving-robot.md}
+  - {want: I need to choose a computer, about: "Jetson, Raspberry Pi or a mini PC", page: wiki/guides/choose-a-robot-computer.md}
+  - {want: I want a robot arm for little money, about: "The low-cost arms, compared", page: wiki/guides/choose-a-low-cost-arm.md}
+  - {want: I want to learn robotics from zero, about: "What to learn first, and from which course", page: wiki/education/README.md}
+  - {want: My robot does not work, about: "Causes, in the order to check them", page: wiki/guides/find-a-fault.md}
+  - {want: I want AI to help me design a board, about: "The ways compared, with the steps", page: wiki/build-with-ai/pcb-design/README.md}
+
+# "Not sure which one?" on the page Hardware.
+choose:
+  - {ask: "Which computer?", page: wiki/guides/choose-a-robot-computer.md}
+  - {ask: "Which microcontroller?", page: wiki/guides/choose-an-mcu-and-firmware-stack.md}
+  - {ask: "Which motor for a joint?", page: wiki/guides/choose-a-joint-motor.md}
+  - {ask: "Which motors for the wheels?", page: wiki/guides/choose-a-base-and-its-motors.md}
+  - {ask: "Which lidar or depth camera?", page: wiki/guides/choose-a-lidar-and-a-depth-camera.md}
+  - {ask: "Which battery, fuse and stop button?", page: wiki/guides/size-the-power-and-the-emergency-stop.md}
+  - {ask: "Which gripper?", page: wiki/guides/choose-a-gripper-for-a-desk-arm.md}
+  - {ask: "Buy a board or make one?", page: wiki/guides/make-or-buy-a-controller-board.md}
+
+# Names that people know, so that they see what a folder holds. The builder stops when one of them stands on no page and in no row of its folder.
+known:
+  wiki/components/microcontrollers: [ESP32, Pico, Teensy]
+  wiki/components/computers: [Jetson, Raspberry Pi, NUC]
+  wiki/components/motors: [Feetech, Dynamixel, Damiao]
+  wiki/components/motor-drivers: [ODrive, VESC, moteus]
+  wiki/components/sensors: [RPLIDAR, RealSense, OAK-D]
+  wiki/components/power: [LiFePO4, BMS, XT60]
+  wiki/components/communication: [CAN, RS485, LoRa]
+  wiki/components/displays-audio: [LCD, NeoPixel, ReSpeaker]
+  wiki/components/mechanical: [Wheels, Bearings, Belts]
+  wiki/software/ros2: [ROS 2, Foxglove, Zenoh]
+  wiki/software/simulation: [MuJoCo, Gazebo, Isaac Sim]
+  wiki/software/perception: [OpenCV, RTAB-Map, SLAM Toolbox]
+  wiki/software/navigation: [Nav2, Autoware, Open-RMF]
+  wiki/software/manipulation: [MoveIt 2, Drake, cuRobo]
+  wiki/software/firmware: [ESP-IDF, micro-ROS, PX4]
+  wiki/software/design: [FreeCAD, KiCad, Fusion]
+  wiki/robot-learning/policies: [ACT, Diffusion Policy]
+  wiki/robot-learning/models: [OpenVLA, GR00T, SmolVLA]
+  wiki/robot-learning/datasets: [DROID, Open X-Embodiment]
+  wiki/robot-learning/frameworks: [LeRobot, Isaac Lab, ManiSkill]
+  wiki/robot-learning/benchmarks: [LIBERO, RoboCasa]
+
+# One line for a section or a job, where the sentence of the README is too long.
+about:
+  wiki/education: What to learn first, and from which course
+  wiki/guides: Which one to take, and why
+  wiki/concepts: How things work, with calculators
+  playbooks: From an idea to a robot, stage by stage
+  wiki/papers: Ideas from research, one sentence each
+  wiki/applications: What people need robots for, and what is missing
+  wiki/build-with-ai/pcb-design: Circuit boards
+  wiki/build-with-ai/3d-cad: Parts to print or to cut
+  wiki/build-with-ai/2d-drawing: Drawings for a workshop
+  wiki/build-with-ai/simulation: Try the robot before it is built
+  wiki/build-with-ai/firmware: The program on the small board
+  wiki/build-with-ai/robot-software: ROS 2 on the robot’s computer
+  wiki/build-with-ai/ai-toolbox: MCP servers, skill sets and apps, compared
+  skills: Jobs that an agent follows step by step
+  mcp: Let an agent work in FreeCAD and KiCad

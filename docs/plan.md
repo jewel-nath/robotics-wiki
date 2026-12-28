@@ -18,11 +18,11 @@ does that work once, carefully, and pairs it with skills that let an AI agent he
 
 | Group in the website's bar | Holds |
 |---|---|
-| Robots | [Robots](../wiki/robots/README.md), [Applications](../wiki/applications/README.md) |
+| Robots | [Robots](../wiki/robots/README.md) |
 | Hardware | [Components](../wiki/components/README.md), [Lab Tools](../wiki/lab-tools/README.md) |
 | Build with AI | [the jobs and the AI toolbox](../wiki/build-with-ai/README.md), [Skills](../skills/README.md), [Connections](../mcp/README.md) |
 | Software | [Software](../wiki/software/README.md), [Robot Learning](../wiki/robot-learning/README.md) |
-| Learn | [Education](../wiki/education/README.md), [Concepts](../wiki/concepts/README.md), [Papers](../wiki/papers/README.md), [Guides](../wiki/guides/README.md), [Playbooks](../playbooks/README.md) |
+| Learn | [Education](../wiki/education/README.md), [Concepts](../wiki/concepts/README.md), [Papers](../wiki/papers/README.md), [Guides](../wiki/guides/README.md), [Playbooks](../playbooks/README.md), [Applications](../wiki/applications/README.md) |
 
 Behind them: [sources](../sources/README.md), which records everything taken from outside, [tools](../tools/README.md), the scripts and tests, and
 [templates](../templates/README.md), which say where a new thing goes. A robot itself has [a repository of its own](../projects/README.md).

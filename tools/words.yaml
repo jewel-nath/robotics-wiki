@@ -170,7 +170,7 @@ pick_levels:  # `level` of a lab tool: each tool has at most one pick of each, a
 
 spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in every folder. The most telling first: the lists show the first five
   # and `sides: true` marks a value of two or three numbers, such as "45.2 x 24.7 x 35"
-  range_m: {name: Range, unit: m, about: "how far it measures well; for a lidar on a bright thing"}
+  range_m: {name: Range, unit: m, about: "how far it measures well; for a lidar on a bright thing, for a microphone how far away a voice may be"}
   range_dark_m: {name: Range on dark, unit: m, about: "the same on a black thing, about 10 % reflectivity"}
   min_range_m: {name: Nearest, unit: m, about: "nothing nearer is seen"}
   fov_deg: {name: View, unit: °, sides: true, about: "width x height; for a depth camera that of the depth"}

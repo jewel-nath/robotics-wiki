@@ -24,7 +24,7 @@ What you see, what it is likely to be, and how to find out. For your own robot a
 5. **Ask what was changed last.** It is the likeliest cause of all.
 
 <!-- index:start -->
-**73 faults** in 10 groups.
+**74 faults** in 10 groups.
 
 | Group | What you see |
 |---|---|
@@ -32,7 +32,7 @@ What you see, what it is likely to be, and how to find out. For your own robot a
 | [Computer and cables](#computer-and-cables) | The computer does not find the board; "Permission denied" when a program opens the port or camera; After a restart the left arm is the right one, or a device has another name; The board starts anew each time my program connects; Rubbish or lost messages on the serial line; The CAN bus is silent, or goes to "bus off"; A motor or sensor on RS485 does not answer |
 | [Motors and wheels](#motors-and-wheels) | The motor hums or twitches but does not turn; A motor or servo gets hot; One wheel turns the wrong way, or the robot spins instead of driving straight; A wheel goes to full speed by itself; The robot keeps moving after the program or connection stops; Motors or servos jump when I switch on; The motors of a drone start when I plug in a charger or a second board; The drone flips over at take-off or shakes in the air; The wheel swings around its speed or buzzes; The robot drives a curve when it should go straight; The robot tips over when it brakes, turns or reaches out |
 | [Arms, hands and servos](#arms-hands-and-servos) | No servo answers, or some are missing; One servo blinks red, or the program says "Input voltage error"; The arm shakes or trembles; The arm sinks, or does not reach the height it should; The arm falls when the power goes off; All joint angles are wrong after a restart; The hand always lands a few centimetres beside the thing; The gripper reports an error each time it closes on something; MoveIt finds no plan, or every plan fails; MoveIt plans, but the arm does not move |
-| [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; The robot thinks that it turns while it stands still; A drone sinks, climbs or misjudges its height as soon as the motors run; A drone wanders although it should hold its place |
+| [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; The robot thinks that it turns while it stands still; A drone sinks, climbs or misjudges its height as soon as the motors run; A drone wanders although it should hold its place; The talking robot answers its own voice, or stops in the middle of a sentence |
 | [ROS 2](#ros-2) | The topic is there, but nothing arrives; My laptop does not see the robot's topics; RViz says "No transform" or shows the robot in pieces; The robot jumps between two places in RViz; A node freezes after it calls a service; I changed the code or a setting, and nothing changes; The controller manager waits for ever, or a controller does not start; The base ignores /cmd_vel; It works in my terminal but not as a service at start-up |
 | [Maps and driving](#maps-and-driving) | The robot drifts away from its place on the map; The map has double or bent walls; Nav2 does not start, or stops after a minute; The robot sees obstacles that are not there; The robot brushes corners or drives into things; The robot swings left and right on its way, or creeps at the goal |
 | [Learned policies](#learned-policies) | The trained policy moves strangely or does nonsense; The training looks good, but the robot fails; The arm stops for a moment again and again while the policy runs; It works in simulation but not on the robot; Training or the model stops with "out of memory" |
@@ -426,6 +426,15 @@ More: [Motion sensors](../components/sensors/imu.md), [Barometers for height](..
 3. **The scale of the sensor was never measured.** Check: Carry it 2 m along a tape measure and compare. Do: Put the factor into the settings.
 
 More: [Optical flow sensors](../components/sensors/optical-flow.md), [Choose an indoor positioning system](choose-an-indoor-positioning-system.md).
+
+### The talking robot answers its own voice, or stops in the middle of a sentence
+
+1. **The loudspeaker hangs on the computer, so the microphone array has no copy of the sound.** Check: Which sound card plays the voice? It must be the array. Do: Play through the array and put the loudspeaker on its plug or jack.
+2. **The canceller has not found its echo, for example with a 48 kHz firmware and its old delay.** Check: Play ten seconds of noise, then `python xvf_host.py AEC_AECCONVERGED`: it must say 1. Do: Take the 16 kHz firmware, or set AUDIO_MGR_SYS_DELAY to -32 and save.
+3. **The loudspeaker is too loud, rattles, or shakes the microphones through the body.** Check: Halve the volume. Better? Do: A loudspeaker in a closed box, on rubber, far from the microphones.
+4. **There is no canceller at all, as with a plain USB microphone or an old HAT.** Check: Look in the data of the microphone for echo cancellation. Do: Switch the microphone off while the robot speaks, or take an array that has one.
+
+More: [Choose ears for a robot](choose-ears-for-a-robot.md), [Microphones, loudspeakers and amplifiers](../components/displays-audio/microphone-speaker.md).
 
 ## ROS 2
 

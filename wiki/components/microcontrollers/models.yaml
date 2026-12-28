@@ -306,6 +306,19 @@
   checked: 2026-12-24
   page: waveshare-esp32-s3-touch-lcd-1-54
 
+- id: waveshare-esp32-s3-audio-board-en
+  maker: waveshare
+  model: ESP32-S3-AUDIO-Board-EN (32185)
+  kind: board
+  does: An ESP32-S3 with two microphones and a loudspeaker in one small round case, and a wire back from the loudspeaker, so that software can take the own voice out
+  specs: {cores: 2, clock_mhz: 240, flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: 5}
+  interfaces: [usb, i2c, spi, wifi, bluetooth]
+  price: {usd: 15.99, as_of: 2026-12-29, url: "https://www.waveshare.com/esp32-s3-audio-board.htm?sku=32185", at: maker}
+  docs: "https://docs.waveshare.com/ESP32-S3-AUDIO-Board"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Without battery; $17.99 with one. Case and loudspeaker are in the maker's text and pictures, but its part list names only the board. Sound chips ES7210 and ES8311, plugs for a screen, a camera and one lithium cell. The pins of its header belong to the screen, so motors need a board of their own"
+
 - id: waveshare-esp32-c5-touch-lcd-1-54
   maker: waveshare
   model: ESP32-C5-Touch-LCD-1.54

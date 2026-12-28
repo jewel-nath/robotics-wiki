@@ -458,6 +458,17 @@
     - {cause: "The scale of the sensor was never measured", check: "Carry it 2 m along a tape measure and compare", fix: "Put the factor into the settings"}
   pages: [wiki/components/sensors/optical-flow, wiki/guides/choose-an-indoor-positioning-system]
 
+- id: robot-hears-itself
+  group: sensors
+  symptom: The talking robot answers its own voice, or stops in the middle of a sentence
+  also: [hears itself, interrupts itself, echo, self trigger, wake word triggers itself, barge-in, microphone, feedback loop]
+  causes:
+    - {cause: "The loudspeaker hangs on the computer, so the microphone array has no copy of the sound", check: "Which sound card plays the voice? It must be the array", fix: "Play through the array and put the loudspeaker on its plug or jack"}
+    - {cause: "The canceller has not found its echo, for example with a 48 kHz firmware and its old delay", check: "Play ten seconds of noise, then `python xvf_host.py AEC_AECCONVERGED`: it must say 1", fix: "Take the 16 kHz firmware, or set AUDIO_MGR_SYS_DELAY to -32 and save"}
+    - {cause: "The loudspeaker is too loud, rattles, or shakes the microphones through the body", check: "Halve the volume. Better?", fix: "A loudspeaker in a closed box, on rubber, far from the microphones"}
+    - {cause: "There is no canceller at all, as with a plain USB microphone or an old HAT", check: "Look in the data of the microphone for echo cancellation", fix: "Switch the microphone off while the robot speaks, or take an array that has one"}
+  pages: [wiki/guides/choose-ears-for-a-robot, wiki/components/displays-audio/microphone-speaker]
+
 # ---- ROS 2 ----
 
 - id: topic-is-empty

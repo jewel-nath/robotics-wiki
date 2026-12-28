@@ -177,6 +177,19 @@
   page: microphone-speaker
   note: Two loudspeakers of 2 W. The amplifier is inside
 
+- id: seeed-studio-speaker-4r-5w
+  maker: seeed-studio
+  model: Mono Enclosed Speaker, 4 Ω, 5 W (114993346)
+  kind: speaker
+  does: A loudspeaker in its box for the plug of a ReSpeaker
+  specs: {power_w: 5, size_mm: "50 x 45 x 22"}
+  interfaces: []
+  price: {usd: 2, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Mono-Enclosed-Speaker-4R-5W-p-5931.html", at: maker}
+  docs: "https://www.seeedstudio.com/Mono-Enclosed-Speaker-4R-5W-p-5931.html"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Up to 10 % distortion. The maker names it for the ReSpeaker Lite; the newer arrays ask for the same 4 Ω and 5 W, so compare the plug first"
+
 # ---- sound in ----
 
 - id: adafruit-sph0645-3421
@@ -207,29 +220,185 @@
 
 - id: seeed-studio-respeaker-2-mics-hat
   maker: seeed-studio
-  model: ReSpeaker 2-Mics Pi HAT
+  model: ReSpeaker 2-Mics Pi HAT V2.0
   kind: microphone
-  does: Two microphones, three lights and a button on a Raspberry Pi
-  specs: {channels: 2}
-  interfaces: [i2s, i2c]
-  price: {usd: 11.61, as_of: 2026-12-25, url: "https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html", at: maker}
-  docs: "https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html"
-  checked: 2026-12-25
+  does: Two microphones, a loudspeaker plug, three lights and a button on a Raspberry Pi
+  specs: {range_m: 3, channels: 2, size_mm: "65 x 30 x 15"}
+  interfaces: [i2s, i2c, spi]
+  price: {usd: 11.61, as_of: 2026-12-29, url: "https://www.seeedstudio.com/ReSpeaker-2-Mics-Pi-HAT.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_2_mics_pi_hat_raspberry_v2/"
+  checked: 2026-12-29
   page: microphone-speaker
-  note: Reduced from $12.90. The new version has the chip TLV320AIC3104 and works on a Pi 5; older ones have the WM8960. The Pi's own processor must remove the noise
+  note: "Reduced from $12.90. 3 m is the maker's claim. The board removes neither echo nor noise: the Pi's own processor must. V2.0 has the chip TLV320AIC3104 and needs only an overlay; older ones have the WM8960. On a Pi 5, kernel 6.18.50 broke it for one user"
+
+- id: seeed-studio-respeaker-lite
+  maker: seeed-studio
+  model: ReSpeaker Lite
+  kind: microphone
+  does: Two microphones on USB that take out echo and noise, for a talk from near by
+  specs: {range_m: 3, voltage_v: 5, channels: 2, size_mm: "86 x 35"}
+  interfaces: [usb-c, i2s]
+  price: {usd: 22.41, as_of: 2026-12-29, url: "https://www.seeedstudio.com/ReSpeaker-Lite-p-5928.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/reSpeaker_usb_v3/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Reduced from $24.90. Chip XU316, 16 kHz. 3 m is the maker's claim. Tells no direction. Comes with the USB firmware. Loudspeaker of 5 W and 4 Ω on its own plug"
+
+- id: seeed-studio-respeaker-lite-xiao
+  maker: seeed-studio
+  model: ReSpeaker Lite with XIAO ESP32S3
+  kind: microphone
+  does: The same with an ESP32-S3 soldered on, for a small talking robot without a computer
+  specs: {range_m: 3, voltage_v: 5, channels: 2, size_mm: "86 x 35"}
+  interfaces: [usb-c, i2s, wifi, bluetooth]
+  price: {usd: 29.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/ReSpeaker-Lite-Voice-Assistant-Kit-p-5929.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_respeaker/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Comes with the I2S firmware, so a computer sees no sound card. Needs a steady 5 V, not a bare lithium cell. The box with loudspeaker and case is another product"
 
 - id: seeed-studio-respeaker-xvf3800
   maker: seeed-studio
   model: ReSpeaker XVF3800
   kind: microphone
   does: Four microphones that hear across a room, say from where, and leave out the robot's own voice
-  specs: {voltage_v: 5, channels: 4, size_mm: "108 x 108 x 18"}
+  specs: {range_m: 5, voltage_v: 5, channels: 4, size_mm: "Ø100 x 9"}
   interfaces: [usb-c, i2s, i2c]
-  price: {usd: 54.9, as_of: 2026-12-25, url: "https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html", at: maker}
+  price: {usd: 54.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/ReSpeaker-XVF3800-USB-Mic-Array-p-6488.html", at: maker}
   docs: "https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/"
-  checked: 2026-12-25
+  checked: 2026-12-29
   page: microphone-speaker
-  note: Up to 5 m, says the maker. USB or I2S, chosen by its firmware. Play the robot's voice through its own loudspeaker plug, or it cannot remove it
+  note: "5 m is the maker's claim. Microphones 66 mm apart. Comes with the USB firmware. With case (Ø108 x 18 mm by its CAD file) it cost $53.91 on the same day. The size is from the maker's drawing and picture; the shop's text mixes up the two"
+
+- id: seeed-studio-respeaker-xvf3800-xiao
+  maker: seeed-studio
+  model: ReSpeaker XVF3800 with XIAO ESP32S3
+  kind: microphone
+  does: The same with an ESP32-S3 soldered on
+  specs: {range_m: 5, voltage_v: 5, channels: 4, size_mm: "Ø100 x 9"}
+  interfaces: [usb-c, i2s, i2c, wifi, bluetooth]
+  price: {usd: 60.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/ReSpeaker-XVF3800-4-Mic-Array-With-XIAO-ESP32S3-p-6489.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_xvf3800_xiao_getting_started/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Comes with the I2S firmware, so a computer sees no sound card until the USB one is flashed. $64.90 with case. One user who soldered the ESP32 on himself had power drop-outs, and none with two finished boards"
+
+- id: seeed-studio-respeaker-xvf3800-44mm
+  maker: seeed-studio
+  model: ReSpeaker XVF3800 44mm
+  kind: microphone
+  does: The smaller sister with 24 lights, for a head of 8 cm
+  specs: {range_m: 5, voltage_v: 5, channels: 4, mass_g: 22.3, size_mm: "72 x 71.5 x 11"}
+  interfaces: [usb-c, i2s, i2c]
+  price: {usd: 57.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-p-7086.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_44mm_introduction/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Came out on 2026-12-28 with firmware 1.0.0, and only a 48 kHz image for USB. 5 m is the maker's claim. $62.90 with case; only the cased ones take the maker's base with loudspeaker and battery"
+
+- id: seeed-studio-respeaker-xvf3800-44mm-xiao
+  maker: seeed-studio
+  model: ReSpeaker XVF3800 44mm with XIAO ESP32S3 Plus
+  kind: microphone
+  does: The smaller sister with an ESP32-S3 soldered on
+  specs: {range_m: 5, voltage_v: 5, channels: 4, size_mm: "77.5 x 71.5 x 11"}
+  interfaces: [usb-c, i2s, i2c, wifi, bluetooth]
+  price: {usd: 63.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-XIAO-ESP32S3-Plus-p-7088.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_44mm_xiao_getting_started/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Comes with the I2S firmware. $67.90 with case"
+
+- id: seeed-studio-respeaker-flex-circular
+  maker: seeed-studio
+  model: ReSpeaker Flex XVF3800 Circular-4
+  kind: microphone
+  does: Four microphones on a ring that sits in the head, and their board on a cable deep in the body
+  specs: {range_m: 5, voltage_v: 5, channels: 4}
+  interfaces: [usb-c, usb, i2s, i2c]
+  price: {usd: 54.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Circular-4-p-6737.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_flex_introduction/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Core board 70.5 x 52.2 mm and a ring of Ø72.5 mm, by the maker's drawings, with a flat cable of 20 cm. Hears all round, microphones 44 mm apart. Comes with the USB firmware. Runs on 5 V, or on 12 V at a plug of its own; no other voltage is named. Drives 10 W into 4 Ω. 5 m is the maker's claim"
+
+- id: seeed-studio-respeaker-flex-circular-xiao
+  maker: seeed-studio
+  model: ReSpeaker Flex XVF3800 Circular-4 with XIAO ESP32S3
+  kind: microphone
+  does: The same with an ESP32-S3 on the core board
+  specs: {range_m: 5, voltage_v: 5, channels: 4}
+  interfaces: [usb-c, usb, i2s, i2c, wifi, bluetooth]
+  price: {usd: 60.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Circular-4-with-XIAO-ESP32S3-p-6739.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_flex_xiao_introduction/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Comes with the I2S firmware, so a computer sees no sound card until the USB one is flashed. Otherwise as without the ESP32"
+
+- id: seeed-studio-respeaker-flex-linear
+  maker: seeed-studio
+  model: ReSpeaker Flex XVF3800 Linear-4
+  kind: microphone
+  does: Four microphones on a bar for the forehead or the edge of a screen, which hear to the front
+  specs: {range_m: 5, voltage_v: 5, channels: 4}
+  interfaces: [usb-c, usb, i2s, i2c]
+  price: {usd: 54.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Linear-4-p-6738.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_flex_introduction/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Core board 70.5 x 52.2 mm and a bar of 110 x 11 mm, by the maker's drawings, with a flat cable of 20 cm. Hears a half circle, microphones 33 mm apart. Comes with the USB firmware. Runs on 5 V, or on 12 V at a plug of its own; no other voltage is named. Drives 10 W into 4 Ω. 5 m is the maker's claim"
+
+- id: seeed-studio-respeaker-flex-linear-xiao
+  maker: seeed-studio
+  model: ReSpeaker Flex XVF3800 Linear-4 with XIAO ESP32S3
+  kind: microphone
+  does: The same with an ESP32-S3 on the core board
+  specs: {range_m: 5, voltage_v: 5, channels: 4}
+  interfaces: [usb-c, usb, i2s, i2c, wifi, bluetooth]
+  price: {usd: 54.81, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reSpeaker-Flex-XVF3800-Linear-4-with-XIAO-ESP32S3-p-6736.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_flex_xiao_introduction/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Reduced from $60.90. Comes with the I2S firmware, so a computer sees no sound card until the USB one is flashed. Otherwise as without the ESP32"
+
+- id: seeed-studio-respeaker-xvf3000
+  maker: seeed-studio
+  model: ReSpeaker USB Mic Array, XVF3000, with case
+  kind: microphone
+  does: The older array with four microphones, which has a finished ROS 2 driver
+  specs: {range_m: 5, voltage_v: 5, channels: 4, power_w: 0.9, mass_g: 43.6}
+  interfaces: [usb]
+  price: {usd: 69, as_of: 2026-12-29, url: "https://www.seeedstudio.com/ReSpeaker-USB-Mic-Array-p-4247.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/respeaker_mic_array_v3.0/"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Dearer than the newer XVF3800, and the maker itself points to that one; only the German warehouse had it for $48.30. 77 mm across. USB only, by a micro-USB plug, 16 kHz. v2.0, v3.0 and v3.2 differ in the sound chip and in a filter. A bare board cost $64"
+
+- id: hiwonder-6-microphone-array
+  maker: hiwonder
+  model: 6-Microphone Far-Field Array Module
+  kind: microphone
+  does: Six microphones on a ring with a board that waits for a wake word and then says from where it came
+  specs: {range_m: 6, voltage_v: 5, power_w: 0.25, channels: 6}
+  interfaces: [usb]
+  price: {usd: 89.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/6-microphone", at: maker}
+  docs: "https://www.hiwonder.com/products/6-microphone"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "6 m and 1° are the maker's claims. The angle belongs to its wake word and comes over a serial line. No loudspeaker plug on it: with a USB sound card and a loudspeaker it costs $105.99. For the maker's own robots, with ROS source code"
+
+- id: jabra-speak2-40
+  maker: jabra
+  model: Speak2 40 UC (2740-209)
+  kind: microphone
+  does: A speakerphone for meetings, with four microphones, a loudspeaker and an echo canceller in one closed box on USB
+  specs: {range_m: 2.3, channels: 4, mass_g: 245, size_mm: "Ø120 x 33"}
+  interfaces: [usb, usb-c]
+  price: {usd: 177, as_of: 2026-12-29, url: "https://www.cdw.com/product/jabra-speak2-40-uc-speakerphone-usb-a-usb-c/7382101", at: distributor}
+  docs: "https://www.jabra.com/en-apac/business/speakerphones/jabra-speak-series/jabra-speak2-40/buy"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "2.3 m is the maker's own figure for the microphones. CDW had reduced it from $254 and had none in stock: on back order. IP64. Tells no direction. Jabra's own shop showed it as sold out, without a price. Its programs are for Windows and Mac; Linux is not named"
 
 # ---- to press and to steer ----
 

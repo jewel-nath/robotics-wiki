@@ -54,7 +54,7 @@ idf.py add-dependency "espressif/esp-sr^3.0.0"
 - **The licence allows only Espressif's chips** [5]. Moving to another maker's chip means another library.
 - **The names are not yours.** "Alexa" and others belong to their owners: for a product you need their leave [1]. Espressif makes a wake word of your own for one payment, in eight languages, and Bangla is none of them; it names the price by e-mail [6].
 - **Old examples warn, and will break.** Version 3.0 of 15 December 2026 replaces `AFE_TYPE_SR` and `AFE_TYPE_VC` by `AFE_TYPE_FD` for near and `AFE_TYPE_FAR_FIELD` for far; 3.1 takes the old ones out. The front end no longer runs on the plain ESP32 [1].
-- **It hears itself.** The echo goes only when the front end also gets the sound that the speaker plays, as one more channel. Plan that wire on your board [7].
+- **It hears itself.** The echo goes only when the front end also gets the sound that the speaker plays, as one more channel. Plan that wire on your board [7], or take [one that has it](../../guides/choose-ears-for-a-robot.md#its-own-voice).
 - **After the wake word it listens for a short time only,** then you must say the word again [4].
 
 ## Alternatives

@@ -415,6 +415,13 @@ intel:
   country:
   last_checked: 2026-12-24
 
+jabra:
+  name: Jabra
+  website: "https://www.jabra.com/"
+  shop: "https://www.jabra.com/"
+  country:
+  last_checked: 2026-12-29
+
 jst:
   name: JST
   website:

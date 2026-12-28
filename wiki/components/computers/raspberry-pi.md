@@ -58,7 +58,7 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 - **8 GB** is enough for ROS 2 with a lidar, SLAM and Nav2.
 - **The Raspberry Pi 4** costs little less than the 5 with the same memory. Take it only for a robot whose software or board asks for it, such
   as [TurtleBot 4](../../robots/turtlebot.md) or [Upkie](../../robots/upkie.md). It is made until at least January 2034 [10].
-- **A Compute Module** is for a circuit board of your own: it has no plugs, only two connectors below. [Reachy Mini](../../robots/reachy-mini.md) has a
+- **A Compute Module** is for a circuit board of your own: it has no plugs, only two connectors below. Seeed sells it as a [ready box](seeed-recomputer-without-nvidia.md) with CAN, a Hailo-8 and a plug for 9 to 36 V. [Reachy Mini](../../robots/reachy-mini.md) has a
   CM4 inside.
 - **16 GB** is seldom worth it: a [Jetson Orin Nano Super](nvidia-jetson-orin.md) costs about the same.
 

@@ -683,6 +683,99 @@
   page: raspberry-pi
   note: Only for the Raspberry Pi 5, whose one PCIe port it takes. Out of stock at this shop on 2026-12-24
 
+# ---- Seeed's boxes without NVIDIA: Rockchip, Raspberry Pi with Hailo ----
+
+- id: seeed-studio-recomputer-rk3576-30
+  maker: seeed-studio
+  model: reComputer RK3576-30
+  kind: mini-pc
+  does: A box for the price of a bare Raspberry Pi 5, with a chip that finds objects in pictures, for a small robot on 3 or 4 cells
+  specs: {ram_gb: 8, ai_tops: 6, cores: 8, clock_mhz: 2200, voltage_v: "9-19", size_mm: "122 x 92 x 54"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, can, uart, i2c, spi, gpio]
+  price: {usd: 179.1, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html"
+  checked: 2026-12-29
+  page: seeed-recomputer-without-nvidia
+  note: Two network ports of 1 Gbit. No storage but a microSD card of 32 GB; one M.2 slot for an SSD or an accelerator. Up to two CAN signals without a transceiver, on the pin header. With a fan; a 12 V adapter comes with it. The price was 10 % off $199. With 4 GB (RK3576-20) $143.10, with 16 GB (RK3576-40) $309 on 2026-12-29
+
+- id: seeed-studio-recomputer-rk3588-30
+  maker: seeed-studio
+  model: reComputer RK3588-30
+  kind: mini-pc
+  does: The faster processor, four USB 3 ports and room for an SSD and an accelerator at once, for ROS 2 with several sensors on 3 or 4 cells
+  specs: {ram_gb: 8, ai_tops: 6, cores: 8, clock_mhz: 2400, voltage_v: "9-19", size_mm: "122 x 92 x 54"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, uart, i2c, spi, gpio]
+  price: {usd: 279, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html"
+  checked: 2026-12-29
+  page: seeed-recomputer-without-nvidia
+  note: Two network ports of 2.5 Gbit. No storage but a microSD card of 32 GB; two M.2 slots. No CAN, because its pin header brings out no pair of CAN pins; use a USB adapter. With a fan; a 12 V adapter comes with it. With 16 GB (RK3588-40) $349 on 2026-12-29
+
+- id: seeed-studio-recomputer-industrial-rk3576-0864
+  maker: seeed-studio
+  model: reComputer Industrial RK3576-0864
+  kind: mini-pc
+  does: A small metal box without a fan that runs straight from a 24 V battery of 6 cells and speaks CAN and RS485 to the motors
+  specs: {ram_gb: 8, ai_tops: 6, cores: 8, clock_mhz: 2200, voltage_v: "9-36", mass_g: 745.7, size_mm: "131 x 94.5 x 56"}
+  interfaces: [usb, ethernet, wifi, bluetooth, can, rs485, gpio]
+  price: {usd: 339, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Industrial-RK3576-0864-p-7015.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Industrial-RK3576-0864-p-7015.html"
+  checked: 2026-12-29
+  page: seeed-recomputer-without-nvidia
+  note: Out of stock on 2026-12-29. Fanless, 60 °C only with moving air. One isolated CAN-FD bus, two RS485, two network ports, 64 GB of storage; a 12 V adapter comes with it. No camera plug but USB. One table on its page says 4 GB; its title, its manual and the page of its sister say 8 GB. With 4 and 32 GB (RK3576-0432) $299, out of stock too
+
+- id: seeed-studio-recomputer-ai-r2130-12
+  maker: seeed-studio
+  model: reComputer AI R2130-12
+  kind: mini-pc
+  does: A Raspberry Pi 5 with a Hailo-8 in a case of a hand's size, to find objects in the pictures of several cameras
+  specs: {ram_gb: 8, ai_tops: 26, cores: 4, clock_mhz: 2400, power_w: "5.9-16.2", voltage_v: 5, size_mm: "95 x 63 x 45"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price: {usd: 372.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-AI-R2130-12-p-6368.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-AI-R2130-12-p-6368.html"
+  checked: 2026-12-29
+  page: seeed-recomputer-without-nvidia
+  note: Wants 5 V at 5 A over USB-C, so a battery needs a converter. With a fan. No power adapter and no memory card in the list of parts. Seeed measured 5.9 W at rest and 16.2 W at most. From the warehouse in the USA it cost $270.89 on 2026-12-29, 30 % off $386.99 in a clearance sale that ends on 2026-12-31. With 16 GB (R2140-12) $631.24
+
+- id: seeed-studio-recomputer-ai-industrial-r2136-12
+  maker: seeed-studio
+  model: reComputer AI Industrial R2136-12
+  kind: mini-pc
+  does: The lightest box with a Hailo-8 that takes a 24 V battery of 6 cells, where the motors hang on USB adapters
+  specs: {ram_gb: 8, ai_tops: 26, cores: 4, clock_mhz: 2400, power_w: "2.4-24.2", voltage_v: "9-36", mass_g: 688, size_mm: "130 x 93 x 55.5"}
+  interfaces: [usb, ethernet, wifi, bluetooth]
+  price: {usd: 443, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-AI-Industrial-R2136-12-p-6956.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-AI-Industrial-R2136-12-p-6956.html"
+  checked: 2026-12-29
+  page: seeed-recomputer-without-nvidia
+  note: Out of stock on 2026-12-29. A Raspberry Pi Compute Module 5 with 64 GB of storage. One network port, two USB, no CAN and no RS485. With a fan; a 12 V adapter comes with it, the WiFi antenna is extra. The power is what Seeed measured on the box before it, the discontinued AI Industrial R2135-12, at rest, and with the processor, not the Hailo, at full load and 1 A on USB. The 9 to 36 V are from the manual of that box
+
+- id: seeed-studio-recomputer-industrial-r2135-12
+  maker: seeed-studio
+  model: reComputer Industrial R2135-12
+  kind: mini-pc
+  does: A Raspberry Pi with two real CAN buses and a Hailo-8 on a 24 V battery of 6 cells, for a driving robot that need not be light
+  specs: {ram_gb: 8, ai_tops: 26, cores: 4, clock_mhz: 2400, voltage_v: "9-36", mass_g: 1280, size_mm: "197.5 x 155 x 67.5"}
+  interfaces: [usb, ethernet, wifi, bluetooth, can, rs232, rs485, gpio]
+  price: {usd: 513.81, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Industrial-R2135-12-p-6547.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Industrial-R2135-12-p-6547.html"
+  checked: 2026-12-29
+  page: seeed-recomputer-without-nvidia
+  note: Fanless, IP40. Compute Module 5 with 32 GB of storage. Two isolated CAN-FD and two RS485 buses, one network port of 1 Gbit and one of 100 Mbit. A 12 V adapter and a WiFi antenna come with it. The price was 10 % off $570.90. Without the Hailo-8 (R2135-10) $510.40 on 2026-12-29
+
+- id: seeed-studio-recomputer-industrial-r2235-12
+  maker: seeed-studio
+  model: reComputer Industrial R2235-12
+  kind: mini-pc
+  does: A Raspberry Pi with a Hailo-8 and four network ports that feed PoE cameras, and one CAN bus, for a robot that watches with network cameras
+  specs: {ram_gb: 8, ai_tops: 26, cores: 4, clock_mhz: 2400, voltage_v: "9-36", size_mm: "197.5 x 155 x 67.5"}
+  interfaces: [usb, ethernet, wifi, bluetooth, can, rs232, rs485, gpio]
+  price: {usd: 636.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Industrial-R2235-12-p-6654.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Industrial-R2235-12-p-6654.html"
+  checked: 2026-12-29
+  page: seeed-recomputer-without-nvidia
+  note: Fanless, IP40, up to 50 °C. Compute Module 5 with 32 GB of storage. Five network ports of 1 Gbit, four of them give PoE to cameras, 12 W at most each, so up to 48 W more from the battery. A 19 V adapter and a WiFi antenna come with it. The size is from a picture on its page; no mass given
+
 # ---- mini PCs ----
 
 - id: asus-nuc-14-essential

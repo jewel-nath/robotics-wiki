@@ -5,8 +5,8 @@ summary: What should think on the robot and what on a PC beside it - a microcont
 tags: [nav2, ros2, edge-ai, jetson, esp32, raspberry-pi]
 keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, on-board, off-board, policy-inference, memory, power]
 question: Which computer should my robot carry?
-options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, jetson-carrier-board, mini-pc, espressif-esp32-s3]
-recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A Jetson only when a network must run on board: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
+options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, seeed-recomputer-without-nvidia, jetson-carrier-board, mini-pc, espressif-esp32-s3]
+recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A box with a Rockchip or Hailo chip when only a ready-made detector must run on board. A Jetson for every other network: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
 evidence: researched
 last_verified: 2026-12-29
 ---
@@ -24,11 +24,13 @@ care.
 | Servo arms and cameras for LeRobot; the policy runs on a PC | [Raspberry Pi 5](../components/computers/raspberry-pi.md), 4 GB | $110 | 4 W alone, up to 25 W with its USB devices [3] |
 | ROS 2 with a 2D lidar, SLAM and Nav2 | Raspberry Pi 5, 8 GB | $175 | the same |
 | The same with a depth camera, MoveIt and logging | a [mini PC](../components/computers/mini-pc.md) with an Intel or AMD chip | from $429 [4], without memory and SSD | 15 to 60 W |
-| One network on board: a ZED camera, a detector, ACT | [Jetson Orin Nano Super](../components/computers/nvidia-jetson-orin.md) | $399 [1] | 7 to 25 W |
+| The same as with the lidar, and a ready-made detector | a [box without NVIDIA](../components/computers/seeed-recomputer-without-nvidia.md): reComputer RK3576 with 8 GB; ROS 2 Jazzy runs there only in a container | $179 in a sale, else $199 [20] | not published |
+| One network on board that wants CUDA: a ZED camera, ACT, one of your own | [Jetson Orin Nano Super](../components/computers/nvidia-jetson-orin.md) | $399 [1] | 7 to 25 W |
 | Several at once: visual SLAM, Nav2, a depth network, a small policy | Jetson Orin NX 16 GB, in a [ready box](../components/computers/seeed-recomputer.md): a reComputer Super J4012 for 4 cells, a Robotics J4012 for 7 to 12 cells and motors on CAN | $1,449, $1,599 [2] | 10 to 40 W |
 | A vision-language policy on board | Jetson AGX Orin 64 GB or Thor | $3,499, $5,499 [1] | 15 to 130 W |
 
-**Which box for your battery and your cameras:** [Seeed reComputer](../components/computers/seeed-recomputer.md). The common 24 V pack of 6 lithium-ion cells fits none of its small boxes.
+**Which box for your battery and your cameras:** [Seeed reComputer](../components/computers/seeed-recomputer.md). The common 24 V pack of 6 lithium-ion cells fits none of its small boxes with a Jetson, but several of those
+[without NVIDIA](../components/computers/seeed-recomputer-without-nvidia.md): enough for motors, Nav2 and a detector, and perhaps weeks of work for a network with unusual layers.
 
 ## Wait for the new Jetsons?
 
@@ -138,3 +140,4 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 17. [NVIDIA Marketplace: DGX Spark](https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/), accessed 2026-12-29
 18. [NVIDIA Isaac GR00T: deployment guide, benchmark results](https://github.com/NVIDIA/Isaac-GR00T/blob/main/scripts/deployment/README.md), accessed 2026-12-29
 19. [NVIDIA: Cosmos 3 Edge policy, speed on each Jetson](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID), accessed 2026-12-29
+20. [Seeed: reComputer RK3576-30](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html), accessed 2026-12-29

@@ -34,6 +34,18 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | CANivore | CTR Electronics | — | — | 6-28 | 1 | — | — | USB C, CAN | [$299.99](https://store.ctr-electronics.com/products/canivore), 2026-12-25 | [2026-12-25](https://store.ctr-electronics.com/products/canivore) | On Linux it supports CTR Electronics' own devices, says the maker. Runs from USB too. The program turns the 120 Ω resistor on. Only CAN FD devices work on an FD bus |
 | XIAO Console for CAN (100065298) | Seeed Studio | 5 | — | 24-48 | 2 | — | 85 × 61 × 26 | CAN, USB C, UART, I2C, XT30, Wi-Fi, bluetooth | [$49.90](https://www.seeedstudio.com/XIAO-Console-for-CAN-p-7085.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/xiao_console_for_can_getting_started/) | New in December 2026. A XIAO ESP32-C5 with two TCAN3403-Q1 and a screen of 2.8 inches. USB alone does not feed the screen. Its XT30 plugs pass the input voltage on to the motors. The buses are not isolated from USB. The first firmware is closed and cannot be downloaded: your own sketch overwrites it |
 | PCAN-USB FD (IPEH-004022) | PEAK-System | up to 12 | — | 5 | 1 | 68 | 75 × 43 × 22 | USB, CAN | [$368](https://gridconnect.com/products/can-usb-fd-adapter-pcan-usb-fd), 2026-12-25 | [2026-12-25](https://gridconnect.com/products/can-usb-fd-adapter-pcan-usb-fd), a seller's figures | SocketCAN. Isolated up to 500 V. Its resistor is off when it is delivered. D-Sub plug with 9 pins |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| SN65HVD230 CAN Board | [STEP](https://files.waveshare.com/upload/c/ca/CAN%20Transiver%20SN65HVD230.step) | — | — | — | — |
+| CAN Pal, TJA1051T/3 (5708) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/5708%20CAN%20Pal/5708%20CAN%20Pal.step), licence MIT | 20.32 × 20.32 × 1.57 | 2 × Ø2.5, at (2.54, 17.78), (17.78, 17.78) | 8.5 above, 2.03 below | With the terminal block, whose pins reach out below |
+| RS485 CAN HAT | [STEP](https://files.waveshare.com/upload/5/52/RS485_CAN_HAT_3D_Drawing.zip), in it `RS485_CAN_HAT.stp` | 65.02 × 30.02 × 1.6 | 4 × Ø3, 58 × 23 apart, the first at (3.51, 3.51) | 8.5 above, 8.4 below | — |
+| 2-CH CAN FD HAT | [STEP](https://files.waveshare.com/wiki/2-CH-CAN-FD-HAT/3D/2-CH-CAN-FD-HAT%20.step) | 65.15 × 56.65 × 1.6 | 4 × Ø3, 58 × 49 apart, the first at (3.57, 4.07) | 10 above, 5.2 below | — |
+| XIAO Console for CAN (100065298) | [STEP](https://files.seeedstudio.com/wiki/XIAO_Console_for_CAN/res/XIAO_Console_for_CAN.stp) | — | — | — | — |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

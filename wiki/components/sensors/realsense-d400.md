@@ -26,6 +26,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | D405 | 0.07-0.5 | 0.07 | 87 × 58 | 1280 × 720 | up to 90 | — | USB | [$325](https://www.realsenseai.com/products/d405-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/products/d405-series/) | — |
 | D455 | 0.6-6 | — | 87 × 58 | 1280 × 720 | up to 90 | — | USB | [$499](https://www.realsenseai.com/product-family/450-series/), 2026-12-23 | [2026-12-23](https://www.realsenseai.com/product-family/450-series/) | — |
 | D457 | 0.6-6 | 0.52 | 87 × 58 | 1280 × 720 | up to 90 | 124 × 29 × 36 | GMSL2 | [$599](https://store.realsenseai.com/buy-intel-realsense-depth-camera-d457.html), 2026-12-29 | [2026-12-29](https://store.realsenseai.com/buy-intel-realsense-depth-camera-d457.html) | IP65. Its driver is made for a Jetson AGX Orin or Xavier with the maker's own receiver board; another board may need changes in it. View and rate are those of the D455 |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| D435i; D435; D435if; D405; D455; D457 | [SolidWorks](https://dev.realsenseai.com/download/41950), one zip with a file for each camera from D405 to D457, no STEP |
 <!-- models:end -->
 
 ## Which one

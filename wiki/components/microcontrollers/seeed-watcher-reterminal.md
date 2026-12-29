@@ -27,6 +27,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | reTerminal E1001 (100073581) | Seeed Studio | 7.5 | 800 × 480 | — | 2 | — | — | 32,768 | 8 | — | 5 | — | 176 × 120 × 17 | USB C, UART, I2C, GPIO, Wi-Fi, bluetooth | [$79](https://www.seeedstudio.com/reTerminal-E1001-p-6534.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/) | 2 to 5 s for a new picture, so never a face. Up to 3 months on 2,000 mAh with a new picture every 6 hours. No touch. Without its stand 17 mm thick |
 | WonderLLM, ESP32-S3 | Hiwonder | 2 | — | — | 2 | 240 | 512 | — | — | — | 5 | 46 | 60 × 54 × 22 | USB C, I2C, Wi-Fi, bluetooth | [$39.99](https://www.hiwonder.com/products/wonderllm), 2026-12-29 | [2026-12-29](https://docs.hiwonder.com/projects/WonderLLM/en/latest/docs/1.%20Basic_Course.html) | Hiwonder names 8 and 16 MB for the memory and for the flash, on two of its pages. A second chip, the CI1302, waits for the wake word. More than 5 V may destroy it |
 | WonderLLM, ESP32-P4 with ESP32-C5 | Hiwonder | 2 | — | — | 2 | 400 | 768 | 16,384 | 32 | — | 5 | 46 | 60 × 54 × 22 | USB C, I2C, Wi-Fi, bluetooth | [$59.99](https://www.hiwonder.com/products/wonderllm-esp32), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/wonderllm-esp32) | Its program is not open, says the maker, who gives only lessons and the way to talk to it |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| reTerminal D1001 (100058144) | [STEP](https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp) |
+| reTerminal E1001 (100073581) | [STEP](https://files.seeedstudio.com/wiki/reterminal_e10xx/res/reTerminal_E1001_E1002_3D.stp), its case, for the E1002 too |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures.

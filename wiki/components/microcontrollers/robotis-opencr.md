@@ -23,6 +23,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Cores | Clock (MHz) | Flash (KB) | Pins | Logic (V) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | OpenCR 1.0 | 1 | 216 | 1,024 | 50 | 3.3 | 5-24 | 60 | 105 × 75 | UART, I2C, SPI, CAN, USB, TTL bus, RS485 | [$247.14](https://robotis.us/products/opencr1-0), 2026-11-27 | [2026-11-27](https://docs.robotis.com/docs/parts/controller/opencr10/) |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| OpenCR 1.0 | [STEP](https://github.com/ROBOTIS-GIT/OpenCR-Hardware/blob/master/Layout/OpenCR_REVH.step) | 75 × 105 × 1.65 | 4 × Ø4, 66 × 96 apart, the first at (4.5, 4.5) | 13.9 above, 3.81 below | 4 past the lower edge |
 <!-- models:end -->
 
 ## Specs

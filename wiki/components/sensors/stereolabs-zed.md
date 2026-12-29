@@ -28,6 +28,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | ZED R GS, wide lens | — | — | — | 1920 × 1200 | up to 120 | 120 | — | — | GMSL2 | [$699](https://www.stereolabs.com/store/products/zed-r-gs-stereo-camera), 2026-12-29 | [2026-12-29](https://www.stereolabs.com/store/products/zed-r-gs-stereo-camera) | Global shutter, IP69K. Depth to 20 m at most, says the maker, and no best range. 60 pictures a second at the full size, 120 at 600 lines. Needs ZED SDK 5.7, not out on 2026-12-29 |
 | ZED R HDR, wide lens | 0.7-12 | 0.2 | — | 1920 × 1536 | 30 | 119 | 1.74 | 733 | GMSL2 | [$749](https://www.stereolabs.com/store/products/zed-r-hdr-stereo-camera), 2026-12-29 | [2026-12-29](https://www.stereolabs.com/store/products/zed-r-hdr-stereo-camera) | Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 12 m is the best range, 20 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29 |
 | ZED R Max HDR, wide lens | 1-16 | 0.3 | 107 × 83 | 1920 × 1536 | 30 | 170 | 1.74 | 853 | GMSL2 | [$799](https://www.stereolabs.com/store/products/zed-r-max-hdr-stereo-camera), 2026-12-29 | [2026-12-29](https://www.stereolabs.com/store/products/zed-r-max-hdr-stereo-camera) | Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 16 m is the best range, 28 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29 |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| ZED Mini; ZED 2i; ZED X Nano; ZED X Mini; ZED X; ZED R GS, wide lens; ZED R HDR, wide lens; ZED R Max HDR, wide lens | [STEP](https://www.stereolabs.com/3dmodels), a file for each ZED camera and lens, with its size and mass |
 <!-- models:end -->
 
 ## Which one

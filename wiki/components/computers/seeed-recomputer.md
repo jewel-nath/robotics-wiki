@@ -49,6 +49,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | reComputer J6014 | Seeed Studio | 64 | — | 19-48 | — | 178 × 160 × 98 | USB, ethernet, GMSL, CAN, RS232, RS422, RS485, I2C, GPIO | [$5,999](https://www.seeedstudio.com/reComputer-J6014-p-7069.html), 2026-12-29 | [2026-12-29](https://www.seeedstudio.com/reComputer-J6014-p-7069.html) | Two CAN-FD buses, three network ports of 10 Gbit. Eight GMSL2 cameras. Ships with JetPack 7.2, SSD of 1 TB and 24 V adapter. No WiFi card. Seeed's page gives 312 g, which is the mass of its bare board. 1,200 TFLOPS, counted another way than TOPS |
 | reComputer J6015 | Seeed Studio | 128 | — | 19-48 | — | 178 × 160 × 98 | USB, ethernet, GMSL, CAN, RS232, RS422, RS485, I2C, GPIO | [$8,499](https://www.seeedstudio.com/reComputer-J6015-p-7070.html), 2026-12-29 | [2026-12-29](https://www.seeedstudio.com/reComputer-J6015-p-7070.html) | Four CAN-FD buses, four network ports of 10 Gbit. Eight GMSL2 cameras. Ships with JetPack 7.2, SSD of 1 TB and 24 V adapter. No WiFi card. Seeed's page gives 312 g, which is the mass of its bare board. 2,070 TFLOPS, counted another way than TOPS |
 | DSBOX-ORNX, 16 GB | Forecr | 16 | — | 9-28 | 760 | 126 × 108 × 67 | USB, ethernet, CAN, RS232, RS422, GPIO | — | [2026-12-29](https://www.forecr.io/products/jetson-orin-nx-industrial-fanless-pc-dsbox-ornx) | The maker's shop shows euros only, €1,990 with an SSD of 128 GB, without WiFi and power adapter. One network port, no camera plug but USB. Its page says 157 TOPS; its manual says 100 and allows the Super mode only on newer boards. JetPack 5, 6 and, by the manual, 7.2 |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| reComputer Classic J3011; reComputer Classic J4012 | [STEP](https://files.seeedstudio.com/wiki/reComputer-J4012/reComputer-J4012.stp) |
+| reComputer Super J3011; reComputer Super J4011; reComputer Super J4012 | [STEP](https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401.stp) |
+| reComputer Robotics J3011; reComputer Robotics J4011; reComputer Robotics J4012 | [STEP](https://files.seeedstudio.com/products/NVIDIA-Jetson/recomputer_robotics_j401.stp) |
 <!-- models:end -->
 
 ## Which box

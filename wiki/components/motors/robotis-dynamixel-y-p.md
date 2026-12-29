@@ -23,6 +23,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Dynamixel-Y YM070-210-R099-RH | 14.6 | 31.7 | 20.2 | 57.3 | 24 | — | 99 | 51,904,512 | 790 | Ø70 × 71.1 | RS485 | [$2,748.39](https://robotis.us/products/ym070-210-r099-rh), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/y_series/ym070-210-r099-rh/) | Its currents, 11 A and 20.8 A, are those inside the motor, not of the supply |
 | Dynamixel-Y YM080-230-R099-RH | 26.0 | 61.4 | 20.2 | 32.2 | 24 | — | 99 | 51,904,512 | 1,200 | Ø80 × 78.1 | RS485 | [$3,070.39](https://robotis.us/products/ym080-230-r099-rh), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/y_series/ym080-230-r099-rh/) | Its currents, 10.7 A and 22.4 A, are those inside the motor, not of the supply |
 | Dynamixel-P PH42-020-S300-R | 5.1 | — | 29.2 | 32.7 | 24 | 1.5 | 303.75 | 607,500 | 340 | 42 × 84 × 42 | RS485 | [$1,897.39](https://robotis.us/products/dynamixel-ph42-020-s300-r), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/p_series/ph42-020-s300-r/) | — |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Dynamixel-Y YM070-210-R099-RH | [STEP](https://en.robotis.com/service/download.php?no=2175) |
+| Dynamixel-Y YM080-230-R099-RH | [STEP](https://en.robotis.com/service/download.php?no=2183) |
+| Dynamixel-P PH42-020-S300-R | [STEP](https://en.robotis.com/service/download.php?no=1266) |
 <!-- models:end -->
 
 ## Reading the name

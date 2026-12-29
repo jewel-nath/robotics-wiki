@@ -15,6 +15,7 @@
   checked: 2026-12-27
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 70 x 70 mm that takes the heat away
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS05"}
 
 - id: robstride-edulite-05
   maker: robstride
@@ -28,6 +29,7 @@
   checked: 2026-12-27
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 70 x 70 mm
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/EL05"}
 
 - id: robstride-00
   maker: robstride
@@ -41,6 +43,7 @@
   checked: 2026-12-27
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 90 x 85 mm
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS00"}
 
 - id: robstride-01
   maker: robstride
@@ -54,6 +57,7 @@
   checked: 2026-12-29
   page:
   note: Rated at 36 V and 100 rpm, on a metal plate of 260 x 280 mm. The shop says 24 to 48 V. It has one encoder, the 02 has two
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS01"}
 
 - id: robstride-02
   maker: robstride
@@ -67,6 +71,7 @@
   checked: 2026-12-29
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 260 x 280 mm. The shop writes 405 g
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS02"}
 
 - id: robstride-06
   maker: robstride
@@ -80,6 +85,7 @@
   checked: 2026-12-29
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 130 x 160 mm
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS06"}
 
 - id: robstride-10p
   maker: robstride
@@ -93,6 +99,7 @@
   checked: 2026-12-29
   page:
   note: Rated at 48 V and 50 rpm, on a metal plate of 210 x 210 mm. Standing still it holds 9.5 N·m all day, says the shop
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/10P"}
 
 - id: robstride-03
   maker: robstride
@@ -106,6 +113,7 @@
   checked: 2026-12-29
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 215 x 220 mm. The shop says 15 to 60 V, the manual of October 2026 says 24 to 60
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS03"}
 
 - id: robstride-04
   maker: robstride
@@ -119,6 +127,7 @@
   checked: 2026-12-29
   page:
   note: Rated at 48 V and 50 rpm, on a metal plate of 345 x 345 mm; on one of 220 x 200 mm only 35 N·m. The shop says 15 to 60 V, the manual of December 2026 says 24 to 60
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS04"}
 
 # ---- Damiao ----
 
@@ -289,6 +298,7 @@
   checked: 2026-12-23
   page: dc-gear-motor
   note: Speed and current at 4.5 V
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/3777%20TT%20Motor/3777%20TT%20Motor.step", licence: MIT}
 
 - id: adafruit-n20-encoder-4638
   maker: adafruit
@@ -314,6 +324,7 @@
   docs: "https://www.pololu.com/category/60/micro-metal-gearmotors"
   checked: 2026-12-23
   page: dc-gear-motor
+  cad: {format: step, url: "https://www.pololu.com/file/0J2042/Pololu%20Micro%20Metal%20Gearmotor%203D%20%28STEP%29%20Models.zip", file: mmgm-cb.step, note: a zip of all micro metal gearmotors}
 
 - id: pololu-37d-30-1-encoder
   maker: pololu
@@ -326,6 +337,7 @@
   docs: "https://www.pololu.com/product/4752"
   checked: 2026-12-24
   page: dc-gear-motor
+  cad: {format: step, url: "https://www.pololu.com/file/0J1868/37d-gearmotor-3d-models.zip", file: 37d-gearmotor-19-30-encoder.step}
 
 - id: dfrobot-fit0186
   maker: dfrobot
@@ -402,6 +414,7 @@
   checked: 2026-12-24
   page: dc-gear-motor
   note: "Counts computed: 12 x 100.37. Size without shaft and encoder"
+  cad: {format: step, url: "https://www.pololu.com/file/0J2042/Pololu%20Micro%20Metal%20Gearmotor%203D%20%28STEP%29%20Models.zip", file: mmgm-cb-enc-side-con.step}
 
 - id: yahboom-md310z20
   maker: yahboom
@@ -428,6 +441,7 @@
   checked: 2026-12-24
   page: dc-gear-motor
   note: Its gearbox bears 0.39 N·m all day
+  cad: {format: step, url: "https://www.pololu.com/file/0J1647/25d-gearmotor-3d-models.zip", file: 25d-metal-gearmotor-34-47-encoder.step}
 
 - id: yahboom-md520z30
   maker: yahboom
@@ -480,6 +494,7 @@
   checked: 2026-12-24
   page: dc-gear-motor
   note: Its gearbox bears 0.98 N·m all day
+  cad: {format: step, url: "https://www.pololu.com/file/0J1868/37d-gearmotor-3d-models.zip", file: 37d-gearmotor-50-70-encoder.step}
 
 - id: pololu-37d-50-1-24v-encoder
   maker: pololu
@@ -492,6 +507,7 @@
   docs: "https://www.pololu.com/product/4693/specs"
   checked: 2026-12-24
   page: dc-gear-motor
+  cad: {same_as: pololu-37d-70-1-encoder}
 
 # ---- Feetech ----
 
@@ -507,6 +523,7 @@
   checked: 2026-12-25
   page: feetech-sts3215
   note: The price is that of the shop's 12 V version, SKU 22414. The shop names the torque and not Feetech's code. Its cheaper one is for 7.4 V
+  cad: {format: step, url: "https://files.waveshare.com/upload/5/59/ST3215-3D.zip", by: waveshare, note: Waveshare sells this servo as ST3215}
 
 - id: feetech-sts3215-7-4v
   maker: feetech
@@ -520,6 +537,7 @@
   checked: 2026-12-25
   page: feetech-sts3215
   note: Torque, speed and current at 6 V, by the data sheet. The SO-101's parts list names $13.89 for it on a marketplace
+  cad: {same_as: feetech-sts3215-12v}
 
 - id: feetech-sts3215-c044
   maker: feetech
@@ -533,6 +551,7 @@
   checked: 2026-12-25
   page: feetech-sts3215
   note: Torque, speed and current at 6 V. It protects itself only above 16 V, so 12 V by mistake can burn it
+  cad: {same_as: feetech-sts3215-12v}
 
 - id: feetech-sts3215-c046
   maker: feetech
@@ -546,6 +565,7 @@
   checked: 2026-12-25
   page: feetech-sts3215
   note: Torque, speed and current at 6 V. It protects itself only above 16 V, so 12 V by mistake can burn it
+  cad: {same_as: feetech-sts3215-12v}
 
 - id: feetech-sts3250
   maker: feetech
@@ -1001,6 +1021,7 @@
   checked: 2026-12-24
   page: pwm-servo
   note: "Torque at 4.8 V; 0.10 s for 60°. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25"
+  mount: {board_mm: "32.2 x 11.8 x 2.5", holes: [[2, 2.1, 5.9], [2, 30.1, 5.9]], above_mm: 11.4, below_mm: 16, from: cad, note: "This is its flange, not a board. The holes are estimated, because the data sheet gives no number for them"}
 
 - id: towerpro-mg90s
   maker: towerpro
@@ -1027,6 +1048,7 @@
   checked: 2026-12-24
   page: pwm-servo
   note: "Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25"
+  mount: {board_mm: "54 x 20", holes: [[3.9, 2.7, 5], [3.9, 2.7, 15], [3.9, 51.3, 5], [3.9, 51.3, 15]], from: drawing, note: "This is its flange, not a board. The body in it is 40.9 mm long, and the flange lies 26.8 mm above the bottom"}
 
 - id: towerpro-sg92r
   maker: towerpro
@@ -1124,6 +1146,7 @@
   checked: 2026-12-24
   page: rev-maxswerve
   note: Mass with a NEO motor
+  cad: {format: step, url: "https://revrobotics.com/content/cad/REV-21-3005.STEP"}
 
 - id: rev-robotics-neo
   maker: rev-robotics
@@ -1137,6 +1160,7 @@
   checked: 2026-12-24
   page: rev-maxswerve
   note: No longer made; the shop sells the rest at a lower price
+  cad: {format: step, url: "https://revrobotics.com/content/cad/REV-21-1650-V1.1.STEP"}
 
 - id: rev-robotics-neo-550
   maker: rev-robotics
@@ -1149,6 +1173,7 @@
   docs: "https://www.revrobotics.com/rev-21-1651/"
   checked: 2026-12-24
   page: rev-maxswerve
+  cad: {format: step, url: "https://www.revrobotics.com/content/cad/REV-21-1651.STEP"}
 
 # ---- ROBOTIS ----
 
@@ -1164,6 +1189,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 5 V
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=1987"}
 
 - id: robotis-xc330-m288
   maker: robotis
@@ -1177,6 +1203,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 5 V
+  cad: {same_as: robotis-xl330-m288}
 
 - id: robotis-xl430-w250
   maker: robotis
@@ -1190,6 +1217,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 11.1 V
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=773"}
 
 - id: robotis-xc430-w240
   maker: robotis
@@ -1203,6 +1231,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V
+  cad: {same_as: robotis-xc430-w150}
 
 - id: robotis-xm430-w350
   maker: robotis
@@ -1216,6 +1245,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=158"}
 
 - id: robotis-xm540-w270
   maker: robotis
@@ -1229,6 +1259,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V. T has the TTL plug, R the RS485 one; the price is that of the T
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=2084"}
 
 - id: robotis-xl330-m077
   maker: robotis
@@ -1242,6 +1273,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 5 V
+  cad: {same_as: robotis-xl330-m288}
 
 - id: robotis-xc330-t288
   maker: robotis
@@ -1255,6 +1287,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 11.1 V
+  cad: {same_as: robotis-xl330-m288}
 
 - id: robotis-xc430-w150
   maker: robotis
@@ -1268,6 +1301,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=1691"}
 
 - id: robotis-2xl430-w250
   maker: robotis
@@ -1281,6 +1315,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current of each axis, at 11.1 V
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=1744"}
 
 - id: robotis-2xc430-w250
   maker: robotis
@@ -1294,6 +1329,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current of each axis, at 12 V
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=1893"}
 
 - id: robotis-xm430-w210
   maker: robotis
@@ -1307,6 +1343,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-x
   note: Torque, speed and current at 12 V. The price is that of the T, with the TTL plug
+  cad: {same_as: robotis-xm430-w350}
 
 - id: robotis-xh430-v210
   maker: robotis
@@ -1319,6 +1356,7 @@
   docs: "https://docs.robotis.com/docs/dxl/model_reference/x_series/xh_series/xh430-v210/"
   checked: 2026-12-24
   page: robotis-dynamixel-x
+  cad: {same_as: robotis-xm430-w350}
 
 - id: robotis-xh540-v150
   maker: robotis
@@ -1331,6 +1369,7 @@
   docs: "https://docs.robotis.com/docs/dxl/model_reference/x_series/xh_series/xh540-v150/"
   checked: 2026-12-24
   page: robotis-dynamixel-x
+  cad: {same_as: robotis-xm540-w270}
 
 - id: robotis-ax-12a
   maker: robotis
@@ -1357,6 +1396,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-ax-mx
   note: Torque, speed and current at 12 V. The price is that of the MX-28T, with the TTL plug
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=121"}
 
 - id: robotis-mx-64
   maker: robotis
@@ -1370,6 +1410,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-ax-mx
   note: Torque, speed and current at 12 V. Mass and price are those of the MX-64AT, with the TTL plug
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=132"}
 
 - id: robotis-xl-320
   maker: robotis
@@ -1383,6 +1424,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-ax-mx
   note: Torque and speed at 7.4 V. Turns 300°, in steps of 0.29°. Out of stock at this shop on 2026-12-24
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=151"}
 
 - id: robotis-ym070-210-r099
   maker: robotis
@@ -1396,6 +1438,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-y-p
   note: Its currents, 11 A and 20.8 A, are those inside the motor, not of the supply
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=2175"}
 
 - id: robotis-ym080-230-r099
   maker: robotis
@@ -1409,6 +1452,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-y-p
   note: Its currents, 10.7 A and 22.4 A, are those inside the motor, not of the supply
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=2183"}
 
 - id: robotis-ph42-020-s300
   maker: robotis
@@ -1421,6 +1465,7 @@
   docs: "https://docs.robotis.com/docs/dxl/model_reference/p_series/ph42-020-s300-r/"
   checked: 2026-12-24
   page: robotis-dynamixel-y-p
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=1266"}
 
 # ---- Waveshare, and DFRobot's twin of its wheel ----
 
@@ -1436,6 +1481,7 @@
   checked: 2026-12-23
   page: waveshare-ddsm115
   note: Rated at 18 V
+  cad: {format: step, url: "https://files.waveshare.com/upload/c/c9/DDSM115_STEP.zip"}
 
 - id: waveshare-ddsm350-ct
   maker: waveshare
@@ -1462,6 +1508,7 @@
   checked: 2026-12-24
   page: waveshare-ddsm115
   note: Rated at 14.4 V
+  cad: {format: step, url: "https://files.waveshare.com/wiki/DDSM210/DDSM210-step.zip", note: "two versions in the zip, take the newer one of 2025-02-19"}
 
 - id: waveshare-ddsm315
   maker: waveshare
@@ -1596,6 +1643,7 @@
   checked: 2026-12-25
   page: dc-gear-motor
   note: "Counts as the maker's firmware takes them. The shop puts a question mark behind its torques, so none stand here"
+  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/N20-ENC/N20-ENC.step", licence: Apache-2.0}
 
 - id: waveshare-mg90s
   maker: waveshare
@@ -1691,6 +1739,7 @@
   checked: 2026-12-29
   page: dc-gear-motor
   note: "Modbus. No encoder: you set the power, not the speed. We found no time limit in its list of registers, so it goes on when the program dies. The same with two PWM pins is the DFR1276, without a driver the DFR1278"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/25083/DFR1277_n20-uart-motor_cad_V1.0.zip"}
 
 - id: dfrobot-fit0441
   maker: dfrobot
@@ -1782,6 +1831,7 @@
   checked: 2026-12-29
   page: pwm-servo
   note: "At 6 V. It does not know its angle and cannot be told to go to one"
+  cad: {format: step, url: "https://img.dfrobot.com.cn/wikicn/5ea64bf6cf1d8c7738ad2881/178f9a4041e670e272c2f4c3e6e8870b.zip", note: "its housing, and the horn as DXF"}
 
 # ---- Yahboom, more ----
 

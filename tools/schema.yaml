@@ -150,7 +150,9 @@ candidates:
 model:
   fields: [id, maker, model, kind, does, specs, interfaces, price, docs, checked, page]  # every row has them all; unknown is empty
   required: [id, model, kind, does, docs, checked]  # these are never empty
-  optional: [figures_from, note]
+  optional: [figures_from, note, cad, mount]
+  cad: {required: [format, url], optional: [file, by, licence, note]}  # or {same_as: <id>}, which stands for `mount` too
+  mount: {required: [board_mm, holes, from], optional: [above_mm, below_mm, out_mm, note], from: [cad, drawing], sides: [left, right, lower, upper]}
   also:  # what a row of one section needs besides
     lab-tools: {fields: [level, when], optional: [piece]}  # `piece` where the kind has `pieces`
   when_letters: 160  # at most

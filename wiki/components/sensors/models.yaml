@@ -15,6 +15,7 @@
   checked: 2026-12-23
   page: realsense-d400
   note: On back order at the maker's shop on 2026-12-24
+  cad: {format: solidworks, url: "https://dev.realsenseai.com/download/41950", note: "one zip with a file for each camera from D405 to D457, no STEP"}
 
 - id: realsense-d435
   maker: realsense
@@ -28,6 +29,7 @@
   checked: 2026-12-23
   page: realsense-d400
   note: On back order at the maker's shop on 2026-12-24, with 6 to 8 weeks to wait
+  cad: {same_as: realsense-d435i}
 
 - id: realsense-d435if
   maker: realsense
@@ -40,6 +42,7 @@
   docs: "https://www.realsenseai.com/product-family/430-series/"
   checked: 2026-12-23
   page: realsense-d400
+  cad: {same_as: realsense-d435i}
 
 - id: realsense-d405
   maker: realsense
@@ -52,6 +55,7 @@
   docs: "https://www.realsenseai.com/products/d405-series/"
   checked: 2026-12-23
   page: realsense-d400
+  cad: {same_as: realsense-d435i}
 
 - id: realsense-d455
   maker: realsense
@@ -64,6 +68,7 @@
   docs: "https://www.realsenseai.com/product-family/450-series/"
   checked: 2026-12-23
   page: realsense-d400
+  cad: {same_as: realsense-d435i}
 
 - id: realsense-d457
   maker: realsense
@@ -77,6 +82,7 @@
   checked: 2026-12-29
   page: realsense-d400
   note: IP65. Its driver is made for a Jetson AGX Orin or Xavier with the maker's own receiver board; another board may need changes in it. View and rate are those of the D455
+  cad: {same_as: realsense-d435i}
 
 - id: orbbec-gemini-335
   maker: orbbec
@@ -89,6 +95,7 @@
   docs: "https://www.orbbec.com/products/stereo-vision-camera/gemini-335/"
   checked: 2026-12-23
   page: orbbec-gemini-330
+  cad: {format: step, url: "https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip", note: "for the Gemini 2 too, with its field of view drawn as a solid"}
 
 - id: orbbec-gemini-336l
   maker: orbbec
@@ -101,6 +108,7 @@
   docs: "https://www.orbbec.com/products/stereo-vision-camera/gemini-336l/"
   checked: 2026-12-23
   page: orbbec-gemini-330
+  cad: {format: step, url: "https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini_336L_CAD_Files.zip", note: with its field of view drawn as a solid}
 
 - id: orbbec-gemini-335lg
   maker: orbbec
@@ -115,6 +123,7 @@
   checked: 2026-12-29
   page: orbbec-gemini-330
   note: 60 pictures a second at 848 x 480, 30 at the full size. IP65 with a cable that is IP65 too. Power on GMSL2, at most 7.5 W. A switch under its metal lid chooses GMSL2 or USB. With a cable
+  cad: {format: step, url: "https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini_335Lg_CAD_files.zip", note: with its field of view drawn as a solid}
 
 - id: orbbec-gemini-305g
   maker: orbbec
@@ -191,6 +200,7 @@
   docs: "https://shop.luxonis.com/collections/oak-cameras-1"
   checked: 2026-12-23
   page: luxonis-oak-d
+  cad: {format: step, url: "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK4-D/260430_OAK4-D-ALL_CCMS_ENCLOSURE.step"}
 
 - id: stereolabs-zed-mini
   maker: stereolabs
@@ -203,6 +213,7 @@
   docs: "https://docs.stereolabs.com/docs/development/zed-sdk/modules/depth-sensing/depth-settings"
   checked: 2026-12-23
   page: stereolabs-zed
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-2i
   maker: stereolabs
@@ -216,6 +227,7 @@
   checked: 2026-12-23
   page: stereolabs-zed
   note: Range with the wide lens
+  cad: {format: step, url: "https://www.stereolabs.com/3dmodels", note: "a file for each ZED camera and lens, with its size and mass"}
 
 - id: stereolabs-zed-x-nano
   maker: stereolabs
@@ -228,6 +240,7 @@
   docs: "https://www.stereolabs.com/products/zed-x"
   checked: 2026-12-23
   page: stereolabs-zed
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-x-mini
   maker: stereolabs
@@ -240,6 +253,7 @@
   docs: "https://www.stereolabs.com/products/zed-x"
   checked: 2026-12-23
   page: stereolabs-zed
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-x
   maker: stereolabs
@@ -252,6 +266,7 @@
   docs: "https://www.stereolabs.com/products/zed-x"
   checked: 2026-12-23
   page: stereolabs-zed
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-r-gs
   maker: stereolabs
@@ -265,6 +280,7 @@
   checked: 2026-12-29
   page: stereolabs-zed
   note: Global shutter, IP69K. Depth to 20 m at most, says the maker, and no best range. 60 pictures a second at the full size, 120 at 600 lines. Needs ZED SDK 5.7, not out on 2026-12-29
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-r-hdr
   maker: stereolabs
@@ -278,6 +294,7 @@
   checked: 2026-12-29
   page: stereolabs-zed
   note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 12 m is the best range, 20 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-r-max-hdr
   maker: stereolabs
@@ -291,6 +308,7 @@
   checked: 2026-12-29
   page: stereolabs-zed
   note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 16 m is the best range, 28 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29
+  cad: {same_as: stereolabs-zed-2i}
 
 # ---- 2D lidars ----
 
@@ -306,6 +324,7 @@
   checked: 2026-12-23
   page: slamtec-rplidar
   note: "The price is that of the warehouses in China and Germany; from the one in the USA it costs a little more. With USB board and cable. DFRobot asks the same and had none on 2026-12-29"
+  cad: {format: step, url: "https://www.slamtec.com/en/support/lidar", note: "of the development kit, with its USB board"}
 
 - id: slamtec-rplidar-a1m8
   maker: slamtec
@@ -319,6 +338,7 @@
   checked: 2026-12-23
   page: slamtec-rplidar
   note: The angle step is up to the figure shown
+  cad: {format: iges, url: "https://files.waveshare.com/wiki/RPLIDAR-C1/RPLIDAR_A1M8_%28iges%29.zip", by: waveshare, note: "surfaces, not a solid"}
 
 - id: slamtec-rplidar-a2m12
   maker: slamtec
@@ -367,6 +387,7 @@
   docs: "https://www.slamtec.com/en/s3"
   checked: 2026-12-23
   page: slamtec-rplidar
+  cad: {format: step, url: "https://www.slamtec.com/en/support/rplidar-s3"}
 
 - id: ldrobot-ld19
   maker: ldrobot
@@ -381,6 +402,7 @@
   checked: 2026-12-23
   page: ldrobot-ld19
   note: 10 turns a second are usual; the error is an average. This shop says that it is discontinued, read on 2026-12-24
+  cad: {format: step, url: "https://files.waveshare.com/upload/d/d2/DTOF-LIDAR-LD19-STEP.zip", by: waveshare, note: "a small, simple shape"}
 
 - id: ldrobot-stl-27l
   maker: ldrobot
@@ -409,6 +431,7 @@
   checked: 2026-12-23
   page: livox-mid-360
   note: Error at 10 m. The price is Livox's list price before US tariffs, as DroneXL reports it
+  cad: {format: step, url: "https://terra-1-g.djicdn.com/65c028cd298f4669a7f0e40e50ba1131/Mid360/mid-360-asm.stp"}
 
 - id: livox-mid-360s
   maker: livox
@@ -421,6 +444,7 @@
   docs: "https://www.livoxtech.com/mid-360s"
   checked: 2026-12-24
   page: livox-mid-360
+  cad: {format: step, url: "https://terra-1-g.djicdn.com/65c028cd298f4669a7f0e40e50ba1131/Mid-360S/Mid-360S%203D%20Model/mid-360S.stp"}
 
 - id: livox-mid-360l
   maker: livox
@@ -496,6 +520,7 @@
   docs: "https://www.adafruit.com/product/4754"
   checked: 2026-12-23
   page: ceva-bno085
+  mount: {board_mm: "25.4 x 22.86 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 20.32], [2.5, 22.86, 2.54], [2.5, 22.86, 20.32]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: adafruit-bno055-2472
   maker: adafruit
@@ -508,6 +533,8 @@
   docs: "https://www.adafruit.com/product/2472"
   checked: 2026-12-23
   page: ceva-bno085
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/2472%20BNO055%20Breakout/2472%20BNO055%20Breakout.step", licence: MIT}
+  mount: {board_mm: "26.67 x 20.32 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 17.78], [2.5, 24.13, 2.54], [2.5, 24.13, 17.78]], above_mm: 2.66, below_mm: 0, from: cad}
 
 - id: adafruit-lsm6dsox-4438
   maker: adafruit
@@ -548,6 +575,8 @@
   checked: 2026-12-24
   page: raspberry-pi-camera
   note: 120 pictures a second at 1536 x 864, 56 at 2304 x 1296. Rolling shutter
+  cad: {format: step, url: "https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip", file: Camera_module_3_std_model_simple.stp}
+  mount: {board_mm: "23.86 x 25 x 0.67", holes: [[2.2, 9.36, 2], [2.2, 9.36, 23], [2.2, 21.86, 2], [2.2, 21.86, 23]], above_mm: 6.96, below_mm: 2.63, from: cad, note: "The file draws the board 0.67 mm thick, the maker's drawing says 1.12 mm"}
 
 - id: raspberry-pi-camera-module-3-wide
   maker: raspberry-pi
@@ -561,6 +590,8 @@
   checked: 2026-12-24
   page: raspberry-pi-camera
   note: 120 pictures a second at 1536 x 864, 56 at 2304 x 1296. Rolling shutter
+  cad: {format: step, url: "https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip", file: Camera_module_3_wide_model_simple.stp}
+  mount: {board_mm: "23.86 x 25 x 0.67", holes: [[2.2, 9.36, 2], [2.2, 9.36, 23], [2.2, 21.86, 2], [2.2, 21.86, 23]], above_mm: 8.11, below_mm: 2.63, from: cad, note: The file draws the board 0.67 mm thick}
 
 - id: raspberry-pi-camera-module-2
   maker: raspberry-pi
@@ -574,6 +605,8 @@
   checked: 2026-12-24
   page: raspberry-pi-camera
   note: 206 pictures a second at 640 x 480, 47 at 1080p. Another sensor inside since November 2026. Out of stock at this shop on 2026-12-24
+  cad: {format: drawing, url: "https://datasheets.raspberrypi.com/camera/camera-module-2-mechanical-drawing.pdf"}
+  mount: {board_mm: "23.86 x 25", holes: [[2.2, 2, 2], [2.2, 2, 23], [2.2, 14.5, 2], [2.2, 14.5, 23]], from: drawing, note: "The plug for the ribbon cable lies along the right edge"}
 
 - id: raspberry-pi-global-shutter-camera
   maker: raspberry-pi
@@ -587,6 +620,8 @@
   checked: 2026-12-24
   page: raspberry-pi-camera
   note: Takes C and CS lenses. Mass and size without a lens. Out of stock at this shop on 2026-12-24
+  cad: {format: drawing, url: "https://datasheets.raspberrypi.com/gs-camera/gs-camera-mechanical-drawing.pdf"}
+  mount: {board_mm: "38 x 38 x 1.4", holes: [[2.5, 4, 4], [2.5, 4, 34], [2.5, 34, 4], [2.5, 34, 34]], above_mm: 17.35, below_mm: 6.49, from: drawing, note: "Without a lens. Below is its back cover, 39.5 mm square, with two holes of 2.5 mm. The block for the tripod stands out at the lower edge"}
 
 - id: raspberry-pi-hq-camera
   maker: raspberry-pi
@@ -600,6 +635,8 @@
   checked: 2026-12-24
   page: raspberry-pi-camera
   note: 120 pictures a second at 1332 x 990, 50 at 2028 x 1080. Without a lens; sold with an M12 mount too. Out of stock at this shop on 2026-12-24
+  cad: {format: drawing, url: "https://datasheets.raspberrypi.com/hq-camera/hq-camera-cs-mechanical-drawing.pdf"}
+  mount: {board_mm: "38 x 38 x 1.4", holes: [[2.5, 4, 4], [2.5, 4, 34], [2.5, 34, 4], [2.5, 34, 34]], above_mm: 17.35, below_mm: 2.75, from: drawing, note: "The CS version without a lens. The block for the tripod stands out at the lower edge"}
 
 - id: raspberry-pi-ai-camera
   maker: raspberry-pi
@@ -719,6 +756,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: 60 pictures a second at the full size, 120 at 960 x 600. Price without a cable. No protection class named
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-x-one-s
   maker: stereolabs
@@ -732,6 +770,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: IP69K with the wide lens; with the narrow and the fisheye lens only if sold from the last quarter of 2026 on. The shop preselects the fisheye lens of 204 x 137°, which costs more. Without a cable
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-x-one-4k
   maker: stereolabs
@@ -745,6 +784,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: Rolling shutter. Only 15 pictures a second at the full size, 60 at 1080p. Without a cable
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-r-one-hdr
   maker: stereolabs
@@ -758,6 +798,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. With a mount that tilts. Without a cable. Needs ZED SDK 5.7, not out on 2026-12-29
+  cad: {same_as: stereolabs-zed-2i}
 
 - id: stereolabs-zed-r-one-gs
   maker: stereolabs
@@ -771,6 +812,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: IP69K, -20 to 60 °C. With a mount that tilts. Without a cable. Needs ZED SDK 5.7, not out on 2026-12-29
+  cad: {same_as: stereolabs-zed-2i}
 
 # ---- cameras, for USB ----
 
@@ -1217,6 +1259,7 @@
   checked: 2026-12-29
   page: smart-camera
   note: IP67. The version with autofocus. 48 TOPS with int8; its shop writes 52. Full speed needs PoE+ (802.3at) or 25 W on USB
+  cad: {format: step, url: "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK4-S/251013_010_OAK4-S_Customer_Assembly.step"}
 
 # ---- 2D lidars of other makers ----
 
@@ -1411,6 +1454,8 @@
   checked: 2026-12-24
   page: encoder
   note: Always address 0x36. 12 bits. The magnet is not in the box. Out of stock at the maker's shop on 2026-12-24
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/6357%20AS5600%20Magnetic%20Sensor/6357%20AS5600%20Magnetic%20Sensor.step", licence: MIT}
+  mount: {board_mm: "25.4 x 17.78 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 15.24], [2.5, 22.86, 2.54], [2.5, 22.86, 15.24]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: ams-osram-as5047p-adapter-board
   maker: ams-osram
@@ -1437,6 +1482,7 @@
   checked: 2026-12-24
   page: encoder
   note: The full angle comes as a pulse of 12 bits, 1,000 times a second. For 1/2 inch hexagon shafts, with inserts for others. Up to 10,000 rpm
+  cad: {format: step, url: "https://www.revrobotics.com/content/cad/REV-11-3174.STEP"}
 
 - id: ctr-electronics-cancoder
   maker: ctr-electronics
@@ -1558,6 +1604,7 @@
   checked: 2026-12-24
   page: distance-sensor
   note: "18° wide. The signal pins take 3 or 5 V"
+  mount: {board_mm: "25.4 x 17.78 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 15.24], [2.5, 22.86, 2.54], [2.5, 22.86, 15.24]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: pololu-vl53l1x-3415
   maker: pololu
@@ -1571,6 +1618,8 @@
   checked: 2026-12-24
   page: distance-sensor
   note: "4 m only in the dark; the short mode reaches about 1.3 m, stands the most light and gives the 50 Hz, the others 30. Same address for each at the start"
+  cad: {format: step, url: "https://www.pololu.com/file/0J1195/vl53l0x-vl53l1x-vl53l3cx-vl53l4cd-carrier-model.step"}
+  mount: {board_mm: "12.7 x 17.78 x 1.02", holes: [[2.18, 10.16, 2.54], [2.18, 10.16, 15.24]], above_mm: 1.19, below_mm: 0.01, from: cad}
 
 - id: pololu-vl53l7cx-3418
   maker: pololu
@@ -1584,6 +1633,8 @@
   checked: 2026-12-28
   page: distance-sensor
   note: "With 8 x 8 zones a grey thing of 17 % is seen to 0.8 m in the dark and to 0.35 m in 5,000 lux; a white one to 2 m and 0.5 m (inner zones, typical)"
+  cad: {format: step, url: "https://www.pololu.com/file/0J1996/vl53l7cx-carrier-model.step"}
+  mount: {board_mm: "12.7 x 17.78 x 1.02", holes: [[2.18, 10.16, 2.54], [2.18, 10.16, 15.24]], above_mm: 1.6, below_mm: 0, from: cad}
 
 - id: sparkfun-vl53l5cx-18642
   maker: sparkfun
@@ -1638,6 +1689,7 @@
   checked: 2026-12-24
   page: distance-sensor
   note: Nearer than 10 cm it reads as if far away. 26 Hz is computed from 38 ms. Its signal goes up to about 3 V
+  mount: {board_mm: "44.5 x 13 x 1.5", holes: [[3.2, 3.75, 6.5], [3.2, 40.75, 6.5]], above_mm: 12, below_mm: 0, out_mm: {lower: 5.9}, from: cad, note: "This is its housing with the two ears, not a board. The plug stands out at the lower edge"}
 
 # ---- sensors for a line or an edge, by reflected light ----
 
@@ -1720,6 +1772,8 @@
   checked: 2026-12-24
   page: force-sensor
   note: Always address 0x2A. The second input is on boards since June 2025
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/4538%20NAU7802/4538%20NAU7802%20Rev%20C.step", licence: MIT}
+  mount: {board_mm: "25.4 x 22.86 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 20.32], [2.5, 22.86, 2.54], [2.5, 22.86, 20.32]], above_mm: 8.55, below_mm: 1.88, from: cad}
 
 - id: alpha-mf01a-fsr-166
   maker: alpha
@@ -1789,6 +1843,7 @@
   checked: 2026-12-24
   page: touch-sensor
   note: Address 0x5A, and three others
+  mount: {board_mm: "33.02 x 19.18 x 1.57", holes: [[2.5, 2.54, 2.67], [2.5, 30.48, 2.67]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: wowrobo-wowskin
   maker: wowrobo
@@ -1858,6 +1913,7 @@
   checked: 2026-12-24
   page: current-sensor
   note: "26 V is where the chip breaks. Too low for a pack of 8 LiFePO4 cells, and too tight for 6 Li-ion cells. Four addresses"
+  mount: {board_mm: "25.4 x 20.32 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 17.78], [2.5, 22.86, 2.54], [2.5, 22.86, 17.78]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: adafruit-ina3221-6062
   maker: adafruit
@@ -1871,6 +1927,8 @@
   checked: 2026-12-24
   page: current-sensor
   note: "3.2 A on each branch. Two addresses"
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/6062%20INA3221%20Power%20Monitor/6062%20INA3221%20Power%20Monitor.step", licence: MIT}
+  mount: {board_mm: "38.35 x 22.86 x 1.57", holes: [[2.5, 2.54, 20.32], [2.5, 35.81, 20.32]], above_mm: 8.4, below_mm: 1.93, from: cad, note: "With the terminal block, whose pins reach out below"}
 
 - id: adafruit-ina260-4226
   maker: adafruit
@@ -1897,6 +1955,7 @@
   checked: 2026-12-24
   page: current-sensor
   note: Address 0x40 at the start. The one for 36 V and 48 V packs
+  mount: {board_mm: "25.4 x 20.32 x 1.57", holes: [[2.5, 2.54, 17.78], [2.5, 22.86, 17.78]], above_mm: 8.5, below_mm: 2.03, from: cad, note: "With the terminal block, whose pins reach out below"}
 
 - id: texas-instruments-ina226
   maker: texas-instruments
@@ -1923,6 +1982,8 @@
   checked: 2026-12-24
   page: current-sensor
   note: "1.65 V means no current, then 26.4 mV for each ampere. Only 3.3 V; others go to 200 A or take 5 V. The size is turned from inches"
+  cad: {format: step, url: "https://www.pololu.com/file/0J2048/acs72981xlr-current-sensor-large-carriers.step"}
+  mount: {board_mm: "30.48 x 35.56 x 1.58", holes: [[3.2, 26.67, 3.81], [3.2, 26.67, 31.75]], above_mm: 1.6, below_mm: 0, from: cad, note: "Two more holes, 8.4 mm wide, take the cables of the current"}
 
 # ---- GPS ----
 
@@ -1977,6 +2038,8 @@
   checked: 2026-12-24
   page: gps
   note: "0.8 cm with corrections. The antenna is bought apart"
+  cad: {format: step, url: "https://docs.sparkfun.com/SparkFun_LG290P_Quadband_GNSS_RTK_Breakout/assets/3d_model/cad_model.step"}
+  mount: {board_mm: "43.18 x 43.18 x 1.51", holes: [[3.1, 2.54, 2.54], [3.1, 2.54, 40.64], [3.1, 40.64, 2.54], [3.1, 40.64, 40.64]], above_mm: 4.33, below_mm: 2.37, out_mm: {left: 1.25, right: 7.45}, from: cad}
 
 - id: sparkfun-zed-f9p-sma
   maker: sparkfun
@@ -2005,6 +2068,7 @@
   checked: 2026-12-24
   page: climate-sensor
   note: Within 1 °C, 3 % humidity and 1 hPa
+  mount: {board_mm: "25.4 x 17.78 x 1.57", holes: [[2.54, 2.54, 2.54], [2.54, 22.86, 2.54], [2.5, 2.54, 15.24], [2.5, 22.86, 15.24]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: adafruit-sht40-4885
   maker: adafruit
@@ -2018,6 +2082,7 @@
   checked: 2026-12-24
   page: climate-sensor
   note: Within 0.2 °C and 1.8 % humidity, typically. Always address 0x44
+  mount: {board_mm: "25.4 x 17.78 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 15.24], [2.5, 22.86, 2.54], [2.5, 22.86, 15.24]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: adafruit-ds18b20-381
   maker: adafruit
@@ -2044,6 +2109,8 @@
   checked: 2026-12-24
   page: climate-sensor
   note: One number for all vapours together; it cannot tell gases apart. Run it for 48 hours first
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/5046%20BME688%20Sensor/5046%20BME688%20Sensor.step", licence: MIT}
+  mount: {board_mm: "25.4 x 17.78 x 1.57", holes: [[2.54, 2.54, 2.54], [2.54, 22.86, 2.54], [2.5, 2.54, 15.24], [2.5, 22.86, 15.24]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: adafruit-scd-41-5190
   maker: adafruit
@@ -2070,6 +2137,7 @@
   checked: 2026-12-24
   page: climate-sensor
   note: Always address 0x12. Takes up to 0.1 A
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/4632%20PMSA003I/4632%20PMSA003I.step", licence: MIT}
 
 - id: ldrobot-ld14p
   maker: ldrobot
@@ -2255,6 +2323,7 @@
   checked: 2026-12-29
   page: distance-sensor
   note: "Tells left, right, up and down. Sees a thing up to a few centimetres away. Its own light is infrared, so for colours add a white LED. Replaces the TCS34725 board, which is no longer made. Broadcom has stopped making this chip too: last orders June 2024, last delivery December 2024. The board was in stock on 2026-12-29"
+  mount: {board_mm: "25.4 x 17.78 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 15.24], [2.5, 22.86, 2.54], [2.5, 22.86, 15.24]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: seeed-studio-xiao-24ghz-mmwave
   maker: seeed-studio
@@ -2335,6 +2404,7 @@
   checked: 2026-12-29
   page: distance-sensor
   note: "Out of stock on 2026-12-29. The range is on white, indoors, in 750 lux. No figure for dark things or sun. On brown cardboard the error is up to 10 cm. Serial line at 921,600 baud. The power is computed from 80 mA"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/23285/SEN0682_64-8-dtof-matrix-sensor_cad_V1.0.zip"}
 
 - id: dfrobot-sen0378
   maker: dfrobot
@@ -2494,6 +2564,7 @@
   checked: 2026-12-29
   page: imu
   note: "Raw values only: the angles are worked out by a program on the PC, not on the board. The tenth is the air pressure. Four addresses, 0x4A to 0x4D. Without the pressure SEN0694, without compass too SEN0692, each cheaper"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/23757/SEN0696_10-dof-imu-sensor_cad_V1.0.zip"}
 
 - id: dfrobot-sen0374
   maker: dfrobot

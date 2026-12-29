@@ -44,6 +44,21 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Ball caster, 3/4" metal (955) | Pololu | 19 | 30 | — | [$4.49](https://www.pololu.com/product/955), 2026-12-25 | [2026-12-25](https://www.pololu.com/product/955) | 20 to 28 mm high, with its spacers. The diameter is that of the ball |
 | Ball caster, 1" plastic (2691) | Pololu | 25.4 | 16.5 | — | [$5.95](https://www.pololu.com/product/2691), 2026-12-25 | [2026-12-25](https://www.pololu.com/product/2691) | 29 mm high. The diameter is that of the ball |
 | Swivel caster, M8 stud (3621-0001-0001) | goBILDA | — | 105 | — | [$7.99](https://www.gobilda.com/swivel-caster-wheel-m8-x-1-25mm-male-stud/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/swivel-caster-wheel-m8-x-1-25mm-male-stud/) | Polyurethane on a ball-bearing swivel. The page names neither its load nor its height |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Mecanum wheel set, 96 mm (3213-3606-0002) | [STEP](https://www.gobilda.com/content/step_files/3213-3606-0002.zip) |
+| Omni wheel, 96 mm (3624-0014-0096) | [STEP](https://www.gobilda.com/content/step_files/3624-0014-0096.zip) |
+| Omni wheel, 72 mm (3624-0014-0072) | [STEP](https://www.gobilda.com/content/step_files/3624-0014-0072.zip) |
+| Hogback wheel, 96 mm (3626-0014-0096) | [STEP](https://www.gobilda.com/content/step_files/3626-0014-0096.zip) |
+| Ball caster, 3/4" metal (955) | [STEP](https://www.pololu.com/file/0J1641/pololu-ball-caster-with-0-750in-metal-ball.step) |
+| Ball caster, 1" plastic (2691) | [STEP](https://www.pololu.com/file/0J1176/pololu-ball-caster-with-1in-plastic-ball-and-plastic-rollers.step) |
+| Swivel caster, M8 stud (3621-0001-0001) | [STEP](https://www.gobilda.com/content/step_files/3621-0001-0001.zip) |
+| 43 mm wheel for an N20 motor | [STEP](https://github.com/makerspet/store/blob/main/WHEEL-43MM/v1.0.0/Wheel_43mm_v100.step), licence Apache-2.0 |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

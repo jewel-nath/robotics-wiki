@@ -26,6 +26,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | RPLIDAR S2 | 30 | 10 | 32,000 | — | 0.1125 | 80,000 | — | — | — | — | UART, USB | [$399](https://www.dfrobot.com/product-2616.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s2) | — |
 | RPLIDAR S2L | 18 | 8 | — | — | — | — | — | — | — | — | UART, USB | [$299](https://www.dfrobot.com/product-2617.html), 2026-12-24 | [2026-12-23](https://www.slamtec.com/en/s2) | — |
 | RPLIDAR S3 | 40 | 15 | 32,000 | — | — | — | — | — | — | — | UART, USB | [$549](https://www.dfrobot.com/product-2732.html), 2026-12-23 | [2026-12-23](https://www.slamtec.com/en/s3) | — |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| RPLIDAR C1 | [STEP](https://www.slamtec.com/en/support/lidar), of the development kit, with its USB board |
+| RPLIDAR A1M8 | [IGES](https://files.waveshare.com/wiki/RPLIDAR-C1/RPLIDAR_A1M8_%28iges%29.zip), by Waveshare, surfaces, not a solid |
+| RPLIDAR S3 | [STEP](https://www.slamtec.com/en/support/rplidar-s3) |
 <!-- models:end -->
 
 ## Specs

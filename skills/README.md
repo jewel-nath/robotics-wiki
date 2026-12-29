@@ -70,7 +70,7 @@ Read a skill's `SKILL.md` before you start the work. `built` means that its comm
 | [cad-drawings-and-checks](cad-drawings-and-checks/SKILL.md) | Make a dimensioned PDF drawing of a part, check a part for 3D printing, laser cutting or sheet bending, and test a part's strength, from the STEP and DXF files your CAD already writes, with text-to-cad's `cad` command | built | 2026-12-24 |
 | [cad-freecad-mcp](cad-freecad-mcp/SKILL.md) | Drive FreeCAD from an agent through the freecad-mcp server | built | 2026-12-24 |
 | [cad-freecad-parametric](cad-freecad-parametric/SKILL.md) | Keep a robot's CAD as scripts in git | built | 2026-12-24 |
-| [cad-freecad-scripting](cad-freecad-scripting/SKILL.md) | Write and debug FreeCAD Python scripts run headless by freecadcmd | built | 2026-12-23 |
+| [cad-freecad-scripting](cad-freecad-scripting/SKILL.md) | Write and debug FreeCAD Python scripts run headless by freecadcmd | built | 2026-12-29 |
 | [diagram-figures](diagram-figures/SKILL.md) | Choose how to draw a robot's figure | built | 2026-12-24 |
 | [fw-mcu](fw-mcu/SKILL.md) | Build, flash and debug robot MCU firmware from the shell with PlatformIO, arduino-cli, ESP-IDF idf.py, STM32CubeMX + CMake, the Pico SDK, Zephyr west, esptool, picotool, OpenOCD, probe-rs and SWD | researched | 2026-11-27 |
 | [fw-rtos-micro-ros](fw-rtos-micro-ros/SKILL.md) | Split robot MCU firmware into FreeRTOS or Zephyr tasks and put it on ROS 2 Jazzy with micro-ROS | researched | 2026-11-27 |

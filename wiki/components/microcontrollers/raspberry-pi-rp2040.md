@@ -32,6 +32,17 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Pico W | 2 | 133 | 264 | 2,048 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB, Wi-Fi, bluetooth | [$6](https://www.pishop.us/product/raspberry-pi-pico-w/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf) | — |
 | Pico 2 | 2 | 150 | 520 | 4,096 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB | [$5](https://www.pishop.us/product/raspberry-pi-pico-2/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) | — |
 | Pico 2 W | 2 | 150 | 520 | 4,096 | 26 | 3.3 | 1.8-5.5 | 51 × 21 × 1 | UART, I2C, SPI, USB, Wi-Fi, bluetooth | [$7](https://www.pishop.us/product/raspberry-pi-pico-2-w/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf) | Out of stock at this shop on 2026-12-24 |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| Pico | [STEP](https://datasheets.raspberrypi.com/pico/Pico-R3-step.zip); [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/pico.step), by sin1’s studio | 21 × 51 × 1 | 4 × Ø2.1, 11.4 × 47 apart, the first at (4.8, 2) | 2.73 above, 0 below | 1.3 past the lower edge |
+| Pico W | [STEP](https://datasheets.raspberrypi.com/picow/PicoW-step.zip) | 21 × 51 × 0.87 | 4 × Ø2.1 to 2.15, 11.4 × 47 apart, the first at (4.8, 2) | 2.73 above, 0.05 below | 1.35 past the upper edge. The file draws the board 0.87 mm thick, the data sheet says 1 mm |
+| Pico 2 | [STEP](https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-009061-CA-2-Pico%202%20-%203D%20STEP.zip), licence MIT | 21 × 51 × 0.91 | 4 × Ø2.1, 11.4 × 47 apart, the first at (4.8, 2) | 2.78 above, 0.07 below | 1.3 past the upper edge. The file draws the board 0.91 mm thick, the data sheet says 1 mm |
+| Pico 2 W | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/pico2w.step), by sin1’s studio | 21 × 51 × 1 | 4 × Ø2.1, 11.4 × 47 apart, the first at (4.8, 2) | 2.8 above, 0 below | 1.3 past the lower edge. Heights of small parts are estimated by the author |
 <!-- models:end -->
 
 ## Specs

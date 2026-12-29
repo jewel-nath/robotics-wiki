@@ -35,6 +35,18 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Maker | View (°) | Pixels | Rate (Hz) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | AI Camera | Raspberry Pi | 66.3 × 52.3 | 4056 × 3040 | up to 30 | 6 | 25 × 24 × 11.9 | CSI | [$74.95](https://www.pishop.us/product/raspberry-pi-ai-camera/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/camera/ai-camera-product-brief.pdf) | 30 pictures a second at 2028 x 1520, 10 at the full size. The focus is set by hand. Needs a Raspberry Pi, which loads the network into it |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| Camera Module 3 | [STEP](https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip), in it `Camera_module_3_std_model_simple.stp` | 23.86 × 25 × 0.67 | 4 × Ø2.2, 12.5 × 21 apart, the first at (9.36, 2) | 6.96 above, 2.63 below | The file draws the board 0.67 mm thick, the maker's drawing says 1.12 mm |
+| Camera Module 3 Wide | [STEP](https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip), in it `Camera_module_3_wide_model_simple.stp` | 23.86 × 25 × 0.67 | 4 × Ø2.2, 12.5 × 21 apart, the first at (9.36, 2) | 8.11 above, 2.63 below | The file draws the board 0.67 mm thick |
+| Camera Module 2 | [Drawing](https://datasheets.raspberrypi.com/camera/camera-module-2-mechanical-drawing.pdf) | 23.86 × 25 | 4 × Ø2.2, 12.5 × 21 apart, the first at (2, 2) | — | From the maker's drawing. The plug for the ribbon cable lies along the right edge |
+| Global Shutter Camera | [Drawing](https://datasheets.raspberrypi.com/gs-camera/gs-camera-mechanical-drawing.pdf) | 38 × 38 × 1.4 | 4 × Ø2.5, 30 × 30 apart, the first at (4, 4) | 17.35 above, 6.49 below | From the maker's drawing. Without a lens. Below is its back cover, 39.5 mm square, with two holes of 2.5 mm. The block for the tripod stands out at the lower edge |
+| High Quality Camera, CS mount | [Drawing](https://datasheets.raspberrypi.com/hq-camera/hq-camera-cs-mechanical-drawing.pdf) | 38 × 38 × 1.4 | 4 × Ø2.5, 30 × 30 apart, the first at (4, 4) | 17.35 above, 2.75 below | From the maker's drawing. The CS version without a lens. The block for the tripod stands out at the lower edge |
 <!-- models:end -->
 
 ## Which one

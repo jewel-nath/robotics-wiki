@@ -119,4 +119,5 @@ Print these before trusting a number, and write down the date and the printer's 
 ## Related
 
 - [cad-design-checks](../cad-design-checks/SKILL.md)
+- [A case for a bought board](../cad-freecad-scripting/SKILL.md#a-case-for-a-bought-board), from the maker's CAD file
 - [Checks to keep before printing](../../wiki/guides/choose-ai-tools-for-robot-hardware.md#checks-to-keep-whichever-tool-you-use)

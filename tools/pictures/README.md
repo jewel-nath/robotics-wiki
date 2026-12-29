@@ -111,7 +111,9 @@ On the page of a component the photo comes first. A button beside it shows the p
    It writes `pictures/3d/<row>.glb`, `.json` and `.txt` with the text of the licence, and the entry in `credits.yaml`.
 4. **Compare the two sizes that it prints,** and read on the maker's page what was changed since: Adafruit now solders a terminal block to boards
    that are drawn without one. Such a thing goes into `note`, which stands under the shape. A part of another size is another version: leave it out.
-5. Run `uv run tools/build_index.py`, which puts the model into `NOTICE`. Build the site with `uv run tools/build_site.py`, look at the page from all
+5. Is it a board? `uv run tools/measure_cad.py adafruit-bme280-2652` prints its holes and heights from the CAD file; with `--keep` they go into its row
+   ([the fields](../../docs/frontmatter.md#the-cad-file-and-the-holes-of-a-component)).
+6. Run `uv run tools/build_index.py`, which puts the model into `NOTICE`. Build the site with `uv run tools/build_site.py`, look at the page from all
    sides, and run `uv run tools/lint.py`.
 
 - **Another folder of the library** gets its entry under `folders`, after you have read its licence. M5Stack is MIT and Waveshare Apache-2.0. Espressif's

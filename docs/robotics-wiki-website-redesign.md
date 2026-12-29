@@ -298,6 +298,8 @@ SO-101, with the joints and limits of the maker's model.
 - **On the page of a component the photo stays,** because it shows more than the shape. A button beside it changes to 3D, and nothing of the 3D
   parts loads before that. Where several models have a shape, their names choose one. Under it stand the CAD file, how sure its measures are, and
   that nobody held it against the real part: [how one is made](../tools/pictures/README.md#a-components-3d-model).
+- **The CAD file, the holes and the heights** stand on the page of a component under its models, as a list that a phone shows whole and that needs no
+  script. The same for all components, with a field to filter it, is `wiki/components/cad/`: [the fields](frontmatter.md#the-cad-file-and-the-holes-of-a-component).
 
 ## 7. How it is built
 

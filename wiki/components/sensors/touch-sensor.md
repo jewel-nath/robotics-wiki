@@ -27,6 +27,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | DIGIT | GelSight | — | — | — | — | USB | [$355](https://www.gelsight.com/product/digit-tactile-sensor/), 2026-12-24 | [2026-12-24](https://digit.ml/digit) | 4 to 6 weeks to wait |
 | GelSight Mini | GelSight | — | — | — | — | USB | [$510](https://www.gelsight.com/product/gelsight-mini-system/), 2026-12-24 | [2026-12-24](https://www.gelsight.com/products/gelsightmini/) | The gel wears and is changed by hand. 4 to 6 weeks to wait |
 | 4 x 8 tactile array (SEN0705) | DFRobot | 20-50 | 49 | 5 | — | Gravity, UART | [$15.90](https://www.dfrobot.com/product-3117.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0705) | A field of 20 x 10 mm. 0.2 to 49 N on each point, converted from 20 g to 5 kg. It gives raw numbers, not newtons, and no push from the side. Several on one serial line. The SEN0704 with 6 x 6 points on 15 x 15 mm was out of stock on 2026-12-29 |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| MPR121 board (1982) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1982%20MPR121%20Stemma%20Breakout/1982%20MPR121Q%20QT.step) | 33.02 × 19.18 × 1.57 | 2 × Ø2.5, at (2.54, 2.67), (30.48, 2.67) | 2.96 above, 0 below | — |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

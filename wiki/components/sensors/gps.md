@@ -26,6 +26,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | GPS-RTK-SMA breakout ZED-F9P | SparkFun | — | up to 20 | 3.3 | 2.5 | 3.3-5 | 6.8 | 43.5 × 43.2 | USB, UART, I2C, SPI | [$259.95](https://www.sparkfun.com/sparkfun-gps-rtk-sma-breakout-zed-f9p-qwiic.html), 2026-12-24 | [2026-12-24](https://www.sparkfun.com/sparkfun-gps-rtk-sma-breakout-zed-f9p-qwiic.html) | 1 cm with corrections. The antenna is bought apart |
 | GNSS RTK kit with LoRa, 915 MHz (KIT0198-US) | DFRobot | 915 | 1 | — | 1 | 3.3-5 | — | — | Gravity, I2C, UART, lora | [$169](https://www.dfrobot.com/product-2970.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/kit0198-us) | 5 cm with its own base, within 1.5 km in the open. One position a second. Quectel's LC29H (DA) moves, the LC29H (BS) stands. For Europe the KIT0198-EU with 868 MHz. The voltage is that of the receiver on the robot; the base wants 5 to 10 V or USB C |
 | USB GPS receiver (TEL0138) | DFRobot | — | 1 | — | 2.5 | — | — | 38 × 49 × 16 | USB | [$13.30](https://www.dfrobot.com/product-2212.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2212.html) | An old chip, the u-blox UBX-G7020-KT. The antenna is inside |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| Quadband RTK breakout LG290P | [STEP](https://docs.sparkfun.com/SparkFun_LG290P_Quadband_GNSS_RTK_Breakout/assets/3d_model/cad_model.step) | 43.18 × 43.18 × 1.51 | 4 × Ø3.1, 38.1 × 38.1 apart, the first at (2.54, 2.54) | 4.33 above, 2.37 below | 1.25 past the left edge, 7.45 past the right edge |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

@@ -39,6 +39,7 @@ from common import (
     WIKI_SECTIONS,
     any_page,
     as_list,
+    cad_files,
     cost_words,
     courses,
     dig,
@@ -52,6 +53,7 @@ from common import (
     load_yaml,
     makers,
     model_rows,
+    mount_of,
     page_file,
     page_slug,
     papers,
@@ -352,7 +354,103 @@ def models_table(rows: list[dict]) -> str:
             columns.append(("Note", lambda row: cell(row.get("note"))))
         made = table([title for title, _ in columns], [[show(row) for _, show in columns] for row in group])
         blocks.append(f"**{kinds()[kind]['name']}**\n\n{made}" if len(groups) > 1 else made)
-    return "\n\n".join([f"{FIGURES} {PRICES}", *blocks])
+    return "\n\n".join([f"{FIGURES} {PRICES}", *blocks, *case_table(rows)])
+
+
+# ---- the CAD files of components, with holes and heights, for whoever draws a case ----
+
+PLACES = "A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts."
+UNCHECKED = "Nobody held these numbers against a real part: measure yours before you print."
+
+
+def number(value) -> str:
+    return f"{value:g}"
+
+
+def cad_link(file: dict) -> str:
+    """One CAD file: its format as the link, then who drew it when it was not the maker, which one of a .zip, its licence and what one must know."""
+    drawn = makers().get(file.get("by"), {}).get("name") or file.get("by")
+    words = [f"by {drawn}" if drawn else "", f"in it `{file['file']}`" if file.get("file") else "", f"licence {file['licence']}" if file.get("licence") else "", file.get("note") or ""]
+    return f"[{fixed_words('cad_formats')[file['format']]['name']}]({file['url']})" + "".join(f", {cell(word)}" for word in words if word)
+
+
+def close(values: list[float], apart: float = 0.06) -> list[float]:
+    """The values without those that differ by less than a drawing's rounding: [3.5, 3.51, 26.5] gives [3.5, 26.5]."""
+    found: list[float] = []
+    for value in sorted(values):
+        if not found or value - found[-1] > apart:
+            found.append(value)
+    return found
+
+
+def holes_text(holes: list[list]) -> str:
+    """'4 × Ø2.1, 11.4 × 47 apart, the first at (4.8, 2)'. Four holes at the corners of a rectangle are told by their distance."""
+    said, sizes = [], close([hole[0] for hole in holes])
+    for size, larger in reversed(list(zip(sizes, [*sizes[1:], float("inf")]))):
+        same = [hole for hole in holes if size <= hole[0] < larger]
+        xs, ys, most = close([x for _, x, _ in same]), close([y for _, _, y in same]), max(hole[0] for hole in same)
+        if len(same) == 4 and len(xs) == len(ys) == 2:
+            where = f"{number(round(xs[1] - xs[0], 2))} × {number(round(ys[1] - ys[0], 2))} apart, the first at ({number(xs[0])}, {number(ys[0])})"
+        else:
+            where = "at " + ", ".join(f"({number(x)}, {number(y)})" for _, x, y in same)
+        said.append(f"{len(same)} × Ø{number(size)}{f' to {number(most)}' if most > size else ''}, {where}")
+    return "; ".join(said)
+
+
+def mount_cells(mount: dict | None) -> list[str]:
+    """The board, its holes, the heights, and what sticks out with the notes, as the tables show them."""
+    if not mount:
+        return ["—"] * 4
+    heights = [f"{number(mount[key])} {word}" for key, word in (("above_mm", "above"), ("below_mm", "below")) if mount.get(key) is not None]
+    out = [f"{number(value)} past the {side} edge" for side, value in (mount.get("out_mm") or {}).items()]
+    notes = [", ".join(out), "From the maker's drawing" if mount["from"] == "drawing" else "", mount.get("note") or ""]
+    return [mount["board_mm"].replace(" x ", " × "), holes_text(mount["holes"]) or "none for screws", ", ".join(heights) or "—", cell(". ".join(filter(None, notes)))]
+
+
+CASE_COLUMNS = ["CAD file", "Board (mm)", "Holes (mm)", "Parts (mm)", "What stands out (mm), and notes"]
+
+
+def case_cells(row: dict) -> list[str]:
+    return ["; ".join(map(cad_link, cad_files(row))) or "—", *mount_cells(mount_of(row))]
+
+
+def cases(rows: list[dict]) -> list[tuple[str, list[str]]]:
+    """(models, cells) for those with a CAD file or with numbers. Models that share all of it, such as one board with more memory, share a line."""
+    shared: dict[tuple, list[str]] = {}
+    for row in rows:
+        if cad_files(row) or mount_of(row):
+            shared.setdefault(tuple(case_cells(row)), []).append(row["model"])
+    return [("; ".join(names), list(cells)) for cells, names in shared.items()]
+
+
+def case_table(rows: list[dict]) -> list[str]:
+    """For a component's page: the CAD files of its models, and the numbers that a case needs. Nothing when no model has a file."""
+    if not cases(rows):
+        return []
+    with_numbers = any(mount_of(row) for row in rows)
+    width = None if with_numbers else 1
+    made = table(["Model", *CASE_COLUMNS[:width]], [[cell(names), *cells[:width]] for names, cells in cases(rows)])
+    return [f"**To draw a case or a mount**\n\n{f'{PLACES} {UNCHECKED}' if with_numbers else 'Measure your own part before you print.'}\n\n{made}"]
+
+
+def rows_with_cad(folder: str) -> list[dict]:
+    return [row for path, row in model_rows() if path.name == folder and section_of(row) == "components" and (cad_files(row) or mount_of(row))]
+
+
+def cad_index() -> str:
+    """Every component with a CAD file or with its holes, one line each, so that a search for its name gives all that somebody needs."""
+    base = ROOT / "wiki" / "components" / "cad"
+    by_slug, blocks, count, numbers = row_pages(), [], 0, 0
+    for folder, about in fixed_words(SHELVES["components"].folders).items():
+        lines = []
+        for row in sorted(rows_with_cad(folder), key=lambda row: (maker_name(row).lower(), row["model"].lower())):
+            page = by_slug.get(row.get("page"))
+            name = f"[{cell(row['model'])}]({href(page, base)})" if page else cell(row["model"])
+            lines.append([f"{name} `{row['id']}`", maker_name(row), *case_cells(row)])
+            count, numbers = count + 1, numbers + bool(mount_of(row))
+        if lines:
+            blocks.append(f"## {about['name']}\n\n{table(['Model', 'Maker', *CASE_COLUMNS], lines)}")
+    return "\n\n".join([f"**{count} components** with a CAD file or a drawing, {numbers} of them with their holes and heights as numbers.", f"{PLACES} {UNCHECKED}", *blocks])
 
 
 @dataclass
@@ -1179,6 +1277,7 @@ SECTIONS: dict[str, Callable[[], str]] = {
     "wiki/robots/README.md": robots_index,
     "wiki/robots/models/README.md": robot_models_index,
     "wiki/components/README.md": components_index,
+    "wiki/components/cad/README.md": cad_index,
     "wiki/lab-tools/README.md": lab_tools_index,
     "wiki/software/README.md": tools_index("software"),
     "wiki/robot-learning/README.md": tools_index("robot-learning"),

@@ -32,6 +32,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | STS3025BL (ST-3025-C002) | 0.98 | 3.92 | 85 | 12 | 4.4 | — | 4,096 | 89 | 40 × 20 × 40 | TTL bus | [$76.99](https://www.waveshare.com/st3025-servo.htm), 2026-12-24 | [2026-12-24](https://www.feetechrc.com/12v-40kg-metal-tooth-large-torque-brushless-motor-magnetic-coding-double-shaft-ttl-series-steering-gear) | The C001 of the same name turns at 170 rpm with half the torque |
 | SCS0009 (SC-0090-C001) | 0.07 | 0.23 | 100 | 4-7.4 | 1 | — | — | 13.2 | 23.2 × 12.1 × 25.25 | TTL bus | [$9](https://www.seeedstudio.com/Feetech-SCS0009-Servo-p-6535.html), 2026-12-24 | [2026-12-24](https://www.feetechrc.com/6v-23kg-serial-bus-steering-gear_65522) | Torque and speed at 6 V. Turns 300°, in 1,024 steps |
 | SM8512BL (SM-8512-C001) | 2.75 | 8.34 | 60 | 12 | 7.9 | — | 4,096 | 215 | 62 × 34 × 47 | RS485 | [$212](https://aifitlab.com/products/feetech-sm8512bl-servo-motor), 2026-12-25 | [2026-12-24](https://www.feetechrc.com/12v-85-kgcm-serial-rs485-bus-steering-gear) | 0.167 s for 60° |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| STS3215, 12 V (ST-3215-C018); STS3215, 7.4 V (ST-3215-C001); STS3215, 7.4 V, gears 1/191 (ST-3215-C044); STS3215, 7.4 V, gears 1/147 (ST-3215-C046) | [STEP](https://files.waveshare.com/upload/5/59/ST3215-3D.zip), by Waveshare, Waveshare sells this servo as ST3215 |
 <!-- models:end -->
 
 ## Which one

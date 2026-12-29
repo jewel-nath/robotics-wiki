@@ -26,6 +26,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Gemini 335Lg | 0.25-6 | 0.17 | 90 × 65 | 1280 × 800 | up to 60 | — | 95 | 3.8 | — | 164 | 124 × 29 × 36 | GMSL2, USB | [$429](https://store.orbbec.com/products/gemini-335lg), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/orbbec_gemini_335lg/), a seller's figures | 60 pictures a second at 848 x 480, 30 at the full size. IP65 with a cable that is IP65 too. Power on GMSL2, at most 7.5 W. A switch under its metal lid chooses GMSL2 or USB. With a cable |
 | Gemini 305g | 0.07-0.5 | 0.04 | 88 × 65 | 1280 × 800 | up to 60 | — | 18 | 2.6 | 12 | 116 | 42 × 42 × 40 | GMSL2, USB C | [$279](https://store.orbbec.com/products/gemini-305g), 2026-12-29 | [2026-12-29](https://www.orbbec.com/products/stereo-vision-camera/gemini-305g/) | Depth 60 times a second at 848 x 480, 30 at the full size. IP65 only with the GMSL2 plug connected. With a cable. GMSL2 needs driver 1.2.12 or newer. The Gemini 305 for USB weighs 68 g and costs less |
 | Gemini 345Lg | 0.3-6 | 0.19 | 104 × 87 | 1280 × 960 | 30 | 6 | 88 | 3.6 | 12 | — | — | GMSL2, USB C | [$519](https://store.orbbec.com/products/gemini-345lg), 2026-12-29 | [2026-12-29](https://store.orbbec.com/products/gemini-345lg) | IP67, -20 to 65 °C. Its GMSL2 plug has code C, that of the 335Lg code Z. GMSL2 needs driver 1.2.10 or newer. View and nearest distance are those of the wide setting; it works to 10 m. With a cable of 1 m |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Gemini 335 | [STEP](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini2%26Gemini335_CAD_Files_V2.0.zip), for the Gemini 2 too, with its field of view drawn as a solid |
+| Gemini 336L | [STEP](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini_336L_CAD_Files.zip), with its field of view drawn as a solid |
+| Gemini 335Lg | [STEP](https://orbbec-debian-repos-aws.s3.amazonaws.com/product/Gemini_335Lg_CAD_files.zip), with its field of view drawn as a solid |
 <!-- models:end -->
 
 ## Specs

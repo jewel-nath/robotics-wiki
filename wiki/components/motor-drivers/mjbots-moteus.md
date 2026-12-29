@@ -25,6 +25,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | moteus-c1 | 10-51 | 1 | 5 | 20 | 8.9 | 38 × 38 × 9 | CAN | [$69](https://mjbots.com/products/moteus-c1), 2026-12-25 | [2026-12-25](https://github.com/mjbots/moteus#specifications) | 51 V is the very most. 5 A uncooled, 14 A cooled; at most 250 W, and less above 28 V. Developer kit $149 |
 | moteus-n1 | 10-54 | 1 | 9 | 100 | 14.6 | 46 × 46 × 8 | CAN | [$149](https://mjbots.com/products/moteus-n1), 2026-12-25 | [2026-12-25](https://github.com/mjbots/moteus#specifications) | Sold out on 2026-12-25. 54 V is the very most. 9 A uncooled, 26 A cooled; at most 1333 W, and less above 36 V. Developer kit $284 |
 | moteus-x1 | 10-54 | 1 | 25 | 120 | 23.8 | 56 × 56 × 10 | CAN | [$175](https://mjbots.com/products/moteus-x1), 2026-12-25 | [2026-12-25](https://github.com/mjbots/moteus#specifications) | 54 V is the very most. 25 A uncooled, 62 A cooled; at most 1000 W, and less above 36 V. Developer kit $306 |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| moteus-c1 | [STEP](https://github.com/mjbots/moteus/blob/main/hw/c1/r1.2/20240305-moteus-c1-r1_2.step), licence Apache-2.0 | 38 × 38 × 1.6 | 4 × Ø2.5, 32 × 32 apart, the first at (3, 3) | 5.6 above, 2.3 below | — |
+| moteus-n1 | [STEP](https://github.com/mjbots/moteus/blob/main/hw/n1/r1.3/20230523-moteus-n1-r1_3-mechanical.step), licence Apache-2.0 | 46 × 46 × 1.6 | 4 × Ø2.6, 40 × 40 apart, the first at (3, 3) | 5.6 above, 5.6 below | — |
 <!-- models:end -->
 
 ## Which one

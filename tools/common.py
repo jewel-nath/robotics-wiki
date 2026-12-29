@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import functools
 import importlib
+import json
 import os
 import re
 import sys
@@ -141,6 +142,37 @@ def model_files() -> list[Path]:
 def model_rows() -> list[tuple[Path, dict]]:
     """Every model of every models.yaml, with the folder it stands in, in the order of the files."""
     return [(path.parent, row) for path in model_files() for row in load_yaml(path) or []]
+
+
+@functools.cache
+def rows_by_id() -> dict[str, dict]:
+    return {row["id"]: row for _, row in model_rows()}
+
+
+@functools.cache
+def shape_of(name: str) -> dict | None:
+    """What pictures/3d/ says about the 3D model of a component, its CAD file among it. None for a component without one."""
+    file = PICTURES / "3d" / f"{name}.json"
+    return json.loads(read_text(file)).get("part") if file.is_file() else None
+
+
+def cad_files(row: dict) -> list[dict]:
+    """The CAD files of a component: the one its row names, then the one that its 3D model was made from. Each with `url`, `format`, and `by`
+    when it is not the maker's own."""
+    named, shape = row.get("cad") or {}, shape_of(row["id"])
+    if named.get("same_as"):
+        return cad_files(rows_by_id()[named["same_as"]])
+    files = [named] if named else []
+    if shape:
+        drawn = {} if not shape.get("grade") else {"by": picture_credits()[f"3d/{row['id']}"]["by"]}
+        files.append({"url": shape["cad"], "format": "step"} | drawn)
+    return files
+
+
+def mount_of(row: dict) -> dict | None:
+    """The outline of a component's board, its holes and its heights."""
+    same = dig(row, "cad", "same_as")
+    return mount_of(rows_by_id()[same]) if same else row.get("mount")
 
 
 @functools.cache

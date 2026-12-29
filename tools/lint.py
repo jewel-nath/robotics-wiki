@@ -41,6 +41,7 @@ from common import (
     any_page,
     as_date,
     as_list,
+    cad_files,
     calculators,
     courses,
     dig,
@@ -65,6 +66,7 @@ from common import (
     read_text,
     rel,
     replace_index,
+    rows_by_id,
     tool_sets,
     utf8_output,
     ways,
@@ -301,6 +303,63 @@ def check_models(report: Report, schema: dict, known_makers: set[str], old_price
                 report.error(where, "E020", "'docs' must be a link")
             if not is_empty(row.get("page")) and row["page"] not in slugs:
                 report.error(where, "E020", f"page '{row['page']}' does not exist")
+            check_cad(report, where, row, rules, known_makers)
+
+
+def check_cad(report: Report, where: str, row: dict, rules: dict, known_makers: set[str]) -> None:
+    """The CAD file of a component, and the outline, holes and heights of its board."""
+    cad, mount = row.get("cad"), row.get("mount")
+    if "cad" in row and not isinstance(cad, dict) or "mount" in row and not isinstance(mount, dict):
+        report.error(where, "E033", "'cad' and 'mount' are mappings; leave the field out when nothing is known")
+        return
+    if cad and "same_as" in cad:
+        other = rows_by_id().get(cad["same_as"])
+        if len(cad) > 1 or mount:
+            report.error(where, "E033", "'same_as' stands alone: file, holes and heights are those of the other row")
+        if other is None or dig(other, "cad", "same_as") or not (other.get("cad") or other.get("mount")):
+            report.error(where, "E033", f"'cad.same_as' names '{cad['same_as']}', which is no row with a CAD file of its own")
+        return
+    for name, value, about in (("cad", cad, rules["cad"]), ("mount", mount, rules["mount"])):
+        if value is None:
+            continue
+        for field in about["required"]:
+            if field != "holes" and is_empty(value.get(field)) or field not in value:
+                report.error(where, "E033", f"'{name}' needs '{field}'")
+        for field in value:
+            if field not in about["required"] + about["optional"]:
+                report.error(where, "E033", f"'{name}' has the unknown field '{field}'; allowed: {', '.join(about['required'] + about['optional'])}")
+    if cad:
+        check_enum(report, where, "cad.format", cad.get("format"), list(fixed_words("cad_formats")))
+        if not str(cad.get("url")).startswith("https://"):
+            report.error(where, "E033", "'cad.url' must be a link that starts with https://")
+        if not is_empty(cad.get("by")) and cad["by"] not in known_makers:
+            report.error(where, "E033", f"'cad.by' is '{cad['by']}', which is not in {MAKERS}. Leave it out when the maker drew the file")
+        if cad.get("by") == row.get("maker") and cad.get("by"):
+            report.error(where, "E033", "'cad.by' is the maker: leave it out")
+    if mount:
+        check_mount(report, where, mount, rules["mount"])
+        if mount.get("from") == "cad" and not cad_files(row):
+            report.error(where, "E033", "'mount.from' is 'cad', and the row names no CAD file")
+
+
+def check_mount(report: Report, where: str, mount: dict, rules: dict) -> None:
+    """The holes lie on the board, and the board has three sides."""
+    check_enum(report, where, "mount.from", mount.get("from"), rules["from"])
+    size = [float(side) for side in str(mount.get("board_mm")).split(" x ")] if SIZE.fullmatch(str(mount.get("board_mm"))) and "Ø" not in str(mount["board_mm"]) else []
+    if len(size) not in (2, 3):
+        report.error(where, "E033", "'mount.board_mm' is width, length and thickness, such as \"21 x 51 x 1\"")
+        return
+    holes = mount.get("holes")
+    if not isinstance(holes, list) or not all(isinstance(hole, list) and len(hole) == 3 and all(type(value) in (int, float) for value in hole) for hole in holes):
+        report.error(where, "E033", "'mount.holes' is a list of [diameter, from the left, from below], or []")
+    elif outside := [hole for hole in holes if not (0 < hole[1] < size[0] and 0 < hole[2] < size[1])]:
+        report.error(where, "E033", f"the hole {outside[0]} is not on the board of {size[0]:g} x {size[1]:g} mm")
+    for field in ("above_mm", "below_mm"):
+        if field in mount and (type(mount[field]) not in (int, float) or mount[field] < 0):
+            report.error(where, "E033", f"'mount.{field}' must be a number of 0 or more")
+    out = mount.get("out_mm")
+    if "out_mm" in mount and not (isinstance(out, dict) and set(out) <= set(rules["sides"]) and all(type(value) in (int, float) and value > 0 for value in out.values())):
+        report.error(where, "E033", f"'mount.out_mm' names sides, {', '.join(rules['sides'])}, each with a number, such as {{lower: 1.3}}")
 
 
 def check_pick(report: Report, where: str, row: dict, picks: dict[tuple, str], rules: dict) -> None:

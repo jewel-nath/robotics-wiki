@@ -43,6 +43,7 @@
   checked: 2026-11-27
   page: espressif-esp32-s3
   note: Three of the 36 pins serve the memory. It can be fed 3.3 V instead
+  cad: {format: dxf, url: "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf"}
 
 - id: espressif-esp32-devkitc-32e
   maker: espressif
@@ -56,6 +57,7 @@
   checked: 2026-12-24
   page: espressif-esp32
   note: Micro-USB. The length counts the antenna, which stands 6 mm over the edge. It can be fed 3.3 V instead
+  mount: {board_mm: "27.94 x 48.26 x 1.6", holes: [], above_mm: 8.54, below_mm: 3.1, out_mm: {lower: 0.94, upper: 6.04}, from: cad, note: "Heights of small parts are estimated by the author. The antenna stands out at the upper edge, the pins reach out below"}
 
 - id: espressif-esp32
   maker: espressif
@@ -81,6 +83,7 @@
   docs: "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf"
   checked: 2026-12-24
   page: espressif-esp32
+  mount: {board_mm: "18 x 25.5 x 0.8", holes: [], above_mm: 2.3, below_mm: 0, from: cad, note: "A module to solder, not to screw down"}
 
 - id: makerspet-esp32e-30-pin
   maker: makerspet
@@ -106,6 +109,8 @@
   docs: "https://www.adafruit.com/product/5400"
   checked: 2026-12-24
   page: espressif-esp32
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/5400%20ESP32%20Feather%20V2/5400%20ESP32%20Feather%20V2.step", licence: MIT}
+  mount: {board_mm: "50.8 x 22.86 x 1.57", holes: [[2.54, 48.26, 2.54], [2.54, 48.26, 20.32], [2.5, 2.54, 2.54], [2.5, 2.54, 20.32]], above_mm: 4.8, below_mm: 0, out_mm: {left: 1.1}, from: cad}
 
 - id: espressif-esp32-c3-devkitm-1
   maker: espressif
@@ -119,6 +124,7 @@
   checked: 2026-12-24
   page: espressif-esp32
   note: Micro-USB. The figures of the chip are from its data sheet
+  cad: {format: dxf, url: "https://dl.espressif.com/dl/schematics/DIMENSION_ESP32-C3-DEVKITM-1_V1_20200915AA.dxf"}
 
 - id: espressif-esp32-c6-devkitc-1-n8
   maker: espressif
@@ -132,6 +138,7 @@
   checked: 2026-12-24
   page: espressif-esp32
   note: USB-C. The figures of the chip are from its data sheet. Out of stock at this shop on 2026-12-24
+  cad: {format: dxf, url: "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.dxf"}
 
 # ---- PJRC ----
 
@@ -174,6 +181,8 @@
   docs: "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
   checked: 2026-11-27
   page: raspberry-pi-rp2040
+  cad: {format: step, url: "https://datasheets.raspberrypi.com/pico/Pico-R3-step.zip"}
+  mount: {board_mm: "21 x 51 x 1", holes: [[2.1, 4.8, 2], [2.1, 4.8, 49], [2.1, 16.2, 2], [2.1, 16.2, 49]], above_mm: 2.73, below_mm: 0, out_mm: {lower: 1.3}, from: cad}
 
 - id: raspberry-pi-pico-w
   maker: raspberry-pi
@@ -186,6 +195,8 @@
   docs: "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf"
   checked: 2026-12-24
   page: raspberry-pi-rp2040
+  cad: {format: step, url: "https://datasheets.raspberrypi.com/picow/PicoW-step.zip"}
+  mount: {board_mm: "21 x 51 x 0.87", holes: [[2.15, 4.8, 2], [2.15, 16.2, 2], [2.1, 4.8, 49], [2.1, 16.2, 49]], above_mm: 2.73, below_mm: 0.05, out_mm: {upper: 1.35}, from: cad, note: "The file draws the board 0.87 mm thick, the data sheet says 1 mm"}
 
 - id: raspberry-pi-pico-2
   maker: raspberry-pi
@@ -198,6 +209,8 @@
   docs: "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf"
   checked: 2026-12-24
   page: raspberry-pi-rp2040
+  cad: {format: step, url: "https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-009061-CA-2-Pico%202%20-%203D%20STEP.zip", licence: MIT}
+  mount: {board_mm: "21 x 51 x 0.91", holes: [[2.1, 4.8, 2], [2.1, 4.8, 49], [2.1, 16.2, 2], [2.1, 16.2, 49]], above_mm: 2.78, below_mm: 0.07, out_mm: {upper: 1.3}, from: cad, note: "The file draws the board 0.91 mm thick, the data sheet says 1 mm"}
 
 - id: raspberry-pi-pico-2-w
   maker: raspberry-pi
@@ -211,6 +224,7 @@
   checked: 2026-12-24
   page: raspberry-pi-rp2040
   note: Out of stock at this shop on 2026-12-24
+  mount: {board_mm: "21 x 51 x 1", holes: [[2.1, 4.8, 2], [2.1, 4.8, 49], [2.1, 16.2, 2], [2.1, 16.2, 49]], above_mm: 2.8, below_mm: 0, out_mm: {lower: 1.3}, from: cad, note: Heights of small parts are estimated by the author}
 
 # ---- ROBOTIS ----
 
@@ -225,6 +239,8 @@
   docs: "https://docs.robotis.com/docs/parts/controller/opencr10/"
   checked: 2026-11-27
   page: robotis-opencr
+  cad: {format: step, url: "https://github.com/ROBOTIS-GIT/OpenCR-Hardware/blob/master/Layout/OpenCR_REVH.step"}
+  mount: {board_mm: "75 x 105 x 1.65", holes: [[4, 4.5, 4.5], [4, 4.5, 100.5], [4, 70.5, 4.5], [4, 70.5, 100.5]], above_mm: 13.9, below_mm: 3.81, out_mm: {lower: 4}, from: cad}
 
 - id: robotis-openrb-150
   maker: robotis
@@ -238,6 +254,8 @@
   checked: 2026-12-24
   page: servo-adapter
   note: 3 A for all servo plugs together. RS485 servos need another board, 24 V ones a supply of their own
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=2121"}
+  mount: {board_mm: "25 x 66 x 1.6", holes: [[2.5, 2.25, 2.25], [2.5, 2.25, 63.75], [2.5, 22.75, 2.25], [2.5, 22.75, 63.75]], above_mm: 8.85, below_mm: 8.59, out_mm: {left: 0.19, right: 0.21, lower: 0.89}, from: cad}
 
 # ---- STMicroelectronics ----
 
@@ -344,6 +362,8 @@
   checked: 2026-12-24
   page: espressif-esp32
   note: "Two motors with encoders, or four in two pairs without. A TB6612FNG drives them: plan with 1 A a motor"
+  cad: {format: step, url: "https://files.waveshare.com/upload/8/8e/General_Driver_for_Robots_STEP.zip"}
+  mount: {board_mm: "65.01 x 65.02 x 0.41", holes: [[3, 3.51, 3.51], [3, 3.51, 61.51], [3, 52.51, 3.51], [3, 52.51, 61.51]], above_mm: 12.9, below_mm: 9, out_mm: {lower: 0.89}, from: cad, note: "The file draws the board 0.41 mm thick, so measure yours"}
 
 - id: yahboom-ros-control-board-v4
   maker: yahboom
@@ -435,6 +455,8 @@
   checked: 2026-12-25
   page: espressif-esp32
   note: "The ESP32 is sold apart. It makes 12 V for the motors, 3 A for both, from 6 to 10 V. Swapped battery wires can destroy it. With a jumper opened it takes up to 21 V, and the motors get 24 V"
+  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/BDC-30P/v1.1.1/BDC_30P_v111.step", licence: Apache-2.0}
+  mount: {board_mm: "56.4 x 53.2 x 1.6", holes: [[3.2, 3.45, 49.75], [3.2, 12.96, 18.37], [3.2, 12.96, 34.83], [3.2, 52.95, 3.45], [3.2, 52.95, 49.75]], above_mm: 10.35, below_mm: 2.35, out_mm: {lower: 4.82}, from: cad}
 
 - id: electropeak-s2-mini
   maker: electropeak
@@ -463,6 +485,8 @@
   checked: 2026-12-29
   page: seeed-xiao
   note: "Antenna in the box, none on the board. Mass, sleep and charge are from its data sheet of November 2026; the shop says 14 µA and 50 mA. No reading of the battery"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip"}
+  mount: {board_mm: "20.96 x 17.78 x 1.25", holes: [], above_mm: 3.21, below_mm: 0, out_mm: {left: 1.53}, from: cad}
 
 - id: seeed-studio-xiao-esp32s3-plus
   maker: seeed-studio
@@ -489,6 +513,8 @@
   checked: 2026-12-29
   page: seeed-xiao
   note: "Out of stock in all three warehouses on 2026-12-29. New ones carry the OV5640 with a fixed focus, some still the OV3660. The camera board draws over 2 mA asleep"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip"}
+  mount: {board_mm: "20.96 x 17.78 x 1.25", holes: [], above_mm: 12.72, below_mm: 0, out_mm: {left: 3.11, right: 0.3}, from: cad, note: With the camera board on it}
 
 - id: seeed-studio-xiao-esp32c3
   maker: seeed-studio
@@ -502,6 +528,7 @@
   checked: 2026-12-29
   page: seeed-xiao
   note: "Antenna in the box, none on the board. Charges fast: take a cell of 400 mAh or more. D0, D8 and D9 decide how it starts. No reading of the battery"
+  mount: {board_mm: "17.78 x 20.96 x 1", holes: [], above_mm: 3.26, below_mm: 0, out_mm: {lower: 1.51}, from: cad, note: Heights of small parts are estimated by the author}
 
 - id: seeed-studio-xiao-esp32c6
   maker: seeed-studio
@@ -567,6 +594,8 @@
   checked: 2026-12-29
   page: seeed-xiao
   note: "Motion sensor LSM6DS3TR-C, on an I2C bus of its own, so it takes no pin"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/XIAO-BLE/seeed-studio-xiao-nrf52840-3d-model.zip"}
+  mount: {board_mm: "20.96 x 17.78 x 1.25", holes: [], above_mm: 3.21, below_mm: 0, out_mm: {left: 1.53}, from: cad}
 
 - id: seeed-studio-xiao-nrf52840-sense-plus
   maker: seeed-studio
@@ -645,6 +674,8 @@
   checked: 2026-12-29
   page: seeed-xiao
   note: "No charger. It runs from a cell on its pads, but the maker warns to plug in no USB while the cell is there"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/XIAO-RP2040/res/seeed-studio-xiao-rp2040-3d-model.zip"}
+  mount: {board_mm: "17.5 x 21 x 1.2", holes: [], above_mm: 3.21, below_mm: 0, out_mm: {upper: 1}, from: cad, note: "The file draws it 17.5 mm wide, its page says 17.8"}
 
 - id: seeed-studio-xiao-rp2040-plus
   maker: seeed-studio
@@ -736,6 +767,8 @@
   checked: 2026-12-29
   page: seeed-xiao
   note: "No charger, and its pads VIN and GND are no place for a lithium cell. No reset button: two pads to touch with a wire. Newer XIAOs cost less and do more"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/seeeduino-xiao-samd21-3d-model.zip"}
+  mount: {board_mm: "21.3 x 17.9 x 1.2", holes: [], above_mm: 3.3, below_mm: 0.01, out_mm: {right: 1.3}, from: cad}
 
 - id: seeed-studio-xiao-samd21-plus
   maker: seeed-studio
@@ -827,6 +860,7 @@
   checked: 2026-12-29
   page: seeed-watcher-reterminal
   note: "ESP32-P4 with an ESP32-C6 for the radio. Cell of 2,500 mAh. Two versions, V1.0 and since week 48 of 2026 V2.0, that need different firmware"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/reTerminal_d10xx/res/D1001_asm.stp"}
 
 - id: seeed-studio-sensecap-indicator-d1
   maker: seeed-studio
@@ -853,6 +887,7 @@
   checked: 2026-12-29
   page: seeed-watcher-reterminal
   note: "2 to 5 s for a new picture, so never a face. Up to 3 months on 2,000 mAh with a new picture every 6 hours. No touch. Without its stand 17 mm thick"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/reterminal_e10xx/res/reTerminal_E1001_E1002_3D.stp", note: "its case, for the E1002 too"}
 
 # ---- DFRobot ----
 
@@ -881,6 +916,7 @@
   checked: 2026-12-29
   page: dfrobot-boards
   note: "13 µA asleep only after you cut a bridge on it; the colour light then works only on USB"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/20495/DFR1139_firebeetle-2-esp32-e-n16r2_cad_v1.0.zip"}
 
 - id: dfrobot-dfr1140
   maker: dfrobot
@@ -907,6 +943,7 @@
   checked: 2026-12-29
   page: dfrobot-boards
   note: "Charges with 1 A: only for a cell of 1,000 mAh or more. Camera GC2145, 2 megapixels, 80° wide. Since version 1.2, which is sold now, the camera has supplies of its own; before it a program had to switch on a power chip first"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/20529/DFR0975_firebeetle-esp32-s3-ai-acceleration-board_cad_1.zip"}
 
 - id: dfrobot-dfr0975-u
   maker: dfrobot
@@ -959,6 +996,7 @@
   checked: 2026-12-29
   page: dfrobot-boards
   note: "With a board of sensor plugs $9.90. Takes a solar panel of 4.5 to 6 V. A second 3.3 V pin is off until the program switches it on. micro-ROS does not name this chip"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/20190/DFR1222_firebeetle-2-esp32-c5_cad_V1.0.zip"}
 
 - id: dfrobot-dfr1287
   maker: dfrobot
@@ -1037,6 +1075,7 @@
   checked: 2026-12-29
   page: dfrobot-boards
   note: "A second small board with the holes spread out and a plug for a screen is in the bag. The C6 is cheaper and newer"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/22768/DFR0868_beetle-esp32-c3_cad_V1.0.zip"}
 
 - id: dfrobot-dfr1117
   maker: dfrobot
@@ -1102,6 +1141,8 @@
   checked: 2026-12-29
   page: dfrobot-unihiker
   note: "An ESP32-S3, no Linux. 3 to 6 V at the plug for a battery, 5 V by USB-C. The maker names no charger. Pins only on the edge plug, which wants an extra board, and on two plugs"
+  cad: {format: step, url: "https://dfimg.dfrobot.com/62b2fb5caa613609f271523c/wiki/0e1a9576dddf1e4a435683e2633d21cb.zip"}
+  mount: {board_mm: "51.4 x 83 x 1.59", holes: [], above_mm: 5.57, below_mm: 4.02, out_mm: {left: 0.99, upper: 11.7}, from: cad, note: The file has no hole for a screw}
 
 - id: dfrobot-dfr1221
   maker: dfrobot
@@ -1128,6 +1169,7 @@
   checked: 2026-12-29
   page: dfrobot-boards
   note: "Motors 5 to 24 V, the board itself 7 to 24 V, joined by a jumper. No plugs for encoders and no IMU. The screen's plug uses the pins of motors 1 and 2. The size is read from its inches, 2.95 x 3.54"
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/22811/DFR0994_romeo-esp32-s3_cad_V1.0.zip"}
 
 - id: dfrobot-dfr1063
   maker: dfrobot

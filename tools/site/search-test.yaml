@@ -195,6 +195,8 @@
 - {ask: mpc solver, pages: [wiki/software/manipulation/casadi.md]}
 - {ask: moteus, pages: [wiki/components/motor-drivers/mjbots-moteus.md]}
 - {ask: vesc, pages: [wiki/components/motor-drivers/vesc.md]}
+- {ask: step file, pages: [wiki/components/cad/README.md]}
+- {ask: mounting holes, pages: [wiki/components/cad/README.md]}
 - {ask: pcb panel, pages: ["wiki/software/design/kicad.md#helpers-for-one-job", wiki/software/design/kicad.md]}
 - {ask: interactive bom, pages: ["wiki/software/design/kicad.md#helpers-for-one-job", wiki/software/design/kicad.md]}
 - {ask: jlcpcb plugin, pages: ["wiki/software/design/kicad.md#helpers-for-one-job", wiki/software/design/kicad.md]}

@@ -39,6 +39,20 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | NeoPixel Ring, 16 LEDs (1463) | Adafruit | — | — | — | 3 | Ø44.5 × 6.7 | one wire led | [$9.95](https://www.adafruit.com/product/1463), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/1463) | WS2812B or alike. The timing is strict, so a microcontroller must drive it, not Linux. About 18 mA for each colour of an LED |
 | NeoPixel strip, 30 LEDs, 1 m (4801) | Adafruit | 3-5 | 4.8 | 3-5 | — | 1000 × 14 × 6 | one wire led | [$12.50](https://www.adafruit.com/product/4801), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/4801) | Out of stock on 2026-12-25. More than 6 V destroys it, and so may a wrong polarity. 4.8 W is all LEDs on white |
 | DotStar strip, 144 LEDs, 1 m (2241) | Adafruit | — | — | 5 | — | 1000 × 14 × 4 | SPI | [$49.95](https://www.adafruit.com/product/2241), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/2241) | Up to 60 mA for each LED, so 8.6 A for all on white (computed). More than 6 V destroys it |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| 1.28inch LCD Module | [STEP](https://files.waveshare.com/upload/4/49/1.28inch_LCD_Module_3D_Drawing.zip) | — | — | — | — |
+| 1.3" 128x64 OLED (938) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/938%20Mono%20128x64%20OLED%20Stemma/938%20Mono%20128x64%20OLED%20Stemma.step) | 35.56 × 33.02 × 1.57 | 4 × Ø2.5, 30.48 × 27.94 apart, the first at (2.54, 2.54) | 2.96 above, 2 below | — |
+| 1.54" 240x240 TFT (3787) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/3787%201.5in%20TFT%20Display/3787%201.54in%20TFT%20Display.step), licence MIT | 43.82 × 41.91 × 1.57 | 4 × Ø2.5, 38.74 × 36.83 apart, the first at (2.54, 2.54) | 1.9 above, 1.88 below | — |
+| 4inch 720x720 LCD | [STEP](https://files.waveshare.com/wiki/4inch-720x720-LCD/4inch_720x720_LCD_3D.zip) | — | — | — | — |
+| Touch Display 2, 7-inch | [STEP](https://pip-assets.raspberrypi.com/categories/1083-raspberry-pi-touch-display-2/documents/RP-009154-DD-3-raspberry-pi-touch-display-2-step-7inch.zip), licence MIT | — | — | — | — |
+| 7inch HDMI LCD (H) | [STEP](https://files.waveshare.com/upload/9/9b/7inch_HDMI_LCD_%28H%29_drawing.zip), in it `f16-2.stp` | — | — | — | — |
+| NeoPixel Ring, 16 LEDs (1463) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/1463%2016x%20NeoPixel%20Ring/1463%2016x%20NeoPixel%20Ring.step) | 44.45 × 44.44 × 1.6 | none for screws | 1.7 above, 0.01 below | A ring, open in the middle, 31.75 mm across |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

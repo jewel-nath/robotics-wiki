@@ -2642,6 +2642,7 @@ sources:
       M5Stack MIT, Waveshare Apache-2.0, Espressif CC BY-SA 4.0, which we do not take. Its author asks, without making it a condition, that nobody sells the data as it
       is. Only the 3MF files that parts.yaml names are fetched, and nothing from the repository is run. Beside each shape in pictures/3d/ a .txt says
       what was changed, in place of an upstream.md. No part was measured against a real one, the library says, and its shapes were made with the help of AI.
+      The holes and heights of its own parts in `mount` of the rows were measured in its STEP files with tools/measure_cad.py.
     notice: >
       Electronic Parts 3D Library by sin1's studio, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
       The shapes of components in pictures/3d/ are made from it, with fewer triangles and some other colours. Those of
@@ -2649,3 +2650,4 @@ sources:
       Beside each shape stands a .txt with its source and licence.
     history:
       - {date: 2026-12-29, event: registered, note: "shapes of 25 components that can be turned on their page, step V1 of docs/research-list.md"}
+      - {date: 2026-12-29, event: updated, note: "holes and heights of its parts read from its STEP files into the rows, step V2"}

@@ -40,6 +40,17 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|
 | GT2 belt, 280 mm, 140 teeth (3423-0006-0280) | goBILDA | — | 2.5 | — | [$4.89](https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-280mm-pitch-length-140-tooth/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/2mm-pitch-gt2-timing-belt-6mm-width-280mm-pitch-length-140-tooth/) | 2 mm from tooth to tooth, 6 mm wide, neoprene with glass fibre. From 88 to 648 mm in the series |
 | GT2 pulley, 20 teeth, 6 mm bore (3422-0006-0020) | goBILDA | 6 | 11 | — | [$7.99](https://www.gobilda.com/2mm-pitch-gt2-pinion-timing-pulley-6mm-bore-20-tooth/), 2026-12-25 | [2026-12-25](https://www.gobilda.com/2mm-pitch-gt2-pinion-timing-pulley-6mm-bore-20-tooth/) | Aluminium, held by a set screw in steel. One turn moves the belt by 40 mm (computed) |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Ball bearing 8 × 22 × 7 mm, two (1600-0722-0008) | [STEP](https://www.gobilda.com/content/step_files/1600-0722-0008.zip) |
+| Thin ball bearing 32 × 39 × 5 mm (1601-0039-0032) | [STEP](https://www.gobilda.com/content/step_files/1601-0039-0032.zip) |
+| Viper-Slide, 336 mm (2500-0014-0336) | [STEP](https://www.gobilda.com/content/step_files/2500-0014-0336.zip) |
+| GT2 pulley, 20 teeth, 6 mm bore (3422-0006-0020) | [STEP](https://www.gobilda.com/content/step_files/3422-0006-0020.zip) |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

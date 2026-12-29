@@ -43,6 +43,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Multi Function Expansion Board for UNIHIKER K10 and micro:bit (DFR1216) | 3.3 | 3.7 | 4 | — | 200 | 88 × 65 | Gravity, I2C, PWM, USB C, screw terminal | [$14.90](https://www.dfrobot.com/product-2974.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1216) | Holds and charges one 18650 cell, which is not in the box. The maker names no current for the motors. The servos get the cell's own 3.0 to 4.2 V, less than most are made for. For the M10 take the DFR1216-1, $16.50, with its cable |
 | 2x3A Motor Driver Carrier Board for UNIHIKER M10 (DFR1136) | 3.3 | 6-12 | 2 | 3 | 70 | 98 × 58.5 | Gravity, I2C, PWM, USB C, barrel plug, screw terminal | [$13.90](https://www.dfrobot.com/product-2852.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1136) | The current is the one in its name. Motors run only from the round plug or the terminal, not from USB. Three lithium cells are too much when full, 12.6 V |
 | micro:Driver for micro:bit and UNIHIKER (DFR0548) | 3.3 | 3.5-5.5 | 4 | 1.5 | — | 63 × 58 | Gravity, I2C, PWM, barrel plug, screw terminal | [$11.90](https://www.dfrobot.com/product-1738.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0548) | Two stepper motors in place of the four. Two lithium cells in a row give 8.4 V when full, far too much |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| UNIHIKER K10 (DFR0992-EN) | [STEP](https://dfimg.dfrobot.com/62b2fb5caa613609f271523c/wiki/0e1a9576dddf1e4a435683e2633d21cb.zip) | 51.4 × 83 × 1.59 | none for screws | 5.57 above, 4.02 below | 0.99 past the left edge, 11.7 past the upper edge. The file has no hole for a screw |
+| UNIHIKER M10 (DFR0706-EN) | [STEP](https://dfimg.dfrobot.com/64228321aa9508d63a42c28b/wiki/4821f046ff9b4d5fe7c7cb12740b06cd.zip) | 51.6 × 83 × 1.57 | none for screws | 5.53 above, 5.52 below | 0.5 past the left edge, 0.5 past the right edge. With its case. Look at yours for the way to hold it |
 <!-- models:end -->
 
 A line below without a source number is the wiki's own advice, or follows from the figures.

@@ -40,6 +40,21 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Buck converter 5 V, 4 A, with six outputs (DFR0831) | DFRobot | 7-24 | — | 5 | 4 | — | — | 43.5 × 20.3 × 5.5 | PWM | [$4.90](https://www.dfrobot.com/product-2240.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0831) | 5 A only when it is cooled. Up to 5 cells. Within 0.1 V |
 | Buck converter for 3.3, 5, 9 or 12 V (DFR1015) | DFRobot | 7.5-30 | — | 3.3-12 | 3 | — | — | 27 × 20 | — | [$5.30](https://www.dfrobot.com/product-2599.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2599.html) | Set to 5 V. One voltage at a time, 2.5 A at 9 V, up to 5 A at 5 V when it is cooled. The maker advises to stay under 24 V. Its lamp goes out when it has switched off |
 | Buck-boost converter 1 to 33 V, 5 A (DFR0946) | DFRobot | 6-35 | — | 1-33 | 5 | — | — | 70 × 39 × 32 | screw terminal | [$8.90](https://www.dfrobot.com/product-2539.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2539.html) | At most 7 A in and 5 A out, both with a margin, says the maker. From 12 V that is about 75 W out (computed with 90 %). It names no protection. Measure the output before you connect a computer |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| D36V50F5 (4091); D36V50F12 (4095) | [STEP](https://www.pololu.com/file/0J1733/d36v50fx-step-down-voltage-regulator.step) | 25.4 × 25.4 × 1.58 | 3 × Ø2.18, at (2.16, 2.16), (23.24, 2.16), (23.24, 23.24) | 6.1 above, 1.8 below | — |
+| D42V110F5 (5671) | [STEP](https://www.pololu.com/file/0J2219/d42v110fx-step-down-voltage-regulator.step) | 43.18 × 31.75 × 1.58 | 4 × Ø2.18, 38.86 × 25.4 apart, the first at (2.16, 4.19) | 8 above, 1.8 below | Four more holes of this size at the lower edge are for the power wires |
+| S13V30F5 (4082) | [STEP](https://www.pololu.com/file/0J1808/5v-step-up-step-down-voltage-regulator-s13v30f5.step) | 22.86 × 22.86 × 1.58 | 2 × Ø2.18, at (2.16, 2.16), (20.7, 2.16) | 8 above, 0 below | — |
+| UPS HAT (E) | [STEP](https://files.waveshare.com/wiki/UPS-HAT-E/UPS_HAT_E_3D.zip) | 88 × 56 × 1.8 | 4 × Ø3, 81 × 49 apart, the first at (3.5, 3.5) | 57.6 above, 1.25 below | 5.71 past the upper edge. The height is with its four cells, which stand between two boards |
+| D24V22F12 (2855) | [STEP](https://www.pololu.com/file/0J1413/d24v22fx-step-down-voltage-regulator.step) | 17.78 × 17.78 × 1.02 | 2 × Ø2.18, at (2.29, 15.49), (15.49, 2.29) | 6.1 above, 1.1 below | — |
+| DCDC-USB | [STEP](https://resources.mini-box.com/online/PWR-DCDC-USB/PWR-DCDC-USB-mechanical-drawings.zip) | — | — | — | — |
+| DCDC-USB-200 | [STEP](https://resources.mini-box.com/online/PWR-DCDC-USB-200/PWR-DCDC-USB-200-mechanical-drawings.zip) | — | — | — | — |
+| U3V70A (2890) | [STEP](https://www.pololu.com/file/0J1561/step-up-voltage-regulator-u3v70x.step) | 40.64 × 15.24 × 1.58 | 2 × Ø2.18, at (2.16, 13.08), (38.48, 2.16) | 3.91 above, 0.01 below | Four more holes of this size are for the power wires |
 <!-- models:end -->
 
 ## Down, up, or both?

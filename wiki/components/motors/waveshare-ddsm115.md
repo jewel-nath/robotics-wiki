@@ -35,6 +35,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Maker | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|
 | DDSM Driver HAT (A) | Waveshare | 11-24 | 85 × 57 | USB, UART, RS485, Wi-Fi | [$21.99](https://www.waveshare.com/ddsm-driver-hat-a.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/ddsm-driver-hat-a.htm) | For DDSM115, DDSM210 and DDSM315; the supply must match the wheels. Board (B) is for the DDSM400 |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| DDSM115 | [STEP](https://files.waveshare.com/upload/c/c9/DDSM115_STEP.zip) | — | — | — | — |
+| DDSM210 | [STEP](https://files.waveshare.com/wiki/DDSM210/DDSM210-step.zip), two versions in the zip, take the newer one of 2025-02-19 | — | — | — | — |
+| DDSM Driver HAT (A) | [STEP](https://files.waveshare.com/wiki/DDSM-Driver-HAT-%28A%29/DDSM_Driver_HAT_%28A%29_STEP.zip) | 57.02 × 85.02 × 1.6 | 4 × Ø3, 49 × 58 apart, the first at (3.51, 23.51) | 12.06 above, 5.2 below | 0.94 past the lower edge |
 <!-- models:end -->
 
 ## Specs

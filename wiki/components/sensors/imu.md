@@ -31,6 +31,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 10 DOF IMU, BMI323, BMM350 and BMP581 (SEN0696) | DFRobot | — | 9 | — | — | 3.3-5 | — | 32 × 27 | Gravity, I2C, UART | [$19.90](https://www.dfrobot.com/product-3126.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0696) | Raw values only: the angles are worked out by a program on the PC, not on the board. The tenth is the air pressure. Four addresses, 0x4A to 0x4D. Without the pressure SEN0694, without compass too SEN0692, each cheaper |
 | IMU sensor module, 6 axes (YB-MRA02) | Yahboom | 10-100 | 6 | — | — | 3.3-5 | 3.9 | 31 × 24.6 | USB C, UART, I2C | [$15](https://www.yahboom.store/products/yahboom-imu-sensor-modules), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/yahboom-imu-sensor-modules) | Chip ICM-42670-P and a processor of 72 MHz. 25 readings a second as it comes. Up to 16 g and 2,000 °/s. The rows of pins are in the bag, not soldered. The maker promises 0.05° for the tilt at rest and names no figure for the heading |
 | IMU sensor module, 10 axes | Yahboom | 10-100 | 9 | — | — | 3.3-5 | 3.9 | 31 × 24.6 | USB C, UART, I2C | [$19](https://www.yahboom.store/products/yahboom-imu-sensor-modules), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/yahboom-imu-sensor-modules) | The tenth axis is the air pressure. Compass QMC5883P, pressure WF280A. With the compass alone $17 |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| 10 DOF IMU, BMI323, BMM350 and BMP581 (SEN0696) | [DXF](https://dfimg.dfrobot.com/wiki/23757/SEN0696_10-dof-imu-sensor_cad_V1.0.zip) |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

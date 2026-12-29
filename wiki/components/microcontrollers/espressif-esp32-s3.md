@@ -29,6 +29,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | PSRAM (MB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ESP32-S3-DevKitC-1-N32R16V | 2 | 240 | 512 | 32,768 | 16 | 36 | 3.3 | 5 | 62.74 × 25.4 | UART, I2C, SPI, CAN, USB, Wi-Fi, bluetooth | [$19.95](https://www.adafruit.com/product/5364), 2026-11-27 | [2026-11-27](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html) | Three of the 36 pins serve the memory. It can be fed 3.3 V instead |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| ESP32-S3-DevKitC-1-N32R16V | [DXF](https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.dxf) |
 <!-- models:end -->
 
 ## Specs

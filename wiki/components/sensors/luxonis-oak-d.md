@@ -24,6 +24,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | OAK-D Pro W | 0.7-12 | 0.2 | 127 × 79.5 | 1.4 | 9 | 75 | USB | [$529](https://shop.luxonis.com/collections/oak-cameras-1), 2026-12-23 | [2026-12-23](https://docs.luxonis.com/hardware/products/oak-d-pro-w) | Nearest with special settings, otherwise about 0.4 m |
 | OAK-D | — | — | — | — | — | — | USB | [$329](https://shop.luxonis.com/collections/oak-cameras-1), 2026-12-23 | [2026-12-23](https://shop.luxonis.com/collections/oak-cameras-1) | — |
 | OAK 4 D | — | — | — | — | — | — | — | [$1,049](https://shop.luxonis.com/collections/oak-cameras-1), 2026-12-23 | [2026-12-23](https://shop.luxonis.com/collections/oak-cameras-1) | — |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| OAK 4 D | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK4-D/260430_OAK4-D-ALL_CCMS_ENCLOSURE.step) |
 <!-- models:end -->
 
 ## Specs

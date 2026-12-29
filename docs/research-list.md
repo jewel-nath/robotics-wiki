@@ -95,7 +95,7 @@ files are MIT (Adafruit, M5Stack), Apache-2.0 (Waveshare) and CC BY-SA 4.0 (Espr
 | # | Step | What to do | State |
 |---|---|---|---|
 | V1 | **A part that one can turn** | registry entry at one commit; the 3D stage of the robots for components too; about 20 parts whose number is exactly that of a row; under each its credit, a link to the CAD file and "not checked against the real part". The photo stays the picture of the part | done 2026-12-29 |
-| V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | open |
+| V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | written 2026-12-29, **check open** |
 | V3 | **M5Stack and more boards** | with step H10: 64 products of M5Stack, Arduino, Raspberry Pi | open |
 | V4 | **Parts together** | one trial picture for one guide, such as the parts of a small driving robot laid out and joined; more only if it explains better than words | open |
 
@@ -141,6 +141,16 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | R2 | Hiwonder's prices are lowest without a computer: JetArm, JetAuto, JetRover, JetAcker, ROSOrin, RosPider, ROSDog, JetHexa, MentorPi, LanderPi, TurboPi, ArmPi, NexArm, TonyPi, SpiderPi, PuppyPi, AiNex. WonderDuck, a walking duck with training code and CAD, is open and new. Yahboom's shop has placeholder prices up to $100,000: take the version named. DOFBOT SE, Pi, Ultra, Pro and JetCobot; Dogzilla Lite and Ultra, Muto S2 and RS, Rider-Pi; Transbot SE, ROSMASTER A1, M1, R2, X3, M3 and M3 Pro, Raspbot V2, MicroROS-Pi5 |
 | R3 | HEXFELLOW: MAVER X4 and L4, TRIGGER-A3, ARK, wheel module PCW-25, arm ARCHER |
 | R4 | Atom S with 10 joints, Atom X with 17, StackForce Mini; HighTorque Mini Pi, Pi+ and Hi |
+
+**Where the next session goes on (2026-12-29).** H1 to H8, S1, S4 and V1 are done and checked. Then:
+
+1. **Finish V2: its independent check has not been done.** A fresh child compares with the makers' own sources:
+   - every `cad` link: opens, and is exactly that part. Motors, wheels, lidars and cameras were mostly not compared by size;
+   - every `same_as`, above all STS3215 C044 and C046, which use the file of a sister servo;
+   - every `mount`: holes and heights against the maker's drawing, not mirrored, screw holes only. Judged by eye: Pololu G2, D42V110F5 and U3V70A, the Orin Nano kit, LattePanda's carriers, moteus, ReSpeaker;
+   - `measure-step.py`, `measure_cad.py`, the new lint code E033, and the skill's section "A case for a bought board" with a second board, such as the Raspberry Pi 5;
+   - no CAD file was found after a short look for OpenMV, reCamera, Luxonis, YDLIDAR, Damiao, HighTorque and MyActuator; not looked for: Hokuyo, SICK, Nucleo.
+2. Then H9, H10 with V3, H11 to H15, R1 to R4, S2, S3, S5, S6 and V4, each with its own check. The table of leads above says where to begin.
 
 ## 7. To start a step
 

@@ -26,6 +26,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | MF01A-N-221-A01 | Alpha | — | 0.3-10 | — | 0.9 | 60.4 × 18.33 × 0.56 | analog | [$3.95](https://www.adafruit.com/product/166), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/166), a seller's figures | Two pieces differ by 10 %: good for more or less, not for grams. Its round field is 1/2 inch wide |
 | FT 300-S | Robotiq | 100 | 300 | — | 440 | — | RS485 | [$10,643](https://www.roboticscenter.ai/store/product/robotiq-ft-300s-force-torque-sensor), 2026-12-25 | [2026-12-24](https://blog.robotiq.com/hubfs/Product-sheets/FT%20300/ur/Product_sheet-FT300S_FC_EN.pdf) | 30 N·m too. IP65. The price is a dealer's, on back order: the maker names none |
 | PX6D-75A | PaXini Tech | 1,000 | 50 | 9-24 | 180 | Ø75 × 24 | RS485, CAN, USB, EtherCAT | [$1,080](https://aifitlab.com/products/paxini-tech-px6d-6-axis-force-torque-sensor), 2026-12-24 | [2026-12-24](https://aifitlab.com/products/paxini-tech-px6d-6-axis-force-torque-sensor), a seller's figures | 2 N·m too. One bus, chosen when you order; the USB version takes 5 V. Error 0.5 % of the full range, by the maker's own word |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| NAU7802 board (4538) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/4538%20NAU7802/4538%20NAU7802%20Rev%20C.step), licence MIT | 25.4 × 22.86 × 1.57 | 4 × Ø2.5, 20.32 × 17.78 apart, the first at (2.54, 2.54) | 8.55 above, 1.88 below | — |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

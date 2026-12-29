@@ -43,6 +43,21 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Brushless gear motor with driver, 12 V, 45:1 (FIT0441) | DFRobot | — | 0.24 | — | — | 159 | 12 | — | 0.7 | 45 | 270 | — | — | PWM, hall | [$19.90](https://www.dfrobot.com/product-1364.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/fit0441) | The speed pin works backwards: 0 is full speed, 255 is stop, so a pin that is low at the start lets it run. It wants 0 to 5 V at 20 to 30 kHz. The pulses do not tell the direction. Their wire needs a resistor of 5 kΩ to the 3.3 or 5 V of your board, never to 12 V |
 | Worm gear motor, 12 V, 150:1 (FIT0489-D) | DFRobot | 0.22 | 0.78 | — | 32 | 40 | 6-15 | 0.18 | 1 | 150 | — | 167 | — | PWM | [$18.90](https://www.dfrobot.com/product-1484.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1484.html) | A plain motor with two wires: it needs an H-bridge. The shaft cannot be turned from outside, says the maker. No encoder. Do not let it stand blocked |
 | L-type 520 motor with encoder, 1:40 | Yahboom | — | 0.98 | — | — | 300 | 12 | 0.5 | 4 | 40 | 1,760 | 161 | 64.4 × 38 × 66 | PWM, quadrature encoder, JST PH | [$7.90](https://www.yahboom.store/products/l-type-encoder-dc-reduction-motor), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/l-type-encoder-dc-reduction-motor) | Yahboom calls 0.43 N·m its rated torque, which does not fit 12 V and 0.5 A. Counts computed: 11 x 4 x 40. Its plug has encoder B before A. So has Yahboom's 2-channel board; its ROS, MicroROS and 4-channel boards have A before B, and there it may count backwards. The 66 mm are with the shaft |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| TT motor, 200 rpm (3777) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/3777%20TT%20Motor/3777%20TT%20Motor.step), licence MIT |
+| Micro metal gearmotor HPCB 12 V, 100:1 | [STEP](https://www.pololu.com/file/0J2042/Pololu%20Micro%20Metal%20Gearmotor%203D%20%28STEP%29%20Models.zip), in it `mmgm-cb.step`, a zip of all micro metal gearmotors |
+| 37D gearmotor with encoder, 12 V, 30:1 (4752) | [STEP](https://www.pololu.com/file/0J1868/37d-gearmotor-3d-models.zip), in it `37d-gearmotor-19-30-encoder.step` |
+| Micro metal gearmotor HPCB 12 V with encoder, 100:1 (5217) | [STEP](https://www.pololu.com/file/0J2042/Pololu%20Micro%20Metal%20Gearmotor%203D%20%28STEP%29%20Models.zip), in it `mmgm-cb-enc-side-con.step` |
+| 25D gearmotor HP 12 V with encoder, 47:1 (4845) | [STEP](https://www.pololu.com/file/0J1647/25d-gearmotor-3d-models.zip), in it `25d-metal-gearmotor-34-47-encoder.step` |
+| 37D gearmotor with encoder, 12 V, 70:1 (4754); 37D gearmotor with encoder, 24 V, 50:1 (4693) | [STEP](https://www.pololu.com/file/0J1868/37d-gearmotor-3d-models.zip), in it `37d-gearmotor-50-70-encoder.step` |
+| N20 encoder motor, 12 V, 200 rpm (JGA12-N20B) | [STEP](https://github.com/makerspet/store/blob/main/N20-ENC/N20-ENC.step), licence Apache-2.0 |
+| N20 with drive on a serial line, 150:1 (DFR1277) | [DXF](https://dfimg.dfrobot.com/wiki/25083/DFR1277_n20-uart-motor_cad_V1.0.zip) |
 <!-- models:end -->
 
 ## Three sizes

@@ -25,6 +25,9 @@ From a caliper to a part that fits. Which tool to take is on [the page before](R
 | 6. A test piece | cuts out only the pocket or the hole, in the same direction | try the real part in it | it fits |
 | 7. Print, measure, correct | puts the difference back into the file of sizes | measure the print | the next one fits without a drill |
 
+**A bought board or motor in it?** Its maker often has the STEP file: [CAD files of components](../../components/cad/README.md), with the holes of many boards as
+numbers. It saves the drawing, not step 1: the file can differ from the part in your hand.
+
 The wiki's skills cover these steps: [FreeCAD by script](../../../skills/cad-freecad-scripting/SKILL.md),
 [a whole robot in scripts](../../../skills/cad-freecad-parametric/SKILL.md), [design checks](../../../skills/cad-design-checks/SKILL.md),
 [design for printing](../../../skills/cad-design-for-printing/SKILL.md) and

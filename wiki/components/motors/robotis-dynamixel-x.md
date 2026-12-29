@@ -34,6 +34,20 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Dynamixel XM430-W210 | 3.0 | 77 | 10-14.8 | 2.3 | 212.6 | 4,096 | 82 | 28.5 × 46.5 × 34 | TTL bus, RS485 | [$310.39](https://robotis.us/products/dynamixel-xm430-w210-t), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm430-w210/) | Torque, speed and current at 12 V. The price is that of the T, with the TTL plug |
 | Dynamixel XH430-V210-R | 2.6 | 52 | 24 | 0.7 | 212.6 | 4,096 | 82 | 28.5 × 46.5 × 34 | RS485 | [$413.89](https://robotis.us/products/dynamixel-xh430-v210-r), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xh_series/xh430-v210/) | — |
 | Dynamixel XH540-V150-R | 6.4 | 60 | 24 | 2.4 | 152.3 | 4,096 | 165 | 33.5 × 58.5 × 44 | RS485 | [$632.39](https://robotis.us/products/dynamixel-xh540-v150-r), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xh_series/xh540-v150/) | — |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Dynamixel XL330-M288-T; Dynamixel XC330-M288-T; Dynamixel XL330-M077-T; Dynamixel XC330-T288-T | [STEP](https://en.robotis.com/service/download.php?no=1987) |
+| Dynamixel XL430-W250-T | [STEP](https://en.robotis.com/service/download.php?no=773) |
+| Dynamixel XC430-W240-T; Dynamixel XC430-W150-T | [STEP](https://en.robotis.com/service/download.php?no=1691) |
+| Dynamixel XM430-W350; Dynamixel XM430-W210; Dynamixel XH430-V210-R | [STEP](https://en.robotis.com/service/download.php?no=158) |
+| Dynamixel XM540-W270; Dynamixel XH540-V150-R | [STEP](https://en.robotis.com/service/download.php?no=2084) |
+| Dynamixel 2XL430-W250-T | [STEP](https://en.robotis.com/service/download.php?no=1744) |
+| Dynamixel 2XC430-W250-T | [STEP](https://en.robotis.com/service/download.php?no=1893) |
 <!-- models:end -->
 
 ## Specs

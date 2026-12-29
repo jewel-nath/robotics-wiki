@@ -51,6 +51,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Ackermann steering chassis, one deck, with motor driver | Hiwonder | 12 | 960 | 270 × 197 × 75 | I2C, PWM, quadrature encoder | [$49.99](https://www.hiwonder.com/products/ackermann-steering-chassis), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/ackermann-steering-chassis) | With two 12 V motors 1:90 with encoders, 110 rpm without load, the steering servo for 6 to 8.4 V, 75 mm tyres and the 4-channel driver. Two decks $59.99. No load is named. The servo wants a supply of its own |
 | Suspended tracked chassis, one deck | Hiwonder | 12 | 1,400 | 273 × 193 × 94 | quadrature encoder | [$79.99](https://www.hiwonder.com/products/suspended-shock-absorbing-tracked-chassis), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/suspended-shock-absorbing-tracked-chassis) | Carries 10 kg, climbs 35° and runs 0.3 m/s, says the maker. Two 12 V motors 1:45 with encoders, 0.5 N·m blocked, 1.5 A. The shop names no driver for this version. Plastic tracks. Two decks $85.99 |
 | Large metal 4WD chassis, green, 12 V | Hiwonder | 9-12 | 1,900 | 300 × 245 × 100 | I2C, quadrature encoder | [$129.99](https://www.hiwonder.com/products/large-metal-4wd-vehicle-chassis-green), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/large-metal-4wd-vehicle-chassis-green) | 110 rpm without load, 0.56 m/s (computed). No load is named. Take the green one: the black one has motors for 8 V and costs $20 more |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Slotted extrusion 20 × 20 mm, 610 mm (1221) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/1221%20Adafruit%202020%20Extrusion/1221%20Adafruit%202020%20Extrusion.step), licence MIT |
+| goRAIL, 240 mm (1109-0024-0240) | [STEP](https://www.gobilda.com/content/step_files/1109-0024-0240.zip) |
+| 120 mm robot body | [STEP](https://github.com/makerspet/store/blob/main/MINI-BDC30P-BODY/v1.0.0/MINI_BDC30P_LD14P_BODY.step), licence Apache-2.0 |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

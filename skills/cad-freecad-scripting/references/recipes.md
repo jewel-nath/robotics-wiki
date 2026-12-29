@@ -663,3 +663,55 @@ top = [f for f in box.Faces if abs(f.normalAt(0, 0).z - 1) < 1e-9]
 tray = box.makeThickness(top, -3, 1e-3)
 assert abs(abs(tray.Volume) - (30 * 20 * 10 - 24 * 14 * 7)) < 0.5
 ```
+
+## 15. The floor of a case for a bought board
+
+A floor with walls, a post under each hole and an opening for the plug, from the numbers of a board. Tried once on 2026-12-29 with FreeCAD 26.3.0, for
+a Raspberry Pi Pico: the board of the maker's own STEP lay in it without touching the walls. Nothing was printed. How to get the numbers and what to
+decide first: [A case for a bought board](../SKILL.md#a-case-for-a-bought-board).
+
+```python
+import FreeCAD as App
+import Part
+
+# from wiki/components/cad/README.md, or from the JSON of scripts/measure-step.py. Here a Raspberry Pi Pico
+board = {"board_mm": [21, 51, 1], "holes": [[2.1, 4.8, 2], [2.1, 16.2, 2], [2.1, 4.8, 49], [2.1, 16.2, 49]],
+         "above_mm": 2.73, "below_mm": 0, "out_mm": {"lower": 1.3}}
+FIT = 0.2                         # mm a side round the board, more when your printer needs it
+FLOOR, WALL = 2.0, 2.52           # six lines of 0.42 mm
+STANDOFF, PILOT = 4.0, 1.6        # mm: outside, and the hole that an M2 screw cuts its thread into
+UNDER = 3.0                       # mm of air under the board: more than below_mm, and room for solder and pins
+PLUG_WIDE, PLUG_LOW = 12.0, 2.5   # mm: the housing of the cable's plug, and how far it reaches below the top of the board
+
+wide, long, thick = board["board_mm"]
+top = FLOOR + UNDER + thick       # the upper side of the board
+room = Part.makeBox(wide + 2 * FIT, long + 2 * FIT, top, App.Vector(-FIT, -FIT, FLOOR))
+case = Part.makeBox(wide + 2 * (FIT + WALL), long + 2 * (FIT + WALL), top, App.Vector(-FIT - WALL, -FIT - WALL, 0)).cut(room)
+for hole, x, y in board["holes"]:
+    assert PILOT < hole and STANDOFF / 2 <= min(x, y, wide - x, long - y) + FIT, "a standoff of this size runs into the wall"
+    post = Part.makeCylinder(STANDOFF / 2, UNDER, App.Vector(x, y, FLOOR))
+    case = case.fuse(post).cut(Part.makeCylinder(PILOT / 2, UNDER + 1, App.Vector(x, y, FLOOR - 1)))
+if "lower" in board["out_mm"]:    # the plug sticks out here: open the wall for the plug of the cable, not only for the socket
+    case = case.cut(Part.makeBox(PLUG_WIDE, WALL + 1, top, App.Vector((wide - PLUG_WIDE) / 2, -FIT - WALL - 1, top - PLUG_LOW)))
+case = case.removeSplitter()
+
+stand_in = Part.makeBox(wide, long, thick, App.Vector(0, 0, FLOOR + UNDER))
+for hole, x, y in board["holes"]:
+    stand_in = stand_in.cut(Part.makeCylinder(hole / 2, thick, App.Vector(x, y, FLOOR + UNDER)))
+assert case.isValid() and len(case.Solids) == 1, "the case is not one body"
+assert case.common(stand_in).Volume < 1e-6, "the board does not fit"
+for hole, x, y in board["holes"]:  # a screw goes through the board into the post
+    screw = Part.makeCylinder(PILOT / 2 - 0.01, UNDER + thick, App.Vector(x, y, FLOOR))
+    assert screw.common(stand_in).Volume < 1e-6 and screw.common(case).Volume < 1e-6, "a hole is not over its post"
+    post = Part.makeCylinder(STANDOFF / 2, UNDER, App.Vector(x, y, FLOOR)).cut(Part.makeCylinder(PILOT / 2, UNDER, App.Vector(x, y, FLOOR)))
+    assert post.cut(case).Volume < 1e-6, "a post is cut into"
+```
+
+Then hold the maker's own shape against it. These lines go at the end of the same script. With the Pico's USB plug at the wrong end they said 0.24 mm³:
+
+```python
+part = Part.read("flat.brep")     # what scripts/measure-step.py wrote with FC_FLAT
+part.translate(App.Vector(0, 0, FLOOR + UNDER))
+assert sum(case.common(solid).Volume for solid in part.Solids) < 1e-3, "the maker's part touches the case"
+case.exportStep("floor.step")
+```

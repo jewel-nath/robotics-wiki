@@ -23,6 +23,10 @@ Start with a guide: [base and motors](../guides/choose-a-base-and-its-motors.md)
 [microcontroller](../guides/choose-an-mcu-and-firmware-stack.md), [lift](../guides/choose-a-lift.md) or
 [battery, fuses and emergency stop](../guides/size-the-power-and-the-emergency-stop.md).
 
+## Do you draw a case or a mount?
+
+[CAD files of components](cad/README.md) has the maker's STEP file for many of them, and for boards the holes, the outline and the heights as numbers.
+
 ## How these lists are kept
 
 - The folders, and the kinds that belong in each: `component_folders` and `component_kinds` in [tools/words.yaml](../../tools/words.yaml).

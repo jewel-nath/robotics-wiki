@@ -16,6 +16,7 @@
   checked: 2026-12-25
   page: can
   note: No CAN FD. Its 120 Ω resistor is fixed, so it belongs at an end of the bus. The supply range is that of its chip
+  cad: {format: step, url: "https://files.waveshare.com/upload/c/ca/CAN%20Transiver%20SN65HVD230.step"}
 
 - id: adafruit-can-pal-5708
   maker: adafruit
@@ -29,6 +30,8 @@
   checked: 2026-12-25
   page: can
   note: Runs from 3.3 V and makes the 5 V for its chip itself. The microcontroller needs a CAN controller, and one with FD for more than 1 Mbit/s
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/5708%20CAN%20Pal/5708%20CAN%20Pal.step", licence: MIT}
+  mount: {board_mm: "20.32 x 20.32 x 1.57", holes: [[2.5, 2.54, 17.78], [2.5, 17.78, 17.78]], above_mm: 8.5, below_mm: 2.03, from: cad, note: "With the terminal block, whose pins reach out below"}
 
 - id: seeed-studio-xiao-can-bus-board
   maker: seeed-studio
@@ -57,6 +60,8 @@
   checked: 2026-12-25
   page: can
   note: SocketCAN through the MCP2515 chip. No CAN FD, not isolated. A small switch turns each 120 Ω resistor on. Boards with an 8 MHz and a 12 MHz crystal exist
+  cad: {format: step, url: "https://files.waveshare.com/upload/5/52/RS485_CAN_HAT_3D_Drawing.zip", file: RS485_CAN_HAT.stp}
+  mount: {board_mm: "65.02 x 30.02 x 1.6", holes: [[3, 3.51, 3.51], [3, 3.51, 26.51], [3, 61.51, 3.51], [3, 61.51, 26.51]], above_mm: 8.5, below_mm: 8.4, from: cad}
 
 - id: waveshare-2-ch-can-fd-hat
   maker: waveshare
@@ -70,6 +75,8 @@
   checked: 2026-12-25
   page: can
   note: SocketCAN. 8 Mbit/s is the limit in theory, says Waveshare. Set its logic jumper to 3.3 V for a Pi. The 8 to 28 V input is optional and feeds the Pi too. 120 Ω by jumper
+  cad: {format: step, url: "https://files.waveshare.com/wiki/2-CH-CAN-FD-HAT/3D/2-CH-CAN-FD-HAT%20.step"}
+  mount: {board_mm: "65.15 x 56.65 x 1.6", holes: [[3, 3.57, 4.07], [3, 3.57, 53.07], [3, 61.57, 4.07], [3, 61.57, 53.07]], above_mm: 10, below_mm: 5.2, from: cad}
 
 - id: mjbots-pi3hat-r4-5
   maker: mjbots
@@ -191,6 +198,7 @@
   checked: 2026-12-29
   page: can
   note: "New in December 2026. A XIAO ESP32-C5 with two TCAN3403-Q1 and a screen of 2.8 inches. USB alone does not feed the screen. Its XT30 plugs pass the input voltage on to the motors. The buses are not isolated from USB. The first firmware is closed and cannot be downloaded: your own sketch overwrites it"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/XIAO_Console_for_CAN/res/XIAO_Console_for_CAN.stp"}
 
 - id: peak-system-pcan-usb-fd
   maker: peak-system
@@ -554,6 +562,7 @@
   checked: 2026-12-29
   page: sensor-plug
   note: "Only wires, no chip"
+  mount: {board_mm: "25.4 x 17.78 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 15.24], [2.5, 22.86, 2.54], [2.5, 22.86, 15.24]], above_mm: 4.3, below_mm: 0, from: cad}
 
 - id: adafruit-pca9548-5626
   maker: adafruit
@@ -567,6 +576,7 @@
   checked: 2026-12-29
   page: sensor-plug
   note: "Address 0x70 to 0x77. A regulator for 3.3 V, 500 mA, is on it, so behind a 5 V board the eight plugs can have 3.3 V: set the switch. One with four channels costs less"
+  mount: {board_mm: "40.64 x 20.32 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 17.91], [2.03, 38.1, 2.54], [2.03, 38.1, 17.78]], above_mm: 2.96, below_mm: 0, from: cad}
 
 - id: adafruit-tca4307-5159
   maker: adafruit

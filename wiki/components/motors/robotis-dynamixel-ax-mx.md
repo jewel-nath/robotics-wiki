@@ -24,6 +24,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Dynamixel MX-28 | 2.5 | 55 | 10-14.8 | 1.4 | 193 | 4,096 | 72 | 35.6 × 50.6 × 35.5 | TTL bus, RS485 | [$298.89](https://robotis.us/products/dynamixel-mx-28t), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/mx_series/mx-28/) | Torque, speed and current at 12 V. The price is that of the MX-28T, with the TTL plug |
 | Dynamixel MX-64 | 6.0 | 63 | 10-14.8 | 4.1 | 200 | 4,096 | 135 | 40.2 × 61.1 × 41 | TTL bus, RS485 | [$425.39](https://robotis.us/products/dynamixel-mx-64at), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/mx_series/mx-64-2/) | Torque, speed and current at 12 V. Mass and price are those of the MX-64AT, with the TTL plug |
 | Dynamixel XL-320 | 0.39 | 114 | 6-8.4 | 1.1 | 238 | — | 16.7 | 24 × 36 × 27 | TTL bus | [$29](https://store-usa.arduino.cc/products/dynamixel-xl-320), 2026-12-24 | [2026-12-24](https://docs.robotis.com/docs/dxl/model_reference/x_series/xl_series/xl320/) | Torque and speed at 7.4 V. Turns 300°, in steps of 0.29°. Out of stock at this shop on 2026-12-24 |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Dynamixel MX-28 | [STEP](https://en.robotis.com/service/download.php?no=121) |
+| Dynamixel MX-64 | [STEP](https://en.robotis.com/service/download.php?no=132) |
+| Dynamixel XL-320 | [STEP](https://en.robotis.com/service/download.php?no=151) |
 <!-- models:end -->
 
 ## What replaces them

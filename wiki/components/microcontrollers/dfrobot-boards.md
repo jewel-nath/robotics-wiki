@@ -55,6 +55,18 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Romeo ESP32-S3 (DFR0994) | 2 | 240 | 512 | 16,384 | 8 | 27 | 3.3 | 5-24 | 4 | 2.5 | 90 × 75 | USB, USB C, Wi-Fi, bluetooth, UART, I2C, SPI, dvp, PWM | [$46.90](https://www.dfrobot.com/product-2743.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0994) | Motors 5 to 24 V, the board itself 7 to 24 V, joined by a jumper. No plugs for encoders and no IMU. The screen's plug uses the pins of motors 1 and 2. The size is read from its inches, 2.95 x 3.54 |
 | Romeo Mini ESP32-C3 (DFR1063) | 1 | 160 | 400 | — | — | 9 | 3.3 | 5-12 | 2 | 1.7 | 47 × 38.5 | USB C, Wi-Fi, bluetooth, UART, I2C, analog, PWM, Gravity | [$19.90](https://www.dfrobot.com/product-2792.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1063) | Only 12 left on 2026-12-29. Three lithium cells are too much when full, 12.6 V. The serial plug shares two pins with the servos. What stands on the servo terminal stands on every digital plug too. The chip counts no wheel encoders in hardware |
 | Romeo V2, ATmega32U4 (DFR0225) | — | — | — | — | — | — | 5 | 6-23 | 2 | 2 | 89 × 84 × 14 | USB, UART, I2C, analog, PWM, Gravity | [$26.90](https://www.dfrobot.com/product-844.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0225) | No radio, a socket for an XBee. Its 5 V give 2 A by the shop and 0.2 A by the maker's wiki, so feed servos from their own terminal. More than 5 V there also reaches the digital plugs for sensors |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| FireBeetle 2 ESP32-E, 16 MB (DFR1139) | [DXF](https://dfimg.dfrobot.com/wiki/20495/DFR1139_firebeetle-2-esp32-e-n16r2_cad_v1.0.zip) |
+| FireBeetle 2 ESP32-S3, 16 MB, with camera (DFR0975) | [DXF](https://dfimg.dfrobot.com/wiki/20529/DFR0975_firebeetle-esp32-s3-ai-acceleration-board_cad_1.zip) |
+| FireBeetle 2 ESP32-C5, 4 MB (DFR1222) | [DXF](https://dfimg.dfrobot.com/wiki/20190/DFR1222_firebeetle-2-esp32-c5_cad_V1.0.zip) |
+| Beetle ESP32-C3 (DFR0868) | [DXF](https://dfimg.dfrobot.com/wiki/22768/DFR0868_beetle-esp32-c3_cad_V1.0.zip) |
+| Romeo ESP32-S3 (DFR0994) | [DXF](https://dfimg.dfrobot.com/wiki/22811/DFR0994_romeo-esp32-s3_cad_V1.0.zip) |
 <!-- models:end -->
 
 **How to read the table.** "Charges with" and "Asleep" are empty where the maker says nothing. "CAN" means that the chip has a controller: only the Edge101 has a transceiver too, the others need

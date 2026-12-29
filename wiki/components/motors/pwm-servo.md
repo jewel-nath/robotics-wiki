@@ -52,6 +52,18 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | LSC-32 | Hiwonder | 5-8.4 | 32 | 26.2 | 65 × 55 | USB, UART, PWM | [$32.99](https://www.hiwonder.com/products/lsc-32), 2026-12-29 | [2026-12-29](https://docs.hiwonder.com/projects/32-Channel-Servo-Controller/en/latest/docs/1_User_Manual_checked.html) | Only some of the plugs have a fuse. Beeps under 5 or 6.4 V, by a jumper. With a gamepad $42.99 |
 | Micro Maestro, 6 channels (1350) | Pololu | 5-16 | 6 | 4.8 | 30.5 × 21.6 | USB, UART, PWM | [$27.95](https://www.pololu.com/product/1350), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/1350/specs) | The supply is that of the board: the servos need their own |
 | 24-channel servo control board | Yahboom | 6.5-8.4 | 24 | 43 | 85 × 56 | USB C, UART, PWM, screw terminal | [$28](https://www.yahboom.store/products/24-channel-servo-driver), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/24-channel-servo-driver) | A sale price, $38 before. For two lithium cells: the servos get the voltage of the pack, 8.4 V when it is full. STM32F103RCT6, which you can program. It measures up to 20 A for all together; the maker does not say what it carries. A phone needs a Bluetooth module that is not in the box. With a gamepad $34 |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| SG90 | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/sg90.step), by sin1’s studio | 32.2 × 11.8 × 2.5 | 2 × Ø2, at (2.1, 5.9), (30.1, 5.9) | 11.4 above, 16 below | This is its flange, not a board. The holes are estimated, because the data sheet gives no number for them |
+| MG996R | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/mg996r.step), by sin1’s studio | 54 × 20 | 4 × Ø3.9, 48.6 × 10 apart, the first at (2.7, 5) | — | From the maker's drawing. This is its flange, not a board. The body in it is 40.9 mm long, and the flange lies 26.8 mm above the bottom |
+| 9 g servo that turns without end (SER0043) | [STEP](https://img.dfrobot.com.cn/wikicn/5ea64bf6cf1d8c7738ad2881/178f9a4041e670e272c2f4c3e6e8870b.zip), its housing, and the horn as DXF | — | — | — | — |
+| PCA9685 16-channel servo driver (815) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/815%20Servo%20Driver%2016%20Channel/815%20Servo%20Driver%2016%20Channel.step) | 62.23 × 25.4 × 1.57 | 4 × Ø2.5, 55.88 × 19.05 apart, the first at (3.18, 3.18) | 8.52 above, 2.01 below | With the terminal block, whose pins reach out below |
+| Micro Maestro, 6 channels (1350) | [STEP](https://www.pololu.com/file/0J1318/micro-maestro-6-channel-usb-servo-controller.step) | 30.48 × 21.59 × 1.57 | 2 × Ø2.18, at (2.54, 2.54), (17.14, 19.05) | 8.5 above, 1.43 below | 0.76 past the left edge |
 <!-- models:end -->
 
 ## Specs

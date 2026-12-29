@@ -41,6 +41,20 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|
 | General Driver for Robots | Waveshare | 9 | 7-13 | — | 65 × 65 | USB, UART, I2C, TTL bus, Wi-Fi, bluetooth | [$27.99](https://www.waveshare.com/general-driver-for-robots.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/general-driver-for-robots.htm) | Two motors with encoders, or four in two pairs without. A TB6612FNG drives them: plan with 1 A a motor |
 | BDC-30P, driver board for a 30-pin ESP32 | Maker's Pet | — | 6-10 | 3 | — | UART, quadrature encoder | [$35](https://makerspet.com/product/driver-board-for-esp32-doit-devkit-v1-brushed-dc-motors-and-lidar/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/driver-board-for-esp32-doit-devkit-v1-brushed-dc-motors-and-lidar/) | The ESP32 is sold apart. It makes 12 V for the motors, 3 A for both, from 6 to 10 V. Swapped battery wires can destroy it. With a jumper opened it takes up to 21 V, and the motors get 24 V |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| ESP32-DevKitC-32E (DevKitC V4) | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/esp32_devkitc.step), by sin1’s studio | 27.94 × 48.26 × 1.6 | none for screws | 8.54 above, 3.1 below | 0.94 past the lower edge, 6.04 past the upper edge. Heights of small parts are estimated by the author. The antenna stands out at the upper edge, the pins reach out below |
+| ESP32-WROOM-32E-N4 | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/esp32_wroom32e.step), by sin1’s studio | 18 × 25.5 × 0.8 | none for screws | 2.3 above, 0 below | A module to solder, not to screw down |
+| ESP32 Feather V2 (5400) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/5400%20ESP32%20Feather%20V2/5400%20ESP32%20Feather%20V2.step), licence MIT | 50.8 × 22.86 × 1.57 | 4 × Ø2.5 to 2.54, 45.72 × 17.78 apart, the first at (2.54, 2.54) | 4.8 above, 0 below | 1.1 past the left edge |
+| ESP32-C3-DevKitM-1 | [DXF](https://dl.espressif.com/dl/schematics/DIMENSION_ESP32-C3-DEVKITM-1_V1_20200915AA.dxf) | — | — | — | — |
+| ESP32-C6-DevKitC-1-N8 | [DXF](https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.dxf) | — | — | — | — |
+| General Driver for Robots | [STEP](https://files.waveshare.com/upload/8/8e/General_Driver_for_Robots_STEP.zip) | 65.01 × 65.02 × 0.41 | 4 × Ø3, 49 × 58 apart, the first at (3.51, 3.51) | 12.9 above, 9 below | 0.89 past the lower edge. The file draws the board 0.41 mm thick, so measure yours |
+| BDC-30P, driver board for a 30-pin ESP32 | [STEP](https://github.com/makerspet/store/blob/main/BDC-30P/v1.1.1/BDC_30P_v111.step), licence Apache-2.0 | 56.4 × 53.2 × 1.6 | 5 × Ø3.2, at (3.45, 49.75), (12.96, 18.37), (12.96, 34.83), (52.95, 3.45), (52.95, 49.75) | 10.35 above, 2.35 below | 4.82 past the lower edge |
 <!-- models:end -->
 
 ## When it is still right

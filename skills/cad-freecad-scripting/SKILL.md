@@ -3,14 +3,15 @@ name: cad-freecad-scripting
 description: >-
   Write and debug FreeCAD Python scripts run headless by freecadcmd: Part solids, booleans, fillets, sketches,
   sweeps, placement, shape checks, clearance and overlap, mass, STEP, STL and DXF export with a read-back, vendor
-  STEP import, documents and a short FEA, with 14 tested recipes and 30 traps. Use when writing a FreeCAD script,
+  STEP import, a case for a bought board from its CAD file, documents and a short FEA, with 15 tested recipes and
+  30 traps. Use when writing a FreeCAD script, when drawing a case, bracket or mount for a bought part,
   when a boolean, sketch, export or clearance number looks wrong, before trusting freecadcmd's exit code, and
   after a FreeCAD update, to test that the recipes still hold.
 license: Apache-2.0
 metadata:
   sources: [freecad, awesome-copilot, openharness, cli-anything]
   evidence: built
-  last_verified: 2026-12-23
+  last_verified: 2026-12-29
 ---
 
 # FreeCAD scripting
@@ -18,7 +19,7 @@ metadata:
 How to call FreeCAD correctly from a script. How to organise a whole robot's CAD as scripts is
 [cad-freecad-parametric](../cad-freecad-parametric/SKILL.md). Run on FreeCAD 1.1.4 and 26.3.0, Windows.
 
-- [references/recipes.md](references/recipes.md): 14 whole scripts, each with asserts.
+- [references/recipes.md](references/recipes.md): 15 whole scripts, each with asserts.
 - [references/traps.md](references/traps.md): what goes wrong, the number seen, and the fix.
 
 ## When to use
@@ -83,6 +84,32 @@ except Exception:
 
 Prefer plain `Part` shapes stored in `Part::Feature` objects: the script is the record. Use Sketcher and PartDesign
 only when a person must edit the saved file (recipe 4).
+
+## A case for a bought board
+
+Tried once from start to end, on 2026-12-29 with FreeCAD 26.3.0: a floor with four posts for a Raspberry Pi Pico. Nothing was printed.
+
+1. **Find the file.** In the wiki's folder, two levels above this skill's own: `grep -i "raspberry-pi-pico" wiki/components/cad/README.md`. One line has the link to
+   the STEP file and often the outline, the holes and the heights already. A link to `github.com/.../blob/...` is a page: take
+   `raw.githubusercontent.com/...` without `/blob` for the file. A file behind a login is for the person to fetch.
+2. **Ask the person to measure the real part first:** length and width, the distance of two holes, the highest part on both sides, and what is
+   soldered on it, such as pin headers. Raspberry Pi writes beside its files that they are only a guide, and boards change without a new name.
+3. **Measure the file.** It says which plate it took for the board: look whether that is right.
+
+   ```bash
+   FC_STEP=board.step FC_JSON=board.json FC_FLAT=flat.brep "<FreeCAD>/bin/freecadcmd.exe" scripts/measure-step.py
+   ```
+
+   `flat.brep` is the whole part laid flat, its lower left corner at 0, 0, as the numbers say. Use it and not the file as it came: many have their
+   height along y, and turning one by hand put the USB plug of the Pico at the wrong end.
+4. **Decide the room.** A side: 0.2 mm (chosen, not measured: [designing for printing](../cad-design-for-printing/SKILL.md#fits) says how to find
+   your printer's). Under the board: more than the parts there, and about 3 mm where pins or solder come through. At each plug: the housing
+   of the cable's plug, which is larger than the socket, and the bend of the cable behind it. Above: the highest part, and a hand's room
+   where somebody plugs in wires.
+5. **Draw it** with [recipe 15](references/recipes.md). Its posts must keep clear of the walls and of the parts under the board.
+6. **Check it against the part:** `common()` of the case and each solid of `flat.brep` is 0. Then look at a picture from
+   [picture.py](../cad-freecad-parametric/scripts/picture.py): the first opening for the plug had cut into two posts, which no number had said.
+7. **Say what is not checked:** the numbers are those of a drawing. Print the floor alone first and lay the board on it.
 
 ## Checks
 

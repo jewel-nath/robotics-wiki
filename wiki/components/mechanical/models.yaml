@@ -16,6 +16,7 @@
   checked: 2026-12-25
   page: wheel-caster
   note: The price is for all four, the mass for one. The rollers turn in ball bearings
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/3213-3606-0002.zip"}
 
 - id: gobilda-omni-96mm
   maker: gobilda
@@ -29,6 +30,7 @@
   checked: 2026-12-25
   page: wheel-caster
   note: Screws to goBILDA's hubs on its 16 or 32 mm pattern. Rollers of 50 Shore A
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/3624-0014-0096.zip"}
 
 - id: gobilda-omni-72mm
   maker: gobilda
@@ -42,6 +44,7 @@
   checked: 2026-12-28
   page: wheel-caster
   note: 28 mm wide by the maker's STEP. To run free it turns on two flanged bearings of 8 x 14 mm
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/3624-0014-0072.zip"}
 
 - id: vex-omni-4in-276-8107
   maker: vex
@@ -84,6 +87,7 @@
   checked: 2026-12-25
   page: wheel-caster
   note: Silicone rubber of 50 Shore A. Needs a hub for your shaft
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/3626-0014-0096.zip"}
 
 - id: pololu-wheel-90x10-1439
   maker: pololu
@@ -126,6 +130,7 @@
   checked: 2026-12-25
   page: wheel-caster
   note: 20 to 28 mm high, with its spacers. The diameter is that of the ball
+  cad: {format: step, url: "https://www.pololu.com/file/0J1641/pololu-ball-caster-with-0-750in-metal-ball.step"}
 
 - id: pololu-ball-caster-2691
   maker: pololu
@@ -139,6 +144,7 @@
   checked: 2026-12-25
   page: wheel-caster
   note: 29 mm high. The diameter is that of the ball
+  cad: {format: step, url: "https://www.pololu.com/file/0J1176/pololu-ball-caster-with-1in-plastic-ball-and-plastic-rollers.step"}
 
 - id: gobilda-swivel-caster
   maker: gobilda
@@ -152,6 +158,7 @@
   checked: 2026-12-25
   page: wheel-caster
   note: Polyurethane on a ball-bearing swivel. The page names neither its load nor its height
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/3621-0001-0001.zip"}
 
 # ---- gearboxes ----
 
@@ -182,6 +189,7 @@
   checked: 2026-12-25
   page: bearing-belt-gearbox
   note: The price is for two. The page names no load
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/1600-0722-0008.zip"}
 
 - id: gobilda-bearing-32x39x5
   maker: gobilda
@@ -195,6 +203,7 @@
   checked: 2026-12-25
   page: bearing-belt-gearbox
   note: Has a flange that keeps it in a plate. The page names no load
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/1601-0039-0032.zip"}
 
 - id: lee-valley-turntable-9in
   maker: lee-valley
@@ -234,6 +243,7 @@
   checked: 2026-12-25
   page: bearing-belt-gearbox
   note: 244 mm of travel, to either side. The page names no load. Kits of two and four with their belt exist
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/2500-0014-0336.zip"}
 
 # ---- belts and pulleys ----
 
@@ -262,6 +272,7 @@
   checked: 2026-12-25
   page: bearing-belt-gearbox
   note: Aluminium, held by a set screw in steel. One turn moves the belt by 40 mm (computed)
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/3422-0006-0020.zip"}
 
 # ---- profiles ----
 
@@ -277,6 +288,7 @@
   checked: 2026-12-25
   page: frame-fastener
   note: A slot on each of the four sides. The hole in the middle is about 4.45 mm
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/1221%20Adafruit%202020%20Extrusion/1221%20Adafruit%202020%20Extrusion.step", licence: MIT}
 
 - id: gobilda-gorail-240mm
   maker: gobilda
@@ -290,6 +302,7 @@
   checked: 2026-12-25
   page: frame-fastener
   note: For M4 screws and goBILDA's own nuts. Turns inside a 32 mm bearing. From 43 mm upwards in the series
+  cad: {format: step, url: "https://www.gobilda.com/content/step_files/1109-0024-0240.zip"}
 
 # ---- screws and inserts ----
 
@@ -385,6 +398,7 @@
   checked: 2026-12-25
   page: wheel-caster
   note: "The price is for one. The load is the maker's guess. Push it on once: each time it gets looser"
+  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/WHEEL-43MM/v1.0.0/Wheel_43mm_v100.step", licence: Apache-2.0}
 
 - id: makerspet-120mm-body
   maker: makerspet
@@ -398,6 +412,7 @@
   checked: 2026-12-25
   page: frame-fastener
   note: "With its screws and the hex key. The files are open, so you can print it yourself"
+  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/MINI-BDC30P-BODY/v1.0.0/MINI_BDC30P_LD14P_BODY.step", licence: Apache-2.0}
 
 - id: makerspet-n20-clamps
   maker: makerspet

@@ -38,6 +38,19 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Dual DC motor driver, 7 A (DRI0041) | DFRobot | 3.3-5 | 7-24 | 2 | 7 | 50 | 32 | 55 × 55 | PWM | [$21](https://www.dfrobot.com/product-1534.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dri0041) | 27 V is the limit: too tight for a full 24 V pack that a braking motor lifts. A pin must give 3 to 11 mA, and high begins at 3.0 V. The maker names no protection against heat, a short circuit or swapped wires |
 | HR8833 dual driver (DRI0040) | DFRobot | 3.3-5 | 3.3-10 | 2 | 1.5 | — | — | 18 × 13 | PWM | [$4.50](https://www.dfrobot.com/product-1492.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dri0040) | One or two lithium cells, not three. The chip is not TI's DRV8833 but one that is used like it |
 | Dual DC motor driver on servo pulses, 3 A (DFR0513) | DFRobot | 3.3-5 | 7-12 | 2 | 3 | 6 | 35 | 90 × 30 | PWM | [$14.90](https://www.dfrobot.com/product-1718.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0513) | Pulses of 1 to 2 ms, 50 times a second; the middle stops. 12 V in the table, 40 V as a limit in the text above it: stay with 12. After more than 6 A it switches off until you take the power away and give it again. The maker does not say what it does when the pulses stop |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| DRV8833 dual carrier (2130) | [STEP](https://www.pololu.com/file/0J1616/drv8833-dual-motor-driver-carrier-step.step) | 12.7 × 20.32 × 1.58 | none for screws | 1.8 above, 0 below | — |
+| TB6612FNG dual carrier (713) | [STEP](https://www.pololu.com/file/0J1725/tb6612fng-dual-motor-driver-carrier.step) | 15.24 × 20.32 × 1.02 | none for screws | 1.8 above, 0 below | — |
+| DRV8874 single carrier (4035) | [STEP](https://www.pololu.com/file/0J1883/drv887x-single-brushed-dc-motor-driver-carrier.step) | 15.24 × 17.78 × 1.02 | none for screws | 1.8 above, 0 below | — |
+| TB9051FTG single carrier (2997) | [STEP](https://www.pololu.com/file/0J1497/tb9051ftg_single_brushed_dc_motor_driver_carrier.step) | 25.4 × 25.4 × 1.58 | 2 × Ø2.18, at (22.86, 2.54), (22.86, 22.86) | 6.1 above, 0.01 below | — |
+| G2 high-power driver 18v17 (2991) | [STEP](https://www.pololu.com/file/0J1330/g2-high-power-motor-driver-md31a.step) | 33.02 × 20.32 × 1.57 | 2 × Ø2.18, at (8.25, 2.29), (24.13, 18.03) | 8 above, 0.01 below | Four more holes of this size at the right edge are for the power wires |
+| G2 high-power driver 24v21 (2995) | [STEP](https://www.pololu.com/file/0J1277/g2-high-power-motor-driver-md31b.step) | 33.02 × 20.32 × 1.58 | 2 × Ø2.18, at (8.25, 2.29), (24.13, 18.03) | 8 above, 1 below | Four more holes of this size at the right edge are for the power wires |
 <!-- models:end -->
 
 ## Which one

@@ -14,6 +14,7 @@ Runnable scripts, so the agent runs the numbers and the checks instead of guessi
 | [pictures/render_robots.py](pictures/README.md) | Renders the pictures of a robot from its open 3D model, which it fetches: posed with MuJoCo, photographed with Blender, all robots in one light and at one angle |
 | [pictures/make_3d.py](pictures/README.md#a-robots-3d-model) | Makes the 3D model that a robot's page shows, from the same open model: lighter, with the names and limits of its joints |
 | [pictures/make_parts.py](pictures/README.md#a-components-3d-model) | Makes the 3D models that components show beside their photo, from an open library of parts at one commit, and says where the CAD file of each is |
+| [measure_cad.py](measure_cad.py) | Fetches the CAD file that a component's row names, lets FreeCAD measure the board, its holes and its heights, and writes them into the row |
 | [words.yaml](words.yaml) | The fixed lists of words for the page headers, such as the types of robots, the kinds of components, the uses, the tags and the keys of a component's figures: each word with its shown name and its meaning, in the order of the lists |
 | [common.py](common.py) | Shared helpers for the scripts above |
 | [moved.yaml](moved.yaml) | Old web path and new web path of every page that moved, for the redirects of the website. A line with a `#` is a heading that went to another page. A page moves again: change its new path here too, or the build fails |
@@ -62,8 +63,8 @@ Each takes `--help`.
 - Python 3.10 or newer, standard library first; any other dependency goes in the script's
   `# /// script` block.
 - `--help` explains it; `--json` gives machine-readable output where that makes sense.
-- No network access unless the script says so. Three go online: `check_sources.py`, which asks GitHub, PyPI and npm, and reads a
+- No network access unless the script says so. Four go online: `check_sources.py`, which asks GitHub, PyPI and npm, and reads a
   GitHub token from the `GITHUB_TOKEN` environment variable and never stores it, `ai-test/run.py`, which
-  starts your own AI agent, and `pictures/render_robots.py`
-  with `pictures/make_3d.py` and `pictures/make_parts.py`, which fetch 3D models with git.
+  starts your own AI agent, `pictures/render_robots.py`
+  with `pictures/make_3d.py` and `pictures/make_parts.py`, which fetch 3D models with git, and `measure_cad.py`, which fetches a CAD file.
 - A script that writes files says so in its help, and writes only what it names.

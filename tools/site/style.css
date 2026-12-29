@@ -233,6 +233,14 @@ figcaption p:empty { margin: 0; }
 .alike summary { width: fit-content; padding: 4px 0 20px; color: var(--press); font-weight: 560; cursor: pointer; }
 .ask-us { padding: 0 var(--side) 80px; }
 .ask-us a { color: var(--press); }
+.text .case { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0 clamp(28px, 4vw, 56px); margin: 6px 0 34px; padding: 0; list-style: none; }
+.text .case > li { margin: 0; padding: 16px 0 18px; border-top: 1px solid var(--line); }
+.case h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.case dl { margin: 0; line-height: 1.5; }
+.case dl div { display: grid; grid-template-columns: 8.6em minmax(0, 1fr); gap: 0 10px; }
+.case dl div + div { margin-top: 5px; }
+.case dt { color: var(--muted); font-size: .95rem; }
+.case dd { margin: 0; overflow-wrap: anywhere; }
 .to-scale { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px 0 12px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 .to-scale svg { flex: none; overflow: visible; fill: rgb(219 76 0 / .16); stroke: var(--accent); }
 .to-scale svg > * { stroke-width: 1.6; vector-effect: non-scaling-stroke; }

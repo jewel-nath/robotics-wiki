@@ -27,6 +27,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | LSM6DSOX board (4438) | Adafruit | — | 6 | — | 3.3-5 | 25.6 × 17.8 × 4.6 | I2C, SPI | [$11.95](https://www.adafruit.com/product/4438), 2026-12-23 | [2026-12-24](https://www.adafruit.com/product/4438) | Out of stock at the maker's shop on 2026-12-24 |
 | ICM-20948 board (4554) | Adafruit | — | 9 | — | 3.3-5 | 25.7 × 17.7 × 4.6 | I2C | [$19.95](https://www.adafruit.com/product/4554), 2026-12-23 | [2026-12-24](https://www.adafruit.com/product/4554) | — |
 | BNO055 board (SEN0374) | DFRobot | — | 9 | — | 3.3-5.5 | 19 × 21 | I2C | [$17.90](https://www.dfrobot.com/product-2142.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0374) | Address 0x28. The other pins bear 3.3 V only. A row of pins, no plug. The chip is not for new designs, says Bosch |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| BNO085 board (4754) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/4754%20BNO085%20STEMMA%20QT/4754%20BNO085%20STEMMA%20QT.step) | 25.4 × 22.86 × 1.57 | 4 × Ø2.5, 20.32 × 17.78 apart, the first at (2.54, 2.54) | 2.96 above, 0 below | — |
+| BNO055 board (2472) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/2472%20BNO055%20Breakout/2472%20BNO055%20Breakout.step), licence MIT | 26.67 × 20.32 × 1.57 | 4 × Ø2.5, 21.59 × 15.24 apart, the first at (2.54, 2.54) | 2.66 above, 0 below | — |
 <!-- models:end -->
 
 ## Specs

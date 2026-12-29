@@ -27,6 +27,17 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | INA226 | Texas Instruments | 2.7-5.5 | 36 | — | — | — | I2C | [$2.27](https://www.ti.com/product/INA226), 2026-12-24 | [2026-12-24](https://www.ti.com/lit/ds/symlink/ina226.pdf) | The price is for one chip, rounded. The resistor sets the current. Cheap boards with it differ: read the number on their resistor |
 | ACS72981-050B3 carrier (5270) | Pololu | 3-3.6 | — | 50 | — | 35.6 × 30.5 | analog | [$16.95](https://www.pololu.com/product/5270), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/5270) | 1.65 V means no current, then 26.4 mV for each ampere. Only 3.3 V; others go to 200 A or take 5 V. The size is turned from inches |
 | INA219 wattmeter (SEN0291) | DFRobot | 3.3-5.5 | 26 | 8 | 4 | 30 × 22 | Gravity, I2C, screw terminal | [$6.90](https://www.dfrobot.com/product-1827.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0291) | 26 V is where the chip breaks. A resistor of 10 mΩ. Calibrate it once by hand. Addresses 0x40, 0x41, 0x44 and 0x45 |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| INA219 board (904) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/904%20INA219%20Stemma/904%20INA219%20Stemma.step) | 25.4 × 20.32 × 1.57 | 4 × Ø2.5, 20.32 × 15.24 apart, the first at (2.54, 2.54) | 2.96 above, 0 below | — |
+| INA3221 board (6062) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/6062%20INA3221%20Power%20Monitor/6062%20INA3221%20Power%20Monitor.step), licence MIT | 38.35 × 22.86 × 1.57 | 2 × Ø2.5, at (2.54, 20.32), (35.81, 20.32) | 8.4 above, 1.93 below | With the terminal block, whose pins reach out below |
+| INA228 board (5832) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5832%20INA228%20STEMMA%20QT/5832%20INA228%20STEMMA%20QT.step) | 25.4 × 20.32 × 1.57 | 2 × Ø2.5, at (2.54, 17.78), (22.86, 17.78) | 8.5 above, 2.03 below | With the terminal block, whose pins reach out below |
+| ACS72981-050B3 carrier (5270) | [STEP](https://www.pololu.com/file/0J2048/acs72981xlr-current-sensor-large-carriers.step) | 30.48 × 35.56 × 1.58 | 2 × Ø3.2, at (26.67, 3.81), (26.67, 31.75) | 1.6 above, 0 below | Two more holes, 8.4 mm wide, take the cables of the current |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

@@ -36,6 +36,18 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|
 | AI HAT+, 13 TOPS | 13 | PCIE | [$76.95](https://www.pishop.us/product/raspberry-pi-ai-hat-13-tops/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf) | Only for the Raspberry Pi 5, whose one PCIe port it takes |
 | AI HAT+, 26 TOPS | 26 | PCIE | [$119.95](https://www.pishop.us/product/raspberry-pi-ai-hat-26-tops/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf) | Only for the Raspberry Pi 5, whose one PCIe port it takes. Out of stock at this shop on 2026-12-24 |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| Raspberry Pi 5, 4 GB; Raspberry Pi 5, 8 GB; Raspberry Pi 5, 16 GB | [STEP](https://datasheets.raspberrypi.com/rpi5/RaspberryPi5-step.zip), licence MIT | 85 × 56 × 1.28 | 4 × Ø2.7, 58 × 49 apart, the first at (3.5, 3.5) | 16.22 above, 1.48 below | 0.45 past the left edge, 3.07 past the right edge, 1.63 past the lower edge. The board has two more holes of 3.1 mm, at (3.5, 9.5) and (61.5, 46.5) |
+| Raspberry Pi Zero 2 W | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/pizero2w.step), by sin1’s studio | 65 × 30 × 1.4 | 4 × Ø2.75, 58 × 23 apart, the first at (3.5, 3.5) | 3.3 above, 0 below | 1.2 past the lower edge. Heights of small parts are estimated by the author, and the diameter of the holes too. The rest is that of the maker's drawing |
+| Raspberry Pi 4 Model B, 4 GB | [DXF](https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008342-DS-1-raspberry-pi-4-mechanical-drawing.dxf), We found no 3D file of it by Raspberry Pi, its PDF drawing gives the heights | 85 × 56 | 4 × Ø2.7, 58 × 49 apart, the first at (3.5, 3.5) | 16 above | From the maker's drawing. USB and network plugs stand out at the right edge, power and HDMI at the lower one, without a number |
+| Compute Module 4, 4 GB, with 16 GB flash and Wi-Fi (CM4104016) | [STEP](https://datasheets.raspberrypi.com/cm4/CM4-step.zip), the file shows no holes, the data sheet has four for M2.5 screws, 3.5 mm from the edges | — | — | — | — |
+| Compute Module 5, 4 GB, with 32 GB flash and Wi-Fi (CM5104032) | [STEP](https://pip-assets.raspberrypi.com/categories/1096-design-files/documents/RP-007222-DD-2-rpi-cm5%203D_STEP.zip) | 55 × 40 × 1.08 | 4 × Ø2.7, 48 × 33 apart, the first at (3.5, 3.5) | 2.4 above, 1.14 below | — |
 <!-- models:end -->
 
 ## Specs

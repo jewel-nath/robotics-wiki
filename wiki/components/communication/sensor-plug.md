@@ -42,6 +42,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Gravity I2C hub (DFR0759) | DFRobot | — | — | — | — | 8 | — | 17 | 37 × 27 | Gravity, I2C | [$1.50](https://www.dfrobot.com/product-2179.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2179.html) | Rows of pins, not plugs. Helps nothing against two equal addresses |
 | Gravity address shifter, LTC4316 (DFR1193) | DFRobot | — | 2.25-5.5 | — | — | 1 | — | — | 42 × 32 | Gravity, I2C | [$5.90](https://www.dfrobot.com/product-2922.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1193) | Four addresses by a switch, more with a resistor to solder. Not for the BNO055, says the maker, because it holds the clock |
 | Gravity I2C isolator (DFR0565) | DFRobot | 3.3 | 5 | — | 5 | — | 0.15 | — | 42 × 32 | Gravity, I2C | [$16](https://www.dfrobot.com/product-1778.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0565) | It wants 5 V within 0.15 V and gives 5 V to the sensor. The signals are 3.3 V on both sides |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| Qwiic / STEMMA QT 5 port hub (5625) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5625%20Stemma%205%20Port%20Hub/5625%20Stemma%205%20Port%20Hub.step) | 25.4 × 17.78 × 1.57 | 4 × Ø2.5, 20.32 × 12.7 apart, the first at (2.54, 2.54) | 4.3 above, 0 below | — |
+| PCA9548 8-channel STEMMA QT / Qwiic multiplexer (5626) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5626%20PCA9548%20Stemma/5626%20PCA9548%20Stemma.step) | 40.64 × 20.32 × 1.57 | 2 × Ø2.5, at (2.54, 2.54), (2.54, 17.91); 2 × Ø2.03, at (38.1, 2.54), (38.1, 17.78) | 2.96 above, 0 below | — |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures.

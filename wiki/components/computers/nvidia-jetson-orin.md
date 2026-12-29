@@ -36,6 +36,19 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Jetson AGX Orin 64 GB kit | 64 | 275 | 12 | — | 15-60 | — | 110 × 110 × 71.65 | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$3,499](https://developer.nvidia.com/embedded/faq), 2026-12-29 | [2026-12-29](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/) | For development only. It can also play the part of every other Orin, to try whether a smaller one is enough |
 | Jetson AGX Thor kit | 128 | — | 14 | — | 40-130 | — | 243.19 × 112.4 × 56.88 | USB, ethernet, CSI, PCIE, CAN, UART, I2C, SPI, GPIO | [$5,499](https://developer.nvidia.com/embedded/faq), 2026-12-29 | [2026-12-29](https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-thor/) | For development only. NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins |
 | DGX Spark, 128 GB, 4 TB | 128 | — | 20 | — | up to 240 | 1,200 | 150 × 150 × 50.5 | USB, ethernet, Wi-Fi, bluetooth | [$6,950](https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/), 2026-12-29 | [2026-12-29](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) | The power is that of its power supply; the chip alone takes up to 140 W. NVIDIA gives 1,000 TFLOPS |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| Jetson Orin Nano Super kit | [STEP](https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/orin_nano/docs/jetson_orin_nano_devkit_3d_step_model.zip), 74 MB unpacked, the module in it is only an envelope | 100 × 79 × 1.57 | 4 × Ø2.75, 86 × 58 apart, the first at (4, 17) | 28.31 above, 4.91 below | 1.5 past the left edge, 1.5 past the right edge, 1.88 past the lower edge, 10 past the upper edge. The heights are with the heat sink and fan. The file has four more holes of this size, at (16.2, 75.5), (79.8, 75.5), (96, 17) and (96, 75) |
+| Jetson Orin NX 16 GB module; Jetson Orin Nano 8 GB module; Jetson Orin NX 8 GB module; Jetson Orin Nano 4 GB module | [STEP](https://developer.nvidia.com/downloads/jetson-orin-nx-series-jetson-orin-nano-module-3d-cad-step-model), the module as a simple envelope | 69.6 × 45 × 1.2 | 2 × Ø2.75, at (3, 42), (66.6, 42) | 5.08 above, 1.4 below | The module alone, as an envelope. Four holes of 3.2 mm hold its heat sink |
+| Jetson AGX Orin 32 GB module; Jetson AGX Orin 64 GB module; Jetson AGX Orin Industrial module | [STEP](https://developer.nvidia.com/downloads/jetson-agx-orin-module-3d-step-modelzip), simplified | — | — | — | — |
+| Jetson T4000 module; Jetson T5000 module | [STEP](https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/thor/docs/jetson_thor_series_modules_3d_cad_step_model.stp) | — | — | — | — |
+| Jetson AGX Orin 64 GB kit | [STEP](https://developer.nvidia.com/jetson-agx-orin-developer-kit-p3730-3d-cad-step-model), NVIDIA asks for a login | — | — | — | — |
+| Jetson AGX Thor kit | [STEP](https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/thor/docs/Jetson_Thor_DevKit_V01.zip), 251 MB unpacked | — | — | — | — |
 <!-- models:end -->
 
 ## Every module in one look

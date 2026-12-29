@@ -61,6 +61,19 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Grove Color Sensor V3.0, VEML6040 (101021133) | Seeed Studio | 3.3-5 | — | Grove, I2C | [$3.90](https://www.seeedstudio.com/Grove-Color-Sensor-V3-0-p-5993.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/grove_color_sensor_v3_0_iic/) | Address 0x10. 16 bits a colour, 0.2 mA. The maker does not say whether the board lights the thing by itself |
 | APDS9960 board (3595) | Adafruit | 3-5 | — | Qwiic, I2C | [$7.50](https://www.adafruit.com/product/3595), 2026-12-29 | [2026-12-29](https://www.adafruit.com/product/3595) | Tells left, right, up and down. Sees a thing up to a few centimetres away. Its own light is infrared, so for colours add a white LED. Replaces the TCS34725 board, which is no longer made. Broadcom has stopped making this chip too: last orders June 2024, last delivery December 2024. The board was in stock on 2026-12-29 |
 | TCS34725 colour sensor (SEN0212) | DFRobot | 3.3-5 | 18.5 × 23 | Gravity, I2C | [$7.90](https://www.dfrobot.com/product-1546.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0212) | From 3 to 10 mm away. Address 0x29, the same as every VL53 distance sensor. A pin switches the LEDs |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| VL53L4CD board (5396) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/5396%20VL53L4CD%20Sensor/5396%20Adafruit%20VL53L4CD.step) | 25.4 × 17.78 × 1.57 | 4 × Ø2.5, 20.32 × 12.7 apart, the first at (2.54, 2.54) | 2.96 above, 0 below | — |
+| VL53L1X carrier (3415) | [STEP](https://www.pololu.com/file/0J1195/vl53l0x-vl53l1x-vl53l3cx-vl53l4cd-carrier-model.step) | 12.7 × 17.78 × 1.02 | 2 × Ø2.18, at (10.16, 2.54), (10.16, 15.24) | 1.19 above, 0.01 below | — |
+| VL53L7CX carrier (3418) | [STEP](https://www.pololu.com/file/0J1996/vl53l7cx-carrier-model.step) | 12.7 × 17.78 × 1.02 | 2 × Ø2.18, at (10.16, 2.54), (10.16, 15.24) | 1.6 above, 0 below | — |
+| GP2Y0A21YK0F | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/gp2y0a21yk.step), by sin1’s studio | 44.5 × 13 × 1.5 | 2 × Ø3.2, at (3.75, 6.5), (40.75, 6.5) | 12 above, 0 below | 5.9 past the lower edge. This is its housing with the two ears, not a board. The plug stands out at the lower edge |
+| APDS9960 board (3595) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3595%20APDS9960%20Sensor/3595%20APDS9960%20Sensor.step) | 25.4 × 17.78 × 1.57 | 4 × Ø2.5, 20.32 × 12.7 apart, the first at (2.54, 2.54) | 2.96 above, 0 below | — |
+| 64 x 8 matrix dToF sensor (SEN0682) | [DXF](https://dfimg.dfrobot.com/wiki/23285/SEN0682_64-8-dtof-matrix-sensor_cad_V1.0.zip) | — | — | — | — |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

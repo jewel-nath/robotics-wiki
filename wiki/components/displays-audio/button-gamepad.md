@@ -36,6 +36,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Analog thumb joystick (512) | Adafruit | up to 5 | 12 | analog, contact | [$5.95](https://www.adafruit.com/product/512), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/512) | Its signals go up to the supply, so feed it with 3.3 V on a 3.3 V board |
 | F710 | Logitech | — | — | USB, radio 2 4 ghz | [$29.99](https://www.logitechg.com/en-us/shop/p/f710-wireless-gamepad), 2026-12-25 | [2026-12-25](https://www.logitechg.com/en-us/shop/p/f710-wireless-gamepad) | Reduced from $39.99. The F310 is the same idea with a cable, at half the price. Knows two modes, XInput and DirectInput |
 | Xbox Wireless Controller | Microsoft | — | — | bluetooth | [$49.06](https://www.xbox.com/en-US/accessories/controllers/xbox-wireless-controller), 2026-12-25 | [2026-12-25](https://www.xbox.com/en-US/accessories/controllers/xbox-wireless-controller) | Reduced from $64.99. Two AA batteries, up to 40 hours, says the maker. Microsoft names no Linux; the free driver xpadneo is for it |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| Analog thumb joystick (512) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/512%20Analog%202-axis%20Joystick/512%20Analog%202-axis%20Joystick.step), licence MIT | 38.1 × 38.1 × 1.6 | 4 × Ø3.2, 30.48 × 30.48 apart, the first at (3.81, 3.81) | 19.4 above, 0 below | — |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

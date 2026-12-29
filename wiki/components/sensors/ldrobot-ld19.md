@@ -22,6 +22,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | LD19 | 12 | 0.02 | 4,500 | 5-13 | — | 45 | 30,000 | 0.9 | 5 | 47 | 54.0 × 46.3 × 34.8 | UART | [$95.99](https://www.waveshare.com/dtof-lidar-ld19.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/dtof-lidar-ld19.htm), a seller's figures | 10 turns a second are usual; the error is an average. This shop says that it is discontinued, read on 2026-12-24 |
 | STL-27L | 25 | 0.03 | 21,600 | 10 | 0.167 | 15-30 | 60,000 | 1.45 | — | 46 | 54.0 × 46.3 × 34.8 | UART | [$167.99](https://www.waveshare.com/dtof-lidar-stl27l.htm), 2026-12-23 | [2026-12-23](https://www.waveshare.com/dtof-lidar-stl27l.htm), a seller's figures | — |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| LD19 | [STEP](https://files.waveshare.com/upload/d/d2/DTOF-LIDAR-LD19-STEP.zip), by Waveshare, a small, simple shape |
 <!-- models:end -->
 
 ## Specs

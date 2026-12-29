@@ -44,6 +44,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | ZED Link Mono | Stereolabs | 9-14 | 1 | — | FAKRA | [$139](https://www.stereolabs.com/store/products/zed-link-capture-card-mono), 2026-12-29 | [2026-12-29](https://www.stereolabs.com/store/products/zed-link-capture-card-mono) | For ZED cameras only, one at a time, and not on an AGX Orin. A supply is extra |
 | ZED Link Duo | Stereolabs | 9-19 | 4 | — | FAKRA | [$379](https://www.stereolabs.com/store/products/zed-link-capture-card), 2026-12-29 | [2026-12-29](https://www.stereolabs.com/store/products/zed-link-capture-card) | For ZED cameras only. Only two if they are ZED X One 4K, ZED R HDR or R Max HDR. Needs its own supply unless it sits on an AGX Orin kit |
 | ZED Link Quad | Stereolabs | 9-19 | 8 | — | FAKRA | [$489](https://www.stereolabs.com/store/products/zed-link-capture-card-quad), 2026-12-29 | [2026-12-29](https://www.stereolabs.com/store/products/zed-link-capture-card-quad) | For ZED cameras only. Only four if they are ZED X One 4K, ZED R HDR or R Max HDR. Needs its own supply |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| ZED X One GS, wide lens; ZED X One S, wide lens; ZED X One 4K, wide lens; ZED R One HDR, wide lens; ZED R One GS, wide lens | [STEP](https://www.stereolabs.com/3dmodels), a file for each ZED camera and lens, with its size and mass |
 <!-- models:end -->
 
 Cameras of this kind that measure distance stand on their own pages: [Orbbec Gemini 335Lg, 305g and 345Lg](orbbec-gemini-330.md), [RealSense D457](realsense-d400.md), [Stereolabs ZED X and ZED R](stereolabs-zed.md).

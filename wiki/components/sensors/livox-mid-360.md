@@ -27,6 +27,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 4D lidar L2 | Unitree | — | — | — | — | — | — | — | — | — | — | — | — | — | — | [$419](https://shop.unitree.com/products/unitree-4d-lidar-l2), 2026-12-23 | [2026-12-23](https://shop.unitree.com/products/unitree-4d-lidar-l2) | — |
 | Airy Lite | RoboSense | 60 | 30 | 0.1 | 360 × 45 | 144,000 | 10 | — | — | 10 | 6 | 9-32 | 235 | 72.5 × 64.2 × 65 | ethernet | [$760](https://aifitlab.com/products/robosense-airy-lite-lidar), 2026-12-24 | [2026-12-24](https://aifitlab.com/products/robosense-airy-lite-lidar), a seller's figures | 24 lines, 1.96° apart. The cable with its plug costs extra |
 | WLR-722, 32 lines | Vanjee | — | 40 | 0.2 | 360 × 62 | — | 10 | 0.3 | 6 | 20 | 5 | 12-32 | 265 | Ø75 × 75 | ethernet | [$749](https://www.yahboom.store/products/wlr-722-32), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/wlr-722-32), a seller's figures | Sees from 12° below to 50° above the horizon, with 2° between the lines. IP67. The supply must give more than 20 W. With Yahboom's cable for network, power and GPS |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| Mid-360 | [STEP](https://terra-1-g.djicdn.com/65c028cd298f4669a7f0e40e50ba1131/Mid360/mid-360-asm.stp) |
+| Mid-360S | [STEP](https://terra-1-g.djicdn.com/65c028cd298f4669a7f0e40e50ba1131/Mid-360S/Mid-360S%203D%20Model/mid-360S.stp) |
 <!-- models:end -->
 
 ## Specs

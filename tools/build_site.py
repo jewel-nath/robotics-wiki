@@ -43,7 +43,7 @@ from markdown_it.token import Token
 
 import site_pictures
 from calc_to_js import to_javascript
-from build_index import FIGURES, PRICES, SUMS, ToolSet, any_page_link, bought, course_by, course_facts, course_price, course_robot, courses_of, fault_anchor, faults_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, models_in, paper_anchor, parts_lists, piece_name, ready_sets, robot_model_link, robots_with_models, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_page, tried_version, way_page
+from build_index import CASE_COLUMNS, FIGURES, PLACES, PRICES, SUMS, UNCHECKED, ToolSet, any_page_link, bought, case_cells, cases, course_by, course_facts, course_price, course_robot, courses_of, fault_anchor, faults_of, folder_kinds, headline, in_a_line, job_name, level_text, model_users, models_in, paper_anchor, parts_lists, piece_name, ready_sets, robot_model_link, robots_with_models, rows_with_cad, series_pages, set_page, short_name, spec_value, specs_line, strings_in, sum_of, tool_name, toolbox, toolbox_tools, topic_papers, tried_page, tried_version, way_page
 from common import KEBAB, ROOT, ROW_PAGES, SERIES, SHELVES, SKIP_DIRS, as_list, calculators, cost_words, courses, dig, dollars, faults, fixed_words, folders, heading_slug, is_empty, kinds, load_calculator, load_frontmatter, load_yaml, makers, model_rows, page_file, page_slug, papers, read_text, rel, section_of, strip_frontmatter, utf8_output, ways, write_text
 
 SITE = ROOT / "site"
@@ -60,6 +60,7 @@ AGENTS = {"claude": "Claude Code", "codex": "Codex"}  # the first word of a line
 
 COURSES = "wiki/education/courses/README.md"  # made from courses.yaml
 MODELS = "wiki/robots/models/README.md"  # made from the headers of the robots
+CAD = "wiki/components/cad/README.md"  # made from `cad` and `mount` in the rows of the components
 FAULTS = "wiki/guides/find-a-fault.md"  # made from faults.yaml
 
 # The sections of the site: their folder and their name. In the order in which the search shows them before somebody types.
@@ -237,7 +238,7 @@ def about_page(readme: Page) -> Page:
 def is_alone(page: Page, pages: dict[str, Page]) -> bool:
     """A list with no page under its folder: its section stays out of the site until the first one is written. A list made from rows stands
     alone too."""
-    made = {TOOLBOX, COURSES, MODELS, *(f"wiki/{about['section']}/{folder}/README.md" for folder, about in folders().items() if folder_kinds(folder)), *(rel(set_page(one)) for one in ready_sets())}
+    made = {TOOLBOX, COURSES, MODELS, CAD, *(f"wiki/{about['section']}/{folder}/README.md" for folder, about in folders().items() if folder_kinds(folder)), *(rel(set_page(one)) for one in ready_sets())}
     return page.path not in made and not any(path != page.path and path.startswith(posixpath.join(page.folder, "")) for path in pages)
 
 
@@ -893,7 +894,7 @@ def whole_page(page: Page, main: str, pages: dict[str, Page], versions: dict[str
 
 def styles_of(page: Page) -> tuple[str, ...]:
     learns = page.section[0] in ("wiki/education", "wiki/papers") or page.data.get("calculator")
-    filtered = page.path in (MODELS, FAULTS)
+    filtered = page.path in (MODELS, CAD, FAULTS)
     in_bar = page.address in map(address_of_group, GROUPS)
     return (*(["groups.css"] if in_bar else []), *(["list.css"] if page.is_list or filtered else []), *(["learn.css"] if learns or filtered else []))
 
@@ -976,6 +977,43 @@ def models_page(page: Page, body: str, pages: dict[str, Page], versions: dict[st
     parts = [(word, about["name"], [one(path, data) for path, data in robots if data["types"][0] == word]) for word, about in fixed_words("robot_types").items()]
     _, rest = without_made(text, "<p><strong>", "how-to-use-it")
     return filtered_page(page, pages, versions, title + end, lead, "Robot, maker or format", counted(len(robots), "robot"), [part for part in parts if part[2]], "kits", "", rest)
+
+
+def case_facts(cells: list[str]) -> str:
+    """The CAD file, the holes and the heights of a component, one line each. `cells` are those of its line in the Markdown."""
+    md = MarkdownIt("commonmark")
+    said = [(title, words) for title, words in zip(CASE_COLUMNS, cells) if words != "—"]
+    return f'<dl>{"".join(f"<div><dt>{esc(title)}</dt><dd>{outside_links(md.renderInline(words))}</dd></div>" for title, words in said)}</dl>'
+
+
+def with_case_facts(text: str, rows: list[dict]) -> str:
+    """The wide table for whoever draws a case becomes a list, which a phone shows whole. One that has only links stays a table."""
+    before, heading, after = text.partition("<p><strong>To draw a case or a mount</strong></p>")
+    if not heading or f"<th>{CASE_COLUMNS[1]}</th>" not in after.partition("</thead>")[0]:
+        return text
+    entries = "\n".join(f"<li><h3>{esc(names)}</h3>{case_facts(cells)}</li>" for names, cells in cases(rows))
+    lead, table, rest = after.partition(TABLE.search(after)[0])
+    return f'{before}{heading}{lead}<ul class="case">\n{entries}\n</ul>{rest}'
+
+
+def cad_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
+    """Every component with a CAD file, by its folder, with its holes and heights."""
+    title, end, text = body.partition("</h1>")
+    lead, text = first_paragraph(text)
+
+    def one(row: dict, folder: str) -> str:
+        of_page = next((other for other in pages.values() if row.get("page") and other.data.get("type") == "part" and page_slug(ROOT / other.path) == row["page"]), None)
+        name = f'<a href="{relative(page.address, of_page.address)}">{esc(row["model"])}</a>' if of_page else esc(row["model"])
+        shown = site_pictures.show(picture_key(row), folder, root_of(page), copy="small")
+        return f'<li id="{row["id"]}" data-words="{esc(" ".join([row["id"], maker_name(row)]))}">{shown}<div><h3>{name}</h3>\n<p>{esc(maker_name(row))}</p>{case_facts(case_cells(row))}</div></li>'
+
+    parts = [(folder, about["name"], [one(row, folder) for row in rows_with_cad(folder)]) for folder, about in fixed_words("component_folders").items()]
+    size = counted(sum(len(entries) for _, _, entries in parts), "component")
+    before, rest = without_made(text, "<p><strong>", "how-to-read-the-numbers")
+    notes = f"<p>{esc(PLACES)} {esc(UNCHECKED)}</p>"
+    heading = re.search(r"<h2[^>]*>(.*?)</h2>", before)
+    before = f'<details class="first" id="{heading_slug(heading[1])}"><summary>{heading[1]}</summary>{before.replace(heading[0], "", 1)}{notes}</details>'
+    return filtered_page(page, pages, versions, title + end, lead, "Component or maker", size, [part for part in parts if part[2]], "kits", before, rest)
 
 
 def outside_links(text: str) -> str:
@@ -1620,7 +1658,7 @@ def component_page(page: Page, body: str, pages: dict[str, Page], versions: dict
     title = "Others of the same kind" if others and others[0].rows[0]["kind"] in as_list(page.data.get("kind")) else f"Others in {folders()[folder]['name']}" if row.get("level") else f"Other {folders()[folder]['name'].lower()}"
     ends = row_of_cards(f"{counted(len(robots), 'robot')} that use{'s' if len(robots) == 1 else ''} it", cards, "used-by", f"Show {len(robots) - ROBOTS_SHOWN} more") if robots else ""
     ends += row_of_cards(title, [component_card(product, page, pages, in_list=False) for product in others]) if others else ""
-    return thing_page(page, with_thumbs(body, page), pages, picture_key(row), folder, by, buttons, [], credit, ends, "Is this your product?", true_size(row), shapes=site_pictures.shapes(models, row, root_of(page), stage_scripts(versions)))
+    return thing_page(page, with_case_facts(with_thumbs(body, page), models), pages, picture_key(row), folder, by, buttons, [], credit, ends, "Is this your product?", true_size(row), shapes=site_pictures.shapes(models, row, root_of(page), stage_scripts(versions)))
 
 
 # ---- the lists of text pages ----
@@ -2642,6 +2680,9 @@ def found_lists(pages: dict[str, Page]) -> list[Found]:
     found.append(Found(pages[COURSES].address, pages[COURSES].title, "Education", pages[COURSES].summary, "course book video tutorial competition learn", section_picture("wiki/education"), counted(len(courses()), "course")))
     model_words = "urdf mjcf sdf usd xacro robot model file simulation mujoco gazebo isaac description download"
     found.append(Found(pages[MODELS].address, pages[MODELS].title, "Robots", pages[MODELS].summary, model_words, section_picture("wiki/robots"), counted(len(robots_with_models()), "robot")))
+    cad_words = "cad step stp 3d file dimensions drawing mounting holes hole pattern case enclosure bracket mount standoff"
+    cad_count = sum(len(rows_with_cad(folder)) for folder in fixed_words("component_folders"))
+    found.append(Found(pages[CAD].address, pages[CAD].title, "Components", pages[CAD].summary, cad_words, section_picture("wiki/components"), counted(cad_count, "component")))
     size, sizes = holds(pages), [counted(len(rows), thing) for rows, thing in zip(counted_models().values(), ("part", "tool"), strict=True)]
     numbers = {"Hardware": ", ".join(sizes), "Learn": f"{counted(len(courses()), 'course')}, {size['wiki/guides']}"}
     pictures = {"Hardware": "wiki/components", "Learn": "wiki/education"}
@@ -2908,6 +2949,8 @@ def build() -> tuple[dict[str, Page], list[str]]:
                 main = papers_page(page, body, pages)
             elif page.path == MODELS:
                 main = models_page(page, body, pages, versions)
+            elif page.path == CAD:
+                main = cad_page(page, body, pages, versions)
             elif page.path == FAULTS:
                 main = faults_page(page, body, pages, versions)
             elif page.path == TOOLBOX:

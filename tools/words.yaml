@@ -250,6 +250,14 @@ price_at:  # `price.at` of a model: where the price was read
   distributor: {name: Distributor, about: "a shop that sells many makers and ships worldwide"}
   marketplace: {name: Marketplace, about: "many sellers under one roof, such as AliExpress or Amazon; the lists mark it"}
 
+cad_formats:  # `cad.format` of a component: what the file is, the most useful for a case first
+  step: {name: STEP, about: "a solid that every CAD program opens, .step or .stp"}
+  iges: {name: IGES, about: "surfaces that most CAD programs open"}
+  solidworks: {name: SolidWorks, about: "SolidWorks' own file, .sldprt. FreeCAD and many others cannot open it: ask somebody for a STEP"}
+  onshape: {name: Onshape, about: "opens in a browser at Onshape, which exports STEP"}
+  dxf: {name: DXF, about: "a flat drawing with the outline and the holes at true size, without heights"}
+  drawing: {name: Drawing, about: "a PDF with the measures as numbers: draw the part from it"}
+
 ai_kinds:  # `kind` of an entry of the source registry that belongs into the AI toolbox
   mcp: {name: MCP server, about: "gives an agent tools to call inside another program"}
   skill: {name: Skill set, about: "written steps, often with scripts, that an agent reads and follows"}

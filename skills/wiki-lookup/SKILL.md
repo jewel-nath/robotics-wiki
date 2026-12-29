@@ -27,7 +27,8 @@ number and the date when each was checked.
    `../../wiki/education/README.md`, ideas from research under `../../wiki/papers/README.md`, and formulas under
    `../../wiki/concepts/README.md`: run the calculator that the page names with the robot's own numbers, do not work it out by hand.
    What comes next in a robot project, and what to check before the first power-on: `../../playbooks/README.md`, twelve stages with a checklist each.
-   A robot's URDF, MJCF or USD: search its name in `../../wiki/robots/models/README.md`, one line holds the links and licences. Something is
+   A robot's URDF, MJCF or USD: search its name in `../../wiki/robots/models/README.md`, one line holds the links and licences. The CAD
+   file or the screw holes of a component: search its name in `../../wiki/components/cad/README.md`. Something is
    wrong with a robot: `../../wiki/guides/find-a-fault.md` has the symptoms, each with its causes in the order to check them.
 3. **Open one to three pages** from it. Not in a list? Search the text of `../../wiki` and `../../skills`.
 4. **Answer with the page's name, its `evidence` and its date.** `built` means that somebody built or ran it, `researched` that it was

@@ -58,6 +58,21 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Maker | Cores | Clock (MHz) | Flash (KB) | PSRAM (MB) | Logic (V) | Supply (V) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ESP32-S3-AUDIO-Board-EN (32185) | Waveshare | 2 | 240 | 16,384 | 8 | 3.3 | 5 | USB, I2C, SPI, Wi-Fi, bluetooth | [$15.99](https://www.waveshare.com/esp32-s3-audio-board.htm?sku=32185), 2026-12-29 | [2026-12-29](https://docs.waveshare.com/ESP32-S3-AUDIO-Board) | Without battery; $17.99 with one. Case and loudspeaker are in the maker's text and pictures, but its part list names only the board. Sound chips ES7210 and ES8311, plugs for a screen, a camera and one lithium cell. The pins of its header belong to the screen, so motors need a board of their own |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| I2S amplifier, MAX98357A (3006) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/0be074c1c4855bdb660f1d18809d5897756d6f3c/3006%20MAX98357/3006%20MAX98357.step) | 17.78 × 19.05 × 1.57 | 2 × Ø2.5, at (2.54, 16.51), (15.24, 16.51) | 1 above, 0 below | — |
+| Enclosed speaker, 3 W, 4 Ω (3351) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/3351%20Enclosed%20Speaker%203W%204Ohm/3351%20Enclosed%20Speaker%203W%204Ohm.step), licence MIT | — | — | — | — |
+| ReSpeaker Lite | [STEP](https://files.seeedstudio.com/wiki/respeakerv3/ReSpeakerLitev1.1.step) | 82.02 × 34.01 × 1.51 | 2 × Ø2.2, at (2.49, 31.58), (60.2, 2.66) | 6.83 above, 2.59 below | 1.58 past the right edge |
+| ReSpeaker XVF3800 with XIAO ESP32S3 | [STEP](https://files.seeedstudio.com/wiki/respeaker_xvf3800_usb/3d/respeaker_mic_array_xvf3800_1_with-xiao-0820.stp), with the XIAO on it | 100.47 × 101.79 × 1.11 | 3 × Ø2.2, at (29.23, 76.3), (50.58, 17.8), (71.93, 76.3) | 6.74 above, 1.18 below | 1 past the left edge, 0.35 past the right edge, 1.18 past the lower edge |
+| ReSpeaker XVF3800 44mm | [STEP](https://files.seeedstudio.com/wiki/reSpeaker_44mm/1.step) | 73.74 × 72.49 × 1.11 | 4 × Ø4.4, at (7.73, 50.77), (21.71, 7.73), (50.77, 64.75), (64.75, 21.71) | 9.04 above, 1.38 below | 1.23 past the right edge |
+| ReSpeaker Flex XVF3800 Circular-4 | [STEP](https://files.seeedstudio.com/wiki/reSpeaker_flex/reSpeaker_xvf3800_flex_circular_260210.step) | 72.5 × 72.48 × 1.51 | 3 × Ø3.3, at (5, 36.24), (51.87, 9.18), (51.87, 63.3) | 1.39 above, 0.08 below | The board is a ring, open in the middle, 52.5 mm across |
+| ReSpeaker Flex XVF3800 Linear-4 | [STEP](https://files.seeedstudio.com/wiki/reSpeaker_flex/reSpeaker_xvf3800_flex_linear.step) | 110 × 11 × 1.51 | 2 × Ø3.3, at (23.75, 5.5), (86.25, 5.5) | 1.39 above, 0.08 below | — |
+| ReSpeaker USB Mic Array, XVF3000, with case | [STEP](https://files.seeedstudio.com/wiki/ReSpeaker_Mic_Array_V2/res/RESPEAKER%20MIC-3D%20v2.0.stp.zip) | 70.02 × 68.73 × 1.2 | 3 × Ø2.2, at (15.04, 22.22), (42.71, 60.79), (54.88, 22.22) | 6.5 above, 5.4 below | 1.83 past the lower edge |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

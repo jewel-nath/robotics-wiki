@@ -15,6 +15,8 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: This price holds since the rise of 22 July 2026; older parts lists give a much lower one
+  cad: {format: step, url: "https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/orin_nano/docs/jetson_orin_nano_devkit_3d_step_model.zip", note: "74 MB unpacked, the module in it is only an envelope"}
+  mount: {board_mm: "100 x 79 x 1.57", holes: [[2.75, 4, 17], [2.75, 4, 75], [2.75, 90, 17], [2.75, 90, 75]], above_mm: 28.31, below_mm: 4.91, out_mm: {left: 1.5, right: 1.5, lower: 1.88, upper: 10}, from: cad, note: "The heights are with the heat sink and fan. The file has four more holes of this size, at (16.2, 75.5), (79.8, 75.5), (96, 17) and (96, 75)"}
 
 - id: nvidia-jetson-orin-nx-16gb
   maker: nvidia
@@ -28,6 +30,8 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more; one alone cost $1,199.99 at Waveshare on 2026-12-29. Needs a carrier board and a cooler
+  cad: {format: step, url: "https://developer.nvidia.com/downloads/jetson-orin-nx-series-jetson-orin-nano-module-3d-cad-step-model", note: the module as a simple envelope}
+  mount: {board_mm: "69.6 x 45 x 1.2", holes: [[2.75, 3, 42], [2.75, 66.6, 42]], above_mm: 5.08, below_mm: 1.4, from: cad, note: "The module alone, as an envelope. Four holes of 3.2 mm hold its heat sink"}
 
 - id: nvidia-jetson-orin-nano-8gb
   maker: nvidia
@@ -41,6 +45,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more; one alone cost $497.99 at Waveshare on 2026-12-29. Needs a carrier board and a cooler
+  cad: {same_as: nvidia-jetson-orin-nx-16gb}
 
 - id: nvidia-jetson-orin-nx-8gb
   maker: nvidia
@@ -54,6 +59,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more; one alone cost $799.99 at Waveshare on 2026-12-29. Needs a carrier board and a cooler
+  cad: {same_as: nvidia-jetson-orin-nx-16gb}
 
 - id: nvidia-jetson-agx-orin-32gb
   maker: nvidia
@@ -67,6 +73,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more. Needs a carrier board and a cooler. 241 TOPS only in the Super mode that JetPack 7.2 brought, 200 without it
+  cad: {format: step, url: "https://developer.nvidia.com/downloads/jetson-agx-orin-module-3d-step-modelzip", note: simplified}
 
 - id: nvidia-jetson-t4000
   maker: nvidia
@@ -80,6 +87,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more; one alone cost $3,749 at Waveshare on 2026-12-29. NVIDIA gives 1,200 TFLOPS, counted another way than the TOPS of the Orins
+  cad: {same_as: nvidia-jetson-t5000}
 
 - id: nvidia-jetson-orin-nano-4gb
   maker: nvidia
@@ -93,6 +101,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more; one alone cost $439.99 at Waveshare on 2026-12-29. Its memory is half as fast as that of the 8 GB one. Needs a carrier board and a cooler
+  cad: {same_as: nvidia-jetson-orin-nx-16gb}
 
 - id: nvidia-jetson-agx-orin-64gb
   maker: nvidia
@@ -106,6 +115,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more. Needs a carrier board and a cooler
+  cad: {same_as: nvidia-jetson-agx-orin-32gb}
 
 - id: nvidia-jetson-agx-orin-industrial
   maker: nvidia
@@ -119,6 +129,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more. From -40 to 85 °C at its cooling plate, made to run for 10 years. Needs a carrier board and a cooler
+  cad: {same_as: nvidia-jetson-agx-orin-32gb}
 
 - id: nvidia-jetson-t5000
   maker: nvidia
@@ -132,6 +143,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: The price is for 1,000 and more; one alone cost $5,959 at Waveshare on 2026-12-29. NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins
+  cad: {format: step, url: "https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/thor/docs/jetson_thor_series_modules_3d_cad_step_model.stp"}
 
 - id: nvidia-jetson-agx-orin-64gb-kit
   maker: nvidia
@@ -145,6 +157,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: For development only. It can also play the part of every other Orin, to try whether a smaller one is enough
+  cad: {format: step, url: "https://developer.nvidia.com/jetson-agx-orin-developer-kit-p3730-3d-cad-step-model", note: NVIDIA asks for a login}
 
 - id: nvidia-jetson-agx-thor-kit
   maker: nvidia
@@ -158,6 +171,7 @@
   checked: 2026-12-29
   page: nvidia-jetson-orin
   note: For development only. NVIDIA gives 2,070 TFLOPS, counted another way than the TOPS of the Orins
+  cad: {format: step, url: "https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/thor/docs/Jetson_Thor_DevKit_V01.zip", note: 251 MB unpacked}
 
 - id: nvidia-dgx-spark
   maker: nvidia
@@ -186,6 +200,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: Ships with JetPack 5.1; 67 TOPS only from JetPack 6.2 on, 40 before. SSD of 128 GB, WiFi card and power adapter inside, no power cord. CAN without a transceiver. The mass is from Seeed's product guide, which gives the same one for every Classic with an Orin Nano or NX
+  cad: {same_as: seeed-studio-recomputer-j4012}
 
 - id: seeed-studio-recomputer-j4012
   maker: seeed-studio
@@ -199,6 +214,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: "No Super mode: 100 TOPS, not 157, and forcing it may damage the module. Ships with JetPack 5.1. SSD of 128 GB and power adapter inside, no WiFi card. CAN without a transceiver. The mass is from Seeed's product guide"
+  cad: {format: step, url: "https://files.seeedstudio.com/wiki/reComputer-J4012/reComputer-J4012.stp"}
 
 - id: seeed-studio-recomputer-super-j3011
   maker: seeed-studio
@@ -212,6 +228,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: Four CSI camera plugs, two network ports, SSD of 128 GB. No WiFi card, no power adapter. CAN without a transceiver
+  cad: {same_as: seeed-studio-recomputer-super-j4012}
 
 - id: seeed-studio-recomputer-super-j4011
   maker: seeed-studio
@@ -225,6 +242,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: Four CSI camera plugs, two network ports, SSD of 128 GB. No WiFi card, no power adapter. CAN without a transceiver
+  cad: {same_as: seeed-studio-recomputer-super-j4012}
 
 - id: seeed-studio-recomputer-super-j4012
   maker: seeed-studio
@@ -238,6 +256,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: Four CSI camera plugs, two network ports, SSD of 128 GB. No WiFi card, no power adapter. CAN without a transceiver
+  cad: {format: step, url: "https://files.seeedstudio.com/products/NVIDIA-Jetson/reComputer%20Super%20J401.stp"}
 
 - id: seeed-studio-recomputer-robotics-j3011
   maker: seeed-studio
@@ -251,6 +270,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: Two CAN buses with transceivers, two network ports, SSD of 128 GB. No WiFi card, no power adapter. With the board for four GMSL2 cameras it cost $819 on 2026-12-29
+  cad: {same_as: seeed-studio-recomputer-robotics-j4012}
 
 - id: seeed-studio-recomputer-robotics-j4011
   maker: seeed-studio
@@ -264,6 +284,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: Two CAN buses with transceivers, two network ports, SSD of 128 GB. No WiFi card, no power adapter. The board for four GMSL2 cameras is extra
+  cad: {same_as: seeed-studio-recomputer-robotics-j4012}
 
 - id: seeed-studio-recomputer-robotics-j4012
   maker: seeed-studio
@@ -277,6 +298,7 @@
   checked: 2026-12-29
   page: seeed-recomputer
   note: Two CAN buses with transceivers, two network ports, SSD of 128 GB. No WiFi card, no power adapter. With the board for four GMSL2 cameras it cost $1,639 on 2026-12-29
+  cad: {format: step, url: "https://files.seeedstudio.com/products/NVIDIA-Jetson/recomputer_robotics_j401.stp"}
 
 - id: seeed-studio-recomputer-industrial-j3011
   maker: seeed-studio
@@ -581,6 +603,8 @@
   docs: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
   checked: 2026-12-23
   page: raspberry-pi
+  cad: {format: step, url: "https://datasheets.raspberrypi.com/rpi5/RaspberryPi5-step.zip", licence: MIT}
+  mount: {board_mm: "85 x 56 x 1.28", holes: [[2.7, 3.5, 3.5], [2.7, 3.5, 52.5], [2.7, 61.5, 3.5], [2.7, 61.5, 52.5]], above_mm: 16.22, below_mm: 1.48, out_mm: {left: 0.45, right: 3.07, lower: 1.63}, from: cad, note: "The board has two more holes of 3.1 mm, at (3.5, 9.5) and (61.5, 46.5)"}
 
 - id: raspberry-pi-5-8gb
   maker: raspberry-pi
@@ -593,6 +617,7 @@
   docs: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
   checked: 2026-12-23
   page: raspberry-pi
+  cad: {same_as: raspberry-pi-5-4gb}
 
 - id: raspberry-pi-5-16gb
   maker: raspberry-pi
@@ -605,6 +630,7 @@
   docs: "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf"
   checked: 2026-12-23
   page: raspberry-pi
+  cad: {same_as: raspberry-pi-5-4gb}
 
 - id: raspberry-pi-zero-2-w
   maker: raspberry-pi
@@ -618,6 +644,7 @@
   checked: 2026-12-24
   page: raspberry-pi
   note: Out of stock at this shop on 2026-12-24
+  mount: {board_mm: "65 x 30 x 1.4", holes: [[2.75, 3.5, 3.5], [2.75, 3.5, 26.5], [2.75, 61.5, 3.5], [2.75, 61.5, 26.5]], above_mm: 3.3, below_mm: 0, out_mm: {lower: 1.2}, from: cad, note: "Heights of small parts are estimated by the author, and the diameter of the holes too. The rest is that of the maker's drawing"}
 
 - id: raspberry-pi-4-4gb
   maker: raspberry-pi
@@ -630,6 +657,8 @@
   docs: "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf"
   checked: 2026-12-24
   page: raspberry-pi
+  cad: {format: dxf, url: "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008342-DS-1-raspberry-pi-4-mechanical-drawing.dxf", note: "We found no 3D file of it by Raspberry Pi, its PDF drawing gives the heights"}
+  mount: {board_mm: "85 x 56", holes: [[2.7, 3.5, 3.5], [2.7, 3.5, 52.5], [2.7, 61.5, 3.5], [2.7, 61.5, 52.5]], above_mm: 16, from: drawing, note: "USB and network plugs stand out at the right edge, power and HDMI at the lower one, without a number"}
 
 - id: raspberry-pi-cm4-4gb-16gb-wifi
   maker: raspberry-pi
@@ -643,6 +672,7 @@
   checked: 2026-12-24
   page: raspberry-pi
   note: Needs a carrier board. The price is the maker's list price of July 2026
+  cad: {format: step, url: "https://datasheets.raspberrypi.com/cm4/CM4-step.zip", note: "the file shows no holes, the data sheet has four for M2.5 screws, 3.5 mm from the edges"}
 
 - id: raspberry-pi-cm5-4gb-32gb-wifi
   maker: raspberry-pi
@@ -656,6 +686,8 @@
   checked: 2026-12-24
   page: raspberry-pi
   note: Needs a carrier board. The price is the maker's list price of November 2026
+  cad: {format: step, url: "https://pip-assets.raspberrypi.com/categories/1096-design-files/documents/RP-007222-DD-2-rpi-cm5%203D_STEP.zip"}
+  mount: {board_mm: "55 x 40 x 1.08", holes: [[2.7, 3.5, 3.5], [2.7, 3.5, 36.5], [2.7, 51.5, 3.5], [2.7, 51.5, 36.5]], above_mm: 2.4, below_mm: 1.14, from: cad}
 
 - id: raspberry-pi-ai-hat-plus-13t
   maker: raspberry-pi
@@ -858,6 +890,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Needs a cooler before its first use, sold apart. No Wi-Fi: it goes into an M.2 slot. By USB-C only with 15 V. More than 15 V may destroy it. With a licence for Windows 11 it costs $409"
+  cad: {format: step, url: "https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%20IOTA/LattePanda%20IOTA%20Mainboard.zip"}
 
 - id: lattepanda-iota-16gb
   maker: lattepanda
@@ -871,6 +904,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Cooler and Wi-Fi are sold apart, as for the one with 8 GB"
+  cad: {same_as: lattepanda-iota-8gb}
 
 - id: lattepanda-mu-n100-8gb
   maker: lattepanda
@@ -949,6 +983,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Cooler and a 90 W supply are in the box, SSD and Wi-Fi are not; with both $798. By USB-C only with 20 V"
+  cad: {format: step, url: "https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%20Sigma/LattePanda%20Sigma%203D%20Model%20V2.zip", note: 126 MB unpacked}
 
 - id: lattepanda-sigma-32gb
   maker: lattepanda
@@ -962,6 +997,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Cooler and a 90 W supply are in the box, SSD and Wi-Fi are not; with both $928"
+  cad: {same_as: lattepanda-sigma-16gb}
 
 - id: lattepanda-sigma-2
   maker: lattepanda
@@ -975,6 +1011,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "New in autumn 2026. The maker recommends 15 to 20 V, and the shop names only those. With cooler and a 180 W supply, and Ubuntu 26.04 on the SSD. 180 TOPS is the sum of three chips, 122 of them in the graphics chip"
+  cad: {format: step, url: "https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%20Sigma%202/LattePanda%20Sigma%202%20with%20cooling%20fan.stp", note: "68 MB, with its fan"}
 
 - id: lattepanda-3-delta
   maker: lattepanda
@@ -988,6 +1025,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Intel Celeron N5105. Cooler, antennas and a 45 W supply are in the box"
+  cad: {format: step, url: "https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%203%20Delta/LattePanda%203%20Delta%203D%20Model%20V1.1%20step%2020250221.zip", note: 68 MB unpacked}
 
 - id: dfrobot-dfr0706-en
   maker: dfrobot
@@ -1001,6 +1039,8 @@
   checked: 2026-12-29
   page: dfrobot-unihiker
   note: "Chip RK3308, 512 MB of memory, 16 GB of flash. No camera and no speaker. Runs only from USB-C, with no plug for a battery. The pins hang on a second small chip"
+  cad: {format: step, url: "https://dfimg.dfrobot.com/64228321aa9508d63a42c28b/wiki/4821f046ff9b4d5fe7c7cb12740b06cd.zip"}
+  mount: {board_mm: "51.6 x 83 x 1.57", holes: [], above_mm: 5.53, below_mm: 5.52, out_mm: {left: 0.5, right: 0.5}, from: cad, note: With its case. Look at yours for the way to hold it}
 
 - id: lattepanda-mu-mini-carrier
   maker: lattepanda
@@ -1014,6 +1054,8 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Without module and cooler. By USB-C with 20 V. With a Mu of the first kind, load another BIOS first, or USB-C and sound do not work"
+  cad: {format: step, url: "https://github.com/LattePandaTeam/LattePanda-Mu/blob/main/Mechanicals/Carrier-Boards/DFR1293_Mini_Carrier_Board_for_LattePanda_Mu_and_Mu_Ultra.zip", licence: MIT}
+  mount: {board_mm: "110 x 94 x 1.6", holes: [[3.5, 3.5, 3.5], [3.5, 3.5, 69.5], [3.5, 106.5, 3.5], [3.5, 106.5, 69.5]], above_mm: 16.4, below_mm: 9.25, out_mm: {upper: 1.19}, from: cad}
 
 - id: lattepanda-mu-lite-carrier
   maker: lattepanda
@@ -1027,6 +1069,8 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Without module and cooler. By USB-C with 15 V. For the supply its page says 12 to 20 V and 12 to 19 V. Its PCIe slot works only from 12 V at the round plug. With a Mu Ultra two of its plugs and the upper fast USB socket carry the wrong voltage: leave them empty"
+  cad: {format: step, url: "https://github.com/LattePandaTeam/LattePanda-Mu/blob/main/Mechanicals/Carrier-Boards/DFR1142_Lite_Carrier_for_LattePanda_Mu%28V2.0.1%29.zip", licence: MIT}
+  mount: {board_mm: "146 x 102 x 1.52", holes: [[3.2, 3, 3.5], [3.2, 3.5, 98.5], [3.2, 142.5, 3.5], [3.2, 142.5, 98.5]], above_mm: 16.29, below_mm: 3.3, out_mm: {lower: 1.89}, from: cad}
 
 - id: lattepanda-mu-full-carrier
   maker: lattepanda
@@ -1040,3 +1084,5 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Without module and cooler. A Mu Ultra in it is destroyed, says the maker. As large as a Mini-ITX board. The documents say 12 to 19 V"
+  cad: {format: step, url: "https://github.com/LattePandaTeam/LattePanda-Mu/blob/main/Mechanicals/Carrier-Boards/DFR1141_Full_EVA_Carrier_Board_for_LattePanda_Mu.zip", licence: MIT}
+  mount: {board_mm: "170 x 170 x 1.6", holes: [[4, 6.35, 4.9], [4, 6.35, 159.84], [4, 163.83, 4.9], [4, 163.83, 136.98]], above_mm: 16.25, below_mm: 2.81, out_mm: {lower: 6.4}, from: cad}

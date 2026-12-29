@@ -149,6 +149,38 @@ Every row has all fields but the last two of this table. What is unknown stays e
 - **A page's own table** holds only what a row cannot say: conditions, measured values, sources that disagree.
 - **Old prices:** `uv run tools/lint.py --old-prices` names every price older than 90 days, those of lab tools too.
 
+### The CAD file and the holes of a component
+
+Two optional fields of a component's row, for whoever draws a case, a bracket or a mount. [wiki/components/cad/](../wiki/components/cad/README.md) and a table
+on the component's page are made from them.
+
+```yaml
+  cad: {format: step, url: "https://datasheets.raspberrypi.com/pico/Pico-R3-step.zip"}
+  mount: {board_mm: "21 x 51 x 1", holes: [[2.1, 4.8, 2], [2.1, 16.2, 2]], above_mm: 2.73, below_mm: 0, out_mm: {lower: 1.3}, from: cad}
+```
+
+| Field of `cad` | Values |
+|---|---|
+| `format` | one of `cad_formats` in [tools/words.yaml](../tools/words.yaml), STEP when there is one |
+| `url` | the file itself, or the maker's page where it is when the file has no address that lasts. Open it before you write it down: shops link files of other models. We never copy the file |
+| `file` | which file of a `.zip` it is, when it holds several |
+| `by` | only when it is not the maker's own file: whose it is, an id from [sources/makers.yaml](../sources/makers.yaml) |
+| `licence` | only what the maker says beside the file |
+| `note` | what one must know: "asks for a login", "of the development kit" |
+| `same_as` | alone: the id of the row whose file, holes and heights hold for this one too |
+
+| Field of `mount` | Values, in millimetres |
+|---|---|
+| `board_mm` | width, length and thickness, as the board lies in the file |
+| `holes` | those for screws, each `[diameter, from the left edge, from the lower edge]`, seen from the side with the higher parts; `[]` for none |
+| `above_mm`, `below_mm` | how high the parts stand on that side, and how far they reach out on the other |
+| `out_mm` | what sticks out over an edge: `left`, `right`, `lower`, `upper` |
+| `from` | `cad`: a script measured it in the file. `drawing`: read in the maker's drawing |
+| `note` | what is estimated, and where file and data sheet disagree |
+
+- **Do not type the numbers of a STEP file:** `uv run tools/measure_cad.py <id>` prints them, and with `--keep 2.1` writes them into the row, with the holes of 2.1 mm.
+- **A component with a 3D model** ([parts.yaml](../tools/pictures/parts.yaml)) has its CAD file named there already. It gets `cad` only for a second file, the maker's own.
+
 ### Makers
 
 [sources/makers.yaml](../sources/makers.yaml) holds each company once, under its id. A new company gets its entry there before a

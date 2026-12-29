@@ -24,7 +24,7 @@ last_verified: 2026-12-25
 
 ## Checklist
 
-1. [ ] **Measure every part with the caliper:** body, holes, shaft, plug and the room for its cable. Each size is a number in one list. [Seven steps with AI](../wiki/build-with-ai/3d-cad/steps.md).
+1. [ ] **Measure every part with the caliper:** body, holes, shaft, plug and the room for its cable. Each size is a number in one list. For many bought parts the [maker's CAD file](../wiki/components/cad/README.md) gives the holes, to compare with yours. [Seven steps with AI](../wiki/build-with-ai/3d-cad/steps.md).
 2. [ ] **Put all sizes into one file** and draw from it, so that a change is made once. [CAD as scripts](../skills/cad-freecad-parametric/SKILL.md).
 
    *With an AI agent:* it writes and builds the script. It may not type a size twice, and may not change a limit so that a check passes.

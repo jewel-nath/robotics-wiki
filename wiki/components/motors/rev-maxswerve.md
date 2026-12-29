@@ -37,6 +37,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Supply (V) | Channels | Rated current (A) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|
 | SPARK MAX (REV-11-2158) | 5.5-24 | 1 | 60 | CAN, PWM, USB | [$100](https://www.revrobotics.com/rev-11-2158/), 2026-12-23 | [2026-12-23](https://www.revrobotics.com/rev-11-2158/) | Supply 30 V at the very most |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| 3 in MAXSwerve module (REV-21-3005) | [STEP](https://revrobotics.com/content/cad/REV-21-3005.STEP) |
+| NEO V1.1 (REV-21-1650) | [STEP](https://revrobotics.com/content/cad/REV-21-1650-V1.1.STEP) |
+| NEO 550 (REV-21-1651) | [STEP](https://www.revrobotics.com/content/cad/REV-21-1651.STEP) |
 <!-- models:end -->
 
 ## Specs

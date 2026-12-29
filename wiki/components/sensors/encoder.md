@@ -30,6 +30,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Magnetic Encoder Pair Kit (3081) | Pololu | — | — | 2.7-18 | 12 | — | — | quadrature encoder | [$9.95](https://www.pololu.com/product/3081), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/3081) | Counts of the motor's own shaft: times the gear ratio for the wheel. For two motors |
 | Encoder kit for TT motors (SEN0038) | DFRobot | — | — | 5 | 20 | — | — | Gravity, digital | [$5.90](https://www.dfrobot.com/product-98.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0038) | For two motors. One signal: it does not tell forward from backward. By its circuit diagram the signal is as high as the supply: 5 V, too much for a 3.3 V pin. On a 65 mm wheel one count is 1 cm (computed) |
 | Shaft encoder, 400 lines (SEN0230) | DFRobot | — | — | 5 | 1,600 | 234 | Ø39 × 36.5 | quadrature encoder | [$25](https://www.dfrobot.com/product-1601.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0230) | Up to 5,000 rpm. Open outputs: without a pull-up resistor no signal comes; two of 10 kΩ are in the box. Counts from zero after each start |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| AS5600 board (6357) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/6357%20AS5600%20Magnetic%20Sensor/6357%20AS5600%20Magnetic%20Sensor.step), licence MIT | 25.4 × 17.78 × 1.57 | 4 × Ø2.5, 20.32 × 12.7 apart, the first at (2.54, 2.54) | 2.96 above, 0 below | — |
+| Through Bore Encoder V2 | [STEP](https://www.revrobotics.com/content/cad/REV-11-3174.STEP) | — | — | — | — |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

@@ -8,6 +8,7 @@ delete them as you fill each section.
 |---|---|---|
 | Facts about a robot | `wiki/robots/<slug>.md` | [robot.md](robot.md) |
 | A model of a component: figures, price | a row in `wiki/components/<folder>/models.yaml` | [Models](../docs/frontmatter.md#models) |
+| The CAD file of a component, its holes and heights | `cad` and `mount` in its row | [The CAD file](../docs/frontmatter.md#the-cad-file-and-the-holes-of-a-component) |
 | More to say about it: traps, wiring, how it compares | a page `wiki/components/<folder>/<maker>-<family>.md`, which its rows name | [part.md](part.md) |
 | A tool that stays on the bench | a row in `wiki/lab-tools/<folder>/models.yaml` with its level, and a page only where a reader must choose or can get hurt | [Lab tools](../docs/frontmatter.md#lab-tools), [lab-tool.md](lab-tool.md) |
 | What one job on the bench needs | an entry in `wiki/lab-tools/sets.yaml` | [Sets](../docs/frontmatter.md#sets) |

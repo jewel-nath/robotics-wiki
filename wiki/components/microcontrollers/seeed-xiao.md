@@ -52,6 +52,19 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Axes | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | PSRAM (MB) | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | XIAO Robot Board (100025987) | 6 | 2 | 240 | 512 | 16,384 | 8 | 3.3 | 5 | 65 × 72 × 10 | USB, UART, I2C, PWM, quadrature encoder, Wi-Fi, bluetooth | [$29.90](https://www.seeedstudio.com/XIAO-Robot-Board-p-7055.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/) | New in late 2026. Runs from USB with 5 V or from two lithium cells in a row, 7.4 V. Motors get 5 V, so N20 motors for 6 V fit and 12 V ones do not. With two motors, two servos and wheels it is the XIAO Robot Kit, at twice the price |
+
+**To draw a case or a mount**
+
+A place such as (4.8, 2) is the middle of a hole, in millimetres from the left and from the lower edge of the board, seen from the side with the higher parts. Nobody held these numbers against a real part: measure yours before you print.
+
+| Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
+|---|---|---|---|---|---|
+| XIAO ESP32-S3 (113991114) | [STEP](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-3d_model.zip); [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/xiao_esp32s3.step), by sin1’s studio | 20.96 × 17.78 × 1.25 | none for screws | 3.21 above, 0 below | 1.53 past the left edge |
+| XIAO ESP32-S3 Sense (113991115) | [STEP](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/seeed-studio-xiao-esp32s3-sense-3d_model.zip) | 20.96 × 17.78 × 1.25 | none for screws | 12.72 above, 0 below | 3.11 past the left edge, 0.3 past the right edge. With the camera board on it |
+| XIAO ESP32-C3 (113991054) | [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/xiao_esp32c3.step), by sin1’s studio | 17.78 × 20.96 × 1 | none for screws | 3.26 above, 0 below | 1.51 past the lower edge. Heights of small parts are estimated by the author |
+| XIAO nRF52840 Sense (102010469) | [STEP](https://files.seeedstudio.com/wiki/XIAO-BLE/seeed-studio-xiao-nrf52840-3d-model.zip) | 20.96 × 17.78 × 1.25 | none for screws | 3.21 above, 0 below | 1.53 past the left edge |
+| XIAO RP2040 (102010428) | [STEP](https://files.seeedstudio.com/wiki/XIAO-RP2040/res/seeed-studio-xiao-rp2040-3d-model.zip); [STEP](https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/xiao_rp2040.step), by sin1’s studio | 17.5 × 21 × 1.2 | none for screws | 3.21 above, 0 below | 1 past the upper edge. The file draws it 17.5 mm wide, its page says 17.8 |
+| XIAO SAMD21 (102010328) | [STEP](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/seeeduino-xiao-samd21-3d-model.zip) | 21.3 × 17.9 × 1.2 | none for screws | 3.3 above, 0.01 below | 1.3 past the right edge |
 <!-- models:end -->
 
 **How to read the table.** Each price is for one board without its pin rows soldered on, from the warehouse in China; from the one in the USA most cost a little more. The board with pins soldered on costs

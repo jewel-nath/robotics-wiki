@@ -47,6 +47,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | OAK 4 S | Luxonis | 67.3 × 53 | 8000 × 6000 | — | 8 | 48 | — | up to 25 | — | 325 | 58.2 × 58.2 × 71.2 | ethernet, PoE, USB C | [$949](https://shop.luxonis.com/products/oak-4-s-ea), 2026-12-29 | [2026-12-29](https://docs.luxonis.com/hardware/platform/rvc/rvc4) | IP67. The version with autofocus. 48 TOPS with int8; its shop writes 52. Full speed needs PoE+ (802.3at) or 25 W on USB |
 | K230 Vision Recognition Module, separate | Yahboom | — | 1920 × 1080 | up to 60 | 1 | — | — | 4 | 5 | 64.9 | 72 × 46 × 18.7 | UART, I2C, GPIO, USB C, Wi-Fi, JST PH | [$89](https://www.yahboom.store/products/yahboom-k230-vision-module), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/yahboom-k230-vision-module) | With a card of 32 GB and a small loudspeaker. 6 TOPS equivalent in the shop, a number that the maker of the chip does not give. The maker names no angle of view. The fan costs extra, with a bracket |
 | K210 Vision Recognition Module, without a card | Yahboom | — | — | — | — | — | — | 0.8 | 5 | — | 57.3 × 41.2 × 17.4 | UART, USB | [$49.99](https://www.yahboom.store/products/k210-module), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/k210-module) | A sale price, $56.99 before. Networks need a TF card, and not every card works: with one $59.99. Only a serial port, no I2C. Hiwonder's WonderMV is the same idea for less |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| OAK 4 S | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK4-S/251013_010_OAK4-S_Customer_Assembly.step) |
 <!-- models:end -->
 
 The [Raspberry Pi AI Camera](raspberry-pi-camera.md) belongs here too. It stands with the other cameras for a Raspberry Pi.

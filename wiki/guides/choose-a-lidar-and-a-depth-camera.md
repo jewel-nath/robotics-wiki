@@ -113,6 +113,7 @@ An arm hides part of the view, and it can hit the lidar. So look where others pu
   computer.
 - **It must know what a thing is, not how far away:** [Choose a camera that thinks](choose-a-camera-that-thinks.md).
 - **A lidar from a robot that you copy,** such as Hokuyo's or YDLIDAR's: [2D lidars of other makers](../components/sensors/2d-lidar.md).
+- **The camera sits metres away from a Jetson,** on a part that shakes, or outdoors in the rain: a depth camera on [GMSL2](../components/sensors/gmsl-camera.md), such as the Orbbec Gemini 335Lg.
 - **Stairs in the building:** no lidar sees them from above. Add [cliff sensors](../components/sensors/distance-sensor.md#stairs-and-edges).
 - **Legs, stairs, outdoors:** a 3D lidar with its IMU: [Choose a SLAM system](choose-a-slam-system.md).
 - **People around it:** none of these is a safety sensor. A machine that can hurt somebody needs a certified safety lidar, which costs more

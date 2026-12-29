@@ -43,7 +43,7 @@ stepper drivers, and no row of those kinds exists.
 | H2 | **Seeed reComputer** | with Jetson: Classic J30 and J40, Super, Mini J401 and J501, Industrial, Robotics J401, J501 and J601, Rugged J401 (seen). With Rockchip: RK3576, RK3588 (seen). With a Raspberry Pi module: R1000, R1100, R2000 and their relatives (seen). For each: module inside, supply voltage, camera ports, CAN, mass, price | a reader finds the right box from three questions: which module, which battery, which cameras | done 2026-12-29 |
 | H3 | **Seeed ReSpeaker and voice** | Lite, Flex, Clip, the 44 mm board, XVF3800 with XIAO, USB Mic Array v2 and v3 (seen); the old 4-mic and 6-mic HATs: do they still work on a Pi 5? Direction, echo, distance, driver, ROS 2. Then other makers' microphone arrays | a guide "Choose ears for a robot" with one pick each for a Pi, a Jetson and an ESP32 | done 2026-12-29 |
 | H4 | **Cameras that think** | reCamera 2002, Gimbal, HQ PoE and Pro (seen); Grove Vision AI V2 (seen); HUSKYLENS 2 (seen); Hiwonder's K230 and WonderMV (seen); OpenMV; Sipeed MaixCAM; what each runs, how fast, and how a model gets onto it | a new kind for cameras with their own processor, and a guide | done 2026-12-29 |
-| H5 | **Seeed, the rest** | the whole XIAO family (ESP32-C3, C6, S3, nRF52840, RP2040, RP2350 and newer), Grove as a system, SenseCAP Watcher, reTerminal; the parts of its robotics page: GMSL2 cameras, HEXFELLOW Y200, HighTorque and MyActuator motors (seen) | every XIAO is in one table with pins, radio, power and price | open |
+| H5 | **Seeed, the rest** | the whole XIAO family (ESP32-C3, C6, S3, nRF52840, RP2040, RP2350 and newer), Grove as a system, SenseCAP Watcher, reTerminal; the parts of its robotics page: GMSL2 cameras, HEXFELLOW Y200, HighTorque and MyActuator motors (seen) | every XIAO is in one table with pins, radio, power and price | done 2026-12-29 |
 | H6 | **DFRobot** | UNIHIKER M10 and K10, LattePanda Mu, IOTA and Sigma, FireBeetle 2 family, flash lidar 15 m, 8 x 8 ToF matrix, C4002 presence radar, 10DOF IMU, N20 motors with built-in drive (seen); Romeo boards; Gravity as a system | its catalogue is read group by group, and each group has rows or a reason | open |
 | H7 | **Yahboom** | expansion boards for Pi, Jetson and RDK, lidars, depth and GMSL cameras, IMU, AI vision and voice modules, servos, chassis (seen as groups of its shop) | as H6 | open |
 | H8 | **Hiwonder** | bus servos HX-10HM, HTS-30HM, HPS; controllers LSC-16, 24 and 32; WonderEcho, WonderLLM; chassis; grippers and hands (seen) | as H6 | open |
@@ -107,6 +107,23 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | [ESP32-P4C5-CAM](https://www.hiwonder.com/products/esp32-p4c5-cam) by Hiwonder, and Arduino's Nicla Vision | H4 | small boards with a camera | part of steps H8 and H10 |
 | [XIAO Debug Mate](https://www.seeedstudio.com/Seeed-Studio-XIAO-Debug-Mate-p-6588.html): debugger, serial port and current measurement in one | H5 | finds out why a small board does not start, and what it draws asleep | a candidate for the debuggers in the lab tools; looked at in step H14 |
 | [XIAO STM32C5](https://www.seeedstudio.com/XIAO-STM32C5-p-7011.html): two CAN FD, one with its transceiver on the board | H5 | a tiny node on a bus of joint motors | has its row. Named again in step H12 |
+| [HEXFELLOW](https://www.hexfellow.com/): bases, a wheel module and an arm, with a Python SDK and a ROS wrapper | H5 | a maker of research bases that the list did not name | part of step R3 |
+| Stereolabs' ZED R, Orbbec's Gemini 305g and 345Lg: depth cameras on GMSL2 | H5 | new, and proof against water | have their rows. Compared with the others in step H13 |
+
+**Leads for the open steps.** Seen on the way and not checked, with prices of 2026-12-29:
+
+| Step | Look at |
+|---|---|
+| H7, H8 | Yahboom's voice module and K210 and K230 modules; Hiwonder's WonderEcho and ESP32-P4C5-CAM |
+| H9 | the AI HAT+ with 13 TOPS; HailoRT keeps the Hailo-8 on a branch of its own; RK1820 and RK1828 cards; Seeed's repository `OSHW-reComputer-Qcom` |
+| H10 | Arduino Nicla Vision, M5Stack's vision units |
+| H12 | HighTorque sells stronger motors under the old names since 2026-12-25, in its own shop in USD. RobStride's CAN timeout is off from the factory, and so is MyActuator's when set to 0: the motor goes on with its last command. AIFITLAB is a second shop. Seeed's MotorBridge library. XIAO STM32C5 as a node on a motor bus |
+| H13 | ZED Box 2, Gemini 2, 305 and 336, WHEELTEC H30 Mini and H30WP, Slamtec Aurora S, MaixSense A010 and A075V |
+| H14 | XIAO Debug Mate, Adafruit's address translator LTC4316, Pimoroni's Breakout Garden |
+| H15 | Seeed's modules for emergency stop and braking, 24 V and 48 V |
+| R1 | reBot T701 HT, Star Arm 102, StarAI Viola, Violin and Cello. FashionStar's shop shows the longest torque of a servo, not the rated one |
+| R3 | HEXFELLOW: MAVER X4 and L4, TRIGGER-A3, ARK, wheel module PCW-25, arm ARCHER |
+| R4 | Atom S with 10 joints, Atom X with 17, StackForce Mini; HighTorque Mini Pi, Pi+ and Hi |
 
 ## 7. To start a step
 

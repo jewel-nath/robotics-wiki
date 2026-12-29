@@ -65,6 +65,19 @@
   checked: 2026-12-23
   page: realsense-d400
 
+- id: realsense-d457
+  maker: realsense
+  model: D457
+  kind: depth-camera
+  does: The D455 in a case against dust and water, on a locking cable for a Jetson
+  specs: {range_m: "0.6-6", min_range_m: 0.52, fov_deg: "87 x 58", resolution_px: "1280 x 720", rate_hz: "up to 90", size_mm: "124 x 29 x 36"}
+  interfaces: [gmsl2]
+  price: {usd: 599, as_of: 2026-12-29, url: "https://store.realsenseai.com/buy-intel-realsense-depth-camera-d457.html", at: maker}
+  docs: "https://store.realsenseai.com/buy-intel-realsense-depth-camera-d457.html"
+  checked: 2026-12-29
+  page: realsense-d400
+  note: IP65. Its driver is made for a Jetson AGX Orin or Xavier with the maker's own receiver board; another board may need changes in it. View and rate are those of the D455
+
 - id: orbbec-gemini-335
   maker: orbbec
   model: Gemini 335
@@ -88,6 +101,46 @@
   docs: "https://www.orbbec.com/products/stereo-vision-camera/gemini-336l/"
   checked: 2026-12-23
   page: orbbec-gemini-330
+
+- id: orbbec-gemini-335lg
+  maker: orbbec
+  model: Gemini 335Lg
+  kind: depth-camera
+  does: For a driving robot or an arm with a long cable that shakes; needs a Jetson with GMSL2
+  specs: {range_m: "0.25-6", min_range_m: 0.17, fov_deg: "90 x 65", resolution_px: "1280 x 800", rate_hz: "up to 60", baseline_mm: 95, power_w: 3.8, mass_g: 164, size_mm: "124 x 29 x 36"}
+  interfaces: [gmsl2, usb]
+  price: {usd: 429, as_of: 2026-12-29, url: "https://store.orbbec.com/products/gemini-335lg", at: maker}
+  docs: "https://wiki.seeedstudio.com/orbbec_gemini_335lg/"
+  figures_from: seller
+  checked: 2026-12-29
+  page: orbbec-gemini-330
+  note: 60 pictures a second at 848 x 480, 30 at the full size. IP65 with a cable that is IP65 too. Power on GMSL2, at most 7.5 W. A switch under its metal lid chooses GMSL2 or USB. With a cable
+
+- id: orbbec-gemini-305g
+  maker: orbbec
+  model: Gemini 305g
+  kind: depth-camera
+  does: For a wrist whose cable bends all day; it sees from 4 cm
+  specs: {range_m: "0.07-0.5", min_range_m: 0.04, fov_deg: "88 x 65", resolution_px: "1280 x 800", rate_hz: "up to 60", baseline_mm: 18, power_w: 2.6, voltage_v: 12, mass_g: 116, size_mm: "42 x 42 x 40"}
+  interfaces: [gmsl2, usb-c]
+  price: {usd: 279, as_of: 2026-12-29, url: "https://store.orbbec.com/products/gemini-305g", at: maker}
+  docs: "https://www.orbbec.com/products/stereo-vision-camera/gemini-305g/"
+  checked: 2026-12-29
+  page: orbbec-gemini-330
+  note: Depth 60 times a second at 848 x 480, 30 at the full size. IP65 only with the GMSL2 plug connected. With a cable. GMSL2 needs driver 1.2.12 or newer. The Gemini 305 for USB weighs 68 g and costs less
+
+- id: orbbec-gemini-345lg
+  maker: orbbec
+  model: Gemini 345Lg
+  kind: depth-camera
+  does: For mowers, dogs and field robots in rain and sun, with the widest view of the family
+  specs: {range_m: "0.3-6", min_range_m: 0.19, fov_deg: "104 x 87", resolution_px: "1280 x 960", rate_hz: 30, axes: 6, baseline_mm: 88, power_w: 3.6, voltage_v: 12}
+  interfaces: [gmsl2, usb-c]
+  price: {usd: 519, as_of: 2026-12-29, url: "https://store.orbbec.com/products/gemini-345lg", at: maker}
+  docs: "https://store.orbbec.com/products/gemini-345lg"
+  checked: 2026-12-29
+  page: orbbec-gemini-330
+  note: IP67, -20 to 65 °C. Its GMSL2 plug has code C, that of the 335Lg code Z. GMSL2 needs driver 1.2.10 or newer. View and nearest distance are those of the wide setting; it works to 10 m. With a cable of 1 m
 
 - id: luxonis-oak-d-lite
   maker: luxonis
@@ -199,6 +252,45 @@
   docs: "https://www.stereolabs.com/products/zed-x"
   checked: 2026-12-23
   page: stereolabs-zed
+
+- id: stereolabs-zed-r-gs
+  maker: stereolabs
+  model: ZED R GS, wide lens
+  kind: depth-camera
+  does: Stereo for outdoor machines that shake or drive fast; needs an NVIDIA computer with GMSL2
+  specs: {resolution_px: "1920 x 1200", rate_hz: "up to 120", baseline_mm: 120}
+  interfaces: [gmsl2]
+  price: {usd: 699, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-r-gs-stereo-camera", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-r-gs-stereo-camera"
+  checked: 2026-12-29
+  page: stereolabs-zed
+  note: Global shutter, IP69K. Depth to 20 m at most, says the maker, and no best range. 60 pictures a second at the full size, 120 at 600 lines. Needs ZED SDK 5.7, not out on 2026-12-29
+
+- id: stereolabs-zed-r-hdr
+  maker: stereolabs
+  model: ZED R HDR, wide lens
+  kind: depth-camera
+  does: The same for hard light, from deep shade into the sun; needs an NVIDIA computer with GMSL2
+  specs: {range_m: "0.7-12", min_range_m: 0.2, resolution_px: "1920 x 1536", rate_hz: 30, baseline_mm: 119, power_w: 1.74, mass_g: 733}
+  interfaces: [gmsl2]
+  price: {usd: 749, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-r-hdr-stereo-camera", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-r-hdr-stereo-camera"
+  checked: 2026-12-29
+  page: stereolabs-zed
+  note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 12 m is the best range, 20 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29
+
+- id: stereolabs-zed-r-max-hdr
+  maker: stereolabs
+  model: ZED R Max HDR, wide lens
+  kind: depth-camera
+  does: Sees farthest, for heavy machines at speed; needs an NVIDIA computer with GMSL2
+  specs: {range_m: "1-16", min_range_m: 0.3, fov_deg: "107 x 83", resolution_px: "1920 x 1536", rate_hz: 30, baseline_mm: 170, power_w: 1.74, mass_g: 853}
+  interfaces: [gmsl2]
+  price: {usd: 799, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-r-max-hdr-stereo-camera", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-r-max-hdr-stereo-camera"
+  checked: 2026-12-29
+  page: stereolabs-zed
+  note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 16 m is the best range, 28 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29
 
 # ---- 2D lidars ----
 
@@ -533,6 +625,151 @@
   checked: 2026-12-24
   page: raspberry-pi-camera
   note: 160° from corner to corner. The price is the lowest of its versions. A Raspberry Pi 5 and a Jetson Orin Nano need another cable
+
+# ---- cameras, on GMSL ----
+
+- id: sensing-sg3s-isx031c-gmsl2f-h190xa
+  maker: sensing
+  model: SG3S-ISX031C-GMSL2F-H190XA
+  kind: camera
+  does: Nearly half a globe in one picture, ready coloured, for the sides of a robot with a Seeed box
+  specs: {fov_deg: "196 x 154", resolution_px: "1920 x 1536", rate_hz: 30, voltage_v: "9-16", size_mm: "25 x 25 x 18.6"}
+  interfaces: [gmsl2]
+  price: {usd: 459, as_of: 2026-12-29, url: "https://www.seeedstudio.com/SG3S-ISX031C-GMSL2F-p-6245.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Sensing/101090101-SG3S-ISX031C-GMSL2F_Datasheet.pdf"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: Link of 3 Gbit/s. Picture processor and HDR inside, IP67, under 50 g. A cable is in the box, the board for the computer is not. The maker has lenses from 30 to 196°, Seeed sells this one
+
+- id: waveshare-gmsl-1mp-camera-a
+  maker: waveshare
+  model: GMSL-1MP-Camera-A
+  kind: camera
+  does: The cheapest way to try such a camera, on a Raspberry Pi 5 or a Jetson Orin Nano
+  specs: {fov_deg: "196 x 151", resolution_px: "1280 x 960", rate_hz: 30, voltage_v: "9-12"}
+  interfaces: [gmsl]
+  price: {usd: 77.99, as_of: 2026-12-29, url: "https://www.waveshare.com/gmsl-1mp-camera-a.htm", at: maker}
+  docs: "https://docs.waveshare.com/GMSL-1MP-Camera-A"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: The first GMSL, not GMSL2, with the chip MAX96701. The shop says a plug of code C, the manual code Z. Picture processor inside, IP67. Needs a receiver board
+
+- id: waveshare-gmsl-2mp-camera-a
+  maker: waveshare
+  model: GMSL-2MP-Camera-A
+  kind: camera
+  does: A very wide one for the sides and the back, on a Raspberry Pi 5 or a Jetson Orin Nano
+  specs: {fov_deg: "195 x 152", resolution_px: "1920 x 1080", rate_hz: 30, voltage_v: "9-12"}
+  interfaces: [gmsl2]
+  price: {usd: 119.99, as_of: 2026-12-29, url: "https://www.waveshare.com/gmsl-2mp-camera-a.htm", at: maker}
+  docs: "https://docs.waveshare.com/GMSL-2MP-Camera-A"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: Rolling shutter, HDR, picture processor inside, IP67. Its sister B sees 118.4 x 62.6°. Needs a receiver board
+
+- id: waveshare-gmsl-3mp-camera-a
+  maker: waveshare
+  model: GMSL-3MP-Camera-A
+  kind: camera
+  does: More pixels and a view that bends less, for the front of a robot that drives outdoors
+  specs: {fov_deg: "120 x 92.6", resolution_px: "1920 x 1536", rate_hz: 30, voltage_v: "9-12"}
+  interfaces: [gmsl2]
+  price: {usd: 199.99, as_of: 2026-12-29, url: "https://www.waveshare.com/gmsl-3mp-camera-a.htm", at: maker}
+  docs: "https://www.waveshare.com/gmsl-3mp-camera-a.htm"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: HDR of 120 dB, picture processor inside, IP67. Takes up to 0.34 A at 12 V. The maker does not name the shutter. Needs a receiver board
+
+- id: waveshare-gmsl-1mp-dual-camera-a
+  maker: waveshare
+  model: GMSL-1MP-Dual-Camera-A
+  kind: camera
+  does: Two eyes with a global shutter and a motion sensor on one cable, if you work out the depth yourself
+  specs: {fov_deg: "120 x 76", resolution_px: "1280 x 800", rate_hz: "up to 60", baseline_mm: 50, voltage_v: "9-12", mass_g: 79, size_mm: "71 x 25 x 41.8"}
+  interfaces: [gmsl2]
+  price: {usd: 219.99, as_of: 2026-12-29, url: "https://www.waveshare.com/product/ai/cameras/binocular-cameras/gmsl-1mp-dual-camera-a.htm", at: maker}
+  docs: "https://docs.waveshare.com/GMSL-1MP-Dual-Camera-A"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: It gives two pictures and no distances. The maker names 0.05 to 2 m as its working distance. One such camera for each receiver board. No protection class named
+
+- id: technexion-vls-gm2-ar0234-c-s83-ir
+  maker: technexion
+  model: VLS-GM2-AR0234-C-S83-IR
+  kind: camera
+  does: Global shutter in colour at a middling price, in a metal case, with many lenses to choose from
+  specs: {fov_deg: "73.4 x 50.1", resolution_px: "1920 x 1200", rate_hz: "up to 120", power_w: "up to 1.4", voltage_v: "10.8-26.4", mass_g: 45, size_mm: "29.5 x 29.5 x 28"}
+  interfaces: [gmsl2]
+  price: {usd: 240.5, as_of: 2026-12-29, url: "https://www.technexion.com/shop/serdes/gmsl/gmsl2/vls/vls-gm2-ar0234-c-s83-ir/", at: maker}
+  docs: "https://www.technexion.com/shop/serdes/gmsl/gmsl2/vls/vls-gm2-ar0234-c-s83-ir/"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: 60 pictures a second at the full size, 120 at 720p. Picture processor inside. No protection class named. Price without a cable
+
+- id: stereolabs-zed-x-one-gs
+  maker: stereolabs
+  model: ZED X One GS, wide lens
+  kind: camera
+  does: Global shutter and a motion sensor for a robot with a Jetson; two of them make a stereo camera with eyes as far apart as you like
+  specs: {fov_deg: "110 x 80", resolution_px: "1920 x 1200", rate_hz: "up to 120", power_w: "up to 0.94", mass_g: 55, size_mm: "31 x 31 x 52.6"}
+  interfaces: [gmsl2]
+  price: {usd: 399, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-x-one-gs", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-x-one-gs"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: 60 pictures a second at the full size, 120 at 960 x 600. Price without a cable. No protection class named
+
+- id: stereolabs-zed-x-one-s
+  maker: stereolabs
+  model: ZED X One S, wide lens
+  kind: camera
+  does: The same in a case a third smaller and proof against water, for an arm or a head
+  specs: {fov_deg: "110 x 80", resolution_px: "1920 x 1200", rate_hz: "up to 120", mass_g: 37, size_mm: "25 x 25 x 38.7"}
+  interfaces: [gmsl2]
+  price: {usd: 399, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-x-one-s", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-x-one-s"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: IP69K with the wide lens; with the narrow and the fisheye lens only if sold from the last quarter of 2026 on. The shop preselects the fisheye lens of 204 x 137°, which costs more. Without a cable
+
+- id: stereolabs-zed-x-one-4k
+  maker: stereolabs
+  model: ZED X One 4K, wide lens
+  kind: camera
+  does: Many pixels for things far away or small, on a robot that stands still while it looks
+  specs: {fov_deg: "109.9 x 71.8", resolution_px: "3840 x 2160", rate_hz: "up to 60", power_w: "up to 1.01", mass_g: 59, size_mm: "31 x 31 x 58.1"}
+  interfaces: [gmsl2]
+  price: {usd: 499, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-x-one-4k", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-x-one-4k"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: Rolling shutter. Only 15 pictures a second at the full size, 60 at 1080p. Without a cable
+
+- id: stereolabs-zed-r-one-hdr
+  maker: stereolabs
+  model: ZED R One HDR, wide lens
+  kind: camera
+  does: For machines that work in mud, sun and frost and are washed with a pressure cleaner
+  specs: {fov_deg: "107 x 83", resolution_px: "1920 x 1536", rate_hz: 30}
+  interfaces: [gmsl2]
+  price: {usd: 499, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-r-one-hdr", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-r-one-hdr"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. With a mount that tilts. Without a cable. Needs ZED SDK 5.7, not out on 2026-12-29
+
+- id: stereolabs-zed-r-one-gs
+  maker: stereolabs
+  model: ZED R One GS, wide lens
+  kind: camera
+  does: The same case with a global shutter, for machines that shake or drive fast
+  specs: {resolution_px: "1920 x 1200", rate_hz: 60}
+  interfaces: [gmsl2]
+  price: {usd: 449, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-r-one-gs", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-r-one-gs"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: IP69K, -20 to 60 °C. With a mount that tilts. Without a cable. Needs ZED SDK 5.7, not out on 2026-12-29
 
 # ---- cameras, for USB ----
 
@@ -1132,6 +1369,19 @@
   checked: 2026-12-24
   page: imu
   note: "Its heading drifts 12.7° in an hour, tilt less than 0.1°. Without cables. It heats itself: 2.5 W while it warms up"
+
+- id: hexfellow-y200
+  maker: hexfellow
+  model: Y200
+  kind: imu
+  does: A potted metal box with ready angles that hangs on the CAN bus and the battery of the motors
+  specs: {rate_hz: "up to 200", axes: 9, error_deg: 0.15, voltage_v: "12-60", size_mm: "60 x 60 x 15"}
+  interfaces: [can, usb-c, xt30]
+  price: {usd: 160, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Hex-Y200-IMU-p-6473.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Hex/Y200_IMU_Specification.pdf"
+  checked: 2026-12-29
+  page: imu
+  note: Speaks CANopen at 500 kbit/s, node 0x10. The angle error is that of both tilts, 0.2° for the heading without a reference. Measures up to 12 g. Two switches turn its end resistor on. On back order on 2026-12-29
 
 - id: witmotion-wt901c-ttl
   maker: witmotion

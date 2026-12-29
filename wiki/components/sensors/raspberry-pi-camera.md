@@ -76,6 +76,7 @@ All but the Global Shutter Camera have a rolling shutter. The wide Module 3 also
 ## Alternatives
 
 - [USB cameras](usb-camera.md): longer cable, any computer, and what LeRobot expects.
+- [GMSL2 cameras](gmsl-camera.md): metres of cable on a Raspberry Pi 5 too, with a board of Waveshare.
 - [Luxonis OAK-D](luxonis-oak-d.md): depth, and a network in the camera.
 - [Smart cameras](smart-camera.md): they need no Raspberry Pi, and send their answer to an Arduino too.
 - [AI HAT+](../computers/raspberry-pi.md): a chip on the Raspberry Pi 5 that runs networks for any camera.

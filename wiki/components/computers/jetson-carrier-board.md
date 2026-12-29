@@ -76,7 +76,7 @@ Motors that brake push the voltage of the battery up. Stay well below the limit,
 - **Ask for the maker's own JetPack.** The board needs its maker's version of NVIDIA's Linux, or plugs stay dead. NVIDIA describes what must be changed for a foreign board [9]. Seeed has JetPack 7.2 for the
   Robotics J401 [10], the Super J401 [17] and the Mini J501 [11], Forecr names 5, 6 and 7 for the DSBOARD-ORNX [6].
 - **After a jump from JetPack 6 to 7** the drivers for cameras, WiFi and field buses must be built again [12].
-- **Cameras far from the computer** want GMSL2, which is made for longer cables than the CSI plug of a small camera [1].
+- **Cameras far from the computer** want GMSL2, which is made for longer cables than the CSI plug of a small camera [1]. Look first [which camera runs on which board](../sensors/gmsl-camera.md#what-runs-where).
 
 ## Traps
 

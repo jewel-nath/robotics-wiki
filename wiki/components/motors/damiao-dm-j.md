@@ -55,7 +55,7 @@ magnetic encoders, one before and one after the gears, so the joint knows its an
 
 - [Dynamixel X](robotis-dynamixel-x.md) and [Feetech STS3215](feetech-sts3215.md): simpler, for loads under half a kilogram.
 - A bare motor with an [ODrive S1](../motor-drivers/odrive.md): when no ready joint has the size you need.
-- RobStride, CubeMars AK and Unitree make the same kind of motor; [Choose a joint motor](../../guides/choose-a-joint-motor.md) sets
+- RobStride, CubeMars AK, HighTorque, MyActuator and Unitree make the same kind of motor; [Choose a joint motor](../../guides/choose-a-joint-motor.md) sets
   them side by side.
 
 ## Sources

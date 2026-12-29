@@ -3,12 +3,12 @@ type: guide
 name: Choose a joint motor
 summary: Which motor to put in the joints of an arm, hand, head or leg - hobby servos, Feetech and Dynamixel bus servos, or Damiao, RobStride and CubeMars CAN motors - by the torque it holds all day, its price, its mass and what happens when the power goes.
 tags: [can-bus, torque-control]
-keywords: [joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, qdd, can, torque, sizing, arm, hand, leg, brake]
+keywords: [joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, hightorque, myactuator, qdd, can, torque, sizing, arm, hand, leg, brake]
 question: Which motor should turn my robot's joints?
 options: [pwm-servo, feetech-sts3215, robotis-dynamixel-x, damiao-dm-j, odrive, mjbots-moteus]
 recommendation: "Feetech STS3215 bus servos for arms that lift up to about 300 g; Dynamixel XL330 or XC330 where fingers need force control; Damiao DM-J motors on CAN for one to three kilograms; RobStride 03 or 04 for shoulders, waists and legs that need 20 to 40 N·m all day; hobby servos only for things that carry nothing."
 evidence: researched
-last_verified: 2026-12-23
+last_verified: 2026-12-29
 ---
 
 # Choose a joint motor
@@ -25,8 +25,9 @@ For the joints of arms, hands, heads, waists and legs. For wheels see [Choose a 
 | up to 1.6 N·m, in the same space | Feetech STS3250 | $45 to $63 |
 | 1.6 to 5 N·m, and it must yield to a push | RobStride EduLite 05, RobStride 00 | $80, $125 |
 | 3 to 9 N·m: wrist and elbow of a kilogram-class arm | [Damiao DM-J4310, DM-J4340P](../components/motors/damiao-dm-j.md) | $120, $175 |
-| 20 N·m: its shoulder | Damiao DM-J8009P or RobStride 03 | $395, $306 |
-| 40 N·m: a waist, a leg | RobStride 04 | $330 |
+| 11 to 14 N·m: a strong elbow | RobStride 06, RobStride 10P | $210, $199 |
+| 20 N·m: its shoulder | Damiao DM-J8009P or RobStride 03 | $395, $225 |
+| 40 N·m: a waist, a leg | RobStride 04 | $255 |
 
 ## Work out the torque
 
@@ -54,11 +55,14 @@ load of 0.8 kg at 0.5 m, and an arm of 0.6 kg with its middle at 0.25 m, ask the
 | Damiao DM-J4340P-2EC | 9 / 27 N·m | 375 g | 24 | $175 | $19 | 24 V, CAN |
 | Damiao DM-J8009P-2EC | 20 / 40 N·m | 963 g | 21 | $395 [6] | $20 | 24 V (24 to 48), CAN |
 | CubeMars AK70-10 | 8.3 / 24.8 N·m [7] | 621 g | 13 | $399 [7] | $48 | 24 or 48 V, CAN |
-| RobStride 03 | 20 / 60 N·m [8] | 880 g | 23 | $306 [8] | $15 | 48 V (15 to 60), CAN [9] |
-| RobStride 04 | 40 / 120 N·m [10] | 1,420 g | 28 | $330 [10] | $8 | 48 V, CAN |
+| RobStride 03 | 20 / 60 N·m [8] | 880 g | 23 | $225 [8] | $11 | 48 V (24 to 60 [9]), CAN |
+| RobStride 04 | 40 / 120 N·m [10] | 1,420 g | 28 | $255 [10] | $6 | 48 V (24 to 60 [9]), CAN |
 
 \* A third of stall torque, because ROBOTIS gives no rated figure. Figures without a number are on the motors' own pages. Prices on
-2026-12-23, one piece; the DM-J8009P was out of stock that day.
+2026-12-23, one piece, those of RobStride on 2026-12-29; the DM-J8009P was out of stock on the first day.
+
+**RobStride rates its motors on a metal plate** that takes the heat away: 215 x 220 mm for the 03, 345 x 345 mm for the 04, which on a smaller one of 220 x 200 mm keeps only 35 N·m [9]. In a printed housing expect less.
+**More motors with their figures,** such as the RobStride 01, 02, 06 and 10P, HighTorque's and MyActuator's, are in [the list](../components/motors/README.md). For HighTorque look at the generation, and for MyActuator at the maker's sheet: the notes there say why.
 
 **What it shows:** Feetech is the cheapest way into arms, Dynamixel costs three to ten times as much for each newton metre, and big CAN
 motors are cheaper for their strength than small ones. RobStride sells the most torque for the money, at 48 V.
@@ -109,7 +113,7 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
 5. [ROBOTIS US: XM540-W270-T](https://robotis.us/products/dynamixel-xm540-w270-t), accessed 2026-12-23
 6. [AIFITLAB: DM-J8009P-2EC](https://aifitlab.com/collections/damiao/products/damiao-dm-j8009p-2ec-servo-motor), accessed 2026-12-23
 7. [CubeMars: AK70-10 KV100](https://www.cubemars.com/product/ak70-10-kv100-robotic-actuator.html), accessed 2026-12-23
-8. [Robotics Center: RobStride RS-03](https://www.roboticscenter.ai/store/product/robstride-03/), accessed 2026-12-23
-9. [OpenELAB: what is RobStride 03](https://openelab.io/blogs/learn/what-is-robstride03-qdd-60n-m-actuator), accessed 2026-12-23
-10. [Robotics Center: RobStride RS-04](https://www.roboticscenter.ai/store/product/robstride-04), accessed 2026-12-23
+8. [Seeed: RobStride 03](https://www.seeedstudio.com/Robostride-03-Actuator-p-6774.html), accessed 2026-12-29
+9. [RobStride: manuals of the 03 (October 2026) and the 04 (December 2026)](https://github.com/RobStride/Product_Information), accessed 2026-12-29
+10. [Seeed: RobStride 04](https://www.seeedstudio.com/Robostride-04-Actuator-p-6775.html), accessed 2026-12-29
 11. [Feetech: HL-3930-C001](https://www.feetechrc.com/705193), accessed 2026-12-24

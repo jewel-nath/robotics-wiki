@@ -139,7 +139,8 @@ These images are JetPack 7.2.0, made between June and November 2026 [13]. NVIDIA
   After JetPack 7.2 some cards need their driver installed by hand, so keep a network cable ready [19].
 - **Super, Robotics and Mini come without a power adapter,** by their lists of parts. The Classic J30 and J40, the Industrial and the reServer bring one without its power cord.
 - **They are heavy for a small robot.** A Super weighs 1.1 kg, a Rugged 3.5 kg. The same Orin NX on Seeed's open board with cooler weighs 0.2 kg, for the same price, with WiFi and an adapter but without a case [22].
-- **Not every GMSL2 camera works.** Seeed's JetPack has drivers for four cameras of Sensing and for Orbbec's Gemini 335Lg [5][9][10], on the J6015 also for Stereolabs' ZED X, ZED X Mini and ZED X One GS [12]. Any other one needs a driver from its maker.
+- **Not every GMSL2 camera works.** Seeed's JetPack has drivers for four cameras of Sensing and for Orbbec's Gemini 335Lg [5][9][10]. Since autumn 2026 Stereolabs' ZED X cameras run too, on the Robotics J30 to J50, the Mini J50 and the J6014 and J6015, with Seeed's image of JetPack 7.2 or its driver package [29].
+  Any other one needs a driver from its maker: [which camera runs on which box](../sensors/gmsl-camera.md#what-runs-where).
 - **No box lists a motion sensor.** Plan an [IMU](../sensors/imu.md) of your own.
 - **The price is that of the warehouse in China or Germany.** From the one in the USA each box costs about 4 % more (computed). On 28 February 2026 Seeed announced higher prices for all its Jetson boxes because modules and SSDs were in demand [10], so old parts lists are wrong.
 
@@ -201,3 +202,4 @@ These images are JetPack 7.2.0, made between June and November 2026 [13]. NVIDIA
 26. Seeed: [reComputer RK3576-30](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html), [RK3588-30](https://www.seeedstudio.com/reComputer-RK3588-30-p-6817.html) and [Industrial RK3576](https://www.seeedstudio.com/reComputer-Industrial-RK3576-0864-p-7015.html), accessed 2026-12-29
 27. Seeed: [reComputer AI R2130](https://www.seeedstudio.com/reComputer-AI-R2130-12-p-6368.html) and [AI Industrial R2136](https://www.seeedstudio.com/reComputer-AI-Industrial-R2136-12-p-6956.html), its voltage in the [manual of the box before it](https://files.seeedstudio.com/wiki/reComputer-R1000/reComputer_AI_Industrial_R2135-12_User_Manual.pdf), accessed 2026-12-29
 28. Seeed: [reComputer Industrial R2135](https://www.seeedstudio.com/reComputer-Industrial-R2135-12-p-6547.html) and [R2235](https://www.seeedstudio.com/reComputer-Industrial-R2235-12-p-6654.html), accessed 2026-12-29
+29. [Seeed: ZED X cameras on the reComputer Robotics](https://wiki.seeedstudio.com/zed_x_gmsl_cameras_on_recomputer_robotics/), accessed 2026-12-29

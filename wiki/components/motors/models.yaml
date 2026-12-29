@@ -42,6 +42,84 @@
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 90 x 85 mm
 
+- id: robstride-01
+  maker: robstride
+  model: RobStride 01
+  kind: joint-motor
+  does: Torque of the 02 for a little less money, with a single encoder
+  specs: {rated_torque_nm: 6, peak_torque_nm: 17, no_load_speed_rpm: 315, voltage_v: "24-50", gear_ratio: 7.75, encoder_counts: 16384, mass_g: 380, size_mm: "Ø78.5 x 40"}
+  interfaces: [can]
+  price: {usd: 130, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Robostride-01-Actuator-p-6773.html", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-29
+  page:
+  note: Rated at 36 V and 100 rpm, on a metal plate of 260 x 280 mm. The shop says 24 to 48 V. It has one encoder, the 02 has two
+
+- id: robstride-02
+  maker: robstride
+  model: RobStride 02
+  kind: joint-motor
+  does: Knee or elbow of a small walking robot
+  specs: {rated_torque_nm: 6, peak_torque_nm: 17, no_load_speed_rpm: 410, voltage_v: "24-60", gear_ratio: 7.75, encoder_counts: 16384, mass_g: 380, size_mm: "Ø78.5 x 45.5"}
+  interfaces: [can]
+  price: {usd: 145, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Robostride-02-Actuator-p-6665.html", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-29
+  page:
+  note: Rated at 48 V and 100 rpm, on a metal plate of 260 x 280 mm. The shop writes 405 g
+
+- id: robstride-06
+  maker: robstride
+  model: RobStride 06
+  kind: joint-motor
+  does: The step between the 02 and the 03, for hips and shoulders of middle size
+  specs: {rated_torque_nm: 11, peak_torque_nm: 36, no_load_speed_rpm: 480, voltage_v: "15-60", gear_ratio: 9, encoder_counts: 16384, mass_g: 621, size_mm: "Ø88 x 49"}
+  interfaces: [can]
+  price: {usd: 210, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Robostride-06-Actuator-p-6668.html", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-29
+  page:
+  note: Rated at 48 V and 100 rpm, on a metal plate of 130 x 160 mm
+
+- id: robstride-10p
+  maker: robstride
+  model: RobStride 10P
+  kind: joint-motor
+  does: Slim and strong but slow, for the elbow or wrist of an arm
+  specs: {rated_torque_nm: 14, peak_torque_nm: 42, no_load_speed_rpm: 125, voltage_v: "15-60", gear_ratio: 25, encoder_counts: 16384, mass_g: 460, size_mm: "Ø57 x 59.1"}
+  interfaces: [can]
+  price: {usd: 199, as_of: 2026-12-29, url: "https://www.seeedstudio.com/ROBSTRIDE-DYNAMICS-10P-p-7062.html", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-29
+  page:
+  note: Rated at 48 V and 50 rpm, on a metal plate of 210 x 210 mm. Standing still it holds 9.5 N·m all day, says the shop
+
+- id: robstride-03
+  maker: robstride
+  model: RobStride 03
+  kind: joint-motor
+  does: Shoulder of an arm for kilograms, or the leg of a robot dog
+  specs: {rated_torque_nm: 20, peak_torque_nm: 60, no_load_speed_rpm: 200, voltage_v: "24-60", gear_ratio: 9, encoder_counts: 16384, mass_g: 880, size_mm: "Ø106 x 56"}
+  interfaces: [can]
+  price: {usd: 225, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Robostride-03-Actuator-p-6774.html", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-29
+  page:
+  note: Rated at 48 V and 100 rpm, on a metal plate of 215 x 220 mm. The shop says 15 to 60 V, the manual of October 2026 says 24 to 60
+
+- id: robstride-04
+  maker: robstride
+  model: RobStride 04
+  kind: joint-motor
+  does: Waist or knee of a humanoid
+  specs: {rated_torque_nm: 40, peak_torque_nm: 120, no_load_speed_rpm: 200, voltage_v: "24-60", gear_ratio: 9, encoder_counts: 16384, mass_g: 1420, size_mm: "Ø120 x 56"}
+  interfaces: [can]
+  price: {usd: 255, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Robostride-04-Actuator-p-6775.html", at: distributor}
+  docs: "https://github.com/RobStride/Product_Information"
+  checked: 2026-12-29
+  page:
+  note: Rated at 48 V and 50 rpm, on a metal plate of 345 x 345 mm; on one of 220 x 200 mm only 35 N·m. The shop says 15 to 60 V, the manual of December 2026 says 24 to 60
+
 # ---- Damiao ----
 
 - id: damiao-dm-j4310
@@ -98,6 +176,104 @@
   checked: 2026-12-24
   page: damiao-dm-j
   note: One version for 24 and 48 V
+
+# ---- HighTorque and MyActuator ----
+
+- id: hightorque-htdw-4438-30
+  maker: hightorque
+  model: HTDW-4438-30
+  kind: joint-motor
+  does: A square one of 194 g for wrists and the legs of a desk humanoid
+  specs: {rated_torque_nm: 1.5, peak_torque_nm: 6, stall_torque_nm: 10, rated_speed_rpm: 36, no_load_speed_rpm: 75, voltage_v: "12-48", rated_current_a: 1, peak_current_a: 5, gear_ratio: 30, mass_g: 194, size_mm: "44 x 44 x 40"}
+  interfaces: [can, xt30]
+  price: {usd: 189, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Hightorque-HTDW-4438-30-NE-Gear-Motor-p-6482.html", at: distributor}
+  docs: "https://wiki.seeedstudio.com/hightorque_series/"
+  figures_from: seller
+  checked: 2026-12-29
+  page:
+  note: The shop calls its 10 N·m peak, Seeed's wiki and AIFITLAB call them stalled. AIFITLAB says 2 N·m rated at 45 rpm. Mass from AIFITLAB. CAN FD. On back order on 2026-12-29. The maker's own shop has its successor HTDW-4530-02-DNE, 2 N·m rated, 13 stalled and 237 g, for less
+
+- id: hightorque-htdw-5036-02-dne
+  maker: hightorque
+  model: HTDW-5036-02-DNE
+  kind: joint-motor
+  does: The next size, for elbows and knees of a small humanoid
+  specs: {rated_torque_nm: 4, peak_torque_nm: 16, stall_torque_nm: 21, rated_speed_rpm: 40, no_load_speed_rpm: 60, voltage_v: "12-48", rated_current_a: 2, peak_current_a: 10, gear_ratio: 36, mass_g: 321, size_mm: "50 x 50 x 47"}
+  interfaces: [can, xt30]
+  price: {usd: 189, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Hightorque-HTDW-5047-36-NE-Gear-Motor-p-6483.html", at: distributor}
+  docs: "https://wiki.seeedstudio.com/hightorque_series/"
+  figures_from: seller
+  checked: 2026-12-29
+  page:
+  note: Called HTDW-5047-36-NE before. Stalled 24 N·m in Seeed's wiki, 21 at AIFITLAB, from where the mass is. Since 25 December 2026 the maker has a stronger one under the same name, 6 N·m rated and 28 stalled, and sells it for less in its own shop, so ask any other shop which one you get
+
+- id: hightorque-htdw-5036-02-cne
+  maker: hightorque
+  model: HTDW-5036-02-CNE
+  kind: joint-motor
+  does: The same with a crossed roller bearing, which holds a long lever better
+  specs: {rated_torque_nm: 4, stall_torque_nm: 21, rated_speed_rpm: 40, no_load_speed_rpm: 60, voltage_v: "12-48", rated_current_a: 2, peak_current_a: 10, gear_ratio: 36, mass_g: 374, size_mm: "60 x 60 x 52.4"}
+  interfaces: [can, xt30]
+  price: {usd: 199, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Hightorque-HDTW-5047-36-NE-JC-Actuator-p-6671.html", at: distributor}
+  docs: "https://www.seeedstudio.com/Hightorque-HDTW-5047-36-NE-JC-Actuator-p-6671.html"
+  figures_from: seller
+  checked: 2026-12-29
+  page:
+  note: Called HTDW-5047-36-NE-JC before. The shop calls the 21 N·m peak. Mass, speed and currents from AIFITLAB. The maker's own shop sells the new one of the same name, 6 N·m rated, 28 stalled and 345 g, for less, so ask any other shop which one you get
+
+- id: hightorque-htdw-6036-02-dne
+  maker: hightorque
+  model: HTDW-6036-02-DNE
+  kind: joint-motor
+  does: For shoulders and hips of a small humanoid
+  specs: {rated_torque_nm: 10, stall_torque_nm: 36, rated_speed_rpm: 50, no_load_speed_rpm: 60, voltage_v: "12-48", rated_current_a: 3, peak_current_a: 10, gear_ratio: 36, mass_g: 565, size_mm: "60 x 60 x 56"}
+  interfaces: [can, xt30]
+  price: {usd: 219, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Hightorque-HDTW-6056-36-NE-Actuator-p-6672.html", at: distributor}
+  docs: "https://www.seeedstudio.com/Hightorque-HDTW-6056-36-NE-Actuator-p-6672.html"
+  figures_from: seller
+  checked: 2026-12-29
+  page:
+  note: Called HTDW-6056-36-NE before. The shop's table calls the 36 N·m peak, its text says 10. Mass, speed and currents from AIFITLAB. The maker's own shop sells the new one of the same name, 48 N·m stalled, for less, so ask any other shop which one you get
+
+- id: hightorque-htdw-6036-02-cne
+  maker: hightorque
+  model: HTDW-6036-02-CNE
+  kind: joint-motor
+  does: The same with a crossed roller bearing, which holds a long lever better
+  specs: {rated_torque_nm: 10, stall_torque_nm: 36, voltage_v: "12-48", rated_speed_rpm: 50, no_load_speed_rpm: 60, rated_current_a: 3, peak_current_a: 10, gear_ratio: 36, mass_g: 570, size_mm: "60 x 60 x 56"}
+  interfaces: [can, xt30]
+  price: {usd: 229, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Hightorque-HDTW-6056-36-NE-JC-Actuator-p-6673.html", at: distributor}
+  docs: "https://www.seeedstudio.com/Hightorque-HDTW-6056-36-NE-JC-Actuator-p-6673.html"
+  figures_from: seller
+  checked: 2026-12-29
+  page:
+  note: Called HTDW-6056-36-NE-JC before. The shop calls the 36 N·m peak; it was on back order on 2026-12-29. Mass, speed and currents from AIFITLAB. The maker's own shop sells the new one of the same name, 48 N·m stalled, for less
+
+- id: myactuator-x4-10
+  maker: myactuator
+  model: X4-10 (X4-P12.5-10)
+  kind: joint-motor
+  does: Fast and light, for the wrist of an arm or the legs of a small dog
+  specs: {rated_torque_nm: 4, peak_torque_nm: 10, rated_speed_rpm: 238, no_load_speed_rpm: 317, voltage_v: 24, gear_ratio: 12.6, encoder_counts: 262144, mass_g: 330, size_mm: "Ø55 x 55.5"}
+  interfaces: [can, ethercat]
+  price: {usd: 345, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Myactuator-X4-P12-5-10-Planetarty-Actuator-p-6470.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Myactuator/X4P12.5-Datasheet.pdf"
+  checked: 2026-12-29
+  page:
+  note: The shop's table says 10 N·m rated and 19.5 peak. That is wrong, the maker's sheet says 4 and 10, and 19.5 is its peak current. The sheet says 260 g, Seeed's wiki and AIFITLAB 330. Seeed sells it for CAN
+
+- id: myactuator-x4-36
+  maker: myactuator
+  model: X4-36 (X4-P36-36)
+  kind: joint-motor
+  does: Much torque for its mass at 24 V, with a crossed roller bearing, for an arm that must stay light
+  specs: {rated_torque_nm: 10.5, peak_torque_nm: 34, rated_speed_rpm: 83, no_load_speed_rpm: 111, voltage_v: 24, gear_ratio: 36, encoder_counts: 262144, mass_g: 360, size_mm: "Ø55 x 61"}
+  interfaces: [can, ethercat]
+  price: {usd: 400, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Myactuator-X4-P36-Planetary-Actuator-p-6469.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Myactuator/X4-P36-36-Datasheet.pdf"
+  checked: 2026-12-29
+  page:
+  note: The shop's page shows the table of the X4-10 by mistake; these figures are from the maker's sheet that it links to. Play of 10 arc minutes. Seeed sells it for CAN
 
 # ---- small gear motors ----
 
@@ -475,6 +651,20 @@
   page: feetech-hls
   note: Torque and speed at 6 V
 
+- id: feetech-hls3615m
+  maker: feetech
+  model: HLS3615M (HL-3615-C002)
+  kind: bus-servo
+  does: Weak and very fast, for the trigger or the fingers of an arm that a person moves
+  specs: {rated_torque_nm: 0.08, stall_torque_nm: 0.25, no_load_speed_rpm: 290, voltage_v: "5-8.4", gear_ratio: 96, encoder_counts: 4096, mass_g: 35.8, size_mm: "34 x 20 x 23"}
+  interfaces: [ttl-bus]
+  price: {usd: 40, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Feetech-HLS3615M-C002-p-6704.html", at: distributor}
+  docs: "https://www.seeedstudio.com/Feetech-HLS3615M-C002-p-6704.html"
+  figures_from: seller
+  checked: 2026-12-29
+  page: feetech-hls
+  note: Torque and speed at 6 V. At 7.4 V 0.12 and 0.34 N·m, and 365 rpm. On back order on 2026-12-29
+
 - id: feetech-hls3915m
   maker: feetech
   model: HLS3915M (HL-3915-C001)
@@ -482,7 +672,7 @@
   does: A small aluminium one for stronger fingers and wrists
   specs: {rated_torque_nm: 0.44, stall_torque_nm: 1.39, no_load_speed_rpm: 100, voltage_v: "4-14", rated_current_a: 0.5, stall_current_a: 1.5, gear_ratio: 320, encoder_counts: 4096, mass_g: 35.8, size_mm: "20 x 34 x 23"}
   interfaces: [ttl-bus]
-  price: {usd: 65, as_of: 2026-12-25, url: "https://rcdrone.top/products/feetech-hl-3915-servo-motor", at: distributor}
+  price: {usd: 40, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Feetech-HLS3915M-C001-Servo-p-6661.html", at: distributor}
   docs: "https://www.feetechrc.com/532111"
   checked: 2026-12-24
   page: feetech-hls
@@ -522,13 +712,52 @@
   model: RA8-U25H-M
   kind: bus-servo
   does: A desk arm's servo with two shafts and a damped stop, on its own serial language
-  specs: {rated_torque_nm: 0.44, stall_torque_nm: 2.45, no_load_speed_rpm: 51, voltage_v: "9-12.6", stall_current_a: 3, gear_ratio: 273, encoder_counts: 4096, mass_g: 63, size_mm: "40 x 40 x 20"}
+  specs: {rated_torque_nm: 0.44, stall_torque_nm: 2.45, no_load_speed_rpm: 51, voltage_v: "9-12.6", peak_current_a: 3, gear_ratio: 273, encoder_counts: 4096, mass_g: 63, size_mm: "40 x 40 x 20"}
   interfaces: [ttl-bus]
-  price:
+  price: {usd: 18, as_of: 2026-12-29, url: "https://www.seeedstudio.com/RA8-U25H-M-Servo-25kg-p-6519.html", at: distributor}
   docs: "https://files.seeedstudio.com/products/Fashionstar/Fashion%20Star_U25(H)_Datasheet_EN_V1.1.08.pdf"
   checked: 2026-12-28
   page:
   note: "Its 7.4 V sister with one shaft, HA8-U25-M, costs $30 at aifitlab.com on 2026-12-27. The sheet says 0.44 N·m and 3.4 kg·cm in one line, which is 0.33 N·m. It also names 0.88 N·m as longest torque, and 2,048 steps a turn for angles. The arms Star Arm 102 use this family through a LeRobot plugin"
+
+- id: fashionstar-rp6-u15h-m
+  maker: fashionstar
+  model: RP6-U15H-M
+  kind: bus-servo
+  does: The small one with two shafts, for the wrist and gripper of a desk arm
+  specs: {rated_torque_nm: 0.18, stall_torque_nm: 1.47, rated_speed_rpm: 80, no_load_speed_rpm: 100, voltage_v: "9-12.6", peak_current_a: 2, gear_ratio: 257, encoder_counts: 4096, mass_g: 41, size_mm: "31.5 x 21 x 27.6"}
+  interfaces: [ttl-bus]
+  price: {usd: 42, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Fashionstar-RP6-U15H-M-Servo-p-6514.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Fashionstar/Fashion%20Star_U15H_Datasheet_EN_V1.1.08.pdf"
+  checked: 2026-12-29
+  page:
+  note: At 12 V. The shop shows only its longest torque, 0.59 N·m, not the rated one. The HP6-U15H-M is the same with one shaft, at the same price
+
+- id: fashionstar-rx8-u50h-m
+  maker: fashionstar
+  model: RX8-U50H-M
+  kind: bus-servo
+  does: A brushless one for the shoulder of a desk arm, flatter and wider than an STS3215, so not for its mounts
+  specs: {rated_torque_nm: 0.88, stall_torque_nm: 4.9, rated_speed_rpm: 52, no_load_speed_rpm: 66, voltage_v: "9-12.6", peak_current_a: 5.5, gear_ratio: 387, encoder_counts: 4096, mass_g: 83, size_mm: "40 x 40 x 20"}
+  interfaces: [ttl-bus]
+  price: {usd: 112, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Fashionstar-RX8-U50H-M-Servo-p-6516.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Fashionstar/Fashion%20Star_U50H_Datasheet_EN_V1.1.08.pdf"
+  checked: 2026-12-29
+  page:
+  note: At 12 V. The shop shows only its longest torque, 2.26 N·m, not the rated one. The HX8-U50H-M is the same with one shaft, at the same price
+
+- id: fashionstar-rx18-u100h-m
+  maker: fashionstar
+  model: RX18-U100H-M
+  kind: bus-servo
+  does: The strongest of the family, for the shoulder of an arm that lifts a kilogram or more
+  specs: {rated_torque_nm: 3.14, stall_torque_nm: 9.8, rated_speed_rpm: 35, no_load_speed_rpm: 42, voltage_v: "9-12.6", peak_current_a: 13, gear_ratio: 392, encoder_counts: 4096, mass_g: 230, size_mm: "63 x 34 x 47"}
+  interfaces: [ttl-bus]
+  price: {usd: 221, as_of: 2026-12-29, url: "https://www.seeedstudio.com/RX18-U100H-M-Servo-100kg-p-6521.html", at: distributor}
+  docs: "https://files.seeedstudio.com/products/Fashionstar/Fashion%20Star_U100H_Datasheet_EN_V1.1.08.pdf"
+  checked: 2026-12-29
+  page:
+  note: "One servo alone may take 13 A at 12 V. The shop shows only its longest torque, 4.9 N·m, not the rated one"
 
 # ---- Hiwonder and Yahboom: bus servos ----
 

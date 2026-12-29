@@ -18,6 +18,7 @@
 - {ask: motor driver, pages: ["wiki/components/motor-drivers/README.md"]}
 - {ask: depth camera, pages: ["wiki/components/sensors/README.md?kind=depth-camera", wiki/guides/choose-a-lidar-and-a-depth-camera.md]}
 - {ask: smart camera, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
+- {ask: gmsl camera, pages: [wiki/components/sensors/gmsl-camera.md, "wiki/components/communication/README.md?kind=camera-link"]}
 - {ask: huskylens, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
 - {ask: camera that recognises objects, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
 - {ask: grove, pages: [wiki/components/communication/sensor-plug.md, "wiki/components/communication/README.md?kind=sensor-plug"]}

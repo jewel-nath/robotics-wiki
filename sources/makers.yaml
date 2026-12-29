@@ -352,6 +352,20 @@ hakko:
   country:
   last_checked: 2026-12-25
 
+hexfellow:
+  name: HEXFELLOW
+  website: "https://www.hexfellow.com/"
+  shop: "https://www.hexfellow.com/collections/all"
+  country:
+  last_checked: 2026-12-29
+
+hightorque:
+  name: HighTorque
+  website: "https://www.hightorquerobotics.com/"
+  shop: "https://store.hightorque.cn/"
+  country: China
+  last_checked: 2026-12-29
+
 hiwonder:
   name: Hiwonder
   website: "https://www.hiwonder.com/"
@@ -582,6 +596,13 @@ murata:
   shop:
   country:
   last_checked:
+
+myactuator:
+  name: MyActuator
+  website: "https://www.myactuator.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-29
 
 nexus-robot:
   name: Nexus Robot
@@ -884,6 +905,13 @@ sendcutsend:
   country:
   last_checked: 2026-12-25
 
+sensing:
+  name: Sensing
+  website: "https://www.sensing-world.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-29
+
 sharp:
   name: Sharp  # shops write Sharp/Socle for its distance sensors
   website:
@@ -974,6 +1002,13 @@ te-connectivity:
   shop:
   country:
   last_checked: 2026-12-24
+
+technexion:
+  name: TechNexion
+  website: "https://www.technexion.com/"
+  shop: "https://www.technexion.com/shop/"
+  country: Taiwan
+  last_checked: 2026-12-29
 
 techspray:
   name: Techspray

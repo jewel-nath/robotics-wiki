@@ -139,6 +139,33 @@
   page: can
   note: Sold out on 2026-12-25. SocketCAN only through slcand. CAN FD is called beta. A switch turns the resistor on. Its 5 V pin is an output
 
+- id: seeed-studio-canable-module
+  maker: seeed-studio
+  model: CANABLE MODULE (100050609)
+  kind: can
+  does: The cheapest adapter here that Linux sees as can0, for motors at 1 Mbit/s
+  specs: {bit_rate_mbps: 1, channels: 1, size_mm: "40.5 x 15.5"}
+  interfaces: [usb-c, can]
+  price: {usd: 15, as_of: 2026-12-29, url: "https://www.seeedstudio.com/CANABLE-Module-p-7033.html", at: distributor}
+  docs: "https://www.seeedstudio.com/CANABLE-Module-p-7033.html"
+  checked: 2026-12-29
+  page: can
+  note: SocketCAN, no CAN FD. A switch turns the 120 Ω resistor on. The shop names no maker and does not say that it is isolated
+
+- id: hightorque-usb-canfd-debugger
+  maker: hightorque
+  model: USB to CAN-FD Debugger V1.5
+  kind: can
+  does: "Sets up HighTorque motors from a Windows PC: number, zero, firmware"
+  specs: {bit_rate_mbps: "up to 5", channels: 1, size_mm: "48.15 x 34.61"}
+  interfaces: [usb-c, can, xt30, jst-gh]
+  price: {usd: 21, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Hightorque-USB-to-CANFD-Board-p-6703.html", at: distributor}
+  docs: "https://www.seeedstudio.com/Hightorque-USB-to-CANFD-Board-p-6703.html"
+  figures_from: seller
+  checked: 2026-12-29
+  page:
+  note: For Windows 10 and 11, says the shop, which names no Linux. Two XT30(2+2) plugs, to go between supply and motor
+
 - id: ctr-electronics-canivore
   maker: ctr-electronics
   model: CANivore
@@ -566,3 +593,83 @@
   checked: 2026-12-29
   page: sensor-plug
   note: "You need two, one for each end. Chip PCA9615, which turns the two signals into two pairs. The 30 m (100 feet) is what SparkFun recommends"
+
+# ---- camera links: boards that receive GMSL ----
+
+- id: waveshare-max9296-gmsl-deser-module
+  maker: waveshare
+  model: MAX9296-GMSL-DESER-MODULE
+  kind: camera-link
+  does: Two GMSL cameras on a Jetson Orin Nano or NX developer kit, or on a Raspberry Pi 5
+  specs: {channels: 2, voltage_v: 5}
+  interfaces: [csi, fakra]
+  price: {usd: 89.99, as_of: 2026-12-29, url: "https://www.waveshare.com/max9296-gmsl-deser-module.htm", at: maker}
+  docs: "https://docs.waveshare.com/MAX9296-GMSL-Deser-Module"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: Chip MAX9296A, takes GMSL and GMSL2, feeds the cameras with 12 V. On the Jetson kit only the socket CAM1, with JetPack 6.2.2 (R36.5.0) or 7.2 (R39.2). For Waveshare's own cameras
+
+- id: waveshare-max9296-gmsl-hat
+  maker: waveshare
+  model: MAX9296-GMSL-HAT
+  kind: camera-link
+  does: The same circuit in the shape of a hat, for a Raspberry Pi 5
+  specs: {channels: 2, voltage_v: 5}
+  interfaces: [csi, fakra]
+  price: {usd: 89.99, as_of: 2026-12-29, url: "https://www.waveshare.com/max9296-gmsl-hat.htm", at: maker}
+  docs: "https://docs.waveshare.com/MAX9296-GMSL-HAT"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: Chip MAX9296A. Its driver is made for named versions of Raspberry Pi OS only. For Waveshare's own cameras
+
+- id: seeed-studio-recomputer-robotics-gmsl-board
+  maker: seeed-studio
+  model: reComputer Robotics GMSL Board (100071398)
+  kind: camera-link
+  does: Four GMSL2 cameras on a reComputer Robotics J30 or J40, or on its bare board
+  specs: {channels: 4, size_mm: "86 x 31 x 18"}
+  interfaces: [mini-fakra]
+  price: {usd: 49, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reComputer-Robotics-GMSL-board-p-6511.html", at: maker}
+  docs: "https://www.seeedstudio.com/reComputer-Robotics-GMSL-board-p-6511.html"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: Chip MAX96712. One Mini-FAKRA plug for all four cameras, the cable that splits it is extra. Needs Seeed's own JetPack
+
+- id: stereolabs-zed-link-mono
+  maker: stereolabs
+  model: ZED Link Mono
+  kind: camera-link
+  does: One camera of Stereolabs on a Jetson Orin developer kit
+  specs: {channels: 1, voltage_v: "9-14"}
+  interfaces: [fakra]
+  price: {usd: 139, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-link-capture-card-mono", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-link-capture-card-mono"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: For ZED cameras only, one at a time, and not on an AGX Orin. A supply is extra
+
+- id: stereolabs-zed-link-duo
+  maker: stereolabs
+  model: ZED Link Duo
+  kind: camera-link
+  does: Up to four cameras of Stereolabs on a Jetson Orin Nano, NX or AGX Orin developer kit
+  specs: {channels: 4, voltage_v: "9-19"}
+  interfaces: [fakra]
+  price: {usd: 379, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-link-capture-card", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-link-capture-card"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: For ZED cameras only. Only two if they are ZED X One 4K, ZED R HDR or R Max HDR. Needs its own supply unless it sits on an AGX Orin kit
+
+- id: stereolabs-zed-link-quad
+  maker: stereolabs
+  model: ZED Link Quad
+  kind: camera-link
+  does: Up to eight cameras of Stereolabs on a Jetson AGX Orin developer kit
+  specs: {channels: 8, voltage_v: "9-19"}
+  interfaces: [fakra]
+  price: {usd: 489, as_of: 2026-12-29, url: "https://www.stereolabs.com/store/products/zed-link-capture-card-quad", at: maker}
+  docs: "https://www.stereolabs.com/store/products/zed-link-capture-card-quad"
+  checked: 2026-12-29
+  page: gmsl-camera
+  note: For ZED cameras only. Only four if they are ZED X One 4K, ZED R HDR or R Max HDR. Needs its own supply

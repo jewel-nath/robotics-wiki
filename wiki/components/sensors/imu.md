@@ -3,11 +3,11 @@ type: part
 name: Motion sensors (IMU)
 summary: "A plain chip that you filter yourself, a chip that gives ready angles, or a closed module on CAN or serial: which motion sensor for a balancing robot, a legged one, a base or a small drone, what vibration does to it, and what to do with the old MPU-6050."
 tags: [sensor-fusion, flight-control, can-bus]
-keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, bmi270, lsm6dsv16x, icm-45686, icm-42688, vibration, aliasing, clipping, whoami, drone, tokmas, dm-imu-l1, wt901c, witmotion, damiao, grove, ahrs, drift, balance, madgwick]
+keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, bmi270, lsm6dsv16x, icm-45686, icm-42688, vibration, aliasing, clipping, whoami, drone, tokmas, dm-imu-l1, wt901c, witmotion, damiao, hexfellow, y200, canopen, grove, ahrs, drift, balance, madgwick]
 kind: imu
 alternatives: [ceva-bno085]
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # Motion sensors (IMU)
@@ -23,6 +23,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | MPU-6050 board (3886) | Adafruit | — | 6 | — | — | 3.3-5 | 1.8 | 26 × 17.8 × 4.6 | I2C | [$12.95](https://www.adafruit.com/product/3886), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/3886) | Address 0x68. The signal pins take the voltage of the supply. Out of stock at the maker's shop on 2026-12-24 |
 | Grove 6-Axis (BMI088) | Seeed Studio | — | 6 | — | — | 3.3-5 | — | — | I2C | [$28.15](https://www.seeedstudio.com/Grove-6-Axis-Accelerometer-Gyroscope-BMI088.html), 2026-12-24 | [2026-12-24](https://wiki.seeedstudio.com/Grove-6-Axis_Accelerometer%26Gyroscope_BMI088/) | Up to 24 g and 2,000° a second. Two addresses, 0x19 and 0x69. Shown as a sale price |
 | DM-IMU-L1 | Damiao | 100-1000 | 6 | — | 0.47 | 5-28 | 11.5 | 36 × 26 × 9 | CAN, RS485, USB | [$35](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), 2026-12-24 | [2026-12-24](https://aifitlab.com/products/damiao-dm-imu-l1-bmi088), a seller's figures | Its heading drifts 12.7° in an hour, tilt less than 0.1°. Without cables. It heats itself: 2.5 W while it warms up |
+| Y200 | HEXFELLOW | up to 200 | 9 | 0.15 | — | 12-60 | — | 60 × 60 × 15 | CAN, USB C, XT30 | [$160](https://www.seeedstudio.com/Hex-Y200-IMU-p-6473.html), 2026-12-29 | [2026-12-29](https://files.seeedstudio.com/products/Hex/Y200_IMU_Specification.pdf) | Speaks CANopen at 500 kbit/s, node 0x10. The angle error is that of both tilts, 0.2° for the heading without a reference. Measures up to 12 g. Two switches turn its end resistor on. On back order on 2026-12-29 |
 | WT901C-TTL | WitMotion | up to 200 | 9 | 0.2 | — | 5 | 14.25 | 51.3 × 36 × 15 | UART | [$40](https://aifitlab.com/products/witmotion-wt901c-sensor), 2026-12-24 | [2026-12-24](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/WitMotion-WT901C-TTL-Datasheet.pdf?v=1783331314) | Error of the tilt, lying level. The mass is the shop's. The RS232 and RS485 versions look the same and take up to 36 V: never feed this one with their supply |
 | BMI270 | Bosch Sensortec | up to 6400 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.83 | SPI, I2C | [$2.26](https://www.lcsc.com/product-detail/C2836813.html), 2026-12-28 | [2026-12-28](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf) | Up to 16 g and 2,000° a second. Needs a file of 8 KB written into it at every start |
 | LSM6DSV16XTR | STMicroelectronics | up to 7680 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.83 | SPI, I2C | [$2.88](https://www.lcsc.com/product-detail/C5267406.html), 2026-12-28 | [2026-12-28](https://datasheet.lcsc.com/datasheet/pdf/7d66556bb254f99e058243c7371e051d.pdf?productCode=C5267406) | Up to 16 g |
@@ -38,6 +39,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | A base that should drive straight | [BNO085](ceva-bno085.md) | ready angles, no filter to write |
 | Walks, jumps, shakes | BMI088 | Bosch's chip measures up to 24 g and is made to stand vibration [1]. [Crazyflie](../../robots/crazyflie.md) and [Microban](../../robots/microban.md) have it |
 | Has Damiao motors, or a long cable | DM-IMU-L1 | the same chip in a case, on the CAN bus or RS485, from a supply of 5 to 28 V |
+| Has a battery of up to 48 V and a dirty place for the sensor | HEXFELLOW Y200 | potted in metal, 12 to 60 V, on the CAN bus with ready angles [16]. Dearer than the others |
 | Needs a closed box on a serial line | WT901C | sends angles 200 times a second at most |
 | A small drone, or a circuit board of your own | a bare LSM6DSV16X or BMI270 on SPI | cheap, quiet, and read thousands of times a second: [the chips compared](#bare-chips-for-your-own-board) |
 | Follows an old tutorial | MPU-6050 | it still works. For a new design take a newer chip |
@@ -95,6 +97,7 @@ Four small motors shake a sensor more than its own noise ever does. In two publi
 - **WT901C is three products.** The TTL version wants 5 V [3]; those for RS232 and RS485 take a battery's voltage. They look the same: read the label before you
   connect 12 V.
 - **5 V on a bare chip kills it.** The boards here have a regulator, a chip on your own circuit board has none.
+- **The Y200 speaks CANopen at 500 kbit/s** [17], most joint motors 1 Mbit/s. One bus has one speed, so give it a bus of its own. On Seeed's reComputer Mini and Robotics swap CAN_H and CAN_L, whose pins are the other way round there [17]. Its ROS package was tried by the maker on ROS 1 Noetic and ROS 2 Humble only, and it reaches 12 g, too little for hard landings [16][18].
 - **It cannot tell where you are.** Adding up acceleration gives metres of error within seconds.
 - **The DM-IMU-L1 heats itself** to a steady temperature, with up to 2.5 W at first [2]. Wait until that is over, and leave air round it.
 
@@ -120,3 +123,6 @@ Four small motors shake a sensor more than its own noise ever does. In two publi
 13. [LCSC: "ICM-42688-P(TOKMAS)", C54308212, with its data sheet](https://www.lcsc.com/product-detail/C54308212.html), accessed 2026-12-28
 14. [Bosch Sensortec: BMI270 driver](https://github.com/boschsensortec/BMI270_SensorAPI), accessed 2026-12-28
 15. [Arduino forum: an MPU-6050 that reports 0x98](https://forum.arduino.cc/t/mpu-6050-a-module-problems-who-am-i-reports-0x98-not-0x68-as-it-should-fake-mpu-6050/861956), accessed 2026-12-28
+16. [HEXFELLOW: Y200 data sheet](https://files.seeedstudio.com/products/Hex/Y200_IMU_Specification.pdf), accessed 2026-12-29
+17. [Seeed wiki: HEXFELLOW Y200](https://wiki.seeedstudio.com/hexfellow_y200/), accessed 2026-12-29
+18. [HEXFELLOW: hex_imu, its ROS package](https://github.com/hexfellow/hex_imu), accessed 2026-12-29

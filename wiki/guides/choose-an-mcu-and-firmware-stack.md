@@ -5,7 +5,7 @@ summary: Which microcontroller, firmware stack and ROS 2 link should run a robot
 tags: [micro-ros, can-bus, rtos, ros2, esp32, stm32]
 keywords: [mcu, firmware, microcontroller, ros2-control, serial, can, canopen, esp32-s3, rp2040, teensy, arduino, esp-idf, zephyr, freertos, platformio, px4, ardupilot]
 question: Which microcontroller and firmware stack should run my robot's low-level loop, and how should it talk to ROS 2?
-options: [espressif-esp32-s3, seeed-xiao, raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560, robotis-opencr, arduino, esp-idf, zephyr, freertos, platformio, micro-ros, ros2-canopen, canopennode, px4, ardupilot]
+options: [espressif-esp32-s3, seeed-xiao, dfrobot-boards, raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560, robotis-opencr, arduino, esp-idf, zephyr, freertos, platformio, micro-ros, ros2-canopen, canopennode, px4, ardupilot]
 recommendation: "No MCU when smart serial-bus servos or CAN drives reach the computer through a USB adapter (ros2_control on the computer); otherwise an ESP32-S3 on ESP-IDF with micro-ROS on Jazzy, over USB or Wi-Fi, for a small base or servo robot; a Teensy 4.1 or STM32 Nucleo with a framed serial or CAN link into ros2_control for fast loops, many encoders or CAN joints; PX4 or ArduPilot on a flight controller for drones and outdoor rovers."
 evidence: researched
 last_verified: 2026-11-27
@@ -32,6 +32,7 @@ With an AI agent: [write firmware with AI](../build-with-ai/firmware/README.md).
   Teensy 4.1 or an STM32 Nucleo, with a framed serial or CAN link into ros2_control.
 - **No room for a normal board:** a [XIAO](../components/microcontrollers/seeed-xiao.md), 21 x 17.8 mm, with one of fourteen chips: the ESP32-S3 for micro-ROS over Wi-Fi, the STM32C5 with a transceiver on the board for CAN FD joints.
   Two motors with encoders are the most that its 11 pins drive.
+- **A robot that lives on one lithium cell,** or in a metal body: a [FireBeetle 2](../components/microcontrollers/dfrobot-boards.md) has the plug and the charger for the cell, and most have a sister with a plug for an antenna.
 - **Sensors without solder:** take a board with a Qwiic plug, or with Grove on 3.3 V, and see [what fits what](../components/communication/sensor-plug.md) before you mix makers.
 - **A drone under 100 g:** its ESP32-S3 is the flight controller: [which firmware](choose-a-flight-firmware-for-an-esp32.md), [which parts](choose-parts-for-a-small-indoor-drone.md).
 - **Larger drones, outdoor GNSS rovers and boats:** [PX4](../software/firmware/px4.md) or

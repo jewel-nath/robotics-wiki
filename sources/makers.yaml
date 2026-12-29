@@ -457,6 +457,13 @@ kb3d:
   country:
   last_checked: 2026-12-25
 
+lattepanda:  # DFRobot sells its boards, and its own site leads to that shop
+  name: LattePanda
+  website: "https://www.lattepanda.com/"
+  shop: "https://www.dfrobot.com/category-186.html"
+  country:
+  last_checked: 2026-12-29
+
 ldrobot:
   name: LDROBOT
   website:

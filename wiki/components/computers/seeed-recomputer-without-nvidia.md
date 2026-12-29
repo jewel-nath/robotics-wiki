@@ -134,7 +134,7 @@ has a script that adds the plugs to Ubuntu [15]. Test CAN and RS485 before you b
 
 - [Seeed's boxes with a Jetson](seeed-recomputer.md), as soon as CUDA is needed.
 - [Raspberry Pi 5](raspberry-pi.md), bare, with a converter and a case of your own.
-- [A mini PC](mini-pc.md) with an Intel or AMD chip: Ubuntu 24.04 and Jazzy without any trick, but most want 19 V.
+- [A mini PC](mini-pc.md) with an Intel or AMD chip: Ubuntu 24.04 and Jazzy without any trick, but most want 19 V. A [LattePanda](lattepanda.md) is the same as a bare board for 12 V.
 - [Choose a robot computer](../../guides/choose-a-robot-computer.md).
 
 ## Sources

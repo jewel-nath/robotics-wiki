@@ -34,6 +34,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | PCA9548 8-channel STEMMA QT / Qwiic multiplexer (5626) | Adafruit | — | 3-5 | — | 3.3 | 8 | 5.1 | 40.6 × 20.2 × 4.8 | Qwiic, I2C | [$6.95](https://www.adafruit.com/product/5626), 2026-12-29 | [2026-12-29](https://www.adafruit.com/product/5626) | Address 0x70 to 0x77. A regulator for 3.3 V, 500 mA, is on it, so behind a 5 V board the eight plugs can have 3.3 V: set the switch. One with four channels costs less |
 | TCA4307 hot-swap I2C buffer (5159) | Adafruit | — | 2.3-5.5 | — | — | — | 1.7 | 25.4 × 17.8 × 4.5 | Qwiic, I2C | [$4.95](https://www.adafruit.com/product/5159), 2026-12-29 | [2026-12-29](https://learn.adafruit.com/adafruit-tca4307/overview) | Cuts the far side off after about 40 ms and sends it up to 16 clock pulses. Up to 400 kHz. No level shifter |
 | QwiicBus EndPoint (16988) | SparkFun | — | 2.3-5.5 | — | — | — | — | — | Qwiic, I2C, RJ45 | [$14.95](https://www.sparkfun.com/sparkfun-qwiicbus-endpoint.html), 2026-12-29 | [2026-12-29](https://www.sparkfun.com/sparkfun-qwiicbus-endpoint.html) | You need two, one for each end. Chip PCA9615, which turns the two signals into two pairs. The 30 m (100 feet) is what SparkFun recommends |
+| IO Expansion HAT for Raspberry Pi (DFR0566) | DFRobot | 3.3 | 5 | — | — | 40 | — | 65 × 56 | Gravity, I2C, UART, SPI, I2S, analog, PWM, digital | [$6.90](https://www.dfrobot.com/product-1930.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0566) | On sale, $9.90 before. Named for the Pi 3B+, 4B and 5. 28 digital, four analog, four servo, three I2C, one serial. The terminal for the servos takes 6 to 12 V and passes it on to all four servo plugs: too much for many small ones. Address 0x10 |
+| IO Expansion HAT, half size (DFR0604) | DFRobot | 3.3 | 5 | — | — | 22 | — | 65 × 30 | Gravity, I2C, UART, SPI, analog, PWM, digital | [$10.90](https://www.dfrobot.com/product-1943.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0604) | Ten digital, four analog with 12 bits, four servo, two I2C. Fits a Pi 3B+, 4B and 5 too. Address 0x10 |
+| IO Shield for FireBeetle 2 (DFR0762) | DFRobot | 3.3 | 3.3-5.5 | — | — | 22 | — | 60 × 25.4 | Gravity, I2C, UART, SPI, analog, digital | [$4.90](https://www.dfrobot.com/product-2395.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0762) | The maker names only the ESP32-E and the M0. For the C5 it sells sets with a shield of their own. Twelve digital, five analog, three I2C, one serial, one SPI |
+| IO Expansion Shield for Arduino V7.1 (DFR0265) | DFRobot | 3.3-5 | 7-12 | — | — | 22 | — | — | Gravity, I2C, SPI, UART, analog, PWM, digital | [$4.90](https://www.dfrobot.com/product-1009.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0265) | 14 digital, six analog, two I2C. A jumper sets the plugs to 3.3 or 5 V. Servos 4.8 to 6 V by the shop, up to 12 V by the wiki. That voltage stands on all 14 digital plugs: over 5 V it destroys sensors there. A socket for an XBee |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures.
@@ -99,6 +103,8 @@ Only modules with **I2C**. "Cable" is a plain cable from one plug to the other.
 | Grove Base Hat for Raspberry Pi | 3.3 V, and only modules that run on it. More may damage the Pi, says Seeed [16] |
 | Grove Shield for XIAO | 3.3 V |
 | Any Qwiic plug | 3.3 V [2] |
+| DFRobot's HATs for a Raspberry Pi, and its shield for the FireBeetle | 3.3 V, **but the servo plugs of the HATs carry 5 V, or the 6 to 12 V of their terminal** [18] |
+| DFRobot's shield for an Arduino Uno | a jumper, 3.3 or 5 V, **but power on its servo terminal, up to 12 V, goes to all 14 digital plugs** [19] |
 
 ## How long, and how many
 
@@ -179,3 +185,5 @@ lists of [encoders](../sensors/encoder.md), [force sensors](../sensors/force-sen
 15. [Adafruit: Grove to STEMMA QT cable](https://www.adafruit.com/product/4528), accessed 2026-12-29
 16. [Seeed Studio wiki: Grove Base Hat](https://wiki.seeedstudio.com/Grove_Base_Hat_for_Raspberry_Pi/), accessed 2026-12-29
 17. [SparkFun: QwiicBus EndPoint](https://www.sparkfun.com/sparkfun-qwiicbus-endpoint.html), accessed 2026-12-29
+18. [DFRobot wiki: IO Expansion HAT for Raspberry Pi](https://wiki.dfrobot.com/dfr0566), accessed 2026-12-29
+19. [DFRobot wiki: IO Expansion Shield for Arduino](https://wiki.dfrobot.com/dfr0265), accessed 2026-12-29

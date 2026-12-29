@@ -673,3 +673,96 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: For ZED cameras only. Only four if they are ZED X One 4K, ZED R HDR or R Max HDR. Needs its own supply
+
+# ---- DFRobot ----
+
+- id: dfrobot-dfr1231
+  maker: dfrobot
+  model: "Robotics & Power IO Extender for UNIHIKER K10 and micro:bit (DFR1231)"
+  kind: sensor-plug
+  does: "Brings the pins of a K10 onto rows for Gravity sensors, with strong 5 V for four servos"
+  specs: {channels: 30, logic_v: 3.3, voltage_v: 5, size_mm: "66 x 50 x 12"}
+  interfaces: [gravity, i2c, pwm, usb-c, digital, analog]
+  price: {usd: 7, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2963.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1231"
+  checked: 2026-12-29
+  page: dfrobot-unihiker
+  note: "19 pins, four more on plugs C0 to C3, four servos, three I2C. Those for servos and C0 to C3 work only with the K10, the buzzer only with a micro:bit. Never both USB plugs at once"
+
+- id: dfrobot-dfr0566
+  maker: dfrobot
+  model: "IO Expansion HAT for Raspberry Pi (DFR0566)"
+  kind: sensor-plug
+  does: "Gravity plugs on every pin of a Raspberry Pi, with four analog inputs and four servo outputs that it lacks"
+  specs: {channels: 40, logic_v: 3.3, voltage_v: 5, size_mm: "65 x 56"}
+  interfaces: [gravity, i2c, uart, spi, i2s, analog, pwm, digital]
+  price: {usd: 6.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1930.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0566"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "On sale, $9.90 before. Named for the Pi 3B+, 4B and 5. 28 digital, four analog, four servo, three I2C, one serial. The terminal for the servos takes 6 to 12 V and passes it on to all four servo plugs: too much for many small ones. Address 0x10"
+
+- id: dfrobot-dfr0604
+  maker: dfrobot
+  model: "IO Expansion HAT, half size (DFR0604)"
+  kind: sensor-plug
+  does: "The same idea for a Raspberry Pi Zero"
+  specs: {channels: 22, logic_v: 3.3, voltage_v: 5, size_mm: "65 x 30"}
+  interfaces: [gravity, i2c, uart, spi, analog, pwm, digital]
+  price: {usd: 10.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1943.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0604"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "Ten digital, four analog with 12 bits, four servo, two I2C. Fits a Pi 3B+, 4B and 5 too. Address 0x10"
+
+- id: dfrobot-dfr0762
+  maker: dfrobot
+  model: "IO Shield for FireBeetle 2 (DFR0762)"
+  kind: sensor-plug
+  does: "Turns a FireBeetle 2 into a board for Gravity sensors without a breadboard"
+  specs: {channels: 22, logic_v: 3.3, voltage_v: "3.3-5.5", size_mm: "60 x 25.4"}
+  interfaces: [gravity, i2c, uart, spi, analog, digital]
+  price: {usd: 4.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2395.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0762"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "The maker names only the ESP32-E and the M0. For the C5 it sells sets with a shield of their own. Twelve digital, five analog, three I2C, one serial, one SPI"
+
+- id: dfrobot-dfr0265
+  maker: dfrobot
+  model: "IO Expansion Shield for Arduino V7.1 (DFR0265)"
+  kind: sensor-plug
+  does: "Gravity rows on an Arduino Uno, with a terminal for the servos' own supply"
+  specs: {channels: 22, logic_v: "3.3-5", voltage_v: "7-12"}
+  interfaces: [gravity, i2c, spi, uart, analog, pwm, digital]
+  price: {usd: 4.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1009.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0265"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "14 digital, six analog, two I2C. A jumper sets the plugs to 3.3 or 5 V. Servos 4.8 to 6 V by the shop, up to 12 V by the wiki. That voltage stands on all 14 digital plugs: over 5 V it destroys sensors there. A socket for an XBee"
+
+- id: dfrobot-dfr0824
+  maker: dfrobot
+  model: "Dual RS485 HAT for Raspberry Pi (DFR0824)"
+  kind: rs485
+  does: "Two insulated RS485 buses on a Raspberry Pi"
+  specs: {channels: 2, logic_v: 3.3, voltage_v: 3.3, size_mm: "65 x 56"}
+  interfaces: [spi, rs485, screw-terminal]
+  price: {usd: 29, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2663.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0824"
+  checked: 2026-12-29
+  page: rs485
+  note: "Chip CH432T. The maker names no speed. A switch for 120 Ω on each bus. For the Pi 3B+, 4B and 5. Waveshare's costs a third less"
+
+- id: dfrobot-dfr1195
+  maker: dfrobot
+  model: "LoRaWAN ESP32-S3 board with screen (DFR1195)"
+  kind: lora
+  does: "A LoRa radio with a brain, a small screen and a charger, for a field robot's base station"
+  specs: {screen_in: 0.96, resolution_px: "160 x 80", band_mhz: "850-930", logic_v: 3.3, voltage_v: 5, charge_ma: 300, size_mm: "73 x 45"}
+  interfaces: [usb-c, wifi, bluetooth, gravity, i2c, uart]
+  price: {usd: 18.5, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2933.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1195"
+  checked: 2026-12-29
+  page: radio-module
+  note: "You need two. Chips SX1262 and ESP32-S3 with 4 MB of flash. Runs LoRaWAN and Meshtastic too. Set the band that your country allows"

@@ -35,6 +35,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 4-channel encoder motor driver module | Yahboom | — | 5-12.6 | 4 | — | — | — | — | I2C, UART, USB, quadrature encoder | [$15](https://www.yahboom.store/products/quad-md-module), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/quad-md-module) | Its page gives no current. Four AT8236 |
 | 4-channel encoder motor driver | Hiwonder | — | 5-15 | 4 | 2 | 2.5 | — | — | quadrature encoder | [$9.99](https://www.hiwonder.com/products/4-channel-encoder-motor-driver), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/4-channel-encoder-motor-driver) | Four SA8870C. It passes the encoder signals on |
 | Grove I2C Motor Driver, TB6612FNG (108020103) | Seeed Studio | 3.3-5 | 2.5-13.5 | 2 | 1.2 | 3.2 | 13 | 60 × 40 × 12 | Grove, I2C, screw terminal | [$10.98](https://www.seeedstudio.com/Grove-I2C-Motor-Driver-TB6612FNG-p-3220.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-I2C_Motor_Driver-TB6612FNG/) | Address 0x14, can be changed. No plugs for encoders. We found no time limit in its library: if I2C falls silent, a motor may keep its last order |
+| DC Motor Driver HAT for Raspberry Pi, with encoder plugs (DFR0592) | DFRobot | — | 7-12 | 2 | 1.2 | 2 | — | 65 × 30 | I2C, PWM, quadrature encoder, screw terminal | [$14.90](https://www.dfrobot.com/product-1911.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0592) | Address 0x10, the same as DFRobot's IO boards for the Pi: before you use both, give this one another with the maker's library. The shop says 1.2 A all day, the maker's wiki 2 A. Three lithium cells are too much when full, 12.6 V |
 
 **Robot controller**
 
@@ -63,7 +64,8 @@ Start from the motor's **stall** current and your battery:
   I2C or serial [3]. Hiwonder's 4-channel driver looks alike, but it passes the encoder signals on, so your own chip must count.
 - **Yahboom's ROS control board and Hiwonder's RRC Lite** add a motion sensor, servo plugs and a strong 5 V supply for a Raspberry Pi 5: the whole
   lower half of a robot car. [OHHO OmniBot](../../robots/ohho-omnibot.md) drives on an earlier version of the first.
-- **Waveshare's Motor Driver HAT** sits on a Raspberry Pi and takes orders over I2C, but has no plugs for encoders [4].
+- **Waveshare's Motor Driver HAT** sits on a Raspberry Pi and takes orders over I2C, but has no plugs for encoders [4]. **DFRobot's** has them, for two motors of about 1 A, and a chip that counts [6]. It wants 7 to 12 V: two lithium cells, not three.
+- **A lesson board** gets its motors from [an extra board](../microcontrollers/dfrobot-unihiker.md#make-a-robot-of-it).
 - **Seeed's Grove I2C Motor Driver** turns two small motors over two wires, when a board has no pins left. It has no encoders either, and an order stays until the next one comes: we found no time limit in [its library](https://github.com/Seeed-Studio/Grove_Motor_Driver_TB6612FNG). Let the wheels hang free and pull the I2C plug before you trust it with a robot.
 
 **The chips, and two boards that robots here use:**
@@ -109,3 +111,4 @@ The last two are not in the table above, because their figures have no source ye
 3. [Yahboom: 4-channel encoder motor driver module](https://www.yahboom.store/products/quad-md-module), accessed 2026-12-24
 4. [Waveshare: Motor Driver HAT](https://www.waveshare.com/motor-driver-hat.htm), accessed 2026-12-24
 5. [Pololu: G2 high-power motor driver 18v17](https://www.pololu.com/product/2991), accessed 2026-12-24
+6. [DFRobot wiki: DC Motor Driver HAT](https://wiki.dfrobot.com/dfr0592), accessed 2026-12-29

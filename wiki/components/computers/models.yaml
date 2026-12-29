@@ -843,3 +843,200 @@
   checked: 2026-12-24
   page: mini-pc
   note: An old model that Intel's site no longer shows. ASUS makes the NUC now
+
+# ---- LattePanda and UNIHIKER ----
+
+- id: lattepanda-iota-8gb
+  maker: lattepanda
+  model: "LattePanda IOTA, 8 GB, 64 GB flash (DFR1226)"
+  kind: single-board-computer
+  does: "A PC with an Intel N150 and an RP2040 for motors and sensors on one board of a hand's size"
+  specs: {ram_gb: 8, cores: 4, clock_mhz: 3600, voltage_v: "10-15", size_mm: "88 x 70 x 19"}
+  interfaces: [usb, ethernet, hdmi, pcie, i2c, uart, gpio]
+  price: {usd: 339, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2989.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/iota_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Needs a cooler before its first use, sold apart. No Wi-Fi: it goes into an M.2 slot. By USB-C only with 15 V. More than 15 V may destroy it. With a licence for Windows 11 it costs $409"
+
+- id: lattepanda-iota-16gb
+  maker: lattepanda
+  model: "LattePanda IOTA, 16 GB, 128 GB flash (DFR1227)"
+  kind: single-board-computer
+  does: "The same with twice the memory and flash, for ROS 2 with a lidar, MoveIt and logging"
+  specs: {ram_gb: 16, cores: 4, clock_mhz: 3600, voltage_v: "10-15", size_mm: "88 x 70 x 19"}
+  interfaces: [usb, ethernet, hdmi, pcie, i2c, uart, gpio]
+  price: {usd: 459, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2991.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/iota_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Cooler and Wi-Fi are sold apart, as for the one with 8 GB"
+
+- id: lattepanda-mu-n100-8gb
+  maker: lattepanda
+  model: "LattePanda Mu, N100, 8 GB, 64 GB flash (DFR1146)"
+  kind: single-board-computer
+  does: "An Intel PC as a module of a credit card's size, for a carrier board of your own"
+  specs: {ram_gb: 8, cores: 4, clock_mhz: 3400, voltage_v: "9-20", size_mm: "69.6 x 60"}
+  interfaces: [usb, ethernet, hdmi, pcie, sata, i2c, uart, gpio]
+  price: {usd: 359, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2820.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Needs a carrier board and a cooler. The network plug is on the carrier. The volts are those of the bare module; the maker's own carriers want 12 V at least"
+
+- id: lattepanda-mu-n100-16gb
+  maker: lattepanda
+  model: "LattePanda Mu, N100, 16 GB, 64 GB flash (DFR1147)"
+  kind: single-board-computer
+  does: "The same module with 16 GB"
+  specs: {ram_gb: 16, cores: 4, clock_mhz: 3400, voltage_v: "9-20", size_mm: "69.6 x 60"}
+  interfaces: [usb, ethernet, hdmi, pcie, sata, i2c, uart, gpio]
+  price: {usd: 499, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2901.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Needs a carrier board and a cooler"
+
+- id: lattepanda-mu-n305-16gb
+  maker: lattepanda
+  model: "LattePanda Mu, Core i3-N305, 16 GB, 64 GB flash (DFR1149)"
+  kind: single-board-computer
+  does: "The same module with eight cores in place of four"
+  specs: {ram_gb: 16, cores: 8, clock_mhz: 3800, voltage_v: "9-20", size_mm: "69.6 x 60"}
+  interfaces: [usb, ethernet, hdmi, pcie, sata, i2c, uart, gpio]
+  price: {usd: 599, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2902.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Needs a carrier board and a cooler"
+
+- id: lattepanda-mu-ultra-226v
+  maker: lattepanda
+  model: "LattePanda Mu Ultra, Core Ultra 5 226V, 16 GB (DFR1294)"
+  kind: single-board-computer
+  does: "The module with a graphics chip that runs networks and a small language model through OpenVINO"
+  specs: {ram_gb: 16, cores: 8, clock_mhz: 4500, voltage_v: "12-20", size_mm: "69.6 x 60"}
+  interfaces: [usb, ethernet, hdmi, pcie, i2c, uart, gpio]
+  price: {usd: 599, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3147.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_ultra_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "No storage on it: add an SSD. The specification allows 9 V, but there it overheats under full load. $683 with the Mini carrier board and a cooler. The maker adds processor, graphics chip and NPU up to 97 TOPS; the graphics chip alone has 53"
+
+- id: lattepanda-mu-ultra-256v
+  maker: lattepanda
+  model: "LattePanda Mu Ultra, Core Ultra 7 256V, 16 GB (DFR1295)"
+  kind: single-board-computer
+  does: "The faster Mu Ultra, with the same memory"
+  specs: {ram_gb: 16, cores: 8, clock_mhz: 4800, voltage_v: "12-20", size_mm: "69.6 x 60"}
+  interfaces: [usb, ethernet, hdmi, pcie, i2c, uart, gpio]
+  price: {usd: 699, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3148.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_ultra_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "No storage on it: add an SSD. The specification allows 9 V, but there it overheats under full load. $783 with the Mini carrier board and a cooler. 115 TOPS in all by the maker's count, 64 in the graphics chip"
+
+- id: lattepanda-sigma-16gb
+  maker: lattepanda
+  model: "LattePanda Sigma, Core i5-1340P, 16 GB (DFR1080)"
+  kind: single-board-computer
+  does: "A fast laptop's processor on a bare board, for MoveIt, depth cameras and logging, with an Arduino chip for sensors"
+  specs: {ram_gb: 16, cores: 12, clock_mhz: 4600, voltage_v: "12-20", size_mm: "146 x 102"}
+  interfaces: [usb, ethernet, hdmi, pcie, sata, rs232, rs485, gpio]
+  price: {usd: 709, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2671.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/sigma_edition/Specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Cooler and a 90 W supply are in the box, SSD and Wi-Fi are not; with both $798. By USB-C only with 20 V"
+
+- id: lattepanda-sigma-32gb
+  maker: lattepanda
+  model: "LattePanda Sigma, Core i5-1340P, 32 GB (DFR1090)"
+  kind: single-board-computer
+  does: "The same with 32 GB"
+  specs: {ram_gb: 32, cores: 12, clock_mhz: 4600, voltage_v: "12-20", size_mm: "146 x 102"}
+  interfaces: [usb, ethernet, hdmi, pcie, sata, rs232, rs485, gpio]
+  price: {usd: 819, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2720.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/sigma_edition/Specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Cooler and a 90 W supply are in the box, SSD and Wi-Fi are not; with both $928"
+
+- id: lattepanda-sigma-2
+  maker: lattepanda
+  model: "LattePanda Sigma 2, Core Ultra X7 358H, 64 GB, 1 TB SSD (DFR1316)"
+  kind: single-board-computer
+  does: "For large language and vision models on the robot without NVIDIA; dear and new"
+  specs: {ram_gb: 64, cores: 16, clock_mhz: 4800, voltage_v: "12-20", size_mm: "146 x 102"}
+  interfaces: [usb, ethernet, hdmi, pcie, rs232, rs485, i2c, uart, gpio]
+  price: {usd: 2799, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3164.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/sigma2_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "New in autumn 2026. The maker recommends 15 to 20 V, and the shop names only those. With cooler and a 180 W supply, and Ubuntu 26.04 on the SSD. 180 TOPS is the sum of three chips, 122 of them in the graphics chip"
+
+- id: lattepanda-3-delta
+  maker: lattepanda
+  model: "LattePanda 3 Delta, 8 GB, 64 GB flash (DFR0981)"
+  kind: single-board-computer
+  does: "The older board with Wi-Fi, cooler and an Arduino chip on it; the IOTA is faster and smaller"
+  specs: {ram_gb: 8, cores: 4, clock_mhz: 2900, voltage_v: "11-15", size_mm: "125 x 78 x 16"}
+  interfaces: [usb, ethernet, wifi, bluetooth, hdmi, pcie, sata, rs232, i2c, spi, uart, gpio]
+  price: {usd: 369, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2594.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/3rd_delta_edition/specification/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Intel Celeron N5105. Cooler, antennas and a 45 W supply are in the box"
+
+- id: dfrobot-dfr0706-en
+  maker: dfrobot
+  model: "UNIHIKER M10 (DFR0706-EN)"
+  kind: single-board-computer
+  does: "A small Linux computer with a touch screen, for Python lessons in a browser and small AI projects"
+  specs: {screen_in: 2.8, resolution_px: "240 x 320", ram_gb: 0.5, cores: 4, clock_mhz: 1200, gpio: 19, logic_v: 3.3, voltage_v: 5, size_mm: "83 x 51.6 x 13"}
+  interfaces: [usb, usb-c, wifi, bluetooth, gravity, i2c, spi, uart, analog, pwm, gpio]
+  price: {usd: 89.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2691.html", at: maker}
+  docs: "https://www.unihiker.com/wiki/HardwareReference/hardware_reference_specification/"
+  checked: 2026-12-29
+  page: dfrobot-unihiker
+  note: "Chip RK3308, 512 MB of memory, 16 GB of flash. No camera and no speaker. Runs only from USB-C, with no plug for a battery. The pins hang on a second small chip"
+
+- id: lattepanda-mu-mini-carrier
+  maker: lattepanda
+  model: "Mini Carrier Board for Mu and Mu Ultra (DFR1293)"
+  kind: carrier-board
+  does: "The smaller carrier, for both modules, with OCuLink and a slot for a full-size SSD"
+  specs: {voltage_v: "12-20", size_mm: "110 x 94"}
+  interfaces: [usb, usb-c, ethernet, hdmi, pcie, i2c, uart, gpio]
+  price: {usd: 69, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3155.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_ultra_edition/mini_carrier/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Without module and cooler. By USB-C with 20 V. With a Mu of the first kind, load another BIOS first, or USB-C and sound do not work"
+
+- id: lattepanda-mu-lite-carrier
+  maker: lattepanda
+  model: "Lite Carrier Board for Mu (DFR1142)"
+  kind: carrier-board
+  does: "The cheap carrier, with its KiCad files to start your own from"
+  specs: {voltage_v: "12-20", size_mm: "146 x 102"}
+  interfaces: [usb, ethernet, hdmi, pcie, i2c, uart, gravity]
+  price: {usd: 39, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2822.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_edition/lite_carrier/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Without module and cooler. By USB-C with 15 V. For the supply its page says 12 to 20 V and 12 to 19 V. Its PCIe slot works only from 12 V at the round plug. With a Mu Ultra two of its plugs and the upper fast USB socket carry the wrong voltage: leave them empty"
+
+- id: lattepanda-mu-full-carrier
+  maker: lattepanda
+  model: "Full-Function Evaluation Carrier Board for Mu (DFR1141)"
+  kind: carrier-board
+  does: "A test bench for a product: every pin of the module is on a plug"
+  specs: {voltage_v: "12-20"}
+  interfaces: [usb, usb-c, ethernet, hdmi, pcie, sata, csi, rs232, i2s, i2c, uart, gpio]
+  price: {usd: 89, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2821.html", at: maker}
+  docs: "https://docs.lattepanda.com/content/mu_edition/full_eval/"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "Without module and cooler. A Mu Ultra in it is destroyed, says the maker. As large as a Mini-ITX board. The documents say 12 to 19 V"

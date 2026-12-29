@@ -5,7 +5,7 @@ summary: "Small desktop PCs with an Intel or AMD chip as a robot's computer: whe
 tags: [ros2, nav2, moveit]
 keywords: [mini-pc, nuc, intel-nuc, asus-nuc, beelink, mini-s12-pro, eq14, n95, n97, n100, n150, core-ultra, x86, 19v, on-board-computer, industrial-pc]
 kind: mini-pc
-alternatives: [raspberry-pi, nvidia-jetson-orin]
+alternatives: [lattepanda, raspberry-pi, nvidia-jetson-orin]
 evidence: researched
 last_verified: 2026-12-24
 ---
@@ -33,6 +33,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|
 | Motor control, a lidar, Nav2 | a small chip: Intel N97, N100 or N150 | [TidyBot++](../../robots/tidybot.md): its makers say an N100 is enough for low-level control and draws only 20 W under load [1]. [Berkeley Humanoid Lite](../../robots/berkeley-humanoid-lite.md) walks with an N95 |
 | The same with a depth camera, MoveIt and logging | a Core or Core Ultra such as the NUC 15 Pro | [AgiBot X1](../../robots/agibot-x1.md) and [Fourier GR-1](../../robots/fourier-gr-1.md) carry a 13th-generation Core i7 |
+| Motor control, a lidar, Nav2 on a 12 V battery | no box: a [LattePanda IOTA](lattepanda.md) with an N150 | it takes 10 to 15 V directly |
 | Networks on board | no mini PC: a [Jetson](nvidia-jetson-orin.md), or a laptop with an NVIDIA chip | [Mobile ALOHA](../../robots/mobile-aloha.md) |
 | Only servo arms and cameras | a [Raspberry Pi 5](raspberry-pi.md) | [LeKiwi](../../robots/lekiwi.md) |
 
@@ -64,6 +65,7 @@ looks cheaper than it is: memory, SSD and system come on top.
 
 ## Alternatives
 
+- [LattePanda](lattepanda.md): the same kind of chips on a bare board that runs from 12 V, with a microcontroller on it.
 - [Raspberry Pi 5](raspberry-pi.md): runs from 5 V, draws less, and has pins.
 - [NVIDIA Jetson](nvidia-jetson-orin.md): when a network must run on board.
 - **[Seeed's small boxes](seeed-recomputer-without-nvidia.md)** with a Rockchip chip or a Raspberry Pi: some run straight from a 24 V battery and have CAN.

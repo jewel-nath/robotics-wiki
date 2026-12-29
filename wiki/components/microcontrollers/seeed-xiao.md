@@ -193,6 +193,7 @@ Seeed sells no motor or stepper driver in this shape, apart from the Robot Board
 ## Alternatives
 
 - [ESP32-S3 on a larger board](espressif-esp32-s3.md): 36 pins on two rows of pins, no solder.
+- [FireBeetle 2 and Beetle](dfrobot-boards.md) of DFRobot: the same chips with a plug for the lithium cell, twice the pins or a coin's size.
 - [Raspberry Pi Pico and Pico 2](raspberry-pi-rp2040.md): the same chips as the RP2040 and RP2350 with 26 pins, and micro-ROS supports the Pico.
 - [Teensy 4.1](pjrc-teensy-4-1.md): three CAN buses and four encoders at 600 MHz.
 - [NUCLEO-F446RE](st-nucleo-f446re.md): STM32 with a debugger on the board.

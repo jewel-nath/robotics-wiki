@@ -512,3 +512,57 @@
   checked: 2026-12-29
   page: dc-motor-driver
   note: "Address 0x14, can be changed. No plugs for encoders. We found no time limit in its library: if I2C falls silent, a motor may keep its last order"
+
+# ---- DFRobot, boards for a Raspberry Pi, UNIHIKER and micro:bit ----
+
+- id: dfrobot-dfr1216
+  maker: dfrobot
+  model: "Multi Function Expansion Board for UNIHIKER K10 and micro:bit (DFR1216)"
+  kind: dc-driver
+  does: "Makes a robot out of a lesson board: battery, four motors, six servos and sensor plugs"
+  specs: {logic_v: 3.3, voltage_v: 3.7, channels: 4, mass_g: 200, size_mm: "88 x 65"}
+  interfaces: [gravity, i2c, pwm, usb-c, screw-terminal]
+  price: {usd: 14.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2974.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1216"
+  checked: 2026-12-29
+  page: dfrobot-unihiker
+  note: "Holds and charges one 18650 cell, which is not in the box. The maker names no current for the motors. The servos get the cell's own 3.0 to 4.2 V, less than most are made for. For the M10 take the DFR1216-1, $16.50, with its cable"
+
+- id: dfrobot-dfr1136
+  maker: dfrobot
+  model: "2x3A Motor Driver Carrier Board for UNIHIKER M10 (DFR1136)"
+  kind: dc-driver
+  does: "Two stronger motors and one supply for an M10"
+  specs: {logic_v: 3.3, voltage_v: "6-12", channels: 2, rated_current_a: 3, mass_g: 70, size_mm: "98 x 58.5"}
+  interfaces: [gravity, i2c, pwm, usb-c, barrel-plug, screw-terminal]
+  price: {usd: 13.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2852.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1136"
+  checked: 2026-12-29
+  page: dfrobot-unihiker
+  note: "The current is the one in its name. Motors run only from the round plug or the terminal, not from USB. Three lithium cells are too much when full, 12.6 V"
+
+- id: dfrobot-dfr0548
+  maker: dfrobot
+  model: "micro:Driver for micro:bit and UNIHIKER (DFR0548)"
+  kind: dc-driver
+  does: "Four small motors and eight servos over two pins, from three dry cells or a power bank"
+  specs: {logic_v: 3.3, voltage_v: "3.5-5.5", channels: 4, rated_current_a: 1.5, size_mm: "63 x 58"}
+  interfaces: [gravity, i2c, pwm, barrel-plug, screw-terminal]
+  price: {usd: 11.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1738.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0548"
+  checked: 2026-12-29
+  page: dfrobot-unihiker
+  note: "Two stepper motors in place of the four. Two lithium cells in a row give 8.4 V when full, far too much"
+
+- id: dfrobot-dfr0592
+  maker: dfrobot
+  model: "DC Motor Driver HAT for Raspberry Pi, with encoder plugs (DFR0592)"
+  kind: dc-driver
+  does: "Two small motors with encoders on a Raspberry Pi: a chip on it counts the encoders"
+  specs: {voltage_v: "7-12", channels: 2, rated_current_a: 1.2, peak_current_a: 2, size_mm: "65 x 30"}
+  interfaces: [i2c, pwm, quadrature-encoder, screw-terminal]
+  price: {usd: 14.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1911.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0592"
+  checked: 2026-12-29
+  page: dc-motor-driver
+  note: "Address 0x10, the same as DFRobot's IO boards for the Pi: before you use both, give this one another with the maker's library. The shop says 1.2 A all day, the maker's wiki 2 A. Three lithium cells are too much when full, 12.6 V"

@@ -5,7 +5,7 @@ summary: The small Linux computer inside most open robots, four 2.4 GHz cores wi
 tags: [ros2, raspberry-pi]
 keywords: [raspberry-pi-5, raspberry-pi-4, compute-module-4, compute-module-5, cm4, cm5, ai-hat, hailo, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, nav2, lerobot, usb-power]
 kind: [single-board-computer, ai-accelerator]
-alternatives: [nvidia-jetson-orin, mini-pc]
+alternatives: [nvidia-jetson-orin, mini-pc, lattepanda]
 evidence: researched
 last_verified: 2026-12-24
 ---
@@ -81,7 +81,8 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 ## Alternatives
 
 - [NVIDIA Jetson](nvidia-jetson-orin.md): when a network must run on board.
-- **A [mini PC](mini-pc.md)** with an Intel or AMD chip: three to five times as fast, and it eats 19 V and 15 to 60 W.
+- **A [mini PC](mini-pc.md)** with an Intel or AMD chip: with a small N100 about 1.6 times as fast on all cores (computed from one tester's Geekbench 6 [12]), with a Core chip more. Most want 19 V, and at work they draw 15 to 60 W.
+- **A [LattePanda](lattepanda.md):** the same small Intel chips on a bare board that takes 12 V from the battery.
 - **No computer on board:** an [ESP32-S3](../microcontrollers/espressif-esp32-s3.md) with micro-ROS, and a PC that thinks.
 - Compared in [Choose a robot computer](../../guides/choose-a-robot-computer.md).
 
@@ -98,3 +99,4 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 9. [TechRadar: the 16 GB Pi 5 costs three times its launch price](https://www.techradar.com/pro/raspberry-pi-5-price-hike-means-the-16gb-model-now-costs-three-times-what-it-did-at-launch-and-of-course-the-global-ram-shortage-is-to-blame), accessed 2026-12-23
 10. [Raspberry Pi 4 Model B product brief](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf), accessed 2026-12-24
 11. [Raspberry Pi AI HAT+ product brief](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf), accessed 2026-12-24
+12. [J. Geerling's measurements: Raspberry Pi 5](https://github.com/geerlingguy/sbc-reviews/issues/21) and [an Intel N100](https://github.com/geerlingguy/sbc-reviews/issues/42), accessed 2026-12-29

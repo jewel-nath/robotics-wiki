@@ -44,7 +44,7 @@ folders at commit `71add18` [9]; the three larger Waveshare boards were added an
   "preliminary" [11][14]. Skip the C series (no speech front end; Waveshare sells the 1.54" cube with a C5 too) and the
   P4 (too big a system for a palm pet).
 - **Not as the brain:** DFRobot's ESP32-S3 AI Camera Module (DFR1154, USD 18.90, 42 × 42 mm) has a
-  2 MP IR camera, a mic and an amplifier, but no screen and no battery charger [8]. Use it as a
+  2 MP IR camera, a mic and an amplifier, but no screen and no battery charger [8]. It was sold out on 2026-12-29. Use it as a
   camera add-on, for example for an Otto-like robot.
 - **Avoid in new designs:**
   - MPU6050: end of life [18]
@@ -92,12 +92,13 @@ folders at commit `71add18` [9]; the three larger Waveshare boards were added an
 | Espressif ESP-SparkBot | No official retail | 1.54" face, BMI270, camera, 2000 mAh base, open hardware ([Espressif](https://developer.espressif.com/blog/2025/04/esp32-s3-sparkbot/)) | Hard to buy | Copying an open robot design |
 | Espressif ESP-Mosaico (ESP32-S31) | USD 59 devkit [16] | 2.16" 480×480 AMOLED, BMI270, vibration, modular | New; one mic listed [16] | Trying the S31 early |
 | DFRobot DFR1154 AI Camera | USD 18.90 [8] | 2 MP 160° IR camera, PDM mic, MAX98357, light sensor; xiaozhi supported [8][9] | No screen, no charger, no IMU | A camera add-on |
-| DFRobot UNIHIKER K10 | USD 28.90 ([DFRobot](https://www.dfrobot.com/product-2904.html)) | 2.8" screen, 2 mics + ES7210, camera, 15 IO on its edge connector ([CNX](https://www.cnx-software.com/2025/03/14/unihiker-k10-low-cost-tinyml-education-platform-supports-image-detection-and-voice-recognition/)) | 83 mm long, no charger | Classroom builds |
+| DFRobot [UNIHIKER K10](../components/microcontrollers/dfrobot-unihiker.md) | USD 28.90 ([DFRobot](https://www.dfrobot.com/product-2904.html)) | 2.8" screen, 2 mics + ES7210, camera, 15 IO on its edge connector ([CNX](https://www.cnx-software.com/2025/03/14/unihiker-k10-low-cost-tinyml-education-platform-supports-image-detection-and-voice-recognition/)) | 83 mm long, no charger | Classroom builds |
 | Seeed [XIAO ESP32-S3 Sense](../components/microcontrollers/seeed-xiao.md) + [Round Display](../components/displays-audio/screen.md) | USD 18.90 + 16.20, the Sense sold out on 2026-12-29 ([Seeed](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html)) | Tiny core, 1.28" round touch, camera | PDM mic only, no amp, no xiaozhi folder [9] | A custom stack |
 
 Ruled out for this pet:
 - Waveshare LCD-1.28: 2 MB PSRAM, no audio ([wiki](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.28)).
 - LCD-1.69 and LCD-2: no mic.
+- DFRobot's [round 1.85" display](../components/microcontrollers/dfrobot-boards.md) in a metal case, USD 32.90: one mic, a socket for headphones and no speaker; its maker names no battery ([DFRobot](https://www.dfrobot.com/product-2964.html), 2026-12-29).
 - LilyGo T-Circle-S3: 0.75" screen, no battery ([CNX](https://www.cnx-software.com/2025/08/26/lilygo-t-circle-s3-an-esp32-s3-devkit-with-0-75-inch-circular-touch-display-microphone-and-speaker/)).
 - Kode Dot: USD 129, 73 mm long ([CNX](https://www.cnx-software.com/2025/11/11/kode-dot-an-easy-to-use-pocket-sized-battery-powered-esp32-s3-devkit/)).
 - BOX-3 and SenseCAP Watcher: big. The [Watcher](../components/microcontrollers/seeed-watcher-reterminal.md) has a camera with a chip of its own and is a ready head for a larger robot; Seeed sells an edition with xiaozhi.

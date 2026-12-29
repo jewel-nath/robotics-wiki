@@ -801,3 +801,330 @@
   checked: 2026-12-29
   page: seeed-watcher-reterminal
   note: "2 to 5 s for a new picture, so never a face. Up to 3 months on 2,000 mAh with a new picture every 6 hours. No touch. Without its stand 17 mm thick"
+
+# ---- DFRobot ----
+
+- id: dfrobot-dfr0654
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-E, 4 MB (DFR0654)"
+  kind: board
+  does: "The classic ESP32 with a plug for a lithium cell and one for a screen, for Bluetooth Classic and older firmware"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, flash_kb: 4096, gpio: 18, mass_g: 23, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth]
+  price: {usd: 8.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2195.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0654"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "With pin rows soldered on it is the DFR0654-F, a dollar dearer. It takes 500 µA all the time until you cut a bridge on it. Its page then says 2 mA asleep, that of its sister with 16 MB 13 µA"
+
+- id: dfrobot-dfr1139
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-E, 16 MB (DFR1139)"
+  kind: board
+  does: "The same with four times the flash and some PSRAM, for a screen with menus"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, flash_kb: 16384, psram_mb: 2, gpio: 17, sleep_ua: 13, mass_g: 23.4, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth]
+  price: {usd: 12.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2837.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1139"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "13 µA asleep only after you cut a bridge on it; the colour light then works only on USB"
+
+- id: dfrobot-dfr1140
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-UE, 16 MB (DFR1140)"
+  kind: board
+  does: "The same with a plug for an antenna, for a robot with a metal body"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, flash_kb: 16384, psram_mb: 2, gpio: 17, sleep_ua: 13, mass_g: 23.4, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth]
+  price: {usd: 12.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2841.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1140"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "No antenna on the board. 13 µA asleep only after you cut a bridge on it"
+
+- id: dfrobot-dfr0975
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-S3, 16 MB, with camera (DFR0975)"
+  kind: board
+  does: "The usual chip for a small robot, with 8 MB PSRAM and a camera on a flat cable"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 16384, psram_mb: 8, gpio: 26, charge_ma: 1000, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, dvp]
+  price: {usd: 19.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2676.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0975"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Charges with 1 A: only for a cell of 1,000 mAh or more. Camera GC2145, 2 megapixels, 80° wide. Since version 1.2, which is sold now, the camera has supplies of its own; before it a program had to switch on a power chip first"
+
+- id: dfrobot-dfr0975-u
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-S3-U, 16 MB, with camera (DFR0975-U)"
+  kind: board
+  does: "The same with a plug for an antenna"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 16384, psram_mb: 8, gpio: 26, charge_ma: 1000, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, dvp]
+  price: {usd: 20.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2677.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0975"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Out of stock on 2026-12-29. Camera and antenna are in the box"
+
+- id: dfrobot-dfr1145
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-S3, 4 MB (DFR1145)"
+  kind: board
+  does: "The S3 for a robot without camera: two cores, 26 pins, a charger"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 4096, gpio: 26, mass_g: 23.4, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2836.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1145"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "No PSRAM and no plug for a camera. 5 V on its pin VCC runs it but does not charge the cell"
+
+- id: dfrobot-dfr1075
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-C6 (DFR1075)"
+  kind: board
+  does: "A sensor node on a cell and a small solar panel"
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 512, flash_kb: 4096, gpio: 19, charge_ma: 500, sleep_ua: 36, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, thread, zigbee]
+  price: {usd: 6.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2771.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1075"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Only 14 left on 2026-12-29. 36 µA is that of version 1.2, the first had 16. Its pin VCC takes a 5 V solar panel. Reads the voltage of its cell"
+
+- id: dfrobot-dfr1222
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-C5, 4 MB (DFR1222)"
+  kind: board
+  does: "Wi-Fi at 5 GHz where 2.4 GHz is full, such as a hall with many robots"
+  specs: {cores: 1, clock_mhz: 240, sram_kb: 384, flash_kb: 4096, gpio: 18, charge_ma: 500, sleep_ua: 21, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, thread, zigbee]
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2976.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1222"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "With a board of sensor plugs $9.90. Takes a solar panel of 4.5 to 6 V. A second 3.3 V pin is off until the program switches it on. micro-ROS does not name this chip"
+
+- id: dfrobot-dfr1287
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-C5-U, 4 MB (DFR1287)"
+  kind: board
+  does: "The same with a plug for an antenna"
+  specs: {cores: 1, clock_mhz: 240, sram_kb: 384, flash_kb: 4096, gpio: 18, charge_ma: 500, sleep_ua: 21, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, thread, zigbee]
+  price: {usd: 8.4, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3144.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1287"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "The antenna in the box is for 2.4 GHz only, so for 5 GHz buy another"
+
+- id: dfrobot-dfr1289
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-C5, 16 MB (DFR1289)"
+  kind: board
+  does: "The C5 with 8 MB PSRAM"
+  specs: {cores: 1, clock_mhz: 240, sram_kb: 384, flash_kb: 16384, psram_mb: 8, gpio: 17, charge_ma: 500, sleep_ua: 23, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, thread, zigbee]
+  price: {usd: 11.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3184.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1289"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "New in December 2026. With a board of sensor plugs $13.90"
+
+- id: dfrobot-dfr1288
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-C5-U, 16 MB (DFR1288)"
+  kind: board
+  does: "The same with a plug for an antenna"
+  specs: {cores: 1, clock_mhz: 240, sram_kb: 384, flash_kb: 16384, psram_mb: 8, gpio: 17, charge_ma: 500, sleep_ua: 23, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, thread, zigbee]
+  price: {usd: 11.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3183.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1288"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "New in December 2026. The antenna in the box is for 2.4 GHz only, so for 5 GHz buy another"
+
+- id: dfrobot-dfr1172
+  maker: dfrobot
+  model: "FireBeetle 2 ESP32-P4 (DFR1172)"
+  kind: board
+  does: "Takes a Raspberry Pi camera and a Raspberry Pi touch screen on one tiny board"
+  specs: {cores: 2, clock_mhz: 360, sram_kb: 768, flash_kb: 16384, psram_mb: 32, gpio: 24, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, i2s, usb-c, wifi, bluetooth, csi, dsi, sdio]
+  price: {usd: 18.5, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2915.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1172"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "No plug and no charger for a battery, and still 31.5 mA in its deepest sleep. The camera works from ESP-IDF and MicroPython, not from Arduino. Chip version 1.0. A second chip, an ESP32-C6, makes the Wi-Fi"
+
+- id: dfrobot-dfr0652
+  maker: dfrobot
+  model: "FireBeetle 2 M0, SAMD21 (DFR0652)"
+  kind: board
+  does: "The chip of an Arduino Zero without radio, with a charger"
+  specs: {cores: 1, clock_mhz: 48, sram_kb: 32, flash_kb: 256, gpio: 25, logic_v: 3.3, voltage_v: 5, size_mm: "60 x 25.4"}
+  interfaces: [uart, i2c, spi, usb-c]
+  price: {usd: 8.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2095.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0652"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "16 MB of flash beside the chip. Charging and sleep: the shop says 300 mA and 30 µA, the maker's wiki 500 mA and 10 µA. An ESP32-C6 costs less and does more"
+
+- id: dfrobot-dfr0868
+  maker: dfrobot
+  model: "Beetle ESP32-C3 (DFR0868)"
+  kind: board
+  does: "A coin-sized board with Wi-Fi and a charger, for a light or a remote control"
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 400, flash_kb: 4096, gpio: 13, charge_ma: 400, size_mm: "25 x 20.5", logic_v: 3.3, voltage_v: 5}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth]
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2566.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0868"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "A second small board with the holes spread out and a plug for a screen is in the bag. The C6 is cheaper and newer"
+
+- id: dfrobot-dfr1117
+  maker: dfrobot
+  model: "Beetle ESP32-C6 (DFR1117)"
+  kind: board
+  does: "The smallest DFRobot board with Wi-Fi: 13 pins, a charger, and it reads its own cell"
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 512, flash_kb: 4096, gpio: 13, charge_ma: 500, sleep_ua: 37, size_mm: "25 x 20.5", logic_v: 3.3, voltage_v: 5}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, thread, zigbee]
+  price: {usd: 5.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2778.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1117"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "37 µA is that of version 1.1, the first had 14. Charges with 0.5 A: only for a cell of 500 mAh or more"
+
+- id: dfrobot-dfr0959
+  maker: dfrobot
+  model: "Beetle RP2040 (DFR0959)"
+  kind: board
+  does: "Eight large pads for clips and sewing, without a radio"
+  specs: {cores: 2, clock_mhz: 133, sram_kb: 264, flash_kb: 2048, gpio: 8, size_mm: "27 x 20 x 4.9", logic_v: 3.3, voltage_v: 5}
+  interfaces: [uart, i2c, spi, usb-c]
+  price: {usd: 6.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2615.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0959"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Only 8 pins and no charger"
+
+- id: dfrobot-dfr1188
+  maker: dfrobot
+  model: "Beetle RP2350 (DFR1188)"
+  kind: board
+  does: "A tiny Pico 2 with a charger, for a few servos or two motors with encoders"
+  specs: {cores: 2, clock_mhz: 150, sram_kb: 520, flash_kb: 2048, gpio: 11, charge_ma: 500, size_mm: "25 x 20.5", logic_v: 3.3, voltage_v: 5}
+  interfaces: [uart, i2c, spi, usb-c]
+  price: {usd: 4.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2913.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1188"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "No radio. Reads the voltage of its cell. Half-holes on the edge, to solder it onto a board of your own"
+
+- id: dfrobot-dfr1154
+  maker: dfrobot
+  model: "ESP32-S3 AI Camera Module (DFR1154)"
+  kind: board
+  does: "An eye and an ear that sends to a PC: camera, microphone and amplifier, straight from a battery of 1 to 3 cells"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: "3.7-15", size_mm: "42 x 42"}
+  interfaces: [uart, gravity, usb-c, wifi, bluetooth]
+  price: {usd: 18.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2899.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1154"
+  checked: 2026-12-29
+  page: esp32-camera
+  note: "Out of stock on 2026-12-29. Camera GC2145, 160° wide, sees the light of its own infrared LEDs. A small speaker is in the box. Two free pins. No charger. The plus of its sensor plug is an input on version 1.0 and an output on 1.1: feed it by USB-C or VIN only"
+
+- id: dfrobot-dfr0992-en
+  maker: dfrobot
+  model: "UNIHIKER K10 (DFR0992-EN)"
+  kind: board-with-screen
+  does: "A lesson board with screen, camera, two microphones, speaker and sensors, which sees faces and hears commands without a network"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, screen_in: 2.8, resolution_px: "240 x 320", flash_kb: 16384, psram_mb: 8, gpio: 17, logic_v: 3.3, voltage_v: "3-6", size_mm: "83 x 51.6 x 11"}
+  interfaces: [usb-c, wifi, bluetooth, gravity, i2c, gpio, jst-ph]
+  price: {usd: 28.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2904.html", at: maker}
+  docs: "https://www.unihiker.com/wiki/K10/HardwareReference/hardwarereference_specs/"
+  checked: 2026-12-29
+  page: dfrobot-unihiker
+  note: "An ESP32-S3, no Linux. 3 to 6 V at the plug for a battery, 5 V by USB-C. The maker names no charger. Pins only on the edge plug, which wants an extra board, and on two plugs"
+
+- id: dfrobot-dfr1221
+  maker: dfrobot
+  model: "ESP32-S3 round touch display, 1.85 in, in a metal case (DFR1221)"
+  kind: board-with-screen
+  does: "A finished round face or dial of 58 mm that takes its power without a wire"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, screen_in: 1.85, resolution_px: "360 x 360", flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: 5, mass_g: 50, size_mm: "Ø58 x 11"}
+  interfaces: [usb-c, wifi, bluetooth]
+  price: {usd: 32.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2964.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1221"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Qi receiver, one microphone, a socket for headphones and no speaker. The maker names no battery. 520 KB of memory in the shop, 512 in the chip's data sheet"
+
+- id: dfrobot-dfr0994
+  maker: dfrobot
+  model: "Romeo ESP32-S3 (DFR0994)"
+  kind: robot-controller
+  does: "Brain, camera and drivers for four motors on one board, for a small car that you drive by its picture"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 16384, psram_mb: 8, gpio: 27, logic_v: 3.3, voltage_v: "5-24", channels: 4, rated_current_a: 2.5, size_mm: "90 x 75"}
+  interfaces: [usb, usb-c, wifi, bluetooth, uart, i2c, spi, dvp, pwm]
+  price: {usd: 46.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2743.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0994"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Motors 5 to 24 V, the board itself 7 to 24 V, joined by a jumper. No plugs for encoders and no IMU. The screen's plug uses the pins of motors 1 and 2. The size is read from its inches, 2.95 x 3.54"
+
+- id: dfrobot-dfr1063
+  maker: dfrobot
+  model: "Romeo Mini ESP32-C3 (DFR1063)"
+  kind: robot-controller
+  does: "The smallest brain with drivers for two motors and plugs for up to four servos"
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 400, gpio: 9, logic_v: 3.3, voltage_v: "5-12", channels: 2, rated_current_a: 1.7, size_mm: "47 x 38.5"}
+  interfaces: [usb-c, wifi, bluetooth, uart, i2c, analog, pwm, gravity]
+  price: {usd: 19.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2792.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1063"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Only 12 left on 2026-12-29. Three lithium cells are too much when full, 12.6 V. The serial plug shares two pins with the servos. What stands on the servo terminal stands on every digital plug too. The chip counts no wheel encoders in hardware"
+
+- id: dfrobot-dfr0225
+  maker: dfrobot
+  model: "Romeo V2, ATmega32U4 (DFR0225)"
+  kind: robot-controller
+  does: "An Arduino Leonardo with a driver for two motors, for old lessons and shields"
+  specs: {logic_v: 5, voltage_v: "6-23", channels: 2, rated_current_a: 2, size_mm: "89 x 84 x 14"}
+  interfaces: [usb, uart, i2c, analog, pwm, gravity]
+  price: {usd: 26.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-844.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0225"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "No radio, a socket for an XBee. Its 5 V give 2 A by the shop and 0.2 A by the maker's wiki, so feed servos from their own terminal. More than 5 V there also reaches the digital plugs for sensors"
+
+- id: dfrobot-dfr0886
+  maker: dfrobot
+  model: "Edge101 (DFR0886)"
+  kind: board
+  does: "An ESP32 in a metal box for a DIN rail, with insulated CAN and RS485 and a wired network"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, flash_kb: 16384, gpio: 11, logic_v: 3.3, voltage_v: "9-26", mass_g: 335, size_mm: "128 x 76 x 31"}
+  interfaces: [can, rs485, ethernet, usb-c, wifi, bluetooth, i2c, gravity]
+  price: {usd: 57, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2934.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0886"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Only 2 left on 2026-12-29. Takes a 24 V pack of 6 lithium cells, not one of 8 LiFePO4 cells, 29.2 V. The transceivers for both buses are on it, with 120 Ω for each. Classic CAN up to 1 Mbit/s, no CAN FD. The mass is that with the box"
+
+- id: dfrobot-dfr1283
+  maker: dfrobot
+  model: "Edge101 with 4G (DFR1283)"
+  kind: board
+  does: "The same with a phone modem in it"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 520, flash_kb: 16384, gpio: 11, logic_v: 3.3, voltage_v: "9-26", mass_g: 335, size_mm: "128 x 76 x 31"}
+  interfaces: [can, rs485, ethernet, usb-c, wifi, bluetooth, i2c, gravity]
+  price: {usd: 67, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3152.html", at: maker}
+  docs: "https://www.dfrobot.com/product-3152.html"
+  checked: 2026-12-29
+  page: dfrobot-boards
+  note: "Out of stock on 2026-12-29. LTE Cat 1, up to 10 Mbit/s down and 5 up. No GPS"

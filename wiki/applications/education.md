@@ -6,7 +6,7 @@ tags: [esp32, bangladesh, beginner-friendly]
 keywords: [education, stem, learning-kit, school, university, micro-bit, esp32-s3, unihiker, cyberpi, lego-spike, xrp, otto, open-hardware, physical-ai, teacher-training, robot-olympiad, wro, showcase]
 scope: Boards, kits and small robots for learning electronics, code and robotics at school, university or home, with Bangladesh's numbers first; toys for small children, plain programming courses and large research robots are out; desk pets have their own page.
 segments: [school-boards, boards-with-a-screen, game-handhelds, robot-kits, open-robots, physical-ai-kits, competitions]
-counts: {products: 22, projects: 14, ideas: 11}
+counts: {products: 23, projects: 14, ideas: 11}
 related: [so-101, lekiwi, openbot, rosmo, sesame, stack-chan, makerspet, petoi-nybble-bittle, turtlebot3, reachy-mini, espressif-esp32-s3, make-or-buy-a-controller-board, choose-a-licence-for-an-open-robot, choose-a-low-cost-arm, import-electronics-into-bangladesh]
 evidence: researched
 last_verified: 2026-12-24
@@ -53,7 +53,8 @@ are linked; the others link to their maker.
 | Name | Maker (country) | Problem | Robotics | AI | IoT | Price | Status |
 |---|---|---|---|---|---|---|---|
 | micro:bit V2 | Micro:bit Educational Foundation (UK) | first code at school | through add-on boards | teach it a movement in the browser, run it on the board ([CreateAI](https://microbit.org/news/2024-11-20/microbit-CreateAI-launch)) | Bluetooth | $24.95 with cable and battery box ([SparkFun](https://www.sparkfun.com/products/17288)) | Active; 10 million made by December 2024 [9] |
-| UNIHIKER K10 | DFRobot (CN) | AI lessons from age 8 | plug-in ports | faces, pictures, QR codes and spoken commands on the board | Wi-Fi | $28.90 ([DFRobot](https://www.dfrobot.com/product-2904.html)) | Active |
+| [UNIHIKER K10](../components/microcontrollers/dfrobot-unihiker.md) | DFRobot (CN) | AI lessons from age 8 | plug-in ports; four motors and six servos on an extra board | faces, pictures, QR codes and spoken commands on the board | Wi-Fi | $28.90 ([DFRobot](https://www.dfrobot.com/product-2904.html)) | Active |
+| [UNIHIKER M10](../components/microcontrollers/dfrobot-unihiker.md) | DFRobot (CN) | Python in the browser, on a small Linux computer with a touch screen | two motors on an extra board | small models in Python, with a USB camera | Wi-Fi, a server for data on the board | $89.90 ([DFRobot](https://www.dfrobot.com/product-2691.html)) | Active |
 | CyberPi Go Kit | Makeblock (CN) | code with blocks, then Python | joystick, motion sensor | runs on the computer in "Live" mode | Wi-Fi | $49.99 ([STEMfinity](https://stemfinity.com/products/makeblock-cyberpi-go-kit)) | Active |
 | Quarky Intellio | STEMpedia (IN) | AI with LEGO-compatible parts | servo ports | camera; faces and gestures in PictoBlox | Wi-Fi | from $49 ([CNX](https://www.cnx-software.com/2025/12/08/quarky-intellio-lego-compatible-ai-augmented-reality-iot-learning-platform/)) | Crowdfunded in December 2025 |
 | Plug and Make Kit | Arduino (IT) | no breadboard, no solder | knob, distance and movement nodes | — | Wi-Fi, cloud | $87.36 at its start in 2024 ([CNX](https://www.cnx-software.com/2024/07/12/beginner-friendly-arduino-plug-and-make-kit-features-arduino-uno-r4-wifi-and-modulino-i2c-modules/)) | Active |

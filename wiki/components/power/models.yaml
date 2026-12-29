@@ -842,3 +842,57 @@
   checked: 2026-12-28
   page: power-connector
   note: "With 24 AWG wire"
+
+# ---- DFRobot, batteries under a small computer ----
+
+- id: dfrobot-fit0992
+  maker: dfrobot
+  model: "UPS HAT for Raspberry Pi 5, four 18650 cells (FIT0992)"
+  kind: converter
+  does: "Sits under a Raspberry Pi 5: charges four cells, feeds it 5 A and switches itself off after it"
+  specs: {voltage_v: "6-18", output_v: 5, rated_current_a: 5, charge_ma: "2300-3200", size_mm: "97.4 x 85"}
+  interfaces: [barrel-plug, usb, i2c]
+  price: {usd: 53, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2840.html", at: maker}
+  docs: "https://wiki.dfrobot.com/fit0992"
+  checked: 2026-12-29
+  page: voltage-converter
+  note: "The cells are not in the box. No cells with a protection board in them. It charges up to 3 A to 4.23 V a cell: fill all four places, for one cell that is too much. Never plug a supply into the Pi's own USB-C as well. Larger than the Pi"
+
+- id: dfrobot-dfr1247
+  maker: dfrobot
+  model: "UPS board for LattePanda IOTA, Mini and Lite carrier (DFR1247)"
+  kind: converter
+  does: "Three 18650 cells that carry the computer over while somebody changes the robot's battery"
+  specs: {voltage_v: "12-24", charge_ma: 1000, size_mm: "88 x 70"}
+  interfaces: [usb-c, barrel-plug]
+  price: {usd: 39.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2983.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2983.html"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "The cells are not in the box. The maker supports only Windows 10 and 11. Linux sees it, but nobody shows that it reads the charge there. Charge it with 36 W or more, by USB-C or the round plug, never both. The input ends at 24 V: no full 24 V pack"
+
+- id: dfrobot-dfr1095
+  maker: dfrobot
+  model: "UPS board for LattePanda Sigma (DFR1095)"
+  kind: converter
+  does: "The same for the Sigma, with four cells and open firmware"
+  specs: {voltage_v: "19-24", charge_ma: 2000}
+  interfaces: [usb-c, barrel-plug]
+  price: {usd: 49.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2888.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1095"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "The cells are not in the box, and feed the computer directly. 90 W at least. By USB-C with 20 V, says the shop; the maker's wiki says 15 V"
+
+- id: dfrobot-dfr0682
+  maker: dfrobot
+  model: "UPS HAT for LattePanda 3 Delta (DFR0682)"
+  kind: converter
+  does: "The same for the 3 Delta, with three cells"
+  specs: {voltage_v: "4.5-24", charge_ma: 1000}
+  interfaces: [usb-c, barrel-plug]
+  price: {usd: 39.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2735.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0682"
+  checked: 2026-12-29
+  page: lattepanda
+  note: "The cells are not in the box. 30 W at least. In its questions the maker says 12 to 24 V in place of 4.5. An owner's switched off at 27.4 V. Fits the Alpha and the 2 Delta too"

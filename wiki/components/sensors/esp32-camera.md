@@ -3,7 +3,7 @@ type: part
 name: Cameras on an ESP32
 summary: "What a small camera on an ESP32-S3 gives: pictures a second, delay to the PC, which sensors compress by themselves, what the chip can recognise alone, and the traps that cost a day - its clock against the motors' PWM, broken pictures, heat and a crowded Wi-Fi."
 tags: [esp32, computer-vision, edge-ai, iot, low-cost]
-keywords: [camera, esp32-cam, esp32-s3, xiao, xiao-esp32s3-sense, ov2640, ov3660, ov5640, gc0308, hm0360, jpeg, dvp, video-streaming, fpv, latency, psram, face-detection, yolo11n, espdet-pico, apriltag, esp-dl]
+keywords: [camera, esp32-cam, esp32-s3, dfrobot, dfr1154, gc2145, night-vision, infrared, xiao, xiao-esp32s3-sense, ov2640, ov3660, ov5640, gc0308, hm0360, jpeg, dvp, video-streaming, fpv, latency, psram, face-detection, yolo11n, espdet-pico, apriltag, esp-dl]
 kind: camera
 alternatives: [usb-camera, raspberry-pi-camera, smart-camera]
 evidence: researched
@@ -18,12 +18,20 @@ An ESP32-S3 takes a small camera on a flat cable and sends its pictures over Wi-
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Pixels | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|
-| OV5640 camera for the XIAO ESP32-S3 Sense, with heat sinks | 2592 × 1944 | dvp | [$11.99](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html), 2026-12-28 | [2026-12-28](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html) | Two heat sinks are in the pack: the sensor gets hot |
+**Camera**
+
+| Model | Maker | Pixels | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|
+| OV5640 camera for the XIAO ESP32-S3 Sense, with heat sinks | Seeed Studio | 2592 × 1944 | dvp | [$11.99](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html), 2026-12-28 | [2026-12-28](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html) | Two heat sinks are in the pack: the sensor gets hot |
+
+**Microcontroller board**
+
+| Model | Maker | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | PSRAM (MB) | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ESP32-S3 AI Camera Module (DFR1154) | DFRobot | 2 | 240 | 512 | 16,384 | 8 | 3.3 | 3.7-15 | 42 × 42 | UART, Gravity, USB C, Wi-Fi, bluetooth | [$18.90](https://www.dfrobot.com/product-2899.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1154) | Out of stock on 2026-12-29. Camera GC2145, 160° wide, sees the light of its own infrared LEDs. A small speaker is in the box. Two free pins. No charger. The plus of its sensor plug is an input on version 1.0 and an output on 1.1: feed it by USB-C or VIN only |
 <!-- models:end -->
 
-The usual board with such a camera is the **XIAO ESP32-S3 Sense**. Its figures and price, and what else to know, are on the page of the [XIAO boards](../microcontrollers/seeed-xiao.md).
+The usual board with such a camera is the **XIAO ESP32-S3 Sense**. Its figures and price, and what else to know, are on the page of the [XIAO boards](../microcontrollers/seeed-xiao.md). [DFRobot's boards](../microcontrollers/dfrobot-boards.md#the-camera-boards) carry another sensor, the GC2145, which makes no JPEG.
 
 Lines without a source number are the wiki's own advice.
 

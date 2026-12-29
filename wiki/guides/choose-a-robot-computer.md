@@ -3,10 +3,10 @@ type: guide
 name: Choose a robot computer
 summary: What should think on the robot and what on a PC beside it - a microcontroller alone, a Raspberry Pi 5, a Jetson, a mini PC - decided by the software that must run on board, memory, power and the prices of late 2026.
 tags: [nav2, ros2, edge-ai, jetson, esp32, raspberry-pi]
-keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, on-board, off-board, policy-inference, memory, power]
+keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, lattepanda, on-board, off-board, policy-inference, memory, power]
 question: Which computer should my robot carry?
-options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, seeed-recomputer-without-nvidia, jetson-carrier-board, mini-pc, espressif-esp32-s3]
-recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A box with a Rockchip or Hailo chip when only a ready-made detector must run on board. A Jetson for every other network: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
+options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, seeed-recomputer-without-nvidia, jetson-carrier-board, mini-pc, lattepanda, espressif-esp32-s3]
+recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A LattePanda IOTA for the same with more speed, straight from a 12 V battery. A box with a Rockchip or Hailo chip when only a ready-made detector must run on board. A Jetson for every other network: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
 evidence: researched
 last_verified: 2026-12-29
 ---
@@ -23,7 +23,8 @@ care.
 | Motors, sensors, a link to a PC | [ESP32-S3](../components/microcontrollers/espressif-esp32-s3.md) with [micro-ROS](../software/firmware/micro-ros.md), no computer | $20 | under 1 W |
 | Servo arms and cameras for LeRobot; the policy runs on a PC | [Raspberry Pi 5](../components/computers/raspberry-pi.md), 4 GB | $110 | 4 W alone, up to 25 W with its USB devices [3] |
 | ROS 2 with a 2D lidar, SLAM and Nav2 | Raspberry Pi 5, 8 GB | $175 | the same |
-| The same with a depth camera, MoveIt and logging | a [mini PC](../components/computers/mini-pc.md) with an Intel or AMD chip | from $429 [4], without memory and SSD | 15 to 60 W |
+| The same with more speed, straight from a 12 V battery | [LattePanda IOTA](../components/computers/lattepanda.md), 8 or 16 GB, an Intel N150 with a microcontroller on the board | $339, $459 [21], without cooler and Wi-Fi | 5 to 20 W [22] |
+| The same with a depth camera, MoveIt and logging | a [mini PC](../components/computers/mini-pc.md) with an Intel or AMD chip; without room for its box and its 19 V a LattePanda Sigma | from $429 [4], without memory and SSD; $709 [21] with 16 GB, without SSD | 15 to 60 W; the Sigma 80 to 90 W for a moment |
 | The same as with the lidar, and a ready-made detector | a [box without NVIDIA](../components/computers/seeed-recomputer-without-nvidia.md): reComputer RK3576 with 8 GB; ROS 2 Jazzy runs there only in a container | $179 in a sale, else $199 [20] | not published |
 | One network on board that wants CUDA: a ZED camera, ACT, one of your own | [Jetson Orin Nano Super](../components/computers/nvidia-jetson-orin.md) | $399 [1] | 7 to 25 W |
 | Several at once: visual SLAM, Nav2, a depth network, a small policy | Jetson Orin NX 16 GB, in a [ready box](../components/computers/seeed-recomputer.md): a reComputer Super J4012 for 4 cells, a Robotics J4012 for 7 to 12 cells and motors on CAN | $1,449, $1,599 [2] | 10 to 40 W |
@@ -69,7 +70,7 @@ slow may live on a PC:** training, large policies, map building, the user interf
 - **Memory first.** On a Jetson the processor and the graphics chip share it. A stereo camera's network, a map and a policy together do not fit
   into 8 GB; MABEL's makers tell owners of an Orin Nano to leave its depth camera out ([MABEL](../robots/mabel.md)).
 - **How the network was compiled counts as much as the board:** SmolVLA takes 0.12 s or 0.77 s on the same Orin Nano. [The table](#how-fast-a-learned-policy-runs) has the measured figures.
-- **The battery.** Each board takes its own range of volts, and few take a 24 V pack both full and empty: [the table](../components/computers/seeed-recomputer.md#which-battery).
+- **The battery.** Each board takes its own range of volts, and few take a 24 V pack both full and empty: [the table](../components/computers/seeed-recomputer.md#which-battery), and [that of the LattePandas](../components/computers/lattepanda.md#which-battery).
 - **Power.** A robot that runs three hours on 300 Wh loses more than half an hour to a computer that draws 25 W more (computed).
 - **Plugs.** Count what must go in at once: two wrist cameras, a depth camera, a lidar, two arm adapters. Then look how many USB
   controllers the board has, not how many sockets.
@@ -145,3 +146,5 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 18. [NVIDIA Isaac GR00T: deployment guide, benchmark results](https://github.com/NVIDIA/Isaac-GR00T/blob/main/scripts/deployment/README.md), accessed 2026-12-29
 19. [NVIDIA: Cosmos 3 Edge policy, speed on each Jetson](https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID), accessed 2026-12-29
 20. [Seeed: reComputer RK3576-30](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html), accessed 2026-12-29
+21. [DFRobot: LattePanda IOTA, 8 GB](https://www.dfrobot.com/product-2989.html), [16 GB](https://www.dfrobot.com/product-2991.html) and [LattePanda Sigma, 16 GB](https://www.dfrobot.com/product-2671.html), accessed 2026-12-29
+22. [Boiling Steam: LattePanda IOTA on Linux](https://boilingsteam.com/lattepanda-iota-sbc-review/), accessed 2026-12-29

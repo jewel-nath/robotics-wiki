@@ -30,11 +30,12 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **LoRa**
 
-| Model | Maker | Bit rate (Mbit/s) | Band (MHz) | Logic (V) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| RFM95W breakout, 868 or 915 MHz (3072) | Adafruit | — | 868-915 | 3-5 | 3-5 | 3.1 | 29 × 25 × 4 | SPI | [$19.95](https://www.adafruit.com/product/3072), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/3072) | You need two. The program sets the frequency, so set the one that your country allows. The antenna is a piece of wire that you solder on |
-| SX1262 868M LoRa HAT | Waveshare | 0.0024-0.0625 | 850.125-930.125 | 3.3-5 | 5 | — | — | UART | [$23.99](https://www.waveshare.com/sx1262-868m-lora-hat.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/sx1262-868m-lora-hat.htm) | You need two. The lowest price of its versions, which differ by antenna and band, 433 and 470 MHz too. No LoRaWAN. Up to 5 km in the open, says the maker |
-| Wio-E5 mini | Seeed Studio | — | 868-915 | — | 3.7-5 | — | 50 × 23 | USB C, UART | [$21.90](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html), 2026-12-25 | [2026-12-25](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html) | Has an STM32 of its own that you can program. Up to 10 km in the open, says the maker |
+| Model | Maker | Screen (in) | Pixels | Bit rate (Mbit/s) | Band (MHz) | Logic (V) | Supply (V) | Charges with (mA) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RFM95W breakout, 868 or 915 MHz (3072) | Adafruit | — | — | — | 868-915 | 3-5 | 3-5 | — | 3.1 | 29 × 25 × 4 | SPI | [$19.95](https://www.adafruit.com/product/3072), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/3072) | You need two. The program sets the frequency, so set the one that your country allows. The antenna is a piece of wire that you solder on |
+| SX1262 868M LoRa HAT | Waveshare | — | — | 0.0024-0.0625 | 850.125-930.125 | 3.3-5 | 5 | — | — | — | UART | [$23.99](https://www.waveshare.com/sx1262-868m-lora-hat.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/sx1262-868m-lora-hat.htm) | You need two. The lowest price of its versions, which differ by antenna and band, 433 and 470 MHz too. No LoRaWAN. Up to 5 km in the open, says the maker |
+| Wio-E5 mini | Seeed Studio | — | — | — | 868-915 | — | 3.7-5 | — | — | 50 × 23 | USB C, UART | [$21.90](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html), 2026-12-25 | [2026-12-25](https://www.seeedstudio.com/LoRa-E5-mini-STM32WLE5JC-p-4869.html) | Has an STM32 of its own that you can program. Up to 10 km in the open, says the maker |
+| LoRaWAN ESP32-S3 board with screen (DFR1195) | DFRobot | 0.96 | 160 × 80 | — | 850-930 | 3.3 | 5 | 300 | — | 73 × 45 | USB C, Wi-Fi, bluetooth, Gravity, I2C, UART | [$18.50](https://www.dfrobot.com/product-2933.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1195) | You need two. Chips SX1262 and ESP32-S3 with 4 MB of flash. Runs LoRaWAN and Meshtastic too. Set the band that your country allows |
 
 **Mobile network**
 
@@ -52,7 +53,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 |---|---|---|
 | A mini PC or a carrier board with a free M.2 slot for Wi-Fi | AX210 | Intel names Linux as supported [1] |
 | A computer inside a metal case, or poor reception | AWUS036AXML | two antennas outside, on USB |
-| A field robot reports battery and position to your own second radio | RFM95W, or the SX1262 HAT on a Raspberry Pi | no network and no monthly fee |
+| A field robot reports battery and position to your own second radio | RFM95W, or the SX1262 HAT on a Raspberry Pi | no network and no monthly fee. DFRobot's LoRaWAN ESP32-S3 board is the other end: radio, brain, screen and charger in one |
 | The same, where a LoRaWAN network exists | Wio-E5 mini | speaks LoRaWAN by text commands [2]; the SX1262 HAT does not [3] |
 | State, position and small pictures over 4G | SIM7670G HAT | cheap, up to 5 Mbit/s from the robot [4] |
 | Video over 4G | SIM7600G-H HAT (B) | up to 50 Mbit/s from the robot, and 3G and 2G to fall back on [5] |

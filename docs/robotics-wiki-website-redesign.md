@@ -328,7 +328,7 @@ tools/site/
 | `style.css` and `site.js` | 40 KB each |
 | Largest picture seen, on a phone in Lighthouse | 2.5 s |
 | Things that jump while loading (CLS) | 0.05 |
-| `pictures/` as a whole, since the plugin brings it along | 30 MB |
+| `pictures/` as a whole, since the plugin brings it along | 100 MB, raised from 30 on 2026-12-29 for the parts of the research list and models in 3D |
 
 ## 8. From the mockup to the site
 

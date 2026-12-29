@@ -35,7 +35,7 @@ firmware under the MIT licence with position hold, a simulator, measuring tools 
 |---|---|---|
 | Version described | 1.0 (K138), read from its schematic. It is no longer made; the shop sells 1.1 (K138-V11) with a better antenna and boot button | [2][4][12] |
 | Mass | 27.7 g for 1.0 and 27.6 g for 1.1 (maker). **37 g with its battery,** measured on a kitchen scale by Ito | [1][2][5] |
-| Size | 81.5 x 81.5 x 31 mm for 1.0, 73.6 x 73.6 x 32 mm for 1.1 (maker) | [1][2] |
+| Size | 81.5 x 81.5 x 31 mm for 1.0 (maker). Version 1.1 is no smaller: the maker states 73.6 x 73.6 x 32 mm, but its drawing shows 73.6 as the length from the front plate to the end of the battery. With motors 65 mm apart from corner to corner and rings of 36.2 mm it is about 82 mm over the rings (computed) | [1][2][14] |
 | Flight time | about 4 min (maker) | [1] |
 | Battery | one high-voltage cell, 300 mAh; the table of the shop says 320 for 1.1 | [1][2] |
 | Thrust | 18.2 g from one motor at 4.17 V and 90 % power, measured on a bench; so four give about twice the weight on a full cell (computed) | [6] |
@@ -107,3 +107,4 @@ Four other programs fly it: M5Stack's own Arduino firmware [8], [tinyflight](../
 11. [M5Stack shop: Atom JoyStick with AtomS3](https://shop.m5stack.com/products/atom-joystick-with-m5atoms3), accessed 2026-12-28
 12. [M5Stack shop: Stamp Fly 1.0, marked as end of life](https://shop.m5stack.com/products/m5stamp-fly-with-m5stamps3), accessed 2026-12-28
 13. [M5Fly-kanazawa: first StampFly firmware, with its warning on the battery](https://github.com/M5Fly-kanazawa/StampFly), accessed 2026-12-28
+14. [M5Stack: size drawing of Stamp Fly v1.1](https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1247/K138-V11_StampFly_v1.1_model_size.pdf), accessed 2026-12-29

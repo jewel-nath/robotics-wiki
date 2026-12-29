@@ -266,7 +266,7 @@ def plain_words(slug: str | None) -> str:
     return " ".join(w.upper() if w in ABBREVIATIONS else {"wifi": "Wi-Fi", "poe": "PoE", "2d": "2D", "3d": "3D", "a": "A", "c": "C"}.get(w, w) for w in str(slug or "").split("-"))
 
 
-ABBREVIATIONS = {"can", "pwm", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "rs422", "rs232", "gmsl", "sdio", "pcb", "cad", "swd", "jtag", "xt30", "xt60", "ec5", "jst", "ph", "ato", "m8", "i2s", "hdmi", "vga", "crsf", "sbus", "ibus", "ppm"}
+ABBREVIATIONS = {"can", "pwm", "ttl", "usb", "uart", "i2c", "spi", "csi", "dsi", "pcie", "gpio", "gmsl2", "rs485", "rs422", "rs232", "gmsl", "sdio", "pcb", "cad", "swd", "jtag", "xt30", "xt60", "ec5", "jst", "ph", "ato", "m8", "i2s", "hdmi", "vga", "crsf", "sbus", "ibus", "ppm", "nfc"}
 
 
 def job_name(path: Path) -> str:

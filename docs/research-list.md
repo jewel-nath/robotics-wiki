@@ -105,6 +105,8 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | [Arm's own runtime for YOLO26n](https://docs.ultralytics.com/guides/raspberry-pi/) on a Raspberry Pi 5: 37 ms in place of 67 | H4 | fast enough, it makes a thinking camera unnecessary | part of step S3 |
 | MaixSense A010 and A075V, small depth cameras by Sipeed | H4 | depth for about the price of a distance sensor | part of step H13 |
 | [ESP32-P4C5-CAM](https://www.hiwonder.com/products/esp32-p4c5-cam) by Hiwonder, and Arduino's Nicla Vision | H4 | small boards with a camera | part of steps H8 and H10 |
+| [XIAO Debug Mate](https://www.seeedstudio.com/Seeed-Studio-XIAO-Debug-Mate-p-6588.html): debugger, serial port and current measurement in one | H5 | finds out why a small board does not start, and what it draws asleep | a candidate for the debuggers in the lab tools; looked at in step H14 |
+| [XIAO STM32C5](https://www.seeedstudio.com/XIAO-STM32C5-p-7011.html): two CAN FD, one with its transceiver on the board | H5 | a tiny node on a bus of joint motors | has its row. Named again in step H12 |
 
 ## 7. To start a step
 

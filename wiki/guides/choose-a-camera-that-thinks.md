@@ -33,7 +33,7 @@ Such a camera runs a network in its own chip and sends a line such as "cup, here
 | The job | Take | Price | Why, and what to know |
 |---|---|---|---|
 | Sort by colour, know a face and follow a line too, with an Arduino or ESP32 | **HUSKYLENS,** the first one | $34.90 | press a button and it has learned. No computer, no account. Its chip is old and takes no network of yours |
-| The same, but find **your own thing** | **Grove Vision AI V2 kit** and a XIAO | $23.89, with a XIAO ESP32-C3 $28.30 | trained in the browser in minutes. One small network, no screen. 30 pictures a second at 0.35 W, but that was with only 96 x 96 pixels [4] |
+| The same, but find **your own thing** | **Grove Vision AI V2 kit** and a [XIAO](../components/microcontrollers/seeed-xiao.md) | $23.89, with a XIAO ESP32-C3 $28.30 | trained in the browser in minutes. One small network, no screen. 30 pictures a second at 0.35 W, but that was with only 96 x 96 pixels [4] |
 | A class | **HUSKYLENS 2** | $89.90 | over 20 skills on a touch screen, so everybody sees what it sees. No radio in the box, so no picture leaves it. Update it first |
 | A detector of your own on a small robot with a Raspberry Pi or a PC | **reCamera 2002w** | $89.90 | YOLO11n at 640 x 640 in 50 ms from picture to result, at 1.5 W, by Seeed's test [5]. A demo for ROS 2 exists |
 | The same with a microcontroller only | MaixCAM-Pro | $66.99 | the same chip with a serial port on pins, a screen, and Python |

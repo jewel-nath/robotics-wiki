@@ -46,7 +46,7 @@ charge for the same things. "Computed" means worked out here from those publishe
 
 | Option | Cost | Strengths | Limits | Best when |
 |---|---|---|---|---|
-| Development board and modules on wires | $5.49 (ESP32-S3-Zero) [1], $7.49 (XIAO ESP32S3) [2], $19.95 (DevKitC-1) [3], plus modules | today, and every part can be changed | wires work loose; bulky | proving that the circuit works |
+| Development board and modules on wires | $5.49 (ESP32-S3-Zero) [1], $6.74 ([XIAO ESP32-S3](../components/microcontrollers/seeed-xiao.md)) [2], $19.95 (DevKitC-1) [3], plus modules | today, and every part can be changed | wires work loose; bulky | proving that the circuit works |
 | Ready robot board | $27.99, for example Waveshare's General Driver: two motors with encoders, 9-axis IMU, serial servo bus, lidar plug, 7 to 13 V [4] | tested, with example code | its connectors and currents are fixed; some still carry the classic ESP32 | a small two-wheeled robot or a servo arm |
 | Ready gadget board | $17.97 to $18.99 with screen, touch, microphones, speaker, IMU, battery and case [6] | nothing to design | hardly a free pin | faces, voice, remote controls |
 | Carrier board, soldered by you | five bare boards: $2.00 with two layers, $8.00 with four, up to 100 × 100 mm [5]; sockets and modules on top | no assembly fee, no antenna to design, easy to repair | large and tall; an evening of soldering for each | one to ten robots |
@@ -141,7 +141,7 @@ approval to you. The finished product may still need tests of its own: ask befor
 ## Sources
 
 1. [Waveshare: ESP32-S3-Zero](https://www.waveshare.com/esp32-s3-zero.htm), accessed 2026-12-24
-2. [Seeed Studio: XIAO ESP32S3](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html), accessed 2026-12-24
+2. [Seeed Studio: XIAO ESP32S3](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html), accessed 2026-12-29
 3. [Adafruit: ESP32-S3-DevKitC-1](https://www.adafruit.com/product/5364), accessed 2026-12-24
 4. [Waveshare: General Driver board for Robots](https://www.waveshare.com/general-driver-for-robots.htm), accessed 2026-12-24
 5. [JLCPCB: quote page, for bare green boards of 1.6 mm](https://cart.jlcpcb.com/quote), accessed 2026-12-24

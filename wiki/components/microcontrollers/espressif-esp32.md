@@ -96,6 +96,7 @@ Waveshare's board for small rovers, in the table above, carries this chip. Its c
 ## Alternatives
 
 - [ESP32-S3](espressif-esp32-s3.md): USB in the chip, more memory, camera and screens.
+- [Seeed XIAO](seeed-xiao.md): the C3, C5, C6 and S3 on boards of 21 x 17.8 mm, with a charger.
 - [RP2040](raspberry-pi-rp2040.md): no radio on the Pico, but better at many servos and odd protocols.
 - [Teensy 4.1](pjrc-teensy-4-1.md): for fast loops, with three CAN buses.
 - Compared in [Choose an MCU and firmware stack](../../guides/choose-an-mcu-and-firmware-stack.md).

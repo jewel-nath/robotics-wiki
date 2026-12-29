@@ -13,7 +13,7 @@ year: 2026
 license: {hardware: CERN-OHL-S-2.0, software: GPL-3.0-or-later, docs: CC-BY-SA-4.0}
 links: {repo: "https://github.com/lileetung/SparrowFlight", docs: "https://github.com/lileetung/SparrowFlight/blob/main/firmware/README.md", cad: "https://github.com/lileetung/SparrowFlight/tree/main/hardware", paper: , site: , shop: }
 specs: {arms: , dof: 4, payload_kg: , reach_mm: , mass_kg: , size_mm: "100 x 100", speed_mps: , runtime_h: 0.06}
-stack: {actuators: [small-drone-motor, "4 x 720 brushed motors with 55 mm propellers"], mcu: [espressif-esp32-s3, "Seeed XIAO ESP32-S3 Plus"], compute: "none; an iPhone steers it over Wi-Fi", sensors: [imu, "MPU-6050 board (GY-521)", distance-sensor, "VL53L0X board (GY-530), looking down"], ros2: }
+stack: {actuators: [small-drone-motor, "4 x 720 brushed motors with 55 mm propellers"], mcu: [seeed-studio-xiao-esp32s3-plus], compute: "none; an iPhone steers it over Wi-Fi", sensors: [imu, "MPU-6050 board (GY-521)", distance-sensor, "VL53L0X board (GY-530), looking down"], ros2: }
 models: []
 cost: {type: , usd: , as_of: , source: }
 build: {difficulty: 3, hours: , print_hours: }
@@ -25,7 +25,7 @@ last_verified: 2026-12-28
 
 # SparrowFlight
 
-A small quadcopter, called Sparrow, from parts that electronics shops sell: a XIAO ESP32-S3, an IMU board, a distance sensor board and 720 motors [1]. Its flight controller is a board of 40 x 40 mm with two layers, whose files go
+A small quadcopter, called Sparrow, from parts that electronics shops sell: a [XIAO ESP32-S3](../components/microcontrollers/seeed-xiao.md), an IMU board, a distance sensor board and 720 motors [1]. Its flight controller is a board of 40 x 40 mm with two layers, whose files go
 straight to a board factory [1]. It is young and by one author, but the author flies it, measures in the air, and writes down what went wrong [2].
 
 ## Specs

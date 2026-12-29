@@ -67,7 +67,7 @@ For drones of 25 to 100 g without a separate flight controller. *All of it was r
 
 No page of their own here, for the reason given:
 
-- **Open32Drone** [11]: XIAO ESP32-S3 Sense, 8520 motors, a flow and distance module, 81 g by its makers, very good guides and a ROS 2 driver. No film or log of a flight was found, and the licence of its core is open.
+- **Open32Drone** [11]: [XIAO ESP32-S3 Sense](../components/microcontrollers/seeed-xiao.md), 8520 motors, a flow and distance module, 81 g by its makers, very good guides and a ROS 2 driver. No film or log of a flight was found, and the licence of its core is open.
 - **XIAO S3 Drone** [12]: an ESP-Drone with a protected input and landing by itself on a lost link or a low battery, all in one short file. Board under CERN-OHL-S-2.0, code GPL-3.0. New in November 2026, and no film or log was found.
 - **ESP-FLY** [13]: 25 g, closed printed body, sold by Seeed. The firmware is GPL-3.0; board and body have no licence and are not in the repository.
 

@@ -64,7 +64,7 @@ A propeller turns one way only, so a brushed motor needs one N-channel MOSFET be
 | Capacitors at each motor | 100 nF and 10 µF | keeps the pulses off the supply [9] |
 
 - **Choose the MOSFET by its resistance at 2.5 V,** because the pin gives 3.3 V and less when the cell sags: IRLML6344 at most 37 mΩ, AO3400A 48 mΩ, Si2302DDS 75 mΩ [10][11][12].
-- **Look for pull-ups on what you plug in.** The camera board of a XIAO Sense pulls one pin up with 4.7 kΩ. Against 10 kΩ to ground that leaves 2.2 V at the gate (computed), and the motor runs. SparrowFlight took 1 kΩ there [9].
+- **Look for pull-ups on what you plug in.** The camera board of a [XIAO Sense](../microcontrollers/seeed-xiao.md) pulls one pin up with 4.7 kΩ. Against 10 kΩ to ground that leaves 2.2 V at the gate (computed), and the motor runs. SparrowFlight took 1 kΩ there [9].
 - **Keep motors off the pins that a chip reads at its start:** GPIO 12 and 15 on the ESP32, 0, 3, 45 and 46 on the S3. On the C3 a pull-down on 8 or 9 even stops the chip from starting [18].
 - **These motors want fast switching.** One 716 has 0.59 Ω and 0.79 µH [13], so its current dies away in microseconds. Computed for its hover point at 4.28 V: 3.5 W from the battery at 15 kHz, 2.9 W at 150 kHz, 2.7 W at 328 kHz, the rate of the Crazyflie. **Nobody was found who
   measured this on a brushed drone.**

@@ -84,6 +84,7 @@ ESP32-S3 modules; of the common ESP32 modules only the ESP32-C3-WROOM-02 may go 
 ## Alternatives
 
 - [Classic ESP32](espressif-esp32.md): Bluetooth Classic, Ethernet, eight pulse counters.
+- [Seeed XIAO ESP32-S3](seeed-xiao.md): the same chip on 21 x 17.8 mm, with 11 or 20 pins and a charger.
 - [Raspberry Pi RP2040](raspberry-pi-rp2040.md): cheaper, no radio; PIO for many servos.
 - [Teensy 4.1](pjrc-teensy-4-1.md): far faster; three CAN, Ethernet, four quadrature decoders.
 - [STM32 Nucleo-F446RE](st-nucleo-f446re.md): the STM32Cube and Zephyr route, with CAN; no radio.

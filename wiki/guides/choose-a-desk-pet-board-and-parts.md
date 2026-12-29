@@ -93,7 +93,7 @@ folders at commit `71add18` [9]; the three larger Waveshare boards were added an
 | Espressif ESP-Mosaico (ESP32-S31) | USD 59 devkit [16] | 2.16" 480×480 AMOLED, BMI270, vibration, modular | New; one mic listed [16] | Trying the S31 early |
 | DFRobot DFR1154 AI Camera | USD 18.90 [8] | 2 MP 160° IR camera, PDM mic, MAX98357, light sensor; xiaozhi supported [8][9] | No screen, no charger, no IMU | A camera add-on |
 | DFRobot UNIHIKER K10 | USD 28.90 ([DFRobot](https://www.dfrobot.com/product-2904.html)) | 2.8" screen, 2 mics + ES7210, camera, 15 IO on its edge connector ([CNX](https://www.cnx-software.com/2025/03/14/unihiker-k10-low-cost-tinyml-education-platform-supports-image-detection-and-voice-recognition/)) | 83 mm long, no charger | Classroom builds |
-| Seeed XIAO ESP32S3 Sense + Round Display | USD 18.90 + 18.00 ([Seeed](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/)) | Tiny core, 1.28" round touch, camera | PDM mic only, no amp, no xiaozhi folder [9] | A custom stack |
+| Seeed [XIAO ESP32-S3 Sense](../components/microcontrollers/seeed-xiao.md) + [Round Display](../components/displays-audio/screen.md) | USD 18.90 + 16.20, the Sense sold out on 2026-12-29 ([Seeed](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html)) | Tiny core, 1.28" round touch, camera | PDM mic only, no amp, no xiaozhi folder [9] | A custom stack |
 
 Ruled out for this pet:
 - Waveshare LCD-1.28: 2 MB PSRAM, no audio ([wiki](https://www.waveshare.com/wiki/ESP32-S3-Touch-LCD-1.28)).

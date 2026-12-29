@@ -408,6 +408,19 @@
   page: servo-adapter
   note: Its supply must match the servos
 
+- id: seeed-studio-xiao-bus-servo-adapter
+  maker: seeed-studio
+  model: "XIAO Bus Servo Adapter (114993612)"
+  kind: servo-adapter
+  does: "The same board with a XIAO ESP32-C3 and a printed case, for Feetech servos that a program of your own moves over Wi-Fi or Bluetooth"
+  specs: {voltage_v: "5-12", mass_g: 15, size_mm: "42 x 25"}
+  interfaces: [usb, uart, ttl-bus, wifi, bluetooth]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-Bus-Servo-Adapter-for-XIAO-p-6397.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_bus_servo_adapter/"
+  checked: 2026-12-29
+  page: servo-adapter
+  note: "Its supply must match the servos. You program the C3 yourself; for LeRobot over USB take the plain board. Cheaper than the board and the XIAO bought one by one"
+
 - id: waveshare-servo-driver-with-esp32
   maker: waveshare
   model: Servo Driver with ESP32

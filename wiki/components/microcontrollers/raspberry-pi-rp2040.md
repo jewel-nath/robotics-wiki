@@ -83,6 +83,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 ## Alternatives
 
 - [ESP32-S3](espressif-esp32-s3.md): Wi-Fi and Bluetooth, a CAN controller, PSRAM and an FPU.
+- [Seeed XIAO RP2040 and RP2350](seeed-xiao.md): the same chips on 21 x 17.8 mm, with 11 to 26 pins.
 - [Teensy 4.1](pjrc-teensy-4-1.md): 600 MHz with an FPU, three CAN, Ethernet, quadrature decoders.
 - [STM32 Nucleo-F446RE](st-nucleo-f446re.md): the STM32Cube and Zephyr route, with CAN.
 - [Arduino Mega 2560](arduino-mega-2560.md): 5 V AVR for shield-based builds and old code.

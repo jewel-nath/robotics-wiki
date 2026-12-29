@@ -23,6 +23,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Maker | Screen (in) | Pixels | Logic (V) | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1.28inch LCD Module | Waveshare | 1.28 | 240 × 240 | — | — | 3.3-5 | 15 | 40.4 × 37.5 | SPI | [$14.99](https://www.waveshare.com/1.28inch-lcd-module.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/wiki/1.28inch_LCD_Module) | Chip GC9A01, IPS, no touch |
+| Round Display for XIAO (104030087) | Seeed Studio | 1.28 | 240 × 240 | 3.3 | — | 5 | — | 43 × 43 | SPI, I2C | [$16.20](https://www.seeedstudio.com/Seeed-Studio-Round-Display-for-XIAO-p-5638.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/get_start_round_display/) | With a clock, a card slot and a plug and charger for one lithium cell. The SAMD21, RP2040 and RA4M1 may have too little memory for it, says the maker. Charges with about 485 mA: take a cell of 500 mAh or more |
 | 1.3" 128x64 OLED (938) | Adafruit | 1.3 | 128 × 64 | 3-5 | — | 3-5 | 6 | 35.6 × 33 × 6.2 | I2C, SPI | [$19.95](https://www.adafruit.com/product/938), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/938) | Chip SSD1306, address 0x3C or 0x3D. About 40 mA. Dims after 1,000 hours of light, so turn it off when nobody looks |
 | 1.54" 240x240 TFT (3787) | Adafruit | 1.54 | 240 × 240 | 3.3-5 | — | 3.3-5 | 9.8 | 43.7 × 41.8 × 5.5 | SPI | [$17.50](https://www.adafruit.com/product/3787), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/3787) | Chip ST7789, IPS, no touch, with a slot for a microSD card. Put a cover over it, or its backlight can peel off |
 | 2.13inch e-Paper HAT | Waveshare | 2.13 | 250 × 122 | 3.3-5 | — | 3.3-5 | — | 65 × 30.2 | SPI | [$14.99](https://www.waveshare.com/2.13inch-e-paper-hat.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/2.13inch-e-paper-hat.htm) | Black and white. 2 s for a whole new picture, 0.3 s for a part of it, so no face that moves. Has no light of its own |
@@ -49,6 +50,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | Job | Take | Why |
 |---|---|---|
 | Two round eyes, or a small round face, on an ESP32 | two 1.28inch LCD Modules | 240 x 240 colour pixels on SPI |
+| The same with touch, clock and battery plug | Round Display for [XIAO](../microcontrollers/seeed-xiao.md) | the board plugs into its back, so there is nothing to wire |
 | The first face, for an Arduino too | the 1.3" OLED | two signal wires, and 1 KB of memory is enough [1]. [Sesame](../../robots/sesame.md) has an OLED face |
 | A small square face in colour | the 1.54" TFT | safe on 3.3 V and on 5 V [2] |
 | Face, touch, microphones and battery on one board | a [board with a screen](../microcontrollers/waveshare-esp32-s3-touch-lcd-1-54.md) | less to wire: [Choose a desk pet board](../../guides/choose-a-desk-pet-board-and-parts.md) |

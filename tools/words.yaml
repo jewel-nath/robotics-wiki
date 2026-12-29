@@ -216,6 +216,8 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   energy_wh: {name: Energy, unit: Wh, about: "in a full battery, as its maker says; for a box the most that may lie in it"}
   cells: {name: Cells in a row, unit: "", about: "how many cells in series a BMS watches or a charger charges"}
   voltage_v: {name: Supply, unit: V, about: "the voltage it runs on; for a driver that of the motor supply, for a converter its input"}
+  charge_ma: {name: Charges with, unit: mA, about: "the current that a board's own charger puts into its lithium cell; a cell should have at least so many mAh"}
+  sleep_ua: {name: Asleep, unit: µA, about: "what a whole board draws from its cell in its deepest sleep from which it can wake by itself or by a pin"}
   output_v: {name: Output, unit: V, about: "what a converter gives"}
   max_voltage_v: {name: Voltage limit, unit: V, about: "the highest direct voltage that a fuse, contact or connector is made for, or that a current sensor or a measuring tool may touch"}
   channels: {name: Channels, unit: "", about: "how many motors or servos it drives; for a bus adapter its buses, for a remote control or a power supply its outputs, for a measuring tool its inputs, for an array its microphones"}

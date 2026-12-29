@@ -17,6 +17,19 @@
   page: screen
   note: Chip GC9A01, IPS, no touch
 
+- id: seeed-studio-xiao-round-display
+  maker: seeed-studio
+  model: "Round Display for XIAO (104030087)"
+  kind: screen
+  does: "A round touch screen that a XIAO plugs into, for a face, an eye or a remote control"
+  specs: {screen_in: 1.28, resolution_px: "240 x 240", logic_v: 3.3, voltage_v: 5, size_mm: "43 x 43"}
+  interfaces: [spi, i2c]
+  price: {usd: 16.2, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-Round-Display-for-XIAO-p-5638.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/get_start_round_display/"
+  checked: 2026-12-29
+  page: screen
+  note: "With a clock, a card slot and a plug and charger for one lithium cell. The SAMD21, RP2040 and RA4M1 may have too little memory for it, says the maker. Charges with about 485 mA: take a cell of 500 mAh or more"
+
 - id: adafruit-oled-1-3-938
   maker: adafruit
   model: 1.3" 128x64 OLED (938)

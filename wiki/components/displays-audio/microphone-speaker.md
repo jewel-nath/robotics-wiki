@@ -71,7 +71,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | Hiwonder's ring of six | not named [12] | yes, says the maker | only of its wake word | — |
 | Jabra Speak2 40 | not named [13] | yes | no | — |
 
-- **With or without an ESP32?** On a computer take the array without one: it comes with the USB firmware. The versions with a XIAO ESP32S3 come with the I2S firmware and are for robots without a computer.
+- **With or without an ESP32?** On a computer take the array without one: it comes with the USB firmware. The versions with a [XIAO ESP32-S3](../microcontrollers/seeed-xiao.md) come with the I2S firmware and are for robots without a computer.
 - **With case or without?** A case saves you the sealing of the microphone holes. In December 2026 the XVF3800 with case even cost a little less than the bare board.
 - **A single microphone** is enough when the person is near and presses a button: the SPH0645LM4H on an ESP32, the mini USB microphone on a computer.
 - **An ESP32 with everything on it:** the Waveshare ESP32-S3-AUDIO-Board above, or a [board with a screen](../microcontrollers/waveshare-esp32-s3-touch-lcd-1-54.md).

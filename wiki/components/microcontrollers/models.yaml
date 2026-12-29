@@ -397,15 +397,329 @@
   page:
   note: "The shop does not say that LOLIN makes it. Its 5 V pin is the USB plug itself, without a diode: never feed it there with a cable in"
 
+# ---- Seeed Studio ----
+
+- id: seeed-studio-xiao-esp32s3
+  maker: seeed-studio
+  model: "XIAO ESP32-S3 (113991114)"
+  kind: board
+  does: "The XIAO to start with: Wi-Fi, two fast cores with a floating-point unit, and four counters for wheel encoders"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 8192, psram_mb: 8, gpio: 11, logic_v: 3.3, voltage_v: 5, charge_ma: 100, sleep_ua: 18.4, mass_g: 2.2, size_mm: "21 x 17.8 x 5"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 6.74, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Antenna in the box, none on the board. Mass, sleep and charge are from its data sheet of November 2026; the shop says 14 µA and 50 mA. No reading of the battery"
+
+- id: seeed-studio-xiao-esp32s3-plus
+  maker: seeed-studio
+  model: "XIAO ESP32-S3 Plus (102010671)"
+  kind: board
+  does: "The same with 20 pins and twice the flash: enough for two motors with encoders, servos and a motion sensor"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 16384, psram_mb: 8, gpio: 20, logic_v: 3.3, voltage_v: 5, charge_ma: 100, sleep_ua: 19.4, mass_g: 2.2, size_mm: "21 x 17.8 x 5"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32S3-Plus-p-6361.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "The nine extra pins are half-holes between the usual ones, for a board of your own and not for a pin header. Seeed says that the camera board of the Sense does not fit; SparrowFlight flies with one on it. Sleep is from its data sheet; the shop says 33.5 µA"
+
 - id: seeed-studio-xiao-esp32s3-sense
   maker: seeed-studio
-  model: XIAO ESP32-S3 Sense (113991115)
+  model: "XIAO ESP32-S3 Sense (113991115)"
   kind: board
-  does: A thumbnail of an ESP32-S3 board with a camera, a microphone and a card slot on a second board
-  specs: {cores: 2, clock_mhz: 240, flash_kb: 8192, psram_mb: 8, gpio: 11, logic_v: 3.3, voltage_v: 5, size_mm: "21 x 17.8 x 15"}
-  interfaces: [uart, i2c, spi, usb, wifi, bluetooth]
-  price: {usd: 18.9, as_of: 2026-12-28, url: "https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html", at: maker}
+  does: "A thumbnail of an ESP32-S3 board with a camera, a microphone and a card slot on a second board"
+  specs: {cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 8192, psram_mb: 8, gpio: 11, logic_v: 3.3, voltage_v: 5, charge_ma: 100, sleep_ua: 2280, mass_g: 4, size_mm: "21 x 17.8 x 15"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 18.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html", at: maker}
   docs: "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/"
-  checked: 2026-12-28
-  page: esp32-camera
-  note: "New ones carry the OV5640, some still the OV3660. A lithium cell can be soldered to its back"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Out of stock in all three warehouses on 2026-12-29. New ones carry the OV5640 with a fixed focus, some still the OV3660. The camera board draws over 2 mA asleep"
+
+- id: seeed-studio-xiao-esp32c3
+  maker: seeed-studio
+  model: "XIAO ESP32-C3 (113991054)"
+  kind: board
+  does: "The cheapest XIAO with Wi-Fi, for a sensor, a remote control or a servo bus"
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 400, flash_kb: 4096, gpio: 11, logic_v: 3.3, voltage_v: 5, charge_ma: 380, sleep_ua: 44, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth]
+  price: {usd: 4.41, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Antenna in the box, none on the board. Charges fast: take a cell of 400 mAh or more. D0, D8 and D9 decide how it starts. No reading of the battery"
+
+- id: seeed-studio-xiao-esp32c6
+  maker: seeed-studio
+  model: "XIAO ESP32-C6 (113991254)"
+  kind: board
+  does: "Wi-Fi 6, Thread and Zigbee with an antenna on the board, and no edge pin that disturbs the start"
+  specs: {cores: 1, clock_mhz: 160, sram_kb: 512, flash_kb: 4096, gpio: 11, logic_v: 3.3, voltage_v: 5, charge_ma: 120, sleep_ua: 15, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth, thread, zigbee]
+  price: {usd: 5.2, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Has a second, slow core of 20 MHz. Two CAN controllers. The program switches to a plugged antenna. The charge current is computed on its circuit diagram. No reading of the battery"
+
+- id: seeed-studio-xiao-esp32c5
+  maker: seeed-studio
+  model: "XIAO ESP32-C5 (100010048)"
+  kind: board
+  does: "The only XIAO with 5 GHz Wi-Fi, for a robot in a hall where 2.4 GHz is full"
+  specs: {cores: 1, clock_mhz: 240, sram_kb: 384, flash_kb: 8192, psram_mb: 8, gpio: 11, logic_v: 3.3, voltage_v: 5, charge_ma: 200, sleep_ua: 15, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, can, usb, wifi, bluetooth, thread, zigbee]
+  price: {usd: 6.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Two controllers for CAN FD. Antenna in the box, none on the board. Asleep it draws 375 µA on USB. The charge current is computed on its circuit diagram. micro-ROS does not name this chip"
+
+- id: seeed-studio-xiao-nrf52840
+  maker: seeed-studio
+  model: "XIAO nRF52840 (102010448)"
+  kind: board
+  does: "Bluetooth LE with little current, for a remote control or a sensor on a small cell"
+  specs: {cores: 1, clock_mhz: 64, sram_kb: 256, flash_kb: 1024, gpio: 11, logic_v: 3.3, voltage_v: 5, charge_ma: "50-100", sleep_ua: 5, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-XIAO-BLE-nRF52840-p-5201.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO_BLE/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "2 MB of flash beside the chip. Its 3.3 V converter gives 250 mA. Asleep it draws less than 5 µA, says the maker"
+
+- id: seeed-studio-xiao-nrf52840-plus
+  maker: seeed-studio
+  model: "XIAO nRF52840 Plus (102010672)"
+  kind: board
+  does: "The same with 20 pins"
+  specs: {cores: 1, clock_mhz: 64, sram_kb: 256, flash_kb: 1024, gpio: 20, logic_v: 3.3, voltage_v: 5, charge_ma: "50-100", sleep_ua: 5, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 10.4, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF52840-Plus-p-6359.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO_BLE/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "The nine extra pins are half-holes between the usual ones. D16 reads the battery, and D14 and D15 are those of NFC"
+
+- id: seeed-studio-xiao-nrf52840-sense
+  maker: seeed-studio
+  model: "XIAO nRF52840 Sense (102010469)"
+  kind: board
+  does: "The nRF52840 with a motion sensor and a microphone, for a balancing toy or a remote control that feels its tilt"
+  specs: {axes: 6, cores: 1, clock_mhz: 64, sram_kb: 256, flash_kb: 1024, gpio: 11, logic_v: 3.3, voltage_v: 5, charge_ma: "50-100", sleep_ua: 5, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 15.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO_BLE/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Motion sensor LSM6DS3TR-C, on an I2C bus of its own, so it takes no pin"
+
+- id: seeed-studio-xiao-nrf52840-sense-plus
+  maker: seeed-studio
+  model: "XIAO nRF52840 Sense Plus (102010694)"
+  kind: board
+  does: "The same with 20 pins"
+  specs: {axes: 6, cores: 1, clock_mhz: 64, sram_kb: 256, flash_kb: 1024, gpio: 20, logic_v: 3.3, voltage_v: 5, charge_ma: "50-100", sleep_ua: 5, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 16.4, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF52840-Sense-Plus-p-6360.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO_BLE/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Motion sensor LSM6DS3TR-C and a microphone. D16 reads the battery"
+
+- id: seeed-studio-xiao-nrf54l15
+  maker: seeed-studio
+  model: "XIAO nRF54L15 (101991421)"
+  kind: board
+  does: "The successor of the nRF52840: twice the clock, less current, and it can measure the distance between two radios"
+  specs: {cores: 1, clock_mhz: 128, sram_kb: 256, flash_kb: 1524, gpio: 16, logic_v: 3.3, voltage_v: 5, charge_ma: 200, sleep_ua: 3, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-nRF54L15-p-6493.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Has a RISC-V helper core. Asleep 2.96 µA on average, read off a picture of the maker. Version 1.2 has other pads on the back than the first"
+
+- id: seeed-studio-xiao-nrf54l15-sense
+  maker: seeed-studio
+  model: "XIAO nRF54L15 Sense (101991422)"
+  kind: board
+  does: "The same with a motion sensor and a microphone"
+  specs: {axes: 6, cores: 1, clock_mhz: 128, sram_kb: 256, flash_kb: 1524, gpio: 14, logic_v: 3.3, voltage_v: 5, charge_ma: 200, sleep_ua: 3, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 15.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-nRF54L15-Sense-p-6494.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_nrf54l15_sense_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Its motion sensor, an LSM6DS3TR-C, shares D11 and D12. The program must turn the sensor off for the figure asleep"
+
+- id: seeed-studio-xiao-nrf54lm20a
+  maker: seeed-studio
+  model: "XIAO nRF54LM20A (100023651)"
+  kind: board
+  does: "The Bluetooth XIAO with the most pins and memory, and a power chip that the program can ask about the cell"
+  specs: {cores: 1, clock_mhz: 128, sram_kb: 512, flash_kb: 2036, gpio: 28, logic_v: 3.3, voltage_v: 5, charge_ma: 150, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF54LM20A-p-6841.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_nrf54lm20a_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "8 MB of flash beside the chip. Antenna in the box, none on the board. The program sets the charge current; the figure is that of its board file in Zephyr. The product selector counts 20 pins"
+
+- id: seeed-studio-xiao-nrf54lm20a-sense
+  maker: seeed-studio
+  model: "XIAO nRF54LM20A Sense (100018440)"
+  kind: board
+  does: "The same with a motion sensor and a microphone"
+  specs: {axes: 6, cores: 1, clock_mhz: 128, sram_kb: 512, flash_kb: 2036, gpio: 28, logic_v: 3.3, voltage_v: 5, charge_ma: 150, sleep_ua: 4.8, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee, nfc]
+  price: {usd: 15.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-nRF54LM20A-Sense-p-6840.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_nrf54lm20a_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Motion sensor LSM6DS3TR-C, on pins of its own. 0.33 µA in the mode for shipping. The program sets the charge current"
+
+- id: seeed-studio-xiao-rp2040
+  maker: seeed-studio
+  model: "XIAO RP2040 (102010428)"
+  kind: board
+  does: "The cheapest XIAO for exact pulses: its state machines drive servos and count encoders"
+  specs: {cores: 2, clock_mhz: 133, sram_kb: 264, flash_kb: 2048, gpio: 11, logic_v: 3.3, voltage_v: 5, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 3.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO-RP2040/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "No charger. It runs from a cell on its pads, but the maker warns to plug in no USB while the cell is there"
+
+- id: seeed-studio-xiao-rp2040-plus
+  maker: seeed-studio
+  model: "XIAO RP2040 Plus (100059977)"
+  kind: board
+  does: "The RP2040 with 26 pins and a charger, for four motors with encoders on a cable to a computer"
+  specs: {cores: 2, clock_mhz: 133, sram_kb: 264, flash_kb: 2048, gpio: 26, logic_v: 3.3, voltage_v: 5, charge_ma: 200, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 4.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-RP2040-Plus-p-6932.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO-RP2040/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Of the 15 extra pins nine are half-holes between the usual ones and six are pads on the back. The charge current is computed on its circuit diagram"
+
+- id: seeed-studio-xiao-rp2350
+  maker: seeed-studio
+  model: "XIAO RP2350 (102010550)"
+  kind: board
+  does: "The successor chip, with a floating-point unit and 19 pins: the wired board for a control loop"
+  specs: {cores: 2, clock_mhz: 150, sram_kb: 520, flash_kb: 2048, gpio: 19, logic_v: 3.3, voltage_v: 5, charge_ma: 160, sleep_ua: 50, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 4.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-XIAO-RP2350-p-5944.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/getting-started-xiao-rp2350/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Eight of the pins are pads on the back. Reads the voltage of its cell. The charge current is computed on its circuit diagram"
+
+- id: seeed-studio-xiao-stm32c5
+  maker: seeed-studio
+  model: "XIAO STM32C5 (100036669)"
+  kind: board
+  does: "The only XIAO that goes straight onto a CAN bus: two CAN FD controllers, a transceiver and a motion sensor with a heater"
+  specs: {axes: 6, cores: 1, clock_mhz: 144, sram_kb: 256, flash_kb: 1024, gpio: 16, logic_v: 3.3, voltage_v: 5, charge_ma: 200, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, can, usb]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-STM32C5-p-7011.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_stm32c5_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "New in 2026. 16 MB of flash beside the chip. Three of the 16 pins, D13 to D15, belong to the transceiver. Its resistor of 120 Ω is on; cut a bridge to turn it off. No radio, and no Arduino yet: Zephyr, STM32CubeIDE or MicroPython"
+
+- id: seeed-studio-xiao-ra4m1
+  maker: seeed-studio
+  model: "XIAO RA4M1 (102010551)"
+  kind: board
+  does: "The chip of the Arduino Uno R4 in small, with a CAN controller and 19 pins"
+  specs: {cores: 1, clock_mhz: 48, sram_kb: 32, flash_kb: 256, gpio: 19, logic_v: 3.3, voltage_v: 5, charge_ma: 150, sleep_ua: 42.6, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, can, usb]
+  price: {usd: 5.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-XIAO-RA4M1-p-5943.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/getting_started_xiao_ra4m1/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Eight of the pins are pads on the back. CAN needs a transceiver. Reads the voltage of its cell. The charge current is computed on its circuit diagram"
+
+- id: seeed-studio-xiao-mg24
+  maker: seeed-studio
+  model: "XIAO MG24 (102010590)"
+  kind: board
+  does: "Bluetooth, Thread and Zigbee with the lowest figure asleep, for a sensor that lives for months on a cell"
+  specs: {cores: 1, clock_mhz: 78, sram_kb: 256, flash_kb: 1536, gpio: 19, logic_v: 3.3, voltage_v: 5, charge_ma: 200, sleep_ua: 1.95, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee]
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-MG24-p-6247.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_mg24_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "4 MB of flash beside the chip, on the pins D15 to D17. The maker says 22 pins and counts three for power. The charge current is computed on its circuit diagram"
+
+- id: seeed-studio-xiao-mg24-sense
+  maker: seeed-studio
+  model: "XIAO MG24 Sense (102010610)"
+  kind: board
+  does: "The same with a motion sensor and a microphone: the cheapest XIAO that has both a radio and a motion sensor"
+  specs: {axes: 6, cores: 1, clock_mhz: 78, sram_kb: 256, flash_kb: 1536, gpio: 19, logic_v: 3.3, voltage_v: 5, charge_ma: 200, sleep_ua: 1.95, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb, bluetooth, thread, zigbee]
+  price: {usd: 10.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-XIAO-MG24-Sense-p-6248.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_mg24_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "Its motion sensor, an LSM6DS3TR-C, shares D13 and D14, and its flash D15 to D17"
+
+- id: seeed-studio-xiao-samd21
+  maker: seeed-studio
+  model: "XIAO SAMD21 (102010328)"
+  kind: board
+  does: "The first XIAO, for simple Arduino work with 11 analog pins"
+  specs: {cores: 1, clock_mhz: 48, sram_kb: 32, flash_kb: 256, gpio: 11, logic_v: 3.3, voltage_v: 5, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 5.4, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0-p-4426.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/Seeeduino-XIAO/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "No charger, and its pads VIN and GND are no place for a lithium cell. No reset button: two pads to touch with a wire. Newer XIAOs cost less and do more"
+
+- id: seeed-studio-xiao-samd21-plus
+  maker: seeed-studio
+  model: "XIAO SAMD21 Plus (100031394)"
+  kind: board
+  does: "The same with 27 pins, a charger and two buttons"
+  specs: {cores: 1, clock_mhz: 48, sram_kb: 32, flash_kb: 256, gpio: 27, logic_v: 3.3, voltage_v: 5, charge_ma: 200, size_mm: "21 x 17.8"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 5.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-SAMD21-Plus-p-6933.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/Seeeduino-XIAO/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "The 16 extra pins are half-holes between the usual ones and pads on the back. Its 3.3 V converter gives 200 mA"
+
+- id: seeed-studio-xiao-ch32x035
+  maker: seeed-studio
+  model: "XIAO CH32X035 (100093279)"
+  kind: board
+  does: "The board that costs next to nothing: 18 pins and a charger, for a button box or a single motor"
+  specs: {cores: 1, clock_mhz: 48, sram_kb: 20, flash_kb: 62, gpio: 18, logic_v: 3.3, voltage_v: 5, charge_ma: 200, size_mm: "21 x 17.8 x 4"}
+  interfaces: [uart, i2c, spi, usb]
+  price: {usd: 1, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-CH32X035-p-7083.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao-ch32x035-getting-started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "New in December 2026. The first 1,000 are sold, says the shop, and orders wait; a parcel is billed as 1 kg. Programs may use 46 KB of the flash. Needs a script of the maker in the Arduino IDE"
+
+- id: seeed-studio-xiao-robot-board
+  maker: seeed-studio
+  model: "XIAO Robot Board (100025987)"
+  kind: robot-controller
+  does: "A whole small robot on one board: XIAO ESP32-S3 Plus, two motors with encoders, four servos, a motion sensor and a charger"
+  specs: {axes: 6, cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 16384, psram_mb: 8, logic_v: 3.3, voltage_v: 5, size_mm: "65 x 72 x 10"}
+  interfaces: [usb, uart, i2c, pwm, quadrature-encoder, wifi, bluetooth]
+  price: {usd: 29.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-Robot-Board-p-7055.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_robot_kit_getting_started/"
+  checked: 2026-12-29
+  page: seeed-xiao
+  note: "New in late 2026. Runs from USB with 5 V or from two lithium cells in a row, 7.4 V. Motors get 5 V, so N20 motors for 6 V fit and 12 V ones do not. With two motors, two servos and wheels it is the XIAO Robot Kit, at twice the price"

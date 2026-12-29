@@ -30,6 +30,19 @@
   page: can
   note: Runs from 3.3 V and makes the 5 V for its chip itself. The microcontroller needs a CAN controller, and one with FD for more than 1 Mbit/s
 
+- id: seeed-studio-xiao-can-bus-board
+  maker: seeed-studio
+  model: "CAN Bus Expansion Board for XIAO (105100001)"
+  kind: can
+  does: "Gives any XIAO a classic CAN bus: controller and transceiver on a board that it plugs into"
+  specs: {bit_rate_mbps: 1, logic_v: 3.3, channels: 1}
+  interfaces: [spi, can]
+  price: {usd: 9.95, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-CAN-Bus-Breakout-Board-for-XIAO-and-QT-Py-p-5702.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao-can-bus-expansion/"
+  checked: 2026-12-29
+  page: can
+  note: "Chips MCP2515 and SN65HVD230. No CAN FD. The 120 Ω resistor is off until two pads on the back are joined. Dearer than a transceiver alone, which is enough for a XIAO with a CAN controller"
+
 # ---- CAN: boards for a Raspberry Pi ----
 
 - id: waveshare-rs485-can-hat
@@ -139,6 +152,19 @@
   page: can
   note: On Linux it supports CTR Electronics' own devices, says the maker. Runs from USB too. The program turns the 120 Ω resistor on. Only CAN FD devices work on an FD bus
 
+- id: seeed-studio-xiao-console-for-can
+  maker: seeed-studio
+  model: "XIAO Console for CAN (100065298)"
+  kind: can
+  does: "A small touch screen with two CAN FD buses, to watch and move joint motors without a computer"
+  specs: {bit_rate_mbps: 5, voltage_v: "24-48", channels: 2, size_mm: "85 x 61 x 26"}
+  interfaces: [can, usb-c, uart, i2c, xt30, wifi, bluetooth]
+  price: {usd: 49.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-Console-for-CAN-p-7085.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/xiao_console_for_can_getting_started/"
+  checked: 2026-12-29
+  page: can
+  note: "New in December 2026. A XIAO ESP32-C5 with two TCAN3403-Q1 and a screen of 2.8 inches. USB alone does not feed the screen. Its XT30 plugs pass the input voltage on to the motors. The buses are not isolated from USB. The first firmware is closed and cannot be downloaded: your own sketch overwrites it"
+
 - id: peak-system-pcan-usb-fd
   maker: peak-system
   model: PCAN-USB FD (IPEH-004022)
@@ -193,6 +219,19 @@
   checked: 2026-12-25
   page: rs485
   note: Sends or receives, not both at once. One more pin of the microcontroller must change the direction
+
+- id: seeed-studio-xiao-rs485-board
+  maker: seeed-studio
+  model: "RS485 Breakout Board for XIAO (113991354)"
+  kind: rs485
+  does: "Puts a XIAO on an RS485 bus, and feeds it from 12 V"
+  specs: {bit_rate_mbps: 0.25, logic_v: 3.3, voltage_v: "5-12"}
+  interfaces: [uart, rs485]
+  price: {usd: 5.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/RS485-Breakout-Board-for-XIAO-p-6306.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/XIAO-RS485-Expansion-Board/"
+  checked: 2026-12-29
+  page: rs485
+  note: "Takes 5 V or 12 V, each at its own screw. Version 1.2 changes between sending and receiving by itself. A switch turns the 120 Ω resistor on. At 250 kbit/s it is too slow for servos that talk at 1 Mbit/s"
 
 # ---- Wi-Fi and Bluetooth ----
 

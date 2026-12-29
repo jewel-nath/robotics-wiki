@@ -18,18 +18,12 @@ An ESP32-S3 takes a small camera on a flat cable and sends its pictures over Wi-
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-**Camera**
-
 | Model | Pixels | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|
 | OV5640 camera for the XIAO ESP32-S3 Sense, with heat sinks | 2592 × 1944 | dvp | [$11.99](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html), 2026-12-28 | [2026-12-28](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html) | Two heat sinks are in the pack: the sensor gets hot |
-
-**Microcontroller board**
-
-| Model | Cores | Clock (MHz) | Flash (KB) | PSRAM (MB) | Pins | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| XIAO ESP32-S3 Sense (113991115) | 2 | 240 | 8,192 | 8 | 11 | 3.3 | 5 | 21 × 17.8 × 15 | UART, I2C, SPI, USB, Wi-Fi, bluetooth | [$18.90](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html), 2026-12-28 | [2026-12-28](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) | New ones carry the OV5640, some still the OV3660. A lithium cell can be soldered to its back |
 <!-- models:end -->
+
+The usual board with such a camera is the **XIAO ESP32-S3 Sense**. Its figures and price, and what else to know, are on the page of the [XIAO boards](../microcontrollers/seeed-xiao.md).
 
 Lines without a source number are the wiki's own advice.
 
@@ -38,7 +32,7 @@ Lines without a source number are the wiki's own advice.
 - **Take one that makes JPEG itself:** OV2640, OV3660 or OV5640. The chip then only passes the bytes on.
 - **One that does not** (GC0308, GC2145, HM0360) leaves the work to the ESP32-S3: 45 pictures a second at 320 x 240, 13 at 640 x 480, with one core fully busy (Espressif's figures [1]).
 - **It takes 14 pins:** eight for data, three for timing, a clock and two for control. On a board of your own count them first.
-- **Sensors change faster than boards.** Seeed calls the OV2640 discontinued; new XIAO Sense boards carry the OV5640, some still an OV3660 [2]. Read the sensor's number in the program: the picture may be turned or mirrored.
+- **Sensors change faster than boards.** Seeed calls the OV2640 discontinued; new XIAO Sense boards carry the OV5640 with a fixed focus, some still an OV3660 [2]. Only the long OV5640 that is sold apart focuses by itself [2]. Read the sensor's number in the program: the picture may be turned or mirrored.
 - **An ESP32-P4** has a faster camera port and a video encoder: [the family compared](../../guides/choose-an-mcu-and-firmware-stack.md#which-esp32).
 
 ## How fast, how late

@@ -72,6 +72,7 @@ Waveshare's board for small rovers, in the table above, carries this chip. Its c
 - **Motors:** both outputs come from one TB6612FNG. Toshiba's limits for it are 1.2 A a motor on average and 3.2 A for a moment [11]; plan with 1 A.
 - **With USB alone** the ESP32, the motion sensor and the encoders run, and the motors have no power. So a switch in the supply stops the wheels, but not the program:
   [what that can do](../../software/navigation/linorobot2.md#traps). USB and supply may be plugged in together: diodes keep them apart.
+- **It stops when nobody commands it:** after 3 seconds without an order Waveshare's own program sets both speeds to zero, and the order `{"T":136,"cmd":500}` makes that half a second, until the next power-off [12]. Yahboom's and Hiwonder's boards for four motors: [compared](robot-control-boards.md).
 - **It reads the voltage of its supply.** The current that it reads leaves out the motors and the bus servos: they branch off before the measuring resistor.
 
 ## Using it
@@ -114,3 +115,4 @@ Waveshare's board for small rovers, in the table above, carries this chip. Its c
 9. [ESP-IDF documentation: connect the board](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/establish-serial-connection.html), accessed 2026-12-24
 10. [Waveshare: circuit diagram of the General Driver for Robots](https://files.waveshare.com/upload/3/37/General_Driver_for_Robots.pdf), accessed 2026-12-25
 11. [Toshiba: TB6612FNG](https://toshiba.semicon-storage.com/ap-en/semiconductor/product/motor-driver-ics/brushed-dc-motor-driver-ics/detail.TB6612FNG.html), accessed 2026-12-25
+12. [Waveshare: ugv_base_general, the program for this board, GPL-3.0](https://github.com/waveshareteam/ugv_base_general), accessed 2026-12-29

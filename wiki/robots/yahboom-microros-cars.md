@@ -112,6 +112,7 @@ A plain reading, not legal advice:
 ## Strengths and limits
 
 - **Strengths:** taught step by step [1][3]; the settings that carry a scan over WiFi are published [2].
+- **It may drive on when the link breaks.** In the maker's lesson one order makes the car drive until a second one stops it: [how to add a guard](../components/microcontrollers/robot-control-boards.md#when-the-computer-falls-silent). Try it with the wheels off the floor.
 - **Wrong units:** the ESP32 car's IMU lesson sends degrees/s and g; ROS expects rad/s and m/s² [3].
 - **Lessons and code differ.** V2's course shows Nav2's DWB controller at 0.35 m/s; the shipped code
   uses MPPI at 0.2 m/s [1]. One lesson sets 3 publishers and a history of 3, another 6 and 1 [2].

@@ -3,7 +3,7 @@ type: part
 name: Microphones, loudspeakers and amplifiers
 summary: "The parts with which a robot hears and speaks: single I2S and USB microphones, the ReSpeaker arrays compared by chip, direction and echo cancellation, a ring of six and a speakerphone for meetings, small loudspeakers and an I2S amplifier. How to wire them, and which ones bear only 3.3 V."
 tags: [voice, esp32, raspberry-pi, jetson, edge-ai]
-keywords: [microphone, microphone-array, mems, i2s, sph0645, ics-43434, respeaker, respeaker-lite, respeaker-flex, respeaker-44mm, xvf3800, xvf3000, xu316, xmos, far-field, direction-of-arrival, beamforming, echo-cancellation, aec, wake-word, speaker, loudspeaker, amplifier, max98357a, class-d, usb-audio, speakerphone, jabra, dfu, dfplayer, mp3, offline-voice, voice-commands, sen0539, dfr0299, dfrobot, es7210]
+keywords: [microphone, microphone-array, mems, i2s, sph0645, ics-43434, respeaker, respeaker-lite, respeaker-flex, respeaker-44mm, xvf3800, xvf3000, xu316, xmos, far-field, direction-of-arrival, beamforming, echo-cancellation, aec, wake-word, speaker, loudspeaker, amplifier, max98357a, class-d, usb-audio, speakerphone, jabra, dfu, dfplayer, mp3, offline-voice, voice-commands, sen0539, dfr0299, dfrobot, es7210, yahboom, ci1302, chipintelli]
 kind: [speaker, microphone]
 alternatives: [waveshare-esp32-s3-touch-lcd-1-54, screen]
 evidence: researched
@@ -50,6 +50,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 6-Microphone Far-Field Array Module | Hiwonder | 6 | — | 0.25 | 5 | 6 | — | — | USB | [$89.99](https://www.hiwonder.com/products/6-microphone), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/6-microphone) | 6 m and 1° are the maker's claims. The angle belongs to its wake word and comes over a serial line. No loudspeaker plug on it: with a USB sound card and a loudspeaker it costs $105.99. For the maker's own robots, with ROS source code |
 | Speak2 40 UC (2740-209) | Jabra | 2.3 | — | — | — | 4 | 245 | Ø120 × 33 | USB, USB C | [$177](https://www.cdw.com/product/jabra-speak2-40-uc-speakerphone-usb-a-usb-c/7382101), 2026-12-29 | [2026-12-29](https://www.jabra.com/en-apac/business/speakerphones/jabra-speak-series/jabra-speak2-40/buy) | 2.3 m is the maker's own figure for the microphones. CDW had reduced it from $254 and had none in stock: on back order. IP64. Tells no direction. Jabra's own shop showed it as sold out, without a price. Its programs are for Windows and Mac; Linux is not named |
 | Offline voice recognition module (SEN0539-EN) | DFRobot | — | — | — | 3.3-5 | — | — | 49 × 32 | Gravity, I2C, UART | [$16.90](https://www.dfrobot.com/product-2665.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0539-en) | 121 English commands are built in, 17 more in any language can be taught by saying each three times. It gives a number, not text. Two microphones. Up to 370 mA. Address 0x64 |
+| Voice interaction module, CI1302 | Yahboom | 1-5 | — | — | 5 | — | 10 | 48.1 × 24.1 × 14.3 | I2C, UART, USB C, JST PH | [$19](https://www.yahboom.store/products/voice_module_asr-tts), 2026-12-29 | [2026-12-29](https://github.com/YahboomTechnology/Voice_Module_ASR-TTS) | 5 m in a quiet room, 1 m in a noisy one, says the maker. One microphone. It gives a number, not text. A wake word and 8 commands can be taught by voice, any others only on the chip maker's website, with an account. More than 5 V destroys it |
 
 **Microcontroller board**
 
@@ -76,7 +77,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **With or without an ESP32?** On a computer take the array without one: it comes with the USB firmware. The versions with a [XIAO ESP32-S3](../microcontrollers/seeed-xiao.md) come with the I2S firmware and are for robots without a computer.
 - **With case or without?** A case saves you the sealing of the microphone holes. In December 2026 the XVF3800 with case even cost a little less than the bare board.
 - **A single microphone** is enough when the person is near and presses a button: the SPH0645LM4H on an ESP32, the mini USB microphone on a computer.
-- **Only a few fixed commands, without a computer or a network:** DFRobot's module SEN0539-EN. It hears its wake word, knows 121 English commands and learns 17 sounds or words of yours, and gives your board a number [15]. No free speech and no direction. We found no test of it beside running motors.
+- **Only a few fixed commands, without a computer or a network:** DFRobot's module SEN0539-EN. It hears its wake word, knows 121 English commands and learns 17 sounds or words of yours, and gives your board a number [15]. No free speech and no direction. **Yahboom's module with a CI1302** does the same for a little more: over 110 commands, each with a spoken answer, and lessons for nine boards and for ROS 1 and 2. By voice it learns only a second wake word and another word for eight of its own commands. For any others you make a new program on the website of the chip's maker. It wants an account there, and Yahboom says that a Chinese phone number is needed for one; it lends one that all its customers share, in which others can change your project [18]. By its own table it hears 5 m in a quiet room and **1 m in a noisy one.** We found no test of either beside running motors.
 - **Sounds from a memory card:** the DFPlayer Mini plays MP3 files at a word from a serial line [16]. It saves the memory of an Arduino; an ESP32 with an amplifier does it without.
 - **An ESP32 with everything on it:** the Waveshare ESP32-S3-AUDIO-Board above, or a [board with a screen](../microcontrollers/waveshare-esp32-s3-touch-lcd-1-54.md).
 
@@ -96,6 +97,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 
 ## Traps
 
+- **More than 5 V kills Yahboom's module** [18]. A 5 V converter that overshoots is enough.
 - **5 V kills the SPH0645.** It bears 1.6 to 3.6 V [3].
 - **The sound goes in from below.** On the SPH0645 board the hole is in the underside [3], on the ReSpeaker arrays on the side with the logo, away from the plugs [2]. Glued flat onto the shell, they are deaf.
 - **The ICS-43434 is no longer made,** and the SPH0645 takes its place [5]. Many guides still name the old one.
@@ -129,3 +131,4 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 15. [DFRobot: offline voice recognition module](https://www.dfrobot.com/product-2665.html), accessed 2026-12-29
 16. [DFRobot wiki: DFPlayer Mini](https://wiki.dfrobot.com/dfr0299), accessed 2026-12-29
 17. [ES7210 for WLED: README and code, GPL-3.0](https://github.com/phill104/ES7210-I2S-Mic-Usermod-for-WLED), accessed 2026-12-29
+18. [Yahboom: voice interaction module, its lessons](https://github.com/YahboomTechnology/Voice_Module_ASR-TTS), with [its shop page](https://www.yahboom.store/products/voice_module_asr-tts), accessed 2026-12-29

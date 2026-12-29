@@ -3,11 +3,11 @@ type: part
 name: Hobby PWM servos (SG90, MG90S, MG996R)
 summary: The cheapest way to turn something to an angle, from the 9 g SG90 (0.18 N·m) to the 55 g MG996R (1.1 N·m), set by one pulse wire; good for desk robots, faces and small legs, with no way to know where the joint really is, unless you take one with a feedback wire.
 tags: [beginner-friendly]
-keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, maestro, fs90-fb, fs5115m-fb, position-feedback, education, desk-robot, ser0044, ser0047, ser0049, ser0043, clutch, continuous-rotation, dfrobot]
+keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, maestro, fs90-fb, fs5115m-fb, position-feedback, education, desk-robot, ser0044, ser0047, ser0049, ser0043, clutch, continuous-rotation, dfrobot, yahboom, 25kg, ip66, 24-channel, hexapod]
 kind: pwm-servo
 alternatives: [feetech-sts3215, robotis-dynamixel-x]
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-29
 ---
 
 # Hobby PWM servos (SG90, MG90S, MG996R)
@@ -36,6 +36,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 9 g metal servo with feedback, 180° (SER0047) | DFRobot | — | 0.15 | 100 | 4.8-6 | — | 1.1 | — | 12 | 22.9 × 12.2 × 32.5 | PWM, analog | [$6.90](https://www.dfrobot.com/product-1971.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1971.html) | At 6 V. Brown is the feedback wire, not ground as on most small servos: black is ground, white the pulse. The shop does not say how high the voltage on the feedback wire goes: measure it before a 3.3 V pin. The SER0046 turns 270° |
 | 9 g clutch servo, 180° (SER0049) | DFRobot | 0.05 | 0.2 | — | 4.8-6 | — | 0.8 | — | — | — | PWM | [$5](https://www.dfrobot.com/product-2120.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2120.html) | At 6 V. Blocked for 5 seconds it switches its motor off, says the maker. The SER0053 turns 300° and is weaker |
 | 9 g servo that turns without end (SER0043) | DFRobot | — | 0.13 | 130 | 4.8-6 | — | 1 | — | 9 | 22.6 × 12.2 × 27.3 | PWM | [$3.90](https://www.dfrobot.com/product-1579.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1579.html) | At 6 V. It does not know its angle and cannot be told to go to one |
+| 25 kg metal digital servo, 180° | Yahboom | — | 3.14 | 59 | 6-7.4 | — | 6 | — | 70 | — | PWM | [$17](https://www.yahboom.store/products/high-torque-servo), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/high-torque-servo) | Torque, speed and current at 7.4 V. 25 kg in its name, 32 in its table. Two full lithium cells give 8.4 V, more than its limit. IP66 by the maker. Its sister of 20 kg stalls at 2.75 N·m with 3.6 A, $15, and is also made with 270°, $17. The one of 15 kg was sold out |
 
 **Servo adapter**
 
@@ -43,6 +44,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|
 | PCA9685 16-channel servo driver (815) | Adafruit | — | 16 | — | — | I2C, PWM | [$14.95](https://www.adafruit.com/product/815), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/815) | — |
 | Micro Maestro, 6 channels (1350) | Pololu | 5-16 | 6 | 4.8 | 30.5 × 21.6 | USB, UART, PWM | [$27.95](https://www.pololu.com/product/1350), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/1350/specs) | The supply is that of the board: the servos need their own |
+| 24-channel servo control board | Yahboom | 6.5-8.4 | 24 | 43 | 85 × 56 | USB C, UART, PWM, screw terminal | [$28](https://www.yahboom.store/products/24-channel-servo-driver), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/24-channel-servo-driver) | A sale price, $38 before. For two lithium cells: the servos get the voltage of the pack, 8.4 V when it is full. STM32F103RCT6, which you can program. It measures up to 20 A for all together; the maker does not say what it carries. A phone needs a Bluetooth module that is not in the box. With a gamepad $34 |
 <!-- models:end -->
 
 ## Specs
@@ -70,6 +72,8 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 
 - **Many servos from two wires:** a PCA9685 board gives 16 pulse outputs over I2C [7]. An ESP32-S3 makes 8 without one. From a PC, Pololu's
   Micro Maestro does 6 over USB, and runs a small program of its own [10].
+- **A six-legged robot has 18.** Yahboom's board moves 24 from one serial line and measures what they draw, up to 20 A [14]. It is made for a pack of two lithium cells and passes that voltage on, 6.5 to 8.4 V by its table. **The 25 kg servo of the same maker bears 7.4 V at most** [15], so put a
+  [converter](../power/voltage-converter.md) set to 7 V before the board: with 6 V the board has less than the 6.5 V that it asks for.
 - **Power them apart from the brain.** A few servos that start together pull several amps and reset the microcontroller. Give them their
   own 5 to 6 V supply, join the grounds, and put a large capacitor at the servos.
 - **Turn the pulses off** when nothing has to be held. It stops the buzzing and saves the battery.
@@ -81,6 +85,7 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 - **One name, three servos.** An MG90S is sold as turning 180°, 90° or without end, and they look the same. The price beside the name tells nothing: read the angle.
 - **Blocked, a small one takes about 0.7 A** (a shop's measurement on a generic MG90S [11]), three to five times what it takes on the way. Eight of them ask for 5.6 A. Start them one
   after the other, as [Sesame](../../robots/sesame.md) does.
+- **The kilograms in the name are not a figure.** DFRobot's "15 kg" has 12 in its table, Yahboom's "25 kg" 32, blocked and at 7.4 V. Compare the tables, and plan with a third.
 - **Many are copies.** TowerPro itself warns of fakes [1]. A copy often has less torque and other end stops: test each one.
 - **Not for an arm that learns.** Imitation learning needs the joint's measured angle:
   [Feetech STS3215](feetech-sts3215.md) is the cheapest servo that gives it.
@@ -106,3 +111,5 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 11. [ProtoSupplies: a generic MG90S, 180°](https://protosupplies.com/product/servo-motor-micro-mg90s/), accessed 2026-12-25
 12. [DFRobot: 9 g clutch servo](https://www.dfrobot.com/product-2120.html), accessed 2026-12-29
 13. [DFRobot: 9 g servo with feedback](https://www.dfrobot.com/product-1971.html), accessed 2026-12-29
+14. [Yahboom: 24-channel servo board](https://www.yahboom.store/products/24-channel-servo-driver), accessed 2026-12-29
+15. [Yahboom: metal digital servos of 15, 20 and 25 kg](https://www.yahboom.store/products/high-torque-servo), accessed 2026-12-29

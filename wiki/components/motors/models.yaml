@@ -359,7 +359,7 @@
   does: A faster TT motor with an encoder and a metal shaft
   specs: {no_load_speed_rpm: 355, voltage_v: 6, rated_current_a: 0.3, stall_current_a: 1.4, gear_ratio: 45, encoder_counts: 2340, mass_g: 41.3}
   interfaces: [pwm, quadrature-encoder]
-  price: {usd: 6.4, as_of: 2026-12-24, url: "https://www.yahboom.store/products/encoder-tt-motor", at: maker}
+  price: {usd: 6.4, as_of: 2026-12-29, url: "https://www.yahboom.store/products/encoder-tt-motor", at: maker}
   docs: "https://www.yahboom.store/products/encoder-tt-motor"
   checked: 2026-12-24
   page: dc-gear-motor
@@ -410,7 +410,7 @@
   does: A short 7.4 V metal motor for cars narrower than 15 cm
   specs: {rated_torque_nm: 0.04, stall_torque_nm: 0.10, no_load_speed_rpm: 450, voltage_v: "4.2-8.4", rated_current_a: 0.65, stall_current_a: 1.4, gear_ratio: 20, encoder_counts: 1040, mass_g: 70}
   interfaces: [pwm, quadrature-encoder]
-  price: {usd: 6.9, as_of: 2026-12-24, url: "https://www.yahboom.store/products/310motor", at: maker}
+  price: {usd: 6.9, as_of: 2026-12-29, url: "https://www.yahboom.store/products/310motor", at: maker}
   docs: "https://www.yahboom.store/products/310motor"
   checked: 2026-12-24
   page: dc-gear-motor
@@ -436,11 +436,11 @@
   does: The 37 mm motor of Yahboom's cars
   specs: {stall_torque_nm: 0.47, no_load_speed_rpm: 333, voltage_v: "11-16", rated_current_a: 0.3, stall_current_a: 3, gear_ratio: 30, encoder_counts: 1320, mass_g: 150}
   interfaces: [pwm, quadrature-encoder]
-  price: {usd: 7.9, as_of: 2026-12-24, url: "https://www.yahboom.store/products/md520", at: maker}
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.yahboom.store/products/md520", at: maker}
   docs: "https://www.yahboom.store/products/md520"
   checked: 2026-12-24
   page: dc-gear-motor
-  note: "Made for 12 V. Yahboom calls 0.32 N·m its rated torque, which does not fit 12 V and 0.3 A. Counts computed: 11 x 4 x 30"
+  note: "Made for 12 V. Yahboom calls 0.32 N·m its rated torque, which does not fit 12 V and 0.3 A. Counts computed: 11 x 4 x 30. The same money buys it with 1:19, 550 rpm, or 1:56, 205 rpm"
 
 - id: waveshare-dcgm-3865-240rpm
   maker: waveshare
@@ -807,7 +807,7 @@
   does: The servo of Yahboom's teaching arms
   specs: {stall_torque_nm: 1.47, no_load_speed_rpm: 33, voltage_v: "6-7.4", stall_current_a: 3.2, mass_g: 50, size_mm: "58.4 x 20 x 40"}
   interfaces: [ttl-bus]
-  price: {usd: 16.9, as_of: 2026-12-24, url: "https://www.yahboom.store/products/15kg-serial-bus-servo", at: maker}
+  price: {usd: 16.9, as_of: 2026-12-29, url: "https://www.yahboom.store/products/15kg-serial-bus-servo", at: maker}
   docs: "https://www.yahboom.store/products/15kg-serial-bus-servo"
   checked: 2026-12-24
   page: hiwonder-yahboom-bus-servo
@@ -820,7 +820,7 @@
   does: The stronger one, with steel gears and a metal middle case
   specs: {stall_torque_nm: 3.43, no_load_speed_rpm: 45, voltage_v: "6-8.4", stall_current_a: 5, mass_g: 61.5, size_mm: "58.4 x 20 x 40"}
   interfaces: [ttl-bus]
-  price: {usd: 19.9, as_of: 2026-12-24, url: "https://www.yahboom.store/products/yb-sd35m", at: maker}
+  price: {usd: 19.9, as_of: 2026-12-29, url: "https://www.yahboom.store/products/yb-sd35m", at: maker}
   docs: "https://www.yahboom.store/products/yb-sd35m"
   checked: 2026-12-24
   page: hiwonder-yahboom-bus-servo
@@ -1652,3 +1652,31 @@
   checked: 2026-12-29
   page: pwm-servo
   note: "At 6 V. It does not know its angle and cannot be told to go to one"
+
+# ---- Yahboom, more ----
+
+- id: yahboom-digital-servo-25kg
+  maker: yahboom
+  model: "25 kg metal digital servo, 180°"
+  kind: pwm-servo
+  does: "A strong servo with metal gears and rubber seals against splashing water, for the steering of a car or a heavy head"
+  specs: {stall_torque_nm: 3.14, no_load_speed_rpm: 59, voltage_v: "6-7.4", stall_current_a: 6, mass_g: 70}
+  interfaces: [pwm]
+  price: {usd: 17, as_of: 2026-12-29, url: "https://www.yahboom.store/products/high-torque-servo", at: maker}
+  docs: "https://www.yahboom.store/products/high-torque-servo"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "Torque, speed and current at 7.4 V. 25 kg in its name, 32 in its table. Two full lithium cells give 8.4 V, more than its limit. IP66 by the maker. Its sister of 20 kg stalls at 2.75 N·m with 3.6 A, $15, and is also made with 270°, $17. The one of 15 kg was sold out"
+
+- id: yahboom-l-type-520
+  maker: yahboom
+  model: "L-type 520 motor with encoder, 1:40"
+  kind: gear-motor
+  does: "The motor of Yahboom's aluminium chassis: the shaft stands beside the motor, so two fit behind each other in a car 11 cm wide"
+  specs: {stall_torque_nm: 0.98, no_load_speed_rpm: 300, voltage_v: 12, rated_current_a: 0.5, stall_current_a: 4, gear_ratio: 40, encoder_counts: 1760, mass_g: 161, size_mm: "64.4 x 38 x 66"}
+  interfaces: [pwm, quadrature-encoder, jst-ph]
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.yahboom.store/products/l-type-encoder-dc-reduction-motor", at: maker}
+  docs: "https://www.yahboom.store/products/l-type-encoder-dc-reduction-motor"
+  checked: 2026-12-29
+  page: dc-gear-motor
+  note: "Yahboom calls 0.43 N·m its rated torque, which does not fit 12 V and 0.5 A. Counts computed: 11 x 4 x 40. Its plug has encoder B before A. So has Yahboom's 2-channel board; its ROS, MicroROS and 4-channel boards have A before B, and there it may count backwards. The 66 mm are with the shaft"

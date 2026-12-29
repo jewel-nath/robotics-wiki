@@ -3,7 +3,7 @@ type: guide
 name: Choose a camera that thinks
 summary: "Whether a robot needs a camera that runs a neural network itself, or a plain one and a computer; then one pick each for an Arduino or ESP32, a class, a detector of your own on a small robot, a product and a camera on one network cable, with what each costs, how fast it really is, and what none of them can do."
 tags: [computer-vision, edge-ai, esp32, arduino, raspberry-pi, beginner-friendly]
-keywords: [smart-camera, ai-camera, vision-sensor, huskylens, huskylens-2, recamera, grove-vision-ai-v2, openmv, openmv-n6, openmv-ae3, maixcam, maixcam-pro, wondermv, limelight, oak-1, ai-camera-imx500, object-detection, custom-model, line-follower, sorting-robot, classroom, face-recognition, poe, ultralytics, agpl, npu, tops, person-following]
+keywords: [smart-camera, ai-camera, vision-sensor, huskylens, huskylens-2, recamera, grove-vision-ai-v2, openmv, openmv-n6, openmv-ae3, maixcam, maixcam-pro, wondermv, yahboom, k210, k230, limelight, oak-1, ai-camera-imx500, object-detection, custom-model, line-follower, sorting-robot, classroom, face-recognition, poe, ultralytics, agpl, npu, tops, person-following]
 question: Does my robot need a camera with its own processor, and which one?
 options: [smart-camera, raspberry-pi-camera, luxonis-oak-d, esp32-camera, "a plain camera and the robot's computer"]
 recommendation: "None on a robot with a Jetson: a plain camera there is faster and cheaper. For an Arduino or ESP32 the first HUSKYLENS for lines and colours, the Grove Vision AI V2 kit for a thing of your own. For a class the HUSKYLENS 2. For a detector of your own beside a Raspberry Pi or PC the reCamera 2002w. For a product the OpenMV N6. On one network cable the reCamera 2002 HQ PoE. None of them measures distance well enough to drive by."
@@ -62,6 +62,7 @@ The smallest cameras reach their speed with 192 x 192 pixels, or even 96 x 96. W
 ## One pick at a time
 
 **With an Arduino or ESP32.** The first HUSKYLENS tells by I2C or a serial wire where the line or the red block is. It runs on 3.3 to 5 V. At 3.3 V it draws 320 mA [18], much for the small regulator of an ESP32 board, so feed it from the 5 V pin. It is the cheapest way to a robot that sees, and it is still sold. Hiwonder's WonderCam does much the same for more money. Take it if your kit is by Hiwonder.
+**Yahboom's K210 and K230 modules** ($49.99 and $89) are the same idea for people who want to write MicroPython themselves: cameras with a touch screen and a long course, and only a serial wire to the Arduino. With the K230 you pay the price of a HUSKYLENS 2 and get Wi-Fi, but no library for Arduino.
 The Grove board learns one thing of yours, and Seeed has a library for the XIAO boards and Arduino. Its camera is a loose board on a flat cable, so print a holder.
 
 **For a class.** The HUSKYLENS 2 has room to grow: from a tag to hands and poses, and later a network that the pupils train on a PC. Three things before the first lesson: firmware 1.4.2, a USB supply for each one, and a rule about faces.

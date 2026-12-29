@@ -3,11 +3,11 @@ type: part
 name: Wheels and casters
 summary: "Wheels without a motor: omni and mecanum wheels that also roll sideways, rubber wheels that grip, and the ball or swivel caster that only supports. Which fits which robot, how to join a wheel to a shaft, and why sideways costs grip, height and exact counting."
 tags: [low-cost, beginner-friendly, 3d-printed]
-keywords: [wheel, omni-wheel, omniwheel, mecanum, mecanum-wheel, traction-wheel, colson, swerve, caster, ball-caster, swivel-caster, hub, wheel-hub, d-shaft, set-screw, durometer, shore, lekiwi, holonomic, skid-steer, dfrobot, fit0654, fit0662]
+keywords: [wheel, omni-wheel, omniwheel, mecanum, mecanum-wheel, traction-wheel, colson, swerve, caster, ball-caster, swivel-caster, hub, wheel-hub, d-shaft, set-screw, durometer, shore, lekiwi, holonomic, skid-steer, dfrobot, fit0654, fit0662, yahboom, tyre, hex-coupling]
 kind: [wheel, caster]
 alternatives: [waveshare-ddsm115, zltech-zllg, rev-maxswerve]
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # Wheels and casters
@@ -34,6 +34,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 43 mm wheel for an N20 motor | Maker's Pet | 43 | 3 | 0.23 | 6 | — | — | [$3.50](https://makerspet.com/product/43mm-wheel-for-n20-motor/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/43mm-wheel-for-n20-motor/) | The price is for one. The load is the maker's guess. Push it on once: each time it gets looser |
 | Mecanum wheels, 48 mm, set of four (FIT0662-1) | DFRobot | 48 | — | — | — | — | — | [$15.60](https://www.dfrobot.com/product-2041.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2041.html) | The price is for four, two left and two right. 24.5 mm wide. A hexagonal hole of 7 mm: the coupling for your motor shaft is bought apart. Plastic, nine rollers of silicone rubber |
 | Mecanum wheels, 80 mm, set of four (FIT0654-1) | DFRobot | 80 | — | 10 | — | — | — | [$19.60](https://www.dfrobot.com/product-2042.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2042.html) | The price is for four, two left and two right. 37.5 mm wide. A hexagonal hole of 7 mm: the coupling is bought apart. The maker does not say whether the 10 kg are for one wheel. 18 sets in stock on the day |
+| Mecanum wheels, 97 mm, set of four with 6 mm couplings | Yahboom | 97 | — | — | 143 | Ø97 × 47.6 | — | [$35.60](https://www.yahboom.store/products/mecanum-wheel), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/mecanum-wheel) | The price is for all four, two left and two right, the mass for one. The maker names no load. The same with 3 mm couplings. 80 mm $25.09 in ABS or $34.60 in nylon, 65 mm $29.70, 60 mm for TT motors $26.99 |
+| Rubber wheel, 65 mm, classic | Yahboom | 67.5 | — | — | 36.5 | Ø67.5 × 26.5 | — | [$1.29](https://www.yahboom.store/products/wheel-set), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/wheel-set) | For one wheel. Its real diameter is 67.5 mm: put that into your program. A coupling for a shaft of 3 or 6 mm costs $0.49 more |
 
 **Caster**
 
@@ -56,6 +58,8 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | The same with goBILDA parts | goBILDA's 96 mm omni wheel | screws to its hubs |
 | Four wheels, every direction, smooth floor | the 96 mm mecanum set | the rollers have ball bearings |
 | The same for a first small robot | DFRobot's sets of 48 or 80 mm | a ninth of the price, in plastic. Order the couplings for their hexagonal hole of 7 mm with them |
+| The same, larger, with the couplings in the bag | Yahboom's set of 97 mm | plastic too, 143 g a wheel, for motor shafts of 6 or 3 mm. No word on its load |
+| Two driven wheels of a small car, for almost nothing | Yahboom's 65 mm tyre and a coupling | soft rubber over foam. Measure it: the maker's own table says 67.5 mm, and with 65 in the program the robot drives 4 % too far (computed) |
 | A heavy base with [swerve modules](../motors/rev-maxswerve.md) | Colson wheel, 4 in | [CMU's Pixel](../../robots/cmu-pixel.md) drives on Colson wheels |
 | The third foot, up to a kilogram or two | a ball caster | small and light |
 | The third foot of anything heavier | a swivel caster | rolls over a sill that stops a ball |

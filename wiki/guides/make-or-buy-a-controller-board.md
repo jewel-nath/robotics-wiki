@@ -47,7 +47,7 @@ charge for the same things. "Computed" means worked out here from those publishe
 | Option | Cost | Strengths | Limits | Best when |
 |---|---|---|---|---|
 | Development board and modules on wires | $5.49 (ESP32-S3-Zero) [1], $6.74 ([XIAO ESP32-S3](../components/microcontrollers/seeed-xiao.md)) [2], $19.95 (DevKitC-1) [3], plus modules | today, and every part can be changed | wires work loose; bulky | proving that the circuit works |
-| Ready robot board | $27.99, for example Waveshare's General Driver: two motors with encoders, 9-axis IMU, serial servo bus, lidar plug, 7 to 13 V [4] | tested, with example code | its connectors and currents are fixed; some still carry the classic ESP32 | a small two-wheeled robot or a servo arm |
+| Ready robot board | $27.99, for example Waveshare's General Driver: two motors with encoders, 9-axis IMU, serial servo bus, lidar plug, 7 to 13 V [4] | tested, with example code; [five compared](../components/microcontrollers/robot-control-boards.md) | its connectors and currents are fixed; some still carry the classic ESP32 | a small two-wheeled robot or a servo arm |
 | Ready gadget board | $17.97 to $18.99 with screen, touch, microphones, speaker, IMU, battery and case [6] | nothing to design | hardly a free pin | faces, voice, remote controls |
 | Carrier board, soldered by you | five bare boards: $2.00 with two layers, $8.00 with four, up to 100 × 100 mm [5]; sockets and modules on top | no assembly fee, no antenna to design, easy to repair | large and tall; an evening of soldering for each | one to ten robots |
 | Own board, assembled by a factory | the example below | small and strong; every connector where you want it | weeks for each round; a mistake costs the order | shape, protection, or tens of robots |

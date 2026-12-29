@@ -3,7 +3,7 @@ type: part
 name: Plugs for sensors
 summary: "Grove, Qwiic, STEMMA, Gravity and M5Stack's ports: which one to take for the sensors of a robot, a table of what fits what, who decides between 3.3 and 5 V, the two plugs that look alike and burn a board, how long an I2C cable may be, and what to do about a plug that shakes loose."
 tags: [beginner-friendly, arduino, esp32, raspberry-pi, low-cost]
-keywords: [grove, qwiic, stemma, stemma-qt, gravity, easyc, modulino, hy2.0, hy2.0-4p, jst-sh, sh1.0, jst-ph, ph2.0, jst-gh, gh1.25, connector, plug, sensor-cable, i2c, i2c-hub, i2c-address, multiplexer, tca9548a, pca9548, tca4307, pca9615, hot-swap, pull-up, cable-length, m5stack, port-a, pahub, seeed, sparkfun, adafruit, dfrobot, base-shield, base-hat, shield, fermion, ltc4316, address-shifter, isolator, dfr0576, dfr0759, dfr1193, dfr0565]
+keywords: [yahboom, grove, qwiic, stemma, stemma-qt, gravity, easyc, modulino, hy2.0, hy2.0-4p, jst-sh, sh1.0, jst-ph, ph2.0, jst-gh, gh1.25, connector, plug, sensor-cable, i2c, i2c-hub, i2c-address, multiplexer, tca9548a, pca9548, tca4307, pca9615, hot-swap, pull-up, cable-length, m5stack, port-a, pahub, seeed, sparkfun, adafruit, dfrobot, base-shield, base-hat, shield, fermion, ltc4316, address-shifter, isolator, dfr0576, dfr0759, dfr1193, dfr0565]
 kind: sensor-plug
 alternatives: [can, rs485]
 evidence: researched
@@ -74,7 +74,8 @@ The order is that of the pins, from one end of the plug to the other.
 | Flight controllers (Pixhawk) | JST GH, 1.25 mm, with a lock | plus, SCL, SDA, ground [12] | **5 V on the plus wire,** on the I2C port and on the one for a GPS; the signals have 3.3 V [12] | I2C |
 
 - **Do not trust the colours.** Yellow is SCL on a Grove cable [1] and SDA on one of M5Stack [6]. The places are the same, so the parts fit. Read the letters beside the plug.
-- **Hiwonder and Yahboom** use white 4-pin plugs of their own on many boards. We found no page of theirs with the order of the pins: read the print on both boards, and measure before the first contact.
+- **Yahboom** uses JST PH with four pins, for two things. A **serial** plug has plus, ground, TX, RX, on its [ROS-WiFi camera](https://github.com/YahboomTechnology/ROS-WiFi-CAM-Module) too (the picture in its first lesson). An **I2C** plug has plus, SCL, SDA, ground on the [8-LP](https://www.yahboom.store/products/8-lp), the [voice module](https://www.yahboom.store/products/voice_module_asr-tts) and version 2.0 of the [4-channel motor driver](https://www.yahboom.store/products/quad-md-module). **The shop page of that driver shows a second order as well:** plus, ground, SCL, SDA, in another photo of the board and in its table of pins. In the wrong one, ground meets a signal. All read on photos: go by the print on your own board, and measure before the first contact. Plus is 5 V. The order fits neither STEMMA nor Gravity, though the plug goes in.
+- **Hiwonder** uses white 4-pin plugs of its own on many boards. We found no page with the order of the pins: read the print on both boards, and measure before the first contact.
 - **Lolin's D1 Mini Pro** has the small Qwiic plug with another order: ground, SDA, SCL, plus [9].
 
 ## What fits what

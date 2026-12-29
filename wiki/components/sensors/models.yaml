@@ -1227,11 +1227,11 @@
   does: The smallest one here, on Yahboom's ESP32 car
   specs: {range_m: 12, range_dark_m: 4, min_range_m: 0.05, points_per_s: 4000, rate_hz: "6-12", angle_step_deg: 0.54, logic_v: 3.3, error_mm: 20, sunlight_lux: 60000, voltage_v: "4.8-5.2", mass_g: 45, size_mm: "38.6 x 38.6 x 33.9"}
   interfaces: [uart]
-  price: {usd: 85, as_of: 2026-12-24, url: "https://aifitlab.com/products/ydlidar-t-mini-plus-lidar", at: distributor}
+  price: {usd: 79, as_of: 2026-12-29, url: "https://www.yahboom.store/products/t-mini-plus-lidar", at: distributor}
   docs: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/YDLIDAR_T-mini_Plus_Datasheet.pdf?v=1771759127"
   checked: 2026-12-24
   page: 2d-lidar
-  note: "0.54° at 6 turns a second. Takes up to 1 A for a moment at the start; more than 5.2 V can damage it"
+  note: "0.54° at 6 turns a second. Takes up to 1 A for a moment at the start; more than 5.2 V can damage it. At Yahboom, with a USB adapter and its cable"
 
 - id: robotis-lds-03
   maker: robotis
@@ -2637,3 +2637,164 @@
   checked: 2026-12-29
   page: raspberry-pi-camera
   note: "For the Pi 4B and 5, both cables are in the bag. Fixed focus. It has a filter against infrared light, so an infrared lamp does not help it. The maker names no rate"
+
+# ---- Yahboom, and what it sells of others ----
+
+- id: yahboom-k230-vision-module
+  maker: yahboom
+  model: "K230 Vision Recognition Module, separate"
+  kind: smart-camera
+  does: "The chip of the HUSKYLENS 2 with a touch screen, Wi-Fi, seven free pins and over 30 ready programs, to change in MicroPython"
+  specs: {resolution_px: "1920 x 1080", rate_hz: "up to 60", ram_gb: 1, power_w: 4, voltage_v: 5, mass_g: 64.9, size_mm: "72 x 46 x 18.7"}
+  interfaces: [uart, i2c, gpio, usb-c, wifi, jst-ph]
+  price: {usd: 89, as_of: 2026-12-29, url: "https://www.yahboom.store/products/yahboom-k230-vision-module", at: maker}
+  docs: "https://www.yahboom.store/products/yahboom-k230-vision-module"
+  checked: 2026-12-29
+  page: smart-camera
+  note: "With a card of 32 GB and a small loudspeaker. 6 TOPS equivalent in the shop, a number that the maker of the chip does not give. The maker names no angle of view. The fan costs extra, with a bracket"
+
+- id: yahboom-k210-module
+  maker: yahboom
+  model: "K210 Vision Recognition Module, without a card"
+  kind: smart-camera
+  does: "A small camera with a touch screen on the older K210, for lessons in MicroPython with an Arduino, a Pico or an STM32"
+  specs: {power_w: 0.8, voltage_v: 5, size_mm: "57.3 x 41.2 x 17.4"}
+  interfaces: [uart, usb]
+  price: {usd: 49.99, as_of: 2026-12-29, url: "https://www.yahboom.store/products/k210-module", at: maker}
+  docs: "https://www.yahboom.store/products/k210-module"
+  checked: 2026-12-29
+  page: smart-camera
+  note: "A sale price, $56.99 before. Networks need a TF card, and not every card works: with one $59.99. Only a serial port, no I2C. Hiwonder's WonderMV is the same idea for less"
+
+- id: yahboom-imu-6-axis
+  maker: yahboom
+  model: "IMU sensor module, 6 axes (YB-MRA02)"
+  kind: imu
+  does: "Works out its own angles and gives them by USB-C, serial or I2C, for half the price of a BNO085 board"
+  specs: {rate_hz: "10-100", axes: 6, voltage_v: "3.3-5", mass_g: 3.9, size_mm: "31 x 24.6"}
+  interfaces: [usb-c, uart, i2c]
+  price: {usd: 15, as_of: 2026-12-29, url: "https://www.yahboom.store/products/yahboom-imu-sensor-modules", at: maker}
+  docs: "https://www.yahboom.store/products/yahboom-imu-sensor-modules"
+  checked: 2026-12-29
+  page: imu
+  note: "Chip ICM-42670-P and a processor of 72 MHz. 25 readings a second as it comes. Up to 16 g and 2,000 °/s. The rows of pins are in the bag, not soldered. The maker promises 0.05° for the tilt at rest and names no figure for the heading"
+
+- id: yahboom-imu-10-axis
+  maker: yahboom
+  model: "IMU sensor module, 10 axes"
+  kind: imu
+  does: "The same with a compass and a pressure sensor for the height"
+  specs: {rate_hz: "10-100", axes: 9, voltage_v: "3.3-5", mass_g: 3.9, size_mm: "31 x 24.6"}
+  interfaces: [usb-c, uart, i2c]
+  price: {usd: 19, as_of: 2026-12-29, url: "https://www.yahboom.store/products/yahboom-imu-sensor-modules", at: maker}
+  docs: "https://www.yahboom.store/products/yahboom-imu-sensor-modules"
+  checked: 2026-12-29
+  page: imu
+  note: "The tenth axis is the air pressure. Compass QMC5883P, pressure WF280A. With the compass alone $17"
+
+- id: angstrong-nuwa-hp60c
+  maker: angstrong
+  model: Nuwa-HP60C
+  kind: depth-camera
+  does: "The cheapest depth camera here, on many kit robots: for a room, best within 2 m"
+  specs: {range_m: "0.2-4", min_range_m: 0.2, fov_deg: "73.8 x 58.8", resolution_px: "640 x 480", rate_hz: 20, power_w: "up to 2", voltage_v: "4.75-5.25", mass_g: 56.2, size_mm: "90 x 19 x 25"}
+  interfaces: [usb]
+  price: {usd: 150, as_of: 2026-12-29, url: "https://www.yahboom.store/products/hp60c", at: distributor}
+  docs: "https://www.yahboom.store/products/hp60c"
+  figures_from: seller
+  checked: 2026-12-29
+  page: angstrong-nuwa-hp60c
+  note: "One infrared eye and a projector. USB 2.0. Indoors only. The maker's driver for ROS 2 is closed; an open one exists. With a bracket $170"
+
+- id: ydlidar-t-mini-plus-25m
+  maker: ydlidar
+  model: "T-mini Plus, 25 m version"
+  kind: 2d-lidar
+  does: "The same small case with twice the range, for a hall or a long corridor"
+  specs: {range_m: 25, min_range_m: 0.05, points_per_s: 4000, rate_hz: "6-12", angle_step_deg: 0.54, logic_v: 3.3, error_mm: 20, sunlight_lux: 60000, voltage_v: "4.8-5.2", mass_g: 45, size_mm: "38.6 x 38.6 x 33.9"}
+  interfaces: [uart]
+  price: {usd: 129, as_of: 2026-12-29, url: "https://www.yahboom.store/products/t-mini-plus-lidar", at: distributor}
+  docs: "https://www.yahboom.store/products/t-mini-plus-lidar"
+  figures_from: seller
+  checked: 2026-12-29
+  page: 2d-lidar
+  note: "The error is up to 12 m, then 80 mm. Not more points than the 12 m one: at 25 m and 6 turns a second they lie 24 cm apart (computed). No figure for dark things. Takes 0.84 A as it starts. With a USB adapter and its cable"
+
+- id: yahboom-tinyf
+  maker: yahboom
+  model: TinyF
+  kind: distance-sensor
+  does: "A narrow beam in a closed case with two screw holes, whose maker says what it still sees in full sun"
+  specs: {range_m: 4, min_range_m: 0.02, fov_deg: 3, rate_hz: "30-90", logic_v: 3.3, sunlight_lux: 100000, power_w: 0.14, voltage_v: "4-5.6", mass_g: 3.6, size_mm: "35.5 x 16.2 x 13.5"}
+  interfaces: [uart]
+  price: {usd: 17.99, as_of: 2026-12-29, url: "https://www.yahboom.store/products/tinyf", at: maker}
+  docs: "https://github.com/YahboomTechnology/TinyF-Module"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "Within 3 %. At 100,000 lux 4.4 m on white and 3.9 m on dark grey, 18 %. The shop says 4 m, the maker's manual 5 m. Serial only, at 115,200 baud. 30 readings a second as delivered; more needs another firmware. No protection against swapped wires. Size and figures are those of Waveshare's TOF MiniF (B), so probably the same module. With a USB adapter $19.99"
+
+- id: ydlidar-sdm18
+  maker: ydlidar
+  model: "SDM18, without case"
+  kind: distance-sensor
+  does: "A narrow beam up to 18 m for the price of a TF-Luna, 1.35 g light, for a drone or the front of a fast robot"
+  specs: {range_m: 18, min_range_m: 0.2, rate_hz: "50-250", logic_v: 3.3, error_mm: 30, sunlight_lux: 100000, power_w: 0.5, voltage_v: 3.3, mass_g: 1.35, size_mm: "21 x 15 x 7.9"}
+  interfaces: [uart, i2c, usb-c]
+  price: {usd: 31.99, as_of: 2026-12-29, url: "https://www.yahboom.store/products/sdm15", at: distributor}
+  docs: "https://akizukidenshi.com/goodsaffix/YDLIDAR_SDM18.pdf"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "18 m on a white thing of 80 %; no figure for dark ones. The error is up to 1 m, then 60 mm to 6 m, then 1 %. 100 readings a second are typical. 3.3 V only, never 5 V, and up to 150 mA. A small USB board and two cables are in the bag. With a case of 5.4 g $35.49. Serial at 921,600 baud"
+
+- id: yahboom-8-lp
+  maker: yahboom
+  model: "8-channel infrared line sensor (8-LP)"
+  kind: distance-sensor
+  does: "Eight eyes in a row with a chip of their own: it learns black and white at a button and tells the line over I2C, serial or eight pins"
+  specs: {range_m: 0.06, min_range_m: 0.005, voltage_v: 5, channels: 8, size_mm: "91.1 x 36.5 x 13.6"}
+  interfaces: [i2c, uart, digital, jst-ph]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.yahboom.store/products/8-lp", at: maker}
+  docs: "https://github.com/YahboomTechnology/8-Channel-tracking-module"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "For lines 0.5 to 6 cm wide. Address 0x12. I2C and the pins say only black or white for each eye; how dark comes over serial alone. Wait 20 seconds after each start, says the maker, and its table names no protection against other light. The maker does not name the voltage of the signals"
+
+- id: yahboom-8-gs
+  maker: yahboom
+  model: "8-channel line sensor for coloured lines, red light (8-GS)"
+  kind: distance-sensor
+  does: "Eight eyes with visible light, for a green or blue line that infrared eyes do not see"
+  specs: {range_m: 0.022, min_range_m: 0.014, voltage_v: 5, channels: 8, size_mm: "91.1 x 38.8 x 12.1"}
+  interfaces: [digital]
+  price: {usd: 9.9, as_of: 2026-12-29, url: "https://www.yahboom.store/products/yahboom-8-gs", at: maker}
+  docs: "https://www.yahboom.store/products/yahboom-8-gs"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "Choose the light by the line: on white, red light sees green, cyan, blue and black, green light sees red, blue, purple and black, blue light sees yellow, red, green and black. White is for black lines only. Mount it 18 mm above the floor, says the lesson; the shop writes 14 to 22 mm in its table and 16 to 24 elsewhere. Three pins choose the eye, one answers"
+
+- id: vanjee-wlr-722
+  maker: vanjee
+  model: "WLR-722, 32 lines"
+  kind: 3d-lidar
+  does: "All round with 32 regular lines, 40 m on dark things, and it runs straight from a 24 V battery of either kind"
+  specs: {range_dark_m: 40, min_range_m: 0.2, fov_deg: "360 x 62", rate_hz: 10, angle_step_deg: 0.3, axes: 6, error_mm: 20, power_w: 5, voltage_v: "12-32", mass_g: 265, size_mm: "Ø75 x 75"}
+  interfaces: [ethernet]
+  price: {usd: 749, as_of: 2026-12-29, url: "https://www.yahboom.store/products/wlr-722-32", at: distributor}
+  docs: "https://www.yahboom.store/products/wlr-722-32"
+  figures_from: seller
+  checked: 2026-12-29
+  page: livox-mid-360
+  note: "Sees from 12° below to 50° above the horizon, with 2° between the lines. IP67. The supply must give more than 20 W. With Yahboom's cable for network, power and GPS"
+
+- id: yahboom-ros-wifi-camera
+  maker: yahboom
+  model: "ROS-WiFi camera module"
+  kind: camera
+  does: "A small closed camera that is a ROS 2 topic by itself: an ESP32-S3 sends its pictures over Wi-Fi with micro-ROS"
+  specs: {voltage_v: 5, power_w: 1.25, mass_g: 18.6, size_mm: "48 x 37.5 x 14"}
+  interfaces: [wifi, uart]
+  price: {usd: 26, as_of: 2026-12-29, url: "https://www.yahboom.store/products/ros-wifi", at: maker}
+  docs: "https://github.com/YahboomTechnology/ROS-WiFi-CAM-Module"
+  checked: 2026-12-29
+  page: esp32-camera
+  note: "2 megapixels; the maker names neither the size nor the rate of the picture that arrives. Up to 20 m. The power is computed from 250 mA. A USB adapter to tell it your Wi-Fi is in the bag. On two small servos $39"

@@ -3,7 +3,7 @@ type: part
 name: DC motor drivers
 summary: The H-bridge boards between a microcontroller and brushed motors, from 1 A for small wheels to 21 A for one strong motor, and boards that count the encoders and hold the speed by themselves; leave the old L298N, which burns about 2 V, on the shelf.
 tags: []
-keywords: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, drv8874, tb9051ftg, g2, at8236, dfr0601, motor-driver-hat, ros-expansion-board, rrc-lite, yahboom, hiwonder, dfrobot, pololu, pwm, gear-motor, grove, i2c, dri0042, dri0041, dri0040, hr8833, dfr0513, rc-control]
+keywords: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, drv8874, tb9051ftg, g2, at8236, dfr0601, motor-driver-hat, ros-expansion-board, yahboom, hiwonder, dfrobot, pololu, pwm, gear-motor, grove, i2c, dri0042, dri0041, dri0040, hr8833, dfr0513, rc-control]
 kind: dc-driver
 alternatives: [odrive]
 evidence: researched
@@ -18,8 +18,6 @@ and the power. Match it to the motor's **stall** current.
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-**DC motor driver**
-
 | Model | Maker | Logic (V) | Supply (V) | Channels | Rated current (A) | Peak current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | DRV8833 dual carrier (2130) | Pololu | — | 2.7-10.8 | 2 | 1.2 | 2 | — | — | PWM | [$10.95](https://www.pololu.com/product/2130), 2026-12-23 | [2026-12-23](https://www.pololu.com/product/2130) | — |
@@ -31,8 +29,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | G2 high-power driver 24v21 (2995) | Pololu | — | 6.5-34 | 1 | 21 | — | 5 | 33 × 20 | PWM | [$56.95](https://www.pololu.com/product/2995), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2995/specs) | Supply 40 V at the very most. The shop sells few to each buyer |
 | Dual DC motor driver, 12 A (DFR0601) | DFRobot | — | 6.5-37 | 2 | 12 | 70 | — | 50 × 50 × 12.5 | PWM | [$29](https://www.dfrobot.com/product-1861.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-1861.html) | The peak is for 0.1 s. It switches off above 37.5 V, below 6.3 V and when too hot |
 | Motor Driver HAT | Waveshare | — | 6-12 | 2 | — | — | — | 65 × 30 | I2C | [$13.99](https://www.waveshare.com/motor-driver-hat.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/motor-driver-hat.htm) | With a TB6612FNG and a PCA9685. It feeds the Raspberry Pi too, and has no plugs for encoders |
-| 2-channel driver module, AT8236 | Yahboom | — | 5-17 | 2 | 3 | 6 | 22 | 65 × 56 | PWM | [$11.90](https://www.yahboom.store/products/dual-md-module), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/dual-md-module) | One drawing on its page says 5 to 12 V |
-| 4-channel encoder motor driver module | Yahboom | — | 5-12.6 | 4 | — | — | — | — | I2C, UART, USB, quadrature encoder | [$15](https://www.yahboom.store/products/quad-md-module), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/quad-md-module) | Its page gives no current. Four AT8236 |
+| 2-channel driver module, AT8236 | Yahboom | — | 5-17 | 2 | 2 | 4 | 22 | 65 × 56 | PWM | [$11.90](https://www.yahboom.store/products/dual-md-module), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/dual-md-module) | The maker names three currents: 2 A and 4 A in its document, which stand here, 3 and 6 A in the table of its shop, 3.6 and 6 A in the text above it. 5 to 12 V recommended, 17 V the limit. Gives 5 V, 3 A, for the controller |
+| 4-channel encoder motor driver module | Yahboom | — | 5-12.6 | 4 | 4 | 5.5 | 22.4 | 65 × 56 × 13.4 | I2C, UART, USB C, quadrature encoder, JST PH | [$15](https://www.yahboom.store/products/quad-md-module), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/quad-md-module) | Four AT8236. 4 A is the maker's word; for its 2-channel board with the same chip it writes 2 A. The table says 5 to 12 V, the text asks for a pack of 12.6 V with 520 motors. Address 0x26. The maker's list of commands names no time limit: it may keep its last speed when your program stops |
 | 4-channel encoder motor driver | Hiwonder | — | 5-15 | 4 | 2 | 2.5 | — | — | quadrature encoder | [$9.99](https://www.hiwonder.com/products/4-channel-encoder-motor-driver), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/4-channel-encoder-motor-driver) | Four SA8870C. It passes the encoder signals on |
 | Grove I2C Motor Driver, TB6612FNG (108020103) | Seeed Studio | 3.3-5 | 2.5-13.5 | 2 | 1.2 | 3.2 | 13 | 60 × 40 × 12 | Grove, I2C, screw terminal | [$10.98](https://www.seeedstudio.com/Grove-I2C-Motor-Driver-TB6612FNG-p-3220.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-I2C_Motor_Driver-TB6612FNG/) | Address 0x14, can be changed. No plugs for encoders. We found no time limit in its library: if I2C falls silent, a motor may keep its last order |
 | DC Motor Driver HAT for Raspberry Pi, with encoder plugs (DFR0592) | DFRobot | — | 7-12 | 2 | 1.2 | 2 | — | 65 × 30 | I2C, PWM, quadrature encoder, screw terminal | [$14.90](https://www.dfrobot.com/product-1911.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0592) | Address 0x10, the same as DFRobot's IO boards for the Pi: before you use both, give this one another with the maker's library. The shop says 1.2 A all day, the maker's wiki 2 A. Three lithium cells are too much when full, 12.6 V |
@@ -40,13 +38,6 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Dual DC motor driver, 7 A (DRI0041) | DFRobot | 3.3-5 | 7-24 | 2 | 7 | 50 | 32 | 55 × 55 | PWM | [$21](https://www.dfrobot.com/product-1534.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dri0041) | 27 V is the limit: too tight for a full 24 V pack that a braking motor lifts. A pin must give 3 to 11 mA, and high begins at 3.0 V. The maker names no protection against heat, a short circuit or swapped wires |
 | HR8833 dual driver (DRI0040) | DFRobot | 3.3-5 | 3.3-10 | 2 | 1.5 | — | — | 18 × 13 | PWM | [$4.50](https://www.dfrobot.com/product-1492.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dri0040) | One or two lithium cells, not three. The chip is not TI's DRV8833 but one that is used like it |
 | Dual DC motor driver on servo pulses, 3 A (DFR0513) | DFRobot | 3.3-5 | 7-12 | 2 | 3 | 6 | 35 | 90 × 30 | PWM | [$14.90](https://www.dfrobot.com/product-1718.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0513) | Pulses of 1 to 2 ms, 50 times a second; the middle stops. 12 V in the table, 40 V as a limit in the text above it: stay with 12. After more than 6 A it switches off until you take the power away and give it again. The maker does not say what it does when the pulses stop |
-
-**Robot controller**
-
-| Model | Maker | Axes | Clock (MHz) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|
-| ROS robot control board V4.0 | Yahboom | 9 | — | 12 | 46 | 85 × 56 | USB, UART, CAN, TTL bus, PWM, quadrature encoder | [$79](https://www.yahboom.store/products/ros-driver-board), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/ros-driver-board) | STM32F103RCT6. Feeds a Raspberry Pi 5 over USB-C. Older versions have another motion sensor |
-| RRC Lite | Hiwonder | 6 | 168 | 6-14 | 32 | 85 × 56 × 17 | USB, UART, I2C, TTL bus, PWM, quadrature encoder | [$39.99](https://www.hiwonder.com/products/rrc-lite), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/rrc-lite) | STM32F407VET6. Feeds a Raspberry Pi 5 with 5 A |
 <!-- models:end -->
 
 ## Which one
@@ -56,7 +47,7 @@ Start from the motor's **stall** current and your battery:
 | Motor stalls at | Battery | Take |
 |---|---|---|
 | up to 2 A: TT, N20 | 1 or 2 lithium cells | DRV8833; DFRobot's HR8833 for half the money |
-| up to 3 A | 2 or 3 cells | TB6612FNG, or Yahboom's AT8236 board with plugs for the encoders |
+| up to 3 A | 2 or 3 cells | TB6612FNG, or Yahboom's AT8236 board with plugs for the encoders. Its maker names three currents for it: plan with the lowest, 2 A all day |
 | up to 5 A: 25 and 37 mm | 12 or 24 V | TB9051FTG, one for each motor; DRV8874 if the current must be limited |
 | two motors, up to 7 A all day | 12 V | DFRobot DRI0041 |
 | two strong motors, up to 12 A all day | 12 or 24 V | DFRobot DFR0601 |
@@ -69,8 +60,7 @@ Start from the motor's **stall** current and your battery:
 - **From a remote control straight to two motors:** DFRobot's DFR0513 takes the pulses of an RC receiver, or of two servo pins [8]. Wheels off the floor first: switch the transmitter off, and see whether the motors stop.
 - **Yahboom's 4-channel module** has an STM32 that counts four encoders and holds the speed. Your computer only sends the wanted speeds, over
   I2C or serial [3]. Hiwonder's 4-channel driver looks alike, but it passes the encoder signals on, so your own chip must count.
-- **Yahboom's ROS control board and Hiwonder's RRC Lite** add a motion sensor, servo plugs and a strong 5 V supply for a Raspberry Pi 5: the whole
-  lower half of a robot car. [OHHO OmniBot](../../robots/ohho-omnibot.md) drives on an earlier version of the first.
+- **The whole lower half of a robot car,** with a motion sensor, servo plugs and 5 V for a Raspberry Pi 5: [robot control boards](../microcontrollers/robot-control-boards.md) of Yahboom and Hiwonder.
 - **Waveshare's Motor Driver HAT** sits on a Raspberry Pi and takes orders over I2C, but has no plugs for encoders [4]. **DFRobot's** has them, for two motors of about 1 A, and a chip that counts [6]. It wants 7 to 12 V: two lithium cells, not three.
 - **A lesson board** gets its motors from [an extra board](../microcontrollers/dfrobot-unihiker.md#make-a-robot-of-it).
 - **Seeed's Grove I2C Motor Driver** turns two small motors over two wires, when a board has no pins left. It has no encoders either, and an order stays until the next one comes: we found no time limit in [its library](https://github.com/Seeed-Studio/Grove_Motor_Driver_TB6612FNG). Let the wheels hang free and pull the I2C plug before you trust it with a robot.

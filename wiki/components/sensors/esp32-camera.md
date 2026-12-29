@@ -3,11 +3,11 @@ type: part
 name: Cameras on an ESP32
 summary: "What a small camera on an ESP32-S3 gives: pictures a second, delay to the PC, which sensors compress by themselves, what the chip can recognise alone, and the traps that cost a day - its clock against the motors' PWM, broken pictures, heat and a crowded Wi-Fi."
 tags: [esp32, computer-vision, edge-ai, iot, low-cost]
-keywords: [camera, esp32-cam, esp32-s3, dfrobot, dfr1154, gc2145, night-vision, infrared, xiao, xiao-esp32s3-sense, ov2640, ov3660, ov5640, gc0308, hm0360, jpeg, dvp, video-streaming, fpv, latency, psram, face-detection, yolo11n, espdet-pico, apriltag, esp-dl]
+keywords: [camera, esp32-cam, esp32-s3, dfrobot, dfr1154, yahboom, ros-wifi, micro-ros, gc2145, night-vision, infrared, xiao, xiao-esp32s3-sense, ov2640, ov3660, ov5640, gc0308, hm0360, jpeg, dvp, video-streaming, fpv, latency, psram, face-detection, yolo11n, espdet-pico, apriltag, esp-dl]
 kind: camera
 alternatives: [usb-camera, raspberry-pi-camera, smart-camera]
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # Cameras on an ESP32
@@ -20,9 +20,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **Camera**
 
-| Model | Maker | Pixels | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|
-| OV5640 camera for the XIAO ESP32-S3 Sense, with heat sinks | Seeed Studio | 2592 × 1944 | dvp | [$11.99](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html), 2026-12-28 | [2026-12-28](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html) | Two heat sinks are in the pack: the sensor gets hot |
+| Model | Maker | Pixels | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| OV5640 camera for the XIAO ESP32-S3 Sense, with heat sinks | Seeed Studio | 2592 × 1944 | — | — | — | — | dvp | [$11.99](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html), 2026-12-28 | [2026-12-28](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html) | Two heat sinks are in the pack: the sensor gets hot |
+| ROS-WiFi camera module | Yahboom | — | 1.25 | 5 | 18.6 | 48 × 37.5 × 14 | Wi-Fi, UART | [$26](https://www.yahboom.store/products/ros-wifi), 2026-12-29 | [2026-12-29](https://github.com/YahboomTechnology/ROS-WiFi-CAM-Module) | 2 megapixels; the maker names neither the size nor the rate of the picture that arrives. Up to 20 m. The power is computed from 250 mA. A USB adapter to tell it your Wi-Fi is in the bag. On two small servos $39 |
 
 **Microcontroller board**
 
@@ -34,6 +35,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 The usual board with such a camera is the **XIAO ESP32-S3 Sense**. Its figures and price, and what else to know, are on the page of the [XIAO boards](../microcontrollers/seeed-xiao.md). [DFRobot's boards](../microcontrollers/dfrobot-boards.md#the-camera-boards) carry another sensor, the GC2145, which makes no JPEG.
 
 Lines without a source number are the wiki's own advice.
+
+**A picture as a ROS 2 topic without a program of yours:** Yahboom's ROS-WiFi module. You tell it your Wi-Fi and the address of the computer over a serial line, and start the [micro-ROS](../../software/firmware/micro-ros.md) agent for Humble in Docker [12]. It wants a Wi-Fi of 2.4 GHz with a router, and a new setting whenever the computer gets another address. Its program is closed, so a program of your own that sends JPEG by UDP stays the better way for a robot that steers by the picture.
 
 ## Which sensor
 
@@ -97,3 +100,4 @@ The time of the network alone, by Espressif. S31 and P4 are its newer chips.
 9. [NanoCockpit: a nano-drone that follows a person](https://arxiv.org/abs/2601.07476), accessed 2026-12-28
 10. [Espressif: esp32-camera, README](https://github.com/espressif/esp32-camera), accessed 2026-12-28
 11. [Hackster: vision boards with a microcontroller compared, 2024](https://hackster.io/limengdu0117/2024-mcu-ai-vision-boards-performance-comparison-998505), accessed 2026-12-29
+12. [Yahboom: lessons for the ROS-WiFi camera](https://github.com/YahboomTechnology/ROS-WiFi-CAM-Module), accessed 2026-12-29

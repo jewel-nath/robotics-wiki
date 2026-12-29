@@ -3,11 +3,11 @@ type: part
 name: Frames, sheets, screws and inserts
 summary: "What holds a robot together: slotted aluminium profiles, plates of aluminium, polycarbonate and carbon fibre that a service cuts to your drawing, heat-set inserts for printed parts, and the screws. Which one for a first frame, and why frames come loose."
 tags: [3d-printed, beginner-friendly, low-cost]
-keywords: [frame, chassis, extrusion, aluminium-profile, 2020, t-slot, v-slot, gorail, t-nut, heat-set-insert, threaded-insert, m3, m4, screw, stand-off, nylon, sheet-metal, laser-cutting, 5052, aluminium, polycarbonate, acrylic, plywood, carbon-fibre, thread-locker]
+keywords: [frame, chassis, extrusion, aluminium-profile, 2020, t-slot, v-slot, gorail, t-nut, heat-set-insert, threaded-insert, m3, m4, screw, stand-off, nylon, sheet-metal, laser-cutting, 5052, aluminium, polycarbonate, acrylic, plywood, chassis-kit, yahboom, carbon-fibre, thread-locker]
 kind: [extrusion, screw, sheet, frame-part]
 alternatives: [wheel-caster, bearing-belt-gearbox]
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # Frames, sheets, screws and inserts
@@ -43,10 +43,11 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **Frame part**
 
-| Model | Maker | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|
-| 120 mm robot body | Maker's Pet | — | — | — | [$20](https://makerspet.com/product/120mm-robot-body/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/120mm-robot-body/) | With its screws and the hex key. The files are open, so you can print it yourself |
-| N20 motor clamps, pair | Maker's Pet | 4.3 | 24.8 × 24 × 12 | — | [$2.50](https://makerspet.com/product/n20-motor-precision-clamps/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/n20-motor-precision-clamps/) | The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open |
+| Model | Maker | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|
+| 120 mm robot body | Maker's Pet | — | — | — | — | [$20](https://makerspet.com/product/120mm-robot-body/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/120mm-robot-body/) | With its screws and the hex key. The files are open, so you can print it yourself |
+| N20 motor clamps, pair | Maker's Pet | — | 4.3 | 24.8 × 24 × 12 | — | [$2.50](https://makerspet.com/product/n20-motor-precision-clamps/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/n20-motor-precision-clamps/) | The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open |
+| Aluminium chassis kit, two driven wheels, without battery | Yahboom | 12 | 909 | 228 × 148 × 102 | I2C, UART, quadrature encoder | [$99](https://www.yahboom.store/products/smart-robot-car-chassis-kit), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/smart-robot-car-chassis-kit) | Carries 8 kg, says the maker. Four driven wheels $119, over 10 kg straight on but only 4 kg when it turns on the spot. With a battery of three cells $10 more. No motion sensor, no Wi-Fi |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -58,6 +59,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | A first frame that will still change | 20 x 20 mm profile | cut with a hacksaw, and everything can slide |
 | The same without a saw | goRAIL | cut and threaded at the ends |
 | A base of 25 kg and more | profile of 30 or 40 mm | [Mobile ALOHA](../../robots/mobile-aloha.md) uses 40 x 40, [AhaRobot](../../robots/aharobot.md) 30 mm. No row yet: on 2026-12-25 we found no page with both figures and a price |
+| **A small metal base tomorrow, without a drawing** | Yahboom's aluminium chassis kit | two plates of 2 mm full of holes, 228 x 148 mm, with motors, wheels and a [driver that holds the speed](../motor-drivers/dc-motor-driver.md). Its small controller has no Wi-Fi: put your own board on top. Four driven wheels carry over 10 kg straight on, and only 4 kg when they turn on the spot [5] |
 | A flat or bent metal part | 5052 aluminium, cut to order | made for bending; 1 to 12.7 mm thick [1] |
 | A clear cover that may get a knock | polycarbonate | tough. Acrylic is clearer, and it cracks |
 | A light and stiff plate | carbon fibre | dear; see the trap about dust and current |
@@ -113,3 +115,4 @@ A floor of 330 x 300 mm that lies on two wheels 300 mm apart and carries 14 kg i
 2. [SendCutSend: polycarbonate](https://sendcutsend.com/materials/polycarbonate/), accessed 2026-12-25
 3. [Fischbach and Weinberg: creep of printed PLA in bending, page 13](https://arxiv.org/abs/2302.11240), accessed 2026-12-28
 4. [LeKiwi: assembly guide](https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/Assembly.md), accessed 2026-12-28
+5. [Yahboom: aluminium chassis kit](https://www.yahboom.store/products/smart-robot-car-chassis-kit), accessed 2026-12-29

@@ -439,3 +439,44 @@
   checked: 2026-12-29
   page: wheel-caster
   note: "The price is for four, two left and two right. 37.5 mm wide. A hexagonal hole of 7 mm: the coupling is bought apart. The maker does not say whether the 10 kg are for one wheel. 18 sets in stock on the day"
+
+# ---- Yahboom ----
+
+- id: yahboom-mecanum-97mm
+  maker: yahboom
+  model: "Mecanum wheels, 97 mm, set of four with 6 mm couplings"
+  kind: wheel
+  does: "Four large plastic wheels for 37 mm motors, with the couplings in the bag: a fifth of the price of the metal set"
+  specs: {wheel_diameter_mm: 97, mass_g: 143, size_mm: "Ø97 x 47.6"}
+  interfaces: []
+  price: {usd: 35.6, as_of: 2026-12-29, url: "https://www.yahboom.store/products/mecanum-wheel", at: maker}
+  docs: "https://www.yahboom.store/products/mecanum-wheel"
+  checked: 2026-12-29
+  page: wheel-caster
+  note: "The price is for all four, two left and two right, the mass for one. The maker names no load. The same with 3 mm couplings. 80 mm $25.09 in ABS or $34.60 in nylon, 65 mm $29.70, 60 mm for TT motors $26.99"
+
+- id: yahboom-tyre-65mm
+  maker: yahboom
+  model: "Rubber wheel, 65 mm, classic"
+  kind: wheel
+  does: "The tyre of most small robot cars, for almost nothing"
+  specs: {wheel_diameter_mm: 67.5, mass_g: 36.5, size_mm: "Ø67.5 x 26.5"}
+  interfaces: []
+  price: {usd: 1.29, as_of: 2026-12-29, url: "https://www.yahboom.store/products/wheel-set", at: maker}
+  docs: "https://www.yahboom.store/products/wheel-set"
+  checked: 2026-12-29
+  page: wheel-caster
+  note: "For one wheel. Its real diameter is 67.5 mm: put that into your program. A coupling for a shaft of 3 or 6 mm costs $0.49 more"
+
+- id: yahboom-wheeled-chassis-2wd
+  maker: yahboom
+  model: "Aluminium chassis kit, two driven wheels, without battery"
+  kind: frame-part
+  does: "Two plates, two 520 motors with encoders, tyres, two casters, a driver that holds the speed and a small controller, to screw together"
+  specs: {voltage_v: 12, mass_g: 909, size_mm: "228 x 148 x 102"}
+  interfaces: [i2c, uart, quadrature-encoder]
+  price: {usd: 99, as_of: 2026-12-29, url: "https://www.yahboom.store/products/smart-robot-car-chassis-kit", at: maker}
+  docs: "https://www.yahboom.store/products/smart-robot-car-chassis-kit"
+  checked: 2026-12-29
+  page: frame-fastener
+  note: "Carries 8 kg, says the maker. Four driven wheels $119, over 10 kg straight on but only 4 kg when it turns on the spot. With a battery of three cells $10 more. No motion sensor, no Wi-Fi"

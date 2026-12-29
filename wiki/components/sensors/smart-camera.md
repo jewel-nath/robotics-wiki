@@ -3,7 +3,7 @@ type: part
 name: Smart cameras
 summary: "Cameras with a processor of their own that run a neural network and send out a result, not only a picture: HUSKYLENS, Grove Vision AI, reCamera, MaixCAM, OpenMV, Limelight and OAK-1, how many pictures a second each really makes, how a network of your own gets onto it, and how its answer reaches the robot."
 tags: [computer-vision, edge-ai, ros2, esp32, arduino]
-keywords: [smart-camera, ai-camera, vision-sensor, huskylens, huskylens-2, recamera, recamera-pro, recamera-gimbal, grove-vision-ai-v2, sensecraft, himax, wiseeye2, hx6538, ethos-u55, openmv, openmv-n6, openmv-ae3, stm32n6, maixcam, maixcam-pro, maixcam2, maixpy, maixhub, sipeed, sg2002, k210, k230, rv1126b, wondermv, wondercam, wondermk, canmv, limelight, oak-1, oak-4, depthai, rvc2, rvc4, imx500, npu, object-detection, apriltag, line-following, face-recognition, custom-model, cvimodel, rknn, kmodel, tflite, poe-camera, modbus]
+keywords: [smart-camera, ai-camera, vision-sensor, huskylens, huskylens-2, recamera, recamera-pro, recamera-gimbal, grove-vision-ai-v2, yahboom, aimotion, sensecraft, himax, wiseeye2, hx6538, ethos-u55, openmv, openmv-n6, openmv-ae3, stm32n6, maixcam, maixcam-pro, maixcam2, maixpy, maixhub, sipeed, sg2002, k210, k230, rv1126b, wondermv, wondercam, wondermk, canmv, limelight, oak-1, oak-4, depthai, rvc2, rvc4, imx500, npu, object-detection, apriltag, line-following, face-recognition, custom-model, cvimodel, rknn, kmodel, tflite, poe-camera, modbus]
 kind: smart-camera
 alternatives: [raspberry-pi-camera, esp32-camera, luxonis-oak-d, usb-camera]
 evidence: researched
@@ -45,6 +45,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | OAK-1 W | Luxonis | 95 × 72 | 4056 × 3040 | — | — | 1.4 | — | — | — | 53 | 36 × 54.5 × 27.8 | USB C | [$319](https://shop.luxonis.com/products/oak-1-w), 2026-12-29 | [2026-12-29](https://docs.luxonis.com/hardware/products/oak-1-w) | With the sensor IMX378. For a surcharge with the OV9782, which has a global shutter and 1 megapixel. Needs a computer on its cable |
 | OAK-1 W PoE | Luxonis | 95 × 72 | 4056 × 3040 | — | — | 1.4 | — | — | — | 294 | 81.9 × 81.9 × 31 | ethernet, PoE | [$429](https://shop.luxonis.com/products/oak-1-w-poe), 2026-12-29 | [2026-12-29](https://docs.luxonis.com/hardware/products/oak-1-w-poe) | IP67. PoE is 802.3af, Class 3. With the sensor IMX378. Those made after May 2026 have no storage (eMMC) inside |
 | OAK 4 S | Luxonis | 67.3 × 53 | 8000 × 6000 | — | 8 | 48 | — | up to 25 | — | 325 | 58.2 × 58.2 × 71.2 | ethernet, PoE, USB C | [$949](https://shop.luxonis.com/products/oak-4-s-ea), 2026-12-29 | [2026-12-29](https://docs.luxonis.com/hardware/platform/rvc/rvc4) | IP67. The version with autofocus. 48 TOPS with int8; its shop writes 52. Full speed needs PoE+ (802.3at) or 25 W on USB |
+| K230 Vision Recognition Module, separate | Yahboom | — | 1920 × 1080 | up to 60 | 1 | — | — | 4 | 5 | 64.9 | 72 × 46 × 18.7 | UART, I2C, GPIO, USB C, Wi-Fi, JST PH | [$89](https://www.yahboom.store/products/yahboom-k230-vision-module), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/yahboom-k230-vision-module) | With a card of 32 GB and a small loudspeaker. 6 TOPS equivalent in the shop, a number that the maker of the chip does not give. The maker names no angle of view. The fan costs extra, with a bracket |
+| K210 Vision Recognition Module, without a card | Yahboom | — | — | — | — | — | — | 0.8 | 5 | — | 57.3 × 41.2 × 17.4 | UART, USB | [$49.99](https://www.yahboom.store/products/k210-module), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/k210-module) | A sale price, $56.99 before. Networks need a TF card, and not every card works: with one $59.99. Only a serial port, no I2C. Hiwonder's WonderMV is the same idea for less |
 <!-- models:end -->
 
 The [Raspberry Pi AI Camera](raspberry-pi-camera.md) belongs here too. It stands with the other cameras for a Raspberry Pi.
@@ -60,7 +62,7 @@ The [Raspberry Pi AI Camera](raspberry-pi-camera.md) belongs here too. It stands
 | Grove Vision AI V2 | a face detector, only 96 x 96 | 30, at 0.35 W | an author whose test Seeed quotes; the network alone [5]. For 480 x 480 on the same chip Seeed promises 10 [32] |
 | reCamera 2002, all versions | YOLO11n, 640 x 640 | up to 20: 50 ms from picture to result, 1.5 W | Seeed [6] |
 | reCamera Pro | YOLO11n, 640 x 640 | 50 (20 ms) | the test that Seeed's shop links to, without the camera itself. An earlier run drew 5.0 to 5.6 W [7]. Seeed's page of the 4 GB one says 43 |
-| HUSKYLENS 2, WonderMK K230 | YOLOv5s, size not named | at least 38 | the maker of the chip [8]. **We found no measurement of either camera** |
+| HUSKYLENS 2, WonderMK and Yahboom's K230 | YOLOv5s, size not named | at least 38 | the maker of the chip [8]. **We found no measurement of any of the three.** The shops repeat the chip's figures |
 | MaixCAM2 | YOLO11n, 640 x 640 | up to 113 | Sipeed, the network alone [9] |
 | OAK-1, all versions | YOLO11n, 640 x 640 | 13, with 78 ms until the result is in the computer | Luxonis [10] |
 | the same | YOLO11n, 416 x 416 | 28, with 36 ms | Luxonis [10] |
@@ -93,6 +95,7 @@ reCamera brings none [18]; an older page of its wiki says of the Gimbal "with co
 | Grove Vision AI V2 | I2C (0x62), UART, USB | [Arduino library](https://github.com/Seeed-Studio/Seeed_Arduino_SSCMA), MIT | [one person's package](https://github.com/chenbenlu/grove-vision-ai-v2-ros2) for Humble, MIT, with a message type of its own |
 | reCamera 2002 | USB, network cable, Wi-Fi in the `w` | blocks to click together (Node-RED): MQTT, HTTP, WebSocket. A serial port with pins only on the HQ PoE | [a demo](https://github.com/47982/recamera_ros2_vision) for Humble that publishes `Detection2DArray`, MIT |
 | reCamera Pro | the same, UART and two CAN | MQTT, HTTP and UART from its web page [15] | none found |
+| Yahboom's K230 and K210 | UART; the K230 has Wi-Fi and seven free pins too | programs for nine kinds of controllers, on Google Drive, without a licence | none for the K230 in its lessons |
 | MaixCAM | UART, I2C, USB, Wi-Fi | a protocol of its own over UART, [Modbus](https://wiki.sipeed.com/maixpy/doc/en/comm/modbus.html), MQTT | none by Sipeed |
 | OpenMV | UART, I2C, SPI, CAN, Wi-Fi | you write what it sends, in MicroPython | none that is kept up |
 | RS485 Vision AI Camera | Modbus RTU | a table of registers | none found |
@@ -110,6 +113,11 @@ The ROS 2 packages for the first three are the work of single people, with at mo
 - **The update wipes it** and needs a PC. Save what it has learned first [34].
 - **It gets hot.** A reviewer writes so, and that it hung several times while it sent video, with the firmware of 2025 [22].
 - **Its own lens sees little:** about 49° across, says the author of the ROS 2 package. For a robot that drives take the wide lens, 107.6° [23].
+
+**The three with a K230**
+
+- **Same chip, different care.** The HUSKYLENS 2 comes with skills to tap on and a library for Arduino. The WonderMK and [Yahboom's](https://www.yahboom.store/products/yahboom-k230-vision-module) are for people who write MicroPython. Yahboom's has a card, a small loudspeaker and the longest course of lessons in the box, for a little more than the WonderMK.
+- **4 W and no fan.** Yahboom gives 0.8 A at 5 V for its own [36], and sells the fan with a bracket. Feed it from a supply, not from a microcontroller's pin.
 
 **reCamera**
 
@@ -177,3 +185,4 @@ The ROS 2 packages for the first three are the work of single people, with at mo
 33. [Seeed Studio wiki: reCamera Gimbal, hardware](https://wiki.seeedstudio.com/recamera_gimbal_hardware_and_specs/), accessed 2026-12-29
 34. [DFRobot wiki: firmware of the HUSKYLENS 2](https://wiki.dfrobot.com/sen0638/docs/22673), accessed 2026-12-29
 35. [OpenMV documentation](https://docs.openmv.io/), accessed 2026-12-29
+36. [Yahboom: K230 vision module](https://www.yahboom.store/products/yahboom-k230-vision-module), with [its lessons](https://github.com/YahboomTechnology/K230-Vision-Module), accessed 2026-12-29

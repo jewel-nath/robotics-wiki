@@ -8,7 +8,7 @@ question: Which wheels and motors should my robot's base have?
 options: [dc-gear-motor, feetech-sts3215, waveshare-ddsm115, hoverboard-hub-motor, zltech-zllg, rev-maxswerve]
 recommendation: "Two driven wheels and casters, unless the task needs sideways driving: 37 mm gear motors with encoders up to about 6 kg, two Waveshare DDSM115 wheels up to 12 kg, two ZLTECH hub motors with one ZLAC8015D driver from 12 to 50 kg; three or four swerve modules when a heavy two-armed robot must move in any direction."
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # Choose a base and its motors
@@ -116,7 +116,7 @@ of 300 mm and a body of 350 x 330 mm; the arm turns to every side, each caster s
 
 | Motor | Driver |
 |---|---|
-| Gear motors | [DRV8833, TB6612FNG or a bigger H-bridge](../components/motor-drivers/dc-motor-driver.md), with a PID loop on the microcontroller; or a board that holds the speed of four motors by itself |
+| Gear motors | [DRV8833, TB6612FNG or a bigger H-bridge](../components/motor-drivers/dc-motor-driver.md), with a PID loop on the microcontroller; or a board that holds the speed of four motors by itself: [robot control boards](../components/microcontrollers/robot-control-boards.md), with what each does when the computer falls silent |
 | DDSM115 | inside the wheel; RS485 from any microcontroller, or [Waveshare's ESP32 board for them](../components/motors/waveshare-ddsm115.md) |
 | ZLTECH hub motors | [ZLAC8015D](../components/motor-drivers/zltech-zlac8015d.md), one for two wheels |
 | Hoverboard wheels | [ODrive](../components/motor-drivers/odrive.md), or their own board with free firmware |
@@ -130,7 +130,8 @@ computer, and remember that none of these motors holds a slope with the power of
 
 - **Only hard floors and no ramps:** the motors carry about twice the mass in the table.
 - **You own a hoverboard:** start with it. Its weak point is slow driving.
-- **You want to start tomorrow:** buy a finished base. A [TurtleBot](../robots/turtlebot.md) carries sensors, an AgileX Tracer
+- **You want to start tomorrow, and small:** Yahboom's [aluminium chassis kit](../components/mechanical/frame-fastener.md), $99 with two driven wheels, has plates, motors with encoders, tyres, casters and the driver. It carries 8 kg by its maker's word. Your own board and the battery go on top.
+- **You want to start tomorrow, and larger:** buy a finished base. A [TurtleBot](../robots/turtlebot.md) carries sensors, an AgileX Tracer
   carries the four arms of [Mobile ALOHA](../robots/mobile-aloha.md).
 - **Learning on a table:** [Makerspet](../robots/makerspet.md) and [ROSMO](../robots/rosmo.md) show the whole small base with files and code.
 

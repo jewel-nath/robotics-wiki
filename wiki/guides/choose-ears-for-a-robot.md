@@ -27,7 +27,7 @@ For a robot that people talk to. Hearing is harder than speaking: the person sta
 - **It only talks with somebody at the same table:** ReSpeaker Lite on USB, $22.41. It takes out echo and noise too, and tells no direction [4].
 - **A demo in a loud hall, or a class:** a button to talk and a microphone in the hand. This beats every array here, and it is the wiki's own advice.
 - **An ESP32 with a face:** a board with a screen, two microphones and the same echo wire: [Choose a desk pet board](choose-a-desk-pet-board-and-parts.md).
-- **Only "come", "stop" and "light on", and no network:** a [module with fixed commands](../components/displays-audio/microphone-speaker.md), $16.90. It gives a number for each command and understands nothing else.
+- **Only "come", "stop" and "light on", and no network:** a [module with fixed commands](../components/displays-audio/microphone-speaker.md): DFRobot's for $16.90, or Yahboom's for $19, which also answers in words. It gives a number for each command and understands nothing else. DFRobot's learns 17 words of your own by voice, Yahboom's eight and a wake word. Beside running motors stand close: Yahboom's own table says 1 m in a noisy place.
 - **On an ESP32, but across a room or with a direction:** the XVF3800 with the ESP32 soldered on, $60.90. Read [its traps](#traps) first.
 
 Prices on 2026-12-29, without shipping. All models: [microphones, loudspeakers and amplifiers](../components/displays-audio/microphone-speaker.md).

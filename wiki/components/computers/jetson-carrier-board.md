@@ -3,7 +3,7 @@ type: part
 name: Carrier boards for a Jetson
 summary: A bare Jetson module has no plugs - which carrier board gives it power, network, CAN and cameras in a robot, which modules fit the same board, and the voltage of the battery that decides most choices.
 tags: [jetson, edge-ai]
-keywords: [carrier-board, base-board, jetson-orin-nano, orin-nx, agx-orin, thor, t5000, t4000, recomputer, j401, super-j401, j501, reserver-j501, j601, dsboard-ornx, jetson-orin-io-base, gmsl, so-dimm, super-mode, bsp, connect-tech, auvidea]
+keywords: [carrier-board, base-board, yahboom, jetson-orin-nano, orin-nx, agx-orin, thor, t5000, t4000, recomputer, j401, super-j401, j501, reserver-j501, j601, dsboard-ornx, jetson-orin-io-base, gmsl, so-dimm, super-mode, bsp, connect-tech, auvidea]
 kind: carrier-board
 alternatives: [seeed-recomputer, nvidia-jetson-orin]
 evidence: researched
@@ -82,7 +82,7 @@ Motors that brake push the voltage of the battery up. Stay well below the limit,
 
 - **"Super" is not for every board.** For the full 40 W of an Orin NX the board must feed the module with a higher voltage, and the cooler must take away 40 W [1]. Seeed warns that this mode **may damage an Orin NX for
   good on its older reComputer J401 board**, whose cooling is too weak [13]. The Robotics J401 and the Super J401 are made for it, with a cooler of your own [5][18].
-  Waveshare's page does not say whether its board can do it.
+  Waveshare's page does not say whether its board can do it. Yahboom's carrier for the Orin Nano and NX, built after NVIDIA's own and also for 9 to 19 V, names 45 W and Super mode, for two fifths more money than Waveshare's [21].
 - **The price is that of the board alone.** Module, cooler and SSD come on top, for all of them.
 - **CAN on the module is not CAN at a plug.** Every Orin module has a CAN controller [2]; the board needs a transceiver and a plug too. Look for "CAN" in the board's own list, and then
   whether a transceiver is behind it: on Seeed's Super J401 and its older J401 there is none [20].
@@ -114,3 +114,4 @@ Their prices are not compared here.
 18. [Seeed: reComputer Super J401 carrier board](https://www.seeedstudio.com/reComputer-Super-J401-Carrier-Board-p-6642.html), accessed 2026-12-29
 19. [Seeed: reServer Industrial J501 carrier board](https://www.seeedstudio.com/reServer-Industrial-J501-Carrier-board-for-Jetson-AGX-Orin-p-5950.html), accessed 2026-12-29
 20. [Seeed: hardware of the reComputer Super](https://wiki.seeedstudio.com/recomputer_jetson_super_hardware_interfaces_usage/) and [of the older J401](https://wiki.seeedstudio.com/J401_carrierboard_Hardware_Interfaces_Usage/), accessed 2026-12-29
+21. [Yahboom: Jetson carrier boards](https://www.yahboom.store/products/jetson-carrier-board), figures in its pictures, accessed 2026-12-29

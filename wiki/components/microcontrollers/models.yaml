@@ -347,16 +347,29 @@
 
 - id: yahboom-ros-control-board-v4
   maker: yahboom
-  model: ROS robot control board V4.0
+  model: "ROS robot control board V4.0 (YB-ERF01)"
   kind: robot-controller
   does: One board for a car with four encoder motors, servos and a motion sensor, beside a Raspberry Pi or Jetson
-  specs: {axes: 9, voltage_v: 12, mass_g: 46, size_mm: "85 x 56"}
-  interfaces: [usb, uart, can, ttl-bus, pwm, quadrature-encoder]
-  price: {usd: 79, as_of: 2026-12-24, url: "https://www.yahboom.store/products/ros-driver-board", at: maker}
+  specs: {axes: 9, sram_kb: 48, flash_kb: 256, voltage_v: 12, channels: 4, mass_g: 46, size_mm: "85 x 56"}
+  interfaces: [usb, uart, i2c, can, ttl-bus, pwm, sbus, quadrature-encoder]
+  price: {usd: 79, as_of: 2026-12-29, url: "https://www.yahboom.store/products/ros-driver-board", at: maker}
   docs: "https://www.yahboom.store/products/ros-driver-board"
-  checked: 2026-12-24
-  page: dc-motor-driver
-  note: STM32F103RCT6. Feeds a Raspberry Pi 5 over USB-C. Older versions have another motion sensor
+  checked: 2026-12-29
+  page: robot-control-boards
+  note: "For three lithium cells. The maker names no current for the motors, only their driver chips, four AM2857 (one picture says AM2861). STM32F103RCT6. Feeds a Raspberry Pi 5 over USB-C. Older versions have another motion sensor. With a small screen $84"
+
+- id: yahboom-microros-control-board
+  maker: yahboom
+  model: "MicroROS control board (YB-EET01)"
+  kind: robot-controller
+  does: "An ESP32-S3 with drivers for four small encoder motors that joins ROS 2 over Wi-Fi or a cable as it comes, with a plug for a lidar"
+  specs: {axes: 6, cores: 2, clock_mhz: 240, sram_kb: 512, flash_kb: 4096, psram_mb: 2, voltage_v: "6.5-12.6", channels: 4, mass_g: 33, size_mm: "85 x 56"}
+  interfaces: [usb-c, uart, pwm, quadrature-encoder, wifi, bluetooth]
+  price: {usd: 63.99, as_of: 2026-12-29, url: "https://www.yahboom.store/products/microros-board", at: maker}
+  docs: "https://www.yahboom.store/products/microros-board"
+  checked: 2026-12-29
+  page: robot-control-boards
+  note: "Made for motors of 7.4 V. The maker names no current for them. Its micro-ROS program is given as a finished file, for ROS 2 Humble. No plug for bus servos and no CAN. Feeds a Raspberry Pi 5 over USB-C"
 
 - id: hiwonder-rrc-lite
   maker: hiwonder
@@ -368,7 +381,7 @@
   price: {usd: 39.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/rrc-lite", at: maker}
   docs: "https://www.hiwonder.com/products/rrc-lite"
   checked: 2026-12-24
-  page: dc-motor-driver
+  page: robot-control-boards
   note: STM32F407VET6. Feeds a Raspberry Pi 5 with 5 A
 
 - id: makerspet-bdc-30p

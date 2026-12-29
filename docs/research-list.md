@@ -45,7 +45,7 @@ stepper drivers, and no row of those kinds exists.
 | H4 | **Cameras that think** | reCamera 2002, Gimbal, HQ PoE and Pro (seen); Grove Vision AI V2 (seen); HUSKYLENS 2 (seen); Hiwonder's K230 and WonderMV (seen); OpenMV; Sipeed MaixCAM; what each runs, how fast, and how a model gets onto it | a new kind for cameras with their own processor, and a guide | done 2026-12-29 |
 | H5 | **Seeed, the rest** | the whole XIAO family (ESP32-C3, C6, S3, nRF52840, RP2040, RP2350 and newer), Grove as a system, SenseCAP Watcher, reTerminal; the parts of its robotics page: GMSL2 cameras, HEXFELLOW Y200, HighTorque and MyActuator motors (seen) | every XIAO is in one table with pins, radio, power and price | done 2026-12-29 |
 | H6 | **DFRobot** | UNIHIKER M10 and K10, LattePanda Mu, IOTA and Sigma, FireBeetle 2 family, flash lidar 15 m, 8 x 8 ToF matrix, C4002 presence radar, 10DOF IMU, N20 motors with built-in drive (seen); Romeo boards; Gravity as a system | its catalogue is read group by group, and each group has rows or a reason | done 2026-12-29 |
-| H7 | **Yahboom** | expansion boards for Pi, Jetson and RDK, lidars, depth and GMSL cameras, IMU, AI vision and voice modules, servos, chassis (seen as groups of its shop) | as H6 | open |
+| H7 | **Yahboom** | expansion boards for Pi, Jetson and RDK, lidars, depth and GMSL cameras, IMU, AI vision and voice modules, servos, chassis (seen as groups of its shop) | as H6 | done 2026-12-29 |
 | H8 | **Hiwonder** | bus servos HX-10HM, HTS-30HM, HPS; controllers LSC-16, 24 and 32; WonderEcho, WonderLLM; chassis; grippers and hands (seen) | as H6 | open |
 | H9 | **Other computers and AI chips** | D-Robotics RDK X5 and S100; Radxa, Orange Pi, Khadas; Qualcomm boards and Arduino Uno Q; AMD Kria; Hailo-8 and newer, AI HAT+ 2, Axera AX8850, MemryX, Coral (is it still made?). For each: does ROS 2 run, and who keeps its Linux up to date | the guide says when a board without NVIDIA is the better choice, and when it costs weeks | open |
 | H10 | **Small boards** | Arduino Uno R4, Nano, Giga, Portenta; ESP32-P4 and C5; STM32G4 and H7, Blue Pill; nRF52840 and nRF54; M5Stack Core, Atom, Stamp and StickS3; LilyGO; Elecrow | the first boards of every beginner's tutorial have a row | open |
@@ -130,14 +130,15 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | Step | Look at |
 |---|---|
 | H7, H8 | Yahboom's voice module and K210 and K230 modules; Hiwonder's WonderEcho and ESP32-P4C5-CAM |
-| H9 | [DX-M1](https://www.dfrobot.com/product-3018.html) and [RK1828](https://www.dfrobot.com/product-3142.html) on M.2, [RDK S100P](https://www.dfrobot.com/product-3153.html) and [RDK X5](https://www.dfrobot.com/product-2944.html) at DFRobot with prices, LattePanda's AI Accelerator Carrier; the AI HAT+ with 13 TOPS; HailoRT keeps the Hailo-8 on a branch of its own; RK1820 and RK1828 cards; Seeed's repository `OSHW-reComputer-Qcom` |
+| H9 | RDK S600 and the camera boards of the S100 and S600 at Yahboom's shop; [DX-M1](https://www.dfrobot.com/product-3018.html) and [RK1828](https://www.dfrobot.com/product-3142.html) on M.2, [RDK S100P](https://www.dfrobot.com/product-3153.html) and [RDK X5](https://www.dfrobot.com/product-2944.html) at DFRobot with prices, LattePanda's AI Accelerator Carrier; the AI HAT+ with 13 TOPS; HailoRT keeps the Hailo-8 on a branch of its own; RK1820 and RK1828 cards; Seeed's repository `OSHW-reComputer-Qcom` |
 | H10 | Arduino Nicla Vision, M5Stack's vision units |
 | H11 | DFRobot's push rods FIT0803 to FIT0806, vacuum pump FIT0801, valve DFR0866, stepper driver TB6600 |
 | H12 | HighTorque sells stronger motors under the old names since 2026-12-25, in its own shop in USD. RobStride's CAN timeout is off from the factory, and so is MyActuator's when set to 0: the motor goes on with its last command. AIFITLAB is a second shop. Seeed's MotorBridge library. XIAO STM32C5 as a node on a motor bus |
 | H13 | MLX90614 infrared thermometer for the heat of a motor, compass BMM350, CS20 and CS30, LakiBeam 1S, TF03, YDLIDAR GS2, ZED Box 2, Gemini 2, 305 and 336, WHEELTEC H30 Mini and H30WP, Slamtec Aurora S, MaixSense A010 and A075V |
 | H14 | DFRobot's USB isolator FIT0860, which protects a PC, XIAO Debug Mate, Adafruit's address translator LTC4316, Pimoroni's Breakout Garden |
-| H15 | DFRobot's emergency button FIT0156, solar chargers DFR0535 and DFR0580, wireless charging DFR0362, Seeed's modules for emergency stop and braking, 24 V and 48 V |
+| H15 | Yahboom's power board for a Raspberry Pi 5, 6 to 24 V in, and its chargers; DFRobot's emergency button FIT0156, solar chargers DFR0535 and DFR0580, wireless charging DFR0362, Seeed's modules for emergency stop and braking, 24 V and 48 V |
 | R1 | DFRobot's hands ROB0142 and ROB0143, reBot T701 HT, Star Arm 102, StarAI Viola, Violin and Cello. FashionStar's shop shows the longest torque of a servo, not the rated one |
+| R2 | Yahboom's shop has placeholder prices up to $100,000: take the version named. DOFBOT SE, Pi, Ultra, Pro and JetCobot; Dogzilla Lite and Ultra, Muto S2 and RS, Rider-Pi; Transbot SE, ROSMASTER A1, M1, R2, X3, M3 and M3 Pro, Raspbot V2, MicroROS-Pi5 |
 | R3 | HEXFELLOW: MAVER X4 and L4, TRIGGER-A3, ARK, wheel module PCW-25, arm ARCHER |
 | R4 | Atom S with 10 joints, Atom X with 17, StackForce Mini; HighTorque Mini Pi, Pi+ and Hi |
 

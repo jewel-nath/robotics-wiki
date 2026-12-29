@@ -75,6 +75,7 @@ Yahboom calls the code open source. Without a licence you may read it and learn,
 ## Strengths and limits
 
 - **Strengths:** a real lidar and depth camera [1]; metal body; long courses.
+- **It may drive on when its computer hangs.** The older program of its control board has no time limit for the last order: [what we read in it, and how to add a guard](../components/microcontrollers/robot-control-boards.md#when-the-computer-falls-silent). Try it with the wheels off the floor.
 - **Limits:** no licence [2]; mecanum wheels slip, so trust the lidar more than the wheels; the maker told a customer that it has no plan for another ROS 2
   version [1].
 - **Battery:** a 6000 mAh pack in a robot that children use: charge it only with its own charger, and stay near it.

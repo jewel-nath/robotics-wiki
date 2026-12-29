@@ -7,7 +7,7 @@ keywords: [gear-motor, tt-motor, n20, jgb37-520, md520, 520-motor, 310-motor, 25
 kind: gear-motor
 alternatives: [waveshare-ddsm115, feetech-sts3215]
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-29
 ---
 
 # Small DC gear motors (TT, N20, 25 and 37 mm)
@@ -26,13 +26,13 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 37D gearmotor with encoder, 12 V, 30:1 (4752) | Pololu | — | 1.4 | — | — | 330 | 12 | — | 5.5 | 30 | 1,920 | — | Ø37 × 68 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4752), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4752) | — |
 | 12 V metal gear motor with encoder, 43.8:1 (FIT0186) | DFRobot | — | 1.77 | — | — | 251 | 12 | — | 7 | 43.8 | 700 | 205 | — | PWM, quadrature encoder | [$16.50](https://www.dfrobot.com/product-634.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-634.html) | — |
 | TT motor with encoder, 120:1 (FIT0450) | DFRobot | 0.02 | 0.08 | — | — | 160 | 3-7.5 | — | 2.8 | 120 | — | 50 | — | PWM, quadrature encoder | [$7.40](https://www.dfrobot.com/product-1457.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-1457.html) | Speed at 6 V |
-| TT motor with encoder, 1:45 | Yahboom | — | — | — | — | 355 | 6 | 0.3 | 1.4 | 45 | 2,340 | 41.3 | — | PWM, quadrature encoder | [$6.40](https://www.yahboom.store/products/encoder-tt-motor), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/encoder-tt-motor) | Yahboom calls 0.12 N·m its rated torque, which does not fit 6 V and 0.3 A |
+| TT motor with encoder, 1:45 | Yahboom | — | — | — | — | 355 | 6 | 0.3 | 1.4 | 45 | 2,340 | 41.3 | — | PWM, quadrature encoder | [$6.40](https://www.yahboom.store/products/encoder-tt-motor), 2026-12-29 | [2026-12-24](https://www.yahboom.store/products/encoder-tt-motor) | Yahboom calls 0.12 N·m its rated torque, which does not fit 6 V and 0.3 A |
 | DCGM-N20-12V-EN-200RPM | Waveshare | — | 0.12 | — | — | 200 | 12 | — | 1.1 | 150 | 4,200 | — | — | PWM, quadrature encoder | [$6.99](https://www.waveshare.com/dcgm-n20-12v-en-200rpm.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/dcgm-n20-12v-en-200rpm.htm) | Counts computed: 7 x 4 x 150 |
 | N20 with encoder, 6 V, 100:1 (FIT0483) | DFRobot | 0.07 | — | 0.15 | 90 | 155 | 6 | 0.17 | — | 100 | 1,400 | 18 | — | PWM, quadrature encoder | [$11.90](https://www.dfrobot.com/product-1433.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-1433.html) | — |
 | Micro metal gearmotor HPCB 12 V with encoder, 100:1 (5217) | Pololu | — | 0.13 | — | — | 330 | 12 | — | 0.75 | 100.37 | 1,204 | 11 | 32 × 12 × 10 | PWM, quadrature encoder | [$32.45](https://www.pololu.com/product/5217), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/5217/specs) | Counts computed: 12 x 100.37. Size without shaft and encoder |
-| 310 motor with encoder, 1:20 (MD310Z20) | Yahboom | 0.04 | 0.1 | — | — | 450 | 4.2-8.4 | 0.65 | 1.4 | 20 | 1,040 | 70 | — | PWM, quadrature encoder | [$6.90](https://www.yahboom.store/products/310motor), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/310motor) | Made for 7.4 V: the figures are at that |
+| 310 motor with encoder, 1:20 (MD310Z20) | Yahboom | 0.04 | 0.1 | — | — | 450 | 4.2-8.4 | 0.65 | 1.4 | 20 | 1,040 | 70 | — | PWM, quadrature encoder | [$6.90](https://www.yahboom.store/products/310motor), 2026-12-29 | [2026-12-24](https://www.yahboom.store/products/310motor) | Made for 7.4 V: the figures are at that |
 | 25D gearmotor HP 12 V with encoder, 47:1 (4845) | Pololu | — | 1.47 | — | — | 220 | 12 | — | 5 | 46.85 | 2,249 | 101 | Ø25 × 67 | PWM, quadrature encoder | [$56.95](https://www.pololu.com/product/4845), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4845/specs) | Its gearbox bears 0.39 N·m all day |
-| 520 motor with encoder, 1:30 (MD520Z30) | Yahboom | — | 0.47 | — | — | 333 | 11-16 | 0.3 | 3 | 30 | 1,320 | 150 | — | PWM, quadrature encoder | [$7.90](https://www.yahboom.store/products/md520), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/md520) | Made for 12 V. Yahboom calls 0.32 N·m its rated torque, which does not fit 12 V and 0.3 A. Counts computed: 11 x 4 x 30 |
+| 520 motor with encoder, 1:30 (MD520Z30) | Yahboom | — | 0.47 | — | — | 333 | 11-16 | 0.3 | 3 | 30 | 1,320 | 150 | — | PWM, quadrature encoder | [$7.90](https://www.yahboom.store/products/md520), 2026-12-29 | [2026-12-24](https://www.yahboom.store/products/md520) | Made for 12 V. Yahboom calls 0.32 N·m its rated torque, which does not fit 12 V and 0.3 A. Counts computed: 11 x 4 x 30. The same money buys it with 1:19, 550 rpm, or 1:56, 205 rpm |
 | DCGM-3865-12V-EN-240RPM | Waveshare | 0.39 | 0.83 | — | 125 | 240 | 12 | 1 | 3.5 | 42 | 2,184 | — | — | PWM, quadrature encoder | [$9.99](https://www.waveshare.com/dcgm-3865-12v-en-240rpm.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/dcgm-3865-12v-en-240rpm.htm) | Counts computed: 13 x 4 x 42 |
 | JGB37-520R90-12, 1:90 | Hiwonder | 0.25 | 1.47 | — | 85 | 110 | 12 | 0.36 | 3.2 | 90 | 3,960 | 152 | — | PWM, quadrature encoder | [$12.99](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor) | Counts computed: 11 x 4 x 90 |
 | 37D gearmotor with encoder, 12 V, 70:1 (4754) | Pololu | — | 2.65 | — | — | 150 | 12 | — | 5.5 | 70 | 4,480 | 205 | Ø37 × 70 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4754), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4754/specs) | Its gearbox bears 0.98 N·m all day |
@@ -42,6 +42,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | N20 with drive on a serial line, 150:1 (DFR1277) | DFRobot | — | 0.1 | — | — | 133 | 3.7-5 | — | — | 150 | — | 11 | 41.2 × 13 × 20.6 | UART, Gravity | [$5.90](https://www.dfrobot.com/product-3175.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1277) | Modbus. No encoder: you set the power, not the speed. We found no time limit in its list of registers, so it goes on when the program dies. The same with two PWM pins is the DFR1276, without a driver the DFR1278 |
 | Brushless gear motor with driver, 12 V, 45:1 (FIT0441) | DFRobot | — | 0.24 | — | — | 159 | 12 | — | 0.7 | 45 | 270 | — | — | PWM, hall | [$19.90](https://www.dfrobot.com/product-1364.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/fit0441) | The speed pin works backwards: 0 is full speed, 255 is stop, so a pin that is low at the start lets it run. It wants 0 to 5 V at 20 to 30 kHz. The pulses do not tell the direction. Their wire needs a resistor of 5 kΩ to the 3.3 or 5 V of your board, never to 12 V |
 | Worm gear motor, 12 V, 150:1 (FIT0489-D) | DFRobot | 0.22 | 0.78 | — | 32 | 40 | 6-15 | 0.18 | 1 | 150 | — | 167 | — | PWM | [$18.90](https://www.dfrobot.com/product-1484.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1484.html) | A plain motor with two wires: it needs an H-bridge. The shaft cannot be turned from outside, says the maker. No encoder. Do not let it stand blocked |
+| L-type 520 motor with encoder, 1:40 | Yahboom | — | 0.98 | — | — | 300 | 12 | 0.5 | 4 | 40 | 1,760 | 161 | 64.4 × 38 × 66 | PWM, quadrature encoder, JST PH | [$7.90](https://www.yahboom.store/products/l-type-encoder-dc-reduction-motor), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/l-type-encoder-dc-reduction-motor) | Yahboom calls 0.43 N·m its rated torque, which does not fit 12 V and 0.5 A. Counts computed: 11 x 4 x 40. Its plug has encoder B before A. So has Yahboom's 2-channel board; its ROS, MicroROS and 4-channel boards have A before B, and there it may count backwards. The 66 mm are with the shaft |
 <!-- models:end -->
 
 ## Three sizes
@@ -67,7 +68,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | a car of 3 to 4 kg | Yahboom 520 1:30: its [microROS car](../../robots/yahboom-microros-cars.md) uses it | cheap, 333 rpm |
 | tracks, or a slow strong robot | Hiwonder JGB37-520 1:90 or Pololu 37D 70:1 | about 110 and 150 rpm |
 | a robot on 24 V | Pololu 37D 24 V | about half the current of the 12 V one, thinner wires |
-| a narrow robot | Waveshare DCGM-3865 or Yahboom's L-shaped 520 | the shaft stands beside the motor |
+| a narrow robot | Waveshare DCGM-3865 or Yahboom's L-shaped 520 | the shaft stands beside the motor. The second costs less and stalls with more, 0.98 N·m |
 
 The torques of the Chinese makers and Pololu are converted from kg·cm (1 kg·cm = 0.0981 N·m).
 
@@ -103,6 +104,7 @@ For a small robot whose board has no H-bridge. The figures are the maker's, and 
 - **Check a "rated torque" against the current.** Yahboom gives its 520 motor 0.32 N·m rated at 0.3 A and 12 V [4]. That is 3.6 W going in, but
   0.32 N·m at 300 rpm would be 10 W coming out (computed). Hiwonder rates its 1:30 motor of the same kind at 1.2 kg·cm, a third of that [5].
   Plan with a quarter of stall.
+- **The wheel turns forward and the count goes down?** Then A and B of the encoder are swapped. Yahboom's L-shaped 520 has B before A on its plug, its 4-channel driver expects A before B and has a setting for the other order [11][12]. Swap the two in the program, not in the plug.
 - **A blocked wheel burns the motor in seconds** [1]. Watch the encoder: full power and no counts means stop.
 - **Cheap copies differ.** The same "JGB37-520" comes with many windings and ratios. Measure rpm and stall current on the one you got.
 - **Gear play** of a few degrees makes the first centimetre after a stop uncertain.
@@ -125,3 +127,5 @@ For a small robot whose board has no H-bridge. The figures are the maker's, and 
 8. [DFRobot wiki: brushless motor with driver](https://wiki.dfrobot.com/fit0441), accessed 2026-12-29
 9. [DFRobot: worm gear motor, 12 V, 40 rpm](https://www.dfrobot.com/product-1484.html), accessed 2026-12-29
 10. [DFRobot wiki: sample program of the FIT0441](https://wiki.dfrobot.com/fit0441/docs/18196), accessed 2026-12-29
+11. [Yahboom: L-type 520 motor, with its plug](https://www.yahboom.store/products/l-type-encoder-dc-reduction-motor), accessed 2026-12-29
+12. [Yahboom: commands of the 4-channel driver, motor type](https://github.com/YahboomTechnology/4-Channel-Motor-Drive-Module), accessed 2026-12-29

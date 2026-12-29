@@ -533,3 +533,16 @@
   checked: 2026-12-29
   page: microphone-speaker
   note: "Cards up to 32 GB, FAT16 or FAT32. Its signals are 3.3 V: from a 5 V board put 1 kΩ into the line to its RX, says the maker. Not for speech that is made on the way"
+
+- id: yahboom-voice-ci1302
+  maker: yahboom
+  model: "Voice interaction module, CI1302"
+  kind: microphone
+  does: "Hears a wake word and over 110 commands without a network, in English or Chinese, and answers through its own loudspeaker"
+  specs: {range_m: "1-5", voltage_v: 5, mass_g: 10, size_mm: "48.1 x 24.1 x 14.3"}
+  interfaces: [i2c, uart, usb-c, jst-ph]
+  price: {usd: 19, as_of: 2026-12-29, url: "https://www.yahboom.store/products/voice_module_asr-tts", at: maker}
+  docs: "https://github.com/YahboomTechnology/Voice_Module_ASR-TTS"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "5 m in a quiet room, 1 m in a noisy one, says the maker. One microphone. It gives a number, not text. A wake word and 8 commands can be taught by voice, any others only on the chip maker's website, with an account. More than 5 V destroys it"

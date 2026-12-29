@@ -65,6 +65,13 @@ anderson:
   country:
   last_checked:
 
+angstrong:  # its site could not be reached on 2026-12-29. The name is in the program for its camera and in the pages of those who sell it
+  name: Angstrong
+  website:
+  shop:
+  country:
+  last_checked: 2026-12-29
+
 anker:
   name: Anker
   website: "https://www.anker.com/"
@@ -1094,6 +1101,13 @@ unitree:
   country:
   last_checked:
 
+vanjee:
+  name: Vanjee
+  website: "https://www.vanjee.net/"
+  shop:
+  country:
+  last_checked: 2026-12-29
+
 vex:
   name: VEX Robotics
   website: "https://www.vexrobotics.com/"
@@ -1148,7 +1162,7 @@ yahboom:
   website: "https://www.yahboom.net/"
   shop: "https://www.yahboom.store/"
   country: China
-  last_checked: 2026-12-24
+  last_checked: 2026-12-29
 
 ydlidar:
   name: YDLIDAR

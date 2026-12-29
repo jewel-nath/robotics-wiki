@@ -3,7 +3,7 @@ type: part
 name: Microphones, loudspeakers and amplifiers
 summary: "The parts with which a robot hears and speaks: single I2S and USB microphones, the ReSpeaker arrays compared by chip, direction and echo cancellation, a ring of six and a speakerphone for meetings, small loudspeakers and an I2S amplifier. How to wire them, and which ones bear only 3.3 V."
 tags: [voice, esp32, raspberry-pi, jetson, edge-ai]
-keywords: [microphone, microphone-array, mems, i2s, sph0645, ics-43434, respeaker, respeaker-lite, respeaker-flex, respeaker-44mm, xvf3800, xvf3000, xu316, xmos, far-field, direction-of-arrival, beamforming, echo-cancellation, aec, wake-word, speaker, loudspeaker, amplifier, max98357a, class-d, usb-audio, speakerphone, jabra, dfu]
+keywords: [microphone, microphone-array, mems, i2s, sph0645, ics-43434, respeaker, respeaker-lite, respeaker-flex, respeaker-44mm, xvf3800, xvf3000, xu316, xmos, far-field, direction-of-arrival, beamforming, echo-cancellation, aec, wake-word, speaker, loudspeaker, amplifier, max98357a, class-d, usb-audio, speakerphone, jabra, dfu, dfplayer, mp3, offline-voice, voice-commands, sen0539, dfr0299, dfrobot]
 kind: [speaker, microphone]
 alternatives: [waveshare-esp32-s3-touch-lcd-1-54, screen]
 evidence: researched
@@ -27,6 +27,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Enclosed speaker, 3 W, 4 Ω (3351) | Adafruit | — | 3 | — | 26.4 | 70 × 30 × 17 | JST PH | [$3.95](https://www.adafruit.com/product/3351), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/3351) | Out of stock on 2026-12-25. Needs an amplifier |
 | Mini USB stereo speaker (3369) | Adafruit | — | 4 | 5 | 73.6 | 84 × 43 × 32 | USB | [$12.50](https://www.adafruit.com/product/3369), 2026-12-25 | [2026-12-25](https://www.adafruit.com/product/3369) | Two loudspeakers of 2 W. The amplifier is inside |
 | Mono Enclosed Speaker, 4 Ω, 5 W (114993346) | Seeed Studio | — | 5 | — | — | 50 × 45 × 22 | — | [$2](https://www.seeedstudio.com/Mono-Enclosed-Speaker-4R-5W-p-5931.html), 2026-12-29 | [2026-12-29](https://www.seeedstudio.com/Mono-Enclosed-Speaker-4R-5W-p-5931.html) | Up to 10 % distortion. The maker names it for the ReSpeaker Lite; the newer arrays ask for the same 4 Ω and 5 W, so compare the plug first |
+| DFPlayer Mini (DFR0299) | DFRobot | — | — | 3.2-5 | — | 20 × 20 | UART, GPIO | [$5.90](https://www.dfrobot.com/product-1121.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0299) | Cards up to 32 GB, FAT16 or FAT32. Its signals are 3.3 V: from a 5 V board put 1 kΩ into the line to its RX, says the maker. Not for speech that is made on the way |
 
 **Microphone**
 
@@ -48,6 +49,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | ReSpeaker USB Mic Array, XVF3000, with case | Seeed Studio | 5 | — | 0.9 | 5 | 4 | 43.6 | — | USB | [$69](https://www.seeedstudio.com/ReSpeaker-USB-Mic-Array-p-4247.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/respeaker_mic_array_v3.0/) | Dearer than the newer XVF3800, and the maker itself points to that one; only the German warehouse had it for $48.30. 77 mm across. USB only, by a micro-USB plug, 16 kHz. v2.0, v3.0 and v3.2 differ in the sound chip and in a filter. A bare board cost $64 |
 | 6-Microphone Far-Field Array Module | Hiwonder | 6 | — | 0.25 | 5 | 6 | — | — | USB | [$89.99](https://www.hiwonder.com/products/6-microphone), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/6-microphone) | 6 m and 1° are the maker's claims. The angle belongs to its wake word and comes over a serial line. No loudspeaker plug on it: with a USB sound card and a loudspeaker it costs $105.99. For the maker's own robots, with ROS source code |
 | Speak2 40 UC (2740-209) | Jabra | 2.3 | — | — | — | 4 | 245 | Ø120 × 33 | USB, USB C | [$177](https://www.cdw.com/product/jabra-speak2-40-uc-speakerphone-usb-a-usb-c/7382101), 2026-12-29 | [2026-12-29](https://www.jabra.com/en-apac/business/speakerphones/jabra-speak-series/jabra-speak2-40/buy) | 2.3 m is the maker's own figure for the microphones. CDW had reduced it from $254 and had none in stock: on back order. IP64. Tells no direction. Jabra's own shop showed it as sold out, without a price. Its programs are for Windows and Mac; Linux is not named |
+| Offline voice recognition module (SEN0539-EN) | DFRobot | — | — | — | 3.3-5 | — | — | 49 × 32 | Gravity, I2C, UART | [$16.90](https://www.dfrobot.com/product-2665.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0539-en) | 121 English commands are built in, 17 more in any language can be taught by saying each three times. It gives a number, not text. Two microphones. Up to 370 mA. Address 0x64 |
 
 **Microcontroller board**
 
@@ -74,6 +76,8 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **With or without an ESP32?** On a computer take the array without one: it comes with the USB firmware. The versions with a [XIAO ESP32-S3](../microcontrollers/seeed-xiao.md) come with the I2S firmware and are for robots without a computer.
 - **With case or without?** A case saves you the sealing of the microphone holes. In December 2026 the XVF3800 with case even cost a little less than the bare board.
 - **A single microphone** is enough when the person is near and presses a button: the SPH0645LM4H on an ESP32, the mini USB microphone on a computer.
+- **Only a few fixed commands, without a computer or a network:** DFRobot's module SEN0539-EN. It hears its wake word, knows 121 English commands and learns 17 sounds or words of yours, and gives your board a number [15]. No free speech and no direction. We found no test of it beside running motors.
+- **Sounds from a memory card:** the DFPlayer Mini plays MP3 files at a word from a serial line [16]. It saves the memory of an Arduino; an ESP32 with an amplifier does it without.
 - **An ESP32 with everything on it:** the Waveshare ESP32-S3-AUDIO-Board above, or a [board with a screen](../microcontrollers/waveshare-esp32-s3-touch-lcd-1-54.md).
 
 ## Using it
@@ -120,3 +124,5 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 12. [Hiwonder: 6-microphone array](https://www.hiwonder.com/products/6-microphone), accessed 2026-12-29
 13. [Jabra: Speak2 40, technical specifications](https://www.jabra.com/en-apac/business/speakerphones/jabra-speak-series/jabra-speak2-40/buy), accessed 2026-12-29
 14. [Seeed Studio wiki: questions on the XVF3800](https://wiki.seeedstudio.com/respeaker_xvf3800_faq/), accessed 2026-12-29
+15. [DFRobot: offline voice recognition module](https://www.dfrobot.com/product-2665.html), accessed 2026-12-29
+16. [DFRobot wiki: DFPlayer Mini](https://wiki.dfrobot.com/dfr0299), accessed 2026-12-29

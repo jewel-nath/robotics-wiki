@@ -3,7 +3,7 @@ type: part
 name: Waveshare DDSM direct-drive wheels
 summary: A 101 mm rubber wheel with motor, driver and encoder inside, 0.96 N·m rated at 115 rpm on 18 V over RS485; two of them drive a robot of up to about 10 kg without gears, noise or a motor board; with its smaller, faster and larger sisters.
 tags: []
-keywords: [waveshare, ddsm115, ddsm210, ddsm315, ddsm350, ddsm400, lin, dfrobot, m0601, direct-drive, hub-motor, wheel, rs485, mobile-base]
+keywords: [waveshare, ddsm115, ddsm210, ddsm315, ddsm350, ddsm400, lin, dfrobot, m0601, direct-drive, hub-motor, wheel, rs485, mobile-base, fit1001]
 kind: hub-motor
 alternatives: [zltech-zllg, hoverboard-hub-motor, dc-gear-motor]
 evidence: researched
@@ -60,6 +60,7 @@ with the rule in [Choose a base and its motors](../../guides/choose-a-base-and-i
 | Wheel | Talks over | For |
 |---|---|---|
 | DDSM210 | UART [5] | a robot of about 3 kg: a quarter of the torque |
+| the same as DFRobot's FIT1001 | UART | torque, speed and count are those of the DDSM210, and it costs more. The shop sells version 2.0 for [11 to 28 V](https://www.dfrobot.com/product-2856.html), the wiki still describes the first one for 11 to 22 V: with an old one, or one of unknown version, stay under 22 |
 | DDSM315 | RS485 [6] | faster driving: up to 200 rpm under load, half the torque |
 | DDSM400 | LIN [6] | a light and fast car on any supply from 9 to 28 V |
 | DDSM350-CT | CAN or serial (UART) [3] | more speed and torque on 24 to 36 V, with an emergency-stop input on its plug [3] |

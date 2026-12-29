@@ -3,7 +3,7 @@ type: part
 name: Air and climate sensors
 summary: "Temperature, humidity, pressure, CO2, vapours and dust: which small sensor answers which question, where to put it on a warm robot, and why none of them is a gas alarm."
 tags: [iot, safety, raspberry-pi, arduino]
-keywords: [climate-sensor, temperature, humidity, pressure, gas, co2, voc, air-quality, dust, smoke, bme280, bme688, sht40, scd41, pmsa003i, ds18b20, dht22, barometer, battery-temperature]
+keywords: [climate-sensor, temperature, humidity, pressure, gas, co2, voc, air-quality, dust, smoke, bme280, bme688, sht40, scd41, pmsa003i, ds18b20, dht22, barometer, battery-temperature, stcc4, sen0678, dfrobot]
 kind: climate-sensor
 alternatives: [battery, bms]
 evidence: researched
@@ -19,14 +19,15 @@ Two jobs on a robot: watch its own parts, and measure the room it drives through
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Rate (Hz) | Logic (V) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|
-| BME280 board (2652) | — | — | 3-5 | — | 25.2 × 18 × 4.6 | I2C, SPI | [$14.95](https://www.adafruit.com/product/2652), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/2652) | Within 1 °C, 3 % humidity and 1 hPa |
-| SHT40 board (4885) | — | — | 3.3-5 | — | — | I2C | [$5.95](https://www.adafruit.com/product/4885), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/4885) | Within 0.2 °C and 1.8 % humidity, typically. Always address 0x44 |
-| DS18B20 with cable (381) | — | — | 3-5.5 | — | — | 1 wire | [$9.95](https://www.adafruit.com/product/381), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/381) | Within 0.5 °C from -10 to 85 °C. Many on one pin. The cable stands 100 °C at most. A reading takes up to 0.75 s |
-| BME688 board (5046) | — | — | 3.3-5 | — | 25.5 × 17.6 × 4.6 | I2C, SPI | [$19.95](https://www.adafruit.com/product/5046), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/5046) | One number for all vapours together; it cannot tell gases apart. Run it for 48 hours first |
-| SCD-41 board (5190) | — | — | 3.3-5 | — | 25.5 × 22.8 × 7.7 | I2C | [$49.95](https://www.adafruit.com/product/5190), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/5190) | 400 to 5,000 ppm, within 40 ppm and 5 %. Always address 0x62 |
-| PMSA003I board (4632) | 1 | 3.3 | 3.3-5 | 28 | 51 × 35.5 × 13.6 | I2C | [$44.95](https://www.adafruit.com/product/4632), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/4632) | Always address 0x12. Takes up to 0.1 A |
+| Model | Maker | Rate (Hz) | Logic (V) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BME280 board (2652) | Adafruit | — | — | 3-5 | — | 25.2 × 18 × 4.6 | I2C, SPI | [$14.95](https://www.adafruit.com/product/2652), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/2652) | Within 1 °C, 3 % humidity and 1 hPa |
+| SHT40 board (4885) | Adafruit | — | — | 3.3-5 | — | — | I2C | [$5.95](https://www.adafruit.com/product/4885), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/4885) | Within 0.2 °C and 1.8 % humidity, typically. Always address 0x44 |
+| DS18B20 with cable (381) | Adafruit | — | — | 3-5.5 | — | — | 1 wire | [$9.95](https://www.adafruit.com/product/381), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/381) | Within 0.5 °C from -10 to 85 °C. Many on one pin. The cable stands 100 °C at most. A reading takes up to 0.75 s |
+| BME688 board (5046) | Adafruit | — | — | 3.3-5 | — | 25.5 × 17.6 × 4.6 | I2C, SPI | [$19.95](https://www.adafruit.com/product/5046), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/5046) | One number for all vapours together; it cannot tell gases apart. Run it for 48 hours first |
+| SCD-41 board (5190) | Adafruit | — | — | 3.3-5 | — | 25.5 × 22.8 × 7.7 | I2C | [$49.95](https://www.adafruit.com/product/5190), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/5190) | 400 to 5,000 ppm, within 40 ppm and 5 %. Always address 0x62 |
+| PMSA003I board (4632) | Adafruit | 1 | 3.3 | 3.3-5 | 28 | 51 × 35.5 × 13.6 | I2C | [$44.95](https://www.adafruit.com/product/4632), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/4632) | Always address 0x12. Takes up to 0.1 A |
+| STCC4 CO2 sensor (SEN0678) | DFRobot | — | — | 3.3-5 | — | — | Gravity, I2C | [$14.90](https://www.dfrobot.com/product-3098.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0678) | Within 100 ppm and 10 %, where the SCD-41 has 40 ppm and 5 %. 400 to 5,000 ppm, 10 to 40 °C. Feels the heat conduction of the air, not the gas alone. Right only after up to 12 hours, and it wants fresh air once a week. Address 0x64 or 0x65. About 1 mA |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -39,6 +40,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | The weather in the room | SHT40 | the most exact here, and cheap |
 | The same with air pressure | BME280 | pressure also tells height: about 1 m [1] |
 | Is it time to open a window? | SCD-41 | measures CO2 itself, where cheaper ones guess it from vapours [2] |
+| The same for less money, roughly | STCC4 board, SEN0678 | within 100 ppm and 10 % [7]. It feels how the air carries heat, so do not let warm motors blow on it |
 | Does something smell? | BME688 | says "more" or "less" |
 | Dust, smoke of a fire far off | PMSA003I | counts particles by size, once a second [3] |
 
@@ -73,3 +75,4 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 4. [Adafruit: DS18B20 with cable](https://www.adafruit.com/product/381), accessed 2026-12-24
 5. [Adafruit: BME688 board](https://www.adafruit.com/product/5046), accessed 2026-12-24
 6. [Adafruit: DHT22](https://www.adafruit.com/product/385), accessed 2026-12-24
+7. [DFRobot: STCC4 CO2 sensor](https://www.dfrobot.com/product-3098.html), accessed 2026-12-29

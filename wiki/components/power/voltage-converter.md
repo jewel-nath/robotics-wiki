@@ -3,7 +3,7 @@ type: part
 name: Voltage converters
 summary: "Boards that make a steady 5 V, 12 V or 19 V from a robot's battery: when stepping down is enough and when it must step up too, which one feeds a Raspberry Pi 5, a Jetson or a mini PC, and why the amps in the name are not the amps you get."
 tags: [power-design, raspberry-pi, jetson]
-keywords: [voltage-converter, dc-dc, buck, boost, buck-boost, step-down, step-up, regulator, bec, ubec, 5v, 12v, 19v, pololu, d36v50f5, d36v50f12, d42v110f5, s13v30f5, u3v70a, mini-box, dcdc-usb, powerstream, ups-hat, raspberry-pi-5, nuc, dropout, 3.3v, ldo, tps63802, tps63020, ap2112k, brownout, esp32, drone]
+keywords: [voltage-converter, dc-dc, buck, boost, buck-boost, step-down, step-up, regulator, bec, ubec, 5v, 12v, 19v, pololu, d36v50f5, d36v50f12, d42v110f5, s13v30f5, u3v70a, mini-box, dcdc-usb, powerstream, ups-hat, raspberry-pi-5, nuc, dropout, 3.3v, ldo, tps63802, tps63020, ap2112k, brownout, esp32, drone, dfr1202, dfr0831, dfr1015, dfr0946, dfrobot]
 kind: converter
 alternatives: [battery]
 evidence: researched
@@ -36,6 +36,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | PST-DC/2419-5 | PowerStream | 18-30 | — | 19 | 5 | — | 1,500 | 300 × 88 × 42 | — | [$159.25](https://www.powerstream.com/dc24-19.htm), 2026-12-24 | [2026-12-24](https://www.powerstream.com/dc24-19.htm) | Cuts off when the input is too low or too high |
 | U3V70A (2890) | Pololu | 2.9-20 | — | 4.5-20 | — | — | 3.9 | 40.6 × 15.2 × 5.5 | — | [$29.95](https://www.pololu.com/product/2890), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2890) | It only steps up: the input must stay below the output. It takes 6 to 7 A from the pack for long, and the output has less. Pololu rations its stock and takes back orders |
 | UPS HAT for Raspberry Pi 5, four 18650 cells (FIT0992) | DFRobot | 6-18 | 2300-3200 | 5 | 5 | — | — | 97.4 × 85 | barrel plug, USB, I2C | [$53](https://www.dfrobot.com/product-2840.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/fit0992) | The cells are not in the box. No cells with a protection board in them. It charges up to 3 A to 4.23 V a cell: fill all four places, for one cell that is too much. Never plug a supply into the Pi's own USB-C as well. Larger than the Pi |
+| Buck converter 5 V, 16 A (DFR1202) | DFRobot | 6-24 | — | 5 | 16 | — | — | 30 × 26 × 8 | — | [$14.90](https://www.dfrobot.com/product-2907.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2907.html) | Up to 5 cells: a full pack of 6 is above its limit. 16 A only soldered onto a large copper field that takes the heat away. The maker gives no limit for use without one |
+| Buck converter 5 V, 4 A, with six outputs (DFR0831) | DFRobot | 7-24 | — | 5 | 4 | — | — | 43.5 × 20.3 × 5.5 | PWM | [$4.90](https://www.dfrobot.com/product-2240.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0831) | 5 A only when it is cooled. Up to 5 cells. Within 0.1 V |
+| Buck converter for 3.3, 5, 9 or 12 V (DFR1015) | DFRobot | 7.5-30 | — | 3.3-12 | 3 | — | — | 27 × 20 | — | [$5.30](https://www.dfrobot.com/product-2599.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2599.html) | Set to 5 V. One voltage at a time, 2.5 A at 9 V, up to 5 A at 5 V when it is cooled. The maker advises to stay under 24 V. Its lamp goes out when it has switched off |
+| Buck-boost converter 1 to 33 V, 5 A (DFR0946) | DFRobot | 6-35 | — | 1-33 | 5 | — | — | 70 × 39 × 32 | screw terminal | [$8.90](https://www.dfrobot.com/product-2539.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2539.html) | At most 7 A in and 5 A out, both with a margin, says the maker. From 12 V that is about 75 W out (computed with 90 %). It names no protection. Measure the output before you connect a computer |
 <!-- models:end -->
 
 ## Down, up, or both?
@@ -56,12 +60,15 @@ asks for a 4-cell pack: its 12 V converter does not work well from a 12 V batter
 | You feed | From | Take |
 |---|---|---|
 | Raspberry Pi 5 | 2 to 10 cells | D36V50F5, or D42V110F5 with SSD, cameras and lidar on its USB |
+| **A row of servos or lights on 5 V,** more than 10 A | 3 to 5 cells | DFR1202, up to 16 A. A bare board to solder onto a copper field, or it gets too hot |
+| Six small servos on 5 V | 3 to 5 cells | DFR0831, 4 A, with a row of pins for their plugs |
 | Raspberry Pi 5 that must not go off | its own four cells | UPS HAT (E): it charges, feeds and reports the charge. DFRobot's board for four 18650 cells does the same on 6 to 18 V, but costs more and is larger than the Pi |
 | Pi Zero, ESP32, a few micro servos | 2 or 3 cells | S13V30F5; Adafruit's UBEC for less |
 | Dynamixel or Feetech servos on 12 V | 5 to 10 cells; 4 only until they fall to 13.3 V | D36V50F12, one for each arm: [ToddlerBot](../../robots/toddlerbot.md) has two |
 | Strong hobby servos on 6 to 8.4 V | 2 to 6 cells | Hobbywing's UBEC |
 | LattePanda IOTA on 12 V, 24 W | 4 LiFePO4 cells | [none](../computers/lattepanda.md#which-battery). From 3 lithium-ion cells DCDC-USB, set to 12 V |
 | **Mini PC on 19 V, 65 W** | any pack of 2 to 8 cells | DCDC-USB, set to 19 V |
+| The same for a try-out on the bench, up to about 50 W | 3 to 7 cells | DFR0946: an eighth of the price, and no word of any protection. Not under a computer that you need |
 | **Mini PC on 19 V, 90 to 120 W** | the same | DCDC-USB-200 |
 | **The same from 8 LiFePO4 cells** | 22 to 29 V, always above 19 V | the closed PowerStream box, up to 5 A |
 | Jetson Orin Nano developer kit | 3 cells and more | the same as for 19 V. Its plug takes 9 to 20 V [2], so a steady 12 V does it too. A 3-cell pack without a converter is at that lower limit when it is empty. **Never a 24 V pack directly** |
@@ -98,6 +105,7 @@ Lines without a source number are the wiki's own advice.
 - **5 V under load is less than 5 V.** Adafruit measured its UBEC at 4.7 V with 3 A from 9 V [6]. Enough for a microcontroller, too little for a Pi.
 - **A BEC for model cars may have no 5 V at all.** Hobbywing's gives 6.0, 7.4 or 8.4 V [7]: the lowest already breaks a Pi.
 - **The PC runs until the pack is half empty.** A 6-cell Li-ion pack goes from 25.2 V to about 18 V and crosses 19 V. That needs both ways.
+- **DFRobot's cheap ones end at 24 V** [17][18]. A full pack of 6 cells has 25.2 V. The DFR1015 takes 30 V, and its maker advises to stay under 24 [19].
 - **Know the upper limit.** The DCDC-USB takes 34 V [8]. Eight Li-ion cells have 33.6 V when full, and a braking motor lifts that: too tight. Eight
   LiFePO4 cells leave room.
 - **Servos push back.** An arm that is moved from outside, or stopped, lifts its 12 V. Closed converters such as Mean Well's switch off above about 14 to 16 V and stay off until their supply is taken away [9]: then the arm is dead in the middle
@@ -130,3 +138,6 @@ Lines without a source number are the wiki's own advice.
 14. [SparrowFlight: flight controller with a TPS63020](https://github.com/lileetung/SparrowFlight/tree/cf2ccd0670f4630827e3ad017ca45280a8501a91/hardware/flight-controller), accessed 2026-12-28
 15. [ESP-Drone issue 85: resets when the motors start](https://github.com/espressif/esp-drone/issues/85), accessed 2026-12-28
 16. [CircuitDigest: LiteWing, with its readers' comments](https://circuitdigest.com/wiki/litewing/), accessed 2026-12-28
+17. [DFRobot: 5 V, 16 A converter](https://www.dfrobot.com/product-2907.html), accessed 2026-12-29
+18. [DFRobot wiki: 5 V, 4 A converter](https://wiki.dfrobot.com/dfr0831), accessed 2026-12-29
+19. [DFRobot: converter for four voltages](https://www.dfrobot.com/product-2599.html), accessed 2026-12-29

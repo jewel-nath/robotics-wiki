@@ -766,3 +766,70 @@
   checked: 2026-12-29
   page: radio-module
   note: "You need two. Chips SX1262 and ESP32-S3 with 4 MB of flash. Runs LoRaWAN and Meshtastic too. Set the band that your country allows"
+
+# ---- DFRobot, Gravity as a system, and a bus ----
+
+- id: dfrobot-dfr0845
+  maker: dfrobot
+  model: "Isolated RS485 for a serial line (DFR0845)"
+  kind: rs485
+  does: "Puts a microcontroller on a bus at 1 Mbit/s and keeps faults of the motors away from it"
+  specs: {bit_rate_mbps: "up to 1", voltage_v: "3.3-5", channels: 1}
+  interfaces: [uart, gravity, rs485, screw-terminal]
+  price: {usd: 19.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2392.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0845"
+  checked: 2026-12-29
+  page: rs485
+  note: "Isolated for 3,000 V. Changes direction by itself. Gives 12 V, 160 mA for a sensor on the bus, too little for a motor"
+
+- id: dfrobot-dfr0576
+  maker: dfrobot
+  model: "Gravity multiplexer, 8 channels (DFR0576)"
+  kind: sensor-plug
+  does: "Eight sensors with the same address on one I2C bus, for Gravity cables"
+  specs: {channels: 8, logic_v: 3.3, voltage_v: "3.3-5", size_mm: "32 x 32"}
+  interfaces: [gravity, i2c]
+  price: {usd: 6.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1780.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0576"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "Chip TCA9548A. Address 0x70 to 0x77 by a switch. The eight outputs are rows of pins, not plugs"
+
+- id: dfrobot-dfr0759
+  maker: dfrobot
+  model: "Gravity I2C hub (DFR0759)"
+  kind: sensor-plug
+  does: "Joins up to eight Gravity modules to one plug: only wires"
+  specs: {channels: 8, mass_g: 17, size_mm: "37 x 27"}
+  interfaces: [gravity, i2c]
+  price: {usd: 1.5, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2179.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2179.html"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "Rows of pins, not plugs. Helps nothing against two equal addresses"
+
+- id: dfrobot-dfr1193
+  maker: dfrobot
+  model: "Gravity address shifter, LTC4316 (DFR1193)"
+  kind: sensor-plug
+  does: "Gives one sensor another address, and your program stays as it is"
+  specs: {channels: 1, voltage_v: "2.25-5.5", size_mm: "42 x 32"}
+  interfaces: [gravity, i2c]
+  price: {usd: 5.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2922.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1193"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "Four addresses by a switch, more with a resistor to solder. Not for the BNO055, says the maker, because it holds the clock"
+
+- id: dfrobot-dfr0565
+  maker: dfrobot
+  model: "Gravity I2C isolator (DFR0565)"
+  kind: sensor-plug
+  does: "Cuts the wire between a sensor and the board, for a sensor on another supply or beside a strong motor"
+  specs: {logic_v: 3.3, voltage_v: 5, output_v: 5, rated_current_a: 0.15, size_mm: "42 x 32"}
+  interfaces: [gravity, i2c]
+  price: {usd: 16, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1778.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0565"
+  checked: 2026-12-29
+  page: sensor-plug
+  note: "It wants 5 V within 0.15 V and gives 5 V to the sensor. The signals are 3.3 V on both sides"

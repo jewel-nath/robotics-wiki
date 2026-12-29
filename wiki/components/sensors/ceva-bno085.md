@@ -26,6 +26,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | BNO055 board (2472) | Adafruit | — | — | — | — | — | — | [$34.95](https://www.adafruit.com/product/2472), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/2472) | — |
 | LSM6DSOX board (4438) | Adafruit | — | 6 | — | 3.3-5 | 25.6 × 17.8 × 4.6 | I2C, SPI | [$11.95](https://www.adafruit.com/product/4438), 2026-12-23 | [2026-12-24](https://www.adafruit.com/product/4438) | Out of stock at the maker's shop on 2026-12-24 |
 | ICM-20948 board (4554) | Adafruit | — | 9 | — | 3.3-5 | 25.7 × 17.7 × 4.6 | I2C | [$19.95](https://www.adafruit.com/product/4554), 2026-12-23 | [2026-12-24](https://www.adafruit.com/product/4554) | — |
+| BNO055 board (SEN0374) | DFRobot | — | 9 | — | 3.3-5.5 | 19 × 21 | I2C | [$17.90](https://www.dfrobot.com/product-2142.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0374) | Address 0x28. The other pins bear 3.3 V only. A row of pins, no plug. The chip is not for new designs, says Bosch |
 <!-- models:end -->
 
 ## Specs
@@ -52,7 +53,7 @@ it uses the same hardware as the BNO055, by an agreement between the two firms, 
 - **It does not get on with an ESP32 over I2C.** The chip breaks the I2C rules in places. Adafruit names the ESP32, the ESP32-S3 and I2C
   multiplexers as trouble, and the RP2040, STM32F4 and nRF52840 as fine [3]. On an ESP32 use the serial mode or SPI.
 - **The BNO055 is on its way out.** Bosch marks it "not recommended for new designs", with no stock of its own [4]. Boards are still sold,
-  for more than a BNO085, and many robots here have one. Do not start a new design with it.
+  and many robots here have one. DFRobot's costs half of Adafruit's, so take that one for a repair. Do not start a new design with it.
 - **It calibrates itself while it moves.** After power-on, the first minute is worse. Do not zero your robot in that minute.
 - **It cannot tell you where you are.** Adding up acceleration gives metres of error within seconds.
 

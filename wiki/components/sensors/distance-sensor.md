@@ -1,9 +1,9 @@
 ---
 type: part
 name: Distance, line, cliff and colour sensors
-summary: "Small sensors that measure one distance by sound or light, for the places a lidar and a camera do not see: close to the bumper, under the edge of a table, at the top of the stairs. Which one stands sun, glass and rain, and which one must not touch a 3.3 V board. Two for colours too."
+summary: "Small sensors that measure one distance by sound or light, for the places a lidar and a camera do not see: close to the bumper, under the edge of a table, at the top of the stairs. Which one stands sun, glass and rain, and which one must not touch a 3.3 V board. For colours and under water too."
 tags: [safety, low-cost, beginner-friendly, arduino]
-keywords: [distance-sensor, ultrasonic, sonar, time-of-flight, tof, infrared, hc-sr04, rcwl-1601, a02yyuw, mb7060, vl53l1x, vl53l4cd, vl53l3cx, vl53l4cx, vl53l7cx, vl53l8cx, drone, altitude, vl53l5cx, tf-luna, tfmini, gp2y0a21yk0f, gp2y0d810, qtr, line-follower, cliff-sensor, stairs, obstacle-avoidance, vl53l0x, grove, qwiic, color-sensor, colour, rgb, veml6040, tcs34725, apds9960]
+keywords: [distance-sensor, ultrasonic, sonar, time-of-flight, tof, infrared, hc-sr04, rcwl-1601, a02yyuw, mb7060, vl53l1x, vl53l4cd, vl53l3cx, vl53l4cx, vl53l7cx, vl53l8cx, drone, altitude, vl53l5cx, tf-luna, tfmini, gp2y0a21yk0f, gp2y0d810, qtr, line-follower, cliff-sensor, stairs, obstacle-avoidance, vl53l0x, grove, qwiic, color-sensor, colour, rgb, veml6040, tcs34725, apds9960, urm09, tfs20-l, tf-nova, sen0628, sen0682, sen0646, matrix-sensor, underwater, dfrobot, nooploop, tofsense]
 kind: [distance-sensor, color-sensor]
 alternatives: [touch-sensor, slamtec-rplidar, realsense-d400]
 evidence: researched
@@ -41,13 +41,22 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | QTR-MD-06A (4246) | Pololu | 0.04 | — | — | — | — | — | — | — | — | — | 2.9-5.5 | 2.3 | 45 × 20 × 2.5 | analog | [$8.01](https://www.pololu.com/product/4246), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4246) | Best 5 mm above the floor. The signals go up to the supply voltage, so feed it with 3.3 V on a 3.3 V board |
 | Grove Ultrasonic Distance Sensor V2.0 (101020010) | Seeed Studio | 3.5 | — | 0.03 | — | — | — | — | — | — | — | 3.2-5.2 | 13 | 50 × 25 × 16 | Grove, pulse | [$4.50](https://www.seeedstudio.com/Grove-Ultrasonic-Distance-Sensor.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-Ultrasonic_Ranger/) | 15° wide. Never plug it in while the power is on: that can destroy it, says the maker. Wants a flat thing of half a square metre. The shop says from 3 cm, the maker's wiki from 2 cm. Older ones, V1.0, are not for 3.3 V |
 | Grove Time of Flight Sensor VL53L0X (101020532) | Seeed Studio | 1 | — | 0.03 | — | — | — | — | — | — | — | 3.3-5 | — | — | Grove, I2C | [$7.90](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/) | The maker recommends 3 cm to 1 m; 2 m is the most that the chip can do. Address 0x29, like all of its family. The Grove plug has no wire for XSHUT, so two of them need a multiplexer |
+| 8 x 8 matrix ToF sensor (SEN0628) | DFRobot | 3.5 | — | 0.02 | 60 × 60 | 8 × 8 | 15-60 | — | — | — | — | 3.3-5 | — | — | Gravity, I2C, UART, USB C | [$22](https://www.dfrobot.com/product-2999.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0628) | An RP2040 reads the chip, so the board loads no driver file into it. Addresses 0x30 to 0x33. The chip itself gives 15 pictures a second at 8 x 8 and 60 at 4 x 4. At 8 x 8 the chip sees a grey thing of 17 % to 0.8 m in the dark and to 0.35 m in 5,000 lux. Update the firmware first, 1.3 mends wrong values. The maker's wiki says 4 m, its shop 3.5 |
+| 64 x 8 matrix dToF sensor (SEN0682) | DFRobot | 5 | — | 0.1 | 120 × 20 | 64 × 8 | 8 | 3.3 | 30 | — | 0.4 | 5 | 19.6 | 62 × 26 × 24 | Gravity, UART, USB C | [$45](https://www.dfrobot.com/product-3075.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0682) | Out of stock on 2026-12-29. The range is on white, indoors, in 750 lux. No figure for dark things or sun. On brown cardboard the error is up to 10 cm. Serial line at 921,600 baud. The power is computed from 80 mA |
+| VL53L3CX board (SEN0378) | DFRobot | 3 | — | 0.025 | 25 | — | — | — | — | — | — | 3.3-5 | — | 18 × 15 | I2C | [$8.90](https://www.dfrobot.com/product-2256.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0378) | A row of pins, no plug. Address 0x29, with the pin XSHUT for several on one bus. On dark grey the chip sees 1.7 m |
+| URM09 ultrasonic sensor, I2C (SEN0304) | DFRobot | 5 | — | 0.02 | 60 | — | up to 50 | — | — | — | — | 3.3-5.5 | — | 47 × 22 | Gravity, I2C | [$12.90](https://www.dfrobot.com/product-1832.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0304) | Address 0x11; a new one counts after the next power-on. The 50 Hz were for its range of 1.5 m: over 5 m one reading takes about 40 ms, and on new boards the range can no longer be set. Corrects for the temperature. Open, not for rain. Versions with one pin or an analog output cost less |
+| TFS20-L (SEN0672 at DFRobot) | Benewake | 20 | 12 | 0.2 | 2 | — | up to 250 | 3.3 | 60 | 100,000 | 0.43 | 3.3 | 1.35 | 21 × 15 × 7.87 | UART, I2C | [$43.90](https://www.dfrobot.com/product-2951.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0672), a seller's figures | In 100,000 lux 15 m on white and 9 m on dark. Blind under 20 cm. 3.3 V within 9 %, never 5 V. The error is up to 6 m, then 1 %. A plug of 0.8 mm; a cable to single pins is in the bag |
+| TF-NOVA (SEN0671 at DFRobot) | Benewake | 14 | 13 | 0.1 | 14 × 1 | — | up to 900 | 3.3 | 50 | 100,000 | 0.5 | 5 | 5 | 26.5 × 21.05 × 12 | UART, I2C | [$34.90](https://www.dfrobot.com/product-2949.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0671), a seller's figures | In 100,000 lux 7 m on white and 4 m on dark. It gives one distance for the whole line. 100 Hz as delivered. Up to 850 mA as it starts. The error is up to 4 m |
+| ToF laser sensor, 7.8 m (SEN0646) | DFRobot | 7.8 | — | 0.02 | 3 | — | 50 | — | 40 | 100,000 | 0.1 | 4.3-5.2 | 1 | 19 × 12 × 10.3 | UART, I2C, digital | [$15](https://www.dfrobot.com/product-2919.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0646) | The cable's colours cannot be trusted: the shop says red is ground and black is plus, the maker's wiki says that holds for old ones only. Measure first. No figure for dark things. The manual is Nooploop's, for its TOFSense family. It speaks serial at first, and I2C is set with a program on a PC |
+| Underwater ultrasonic sensor, 6 m (SEN0599) | DFRobot | 6 | — | 0.05 | 16 | — | — | — | — | — | — | 5-24 | — | — | UART | [$32](https://www.dfrobot.com/product-2760.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0599) | IP68, down to 10 m. The beam is 8 to 16° wide. Answers in 14 ms. Within 1 cm and 1 % beyond 2 m. The one for 3 m (SEN0598) sees from 2 cm on and costs a little less. Not for air |
 
 **Colour sensor**
 
-| Model | Maker | Supply (V) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|
-| Grove Color Sensor V3.0, VEML6040 (101021133) | Seeed Studio | 3.3-5 | Grove, I2C | [$3.90](https://www.seeedstudio.com/Grove-Color-Sensor-V3-0-p-5993.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/grove_color_sensor_v3_0_iic/) | Address 0x10. 16 bits a colour, 0.2 mA. The maker does not say whether the board lights the thing by itself |
-| APDS9960 board (3595) | Adafruit | 3-5 | Qwiic, I2C | [$7.50](https://www.adafruit.com/product/3595), 2026-12-29 | [2026-12-29](https://www.adafruit.com/product/3595) | Tells left, right, up and down. Sees a thing up to a few centimetres away. Its own light is infrared, so for colours add a white LED. Replaces the TCS34725 board, which is no longer made. Broadcom has stopped making this chip too: last orders June 2024, last delivery December 2024. The board was in stock on 2026-12-29 |
+| Model | Maker | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|
+| Grove Color Sensor V3.0, VEML6040 (101021133) | Seeed Studio | 3.3-5 | — | Grove, I2C | [$3.90](https://www.seeedstudio.com/Grove-Color-Sensor-V3-0-p-5993.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/grove_color_sensor_v3_0_iic/) | Address 0x10. 16 bits a colour, 0.2 mA. The maker does not say whether the board lights the thing by itself |
+| APDS9960 board (3595) | Adafruit | 3-5 | — | Qwiic, I2C | [$7.50](https://www.adafruit.com/product/3595), 2026-12-29 | [2026-12-29](https://www.adafruit.com/product/3595) | Tells left, right, up and down. Sees a thing up to a few centimetres away. Its own light is infrared, so for colours add a white LED. Replaces the TCS34725 board, which is no longer made. Broadcom has stopped making this chip too: last orders June 2024, last delivery December 2024. The board was in stock on 2026-12-29 |
+| TCS34725 colour sensor (SEN0212) | DFRobot | 3.3-5 | 18.5 × 23 | Gravity, I2C | [$7.90](https://www.dfrobot.com/product-1546.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0212) | From 3 to 10 mm away. Address 0x29, the same as every VL53 distance sensor. A pin switches the LEDs |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -60,12 +69,20 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | The same on an ESP32, Pico or Raspberry Pi | RCWL-1601 | the same program, and signals of 3.3 V |
 | The same with one signal pin, or on a Grove plug | Grove Ultrasonic | sends and listens on one wire, and runs on 3.3 V |
 | Glass doors, dark furniture | one that works with sound | light goes through glass or gets lost on black |
+| Several with sound, on two wires in all | URM09 | on I2C, and each can get an address of its own [17] |
 | Rain, dust, a wet floor | A02YYUW; MB7060 for more range | both IP67. [OpenAMRobot](../../robots/openamrobot.md) has four MB7060 |
 | Beside the wheels, in a gripper | VL53L4CD | exact from the first millimetre |
 | The same for half the price, up to 1 m | Grove VL53L0X | the older chip. On dark grey, 17 %, it sees 0.8 m indoors and 0.5 m outdoors at 33 ms a reading [16] |
 | Straight ahead, up to 4 m | VL53L1X | tiny, and colour changes only its range |
+| Up to 3 m, for the least money | VL53L3CX board, SEN0378 | less than half of what a VL53L1X board costs. No plug, only pins |
 | A coarse picture of what is in front | VL53L5CX | 64 distances from one chip |
+| The same, wider, for a small controller or a PC | 8 x 8 matrix, SEN0628 | a second chip does the work: ask over I2C, a serial line or USB [18]. It sees dark things only to 0.8 m, in bright light to 0.35 m. One zone is 13 cm wide at 1 m (computed) |
+| The whole width in front of a small robot | 64 x 8 matrix, SEN0682 | 120° wide, 8 pictures a second [19]. Nobody says what it does in the sun |
 | Far and in the sun | TF-Luna, 8 m; TFmini Plus, 12 m | made for 70,000 lux |
+| The same for half the money | the 7.8 m sensor, SEN0646 | [look at its wires first](#traps). The maker gives no range on dark things |
+| Height of a drone, or far with little weight | TFS20-L | 1.35 g; in full sun 15 m on white and 9 m on dark [20] |
+| Posts and edges that a dot misses | TF-NOVA | a line 14° wide and 1° high [21] |
+| Under water | [two for it](#under-water) | light and sound go other ways there |
 | **Stairs and table edges** | GP2Y0D810Z0F or VL53L4CD, looking down | an answer every 3 to 10 ms |
 | **A line on the floor** | QTR-MD-06A | six points tell how far off the line you are |
 | The colour of a block or a mark | [one of two](#colours) | a few centimetres away |
@@ -118,11 +135,18 @@ A colour sensor gives how much red, green and blue comes back from one spot. It 
 | Take | When |
 |---|---|
 | Grove Color Sensor V3.0 | for the least money; four values of 16 bits [13] |
+| TCS34725 board, SEN0212 | for a block that nearly touches it, 3 to 10 mm. **The only one here whose maker names white lights on the board,** four of them [22] |
 | APDS9960 | when the same sensor should also notice a hand, or tell which way it waved [14]. For one robot, not for a series: Broadcom no longer makes the chip [15] |
 
-- **Bring your own light.** A white LED beside the sensor and a dark tube round both. The APDS9960 has only infrared light of its own [14]. Without that the lamp in the room changes every value.
+- **Bring your own light,** unless the board has it. A white LED beside the sensor and a dark tube round both. The APDS9960 has only infrared light of its own [14]. Without that the lamp in the room changes every value.
 - **Teach it on the spot:** hold each colour in front of it, note the values, and compare the shares of red, green and blue, not the raw numbers.
 - **Farther than a few centimetres,** or more than one thing at a time, is a job for a [smart camera](smart-camera.md).
+
+## Under water
+
+- **By sound:** the SEN0599 sees 5 cm to 6 m in a beam of 8 to 16°, down to 10 m [23]. It talks over a serial line and runs from 5 to 24 V.
+- **By light, all round:** the [VLS-H5](2d-lidar.md), a lidar for pools. In cloudy water its 5 m shrink to 1.5 m [24].
+- Sonar for real dives is another class: see the [BlueROV2](../../robots/bluerov2.md).
 
 ## Traps
 
@@ -132,6 +156,10 @@ A colour sensor gives how much red, green and blue comes back from one spot. It 
   that much, or take a time-of-flight sensor [7].
 - **A wide cone sees the floor.** The A02YYUW looks 60° wide [8]: mount it high, or tilt it up.
 - **The TF-Luna is blind under 20 cm** [3]. Something that is already at the bumper is not seen.
+- **Do not trust the red wire of the 7.8 m sensor SEN0646.** DFRobot's shop says that red is ground and black is plus [26]. Its wiki says that this holds for old ones only, and red is plus on new ones [25]. Look which pin is which on the sensor, and measure, before you connect it.
+- **The TFS20-L wants 3.3 V,** never 5 V [20]. The TF-NOVA is the other way round, and pulls up to 0.85 A as it starts [21].
+- **A TCS34725 and a VL53 sensor have the same address,** 0x29. Both on one bus need a [multiplexer or an address shifter](../communication/sensor-plug.md#gravity-part-by-part).
+- **First update the 8 x 8 matrix SEN0628:** version 1.3 of its program mends wrong values [18].
 - **5.5 V is too much for a TF-Luna.** Its limit is 5.2 V [3], and a weak 5 V converter can overshoot.
 
 ## Alternatives
@@ -158,3 +186,13 @@ A colour sensor gives how much red, green and blue comes back from one spot. It 
 14. [Adafruit: APDS9960 board](https://www.adafruit.com/product/3595), accessed 2026-12-29
 15. [DigiKey forum: the APDS9960 is at its end of life](https://forum.digikey.com/t/apds9960-eol-looking-for-alternative/37856), accessed 2026-12-29
 16. [ST: data sheet VL53L0X, DocID029104 r2, table 11, a copy at Pololu](https://www.pololu.com/file/0J1187/VL53L0X.pdf), accessed 2026-12-29
+17. [DFRobot wiki: URM09 on I2C](https://wiki.dfrobot.com/sen0304), accessed 2026-12-29
+18. [DFRobot wiki: 8 x 8 matrix sensor](https://wiki.dfrobot.com/sen0628), accessed 2026-12-29
+19. [DFRobot wiki: 64 x 8 matrix sensor](https://wiki.dfrobot.com/sen0682), accessed 2026-12-29
+20. [DFRobot wiki: TFS20-L of Benewake](https://wiki.dfrobot.com/sen0672), accessed 2026-12-29
+21. [DFRobot wiki: TF-NOVA of Benewake](https://wiki.dfrobot.com/sen0671), accessed 2026-12-29
+22. [DFRobot wiki: TCS34725 colour sensor](https://wiki.dfrobot.com/sen0212), accessed 2026-12-29
+23. [DFRobot wiki: underwater ultrasonic sensor](https://wiki.dfrobot.com/sen0599), accessed 2026-12-29
+24. [DFRobot: VLS-H5 of Benewake](https://www.dfrobot.com/product-3138.html), accessed 2026-12-29
+25. [DFRobot wiki: 7.8 m laser sensor](https://wiki.dfrobot.com/sen0646), accessed 2026-12-29
+26. [DFRobot: 7.8 m laser sensor, with a note on its wires](https://www.dfrobot.com/product-2919.html), accessed 2026-12-29

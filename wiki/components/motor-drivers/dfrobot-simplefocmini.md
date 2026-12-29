@@ -3,7 +3,7 @@ type: part
 name: SimpleFOCmini and a small brushless motor
 summary: "The cheapest way to learn smooth brushless control: a thumb-sized driver for motors up to 2.5 A on 8 to 30 V, run by the open SimpleFOC library on an Arduino or ESP32, with a small motor that has its encoder on; for camera mounts, knobs and light wheels, not for arms."
 tags: [arduino, esp32]
-keywords: [simplefoc, simplefocmini, foc, brushless, bldc, gimbal-motor, drv8313, drv8316, as5600, dfrobot, dri0058, fit1034, 2804]
+keywords: [simplefoc, simplefocmini, foc, brushless, bldc, gimbal-motor, drv8313, drv8316, as5600, dfrobot, dri0058, fit1034, 2804, fit1036, 4015, hollow-shaft]
 kind: bldc-driver
 alternatives: [odrive, mjbots-moteus]
 evidence: researched
@@ -30,12 +30,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Supply (V) | Rated current (A) | Peak current (A) | Speed constant (rpm/V) | Counts a turn | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2804 brushless motor with AS5600 encoder (FIT1034) | 7.4-16 | 0.4 | 1 | 220 | 4,096 | Ø34.5 × 19.5 | I2C, PWM, analog | [$18.90](https://www.dfrobot.com/product-3005.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-3005.html) | About 0.03 N·m; the page does not say whether for a moment or all day |
+| 4015 brushless motor with AS5600 encoder (FIT1036) | 12-36 | 1.4 | 4 | 61 | 4,096 | Ø45 × 26 | I2C, PWM, analog | [$29.90](https://www.dfrobot.com/product-3006.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-3006.html) | Current at 24 V; 0.65 A at 12 V. The shop gives 0.35 N·m rated and 0.3 N·m at most, which cannot both be true. From 61 rpm/V and 1.4 A follow about 0.2 N·m (computed). The encoder runs on 3.3 V |
 <!-- models:end -->
 
 ## Which one
 
 - **Driver:** the design is open and there are two versions. DFRobot's page gives 2.5 A and 8 to 30 V [1], which fits version 1 with the DRV8313
   chip. Version 2.3 has the DRV8316, up to 8 A, and measures the motor's current [2]. Ask the seller which one you get.
+- **A stronger motor on the same board:** the 4015, FIT1036, with a hole for cables through its middle. At 12 V it takes 0.65 A, at 24 V 1.4 A [5]. Set the limit under the 2.5 A of the driver: the shop gives 4.8 Ω for the winding and 7.2 Ω for the phase, so 24 V could push 3.3 A or more through it (computed).
 - **Motor:** one with a high resistance, sold for camera gimbals. The 2804 above has 5.1 Ω between two wires and a magnetic encoder on its
   back [3]. So at 12 V no more than 2.4 A can flow (computed), which the driver bears. A drone motor has far less resistance and asks for more.
 
@@ -67,3 +69,4 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 2. [SimpleFOC docs: SimpleFOCMini, both versions compared](https://docs.simplefoc.com/simplefocmini), accessed 2026-12-24
 3. [DFRobot: 2804 brushless motor with AS5600](https://www.dfrobot.com/product-3005.html), accessed 2026-12-24
 4. [SimpleFOC docs: BLDC motor in code](https://docs.simplefoc.com/bldcmotor), accessed 2026-12-24
+5. [DFRobot: 4015 brushless motor with AS5600](https://www.dfrobot.com/product-3006.html), accessed 2026-12-29

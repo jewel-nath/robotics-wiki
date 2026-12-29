@@ -566,3 +566,57 @@
   checked: 2026-12-29
   page: dc-motor-driver
   note: "Address 0x10, the same as DFRobot's IO boards for the Pi: before you use both, give this one another with the maker's library. The shop says 1.2 A all day, the maker's wiki 2 A. Three lithium cells are too much when full, 12.6 V"
+
+# ---- DFRobot, drivers for motors with brushes ----
+
+- id: dfrobot-dri0042
+  maker: dfrobot
+  model: "Single DC motor driver, 15 A (DRI0042)"
+  kind: dc-driver
+  does: "One strong motor from 12 or 24 V, for a third of the price of the G2 24v21"
+  specs: {logic_v: "3.3-5", voltage_v: "12-36", channels: 1, rated_current_a: 12, peak_current_a: 110, mass_g: 42, size_mm: "55 x 55 x 20"}
+  interfaces: [pwm]
+  price: {usd: 18.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1512.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dri0042"
+  checked: 2026-12-29
+  page: dc-motor-driver
+  note: "12 A without a heat sink, 15 A with one, 20 A with a thick one. 40 V is the limit. Gives 5 V, 0.5 A, for the controller. The maker says nothing of a protection against swapped wires, heat or a short circuit"
+
+- id: dfrobot-dri0041
+  maker: dfrobot
+  model: "Dual DC motor driver, 7 A (DRI0041)"
+  kind: dc-driver
+  does: "Two motors of a 12 V base, with the control pins insulated by light"
+  specs: {logic_v: "3.3-5", voltage_v: "7-24", channels: 2, rated_current_a: 7, peak_current_a: 50, mass_g: 32, size_mm: "55 x 55"}
+  interfaces: [pwm]
+  price: {usd: 21, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1534.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dri0041"
+  checked: 2026-12-29
+  page: dc-motor-driver
+  note: "27 V is the limit: too tight for a full 24 V pack that a braking motor lifts. A pin must give 3 to 11 mA, and high begins at 3.0 V. The maker names no protection against heat, a short circuit or swapped wires"
+
+- id: dfrobot-dri0040
+  maker: dfrobot
+  model: "HR8833 dual driver (DRI0040)"
+  kind: dc-driver
+  does: "A thumbnail for two TT or N20 motors, for half the price of the DRV8833 board"
+  specs: {logic_v: "3.3-5", voltage_v: "3.3-10", channels: 2, rated_current_a: 1.5, size_mm: "18 x 13"}
+  interfaces: [pwm]
+  price: {usd: 4.5, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1492.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dri0040"
+  checked: 2026-12-29
+  page: dc-motor-driver
+  note: "One or two lithium cells, not three. The chip is not TI's DRV8833 but one that is used like it"
+
+- id: dfrobot-dfr0513
+  maker: dfrobot
+  model: "Dual DC motor driver on servo pulses, 3 A (DFR0513)"
+  kind: dc-driver
+  does: "Two motors straight from an RC receiver, or from two servo pins of any board"
+  specs: {logic_v: "3.3-5", voltage_v: "7-12", channels: 2, rated_current_a: 3, peak_current_a: 6, mass_g: 35, size_mm: "90 x 30"}
+  interfaces: [pwm]
+  price: {usd: 14.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1718.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0513"
+  checked: 2026-12-29
+  page: dc-motor-driver
+  note: "Pulses of 1 to 2 ms, 50 times a second; the middle stops. 12 V in the table, 40 V as a limit in the text above it: stay with 12. After more than 6 A it switches off until you take the power away and give it again. The maker does not say what it does when the pulses stop"

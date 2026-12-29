@@ -3,7 +3,7 @@ type: part
 name: 2D lidars of other makers
 summary: "The lidars that are neither SLAMTEC's nor LDROBOT's: three small ones from robot kits and four for work, from racing cars to factory floors. What the forty times higher price buys, and how each wants to be fed."
 tags: [lidar, slam, nav2]
-keywords: [2d-lidar, laser-scanner, ydlidar, t-mini-plus, lds-03, lds-02, turtlebot3, n10, leishen, lslidar, lakibeam, richbeam, hokuyo, ust-10lx, utm-30lx, sick, tim571]
+keywords: [2d-lidar, laser-scanner, ydlidar, t-mini-plus, lds-03, lds-02, turtlebot3, n10, leishen, lslidar, lakibeam, richbeam, hokuyo, ust-10lx, utm-30lx, sick, tim571, benewake, vls-h5, underwater, pool]
 kind: 2d-lidar
 alternatives: [slamtec-rplidar, ldrobot-ld19]
 evidence: researched
@@ -28,6 +28,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | UTM-30LX | Hokuyo | 30 | — | 0.1 | — | 40 | 0.25 | — | 30-50 | — | — | 10.8-13.2 | 370 | 60 × 60 × 87 | USB | [$3,975](https://acroname.com/store/r314-hokuyo-laser4), 2026-12-24 | [2026-12-24](https://www.hokuyo-aut.jp/search/single.php?serial=169) | Sees 270°. 12 V within 10 %, so never straight on a battery of 4 cells or more. 40 Hz is computed from 25 ms a scan |
 | TiM571-2050101 | SICK | 25 | 8 | 0.05 | — | 15 | 0.33 | — | — | 80,000 | 4 | 9-28 | 250 | 60 × 60 × 86 | ethernet | [$3,737.20](https://www.digikey.com/en/products/detail/sick-inc/1075091/12661837), 2026-12-24 | [2026-12-24](https://www.sick.com/media/pdf/4/44/444/dataSheet_TiM571-2050101_1075091_en.pdf) | Sees 270°. It measures; it is not one of SICK's safety scanners. Out of stock at this shop on 2026-12-24 |
 | LD14P | LDROBOT | 8 | — | 0.1 | 4,000 | 2-8 | — | — | — | — | 1.5 | 5 | — | — | UART | [$59](https://makerspet.com/product/ldrobot-ld14p-lidar/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/ldrobot-ld14p-lidar/), a seller's figures | Power computed from its usual 300 mA at 5 V |
+| VLS-H5 (SEN0756 at DFRobot) | Benewake | 5 | — | 0.1 | — | 6 | 1 | — | — | 100,000 | — | 5.4 | — | 52 × 75 × 53.1 | UART | [$199](https://www.dfrobot.com/product-3138.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-3138.html), a seller's figures | In clear water, on a thing of 30 %. In cloudy water, 4 NTU, 1.5 m are left. IPX8, down to 4 m. 5.4 V within 5 %. The shop says 100,000 lux in its table and 160,000 above it |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -42,6 +43,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | 24 V battery, Ethernet, two or more lidars | LakiBeam 1 | takes 9 to 36 V straight. Two are on the [ROBOTIS AI Worker](../../robots/robotis-ai-worker.md) |
 | Fast: races, or arms that move | UST-10LX | a scan every 25 ms. On [RoboRacer](../../robots/f1tenth.md) cars |
 | Works in a factory all day | TiM571 | IP67, and SICK gives a mean time to failure of 100 years [2]. On [Fetch](../../robots/fetch.md) |
+| Cleans or maps a pool, under water | VLS-H5 | the only one here that works there, to 5 m in clear water [8] |
 | You repair a [PR2](../../robots/pr2.md) | UTM-30LX | in a new design the UST family is lighter and takes 10 to 30 V |
 
 **What the money buys:** 25 to 40 scans a second instead of 6 to 12, a finer step, a tight case, and a wide supply. The map of a flat does not get better by it. A
@@ -78,3 +80,4 @@ robot faster than about 1 m/s does need it: at 2 m/s and 10 scans a second it mo
 5. [ROBOTIS Docs: LDS-03](https://docs.robotis.com/docs/systems/turtlebot3/more_info/lds_03/), accessed 2026-12-24
 6. [Hokuyo: UTM-30LX](https://www.hokuyo-aut.jp/search/single.php?serial=169), accessed 2026-12-24
 7. [Hokuyo: UST-10LX and 20LX](https://www.hokuyo-aut.jp/search/single.php?serial=167), accessed 2026-12-24
+8. [DFRobot: VLS-H5 of Benewake](https://www.dfrobot.com/product-3138.html), accessed 2026-12-29

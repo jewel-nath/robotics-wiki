@@ -3,7 +3,7 @@ type: part
 name: Hobby PWM servos (SG90, MG90S, MG996R)
 summary: The cheapest way to turn something to an angle, from the 9 g SG90 (0.18 N·m) to the 55 g MG996R (1.1 N·m), set by one pulse wire; good for desk robots, faces and small legs, with no way to know where the joint really is, unless you take one with a feedback wire.
 tags: [beginner-friendly]
-keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, maestro, fs90-fb, fs5115m-fb, position-feedback, education, desk-robot]
+keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, maestro, fs90-fb, fs5115m-fb, position-feedback, education, desk-robot, ser0044, ser0047, ser0049, ser0043, clutch, continuous-rotation, dfrobot]
 kind: pwm-servo
 alternatives: [feetech-sts3215, robotis-dynamixel-x]
 evidence: researched
@@ -32,6 +32,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | FS5115M-FB | Feetech | — | 1.52 | 50 | 4.8-6 | — | — | — | 62 | 40.8 × 20.1 × 39 | PWM, analog | [$35.77](https://www.pololu.com/product/3443), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/3443), a seller's figures | Torque and speed at 6 V; 0.20 s for 60° |
 | 25 kg digital servo with magnetic encoder (SER0066) | DFRobot | 0.83 | 2.45 | 66 | 5-8.4 | 1.2 | 3.5 | 275 | — | — | PWM | [$21.90](https://www.dfrobot.com/product-2789.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-2789.html) | Torque and speed at 7.4 V. The encoder works inside only: it reports nothing |
 | MG90S servo, 180° (15024) | Waveshare | — | 0.2 | 91 | 4.8-6 | — | — | — | 12.2 | 22.8 × 12.2 × 28.5 | PWM | [$2.59](https://www.waveshare.com/mg90s-servo.htm), 2026-12-25 | [2026-12-25](https://www.waveshare.com/mg90s-servo.htm) | Torque and speed at 4.8 V; 0.11 s for 60°. Other shops sell an MG90S that turns 90° or without end: read the angle before you buy |
+| DSS-M15S 270° servo with feedback (SER0044) | DFRobot | — | 1.18 | 62.5 | 4.8-7.2 | — | 1.76 | 310 | — | 54.5 × 20 × 47.5 | PWM, analog | [$15.90](https://www.dfrobot.com/product-1709.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/ser0044) | At 7 V. "15 kg" in its name, 12 in its table. The angle comes as 0 to 3.3 V, right for an ESP32. Metal gears |
+| 9 g metal servo with feedback, 180° (SER0047) | DFRobot | — | 0.15 | 100 | 4.8-6 | — | 1.1 | — | 12 | 22.9 × 12.2 × 32.5 | PWM, analog | [$6.90](https://www.dfrobot.com/product-1971.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1971.html) | At 6 V. Brown is the feedback wire, not ground as on most small servos: black is ground, white the pulse. The shop does not say how high the voltage on the feedback wire goes: measure it before a 3.3 V pin. The SER0046 turns 270° |
+| 9 g clutch servo, 180° (SER0049) | DFRobot | 0.05 | 0.2 | — | 4.8-6 | — | 0.8 | — | — | — | PWM | [$5](https://www.dfrobot.com/product-2120.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2120.html) | At 6 V. Blocked for 5 seconds it switches its motor off, says the maker. The SER0053 turns 300° and is weaker |
+| 9 g servo that turns without end (SER0043) | DFRobot | — | 0.13 | 130 | 4.8-6 | — | 1 | — | 9 | 22.6 × 12.2 × 27.3 | PWM | [$3.90](https://www.dfrobot.com/product-1579.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1579.html) | At 6 V. It does not know its angle and cannot be told to go to one |
 
 **Servo adapter**
 
@@ -53,11 +57,14 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 **The signal:** one pulse of about 1 to 2 ms, 50 times a second. Servos differ: Adafruit's standard one turns 120° on pulses of
 1.5 to 2.5 ms, and further on longer ones [6].
 
-**Two kinds that do more:**
+**Four kinds that do more:**
 
-- **A fourth wire that tells the angle:** Feetech's FS90-FB and FS5115M-FB. It carries the voltage of the potentiometer inside, so an analog
+- **A fourth wire that tells the angle:** Feetech's FS90-FB and FS5115M-FB, and for less money DFRobot's SER0047 (9 g, metal gears) and SER0044 (standard size, 270°). It carries the voltage of the potentiometer inside, so an analog
   input of the microcontroller reads where the joint is [8]. Good for a leg or a head that must notice that it is blocked.
+- **The SER0047 has its own colours:** black is ground, brown is the feedback and white the pulse [13]. On most small servos brown is ground.
 - **A full turn by pulse:** DFRobot's SER0066 has a magnetic encoder inside and goes to any angle of 360° [9]. It still reports nothing.
+- **A clutch in place of broken gears:** DFRobot's SER0049 slips when somebody turns the arm by force [12]. For robots in the hands of children. When the force ends it goes back to the angle that was ordered, and blocked for 5 seconds it switches its motor off, says the maker [12]. We did not try it.
+- **Turning without end:** the SER0043 is a small driven wheel on one pulse wire. It has no angle any more.
 
 ## Using it
 
@@ -97,3 +104,5 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 9. [DFRobot: 25 kg digital servo with magnetic encoder](https://www.dfrobot.com/product-2789.html), accessed 2026-12-24
 10. [Pololu: Micro Maestro](https://www.pololu.com/product/1350), accessed 2026-12-24
 11. [ProtoSupplies: a generic MG90S, 180°](https://protosupplies.com/product/servo-motor-micro-mg90s/), accessed 2026-12-25
+12. [DFRobot: 9 g clutch servo](https://www.dfrobot.com/product-2120.html), accessed 2026-12-29
+13. [DFRobot: 9 g servo with feedback](https://www.dfrobot.com/product-1971.html), accessed 2026-12-29

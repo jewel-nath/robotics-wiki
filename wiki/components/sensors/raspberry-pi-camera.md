@@ -3,7 +3,7 @@ type: part
 name: Raspberry Pi cameras
 summary: "The cameras for a Raspberry Pi's flat camera cable: the Camera Module 3 and its wide version for most robots, the Global Shutter Camera for fast motion, the High Quality Camera for lenses of your own and the AI Camera, with the cable, the software and the sensor change of November 2026."
 tags: [computer-vision, raspberry-pi, ros2, jetson, edge-ai]
-keywords: [raspberry-pi-camera, pi-camera, picamera2, libcamera, rpicam, camera-module-3, camera-module-2, camera-module-v2, global-shutter-camera, hq-camera, ai-camera, imx708, imx219, imx355, imx477, imx296, imx500, imx219-160, csi, mipi, camera_ros]
+keywords: [raspberry-pi-camera, pi-camera, picamera2, libcamera, rpicam, camera-module-3, camera-module-2, camera-module-v2, global-shutter-camera, hq-camera, ai-camera, imx708, imx219, imx355, imx477, imx296, imx500, imx219-160, csi, mipi, camera_ros, ov9281, sen0634, dfrobot]
 kind: [camera, smart-camera]
 alternatives: [usb-camera, smart-camera, luxonis-oak-d, realsense-d400]
 evidence: researched
@@ -28,6 +28,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Global Shutter Camera | Raspberry Pi | — | 1456 × 1088 | 60 | 34 | 38 × 38 × 19.8 | CSI | [$55](https://www.pishop.us/product/raspberry-pi-global-shutter-camera/), 2026-12-24 | [2026-12-24](https://www.raspberrypi.com/documentation/accessories/camera.html) | Takes C and CS lenses. Mass and size without a lens. Out of stock at this shop on 2026-12-24 |
 | High Quality Camera, CS mount | Raspberry Pi | — | 4056 × 3040 | up to 120 | 30.4 | 38 × 38 × 18.4 | CSI | [$55](https://www.pishop.us/product/raspberry-pi-hq-camera-cs/), 2026-12-24 | [2026-12-24](https://www.raspberrypi.com/documentation/accessories/camera.html) | 120 pictures a second at 1332 x 990, 50 at 2028 x 1080. Without a lens; sold with an M12 mount too. Out of stock at this shop on 2026-12-24 |
 | IMX219-160 Camera | Waveshare | — | 3280 × 2464 | — | — | 25 × 24 | CSI | [$13.99](https://www.waveshare.com/imx219-160-camera.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/imx219-160-camera.htm) | 160° from corner to corner. The price is the lowest of its versions. A Raspberry Pi 5 and a Jetson Orin Nano need another cable |
+| OV9281 global shutter camera (SEN0634) | DFRobot | 79 | 1280 × 800 | — | — | 38 × 38 | CSI | [$25.90](https://www.dfrobot.com/product-2892.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2892.html) | For the Pi 4B and 5, both cables are in the bag. Fixed focus. It has a filter against infrared light, so an infrared lamp does not help it. The maker names no rate |
 
 **Smart camera**
 
@@ -43,11 +44,12 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | A camera for most robots | **Camera Module 3 Wide** | 102° across, autofocus from 5 cm [1][2]. It is the eye of [Reachy Mini](../../robots/reachy-mini.md) |
 | Things farther away, less bent edges | Camera Module 3 | 66° across, autofocus from 10 cm [1][2] |
 | Fast motion, markers from a moving base | Global Shutter Camera with a lens | the whole picture at one moment, 60 a second [1] |
+| Markers and mapping from a moving base, where grey is enough | OV9281, SEN0634 | the whole picture at one moment too, with its lens, for half the price. 1280 x 800, black and white [11] |
 | A lens of your own: zoom, long distance, macro | High Quality Camera | large sensor, C, CS or M12 mount [1] |
 | Finding objects without loading the computer | AI Camera | the network runs in the sensor. It has 8 MB for program, network and work [3] |
 | The camera that old instructions name | Camera Module 2 | but look at its sensor first, see below |
 
-All but the Global Shutter Camera have a rolling shutter. The wide Module 3 also comes without an infrared filter, for the dark [2].
+All but the Global Shutter Camera and the OV9281 have a rolling shutter. The wide Module 3 also comes without an infrared filter, for the dark [2].
 
 ## Using it
 
@@ -93,3 +95,4 @@ All but the Global Shutter Camera have a rolling shutter. The wide Module 3 also
 8. [Raspberry Pi documentation: AI Camera](https://www.raspberrypi.com/documentation/accessories/ai-camera.html), accessed 2026-12-24
 9. [Raspberry Pi Global Shutter Camera product brief](https://datasheets.raspberrypi.com/gs-camera/gs-camera-product-brief.pdf), accessed 2026-12-24
 10. [Ultralytics docs: YOLO on the IMX500 of the AI Camera, with measurements](https://docs.ultralytics.com/integrations/sony-imx500/), accessed 2026-12-29
+11. [DFRobot: OV9281 global shutter camera](https://www.dfrobot.com/product-2892.html), accessed 2026-12-29

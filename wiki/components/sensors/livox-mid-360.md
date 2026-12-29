@@ -62,6 +62,7 @@ the points for less money [3]. It sees less of the height, 44° in place of 59°
 - [SLAMTEC RPLIDAR](slamtec-rplidar.md) and a depth camera: a third of the price for a robot on flat floors.
 - Unitree's 4D lidars L1 and L2, at about a quarter and less than half of the price [5]: less range and fewer points, but all round and 3D.
 - **RoboSense Airy Lite,** in the table above: also cheaper, with 24 regular lines and a view from the horizon up to 45° [7].
+- **A [flash lidar](flash-lidar.md)** at a third of the price: no moving part, but it sees a third of the circle.
 - Compared in [Choose a lidar and a depth camera](../../guides/choose-a-lidar-and-a-depth-camera.md).
 
 ## Sources

@@ -3,7 +3,7 @@ type: part
 name: Wheels and casters
 summary: "Wheels without a motor: omni and mecanum wheels that also roll sideways, rubber wheels that grip, and the ball or swivel caster that only supports. Which fits which robot, how to join a wheel to a shaft, and why sideways costs grip, height and exact counting."
 tags: [low-cost, beginner-friendly, 3d-printed]
-keywords: [wheel, omni-wheel, omniwheel, mecanum, mecanum-wheel, traction-wheel, colson, swerve, caster, ball-caster, swivel-caster, hub, wheel-hub, d-shaft, set-screw, durometer, shore, lekiwi, holonomic, skid-steer]
+keywords: [wheel, omni-wheel, omniwheel, mecanum, mecanum-wheel, traction-wheel, colson, swerve, caster, ball-caster, swivel-caster, hub, wheel-hub, d-shaft, set-screw, durometer, shore, lekiwi, holonomic, skid-steer, dfrobot, fit0654, fit0662]
 kind: [wheel, caster]
 alternatives: [waveshare-ddsm115, zltech-zllg, rev-maxswerve]
 evidence: researched
@@ -32,6 +32,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Wheel 90×10 mm, pair (1439) | Pololu | 90 | 3 | — | 23 | Ø90 × 10 | — | [$9.49](https://www.pololu.com/product/1439), 2026-12-25 | [2026-12-25](https://www.pololu.com/product/1439/specs) | The price is for two. The hole has a D shape. A hub screws on for thicker shafts |
 | Colson wheel, 4 in (am-5171) | Swerve Drive Specialties | 100 | — | — | — | Ø100 × 38 | — | [$18](https://andymark.com/products/sds-colson-wheel), 2026-12-25 | [2026-12-25](https://andymark.com/products/sds-colson-wheel), a seller's figures | Made to fit SDS MK4 and MK4i modules. The price is for the wheel alone; with a hub or a gear it costs more. 38 mm is 1.5 in |
 | 43 mm wheel for an N20 motor | Maker's Pet | 43 | 3 | 0.23 | 6 | — | — | [$3.50](https://makerspet.com/product/43mm-wheel-for-n20-motor/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/43mm-wheel-for-n20-motor/) | The price is for one. The load is the maker's guess. Push it on once: each time it gets looser |
+| Mecanum wheels, 48 mm, set of four (FIT0662-1) | DFRobot | 48 | — | — | — | — | — | [$15.60](https://www.dfrobot.com/product-2041.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2041.html) | The price is for four, two left and two right. 24.5 mm wide. A hexagonal hole of 7 mm: the coupling for your motor shaft is bought apart. Plastic, nine rollers of silicone rubber |
+| Mecanum wheels, 80 mm, set of four (FIT0654-1) | DFRobot | 80 | — | 10 | — | — | — | [$19.60](https://www.dfrobot.com/product-2042.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2042.html) | The price is for four, two left and two right. 37.5 mm wide. A hexagonal hole of 7 mm: the coupling is bought apart. The maker does not say whether the 10 kg are for one wheel. 18 sets in stock on the day |
 
 **Caster**
 
@@ -53,6 +55,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | Three wheels, every direction, like [LeKiwi](../../robots/lekiwi.md) | the 100 mm Nexus wheel, or VEX's 4 in one | both are in LeKiwi's parts list [1] |
 | The same with goBILDA parts | goBILDA's 96 mm omni wheel | screws to its hubs |
 | Four wheels, every direction, smooth floor | the 96 mm mecanum set | the rollers have ball bearings |
+| The same for a first small robot | DFRobot's sets of 48 or 80 mm | a ninth of the price, in plastic. Order the couplings for their hexagonal hole of 7 mm with them |
 | A heavy base with [swerve modules](../motors/rev-maxswerve.md) | Colson wheel, 4 in | [CMU's Pixel](../../robots/cmu-pixel.md) drives on Colson wheels |
 | The third foot, up to a kilogram or two | a ball caster | small and light |
 | The third foot of anything heavier | a swivel caster | rolls over a sill that stops a ball |

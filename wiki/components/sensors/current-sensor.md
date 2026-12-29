@@ -3,7 +3,7 @@ type: part
 name: Current and power monitors
 summary: "Small boards that tell the robot how full its battery is and what each branch takes. Which one survives a 24 V or 36 V pack, how much current each can carry, and why four boards and a servo board all want the same address."
 tags: [power-design, raspberry-pi, arduino]
-keywords: [current-sensor, power-monitor, ina219, ina226, ina228, ina260, ina3221, acs72981, acs724, shunt, hall, battery-level, wattmeter, coulomb-counter]
+keywords: [current-sensor, power-monitor, ina219, ina226, ina228, ina260, ina3221, acs72981, acs724, shunt, hall, battery-level, wattmeter, coulomb-counter, sen0291, dfrobot, gravity]
 kind: current-sensor
 alternatives: [bms, battery, voltage-converter]
 evidence: researched
@@ -26,6 +26,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | INA228 board (5832) | Adafruit | 3-5 | 85 | 10 | 3.3 | 25.8 × 20.2 × 10.1 | I2C | [$14.95](https://www.adafruit.com/product/5832), 2026-12-24 | [2026-12-24](https://www.adafruit.com/product/5832) | Address 0x40 at the start. The one for 36 V and 48 V packs |
 | INA226 | Texas Instruments | 2.7-5.5 | 36 | — | — | — | I2C | [$2.27](https://www.ti.com/product/INA226), 2026-12-24 | [2026-12-24](https://www.ti.com/lit/ds/symlink/ina226.pdf) | The price is for one chip, rounded. The resistor sets the current. Cheap boards with it differ: read the number on their resistor |
 | ACS72981-050B3 carrier (5270) | Pololu | 3-3.6 | — | 50 | — | 35.6 × 30.5 | analog | [$16.95](https://www.pololu.com/product/5270), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/5270) | 1.65 V means no current, then 26.4 mV for each ampere. Only 3.3 V; others go to 200 A or take 5 V. The size is turned from inches |
+| INA219 wattmeter (SEN0291) | DFRobot | 3.3-5.5 | 26 | 8 | 4 | 30 × 22 | Gravity, I2C, screw terminal | [$6.90](https://www.dfrobot.com/product-1827.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0291) | 26 V is where the chip breaks. A resistor of 10 mΩ. Calibrate it once by hand. Addresses 0x40, 0x41, 0x44 and 0x45 |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -49,6 +50,7 @@ for a Li-ion cell and 3.65 V for LiFePO4.
 | Job | Take | Why |
 |---|---|---|
 | The computer's or one servo branch, up to 3 A | INA219 | on many robots, [MOSS](../../robots/moss.md) among them |
+| The same, up to 8 A | INA219 with a smaller resistor, SEN0291 | cheaper than Adafruit's, with a Gravity plug and screw terminals. Still only 26 V |
 | Three branches with one board | INA3221 | one address instead of three |
 | The whole of a small robot, up to 15 A | INA260 | the resistor is inside. The [JPL rover](../../robots/jpl-open-source-rover.md) has one |
 | 36 V and 48 V packs | INA228 | 85 V, up to 10 A |
@@ -70,6 +72,7 @@ for a Li-ion cell and 3.65 V for LiFePO4.
 
 - **They all start at address 0x40:** INA260 [4], INA228 [3], INA3221 [5] and INA219. So does the PCA9685 servo board [6]. Change the jumpers before you connect
   two of them.
+- **A program for one INA219 board is wrong for the other.** Adafruit's has 0.1 Ω, DFRobot's 0.01 Ω [7]: with the wrong value the amperes are out by ten times.
 - **3.2 A is little.** Two larger servos that start together take more. The board gets hot, and the reading stops at its limit.
 - **The ACS72981 has an analog output.** Its zero is half the supply: noise on the 3.3 V becomes amperes. Use a quiet supply and take the zero with the motors off.
 - **Copies on marketplaces** carry any resistor. Read the number on it (R100 is 0.1 Ω, R002 is 2 mΩ) and put that in your program.
@@ -87,3 +90,4 @@ for a Li-ion cell and 3.65 V for LiFePO4.
 4. [Adafruit: INA260 guide, pins](https://learn.adafruit.com/adafruit-ina260-current-voltage-power-sensor-breakout/pinouts), accessed 2026-12-24
 5. [Adafruit: INA3221 board](https://www.adafruit.com/product/6062), accessed 2026-12-24
 6. [Adafruit: PCA9685 guide, pins](https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts), accessed 2026-12-24
+7. [DFRobot wiki: INA219 wattmeter](https://wiki.dfrobot.com/sen0291), accessed 2026-12-29

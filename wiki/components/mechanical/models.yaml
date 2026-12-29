@@ -411,3 +411,31 @@
   checked: 2026-12-25
   page: frame-fastener
   note: "The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open"
+
+# ---- DFRobot, cheap mecanum wheels ----
+
+- id: dfrobot-fit0662-1
+  maker: dfrobot
+  model: "Mecanum wheels, 48 mm, set of four (FIT0662-1)"
+  kind: wheel
+  does: "Four small wheels for a first robot that drives sideways, on TT or N20 motors"
+  specs: {wheel_diameter_mm: 48}
+  interfaces: []
+  price: {usd: 15.6, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2041.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2041.html"
+  checked: 2026-12-29
+  page: wheel-caster
+  note: "The price is for four, two left and two right. 24.5 mm wide. A hexagonal hole of 7 mm: the coupling for your motor shaft is bought apart. Plastic, nine rollers of silicone rubber"
+
+- id: dfrobot-fit0654-1
+  maker: dfrobot
+  model: "Mecanum wheels, 80 mm, set of four (FIT0654-1)"
+  kind: wheel
+  does: "The same, larger, for 25 and 37 mm motors: a ninth of the price of the metal set"
+  specs: {wheel_diameter_mm: 80, load_kg: 10}
+  interfaces: []
+  price: {usd: 19.6, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2042.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2042.html"
+  checked: 2026-12-29
+  page: wheel-caster
+  note: "The price is for four, two left and two right. 37.5 mm wide. A hexagonal hole of 7 mm: the coupling is bought apart. The maker does not say whether the 10 kg are for one wheel. 18 sets in stock on the day"

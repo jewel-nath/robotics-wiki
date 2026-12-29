@@ -3,7 +3,7 @@ type: part
 name: Small DC gear motors (TT, N20, 25 and 37 mm)
 summary: Brushed motors with a gearbox, from the yellow TT for a few dollars to the 37 mm motor with an encoder; the wheels of most teaching robots, enough for about 1, 2 and 6 kg, driven by an H-bridge and a PID loop on a microcontroller.
 tags: [beginner-friendly]
-keywords: [gear-motor, tt-motor, n20, jgb37-520, md520, 520-motor, 310-motor, 25d, 37d, micro-metal-gearmotor, brushed, encoder, hall, pololu, dfrobot, yahboom, hiwonder, waveshare, education, mobile-base]
+keywords: [gear-motor, tt-motor, n20, jgb37-520, md520, 520-motor, 310-motor, 25d, 37d, micro-metal-gearmotor, brushed, encoder, hall, pololu, dfrobot, yahboom, hiwonder, waveshare, education, mobile-base, integrated-driver, brushless, worm-gear, self-locking, fit0441, dfr1114, dfr1277, modbus]
 kind: gear-motor
 alternatives: [waveshare-ddsm115, feetech-sts3215]
 evidence: researched
@@ -38,6 +38,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 37D gearmotor with encoder, 12 V, 70:1 (4754) | Pololu | — | 2.65 | — | — | 150 | 12 | — | 5.5 | 70 | 4,480 | 205 | Ø37 × 70 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4754), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4754/specs) | Its gearbox bears 0.98 N·m all day |
 | 37D gearmotor with encoder, 24 V, 50:1 (4693) | Pololu | — | 2.26 | — | — | 200 | 24 | — | 3 | 50 | 3,200 | 205 | Ø37 × 70 | PWM, quadrature encoder | [$60.95](https://www.pololu.com/product/4693), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4693/specs) | — |
 | N20 encoder motor, 12 V, 200 rpm (JGA12-N20B) | Maker's Pet | — | — | — | — | 200 | 12 | — | 0.9 | 150 | 4,140 | 11.7 | — | quadrature encoder | [$10](https://makerspet.com/product/n20-encoder-motor-12v-200rpm/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/n20-encoder-motor-12v-200rpm/) | Counts as the maker's firmware takes them. The shop puts a question mark behind its torques, so none stand here |
+| N20 with drive on servo pulses, 150:1 (DFR1114) | DFRobot | — | 0.1 | — | — | 133 | 3-6 | — | 0.64 | 150 | — | 10 | 40 × 12 × 20 | PWM, Gravity | [$7.90](https://www.dfrobot.com/product-2796.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1114) | At 6 V. 0.5 to 1.4 ms forward, 1.6 to 2.5 ms backward, between them stop. No encoder. 18 pieces in stock on the day |
+| N20 with drive on a serial line, 150:1 (DFR1277) | DFRobot | — | 0.1 | — | — | 133 | 3.7-5 | — | — | 150 | — | 11 | 41.2 × 13 × 20.6 | UART, Gravity | [$5.90](https://www.dfrobot.com/product-3175.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr1277) | Modbus. No encoder: you set the power, not the speed. We found no time limit in its list of registers, so it goes on when the program dies. The same with two PWM pins is the DFR1276, without a driver the DFR1278 |
+| Brushless gear motor with driver, 12 V, 45:1 (FIT0441) | DFRobot | — | 0.24 | — | — | 159 | 12 | — | 0.7 | 45 | 270 | — | — | PWM, hall | [$19.90](https://www.dfrobot.com/product-1364.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/fit0441) | The speed pin works backwards: 0 is full speed, 255 is stop, so a pin that is low at the start lets it run. It wants 0 to 5 V at 20 to 30 kHz. The pulses do not tell the direction. Their wire needs a resistor of 5 kΩ to the 3.3 or 5 V of your board, never to 12 V |
+| Worm gear motor, 12 V, 150:1 (FIT0489-D) | DFRobot | 0.22 | 0.78 | — | 32 | 40 | 6-15 | 0.18 | 1 | 150 | — | 167 | — | PWM | [$18.90](https://www.dfrobot.com/product-1484.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1484.html) | A plain motor with two wires: it needs an H-bridge. The shaft cannot be turned from outside, says the maker. No encoder. Do not let it stand blocked |
 <!-- models:end -->
 
 ## Three sizes
@@ -66,6 +70,20 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | a narrow robot | Waveshare DCGM-3865 or Yahboom's L-shaped 520 | the shaft stands beside the motor |
 
 The torques of the Chinese makers and Pololu are converted from kg·cm (1 kg·cm = 0.0981 N·m).
+
+## With the driver on the motor
+
+For a small robot whose board has no H-bridge. The figures are the maker's, and nobody here ran one.
+
+| You have | Take | Know this |
+|---|---|---|
+| a free servo socket | DFR1114, N20 | one wire sets speed and direction, like a servo that turns without end [6] |
+| one serial line and up to four wheels | DFR1277, N20 | each has an address. **It goes on with its last order when your program stops:** we found no time limit in the maker's list of registers [7] |
+| 12 V, and a motor that runs for hours | FIT0441, brushless | no brushes to wear. **Its speed pin works backwards: 0 is full speed, 255 is stop** [10]. Hold the pin high from the first line of your program, and test with the wheels off the floor. Its pulses tell how fast, not which way [8] |
+
+**Neither N20 has an encoder.** For a robot that must drive straight take one [with an encoder](#which-one-with-an-encoder).
+
+**A joint that must stay up without current:** the worm gear motor FIT0489-D. It has two wires and **no driver on it**, so it needs an H-bridge. Its shaft cannot be turned from outside [9], so do not use it for a wheel that you want to push by hand, and expect a hard stop.
 
 ## Using it
 
@@ -102,3 +120,8 @@ The torques of the Chinese makers and Pololu are converted from kg·cm (1 kg·cm
 3. [Pololu: 47:1 25D gearmotor with encoder](https://www.pololu.com/product/4845), accessed 2026-12-24
 4. [Yahboom: 520 motor with encoder](https://www.yahboom.store/products/md520), accessed 2026-12-24
 5. [Hiwonder: 520 motor with encoder, all ratios](https://www.hiwonder.com/products/hall-encoder-dc-geared-motor), accessed 2026-12-24
+6. [DFRobot wiki: N20 with drive on servo pulses](https://wiki.dfrobot.com/dfr1114), accessed 2026-12-29
+7. [DFRobot wiki: N20 on a serial line, its registers](https://wiki.dfrobot.com/dfr1277/docs/25091), accessed 2026-12-29
+8. [DFRobot wiki: brushless motor with driver](https://wiki.dfrobot.com/fit0441), accessed 2026-12-29
+9. [DFRobot: worm gear motor, 12 V, 40 rpm](https://www.dfrobot.com/product-1484.html), accessed 2026-12-29
+10. [DFRobot wiki: sample program of the FIT0441](https://wiki.dfrobot.com/fit0441/docs/18196), accessed 2026-12-29

@@ -50,7 +50,7 @@ One robot runs through all pages as an example: a round one on two wheels, 1.2 k
 | 2 | [DCGM-N20-12V-EN-200RPM](../wiki/components/motors/dc-gear-motor.md), Waveshare | One for each driven wheel, with an encoder | [$6.99](https://www.waveshare.com/dcgm-n20-12v-en-200rpm.htm), 2026-12-24 |
 | 1 | [Wheel 90×10 mm, pair (1439)](../wiki/components/mechanical/wheel-caster.md), Pololu | One pack is a pair. It pushes onto the 3 mm shaft of a small gear motor | [$9.49](https://www.pololu.com/product/1439), 2026-12-25 |
 | 1 | [Ball caster, 3/4" metal (955)](../wiki/components/mechanical/wheel-caster.md), Pololu | The third foot | [$4.49](https://www.pololu.com/product/955), 2026-12-25 |
-| 1 | [RPLIDAR C1](../wiki/components/sensors/slamtec-rplidar.md), SLAMTEC | Sees walls and legs all round, and plugs into USB | [$69](https://www.dfrobot.com/product-2803.html), 2026-12-24 |
+| 1 | [RPLIDAR C1](../wiki/components/sensors/slamtec-rplidar.md), SLAMTEC | Sees walls and legs all round, and plugs into USB | [$69](https://www.seeedstudio.com/RPLiDAR-C1M1-R2-Portable-ToF-Laser-Scanner-Kit-12M-Range-p-5840.html), 2026-12-29 |
 | 1 | [U20CAM-720P](../wiki/components/sensors/usb-camera.md), InnoMaker | Only for stage 10. Leave it out at first | [$13.99](https://www.inno-maker.com/product/u20cam-720p/), 2026-12-24 |
 | 1 | [LB-012](../wiki/components/power/battery.md), ROBOTIS | 3 lithium cells with protection inside, 9 A | [$68.54](https://robotis.us/products/lipo-battery-11-1v-1800mah-lb-012), 2026-12-24 |
 | 1 | [D36V50F5 (4091)](../wiki/components/power/voltage-converter.md), Pololu | 5 V for the computer and nothing else | [$44.95](https://www.pololu.com/product/4091), 2026-12-24 |
@@ -61,7 +61,7 @@ One robot runs through all pages as an example: a round one on two wheels, 1.2 k
 | 1 | [782-2C-SKT](../wiki/components/power/emergency-stop.md), AutomationDirect | Its socket, with screws for the wires | [$5](https://www.automationdirect.com/adc/shopping/catalog/relays_-z-_timers/relay_-a-_timer_sockets/782-2c-skt), 2026-12-25 |
 | 1 | [GCX3102](../wiki/components/power/emergency-stop.md), AutomationDirect | The green button. It closes the relay | [$5.75](https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/pushbuttons/gcx3102), 2026-12-25 |
 | 1 | [1N4001 diodes, 10 pieces (755)](../wiki/components/power/emergency-stop.md), Adafruit | One of the ten lies across the relay's coil | [$1.50](https://www.adafruit.com/product/755), 2026-12-25 |
-|  | **Sum** |  | **$472.21, 2026-12-23 to 2026-12-25** |
+|  | **Sum** |  | **$472.21, 2026-12-23 to 2026-12-29** |
 
 **Not in the sum:** what the wiki has no price for: the plug that fits the battery, 18 AWG wire, screws and brass inserts, filament, a memory card, a fan for the computer. And the [charger](../wiki/lab-tools/measuring/battery-charger.md) for 3 lithium cells and the tools, which stay on your bench.
 <!-- models:end -->

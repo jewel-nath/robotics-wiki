@@ -3,7 +3,7 @@ type: part
 name: Bumpers, touch and tactile skins
 summary: "From a switch with a lever to a camera behind a soft pad: how a robot feels a wall, the ground, a hand or the slip of a cup, what each costs in work, and why a bumper is no safety device."
 tags: [grasping, safety, so-101, action-policy]
-keywords: [touch-sensor, tactile, bumper, limit-switch, end-stop, microswitch, foot-contact, capacitive, mpr121, gelsight, digit, anyskin, reskin, wowskin, paxini, skin]
+keywords: [touch-sensor, tactile, bumper, limit-switch, end-stop, microswitch, foot-contact, capacitive, mpr121, gelsight, digit, anyskin, reskin, wowskin, paxini, skin, sen0705, sen0704, tactile-array, fsr, dfrobot]
 kind: touch-sensor
 alternatives: [force-sensor, distance-sensor]
 evidence: researched
@@ -26,6 +26,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | PX-6AX GEN3, Elite | PaXini Tech | up to 1000 | 25 | 3-5 | — | — | [$70.25](https://aifitlab.com/products/paxini-tech-px-6ax-gen3-multidimensional-tactile-sensor), 2026-12-24 | [2026-12-24](https://aifitlab.com/products/paxini-tech-px-6ax-gen3-multidimensional-tactile-sensor), a seller's figures | 25 N straight, 10 N sideways. The price is that of the Elite series; the others cost three to eight times as much, and a converter board comes on top |
 | DIGIT | GelSight | — | — | — | — | USB | [$355](https://www.gelsight.com/product/digit-tactile-sensor/), 2026-12-24 | [2026-12-24](https://digit.ml/digit) | 4 to 6 weeks to wait |
 | GelSight Mini | GelSight | — | — | — | — | USB | [$510](https://www.gelsight.com/product/gelsight-mini-system/), 2026-12-24 | [2026-12-24](https://www.gelsight.com/products/gelsightmini/) | The gel wears and is changed by hand. 4 to 6 weeks to wait |
+| 4 x 8 tactile array (SEN0705) | DFRobot | 20-50 | 49 | 5 | — | Gravity, UART | [$15.90](https://www.dfrobot.com/product-3117.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0705) | A field of 20 x 10 mm. 0.2 to 49 N on each point, converted from 20 g to 5 kg. It gives raw numbers, not newtons, and no push from the side. Several on one serial line. The SEN0704 with 6 x 6 points on 15 x 15 mm was out of stock on 2026-12-29 |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -38,6 +39,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | A foot that knows the ground | the same kind of switch in the sole | [Open Duck Mini](../../robots/open-duck-mini.md) has four |
 | A robot that likes to be stroked | MPR121 with copper foil under a thin cover | twelve fields on one chip |
 | Did the gripper take hold? | first the current of the servo, then a [film that feels pressure](force-sensor.md) | almost free |
+| Where on the finger does it press, for little money? | 4 x 8 array, SEN0705 | 32 points on 20 x 10 mm, a film that is glued on. Raw numbers, 20 or 50 times a second [6] |
 | Soft skin on an SO-101 | WowSkin | made for that hand, ready to screw on |
 | Push and slip on a robot hand | PaXini PX-6AX | many points, with a direction |
 | Shape and texture, for research | DIGIT, or GelSight Mini with a finer picture | the answer is a picture, so camera networks work on it |
@@ -61,6 +63,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **Magnets near a magnetic skin** change its numbers: other fingers, motors, a steel table. Read it at rest before each grasp and take that away.
 - **A shop's kit is not the paper.** OpenELAB says that AnySkin's measured results are no promise for its WowSkin [4].
 - **Gels and skins wear.** Plan spares, and record which piece was on when you collected data.
+- **A film array feels pressure only,** no slip and no push from the side. Two points under the same weight may give two numbers: take the empty value away, and compare a point with itself.
 - **PaXini's sensors need a converter board** that is bought apart [5].
 
 ## Alternatives
@@ -82,3 +85,4 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 3. [Pololu: snap-action switch with 16.7 mm lever](https://www.pololu.com/product/1402), accessed 2026-12-24
 4. [OpenELAB: WowSkin](https://openelab.io/products/wowrobo-robotics-enhanced-anyskin-premium), accessed 2026-12-24
 5. [AIFITLAB: PaXini PX-6AX GEN3](https://aifitlab.com/products/paxini-tech-px-6ax-gen3-multidimensional-tactile-sensor), accessed 2026-12-24
+6. [DFRobot wiki: 4 x 8 tactile array](https://wiki.dfrobot.com/sen0705), accessed 2026-12-29

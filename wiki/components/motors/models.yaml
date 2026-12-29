@@ -1533,3 +1533,122 @@
   checked: 2026-12-28
   page: small-drone-motor
   note: "The price is for four, reduced from $39.99. Sold out on 2026-12-28. Its maker gives no thrust"
+
+# ---- DFRobot, motors with their driver on, and servos ----
+
+- id: dfrobot-dfr1114
+  maker: dfrobot
+  model: "N20 with drive on servo pulses, 150:1 (DFR1114)"
+  kind: gear-motor
+  does: "A small motor that plugs into a servo socket: one signal wire sets speed and direction, and no driver is needed"
+  specs: {stall_torque_nm: 0.1, no_load_speed_rpm: 133, voltage_v: "3-6", stall_current_a: 0.64, gear_ratio: 150, mass_g: 10, size_mm: "40 x 12 x 20"}
+  interfaces: [pwm, gravity]
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2796.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1114"
+  checked: 2026-12-29
+  page: dc-gear-motor
+  note: "At 6 V. 0.5 to 1.4 ms forward, 1.6 to 2.5 ms backward, between them stop. No encoder. 18 pieces in stock on the day"
+
+- id: dfrobot-dfr1277
+  maker: dfrobot
+  model: "N20 with drive on a serial line, 150:1 (DFR1277)"
+  kind: gear-motor
+  does: "Up to four small motors on one serial line, each with an address and its driver on the back"
+  specs: {stall_torque_nm: 0.1, no_load_speed_rpm: 133, voltage_v: "3.7-5", gear_ratio: 150, mass_g: 11, size_mm: "41.2 x 13 x 20.6"}
+  interfaces: [uart, gravity]
+  price: {usd: 5.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3175.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr1277"
+  checked: 2026-12-29
+  page: dc-gear-motor
+  note: "Modbus. No encoder: you set the power, not the speed. We found no time limit in its list of registers, so it goes on when the program dies. The same with two PWM pins is the DFR1276, without a driver the DFR1278"
+
+- id: dfrobot-fit0441
+  maker: dfrobot
+  model: "Brushless gear motor with driver, 12 V, 45:1 (FIT0441)"
+  kind: gear-motor
+  does: "No brushes that wear, no H-bridge: supply, a pin for the speed, a pin for the direction, and pulses back"
+  specs: {stall_torque_nm: 0.24, no_load_speed_rpm: 159, voltage_v: 12, stall_current_a: 0.7, gear_ratio: 45, encoder_counts: 270}
+  interfaces: [pwm, hall]
+  price: {usd: 19.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1364.html", at: maker}
+  docs: "https://wiki.dfrobot.com/fit0441"
+  checked: 2026-12-29
+  page: dc-gear-motor
+  note: "The speed pin works backwards: 0 is full speed, 255 is stop, so a pin that is low at the start lets it run. It wants 0 to 5 V at 20 to 30 kHz. The pulses do not tell the direction. Their wire needs a resistor of 5 kΩ to the 3.3 or 5 V of your board, never to 12 V"
+
+- id: dfrobot-fit0489-d
+  maker: dfrobot
+  model: "Worm gear motor, 12 V, 150:1 (FIT0489-D)"
+  kind: gear-motor
+  does: "Stays where it is without current: for a small lift, a lid or a tilting head"
+  specs: {rated_torque_nm: 0.22, stall_torque_nm: 0.78, rated_speed_rpm: 32, no_load_speed_rpm: 40, voltage_v: "6-15", rated_current_a: 0.18, stall_current_a: 1, gear_ratio: 150, mass_g: 167}
+  interfaces: [pwm]
+  price: {usd: 18.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1484.html", at: maker}
+  docs: "https://www.dfrobot.com/product-1484.html"
+  checked: 2026-12-29
+  page: dc-gear-motor
+  note: "A plain motor with two wires: it needs an H-bridge. The shaft cannot be turned from outside, says the maker. No encoder. Do not let it stand blocked"
+
+- id: dfrobot-fit1036
+  maker: dfrobot
+  model: "4015 brushless motor with AS5600 encoder (FIT1036)"
+  kind: bldc-motor
+  does: "A stronger motor for the same first FOC project, with a hole of 7.5 mm for the cables"
+  specs: {voltage_v: "12-36", rated_current_a: 1.4, peak_current_a: 4, speed_constant_rpm_per_v: 61, encoder_counts: 4096, size_mm: "Ø45 x 26"}
+  interfaces: [i2c, pwm, analog]
+  price: {usd: 29.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3006.html", at: maker}
+  docs: "https://www.dfrobot.com/product-3006.html"
+  checked: 2026-12-29
+  page: dfrobot-simplefocmini
+  note: "Current at 24 V; 0.65 A at 12 V. The shop gives 0.35 N·m rated and 0.3 N·m at most, which cannot both be true. From 61 rpm/V and 1.4 A follow about 0.2 N·m (computed). The encoder runs on 3.3 V"
+
+- id: dfrobot-ser0044
+  maker: dfrobot
+  model: "DSS-M15S 270° servo with feedback (SER0044)"
+  kind: pwm-servo
+  does: "A standard servo that turns 270° and tells its angle on a fourth wire"
+  specs: {stall_torque_nm: 1.18, no_load_speed_rpm: 62.5, voltage_v: "4.8-7.2", stall_current_a: 1.76, gear_ratio: 310, size_mm: "54.5 x 20 x 47.5"}
+  interfaces: [pwm, analog]
+  price: {usd: 15.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1709.html", at: maker}
+  docs: "https://wiki.dfrobot.com/ser0044"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 7 V. \"15 kg\" in its name, 12 in its table. The angle comes as 0 to 3.3 V, right for an ESP32. Metal gears"
+
+- id: dfrobot-ser0047
+  maker: dfrobot
+  model: "9 g metal servo with feedback, 180° (SER0047)"
+  kind: pwm-servo
+  does: "A micro servo with metal gears and a wire that tells its angle, for less than the FS90-FB"
+  specs: {stall_torque_nm: 0.15, no_load_speed_rpm: 100, voltage_v: "4.8-6", stall_current_a: 1.1, mass_g: 12, size_mm: "22.9 x 12.2 x 32.5"}
+  interfaces: [pwm, analog]
+  price: {usd: 6.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1971.html", at: maker}
+  docs: "https://www.dfrobot.com/product-1971.html"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 6 V. Brown is the feedback wire, not ground as on most small servos: black is ground, white the pulse. The shop does not say how high the voltage on the feedback wire goes: measure it before a 3.3 V pin. The SER0046 turns 270°"
+
+- id: dfrobot-ser0049
+  maker: dfrobot
+  model: "9 g clutch servo, 180° (SER0049)"
+  kind: pwm-servo
+  does: "A micro servo that slips in place of breaking its gears when a child turns the arm"
+  specs: {rated_torque_nm: 0.05, stall_torque_nm: 0.2, voltage_v: "4.8-6", stall_current_a: 0.8}
+  interfaces: [pwm]
+  price: {usd: 5, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2120.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2120.html"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 6 V. Blocked for 5 seconds it switches its motor off, says the maker. The SER0053 turns 300° and is weaker"
+
+- id: dfrobot-ser0043
+  maker: dfrobot
+  model: "9 g servo that turns without end (SER0043)"
+  kind: pwm-servo
+  does: "The cheapest driven wheel: a pulse sets speed and direction, and no driver is needed"
+  specs: {stall_torque_nm: 0.13, no_load_speed_rpm: 130, voltage_v: "4.8-6", stall_current_a: 1, mass_g: 9, size_mm: "22.6 x 12.2 x 27.3"}
+  interfaces: [pwm]
+  price: {usd: 3.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1579.html", at: maker}
+  docs: "https://www.dfrobot.com/product-1579.html"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 6 V. It does not know its angle and cannot be told to go to one"

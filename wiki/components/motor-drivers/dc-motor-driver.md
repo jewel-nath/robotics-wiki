@@ -3,7 +3,7 @@ type: part
 name: DC motor drivers
 summary: The H-bridge boards between a microcontroller and brushed motors, from 1 A for small wheels to 21 A for one strong motor, and boards that count the encoders and hold the speed by themselves; leave the old L298N, which burns about 2 V, on the shelf.
 tags: []
-keywords: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, drv8874, tb9051ftg, g2, at8236, dfr0601, motor-driver-hat, ros-expansion-board, rrc-lite, yahboom, hiwonder, dfrobot, pololu, pwm, gear-motor, grove, i2c]
+keywords: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, drv8874, tb9051ftg, g2, at8236, dfr0601, motor-driver-hat, ros-expansion-board, rrc-lite, yahboom, hiwonder, dfrobot, pololu, pwm, gear-motor, grove, i2c, dri0042, dri0041, dri0040, hr8833, dfr0513, rc-control]
 kind: dc-driver
 alternatives: [odrive]
 evidence: researched
@@ -36,6 +36,10 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 4-channel encoder motor driver | Hiwonder | — | 5-15 | 4 | 2 | 2.5 | — | — | quadrature encoder | [$9.99](https://www.hiwonder.com/products/4-channel-encoder-motor-driver), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/4-channel-encoder-motor-driver) | Four SA8870C. It passes the encoder signals on |
 | Grove I2C Motor Driver, TB6612FNG (108020103) | Seeed Studio | 3.3-5 | 2.5-13.5 | 2 | 1.2 | 3.2 | 13 | 60 × 40 × 12 | Grove, I2C, screw terminal | [$10.98](https://www.seeedstudio.com/Grove-I2C-Motor-Driver-TB6612FNG-p-3220.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-I2C_Motor_Driver-TB6612FNG/) | Address 0x14, can be changed. No plugs for encoders. We found no time limit in its library: if I2C falls silent, a motor may keep its last order |
 | DC Motor Driver HAT for Raspberry Pi, with encoder plugs (DFR0592) | DFRobot | — | 7-12 | 2 | 1.2 | 2 | — | 65 × 30 | I2C, PWM, quadrature encoder, screw terminal | [$14.90](https://www.dfrobot.com/product-1911.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0592) | Address 0x10, the same as DFRobot's IO boards for the Pi: before you use both, give this one another with the maker's library. The shop says 1.2 A all day, the maker's wiki 2 A. Three lithium cells are too much when full, 12.6 V |
+| Single DC motor driver, 15 A (DRI0042) | DFRobot | 3.3-5 | 12-36 | 1 | 12 | 110 | 42 | 55 × 55 × 20 | PWM | [$18.90](https://www.dfrobot.com/product-1512.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dri0042) | 12 A without a heat sink, 15 A with one, 20 A with a thick one. 40 V is the limit. Gives 5 V, 0.5 A, for the controller. The maker says nothing of a protection against swapped wires, heat or a short circuit |
+| Dual DC motor driver, 7 A (DRI0041) | DFRobot | 3.3-5 | 7-24 | 2 | 7 | 50 | 32 | 55 × 55 | PWM | [$21](https://www.dfrobot.com/product-1534.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dri0041) | 27 V is the limit: too tight for a full 24 V pack that a braking motor lifts. A pin must give 3 to 11 mA, and high begins at 3.0 V. The maker names no protection against heat, a short circuit or swapped wires |
+| HR8833 dual driver (DRI0040) | DFRobot | 3.3-5 | 3.3-10 | 2 | 1.5 | — | — | 18 × 13 | PWM | [$4.50](https://www.dfrobot.com/product-1492.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dri0040) | One or two lithium cells, not three. The chip is not TI's DRV8833 but one that is used like it |
+| Dual DC motor driver on servo pulses, 3 A (DFR0513) | DFRobot | 3.3-5 | 7-12 | 2 | 3 | 6 | 35 | 90 × 30 | PWM | [$14.90](https://www.dfrobot.com/product-1718.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/dfr0513) | Pulses of 1 to 2 ms, 50 times a second; the middle stops. 12 V in the table, 40 V as a limit in the text above it: stay with 12. After more than 6 A it switches off until you take the power away and give it again. The maker does not say what it does when the pulses stop |
 
 **Robot controller**
 
@@ -51,15 +55,18 @@ Start from the motor's **stall** current and your battery:
 
 | Motor stalls at | Battery | Take |
 |---|---|---|
-| up to 2 A: TT, N20 | 1 or 2 lithium cells | DRV8833 |
+| up to 2 A: TT, N20 | 1 or 2 lithium cells | DRV8833; DFRobot's HR8833 for half the money |
 | up to 3 A | 2 or 3 cells | TB6612FNG, or Yahboom's AT8236 board with plugs for the encoders |
 | up to 5 A: 25 and 37 mm | 12 or 24 V | TB9051FTG, one for each motor; DRV8874 if the current must be limited |
+| two motors, up to 7 A all day | 12 V | DFRobot DRI0041 |
 | two strong motors, up to 12 A all day | 12 or 24 V | DFRobot DFR0601 |
 | one strong motor, up to 17 A all day | **12 V only** | Pololu G2 18v17 |
 | the same, up to 21 A | 24 V | Pololu G2 24v21 |
+| the same, up to 12 A, for a third of the money | 12 or 24 V | DFRobot DRI0042. It bears 40 V, and its page names no protection against heat, a short circuit or swapped wires [7]: put a fuse before it |
 
 **Boards that do more than switch:**
 
+- **From a remote control straight to two motors:** DFRobot's DFR0513 takes the pulses of an RC receiver, or of two servo pins [8]. Wheels off the floor first: switch the transmitter off, and see whether the motors stop.
 - **Yahboom's 4-channel module** has an STM32 that counts four encoders and holds the speed. Your computer only sends the wanted speeds, over
   I2C or serial [3]. Hiwonder's 4-channel driver looks alike, but it passes the encoder signals on, so your own chip must count.
 - **Yahboom's ROS control board and Hiwonder's RRC Lite** add a motion sensor, servo plugs and a strong 5 V supply for a Raspberry Pi 5: the whole
@@ -96,6 +103,7 @@ The last two are not in the table above, because their figures have no source ye
 - **A 5.5 A motor on a 1.2 A driver** runs until the first blocked wheel. A Pololu 37 mm motor stalls at 5.5 A
   ([DC gear motor](../motors/dc-gear-motor.md)).
 - **The big number on a BTS7960 board** is the chip's limit, not the board's. Its thin copper and small heat sink give out long before.
+- **The DRI0041 is no driver for 24 V packs.** Its limit is 27 V [9], a full pack of 6 cells has 25.2 V, and a braking motor lifts that.
 - **No feedback.** The plain boards know nothing of speed. Close the loop with the motor's encoder.
 
 ## Alternatives
@@ -112,3 +120,6 @@ The last two are not in the table above, because their figures have no source ye
 4. [Waveshare: Motor Driver HAT](https://www.waveshare.com/motor-driver-hat.htm), accessed 2026-12-24
 5. [Pololu: G2 high-power motor driver 18v17](https://www.pololu.com/product/2991), accessed 2026-12-24
 6. [DFRobot wiki: DC Motor Driver HAT](https://wiki.dfrobot.com/dfr0592), accessed 2026-12-29
+7. [DFRobot wiki: single driver, 15 A](https://wiki.dfrobot.com/dri0042), accessed 2026-12-29
+8. [DFRobot wiki: driver on servo pulses](https://wiki.dfrobot.com/dfr0513), accessed 2026-12-29
+9. [DFRobot wiki: dual driver, 7 A](https://wiki.dfrobot.com/dri0041), accessed 2026-12-29

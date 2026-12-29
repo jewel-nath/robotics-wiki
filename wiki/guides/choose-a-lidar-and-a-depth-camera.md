@@ -3,10 +3,10 @@ type: guide
 name: Choose a lidar and a depth camera
 summary: Which sensors a robot needs to map a building, avoid what stands in it and pick things up - 2D lidars, 3D lidars and depth cameras compared by range, blind zone, view, price and the computer they need - and where to mount them.
 tags: [slam, nav2, lidar, depth-vision]
-keywords: [2d-lidar, 3d-lidar, depth-camera, rgb-d, stereo, wrist-camera, realsense, orbbec, zed, oak-d, rplidar, livox, obstacle-avoidance, manipulation]
+keywords: [2d-lidar, 3d-lidar, depth-camera, rgb-d, stereo, wrist-camera, realsense, orbbec, zed, oak-d, rplidar, livox, obstacle-avoidance, manipulation, flash-lidar, sen0768]
 question: Which lidar and which depth camera should my robot have?
 options: [slamtec-rplidar, ldrobot-ld19, livox-mid-360, realsense-d400, orbbec-gemini-330, stereolabs-zed, luxonis-oak-d]
-recommendation: "A 2D lidar to map and find the way (RPLIDAR C1 at $80, an S2 for large or sunny places) and one depth camera at the front for everything outside its plane (Orbbec Gemini 335 at $264 or RealSense D435i at $399); a RealSense D405 or a plain wide camera on the wrist; a Livox Mid-360 only when the robot must see table tops and shelves all round."
+recommendation: "A 2D lidar to map and find the way (RPLIDAR C1 at $69, an S2 for large or sunny places) and one depth camera at the front for everything outside its plane (Orbbec Gemini 335 at $264 or RealSense D435i at $399); a RealSense D405 or a plain wide camera on the wrist; a Livox Mid-360 only when the robot must see table tops and shelves all round."
 evidence: researched
 last_verified: 2026-12-28
 ---
@@ -19,15 +19,17 @@ For wheeled robots, arms and small humanoids indoors. A robot that never leaves 
 
 | Job | Take | Price |
 |---|---|---|
-| Map a flat and drive in it | [RPLIDAR C1](../components/sensors/slamtec-rplidar.md) | $80 |
+| Map a flat and drive in it | [RPLIDAR C1](../components/sensors/slamtec-rplidar.md) | $69 |
 | The same on a robot of a kilogram | [LDROBOT LD19](../components/sensors/ldrobot-ld19.md) | $96 |
 | Halls, long corridors, sunny rooms | RPLIDAR S2, 30 m and good to 80,000 lux [1] | $399 |
 | Not to hit tables, bags and cables | a depth camera at the front: [Gemini 335](../components/sensors/orbbec-gemini-330.md) or [RealSense D435i](../components/sensors/realsense-d400.md) | $264, $399 |
+| Not to hit kerbs, boxes and people outdoors, in full sun | a [flash lidar](../components/sensors/flash-lidar.md), 7 m on dark things. No cables: one pixel is 2.6 cm wide at 2 m. Only the maker's word so far | $299 |
+| To stop before a wall, a box or a foot, on a slow robot of a kilogram with a microcontroller | an [8 x 8 or 64 x 8 matrix](../components/sensors/distance-sensor.md#which-one) of distances, indoors. The 8 x 8 one sees a dark thing to 0.8 m, in much light to 0.35 m, and no cables. Neither makes a map | $22; $45, out of stock on 2026-12-29 |
 | Pick things up, camera on the wrist | [RealSense D405](../components/sensors/realsense-d400.md), or a cheap wide [USB camera](../components/sensors/usb-camera.md) if a learned policy does the work | $325 |
 | Remote control in a headset | [ZED Mini](../components/sensors/stereolabs-zed.md), with an NVIDIA computer | $399 |
 | See the whole room in 3D | [Livox Mid-360](../components/sensors/livox-mid-360.md), 200,000 points a second [4] | $979 |
 
-**The usual pair costs about $350 to $480:** a C1 for the map, a depth camera for what the C1 misses.
+**The usual pair costs about $330 to $470:** a C1 for the map, a depth camera for what the C1 misses.
 
 ## Why one is not enough
 
@@ -60,7 +62,7 @@ width of the view and the error of the depth at your distance. Prices on
 - **The nearest distance, for a hand.** A camera that is blind under 20 cm loses the object when the fingers reach it.
 - **The computer.** A ZED needs an NVIDIA chip. RealSense, Orbbec and OAK cameras work with a Raspberry Pi 5.
 - **Ready code.** Robot projects and tutorials mostly assume a RealSense. A cheaper camera costs you a day of settings.
-- **Light.** Sun drowns projectors. For windows and outdoors take a lidar rated for 80,000 lux, or a ZED 2i.
+- **Light.** Sun drowns projectors. For windows and outdoors take a lidar rated for 80,000 lux, a [flash lidar](../components/sensors/flash-lidar.md) or a ZED 2i.
 - **Learned policies mostly want plain pictures.** ACT and most vision-language policies take colour images, not depth. Two cheap cameras
   that never move beat one good depth camera there: [Choose a robot learning policy](choose-a-robot-learning-policy.md).
 

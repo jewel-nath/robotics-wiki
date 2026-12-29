@@ -896,3 +896,57 @@
   checked: 2026-12-29
   page: lattepanda
   note: "The cells are not in the box. 30 W at least. In its questions the maker says 12 to 24 V in place of 4.5. An owner's switched off at 27.4 V. Fits the Alpha and the 2 Delta too"
+
+# ---- DFRobot, voltage converters ----
+
+- id: dfrobot-dfr1202
+  maker: dfrobot
+  model: "Buck converter 5 V, 16 A (DFR1202)"
+  kind: converter
+  does: "Much 5 V for a row of servos or lights, for a third of the price of a D36V50F5"
+  specs: {voltage_v: "6-24", output_v: 5, rated_current_a: 16, size_mm: "30 x 26 x 8"}
+  interfaces: []
+  price: {usd: 14.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2907.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2907.html"
+  checked: 2026-12-29
+  page: voltage-converter
+  note: "Up to 5 cells: a full pack of 6 is above its limit. 16 A only soldered onto a large copper field that takes the heat away. The maker gives no limit for use without one"
+
+- id: dfrobot-dfr0831
+  maker: dfrobot
+  model: "Buck converter 5 V, 4 A, with six outputs (DFR0831)"
+  kind: converter
+  does: "5 V with a row of pins for six small servos"
+  specs: {voltage_v: "7-24", output_v: 5, rated_current_a: 4, size_mm: "43.5 x 20.3 x 5.5"}
+  interfaces: [pwm]
+  price: {usd: 4.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2240.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0831"
+  checked: 2026-12-29
+  page: voltage-converter
+  note: "5 A only when it is cooled. Up to 5 cells. Within 0.1 V"
+
+- id: dfrobot-dfr1015
+  maker: dfrobot
+  model: "Buck converter for 3.3, 5, 9 or 12 V (DFR1015)"
+  kind: converter
+  does: "One small converter for any of four voltages, chosen by a drop of solder"
+  specs: {voltage_v: "7.5-30", output_v: "3.3-12", rated_current_a: 3, size_mm: "27 x 20"}
+  interfaces: []
+  price: {usd: 5.3, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2599.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2599.html"
+  checked: 2026-12-29
+  page: voltage-converter
+  note: "Set to 5 V. One voltage at a time, 2.5 A at 9 V, up to 5 A at 5 V when it is cooled. The maker advises to stay under 24 V. Its lamp goes out when it has switched off"
+
+- id: dfrobot-dfr0946
+  maker: dfrobot
+  model: "Buck-boost converter 1 to 33 V, 5 A (DFR0946)"
+  kind: converter
+  does: "Steps down and up, set with a screw: 12 or 19 V from a pack that crosses it, for little money"
+  specs: {voltage_v: "6-35", output_v: "1-33", rated_current_a: 5, size_mm: "70 x 39 x 32"}
+  interfaces: [screw-terminal]
+  price: {usd: 8.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2539.html", at: maker}
+  docs: "https://www.dfrobot.com/product-2539.html"
+  checked: 2026-12-29
+  page: voltage-converter
+  note: "At most 7 A in and 5 A out, both with a margin, says the maker. From 12 V that is about 75 W out (computed with 90 %). It names no protection. Measure the output before you connect a computer"

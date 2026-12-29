@@ -505,3 +505,31 @@
   checked: 2026-12-25
   page: button-gamepad
   note: "10 A at 125 V AC; no figure for direct current. For an opening of 18.8 x 13 mm. Between the middle pin and an outer one it is on or off"
+
+# ---- DFRobot, sound ----
+
+- id: dfrobot-sen0539-en
+  maker: dfrobot
+  model: "Offline voice recognition module (SEN0539-EN)"
+  kind: microphone
+  does: "Hears a wake word and commands without a computer or a network, and answers through its own loudspeaker"
+  specs: {voltage_v: "3.3-5", size_mm: "49 x 32"}
+  interfaces: [gravity, i2c, uart]
+  price: {usd: 16.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2665.html", at: maker}
+  docs: "https://wiki.dfrobot.com/sen0539-en"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "121 English commands are built in, 17 more in any language can be taught by saying each three times. It gives a number, not text. Two microphones. Up to 370 mA. Address 0x64"
+
+- id: dfrobot-dfr0299
+  maker: dfrobot
+  model: "DFPlayer Mini (DFR0299)"
+  kind: speaker
+  does: "Plays MP3 files from a memory card straight into a small loudspeaker, when a pin or a serial line tells it to"
+  specs: {voltage_v: "3.2-5", size_mm: "20 x 20"}
+  interfaces: [uart, gpio]
+  price: {usd: 5.9, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1121.html", at: maker}
+  docs: "https://wiki.dfrobot.com/dfr0299"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "Cards up to 32 GB, FAT16 or FAT32. Its signals are 3.3 V: from a 5 V board put 1 kΩ into the line to its RX, says the maker. Not for speech that is made on the way"

@@ -1038,6 +1038,13 @@ thermal-master:
   country: Hong Kong
   last_checked: 2026-12-25
 
+toffuture:
+  name: ToFFuture
+  website: "https://www.toffuture.com/"
+  shop:
+  country: China  # Shanghai, says its site
+  last_checked: 2026-12-29
+
 tomlov:
   name: TOMLOV
   website: "https://tomlov.com/"

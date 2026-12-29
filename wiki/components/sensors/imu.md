@@ -3,7 +3,7 @@ type: part
 name: Motion sensors (IMU)
 summary: "A plain chip that you filter yourself, a chip that gives ready angles, or a closed module on CAN or serial: which motion sensor for a balancing robot, a legged one, a base or a small drone, what vibration does to it, and what to do with the old MPU-6050."
 tags: [sensor-fusion, flight-control, can-bus]
-keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, bmi270, lsm6dsv16x, icm-45686, icm-42688, vibration, aliasing, clipping, whoami, drone, tokmas, dm-imu-l1, wt901c, witmotion, damiao, hexfellow, y200, canopen, grove, ahrs, drift, balance, madgwick]
+keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, bmi270, lsm6dsv16x, icm-45686, icm-42688, vibration, aliasing, clipping, whoami, drone, tokmas, dm-imu-l1, wt901c, witmotion, damiao, hexfellow, y200, canopen, grove, ahrs, drift, balance, madgwick, bmi323, bmm350, bmp581, sen0696, dfrobot, 10dof]
 kind: imu
 alternatives: [ceva-bno085]
 evidence: researched
@@ -28,6 +28,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | BMI270 | Bosch Sensortec | up to 6400 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.83 | SPI, I2C | [$2.26](https://www.lcsc.com/product-detail/C2836813.html), 2026-12-28 | [2026-12-28](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf) | Up to 16 g and 2,000° a second. Needs a file of 8 KB written into it at every start |
 | LSM6DSV16XTR | STMicroelectronics | up to 7680 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.83 | SPI, I2C | [$2.88](https://www.lcsc.com/product-detail/C5267406.html), 2026-12-28 | [2026-12-28](https://datasheet.lcsc.com/datasheet/pdf/7d66556bb254f99e058243c7371e051d.pdf?productCode=C5267406) | Up to 16 g |
 | ICM-42688-P | TDK InvenSense | up to 32000 | 6 | — | — | 1.71-3.6 | — | 2.5 × 3 × 0.91 | SPI, I2C | [$22.38](https://www.lcsc.com/product-detail/C1850418.html), 2026-12-28 | [2026-12-28](https://datasheet.lcsc.com/datasheet/pdf/d5f9e170444ac167b391a8574fc574ca.pdf?productCode=C1850418) | Up to 16 g. Another maker sells a different chip under this name: order by the shop's number |
+| 10 DOF IMU, BMI323, BMM350 and BMP581 (SEN0696) | DFRobot | — | 9 | — | — | 3.3-5 | — | 32 × 27 | Gravity, I2C, UART | [$19.90](https://www.dfrobot.com/product-3126.html), 2026-12-29 | [2026-12-29](https://wiki.dfrobot.com/sen0696) | Raw values only: the angles are worked out by a program on the PC, not on the board. The tenth is the air pressure. Four addresses, 0x4A to 0x4D. Without the pressure SEN0694, without compass too SEN0692, each cheaper |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -42,6 +43,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | Has a battery of up to 48 V and a dirty place for the sensor | HEXFELLOW Y200 | potted in metal, 12 to 60 V, on the CAN bus with ready angles [16]. Dearer than the others |
 | Needs a closed box on a serial line | WT901C | sends angles 200 times a second at most |
 | A small drone, or a circuit board of your own | a bare LSM6DSV16X or BMI270 on SPI | cheap, quiet, and read thousands of times a second: [the chips compared](#bare-chips-for-your-own-board) |
+| Is a small build with Gravity plugs, and wants compass and height too | SEN0696 | BMI323, BMM350 and BMP581 on one board [19]. You get raw values: the angles are only worked out by its program on the PC. The maker measured one board: at rest at most 0.34 °/s and 0.08 m of height in 15 minutes, but a magnet 5 cm away moved the compass by 134 µT [20]. Keep it away from motors |
 | Follows an old tutorial | MPU-6050 | it still works. For a new design take a newer chip |
 | Has a depth camera or 3D lidar | the IMU inside it | in step with its pictures or points |
 
@@ -126,3 +128,5 @@ Four small motors shake a sensor more than its own noise ever does. In two publi
 16. [HEXFELLOW: Y200 data sheet](https://files.seeedstudio.com/products/Hex/Y200_IMU_Specification.pdf), accessed 2026-12-29
 17. [Seeed wiki: HEXFELLOW Y200](https://wiki.seeedstudio.com/hexfellow_y200/), accessed 2026-12-29
 18. [HEXFELLOW: hex_imu, its ROS package](https://github.com/hexfellow/hex_imu), accessed 2026-12-29
+19. [DFRobot wiki: 10 DOF IMU](https://wiki.dfrobot.com/sen0696) and [its library](https://github.com/DFRobot/DFRobot_Multi_DOF_IMU), accessed 2026-12-29
+20. [DFRobot: test of its IMU boards, 2026-08-06](https://www.dfrobot.com/blog-21746.html), accessed 2026-12-29

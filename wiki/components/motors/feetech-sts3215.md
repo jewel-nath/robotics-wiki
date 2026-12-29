@@ -3,7 +3,7 @@ type: part
 name: Feetech STS3215 and its family
 summary: Feetech's 55 g serial-bus servo with a 360° magnetic encoder, 2.9 N·m stall and 1.0 N·m rated torque in its 12 V version; the joint motor of most low-cost open arms, chained on one three-wire bus; with its larger and smaller sisters, from the 13 g SCS0009 to the STS3095 with 9.3 N·m.
 tags: [lerobot, so-101]
-keywords: [feetech, sts3215, c001, c018, c044, c046, sts3235, sts3250, sts3095, sts3025bl, scs0009, sc09, sm8512bl, rsbl85, rs485, st-3215-c018, serial-bus-servo, smart-servo, ttl, half-duplex]
+keywords: [feetech, sts3215, c001, c018, c044, c046, sts3235, sts3250, sts3095, sts3025bl, scs0009, sc09, sm8512bl, rsbl85, rs485, st-3215-c018, serial-bus-servo, smart-servo, ttl, half-duplex, ser0070, ser0069, dfrobot]
 kind: bus-servo
 alternatives: [feetech-hls, robotis-dynamixel-x, damiao-dm-j, pwm-servo]
 evidence: researched
@@ -47,7 +47,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | a big joint on a long cable | SM8512BL on RS485 |
 | a gripper that must not crush | the [HLS series](feetech-hls.md) |
 
-Waveshare sells several of them under its own names: ST3215, ST3235, ST3025. Its SC09 and RSBL85-12 have the figures of the SCS0009 and the
+Waveshare sells several of them under its own names: ST3215, ST3235, ST3025. DFRobot sells the ST3215 for a little less than Waveshare (2026-12-29): the SER0070 has the figures of the 12 V one, the SER0069 those of the 7.4 V one
+([its page](https://www.dfrobot.com/product-2962.html)). Its SC09 and RSBL85-12 have the figures of the SCS0009 and the
 SM8512BL.
 
 ## Specs

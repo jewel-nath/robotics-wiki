@@ -95,7 +95,7 @@ files are MIT (Adafruit, M5Stack), Apache-2.0 (Waveshare) and CC BY-SA 4.0 (Espr
 | # | Step | What to do | State |
 |---|---|---|---|
 | V1 | **A part that one can turn** | registry entry at one commit; the 3D stage of the robots for components too; about 20 parts whose number is exactly that of a row; under each its credit, a link to the CAD file and "not checked against the real part". The photo stays the picture of the part | done 2026-12-29 |
-| V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | written 2026-12-29, **check open** |
+| V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | written 2026-12-29, check open |
 | V3 | **M5Stack and more boards** | with step H10: 64 products of M5Stack, Arduino, Raspberry Pi | open |
 | V4 | **Parts together** | one trial picture for one guide, such as the parts of a small driving robot laid out and joined; more only if it explains better than words | open |
 
@@ -142,21 +142,57 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | R3 | HEXFELLOW: MAVER X4 and L4, TRIGGER-A3, ARK, wheel module PCW-25, arm ARCHER |
 | R4 | Atom S with 10 joints, Atom X with 17, StackForce Mini; HighTorque Mini Pi, Pi+ and Hi |
 
-**Where the next session goes on (2026-12-29).** H1 to H8, S1, S4 and V1 are done and checked. Then:
+## 7. Resume here
 
-1. **Finish V2: its independent check has not been done.** A fresh child compares with the makers' own sources:
-   - every `cad` link: opens, and is exactly that part. Motors, wheels, lidars and cameras were mostly not compared by size;
-   - every `same_as`, above all STS3215 C044 and C046, which use the file of a sister servo;
-   - every `mount`: holes and heights against the maker's drawing, not mirrored, screw holes only. Judged by eye: Pololu G2, D42V110F5 and U3V70A, the Orin Nano kit, LattePanda's carriers, moteus, ReSpeaker;
-   - `measure-step.py`, `measure_cad.py`, the new lint code E033, and the skill's section "A case for a bought board" with a second board, such as the Raspberry Pi 5;
-   - no CAD file was found after a short look for OpenMV, reCamera, Luxonis, YDLIDAR, Damiao, HighTorque and MyActuator; not looked for: Hokuyo, SICK, Nucleo.
-2. Then H9, H10 with V3, H11 to H15, R1 to R4, S2, S3, S5, S6 and V4, each with its own check. The table of leads above says where to begin.
+**Stopped on 2026-12-29, on the owner's word.** H1 to H8, S1, S4 and V1 are done and checked. V2 is written, but not checked. No other work is half done.
 
-## 7. To start a step
+### First: finish V2
+
+A fresh child that did not write it compares these with the makers' own sources. The lead puts in the corrections, sets V2 to done and commits.
+
+| To check | Look hardest at |
+|---|---|
+| every `cad` link opens and is exactly that part | motors, wheels, lidars and cameras: their sizes were mostly not compared |
+| every `same_as` | STS3215 C044 and C046, which use the file of a sister servo |
+| every `mount`: holes and heights against the maker's drawing | mirrored patterns, and holes that are not for screws. Judged by eye: Pololu G2, D42V110F5 and U3V70A, the Orin Nano kit, LattePanda's carriers, moteus, ReSpeaker |
+| `measure-step.py`, `tools/measure_cad.py` and the lint code E033 | how a downloaded .zip is unpacked; whether planted mistakes are found |
+| the skill's section [A case for a bought board](../skills/cad-freecad-scripting/SKILL.md#a-case-for-a-bought-board) | follow it with a second board, such as the Raspberry Pi 5. Only the Pico was tried |
+| CAD files that were not found | OpenMV, reCamera, Luxonis, YDLIDAR, Damiao, HighTorque and MyActuator had a short look; Hokuyo, SICK and Nucleo had none |
+
+### Then, in this order
+
+1. H9: other computers and AI chips.
+2. H10 together with V3: small boards, with their shapes in 3D.
+3. H11, H12, H13, H14, H15. H12 also replaces the five rows of HighTorque with the maker's new generation.
+4. R1, R2, R3, R4.
+5. S2, S3, S5, S6.
+6. V4, then every step N1, N2 and so on that came up.
+7. One report at the end: what is new, what is missing and why, what the owner should look at before it is published.
+
+The leads in section 6 say where each step begins. A large step, such as H13, is cut into parts by maker or by kind.
+
+### How each step runs
+
+1. One child researches and writes; never two at a time.
+2. A fresh child opens the sources and compares every new number, price, version and link. It writes corrections and changes nothing itself.
+3. The lead puts them in and runs `uv run tools/build_index.py`, `uv run tools/lint.py`, `uv run tools/build_site.py` and `uv run tools/site/search_test.py`.
+   0 errors, 0 broken links; of the search questions only "esp32 drone" may fail.
+4. The step is set to done with its date, one commit on `restructure`, a short report, then the next step.
+
+A browser is Playwright's own, never the owner's Chrome. No push without the owner's word, and nothing on `main`: that publishes the site.
+
+### What the owner decides or looks at before publishing
+
+- May Espressif's 3D models be used? They are CC BY-SA 4.0, which the wiki does not allow for models yet.
+- The guide [Choose a robot computer](../wiki/guides/choose-a-robot-computer.md) has a new answer when only a ready-made detector runs on the robot.
+- [AGENTS.md](../AGENTS.md) has a new line on CAD files and the word "camera" in one line: every agent reads them.
+- The Bangla voices named in [the plan](plan.md) must be heard by somebody whose first language is Bangla.
+- The parts in 3D were tried in Chromium only: open one in Safari, in Firefox and on a real phone.
+
+### To start
 
 ```text
-Read AGENTS.md, templates/README.md and docs/research-list.md. Do step H1 and nothing else, by the rules in section 2.
-Work on the branch restructure. Begin with the maker's own catalogue, and list what you will add and what you leave out, with the reason.
-At the end run both scripts, commit, set the step to done in the list, and report: rows added, pages added, what you could not find.
-Do not push.
+Read AGENTS.md, templates/README.md, docs/frontmatter.md and docs/research-list.md. You lead the research; child agents do it.
+Check that the branch is restructure and git status is clean. Then go on at section 7, "Resume here": finish V2, then H9, and so on
+until no step is open. The rules in section 2 hold. One commit for each step on restructure. Do not push.
 ```

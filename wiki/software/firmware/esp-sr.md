@@ -14,7 +14,7 @@ platforms: [linux, windows, macos]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-29
 ---
 
 # ESP-SR
@@ -46,6 +46,8 @@ idf.py add-dependency "espressif/esp-sr^3.0.0"
 - **Memory on an ESP32-S3,** measured by the maker: the wake word "Hi ESP" takes 16 KB inside the chip, 434 KB of PSRAM and a tenth of one core [2]. The commands, MultiNet 7, take 18 KB, 2.9 MB of PSRAM and a third of a core [3].
   The front end with one microphone and the wake word takes 0.9 MB of PSRAM and half a core; with two microphones nine tenths of a core, and with three it is too slow [7].
   So take a board with 8 MB of PSRAM and one or two microphones.
+- **For somebody across the room** take `AFE_TYPE_FAR_FIELD`. With two microphones it is lighter than the near one, seven tenths of a core. Three fill a whole core, and four are more than the chip can do [7].
+- **A board with only 2 MB of PSRAM** hears its name and nothing more: the smallest model for English commands, MultiNet 5, takes 2.3 MB, and MultiNet 6 takes 4.1 [3]. Send the sound to a computer instead.
 - **The models lie in a part of the flash of their own.** Choose them in `idf.py menuconfig`, and give them a partition.
 - **Your own commands** stand in the file `commands_en.txt`, one line each with a number from 1 on [3].
 
@@ -55,6 +57,7 @@ idf.py add-dependency "espressif/esp-sr^3.0.0"
 - **The names are not yours.** "Alexa" and others belong to their owners: for a product you need their leave [1]. Espressif makes a wake word of your own for one payment, in eight languages, and Bangla is none of them; it names the price by e-mail [6].
 - **Old examples warn, and will break.** Version 3.0 of 15 December 2026 replaces `AFE_TYPE_SR` and `AFE_TYPE_VC` by `AFE_TYPE_FD` for near and `AFE_TYPE_FAR_FIELD` for far; 3.1 takes the old ones out. The front end no longer runs on the plain ESP32 [1].
 - **It hears itself.** The echo goes only when the front end also gets the sound that the speaker plays, as one more channel. Plan that wire on your board [7], or take [one that has it](../../guides/choose-ears-for-a-robot.md#its-own-voice).
+- **Count the microphones that a program uses, not those on the board.** The word that the front end gets at its start tells: `M` is a microphone, `R` the sound of the loudspeaker, `N` and `X` are channels that it does not use [7]. The voice example of a board sold with a "4-microphone array" starts it with `"NM"`: one microphone, and no echo cancelling [8].
 - **After the wake word it listens for a short time only,** then you must say the word again [4].
 
 ## Alternatives
@@ -66,8 +69,9 @@ idf.py add-dependency "espressif/esp-sr^3.0.0"
 
 1. [ESP-SR: README, news and change log](https://github.com/espressif/esp-sr), accessed 2026-12-25
 2. [ESP-SR docs: WakeNet](https://docs.espressif.com/projects/esp-sr/en/latest/wake_word_engine/README.html), accessed 2026-12-25
-3. [ESP-SR docs: MultiNet](https://docs.espressif.com/projects/esp-sr/en/latest/speech_command_recognition/README.html), accessed 2026-12-25
+3. [ESP-SR docs: MultiNet](https://docs.espressif.com/projects/esp-sr/en/latest/speech_command_recognition/README.html), accessed 2026-12-29
 4. [ESP-SR docs: getting started with ESP-Skainet](https://docs.espressif.com/projects/esp-sr/en/latest/getting_started/readme.html), accessed 2026-12-25
 5. [ESP-SR: licence](https://github.com/espressif/esp-sr/blob/master/LICENSE), accessed 2026-12-25
 6. [ESP-SR docs: a wake word of your own](https://docs.espressif.com/projects/esp-sr/en/latest/wake_word_engine/ESP_Wake_Words_Customization.html), accessed 2026-12-25
-7. [ESP-SR docs: audio front end, with its tables for each chip](https://docs.espressif.com/projects/esp-sr/en/latest/audio_front_end/README.html), accessed 2026-12-25
+7. [ESP-SR docs: audio front end, with its tables for each chip](https://docs.espressif.com/projects/esp-sr/en/latest/audio_front_end/README.html), accessed 2026-12-29
+8. [Makerfabs MaTouch ESP32-S3 7.5 Eink AI Mic Array: the voice example, `speech_recognizer.c`](https://github.com/Makerfabs/MaTouch-ESP32-S3-7.5-Eink-AI-Mic-Array/blob/main/example/Voice_EPD_SD_Display/main/middleware/speech_recognizer.c), accessed 2026-12-29

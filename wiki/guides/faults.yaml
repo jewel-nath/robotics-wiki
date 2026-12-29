@@ -481,6 +481,16 @@
     - {cause: "There is no canceller at all, as with a plain USB microphone or an old HAT", check: "Look in the data of the microphone for echo cancellation", fix: "Switch the microphone off while the robot speaks, or take an array that has one"}
   pages: [wiki/guides/choose-ears-for-a-robot, wiki/components/displays-audio/microphone-speaker]
 
+- id: microphone-chip-is-silent
+  group: sensors
+  symptom: The microphone chip answers on I2C, but the recording is silent
+  also: [es7210, i2s, no sound, zeros, flat line, silence, mclk, microphone array, esp32 audio]
+  causes:
+    - {cause: "It was set up before the processor gave it the clocks, so it never locked", check: "Set it up again two seconds after I2S has started. Is there sound now?", fix: "Start I2S first, then set up the chip"}
+    - {cause: "Master clock and sample rate do not belong together", check: "At 16 kHz the ES7210 wants 4.096 MHz. Is that what the program sets?", fix: "Take a pair from the chip's table, best 256 times the sample rate"}
+    - {cause: "The microphones are on the other data line: the ES7210 has one for each pair", check: "Which microphones does the circuit put on the line that you read?", fix: "Read the other line, or let the chip send all four on one line (TDM)"}
+  pages: [wiki/components/displays-audio/microphone-speaker, wiki/software/firmware/esp-sr]
+
 # ---- ROS 2 ----
 
 - id: topic-is-empty

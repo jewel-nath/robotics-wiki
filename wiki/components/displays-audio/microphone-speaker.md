@@ -3,7 +3,7 @@ type: part
 name: Microphones, loudspeakers and amplifiers
 summary: "The parts with which a robot hears and speaks: single I2S and USB microphones, the ReSpeaker arrays compared by chip, direction and echo cancellation, a ring of six and a speakerphone for meetings, small loudspeakers and an I2S amplifier. How to wire them, and which ones bear only 3.3 V."
 tags: [voice, esp32, raspberry-pi, jetson, edge-ai]
-keywords: [microphone, microphone-array, mems, i2s, sph0645, ics-43434, respeaker, respeaker-lite, respeaker-flex, respeaker-44mm, xvf3800, xvf3000, xu316, xmos, far-field, direction-of-arrival, beamforming, echo-cancellation, aec, wake-word, speaker, loudspeaker, amplifier, max98357a, class-d, usb-audio, speakerphone, jabra, dfu, dfplayer, mp3, offline-voice, voice-commands, sen0539, dfr0299, dfrobot]
+keywords: [microphone, microphone-array, mems, i2s, sph0645, ics-43434, respeaker, respeaker-lite, respeaker-flex, respeaker-44mm, xvf3800, xvf3000, xu316, xmos, far-field, direction-of-arrival, beamforming, echo-cancellation, aec, wake-word, speaker, loudspeaker, amplifier, max98357a, class-d, usb-audio, speakerphone, jabra, dfu, dfplayer, mp3, offline-voice, voice-commands, sen0539, dfr0299, dfrobot, es7210]
 kind: [speaker, microphone]
 alternatives: [waveshare-esp32-s3-touch-lcd-1-54, screen]
 evidence: researched
@@ -88,6 +88,8 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **All six channels silent on Linux?** They are muted or at zero in ALSA. Switch them on, then `sudo alsactl store` [14].
 - **I2S has three wires:** bit clock, word clock and data. Microphone and amplifier can share the clocks and need a data pin each.
 - **Two microphones on the same wires:** set one to left and one to right with its `SEL` pin [3].
+- **The ES7210** turns up to four analog microphones into I2S, and many ESP32 boards have one, often with an input on the loudspeaker for the echo. It is set up over I2C, at 0x40 to 0x43. **Start I2S first, then set it up:** without clocks it stays silent. At 16 kHz its master clock is 4.096 MHz, and each pair of microphones has a data line of its own [17].
+  Espressif has a [driver](https://components.espressif.com/components/espressif/es7210) for it, Apache-2.0.
 - **The amplifier drives the loudspeaker only.** Neither of its two outputs may touch ground, and nothing under 4 Ω may hang on it [4].
 - **Give the amplifier its own supply.** Adafruit asks for at least 800 mA at 5 V [4].
 - **A loudspeaker needs a box.** Without one, the sound from its back cancels the low tones from its front.
@@ -126,3 +128,4 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 14. [Seeed Studio wiki: questions on the XVF3800](https://wiki.seeedstudio.com/respeaker_xvf3800_faq/), accessed 2026-12-29
 15. [DFRobot: offline voice recognition module](https://www.dfrobot.com/product-2665.html), accessed 2026-12-29
 16. [DFRobot wiki: DFPlayer Mini](https://wiki.dfrobot.com/dfr0299), accessed 2026-12-29
+17. [ES7210 for WLED: README and code, GPL-3.0](https://github.com/phill104/ES7210-I2S-Mic-Usermod-for-WLED), accessed 2026-12-29

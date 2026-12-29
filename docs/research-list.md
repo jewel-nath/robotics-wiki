@@ -90,7 +90,7 @@ From the five posts. A tick means that the wiki has it, so do not research it ag
 ### Parts in 3D
 
 From the owner, 2026-12-29: the [Electronic Parts 3D Library](https://github.com/sin1n24/electronic-parts-3d) of sin1's studio, 435 parts, version 1.15.0. Its own drawings are CC BY 4.0; the folders converted from the makers'
-files are MIT (Adafruit, M5Stack), Apache-2.0 (Waveshare) and CC BY-SA 4.0 (Espressif). V1 comes after H6, the others when their parts have rows.
+files are MIT (Adafruit, M5Stack), Apache-2.0 (Waveshare) and CC BY-SA 4.0 (Espressif). The owner saw the trial V1 and likes it (2026-12-29), so V2 comes after H8, V3 with H10, and each new row that is exactly a part of the library gets its shape at once.
 
 | # | Step | What to do | State |
 |---|---|---|---|

@@ -3,7 +3,7 @@ type: part
 name: Seeed SenseCAP Watcher, Indicator and reTerminal
 summary: "Finished screens with a processor inside: the round Watcher with camera, ear and voice as the head of a robot, the reTerminal D1001 and the Indicator as touch panels, e-paper signs, and the older reTerminals with a Raspberry Pi. Which firmware needs an account, how few wires lead out of a Watcher, and what to save before you flash it."
 tags: [faces-screens, voice, esp32, ready-made]
-keywords: [sensecap, sensecap-watcher, watcher, w1-a, w1-b, xiaozhi, sensecraft, muse, himax, hx6538, wiseeye2, ov5647, reterminal, reterminal-d1001, reterminal-dm, reterminal-e1001, e1002, e1003, e1004, reterminal-sticky, sensecap-indicator, esp32-s3, esp32-p4, rp2040, cm4, hmi, touch-panel, control-panel, e-paper, epaper, robot-head, robot-face, seeed]
+keywords: [sensecap, sensecap-watcher, watcher, w1-a, w1-b, xiaozhi, sensecraft, muse, himax, hx6538, wiseeye2, ov5647, reterminal, reterminal-d1001, reterminal-dm, reterminal-e1001, e1002, e1003, e1004, reterminal-sticky, sensecap-indicator, esp32-s3, esp32-p4, hiwonder, wonderllm, rp2040, cm4, hmi, touch-panel, control-panel, e-paper, epaper, robot-head, robot-face, seeed]
 kind: board-with-screen
 alternatives: [waveshare-esp32-s3-touch-lcd-1-54, screen, smart-camera]
 evidence: researched
@@ -17,14 +17,16 @@ Screens that come finished: case, processor, Wi-Fi and mostly a battery. You sav
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-| Model | Screen (in) | Pixels | Axes | Cores | Clock (MHz) | Flash (KB) | PSRAM (MB) | Logic (V) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SenseCAP Watcher W1-A, clear (113991315) | 1.45 | 412 × 412 | — | 2 | 240 | 32,768 | 8 | 3.3 | 5 | 69 × 65 × 20 | USB C, I2C, Grove, GPIO, Wi-Fi, bluetooth | [$54.90](https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/watcher_hardware_overview/) | The edition for seeing, not for chatting with xiaozhi. Its cell of 400 mAh is only a reserve |
-| SenseCAP Watcher W1-B, white (113991275) | 1.45 | 412 × 412 | — | 2 | 240 | 32,768 | 8 | 3.3 | 5 | 69 × 65 × 20 | USB C, I2C, Grove, GPIO, Wi-Fi, bluetooth | [$49.90](https://www.seeedstudio.com/SenseCAP-Watcher-W1-B-p-5980.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/watcher_hardware_overview/) | On sale, 9 % off the list price |
-| SenseCAP Watcher for XiaoZhi (100051523) | 1.45 | 412 × 412 | — | 2 | 240 | 32,768 | 8 | 3.3 | 5 | 69 × 65 × 20 | USB C, I2C, Grove, GPIO, Wi-Fi, bluetooth | [$54.90](https://www.seeedstudio.com/SenseCAP-Watcher-XIAOZHI-EN-p-6532.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/watcher_hardware_overview/) | Clear case. Not for the SenseCraft app; it is bound to an account on Seeed's website |
-| reTerminal D1001 (100058144) | 8 | 800 × 1280 | 6 | 2 | 400 | 32,768 | 32 | — | 5 | — | USB C, Wi-Fi, bluetooth, zigbee, thread | [$84.90](https://www.seeedstudio.com/reTerminal-D1001-p-6729.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/) | ESP32-P4 with an ESP32-C6 for the radio. Cell of 2,500 mAh. Two versions, V1.0 and since week 48 of 2026 V2.0, that need different firmware |
-| SenseCAP Indicator D1 (114993068) | 3.95 | 480 × 480 | — | 2 | 240 | 8,192 | — | — | 5 | — | USB C, Grove, I2C, analog, Wi-Fi, bluetooth | [$49](https://www.seeedstudio.com/SenseCAP-Indicator-D1-p-5643.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/SenseCAP_Indicator_Dive_into_the_Hardware/) | ESP32-S3 for the screen, RP2040 for the Grove plugs. No battery, no microphone and no loudspeaker, only a buzzer. The dearer D1S, D1L and D1Pro add air sensors or LoRa |
-| reTerminal E1001 (100073581) | 7.5 | 800 × 480 | — | 2 | — | 32,768 | 8 | — | 5 | 176 × 120 × 17 | USB C, UART, I2C, GPIO, Wi-Fi, bluetooth | [$79](https://www.seeedstudio.com/reTerminal-E1001-p-6534.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/) | 2 to 5 s for a new picture, so never a face. Up to 3 months on 2,000 mAh with a new picture every 6 hours. No touch. Without its stand 17 mm thick |
+| Model | Maker | Screen (in) | Pixels | Axes | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | PSRAM (MB) | Logic (V) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SenseCAP Watcher W1-A, clear (113991315) | Seeed Studio | 1.45 | 412 × 412 | — | 2 | 240 | — | 32,768 | 8 | 3.3 | 5 | — | 69 × 65 × 20 | USB C, I2C, Grove, GPIO, Wi-Fi, bluetooth | [$54.90](https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/watcher_hardware_overview/) | The edition for seeing, not for chatting with xiaozhi. Its cell of 400 mAh is only a reserve |
+| SenseCAP Watcher W1-B, white (113991275) | Seeed Studio | 1.45 | 412 × 412 | — | 2 | 240 | — | 32,768 | 8 | 3.3 | 5 | — | 69 × 65 × 20 | USB C, I2C, Grove, GPIO, Wi-Fi, bluetooth | [$49.90](https://www.seeedstudio.com/SenseCAP-Watcher-W1-B-p-5980.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/watcher_hardware_overview/) | On sale, 9 % off the list price |
+| SenseCAP Watcher for XiaoZhi (100051523) | Seeed Studio | 1.45 | 412 × 412 | — | 2 | 240 | — | 32,768 | 8 | 3.3 | 5 | — | 69 × 65 × 20 | USB C, I2C, Grove, GPIO, Wi-Fi, bluetooth | [$54.90](https://www.seeedstudio.com/SenseCAP-Watcher-XIAOZHI-EN-p-6532.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/watcher_hardware_overview/) | Clear case. Not for the SenseCraft app; it is bound to an account on Seeed's website |
+| reTerminal D1001 (100058144) | Seeed Studio | 8 | 800 × 1280 | 6 | 2 | 400 | — | 32,768 | 32 | — | 5 | — | — | USB C, Wi-Fi, bluetooth, zigbee, thread | [$84.90](https://www.seeedstudio.com/reTerminal-D1001-p-6729.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/) | ESP32-P4 with an ESP32-C6 for the radio. Cell of 2,500 mAh. Two versions, V1.0 and since week 48 of 2026 V2.0, that need different firmware |
+| SenseCAP Indicator D1 (114993068) | Seeed Studio | 3.95 | 480 × 480 | — | 2 | 240 | — | 8,192 | — | — | 5 | — | — | USB C, Grove, I2C, analog, Wi-Fi, bluetooth | [$49](https://www.seeedstudio.com/SenseCAP-Indicator-D1-p-5643.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/SenseCAP_Indicator_Dive_into_the_Hardware/) | ESP32-S3 for the screen, RP2040 for the Grove plugs. No battery, no microphone and no loudspeaker, only a buzzer. The dearer D1S, D1L and D1Pro add air sensors or LoRa |
+| reTerminal E1001 (100073581) | Seeed Studio | 7.5 | 800 × 480 | — | 2 | — | — | 32,768 | 8 | — | 5 | — | 176 × 120 × 17 | USB C, UART, I2C, GPIO, Wi-Fi, bluetooth | [$79](https://www.seeedstudio.com/reTerminal-E1001-p-6534.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/) | 2 to 5 s for a new picture, so never a face. Up to 3 months on 2,000 mAh with a new picture every 6 hours. No touch. Without its stand 17 mm thick |
+| WonderLLM, ESP32-S3 | Hiwonder | 2 | — | — | 2 | 240 | 512 | — | — | — | 5 | 46 | 60 × 54 × 22 | USB C, I2C, Wi-Fi, bluetooth | [$39.99](https://www.hiwonder.com/products/wonderllm), 2026-12-29 | [2026-12-29](https://docs.hiwonder.com/projects/WonderLLM/en/latest/docs/1.%20Basic_Course.html) | Hiwonder names 8 and 16 MB for the memory and for the flash, on two of its pages. A second chip, the CI1302, waits for the wake word. More than 5 V may destroy it |
+| WonderLLM, ESP32-P4 with ESP32-C5 | Hiwonder | 2 | — | — | 2 | 400 | 768 | 16,384 | 32 | — | 5 | 46 | 60 × 54 × 22 | USB C, I2C, Wi-Fi, bluetooth | [$59.99](https://www.hiwonder.com/products/wonderllm-esp32), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/wonderllm-esp32) | Its program is not open, says the maker, who gives only lessons and the way to talk to it |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures.
@@ -34,6 +36,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | You want | Take | Know before |
 |---|---|---|
 | **A head that sees, hears and talks** | **Watcher for XiaoZhi** | one microphone and no echo cancellation: it cannot listen while it speaks |
+| The same for less, on a board of Hiwonder's | [WonderLLM](#hiwonders-wonderllm) | a camera of 123°, a 2-inch screen, 46 g. As it comes it wants an account at xiaozhi.me |
 | An eye that reports what it sees to a robot | Watcher W1-B | the free plan of its service is thin: [below](#which-firmware) |
 | Only a talking face | a [board with two microphones](waveshare-esp32-s3-touch-lcd-1-54.md) | a third of the price, and it takes its own voice out |
 | **A large face, or a panel with camera and voice** | **reTerminal D1001** | you write the program. xiaozhi has no build for it [5] |
@@ -67,6 +70,16 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 - **Open faults in xiaozhi on 2026-12-29:** echo cancellation is asked for since December 2025 and not there, though the sound chip has the second input for it; the face does not fill the round screen, and the change that mends it waits since June 2026 [10].
 
 **A camera and a microphone in a home** need a word with the people there: [what a robot may record](../../guides/what-a-robot-may-record-in-a-home.md).
+
+## Hiwonder's WonderLLM
+
+A square face of 60 x 54 x 22 mm with camera, microphone, loudspeaker and touch screen, that Hiwonder puts on its small dogs and cars. A second chip, the CI1302, waits for the wake word "Hello Hiwonder" [16].
+
+- **Two of them look alike.** The one with the ESP32-S3 comes with the code of all its functions; that of the one with the ESP32-P4 is not open, says the maker, and only the way to talk to it is given [16]. The second sees far more by itself: [compared](../sensors/esp32-camera.md).
+- **To talk freely it needs a network and an account:** as it comes the one with the ESP32-S3 is bound with six digits at xiaozhi.me [16], like the Watcher for XiaoZhi. For the P4 the shop names XiaoZhi in a picture and "WonderHUB" in its text: ask which one. If it goes straight to the face when you switch it on, it is still bound to somebody else.
+- **Without a network it knows fixed commands and sees colours and faces,** but only after you flash another firmware [16]. Each firmware does its own part; you change by flashing.
+- **To the robot** lead four wires: 5 V, ground and I2C, on [Hiwonder's plug](../communication/sensor-plug.md#the-plugs).
+- **More than 5 V may destroy it** [16].
 
 ## The panels
 
@@ -113,3 +126,4 @@ The DM takes 12 to 24 V [15]. A full 24 V pack has more, 25.2 to 29.2 V, and an 
 13. [Seeed Studio: reTerminal E1003, with a table of the four](https://www.seeedstudio.com/reTerminal-E1003-p-6731.html), accessed 2026-12-29
 14. Seeed Studio: reTerminal [with 8 GB](https://www.seeedstudio.com/reTerminal-CM4108032-p-5712.html) and [with 4 GB](https://www.seeedstudio.com/ReTerminal-with-CM4-p-4904.html), accessed 2026-12-29
 15. Seeed Studio: reTerminal DM [with 4 GB](https://www.seeedstudio.com/reTerminal-DM-CM4104032-p-5898.html) and [with 8 GB](https://www.seeedstudio.com/reTerminal-DM-p-5616.html), accessed 2026-12-29
+16. Hiwonder: [lessons of the WonderLLM](https://docs.hiwonder.com/projects/WonderLLM/en/latest/docs/1.%20Basic_Course.html), and its shop pages with [ESP32-S3](https://www.hiwonder.com/products/wonderllm) and [with ESP32-P4](https://www.hiwonder.com/products/wonderllm-esp32), accessed 2026-12-29

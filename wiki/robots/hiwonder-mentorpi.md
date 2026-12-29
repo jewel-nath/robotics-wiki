@@ -46,7 +46,7 @@ All figures are the maker's claims [1].
 
 ## How it works
 
-The [RRC Lite](../components/microcontrollers/README.md) turns the wheels and reads the encoders and the motion sensor; the Raspberry Pi runs ROS 2
+The [RRC Lite](../components/microcontrollers/robot-control-boards.md) turns the wheels and reads the encoders and the motion sensor; the Raspberry Pi runs ROS 2
 over it. The repository has the drivers, calibration, mapping, navigation, simulation, several robots at once, object detection and examples with large
 language models, each in a folder of its own [2].
 
@@ -70,12 +70,14 @@ Lessons on mapping, navigation, traffic signs and lane following [1][2].
 |---|---|---|---|
 | ROS 2 code | ROS 2 | [MentorPi-ROS](https://github.com/Hiwonder/MentorPi-ROS) [2] | MIT |
 | Lessons | Web | docs.hiwonder.com [2] | None stated |
-| Chassis, controller | Closed | | |
+| Controller, the RRC Lite | circuit diagram and program, to read | [Hiwonder's folder](../components/microcontrollers/robot-control-boards.md#hiwonders-documents) | None stated |
+| Chassis | Closed | | |
 
 ## Strengths and limits
 
 - **Strengths:** MIT code [2]; three chassis; active, last change on 2026-12-14 [2].
 - **Limits:** small battery; a depth camera for indoors only [1]; wheels too small for carpet edges and grass.
+- **It does not stop by itself.** When the Raspberry Pi hangs or its cable comes out, the board drives on with the last speed: [what we read in the programs](../components/microcontrollers/robot-control-boards.md#when-the-computer-falls-silent). Try it with the wheels off the floor.
 - **Battery:** a LiPo pack in a toy-sized car: see [batteries](../components/power/battery.md).
 
 ## Related robots

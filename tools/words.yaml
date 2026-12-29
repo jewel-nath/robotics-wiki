@@ -25,7 +25,7 @@ component_folders:  # the folders of wiki/components/, in the order of its list
   power: {name: Power, about: "store, change, share and cut the electricity"}
   communication: {name: Communication, about: "carry data between boards, or by radio"}
   displays-audio: {name: Displays and audio, about: "what people see, hear and press"}
-  mechanical: {name: Mechanical, about: "wheels, bearings, frames and fasteners"}
+  mechanical: {name: Mechanical, about: "wheels, bearings, frames, fasteners and grippers"}
 
 component_kinds:  # `kind` of a model: exactly one, and of a page: those of its models; `folder` is where they must be
   # microcontrollers
@@ -104,6 +104,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   belt-pulley: {folder: mechanical, name: Belt and pulley, about: "carries motion from one shaft to another"}
   extrusion: {folder: mechanical, name: Extrusion, about: "aluminium profiles for frames"}
   frame-part: {folder: mechanical, name: Frame part, about: "a printed or cut part that holds the others, sold ready made"}
+  gripper: {folder: mechanical, name: Gripper, about: "closes on a thing to hold it, sold ready made; hands with fingers too"}
   screw: {folder: mechanical, name: Screw, about: "screws, nuts and threaded inserts"}
   sheet: {folder: mechanical, name: Sheet, about: "flat metal, wood or plastic to cut"}
 
@@ -233,6 +234,7 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   encoder_counts: {name: Counts a turn, unit: "", about: "steps that its sensor counts in one turn of the shaft"}
   wheel_diameter_mm: {name: Wheel, unit: mm, about: "diameter with its tyre"}
   bore_mm: {name: Bore, unit: mm, about: "the hole that a shaft goes through"}
+  opening_mm: {name: Opening, unit: mm, about: "between the jaws of a gripper when they stand as wide as they can"}
   load_kg: {name: Load, unit: kg, about: "what one wheel or bearing may carry"}
   load_pair_kg: {name: Load on two, unit: kg, about: "the robot that two such wheels may carry"}
   mass_g: {name: Mass, unit: g, about: "of one piece"}

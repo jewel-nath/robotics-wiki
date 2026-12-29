@@ -60,6 +60,8 @@ sets the overload threshold to 25 %, and a servo that stays above it falls back 
 | [PincOpen](https://github.com/pollen-robotics/PincOpen) [3] | parallel by levers, tips to change | see its CAD | not said | not said | CC BY-SA 4.0 | about €25 with servo; from Pollen's Reachy 2 |
 | [FastGripper](https://github.com/Transcend-Mechanics/fastgripper-lerobot) [4] | parallel, worm gear, yielding | not said | "high" | not said | Apache-2.0 (the plugin) | sold with a LeRobot plugin; **holds without power** |
 
+**No printer, and an arm or a car of your own?** Metal and plastic claws come ready from a shop, for $10 to $40: [ready-made grippers](../components/mechanical/gripper.md). They are for an arm of your own: none has a mount for an SO-101, and none has shared recordings. The two whose drawings name a clamping force have 5 and 8 N, by the sum above enough for about 115 and 185 g with bare jaws (computed).
+
 ## Soft or rigid
 
 - **Soft fingers forgive.** A two-armed robot with STS3215 servos and soft fin fingers in TPU picked five things of 17 to 858 g in 74 of 75 tries [5].

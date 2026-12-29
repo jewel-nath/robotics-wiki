@@ -3,7 +3,7 @@ type: part
 name: Frames, sheets, screws and inserts
 summary: "What holds a robot together: slotted aluminium profiles, plates of aluminium, polycarbonate and carbon fibre that a service cuts to your drawing, heat-set inserts for printed parts, and the screws. Which one for a first frame, and why frames come loose."
 tags: [3d-printed, beginner-friendly, low-cost]
-keywords: [frame, chassis, extrusion, aluminium-profile, 2020, t-slot, v-slot, gorail, t-nut, heat-set-insert, threaded-insert, m3, m4, screw, stand-off, nylon, sheet-metal, laser-cutting, 5052, aluminium, polycarbonate, acrylic, plywood, chassis-kit, yahboom, carbon-fibre, thread-locker]
+keywords: [frame, chassis, extrusion, aluminium-profile, 2020, t-slot, v-slot, gorail, t-nut, heat-set-insert, threaded-insert, m3, m4, screw, stand-off, nylon, sheet-metal, laser-cutting, 5052, aluminium, polycarbonate, acrylic, plywood, chassis-kit, yahboom, hiwonder, tracked-chassis, tank, ackermann, mecanum, carbon-fibre, thread-locker]
 kind: [extrusion, screw, sheet, frame-part]
 alternatives: [wheel-caster, bearing-belt-gearbox]
 evidence: researched
@@ -48,6 +48,9 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 120 mm robot body | Maker's Pet | — | — | — | — | [$20](https://makerspet.com/product/120mm-robot-body/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/120mm-robot-body/) | With its screws and the hex key. The files are open, so you can print it yourself |
 | N20 motor clamps, pair | Maker's Pet | — | 4.3 | 24.8 × 24 × 12 | — | [$2.50](https://makerspet.com/product/n20-motor-precision-clamps/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/n20-motor-precision-clamps/) | The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open |
 | Aluminium chassis kit, two driven wheels, without battery | Yahboom | 12 | 909 | 228 × 148 × 102 | I2C, UART, quadrature encoder | [$99](https://www.yahboom.store/products/smart-robot-car-chassis-kit), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/smart-robot-car-chassis-kit) | Carries 8 kg, says the maker. Four driven wheels $119, over 10 kg straight on but only 4 kg when it turns on the spot. With a battery of three cells $10 more. No motion sensor, no Wi-Fi |
+| Ackermann steering chassis, one deck, with motor driver | Hiwonder | 12 | 960 | 270 × 197 × 75 | I2C, PWM, quadrature encoder | [$49.99](https://www.hiwonder.com/products/ackermann-steering-chassis), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/ackermann-steering-chassis) | With two 12 V motors 1:90 with encoders, 110 rpm without load, the steering servo for 6 to 8.4 V, 75 mm tyres and the 4-channel driver. Two decks $59.99. No load is named. The servo wants a supply of its own |
+| Suspended tracked chassis, one deck | Hiwonder | 12 | 1,400 | 273 × 193 × 94 | quadrature encoder | [$79.99](https://www.hiwonder.com/products/suspended-shock-absorbing-tracked-chassis), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/suspended-shock-absorbing-tracked-chassis) | Carries 10 kg, climbs 35° and runs 0.3 m/s, says the maker. Two 12 V motors 1:45 with encoders, 0.5 N·m blocked, 1.5 A. The shop names no driver for this version. Plastic tracks. Two decks $85.99 |
+| Large metal 4WD chassis, green, 12 V | Hiwonder | 9-12 | 1,900 | 300 × 245 × 100 | I2C, quadrature encoder | [$129.99](https://www.hiwonder.com/products/large-metal-4wd-vehicle-chassis-green), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/large-metal-4wd-vehicle-chassis-green) | 110 rpm without load, 0.56 m/s (computed). No load is named. Take the green one: the black one has motors for 8 V and costs $20 more |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -60,6 +63,9 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | The same without a saw | goRAIL | cut and threaded at the ends |
 | A base of 25 kg and more | profile of 30 or 40 mm | [Mobile ALOHA](../../robots/mobile-aloha.md) uses 40 x 40, [AhaRobot](../../robots/aharobot.md) 30 mm. No row yet: on 2026-12-25 we found no page with both figures and a price |
 | **A small metal base tomorrow, without a drawing** | Yahboom's aluminium chassis kit | two plates of 2 mm full of holes, 228 x 148 mm, with motors, wheels and a [driver that holds the speed](../motor-drivers/dc-motor-driver.md). Its small controller has no Wi-Fi: put your own board on top. Four driven wheels carry over 10 kg straight on, and only 4 kg when they turn on the spot [5] |
+| The same on tracks, for thresholds and grass | Hiwonder's sprung tracked chassis | 10 kg and 35° by the maker's word, and slow, 0.3 m/s [6]. Tracks slide in every turn: do not trust its wheel counts |
+| The same that steers like a car | Hiwonder's Ackermann chassis | the cheapest with motors, encoders and a driver in the bag. It cannot turn on the spot. The maker names no load |
+| The same that also drives sideways | Hiwonder's mecanum chassis, the green one | four driven wheels of 97 mm with the driver. The maker names no load. The black one has other motors, for 8 V |
 | A flat or bent metal part | 5052 aluminium, cut to order | made for bending; 1 to 12.7 mm thick [1] |
 | A clear cover that may get a knock | polycarbonate | tough. Acrylic is clearer, and it cracks |
 | A light and stiff plate | carbon fibre | dear; see the trap about dust and current |
@@ -116,3 +122,4 @@ A floor of 330 x 300 mm that lies on two wheels 300 mm apart and carries 14 kg i
 3. [Fischbach and Weinberg: creep of printed PLA in bending, page 13](https://arxiv.org/abs/2302.11240), accessed 2026-12-28
 4. [LeKiwi: assembly guide](https://github.com/SIGRobotics-UIUC/LeKiwi/blob/main/Assembly.md), accessed 2026-12-28
 5. [Yahboom: aluminium chassis kit](https://www.yahboom.store/products/smart-robot-car-chassis-kit), accessed 2026-12-29
+6. Hiwonder: [tracked chassis](https://www.hiwonder.com/products/suspended-shock-absorbing-tracked-chassis), [Ackermann chassis](https://www.hiwonder.com/products/ackermann-steering-chassis) and [mecanum chassis](https://www.hiwonder.com/products/large-metal-4wd-vehicle-chassis-green), accessed 2026-12-29

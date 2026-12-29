@@ -2798,3 +2798,31 @@
   checked: 2026-12-29
   page: esp32-camera
   note: "2 megapixels; the maker names neither the size nor the rate of the picture that arrives. Up to 20 m. The power is computed from 250 mA. A USB adapter to tell it your Wi-Fi is in the bag. On two small servos $39"
+
+# ---- Hiwonder ----
+
+- id: hiwonder-esp32-s3-cam
+  maker: hiwonder
+  model: "ESP32 S3-Cam AI vision module"
+  kind: camera
+  does: "The cheapest one: an ESP32-S3 with a camera that streams and finds colours and faces as it comes"
+  specs: {voltage_v: 5, power_w: 1, mass_g: 14, size_mm: "27 x 42 x 19"}
+  interfaces: [wifi, uart, i2c, usb-c]
+  price: {usd: 12.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/esp32-cam-ai-vision-module", at: maker}
+  docs: "https://www.hiwonder.com/products/esp32-cam-ai-vision-module"
+  checked: 2026-12-29
+  page: esp32-camera
+  note: "Sensor GC2145, 2 megapixels, no JPEG of its own. PSRAM 8 MB, flash 8 MB. 4.75 to 5.25 V. An outer antenna is in the bag. Its sister ESP32-S3 AI Vision Module, in a case with a metal front, $19.99"
+
+- id: hiwonder-esp32-p4c5-cam
+  maker: hiwonder
+  model: "ESP32 P4C5-Cam vision module"
+  kind: camera
+  does: "The same size with an ESP32-P4 and Wi-Fi 6 on 2.4 and 5 GHz: it also finds hands, people and QR codes"
+  specs: {voltage_v: 5, power_w: 1, mass_g: 14, size_mm: "27 x 42 x 19"}
+  interfaces: [wifi, uart, i2c, usb-c]
+  price: {usd: 25.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/esp32-p4c5-cam", at: maker}
+  docs: "https://www.hiwonder.com/products/esp32-p4c5-cam"
+  checked: 2026-12-29
+  page: esp32-camera
+  note: "Sensor GC2145, 2 megapixels. PSRAM 32 MB, flash 16 MB. The maker says 123° of view, and not in which direction. 4.75 to 5.25 V. An outer antenna is in the bag"

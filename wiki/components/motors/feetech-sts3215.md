@@ -130,7 +130,7 @@ counts. [Choose a low-cost arm](../../guides/choose-a-low-cost-arm.md) has a tab
 ## Alternatives
 
 - [Feetech HLS](feetech-hls.md): the same bus and cases, with a torque you can set.
-- [Hiwonder and Yahboom](hiwonder-yahboom-bus-servo.md): similar servos of the robot kits, with other serial languages.
+- [Hiwonder and Yahboom](hiwonder-yahboom-bus-servo.md): similar servos of the robot kits, mostly with other serial languages. Hiwonder's HX-30HM speaks that of the STS3215, says its maker, for a little less money and without a rated torque in its table.
 - [Dynamixel X](robotis-dynamixel-x.md): torque control on most models and better documents, a small plastic one costs somewhat
   more than this servo, one that is stronger than this about eighteen times as much.
 - [Damiao DM-J](damiao-dm-j.md): the next step up, for joints that need more than about 2 N·m all day.

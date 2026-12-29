@@ -546,3 +546,18 @@
   checked: 2026-12-29
   page: microphone-speaker
   note: "5 m in a quiet room, 1 m in a noisy one, says the maker. One microphone. It gives a number, not text. A wake word and 8 commands can be taught by voice, any others only on the chip maker's website, with an account. More than 5 V destroys it"
+
+# ---- Hiwonder ----
+
+- id: hiwonder-wonderecho
+  maker: hiwonder
+  model: "WonderEcho"
+  kind: microphone
+  does: "Hears a wake word and up to 255 fixed phrases without a network, and answers through its own loudspeaker"
+  specs: {range_m: "1-5", voltage_v: 5, mass_g: 10, size_mm: "48 x 24 x 10.5"}
+  interfaces: [i2c, usb-c]
+  price: {usd: 23.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/wonderecho", at: maker}
+  docs: "https://www.hiwonder.com/products/wonderecho"
+  checked: 2026-12-29
+  page: microphone-speaker
+  note: "The same chip, the CI1302, as in Yahboom's cheaper module, with only I2C to your board. 5 m in a quiet room, 1 m in a noisy one, says the maker. More than 5 V may destroy it"

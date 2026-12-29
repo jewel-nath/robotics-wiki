@@ -37,12 +37,19 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | 9 g clutch servo, 180° (SER0049) | DFRobot | 0.05 | 0.2 | — | 4.8-6 | — | 0.8 | — | — | — | PWM | [$5](https://www.dfrobot.com/product-2120.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-2120.html) | At 6 V. Blocked for 5 seconds it switches its motor off, says the maker. The SER0053 turns 300° and is weaker |
 | 9 g servo that turns without end (SER0043) | DFRobot | — | 0.13 | 130 | 4.8-6 | — | 1 | — | 9 | 22.6 × 12.2 × 27.3 | PWM | [$3.90](https://www.dfrobot.com/product-1579.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-1579.html) | At 6 V. It does not know its angle and cannot be told to go to one |
 | 25 kg metal digital servo, 180° | Yahboom | — | 3.14 | 59 | 6-7.4 | — | 6 | — | 70 | — | PWM | [$17](https://www.yahboom.store/products/high-torque-servo), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/high-torque-servo) | Torque, speed and current at 7.4 V. 25 kg in its name, 32 in its table. Two full lithium cells give 8.4 V, more than its limit. IP66 by the maker. Its sister of 20 kg stalls at 2.75 N·m with 3.6 A, $15, and is also made with 270°, $17. The one of 15 kg was sold out |
+| HPS-0127 | Hiwonder | — | 0.18 | 200 | 7.4-8.4 | — | 1 | 195 | 9 | 23.9 × 12 × 24 | PWM | [$5.99](https://www.hiwonder.com/products/hps-0127), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/hps-0127) | At 7.4 V, by the table of its page; the text says 1.5 kg·cm and 270° in place of 1.8 and 280°. The same with two shafts, HPD-0127, costs as much |
+| LFD-01M | Hiwonder | — | 0.18 | 83 | 4.8-6 | — | 1.1 | 324 | 13.5 | 22.3 × 12 × 23.2 | PWM | [$6.99](https://www.hiwonder.com/products/lfd-01m), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/lfd-01m) | At 6 V. Blocked for 5 s it falls to 80 mA, says the maker. With plastic gears, as LFD-01, $4.99: that one switches off |
+| HPS-2518 | Hiwonder | — | 2.45 | 50 | 6-8.4 | — | 3 | — | 68 | 40 × 20 × 40.5 | PWM | [$18.99](https://www.hiwonder.com/products/hps-2518mg), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/hps-2518mg) | At 7.4 V. Turns 180°. For 270° take the HPS-2527, $1 more |
+| HPS-4518SG | Hiwonder | — | 4.41 | 77 | 5-8.4 | — | 5.8 | 342 | 60 | 40 × 20 × 40.5 | PWM | [$28.99](https://www.hiwonder.com/products/hps-4518sg), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/hps-4518sg) | At 7.4 V; 3.43 N·m at 5 V. Turns 180°. For 270° take the HPS-4527SG, $1 more |
 
 **Servo adapter**
 
 | Model | Maker | Supply (V) | Channels | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | PCA9685 16-channel servo driver (815) | Adafruit | — | 16 | — | — | I2C, PWM | [$14.95](https://www.adafruit.com/product/815), 2026-12-23 | [2026-12-23](https://www.adafruit.com/product/815) | — |
+| LSC-16 | Hiwonder | 5-8.4 | 16 | 18 | 58 × 42 | USB, UART, PWM | [$18.99](https://www.hiwonder.com/products/lsc-16), 2026-12-29 | [2026-12-29](https://docs.hiwonder.com/projects/16-Channel-Servo-Controller/en/latest/docs/1_User_Manual_formatted.html) | Its supply goes to the servos: small ones for 6 V do not bear two full cells. Two groups of four plugs are guarded against too much current. 9,600 baud to your board |
+| LSC-24 | Hiwonder | 5-8.4 | 24 | 26 | 65 × 50 | USB, UART, PWM | [$25.99](https://www.hiwonder.com/products/lsc-24), 2026-12-29 | [2026-12-29](https://docs.hiwonder.com/projects/24-Channel-Servo-Controller/en/latest/docs/1_User_Manual_formatted.html) | It is guarded against too much current, 1.5 A by the manual. Beeps under 5 or 6.4 V, by a jumper; the shop says 5.6. With a gamepad $35.99 |
+| LSC-32 | Hiwonder | 5-8.4 | 32 | 26.2 | 65 × 55 | USB, UART, PWM | [$32.99](https://www.hiwonder.com/products/lsc-32), 2026-12-29 | [2026-12-29](https://docs.hiwonder.com/projects/32-Channel-Servo-Controller/en/latest/docs/1_User_Manual_checked.html) | Only some of the plugs have a fuse. Beeps under 5 or 6.4 V, by a jumper. With a gamepad $42.99 |
 | Micro Maestro, 6 channels (1350) | Pololu | 5-16 | 6 | 4.8 | 30.5 × 21.6 | USB, UART, PWM | [$27.95](https://www.pololu.com/product/1350), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/1350/specs) | The supply is that of the board: the servos need their own |
 | 24-channel servo control board | Yahboom | 6.5-8.4 | 24 | 43 | 85 × 56 | USB C, UART, PWM, screw terminal | [$28](https://www.yahboom.store/products/24-channel-servo-driver), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/24-channel-servo-driver) | A sale price, $38 before. For two lithium cells: the servos get the voltage of the pack, 8.4 V when it is full. STM32F103RCT6, which you can program. It measures up to 20 A for all together; the maker does not say what it carries. A phone needs a Bluetooth module that is not in the box. With a gamepad $34 |
 <!-- models:end -->
@@ -66,6 +73,8 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 - **The SER0047 has its own colours:** black is ground, brown is the feedback and white the pulse [13]. On most small servos brown is ground.
 - **A full turn by pulse:** DFRobot's SER0066 has a magnetic encoder inside and goes to any angle of 360° [9]. It still reports nothing.
 - **A clutch in place of broken gears:** DFRobot's SER0049 slips when somebody turns the arm by force [12]. For robots in the hands of children. When the force ends it goes back to the angle that was ordered, and blocked for 5 seconds it switches its motor off, says the maker [12]. We did not try it.
+- **Two lithium cells without a converter:** most servos want 6 V. Hiwonder's HPS series bears 8.4 V: the HPS-0127 with 9 g and a clutch, the HPS-2518 in standard size, the HPS-4518SG with a coreless motor for speed [16].
+- **One that saves itself:** the LFD-01M cuts its current to 80 mA when it has been blocked for 5 seconds, says Hiwonder [16]. For legs and fingers that get stuck. What it held falls.
 - **Turning without end:** the SER0043 is a small driven wheel on one pulse wire. It has no angle any more.
 
 ## Using it
@@ -74,6 +83,7 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
   Micro Maestro does 6 over USB, and runs a small program of its own [10].
 - **A six-legged robot has 18.** Yahboom's board moves 24 from one serial line and measures what they draw, up to 20 A [14]. It is made for a pack of two lithium cells and passes that voltage on, 6.5 to 8.4 V by its table. **The 25 kg servo of the same maker bears 7.4 V at most** [15], so put a
   [converter](../power/voltage-converter.md) set to 7 V before the board: with 6 V the board has less than the 6.5 V that it asks for.
+- **Stored movements without a program:** Hiwonder's LSC-16, 24 and 32 keep up to 230 movements that you put together on a PC, and play them at a button or at a word from your board [17]. They pass their supply on to the servos, 5 to 8.4 V, so two full cells go straight into servos made for 6 V. They bear no more than 8.4 V themselves. For a walker that must balance take a board that you program.
 - **Power them apart from the brain.** A few servos that start together pull several amps and reset the microcontroller. Give them their
   own 5 to 6 V supply, join the grounds, and put a large capacitor at the servos.
 - **Turn the pulses off** when nothing has to be held. It stops the buzzing and saves the battery.
@@ -113,3 +123,5 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 13. [DFRobot: 9 g servo with feedback](https://www.dfrobot.com/product-1971.html), accessed 2026-12-29
 14. [Yahboom: 24-channel servo board](https://www.yahboom.store/products/24-channel-servo-driver), accessed 2026-12-29
 15. [Yahboom: metal digital servos of 15, 20 and 25 kg](https://www.yahboom.store/products/high-torque-servo), accessed 2026-12-29
+16. Hiwonder: [HPS-0127](https://www.hiwonder.com/products/hps-0127), [LFD-01M](https://www.hiwonder.com/products/lfd-01m), [HPS-2518](https://www.hiwonder.com/products/hps-2518mg) and [HPS-4518SG](https://www.hiwonder.com/products/hps-4518sg), accessed 2026-12-29
+17. [Hiwonder docs: LSC-32](https://docs.hiwonder.com/projects/32-Channel-Servo-Controller/en/latest/docs/1_User_Manual_checked.html), accessed 2026-12-29

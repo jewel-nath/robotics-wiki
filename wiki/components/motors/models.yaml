@@ -462,11 +462,11 @@
   does: The slow and strong 37 mm motor, for tracks
   specs: {rated_torque_nm: 0.25, stall_torque_nm: 1.47, rated_speed_rpm: 85, no_load_speed_rpm: 110, voltage_v: 12, rated_current_a: 0.36, stall_current_a: 3.2, gear_ratio: 90, encoder_counts: 3960, mass_g: 152}
   interfaces: [pwm, quadrature-encoder]
-  price: {usd: 12.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/hall-encoder-dc-geared-motor", at: maker}
+  price: {usd: 12.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hall-encoder-dc-geared-motor", at: maker}
   docs: "https://www.hiwonder.com/products/hall-encoder-dc-geared-motor"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: dc-gear-motor
-  note: "Counts computed: 11 x 4 x 90"
+  note: "Counts computed: 11 x 4 x 90. A sale price, $13.99 before; four cost $38.99. The same money buys it with 1:30 or 1:60"
 
 - id: pololu-37d-70-1-encoder
   maker: pololu
@@ -768,11 +768,11 @@
   does: A cheap bus servo for robot kits, with a potentiometer inside
   specs: {stall_torque_nm: 1.96, no_load_speed_rpm: 71, voltage_v: "6-8.4", stall_current_a: 1.9, mass_g: 54, size_mm: "45.2 x 24.7 x 36.3"}
   interfaces: [ttl-bus]
-  price: {usd: 16.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/lx-16a", at: maker}
+  price: {usd: 16.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/lx-16a", at: maker}
   docs: "https://www.hiwonder.com/products/lx-16a"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: hiwonder-yahboom-bus-servo
-  note: Torque and speed at 7.4 V; 1.67 N·m at 6 V. Turns 240°
+  note: "Torque and speed at 7.4 V; 1.67 N·m at 6 V. Turns 240°. The HX-20L is the same servo under its new name, says the maker's own note"
 
 - id: hiwonder-htd-45h
   maker: hiwonder
@@ -781,9 +781,9 @@
   does: The same bus for 3 lithium cells, with more torque
   specs: {stall_torque_nm: 4.41, no_load_speed_rpm: 56, voltage_v: "9-12.6", stall_current_a: 3, mass_g: 64, size_mm: "51.1 x 20.1 x 40"}
   interfaces: [ttl-bus]
-  price: {usd: 24.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/htd-45h", at: maker}
+  price: {usd: 24.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/htd-45h", at: maker}
   docs: "https://www.hiwonder.com/products/htd-45h"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: hiwonder-yahboom-bus-servo
   note: Torque and speed at 11.1 V. Turns 240°
 
@@ -794,11 +794,141 @@
   does: A servo with a magnetic encoder and a full turn, in Hiwonder's own SO-101 kit
   specs: {stall_torque_nm: 2.94, no_load_speed_rpm: 53, voltage_v: "9-12.6", stall_current_a: 3, encoder_counts: 4096, mass_g: 52, size_mm: "45 x 25 x 35"}
   interfaces: [ttl-bus]
-  price: {usd: 19.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/hx-30hm", at: maker}
+  price: {usd: 19.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hx-30hm", at: maker}
   docs: "https://www.hiwonder.com/products/hx-30hm"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: hiwonder-yahboom-bus-servo
-  note: Torque and speed at 11.1 V
+  note: "At 11.1 V. Speaks the language of Feetech's STS servos, with the same registers, says the maker"
+
+- id: hiwonder-hx-10hm
+  maker: hiwonder
+  model: "HX-10HM"
+  kind: bus-servo
+  does: "The fast and weak sister of the HX-30HM, for the arm that a hand moves"
+  specs: {stall_torque_nm: 0.98, no_load_speed_rpm: 100, voltage_v: "9-12.6", stall_current_a: 3, encoder_counts: 4096, mass_g: 52, size_mm: "45 x 25 x 35"}
+  interfaces: [ttl-bus]
+  price: {usd: 17.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hx-10hm", at: maker}
+  docs: "https://www.hiwonder.com/products/hx-10hm"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 11.1 V. Magnet inside, a full turn, 1,000,000 baud"
+
+- id: hiwonder-hts-30hm
+  maker: hiwonder
+  model: "HTS-30HM"
+  kind: bus-servo
+  does: "The same language in the case of a standard servo, with one shaft and two ears to screw on"
+  specs: {stall_torque_nm: 2.94, no_load_speed_rpm: 37, voltage_v: "9-12.6", stall_current_a: 1.8, gear_ratio: 397, encoder_counts: 4096, mass_g: 46, size_mm: "40 x 20 x 40.5"}
+  interfaces: [ttl-bus]
+  price: {usd: 23.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hts-30hm", at: maker}
+  docs: "https://www.hiwonder.com/products/hts-30hm"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 11.1 V. Size from its drawing; the table beside it repeats that of the HX-30HM. The figures stand only in a picture"
+
+- id: hiwonder-hx-08lcm
+  maker: hiwonder
+  model: "HX-08LCM"
+  kind: bus-servo
+  does: "A very fast small one with a coreless motor and a magnet, for a hand or a small walker"
+  specs: {stall_torque_nm: 0.78, no_load_speed_rpm: 167, voltage_v: "6-8.4", stall_current_a: 4, encoder_counts: 4096, mass_g: 20, size_mm: "23 x 20 x 38"}
+  interfaces: [ttl-bus]
+  price: {usd: 34.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hx-08lcm", at: maker}
+  docs: "https://www.hiwonder.com/products/hx-08lcm"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 7.4 V. Dynamic torque 0.29 N·m, says the maker: plan with that. A plug of its own size, 1.25 mm. The HX-08LC beside it has a potentiometer and the old language"
+
+- id: hiwonder-hx-65hm
+  maker: hiwonder
+  model: "HX-65HM"
+  kind: bus-servo
+  does: "Two motors on one shaft for the shoulder of a desk arm"
+  specs: {stall_torque_nm: 6.37, no_load_speed_rpm: 53, voltage_v: "9-12.6", stall_current_a: 5, encoder_counts: 4096, mass_g: 143.5, size_mm: "45 x 25 x 70"}
+  interfaces: [ttl-bus]
+  price: {usd: 49.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hx-65hm", at: maker}
+  docs: "https://www.hiwonder.com/products/hx-65hm"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "Stall at 12.6 V, 4.9 N·m at 9.6 V; speed at 11.1 V. The shop calls 4.9 N·m its rated torque, its manual asks for a load of a fifth to a third of stall. Counts from the manual; the shop writes 0 to 1500 and 115,200 baud"
+
+- id: hiwonder-lx-15d
+  maker: hiwonder
+  model: "LX-15D"
+  kind: bus-servo
+  does: "The lightest of the old family for two lithium cells"
+  specs: {stall_torque_nm: 1.47, no_load_speed_rpm: 45, voltage_v: "6-8.4", stall_current_a: 3, mass_g: 43, size_mm: "44 x 22.9 x 35.1"}
+  interfaces: [ttl-bus]
+  price: {usd: 16.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/lx-15d", at: maker}
+  docs: "https://drive.google.com/file/d/10Wr35AD7jr6LkzBEe8R7cbzGlbPnnMh1"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 7.4 V, by its manual. The text of the shop promises 17 kg·cm, the manual 15. Turns 240°"
+
+- id: hiwonder-hx-12h
+  maker: hiwonder
+  model: "HX-12H"
+  kind: bus-servo
+  does: "A small one with two shafts for three lithium cells, for legs and wrists"
+  specs: {stall_torque_nm: 1.18, no_load_speed_rpm: 50, voltage_v: "9-12.6", stall_current_a: 1.3, mass_g: 36.3, size_mm: "35.2 x 26.2 x 28.2"}
+  interfaces: [ttl-bus]
+  price: {usd: 16.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hx-12h", at: maker}
+  docs: "https://drive.google.com/file/d/1r_L8-aj1H0S94IMv0RAg3v7i0OkexT0r"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 11.1 V, by its manual. The table in the shop is that of its sister for 7.4 V, the HX-06L. Turns 240°"
+
+- id: hiwonder-hx-35h
+  maker: hiwonder
+  model: "HX-35H"
+  kind: bus-servo
+  does: "The strong one in the size of an STS3215, with the old language"
+  specs: {stall_torque_nm: 3.43, no_load_speed_rpm: 56, voltage_v: "9-12", stall_current_a: 3, mass_g: 52, size_mm: "45 x 24.7 x 36.3"}
+  interfaces: [ttl-bus]
+  price: {usd: 18.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hx-35h", at: maker}
+  docs: "https://www.hiwonder.com/products/hx-35h"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 11.1 V. A sale price, $21.99 before. Three full cells have 12.6 V, over its 12. Turns 240°"
+
+- id: hiwonder-hts-21h
+  maker: hiwonder
+  model: "HTS-21H"
+  kind: bus-servo
+  does: "Made to close a gripper: blocked, it takes only 0.6 A"
+  specs: {stall_torque_nm: 2.16, no_load_speed_rpm: 53, voltage_v: "9.6-12.6", stall_current_a: 0.6, gear_ratio: 293, mass_g: 60, size_mm: "40 x 20 x 40.5"}
+  interfaces: [ttl-bus]
+  price: {usd: 15.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hts-21h", at: maker}
+  docs: "https://drive.google.com/file/d/1nJZM_WkVjR0zVJaJcs6BmASBPG5K-A7J"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 12.6 V, by its data sheet; 1.18 N·m at 9.6 V. The table in the shop is that of its sister for 7.4 V, the HTS-16L. Turns 180°"
+
+- id: hiwonder-hts-35h
+  maker: hiwonder
+  model: "HTS-35H"
+  kind: bus-servo
+  does: "The strong one in the case of a standard servo, with one shaft"
+  specs: {stall_torque_nm: 3.43, no_load_speed_rpm: 56, voltage_v: "9-12.6", mass_g: 64, size_mm: "40 x 20.2 x 40.5"}
+  interfaces: [ttl-bus]
+  price: {usd: 21.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hts-35h", at: maker}
+  docs: "https://www.hiwonder.com/products/hts-35h"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 11.1 V. The page gives a stall current of 1.3 A, less than half of the 3 A of its sister HTD-35H with the same torque: count with 3. Turns 240°"
+
+- id: hiwonder-htd-85h
+  maker: hiwonder
+  model: "HTD-85H"
+  kind: bus-servo
+  does: "The largest of the old family, with steel gears"
+  specs: {stall_torque_nm: 8.34, no_load_speed_rpm: 50, voltage_v: "9-14.8", stall_current_a: 5, mass_g: 153, size_mm: "65 x 30 x 62.2"}
+  interfaces: [ttl-bus]
+  price: {usd: 39.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/htd-85h", at: maker}
+  docs: "https://www.hiwonder.com/products/htd-85h"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "At 11.1 V. Four full cells have 16.8 V, too much for it. Turns 240°"
 
 - id: yahboom-yb-sd15m
   maker: yahboom
@@ -1680,3 +1810,57 @@
   checked: 2026-12-29
   page: dc-gear-motor
   note: "Yahboom calls 0.43 N·m its rated torque, which does not fit 12 V and 0.5 A. Counts computed: 11 x 4 x 40. Its plug has encoder B before A. So has Yahboom's 2-channel board; its ROS, MicroROS and 4-channel boards have A before B, and there it may count backwards. The 66 mm are with the shaft"
+
+# ---- Hiwonder ----
+
+- id: hiwonder-hps-0127
+  maker: hiwonder
+  model: "HPS-0127"
+  kind: pwm-servo
+  does: "A 9 g servo that bears two lithium cells, with a clutch that slips before the gears break"
+  specs: {stall_torque_nm: 0.18, no_load_speed_rpm: 200, voltage_v: "7.4-8.4", stall_current_a: 1, gear_ratio: 195, mass_g: 9, size_mm: "23.9 x 12 x 24"}
+  interfaces: [pwm]
+  price: {usd: 5.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hps-0127", at: maker}
+  docs: "https://www.hiwonder.com/products/hps-0127"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 7.4 V, by the table of its page; the text says 1.5 kg·cm and 270° in place of 1.8 and 280°. The same with two shafts, HPD-0127, costs as much"
+
+- id: hiwonder-lfd-01m
+  maker: hiwonder
+  model: "LFD-01M"
+  kind: pwm-servo
+  does: "A small one with metal gears that cuts its own current after 5 seconds when it is blocked"
+  specs: {stall_torque_nm: 0.18, no_load_speed_rpm: 83, voltage_v: "4.8-6", stall_current_a: 1.1, gear_ratio: 324, mass_g: 13.5, size_mm: "22.3 x 12 x 23.2"}
+  interfaces: [pwm]
+  price: {usd: 6.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/lfd-01m", at: maker}
+  docs: "https://www.hiwonder.com/products/lfd-01m"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 6 V. Blocked for 5 s it falls to 80 mA, says the maker. With plastic gears, as LFD-01, $4.99: that one switches off"
+
+- id: hiwonder-hps-2518
+  maker: hiwonder
+  model: "HPS-2518"
+  kind: pwm-servo
+  does: "A strong standard servo that bears two full lithium cells"
+  specs: {stall_torque_nm: 2.45, no_load_speed_rpm: 50, voltage_v: "6-8.4", stall_current_a: 3, mass_g: 68, size_mm: "40 x 20 x 40.5"}
+  interfaces: [pwm]
+  price: {usd: 18.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hps-2518mg", at: maker}
+  docs: "https://www.hiwonder.com/products/hps-2518mg"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 7.4 V. Turns 180°. For 270° take the HPS-2527, $1 more"
+
+- id: hiwonder-hps-4518sg
+  maker: hiwonder
+  model: "HPS-4518SG"
+  kind: pwm-servo
+  does: "The fast and strong one, with a coreless motor and steel gears"
+  specs: {stall_torque_nm: 4.41, no_load_speed_rpm: 77, voltage_v: "5-8.4", stall_current_a: 5.8, gear_ratio: 342, mass_g: 60, size_mm: "40 x 20 x 40.5"}
+  interfaces: [pwm]
+  price: {usd: 28.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hps-4518sg", at: maker}
+  docs: "https://www.hiwonder.com/products/hps-4518sg"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "At 7.4 V; 3.43 N·m at 5 V. Turns 180°. For 270° take the HPS-4527SG, $1 more"

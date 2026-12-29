@@ -376,13 +376,52 @@
   model: RRC Lite
   kind: robot-controller
   does: The same kind of board for Hiwonder's cars and arms
-  specs: {axes: 6, clock_mhz: 168, voltage_v: "6-14", mass_g: 32, size_mm: "85 x 56 x 17"}
+  specs: {axes: 6, clock_mhz: 168, sram_kb: 192, flash_kb: 512, voltage_v: "6-14", channels: 4, mass_g: 32, size_mm: "85 x 56 x 17"}
   interfaces: [usb, uart, i2c, ttl-bus, pwm, quadrature-encoder]
-  price: {usd: 39.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/rrc-lite", at: maker}
+  price: {usd: 39.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/rrc-lite", at: maker}
   docs: "https://www.hiwonder.com/products/rrc-lite"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: robot-control-boards
-  note: STM32F407VET6. Feeds a Raspberry Pi 5 with 5 A
+  note: "STM32F407VET6. Feeds a Raspberry Pi 5 with 5 A over USB-C. The maker names no current for the motors; by its circuit diagram the drivers hold each at about 2 A (computed). Its manual says 5 to 12.6 V"
+
+- id: hiwonder-ros-robot-control-board
+  maker: hiwonder
+  model: "ROS robot control board"
+  kind: robot-controller
+  does: "Hiwonder's largest board for cars and arms: four encoder motors, servos, CAN parts, a remote control"
+  specs: {axes: 6, clock_mhz: 168, sram_kb: 192, flash_kb: 512, voltage_v: "7-14", channels: 4, rated_current_a: 2, peak_current_a: 2.5, mass_g: 39.5, size_mm: "85 x 60 x 16"}
+  interfaces: [usb, uart, i2c, can, ttl-bus, pwm, sbus, quadrature-encoder]
+  price: {usd: 49.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/ros-robot-control", at: maker}
+  docs: "https://www.hiwonder.com/products/ros-robot-control"
+  checked: 2026-12-29
+  page: robot-control-boards
+  note: "STM32F407VET6. Supply by its own page; another page of the maker says 5 to 12.6 V and gives the current. V1.1 has a fuse of 2 A before each motor. CAN is on the board and switched off in the maker's program. 5 V, 5 A over USB-C. Up to V1.1 the motion sensor is an MPU6050, from V1.2 a QMI8658"
+
+- id: hiwonder-miniros
+  maker: hiwonder
+  model: "miniROS robot controller"
+  kind: robot-controller
+  does: "The smallest of the three, two boards on each other: four encoder motors and four plugs for bus servos"
+  specs: {axes: 6, clock_mhz: 168, sram_kb: 192, flash_kb: 512, voltage_v: "6-14", channels: 4, size_mm: "78 x 39"}
+  interfaces: [usb, uart, i2c, ttl-bus, quadrature-encoder]
+  price: {usd: 29.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/miniros", at: maker}
+  docs: "https://www.hiwonder.com/products/miniros"
+  checked: 2026-12-29
+  page: robot-control-boards
+  note: "STM32F407VET6. The lower board gives 5 V and passes the battery on. The maker names no current for either, and no Raspberry Pi 5. No plugs for hobby servos"
+
+- id: hiwonder-raspberry-pi-5-expansion-board-a
+  maker: hiwonder
+  model: "Raspberry Pi 5 expansion board, model A"
+  kind: robot-controller
+  does: "Sits on a Raspberry Pi 4 or 5 and drives four motors without encoders, two plugs of bus servos and six hobby servos"
+  specs: {voltage_v: "5-12", channels: 4, mass_g: 31, size_mm: "65 x 65"}
+  interfaces: [uart, i2c, ttl-bus, pwm]
+  price: {usd: 39.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/expansion-board-for-raspberry-pi-5", at: maker}
+  docs: "https://wiki.hiwonder.com/projects/Raspberry-Pi-5-Expansion-Board/en/latest/docs/1_Raspberry_Pi_Expansion_Board_Introduction.html"
+  checked: 2026-12-29
+  page: robot-control-boards
+  note: "Choose without the heat sink. Feeds the Pi; the maker names no current. Model B has a motion sensor and six plugs for bus servos, C a motion sensor and eleven for hobby servos, both without motors, at the same price"
 
 - id: makerspet-bdc-30p
   maker: makerspet
@@ -1141,3 +1180,31 @@
   checked: 2026-12-29
   page: dfrobot-boards
   note: "Out of stock on 2026-12-29. LTE Cat 1, up to 10 Mbit/s down and 5 up. No GPS"
+
+# ---- Hiwonder ----
+
+- id: hiwonder-wonderllm-s3
+  maker: hiwonder
+  model: "WonderLLM, ESP32-S3"
+  kind: board-with-screen
+  does: "A talking face with a camera for a small robot, whose program you may read and change"
+  specs: {screen_in: 2, cores: 2, clock_mhz: 240, sram_kb: 512, voltage_v: 5, mass_g: 46, size_mm: "60 x 54 x 22"}
+  interfaces: [usb-c, i2c, wifi, bluetooth]
+  price: {usd: 39.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/wonderllm", at: maker}
+  docs: "https://docs.hiwonder.com/projects/WonderLLM/en/latest/docs/1.%20Basic_Course.html"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "Hiwonder names 8 and 16 MB for the memory and for the flash, on two of its pages. A second chip, the CI1302, waits for the wake word. More than 5 V may destroy it"
+
+- id: hiwonder-wonderllm-p4c5
+  maker: hiwonder
+  model: "WonderLLM, ESP32-P4 with ESP32-C5"
+  kind: board-with-screen
+  does: "The same case with a faster chip that also sees gestures, people and markers without a network"
+  specs: {screen_in: 2, cores: 2, clock_mhz: 400, sram_kb: 768, flash_kb: 16384, psram_mb: 32, voltage_v: 5, mass_g: 46, size_mm: "60 x 54 x 22"}
+  interfaces: [usb-c, i2c, wifi, bluetooth]
+  price: {usd: 59.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/wonderllm-esp32", at: maker}
+  docs: "https://www.hiwonder.com/products/wonderllm-esp32"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "Its program is not open, says the maker, who gives only lessons and the way to talk to it"

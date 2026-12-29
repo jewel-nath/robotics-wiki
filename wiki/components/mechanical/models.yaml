@@ -480,3 +480,96 @@
   checked: 2026-12-29
   page: frame-fastener
   note: "Carries 8 kg, says the maker. Four driven wheels $119, over 10 kg straight on but only 4 kg when it turns on the spot. With a battery of three cells $10 more. No motion sensor, no Wi-Fi"
+
+# ---- Hiwonder ----
+
+- id: hiwonder-ackermann-chassis
+  maker: hiwonder
+  model: "Ackermann steering chassis, one deck, with motor driver"
+  kind: frame-part
+  does: "The frame of a car that steers like a real one: two driven wheels behind, a servo in front"
+  specs: {voltage_v: 12, mass_g: 960, size_mm: "270 x 197 x 75"}
+  interfaces: [i2c, pwm, quadrature-encoder]
+  price: {usd: 49.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/ackermann-steering-chassis", at: maker}
+  docs: "https://www.hiwonder.com/products/ackermann-steering-chassis"
+  checked: 2026-12-29
+  page: frame-fastener
+  note: "With two 12 V motors 1:90 with encoders, 110 rpm without load, the steering servo for 6 to 8.4 V, 75 mm tyres and the 4-channel driver. Two decks $59.99. No load is named. The servo wants a supply of its own"
+
+- id: hiwonder-tracked-chassis
+  maker: hiwonder
+  model: "Suspended tracked chassis, one deck"
+  kind: frame-part
+  does: "A metal frame on sprung tracks for thresholds, grass and gravel"
+  specs: {voltage_v: 12, mass_g: 1400, size_mm: "273 x 193 x 94"}
+  interfaces: [quadrature-encoder]
+  price: {usd: 79.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/suspended-shock-absorbing-tracked-chassis", at: maker}
+  docs: "https://www.hiwonder.com/products/suspended-shock-absorbing-tracked-chassis"
+  checked: 2026-12-29
+  page: frame-fastener
+  note: "Carries 10 kg, climbs 35° and runs 0.3 m/s, says the maker. Two 12 V motors 1:45 with encoders, 0.5 N·m blocked, 1.5 A. The shop names no driver for this version. Plastic tracks. Two decks $85.99"
+
+- id: hiwonder-mecanum-chassis-12v
+  maker: hiwonder
+  model: "Large metal 4WD chassis, green, 12 V"
+  kind: frame-part
+  does: "A frame on four 97 mm mecanum wheels with motors and their driver"
+  specs: {voltage_v: "9-12", mass_g: 1900, size_mm: "300 x 245 x 100"}
+  interfaces: [i2c, quadrature-encoder]
+  price: {usd: 129.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/large-metal-4wd-vehicle-chassis-green", at: maker}
+  docs: "https://www.hiwonder.com/products/large-metal-4wd-vehicle-chassis-green"
+  checked: 2026-12-29
+  page: frame-fastener
+  note: "110 rpm without load, 0.56 m/s (computed). No load is named. Take the green one: the black one has motors for 8 V and costs $20 more"
+
+- id: hiwonder-plastic-gripper
+  maker: hiwonder
+  model: "Plastic gripper, without servo"
+  kind: gripper
+  does: "The cheapest ready-made claw, with jaws that stay parallel"
+  specs: {opening_mm: 54, mass_g: 49}
+  interfaces: []
+  price: {usd: 9.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/plastic-gripper", at: maker}
+  docs: "https://www.hiwonder.com/products/plastic-gripper"
+  checked: 2026-12-29
+  page: gripper
+  note: "The maker writes 800 g twice, as the load and as the clamping force, 7.8 N. For a servo of standard size, which is not in the bag"
+
+- id: hiwonder-bigclaw
+  maker: hiwonder
+  model: "BigClaw, without servo"
+  kind: gripper
+  does: "A wider claw of aluminium with parallel jaws"
+  specs: {opening_mm: 86, mass_g: 96, size_mm: "115 x 57 x 69"}
+  interfaces: []
+  price: {usd: 16.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/bigclaw-mechanical-gripper", at: maker}
+  docs: "https://www.hiwonder.com/products/bigclaw-mechanical-gripper"
+  checked: 2026-12-29
+  page: gripper
+  note: "The maker writes 500 g twice, as the load and as the clamping force, 4.9 N. With the LDX-335 servo $29.99 and 162 g"
+
+- id: hiwonder-green-gripper
+  maker: hiwonder
+  model: "Green robot gripper with LDX-335MG servo"
+  kind: gripper
+  does: "The widest of the four, a cage for a ball or a cup"
+  specs: {opening_mm: 132, voltage_v: "6-8.4", stall_current_a: 1.3, mass_g: 136, size_mm: "88 x 57 x 60"}
+  interfaces: [pwm]
+  price: {usd: 39.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/green-robot-gripper", at: maker}
+  docs: "https://www.hiwonder.com/products/green-robot-gripper"
+  checked: 2026-12-29
+  page: gripper
+  note: "The servo is in it. No load is named"
+
+- id: hiwonder-uhand
+  maker: hiwonder
+  model: "uHand, left or right"
+  kind: gripper
+  does: "A hand with five fingers that bend one by one, to show and to wave more than to hold"
+  specs: {voltage_v: "4.8-6", mass_g: 191, size_mm: "165 x 90"}
+  interfaces: [pwm]
+  price: {usd: 99.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/uhand", at: maker}
+  docs: "https://www.hiwonder.com/products/uhand"
+  checked: 2026-12-29
+  page: gripper
+  note: "Five LFD-01 servos of 0.14 N·m with plastic gears. No board, no feedback. No load is named"

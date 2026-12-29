@@ -130,7 +130,7 @@ computer, and remember that none of these motors holds a slope with the power of
 
 - **Only hard floors and no ramps:** the motors carry about twice the mass in the table.
 - **You own a hoverboard:** start with it. Its weak point is slow driving.
-- **You want to start tomorrow, and small:** Yahboom's [aluminium chassis kit](../components/mechanical/frame-fastener.md), $99 with two driven wheels, has plates, motors with encoders, tyres, casters and the driver. It carries 8 kg by its maker's word. Your own board and the battery go on top.
+- **You want to start tomorrow, and small:** Yahboom's [aluminium chassis kit](../components/mechanical/frame-fastener.md), $99 with two driven wheels, has plates, motors with encoders, tyres, casters and the driver. It carries 8 kg by its maker's word. Your own board and the battery go on top. Hiwonder sells the same idea [on tracks, with car steering or on mecanum wheels](../components/mechanical/frame-fastener.md), $49.99 to $129.99; it names a load only for the tracks.
 - **You want to start tomorrow, and larger:** buy a finished base. A [TurtleBot](../robots/turtlebot.md) carries sensors, an AgileX Tracer
   carries the four arms of [Mobile ALOHA](../robots/mobile-aloha.md).
 - **Learning on a table:** [Makerspet](../robots/makerspet.md) and [ROSMO](../robots/rosmo.md) show the whole small base with files and code.

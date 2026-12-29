@@ -47,7 +47,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Feetech STS or SCS, 5 to 12 V, moved by a computer | **Waveshare Bus Servo Adapter (A)**, one for each arm | the usual one: [SO-101](../../robots/so-101.md), [LeKiwi](../../robots/lekiwi.md), [XLeRobot](../../robots/xlerobot.md) and more use it |
 | Feetech with four wires (SMS, RS485), or both kinds | FE-URT-2 | it has a plug for each kind [1] |
 | Feetech on RS485, or both kinds from one ESP32 | Waveshare Bus Servo Driver HAT (A) | TTL and RS485 plugs, 9 to 25 V [12] |
-| Hiwonder HX-30HM and others with a magnetic encoder | Hiwonder BusLinker V3.0 | made for them: [Hiwonder and Yahboom bus servos](../motors/hiwonder-yahboom-bus-servo.md) |
+| Hiwonder HX-30HM and others with a magnetic encoder | Hiwonder BusLinker V3.0 | made for them, with all three sizes of their plugs: [Hiwonder and Yahboom bus servos](../motors/hiwonder-yahboom-bus-servo.md) |
+| Hiwonder's older ones: LX, HTS, HTD, HX with `L` or `H` | Hiwonder's TTL/USB board | another language and 115,200 baud. For servos with `H` only a board with "5 to 14 V" printed on it: V2.2 says 6 to 8.4 V. Without a computer their serial bus servo controller plays stored movements: [the same page](../motors/hiwonder-yahboom-bus-servo.md#using-it) |
 | Yahboom YB-SD | Yahboom's own board, for one servo at a time | it gives 2 A at most: [Hiwonder and Yahboom bus servos](../motors/hiwonder-yahboom-bus-servo.md#using-it) |
 | Feetech, moved by a small board without a computer | Waveshare Servo Driver with ESP32, or Seeed's XIAO Bus Servo Adapter | the program runs on the board itself. Seeed's plain board takes any [XIAO](../microcontrollers/seeed-xiao.md) |
 | Dynamixel with three or four wires | U2D2 with its power hub | TTL and RS485, up to 6 Mbaud [2] |

@@ -3,7 +3,7 @@ type: part
 name: Cameras on an ESP32
 summary: "What a small camera on an ESP32-S3 gives: pictures a second, delay to the PC, which sensors compress by themselves, what the chip can recognise alone, and the traps that cost a day - its clock against the motors' PWM, broken pictures, heat and a crowded Wi-Fi."
 tags: [esp32, computer-vision, edge-ai, iot, low-cost]
-keywords: [camera, esp32-cam, esp32-s3, dfrobot, dfr1154, yahboom, ros-wifi, micro-ros, gc2145, night-vision, infrared, xiao, xiao-esp32s3-sense, ov2640, ov3660, ov5640, gc0308, hm0360, jpeg, dvp, video-streaming, fpv, latency, psram, face-detection, yolo11n, espdet-pico, apriltag, esp-dl]
+keywords: [camera, esp32-cam, esp32-s3, dfrobot, dfr1154, yahboom, ros-wifi, hiwonder, esp32-p4, p4c5-cam, s3-cam, micro-ros, gc2145, night-vision, infrared, xiao, xiao-esp32s3-sense, ov2640, ov3660, ov5640, gc0308, hm0360, jpeg, dvp, video-streaming, fpv, latency, psram, face-detection, yolo11n, espdet-pico, apriltag, esp-dl]
 kind: camera
 alternatives: [usb-camera, raspberry-pi-camera, smart-camera]
 evidence: researched
@@ -24,6 +24,8 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 |---|---|---|---|---|---|---|---|---|---|---|
 | OV5640 camera for the XIAO ESP32-S3 Sense, with heat sinks | Seeed Studio | 2592 × 1944 | — | — | — | — | dvp | [$11.99](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html), 2026-12-28 | [2026-12-28](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html) | Two heat sinks are in the pack: the sensor gets hot |
 | ROS-WiFi camera module | Yahboom | — | 1.25 | 5 | 18.6 | 48 × 37.5 × 14 | Wi-Fi, UART | [$26](https://www.yahboom.store/products/ros-wifi), 2026-12-29 | [2026-12-29](https://github.com/YahboomTechnology/ROS-WiFi-CAM-Module) | 2 megapixels; the maker names neither the size nor the rate of the picture that arrives. Up to 20 m. The power is computed from 250 mA. A USB adapter to tell it your Wi-Fi is in the bag. On two small servos $39 |
+| ESP32 S3-Cam AI vision module | Hiwonder | — | 1 | 5 | 14 | 27 × 42 × 19 | Wi-Fi, UART, I2C, USB C | [$12.99](https://www.hiwonder.com/products/esp32-cam-ai-vision-module), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/esp32-cam-ai-vision-module) | Sensor GC2145, 2 megapixels, no JPEG of its own. PSRAM 8 MB, flash 8 MB. 4.75 to 5.25 V. An outer antenna is in the bag. Its sister ESP32-S3 AI Vision Module, in a case with a metal front, $19.99 |
+| ESP32 P4C5-Cam vision module | Hiwonder | — | 1 | 5 | 14 | 27 × 42 × 19 | Wi-Fi, UART, I2C, USB C | [$25.99](https://www.hiwonder.com/products/esp32-p4c5-cam), 2026-12-29 | [2026-12-29](https://www.hiwonder.com/products/esp32-p4c5-cam) | Sensor GC2145, 2 megapixels. PSRAM 32 MB, flash 16 MB. The maker says 123° of view, and not in which direction. 4.75 to 5.25 V. An outer antenna is in the bag |
 
 **Microcontroller board**
 
@@ -37,6 +39,12 @@ The usual board with such a camera is the **XIAO ESP32-S3 Sense**. Its figures a
 Lines without a source number are the wiki's own advice.
 
 **A picture as a ROS 2 topic without a program of yours:** Yahboom's ROS-WiFi module. You tell it your Wi-Fi and the address of the computer over a serial line, and start the [micro-ROS](../../software/firmware/micro-ros.md) agent for Humble in Docker [12]. It wants a Wi-Fi of 2.4 GHz with a router, and a new setting whenever the computer gets another address. Its program is closed, so a program of your own that sends JPEG by UDP stays the better way for a robot that steers by the picture.
+
+**An eye that tells your board what it sees, without a program of yours:** Hiwonder's S3-Cam and P4C5-Cam come with a firmware that finds colours, faces and QR codes and gives the place over I2C or a serial line [13]. The P4C5-Cam also finds hands, people and the things of YOLO11n. Networks of your own are not planned on either, says the maker's table [13].
+
+- **Which of the two?** For the same tasks on the same two chips and sensor, in its [WonderLLM](../microcontrollers/seeed-watcher-reterminal.md), Hiwonder names: colours and lines at 320 x 240 **37 and 36 times a second on the P4, 3.9 on the S3**; video by Wi-Fi 800 x 600 at 30 a second against 320 x 240 at 12 [14]. For a line-following robot the S3 is too slow.
+- **Not fast everywhere:** the P4 takes 0.34 s for an AprilTag and 0.61 s for YOLO11n [14]. The maker's figures; we found no test by anybody else.
+- **For a little more** the [Grove Vision AI V2](smart-camera.md) takes a network that you trained, and it has a chip for it.
 
 ## Which sensor
 
@@ -101,3 +109,5 @@ The time of the network alone, by Espressif. S31 and P4 are its newer chips.
 10. [Espressif: esp32-camera, README](https://github.com/espressif/esp32-camera), accessed 2026-12-28
 11. [Hackster: vision boards with a microcontroller compared, 2024](https://hackster.io/limengdu0117/2024-mcu-ai-vision-boards-performance-comparison-998505), accessed 2026-12-29
 12. [Yahboom: lessons for the ROS-WiFi camera](https://github.com/YahboomTechnology/ROS-WiFi-CAM-Module), accessed 2026-12-29
+13. Hiwonder: [ESP32 S3-Cam](https://www.hiwonder.com/products/esp32-cam-ai-vision-module) and [ESP32 P4C5-Cam](https://www.hiwonder.com/products/esp32-p4c5-cam), figures in the pictures of the second, accessed 2026-12-29
+14. [Hiwonder: WonderLLM with ESP32-P4 and ESP32-C5](https://www.hiwonder.com/products/wonderllm-esp32), table in a picture, accessed 2026-12-29

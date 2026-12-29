@@ -148,14 +148,14 @@
   maker: hiwonder
   model: "4-channel encoder motor driver"
   kind: dc-driver
-  does: Four small motors with encoders on one cheap board
-  specs: {voltage_v: "5-15", channels: 4, rated_current_a: 2, peak_current_a: 2.5}
-  interfaces: [quadrature-encoder]
-  price: {usd: 9.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/4-channel-encoder-motor-driver", at: maker}
+  does: "The cheapest one that counts four encoders and holds the speed by itself, over I2C"
+  specs: {voltage_v: "5-15", channels: 4, rated_current_a: 2, peak_current_a: 2.5, mass_g: 13.4, size_mm: "58 x 42 x 10"}
+  interfaces: [i2c, quadrature-encoder, jst-ph]
+  price: {usd: 9.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/4-channel-encoder-motor-driver", at: maker}
   docs: "https://www.hiwonder.com/products/4-channel-encoder-motor-driver"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: dc-motor-driver
-  note: Four SA8870C. It passes the encoder signals on
+  note: "Four SA8870C, or SA8339 on another page of the maker, and a chip that counts. Address 0x34. The shop says 5 to 15 V, its manual 3 to 12 V. On version V1.2 the letters SDA and SCL are swapped, says the maker. Its commands name no time limit"
 
 # ---- for brushless motors ----
 
@@ -481,11 +481,76 @@
   does: Links a PC or a microcontroller to Hiwonder's servos with a magnetic encoder
   specs: {voltage_v: "5-14", mass_g: 10, size_mm: "42 x 33 x 15"}
   interfaces: [usb, uart, ttl-bus]
-  price: {usd: 9.99, as_of: 2026-12-24, url: "https://www.hiwonder.com/products/buslinker", at: maker}
+  price: {usd: 9.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/buslinker", at: maker}
   docs: "https://www.hiwonder.com/products/buslinker"
-  checked: 2026-12-24
+  checked: 2026-12-29
   page: hiwonder-yahboom-bus-servo
   note: Its supply must match the servos
+
+- id: hiwonder-serial-bus-servo-controller
+  maker: hiwonder
+  model: "Serial bus servo controller"
+  kind: servo-adapter
+  does: "Plays movements on up to 40 servos of the old family by itself, from a button, a gamepad or a serial line"
+  specs: {voltage_v: "6-12", channels: 40, mass_g: 21, size_mm: "58 x 42"}
+  interfaces: [usb, uart, ttl-bus]
+  price: {usd: 39.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/serial-bus-servo-controller", at: maker}
+  docs: "https://www.hiwonder.com/products/serial-bus-servo-controller"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "Holds 230 movements of up to 510 steps. 9,600 baud to your board. Its supply must match the servos"
+
+- id: hiwonder-ttl-usb-debugging-board
+  maker: hiwonder
+  model: "TTL / USB debugging board"
+  kind: servo-adapter
+  does: "The plain adapter for the servos with the old language"
+  specs: {}
+  interfaces: [usb, uart, ttl-bus]
+  price: {usd: 7.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/hiwonder-ttl-usb-debugging-board", at: maker}
+  docs: "https://www.hiwonder.com/products/hiwonder-ttl-usb-debugging-board"
+  checked: 2026-12-29
+  page: hiwonder-yahboom-bus-servo
+  note: "The shop gives no figures. The picture shows BusLinker V2.2 with \"6 to 8.4 V\" printed on it, too little for servos with H; V2.5 in the maker's manual says 5 to 14 V. Read the print. For servos with a magnet take the V3.0"
+
+- id: hiwonder-lsc-16
+  maker: hiwonder
+  model: "LSC-16"
+  kind: servo-adapter
+  does: "Plays stored movements on 16 hobby servos without a computer"
+  specs: {voltage_v: "5-8.4", channels: 16, mass_g: 18, size_mm: "58 x 42"}
+  interfaces: [usb, uart, pwm]
+  price: {usd: 18.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/lsc-16", at: maker}
+  docs: "https://docs.hiwonder.com/projects/16-Channel-Servo-Controller/en/latest/docs/1_User_Manual_formatted.html"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "Its supply goes to the servos: small ones for 6 V do not bear two full cells. Two groups of four plugs are guarded against too much current. 9,600 baud to your board"
+
+- id: hiwonder-lsc-24
+  maker: hiwonder
+  model: "LSC-24"
+  kind: servo-adapter
+  does: "The same for 24 servos, with a plug for a gamepad"
+  specs: {voltage_v: "5-8.4", channels: 24, mass_g: 26, size_mm: "65 x 50"}
+  interfaces: [usb, uart, pwm]
+  price: {usd: 25.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/lsc-24", at: maker}
+  docs: "https://docs.hiwonder.com/projects/24-Channel-Servo-Controller/en/latest/docs/1_User_Manual_formatted.html"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "It is guarded against too much current, 1.5 A by the manual. Beeps under 5 or 6.4 V, by a jumper; the shop says 5.6. With a gamepad $35.99"
+
+- id: hiwonder-lsc-32
+  maker: hiwonder
+  model: "LSC-32"
+  kind: servo-adapter
+  does: "The same for 32 servos"
+  specs: {voltage_v: "5-8.4", channels: 32, mass_g: 26.2, size_mm: "65 x 55"}
+  interfaces: [usb, uart, pwm]
+  price: {usd: 32.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/lsc-32", at: maker}
+  docs: "https://docs.hiwonder.com/projects/32-Channel-Servo-Controller/en/latest/docs/1_User_Manual_checked.html"
+  checked: 2026-12-29
+  page: pwm-servo
+  note: "Only some of the plugs have a fuse. Beeps under 5 or 6.4 V, by a jumper. With a gamepad $42.99"
 
 - id: pololu-micro-maestro
   maker: pololu

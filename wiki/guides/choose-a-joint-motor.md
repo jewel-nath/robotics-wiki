@@ -97,7 +97,7 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
 
 - **A shoulder of an STS3215 arm is too weak:** the [STS3095](../components/motors/feetech-sts3215.md) speaks on the same bus and gives 2.2 N·m
   all day.
-- **You repair a kit** from Hiwonder or Yahboom: their servos have [languages of their own](../components/motors/hiwonder-yahboom-bus-servo.md).
+- **You repair a kit** from Hiwonder or Yahboom: most of their servos have [languages of their own](../components/motors/hiwonder-yahboom-bus-servo.md). Hiwonder's newer ones with a magnet speak Feetech's.
 - **You build one of the open arms:** take the motor in its parts list. Another one means new parts, limits and tuning.
   [Choose a low-cost arm](choose-a-low-cost-arm.md) compares them.
 - **A shoulder is a little too weak:** two servos on one axle, as in [AhaRobot](../robots/aharobot.md), or a spring, before a new kind of motor.

@@ -25,7 +25,7 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [can-utils and SocketCAN](firmware/can-utils.md) | tool | firmware | documented | (GPL-2.0-only OR BSD-3-Clause) AND GPL-2.0-only AND LGPL-2.0-only | — | cli | 2026-11-27 |
 | [CANopenNode](firmware/canopennode.md) | library | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
 | [ESP-IDF](firmware/esp-idf.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
-| [ESP-SR](firmware/esp-sr.md) | library | firmware | — | Espressif MIT, only on Espressif's chips | — | cli | 2026-12-25 |
+| [ESP-SR](firmware/esp-sr.md) | library | firmware | — | Espressif MIT, only on Espressif's chips | — | cli | 2026-12-29 |
 | [FreeRTOS](firmware/freertos.md) | library | firmware | — | MIT | — | cli | 2026-11-27 |
 | [LVGL](firmware/lvgl.md) | library | firmware | — | MIT | — | cli | 2026-12-24 |
 | [micro-ROS](firmware/micro-ros.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |

@@ -1,0 +1,67 @@
+# Which components can be turned in 3D on their page, and which part of an open library each one is. tools/pictures/make_parts.py reads it.
+# How one more is added: tools/pictures/README.md, "A component's 3D model".
+
+library:
+  name: Electronic Parts 3D Library
+  repo: https://github.com/sin1n24/electronic-parts-3d
+  commit: 5f497d0518b30734e21be1f43548ae9ce2ee60ec  # version 1.15.0 and what was mended after it on 2026-12-29
+  page: https://sin1.studio/electronic-parts-3d/en/p/{part}/
+
+# Its folders, by how the names of their parts begin. The licence differs from folder to folder.
+#   shape         the shape with its colours
+#   cad           the file for a CAD program, when the library has it. Otherwise it is the maker's own file, which `list` names
+#   list          what the library says about each part
+#   by            whose shape it is, as readers see it
+#   licence       as SPDX writes it, and the file that says so
+folders:
+  "":
+    shape: 3MF/{part}.3mf
+    cad: STEP/{part}.step
+    list: データ/library.json
+    by: sin1’s studio
+    licence: CC-BY-4.0
+    licence_file: LICENSE
+  ada_:
+    shape: Adafruit/3MF/{part}.3mf
+    list: データ/adafruit.json
+    by: Adafruit and sin1’s studio
+    licence: MIT
+    licence_file: Adafruit/LICENSE
+
+# Colours that the library gives to bare metal: plugs, shields, solder and gold
+metal: ["#808080", "#a0a0a0", "#bfbfbf", "#c9ccd0", "#cfae62", "#d6b054", "#d8d9da", "#d9b44a", "#d9b65c", "#e4b40c"]
+
+# Colours that are drawn as another one. The first is that of the walls of the holes in Adafruit's black boards: in the colour of the board, board
+# and holes are one closed shape, which can be made light. The others are the lids of radio modules, which look like white plastic in our light
+alike: {"#34322f": "#1f2226", "#c6c4bc": "#a9abac", "#c6c4bd": "#a9abac"}
+
+# id of the row in wiki/components/<folder>/models.yaml:
+#   part   its name in the library. Only when the maker, the number and the version are the same
+#   view   where the camera stands at the start: degrees to the right of the front, and above the floor. [30, 42] when nothing is said
+#   note   what a reader must know about this shape, in one sentence
+parts:
+  adafruit-apds9960-3595: {part: ada_3595}
+  adafruit-bme280-2652: {part: ada_2652, note: "The maker’s file for this board is named BMP280, after its sister board, which has the same outline, holes and plugs on the photos"}
+  adafruit-bno085-4754: {part: ada_4754}
+  adafruit-ina219-904: {part: ada_904, note: "The board as sold since May 2024 has a terminal block on it, which is not drawn"}
+  adafruit-ina228-5832: {part: ada_5832, note: "Its height of 12.1 mm counts the pins of the terminal block, which stand out 2 mm under the board. The 10.1 mm on the page of the shop do not"}
+  adafruit-max98357a-3006: {part: ada_3006, note: "The board as sold since June 2024 has a terminal block on it, which is not drawn"}
+  adafruit-mpr121-1982: {part: ada_1982}
+  adafruit-neopixel-ring-1463: {part: ada_1463, note: "It is 3.3 mm thick here, and 6.7 mm on the page of the shop"}
+  adafruit-oled-1-3-938: {part: ada_938}
+  adafruit-pca9548-5626: {part: ada_5626}
+  adafruit-pca9685-815: {part: ada_815, note: "It is drawn with the pin headers and the terminal block, which come loose with the board. Their pins stand out 2 mm under it"}
+  adafruit-qt-hub-5625: {part: ada_5625}
+  adafruit-sht40-4885: {part: ada_4885}
+  adafruit-vl53l4cd-5396: {part: ada_5396}
+  espressif-esp32-devkitc-32e: {part: esp32_devkitc}
+  espressif-esp32-wroom-32e-n4: {part: esp32_wroom32e}
+  raspberry-pi-pico: {part: pico}
+  raspberry-pi-pico-2-w: {part: pico2w}
+  raspberry-pi-zero-2-w: {part: pizero2w}
+  seeed-studio-xiao-esp32c3: {part: xiao_esp32c3}
+  seeed-studio-xiao-esp32s3: {part: xiao_esp32s3}
+  seeed-studio-xiao-rp2040: {part: xiao_rp2040}
+  sharp-gp2y0a21yk0f: {part: gp2y0a21yk}
+  towerpro-mg996r: {part: mg996r, view: [40, 26]}
+  towerpro-sg90: {part: sg90, view: [40, 26], note: "Its mounting holes are estimated. Its body is 22.2 x 11.8 mm here, after a data sheet, and 23 x 12.2 mm on the page of the maker"}

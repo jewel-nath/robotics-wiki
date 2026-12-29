@@ -252,11 +252,11 @@ def corner_normals(triangles: np.ndarray, across: np.ndarray) -> np.ndarray:
 # ---- the files ----
 
 
-def material(look: Look) -> dict:
+def material(look: Look, matt: bool = False) -> dict:
     """The surface that blender_studio.py gives the same colour. It is drawn from both sides: behind a deep hole, whose bottom was taken away as
-    hardly seen, stands then the inside of the part and not the page."""
+    hardly seen, stands then the inside of the part and not the page. `matt` is for flat boards: a smooth one mirrors the lamp and looks pale."""
     linear = [channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in look.colour]
-    rough = 0.32 if look.metal else 0.42 if min(look.colour) > 0.75 else 0.5
+    rough = 0.32 if look.metal else 0.85 if matt else 0.42 if min(look.colour) > 0.75 else 0.5
     return {"doubleSided": True, "pbrMetallicRoughness": {"baseColorFactor": [*rounded(linear, 4), 1], "metallicFactor": 0.75 if look.metal else 0, "roughnessFactor": rough}}
 
 
@@ -311,11 +311,11 @@ class Glb:
         return head + struct.pack("<I4s", len(text), b"JSON") + text + struct.pack("<I4s", len(self.data), b"BIN\0") + bytes(self.data)
 
 
-def write_glb(name: str, model: dict, robot: Robot, shapes: dict[str, Shape], light: dict[str, Version], joints: dict[int, str]) -> tuple[bytes, dict[int, str], int]:
+def write_glb(name: str, model: dict, robot: Robot, shapes: dict[str, Shape], light: dict[str, Version], joints: dict[int, str], matt: bool = False) -> tuple[bytes, dict[int, str], int]:
     """The file, the name of the node of each body that moves, and the number of triangles drawn."""
     glb = Glb({"generator": "Robotics Wiki, tools/pictures/make_3d.py", "copyright": f"{model['by']}, {model['licence']}"})
     looks = list(dict.fromkeys(look for look, _ in robot.parts))
-    glb.tree["materials"] = [material(look) for look in looks]
+    glb.tree["materials"] = [material(look, matt) for look in looks]
     top = glb.node(None, UPRIGHT @ robot.turn, UPRIGHT @ robot.shift, name=name)
     compiled, data = robot.compiled, robot.data
     frames = {0: (top, np.eye(3), np.zeros(3))}  # body that moves by itself: its node, and where it is

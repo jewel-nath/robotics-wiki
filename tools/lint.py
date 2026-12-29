@@ -758,6 +758,7 @@ def check_playbooks(report: Report) -> None:
 
 CREDITS = "pictures/credits.yaml"
 TILES = "tools/site/tiles.yaml"
+PARTS = "tools/pictures/parts.yaml"
 MODEL_FILES = (".glb", ".json", ".txt")  # of a 3D model in pictures/3d/
 
 
@@ -767,7 +768,7 @@ def picture_names(registry: dict[str, dict]) -> dict[str, set[str] | None]:
     rows = {section: {str(row.get("id")) for folder, row in readable_rows() if folder.parent.name == section} for section in ("components", "lab-tools")}
     programs = {page_slug(path) for section in ("software", "robot-learning") for path in wiki_pages(section)} | set(registry)
     learn = {"courses": {str(row.get("id")) for row in courses()}, "papers": {str(row.get("id")) for topic in papers().values() for row in topic}}
-    return {"robots": robots, "line-up": robots, "3d": robots, **rows, "programs": programs, "sections": None, **learn}
+    return {"robots": robots, "line-up": robots, "3d": robots | rows["components"], **rows, "programs": programs, "sections": None, **learn}
 
 
 def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> str:
@@ -816,29 +817,42 @@ def check_pictures(report: Report, schema: dict, registry: dict[str, dict]) -> s
             report.error(where, "E022", f"'{name}' is no page, row or program of the wiki")
         check_credit(report, where, key, entry, entries, files, rules)
     for key in sorted(key for key in files if key.startswith("3d/")):
-        check_model(report, key, entries.get(key), rules["models"])
+        check_model(report, key, entries.get(key), rules["models"], key.removeprefix("3d/") in names["components"])
+    check_parts(report, files, names["components"])
     check_tiles(report, entries)
     return missing_pictures(entries, names | {"programs": {ident for ident, entry in registry.items() if entry.get("toolbox")}})
 
 
-def check_model(report: Report, key: str, entry, rules: dict) -> None:
-    """A 3D model has all its files, is light enough, has a licence that lets it be passed on, and brings the text of that licence."""
+def check_parts(report: Report, files: set[str], components: set[str]) -> None:
+    """The components that can be turned in 3D are those that parts.yaml names, so that all of them can be made again."""
+    named, made = set(load_yaml(ROOT / PARTS)["parts"]), {key.removeprefix("3d/") for key in files if key.startswith("3d/")} & components
+    for name in sorted(named - made):
+        report.error(PARTS, "E022", f"'{name}' has no 3D model, or is no row of a component: uv run tools/pictures/make_parts.py {name}")
+    for name in sorted(made - named):
+        report.error(f"pictures/3d/{name}.glb", "E022", f"{PARTS} does not name this component")
+
+
+def check_model(report: Report, key: str, entry, rules: dict, is_part: bool) -> None:
+    """A 3D model has all its files, is light enough, has a licence that lets it be passed on, and brings the text of that licence. That of a
+    component also says where its CAD file is."""
     paths = [PICTURES / f"{key}{ending}" for ending in MODEL_FILES]
     if absent := [path.name for path in paths if not path.is_file()]:
         report.error(f"pictures/{key}", "E022", f"the 3D model is not complete: {', '.join(absent)} is missing")
         return
     glb, about, terms = paths
     weight = glb.stat().st_size + about.stat().st_size
-    if weight > rules["max_kb"] * 1024:
-        report.error(rel(glb), "E022", f"with its .json it has {weight / 1024:.0f} KB; at most {rules['max_kb']} KB")
+    most = rules["part_kb" if is_part else "max_kb"]
+    if weight > most * 1024:
+        report.error(rel(glb), "E022", f"with its .json it has {weight / 1024:.0f} KB; at most {most} KB")
     if glb.read_bytes()[:4] != b"glTF":
         report.error(rel(glb), "E022", "the file is no GLB")
     try:
-        ready = {"middle", "radius", "joints"} <= set(json.loads(read_text(about)))
-    except (TypeError, ValueError):
+        said = json.loads(read_text(about))
+        ready = {"middle", "radius", "joints"} <= set(said) and (not is_part or ("size_mm" in said["part"] and said["part"]["cad"].startswith("https://")))
+    except (AttributeError, KeyError, TypeError, ValueError):
         ready = False
     if not ready:
-        report.error(rel(about), "E022", "the file does not say `middle`, `radius` and `joints`: make it with tools/pictures/make_3d.py")
+        report.error(rel(about), "E022", "the file does not say `middle`, `radius` and `joints`, or for a component `part`: make it with tools/pictures/make_3d.py or make_parts.py")
     if not isinstance(entry, dict):
         report.error(rel(glb), "E022", f"the 3D model has no entry in {CREDITS}")
     elif entry.get("how") != "model" or not set(str(entry.get("licence")).split(" AND ")) <= set(rules["licences"]):

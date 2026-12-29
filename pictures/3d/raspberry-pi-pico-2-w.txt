@@ -1,0 +1,35 @@
+raspberry-pi-pico-2-w.glb and raspberry-pi-pico-2-w.json: a 3D model of a component, changed by the Robotics Wiki
+
+By       sin1’s studio
+From     Electronic Parts 3D Library, https://sin1.studio/electronic-parts-3d/en/p/pico2w/
+         3MF/pico2w.3mf at commit 5f497d0518b30734e21be1f43548ae9ce2ee60ec of https://github.com/sin1n24/electronic-parts-3d
+CAD      https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/pico2w.step
+Licence  CC-BY-4.0
+Changed  Made into another file format, without the triangles that nobody can see and with fewer of the others. Colours that stand for
+         metal shine, the lids of radio modules are a plain grey, and the walls of holes in black boards have the colour of the board. Its size was not changed. It was not checked against the
+         real part: take the CAD file for a case, and measure yours first.
+
+The text of the licence, as it stands beside the original:
+
+電子部品 3Dライブラリ (Electronic Parts 3D Library)
+Copyright (c) 2026 sin1's studio
+
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Exception: the M5Stack/ folder is taken from https://github.com/m5stack/M5_Hardware and is licensed under
+the MIT License, Copyright (c) 2021 M5Stack. See M5Stack/LICENSE.
+The same applies to the files made from it for the catalog: catalog/mesh/m5_* and catalog/thumb/m5_*.
+
+Exception: the Adafruit/ folder is converted from https://github.com/adafruit/Adafruit_CAD_Parts and is licensed
+under the MIT License, Copyright (c) 2016 Adafruit Industries. See Adafruit/LICENSE.
+The same applies to catalog/mesh/ada_* and catalog/thumb/ada_*.
+
+Exception: the Waveshare/ folder is converted from the repositories at https://github.com/waveshareteam and is
+licensed under the Apache License 2.0, Copyright 2026 Waveshare. See Waveshare/LICENSE. The files were modified;
+see Waveshare/README.md. The same applies to catalog/mesh/ws_* and catalog/thumb/ws_*.
+
+Exception: the Espressif/ folder is adapted from https://github.com/espressif/kicad-libraries by Espressif Systems and
+is licensed under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0), with the
+exception stated in Espressif/LICENSE. https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Adapted versions must be shared under the same license. The same applies to catalog/mesh/esp_* and catalog/thumb/esp_*.

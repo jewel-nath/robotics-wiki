@@ -264,7 +264,8 @@ picture:
     courses: {sizes: [[600, 600], [960, 600]], max_kb: 50}
     papers: {sizes: [[600, 600], [960, 600]], max_kb: 50}
     sections: {sizes: [[720, 720], [960, 600]], max_kb: 80}
-  models:  # pictures/3d/: <page>.glb and <page>.json together, with <page>.txt, and the licences that let a model be passed on
-    max_kb: 600
+  models:  # pictures/3d/: .glb and .json together, for a robot's page or a component's row, and the licences that let a model be passed on
+    max_kb: 600  # of a robot
+    part_kb: 250  # of a component
     licences: [Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, CC-BY-4.0, CERN-OHL-P-2.0]
   max_total_mb: 100  # the plugin brings the whole folder along

@@ -42,12 +42,22 @@ This product includes material adapted from the projects below.
   bundle of the parts of its release r188 that the website uses. The licence
   is in tools/site/three/LICENSE.
 
+- electronic-parts-3d (https://github.com/sin1n24/electronic-parts-3d),
+  CC-BY-4.0.
+  Electronic Parts 3D Library by sin1's studio, CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/. The shapes of components in
+  pictures/3d/ are made from it, with fewer triangles and some other
+  colours. Those of Adafruit's products are converted from Adafruit's CAD
+  files, Copyright (c) 2016 Adafruit Industries, MIT. Beside each shape
+  stands a .txt with its source and licence.
+
 The pictures whose entry in pictures/credits.yaml says `how: maker` or `how:
 logo` belong to their makers and are not under this repository's licence.
 
 The 3D models in pictures/3d/ are open models of other makers, changed:
-fewer triangles, other colours and a pose of our own. Beside each stands
-<page>.txt, with its maker, its source and the text of its licence.
+fewer triangles, other colours and for robots a pose of our own. Beside each
+stands a .txt with the same name, with its maker, its source and the text of
+its licence.
 
 These pictures and 3D models are made from open 3D models with terms of
 their own. Their entries there name the maker and the source.
@@ -68,7 +78,12 @@ their own. Their entries there name the maker and the source.
   line-up/ufactory-xarm, line-up/unitree-a1, line-up/unitree-g1,
   line-up/unitree-go2, line-up/unitree-h1, line-up/universal-robots,
   3d/interbotix-x-series-arms, 3d/unitree-g1, 3d/unitree-go2
-- CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102, 3d/so-arm-102
+- CC-BY-4.0: robots/so-arm-102, line-up/so-arm-102,
+  3d/espressif-esp32-devkitc-32e, 3d/espressif-esp32-wroom-32e-n4,
+  3d/raspberry-pi-pico, 3d/raspberry-pi-pico-2-w, 3d/raspberry-pi-zero-2-w,
+  3d/seeed-studio-xiao-esp32c3, 3d/seeed-studio-xiao-esp32s3,
+  3d/seeed-studio-xiao-rp2040, 3d/sharp-gp2y0a21yk0f, 3d/so-arm-102,
+  3d/towerpro-mg996r, 3d/towerpro-sg90
 - CC-BY-NC-4.0: robots/inmoov, line-up/inmoov
 - CC-BY-NC-SA: robots/reachy-mini, line-up/reachy-mini
 - CC-BY-NC-SA-4.0: robots/fetch, robots/microban, robots/nanosaur,
@@ -92,7 +107,13 @@ their own. Their entries there name the maker and the source.
   line-up/allegro-hand, line-up/bcn3d-moveo, line-up/cassie,
   line-up/crazyflie, line-up/fastbot, line-up/leap-hand,
   line-up/petoi-nybble-bittle, line-up/pupper-v3, line-up/robot-soccer-kit,
-  line-up/toddlerbot, line-up/umi-gripper, 3d/crazyflie, 3d/leap-hand
+  line-up/toddlerbot, line-up/umi-gripper, 3d/adafruit-apds9960-3595,
+  3d/adafruit-bme280-2652, 3d/adafruit-bno085-4754, 3d/adafruit-ina219-904,
+  3d/adafruit-ina228-5832, 3d/adafruit-max98357a-3006,
+  3d/adafruit-mpr121-1982, 3d/adafruit-neopixel-ring-1463,
+  3d/adafruit-oled-1-3-938, 3d/adafruit-pca9548-5626,
+  3d/adafruit-pca9685-815, 3d/adafruit-qt-hub-5625, 3d/adafruit-sht40-4885,
+  3d/adafruit-vl53l4cd-5396, 3d/crazyflie, 3d/leap-hand
 - MIT AND BSD-3-Clause AND BSD-2-Clause: robots/tidybot, line-up/tidybot,
   3d/tidybot
 

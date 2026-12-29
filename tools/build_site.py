@@ -1182,10 +1182,10 @@ def licence_line(licence) -> str:
     return "Licence: " + esc(next(iter(parts.values())) if same else ", ".join(f"{'documents' if what == 'docs' else what} {value}" for what, value in parts.items()))
 
 
-def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "", stage: tuple[str, str] = ("", ""), tabs: str = "") -> str:
+def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind: str, by: str, buttons: list[tuple[str, str, str]], links: list[str], credit: str, ends: str, question: str, size: str = "", lead: str = "", stage: tuple[str, str] = ("", ""), tabs: str = "", shapes: tuple[str, str, str] = ("", "", "")) -> str:
     """The page of a robot, a component or a lab tool: its head with the picture and the ways to its maker, the facts, the text, and what to look at next.
     `kind` is the type or the folder whose outline stands there when there is no picture, `lead` stands in place of the summary, and
-    `stage` is what site_pictures.stage gives for a page with a 3D model."""
+    `stage` is what site_pictures.stage gives for a robot with a 3D model, and `shapes` what site_pictures.shapes gives for a component."""
     title, end, text = body.partition("</h1>")
     ways = "".join(f'<a class="{look}" href="{esc(address)}" rel="noopener">{words}</a>' for address, words, look in buttons if address)
     issue = esc(new_issue(page))
@@ -1202,9 +1202,9 @@ def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind
         links="".join(f"<p>{line}</p>" for line in links if line),
         picture=site_pictures.show(picture, kind, root_of(page), alt=page.title if site_pictures.find(picture) else "", first=True, main=True),
         size=size,
-        stage=stage[0],
-        joints=stage[1],
-        credit=credit,
+        stage=stage[0] + shapes[0],
+        joints=stage[1] + shapes[1],
+        credit=f'<div class="of-photo">{credit}</div>{shapes[2]}' if shapes[2] else credit,
         facts=facts(page),
         wide="" if beside else " wide",
         contents=beside,
@@ -1213,6 +1213,11 @@ def thing_page(page: Page, body: str, pages: dict[str, Page], picture: str, kind
         question=question,
         issue=issue,
     )
+
+
+def stage_scripts(versions: dict[str, str]) -> dict[str, str]:
+    """What the 3D stage loads, from the top of the site."""
+    return {"script": f"arm.js?{versions['arm.js']}", "three": f"{THREE}?{versions[THREE]}"}
 
 
 def robot_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
@@ -1228,7 +1233,7 @@ def robot_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str
     credit = site_pictures.credit_line(picture, "type", str(data.get("maker") or ""))
     if site_pictures.model(slug):
         credit = site_pictures.stage_credit(slug, root, credit, str(data.get("maker") or ""))
-    stage = site_pictures.stage(slug, {"script": f"arm.js?{versions['arm.js']}", "three": f"{THREE}?{versions[THREE]}"})
+    stage = site_pictures.stage(slug, stage_scripts(versions))
     ways = [links, licence_line(data.get("license"))]
     return thing_page(page, body, pages, picture, data["types"][0], by, buttons, ways, credit, ends, "Is this your robot?", stage=stage)
 
@@ -1591,7 +1596,7 @@ def similar_products(page: Page) -> list[Product]:
     return [product for _, product in sorted(zip(turns, alike), key=lambda item: item[0])][:4]
 
 
-def component_page(page: Page, body: str, pages: dict[str, Page]) -> str:
+def component_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, str]) -> str:
     """The page of a component or a lab tool: the picture and the true size of its first model, all models in a table, the robots that use it, and
     others of its kind."""
     models = [row for _, row in models_of(page)]
@@ -1613,7 +1618,7 @@ def component_page(page: Page, body: str, pages: dict[str, Page]) -> str:
     title = "Others of the same kind" if others and others[0].rows[0]["kind"] in as_list(page.data.get("kind")) else f"Others in {folders()[folder]['name']}" if row.get("level") else f"Other {folders()[folder]['name'].lower()}"
     ends = row_of_cards(f"{counted(len(robots), 'robot')} that use{'s' if len(robots) == 1 else ''} it", cards, "used-by", f"Show {len(robots) - ROBOTS_SHOWN} more") if robots else ""
     ends += row_of_cards(title, [component_card(product, page, pages, in_list=False) for product in others]) if others else ""
-    return thing_page(page, with_thumbs(body, page), pages, picture_key(row), folder, by, buttons, [], credit, ends, "Is this your product?", true_size(row))
+    return thing_page(page, with_thumbs(body, page), pages, picture_key(row), folder, by, buttons, [], credit, ends, "Is this your product?", true_size(row), shapes=site_pictures.shapes(models, row, root_of(page), stage_scripts(versions)))
 
 
 # ---- the lists of text pages ----
@@ -2904,7 +2909,7 @@ def build() -> tuple[dict[str, Page], list[str]]:
             elif page.data.get("type") == "robot":
                 main = robot_page(page, body, pages, versions)
             elif page.data.get("type") in ROW_PAGES:
-                main = component_page(page, body, pages)
+                main = component_page(page, body, pages, versions)
             elif page.data.get("type") == "tool" and picture_of(page):
                 main = tool_page(page, body, pages)
             elif page.data.get("type") == "guide":

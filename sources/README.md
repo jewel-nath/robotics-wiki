@@ -152,13 +152,14 @@ what it left out. `--due` begins with the most overdue, so the next run goes on 
 ## Summary
 
 <!-- index:start -->
-### In use (43)
+### In use (44)
 
 | Source | Kind | Area | Relation | Licence | Pinned | Checked | Notes |
 |---|---|---|---|---|---|---|---|
 | [awesome-copilot](https://github.com/github/awesome-copilot) | skill | cad | distilled | MIT | 61fa1fa | 2026-12-24 | Only its freecad-scripts skill was used: the Part, Sketcher, mesh and FEM calls. |
 | [cli-anything](https://github.com/HKUDS/CLI-Anything) | skill | cad | distilled | Apache-2.0 | 34f5195 | 2026-12-24 | Only its FreeCAD skill was used, as a checklist of features and export formats. |
 | [cool-code-cad](https://github.com/kylegrover/cool-code-cad) | research-source | cad | referenced | CC0-1.0 | — | 2026-11-26 | A field guide to code CAD (B-rep, CSG, SDF), kernels, CAM, slicers, G-code tools and CNC firmware; one maintainer, its data in data.js. |
+| [electronic-parts-3d](https://github.com/sin1n24/electronic-parts-3d) | dataset | cad | copied | CC-BY-4.0 | 1.15.0 | 2026-12-29 | 435 electronic parts in 3D, two days old when we took it. |
 | [freecad](https://github.com/FreeCAD/FreeCAD) | tool | cad | installed | LGPL-2.1 | 26.3.0 | 2026-12-23 | The CAD tool behind the cad- skills. |
 | [freecad-addons-index](https://github.com/FreeCAD/Addons) | research-source | cad | referenced | CC0-1.0 | — | 2026-11-26 | The Addon Manager index for FreeCAD 1.0 and later (Data/Index.json, 182 addons); data CC0-1.0, code LGPL-2.1. |
 | [freecad-mcp](https://github.com/neka-nat/freecad-mcp) | mcp | cad | installed | MIT | 0.1.28 | 2026-12-24 | No GitHub releases; uvx installs the version from PyPI, and the addon comes from the same tag. |

@@ -217,6 +217,17 @@ figcaption { font-size: .94rem; text-align: center; }
 .joints input::-moz-range-thumb { width: 9px; height: 9px; border: 5px solid var(--ink); border-radius: 50%; background: var(--page); }
 .show:not(.live) :is(.joints, .how) { visibility: hidden; }
 html:not(.js) :is(.joints, .how) { display: none; }
+
+/* a component's photo and its shape in 3D: two buttons change between them, and where several models have a shape their names choose one */
+.photo-or-3d, .which { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-bottom: 12px; }
+.photo-or-3d button, .which button { min-height: 44px; padding: 6px 16px; border-radius: 9px; background: rgb(255 255 255 / .7); font-weight: 540; line-height: 1.25; }
+.which button { min-height: 38px; padding: 4px 12px; font-size: .94rem; }
+:is(.photo-or-3d, .which) button:hover { background: var(--page); }
+:is(.photo-or-3d, .which) [aria-pressed="true"], :is(.photo-or-3d, .which) [aria-pressed="true"]:hover { background: var(--ink); color: var(--page); }
+.show:not(.in-3d) .which, .in-3d :is(.of-photo, .to-scale), html:not(.js) .photo-or-3d { display: none; }
+figcaption p + p { margin-top: 4px; }
+figcaption p:empty { margin: 0; }
+
 .alike { padding: 0 var(--side) 10px; }
 .alike .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 22px 0 40px; }
 .alike summary { width: fit-content; padding: 4px 0 20px; color: var(--press); font-weight: 560; cursor: pointer; }
@@ -474,9 +485,9 @@ footer svg { flex: none; }
 @media (forced-colors: active) {
   .bar nav a { border-top-color: Canvas; }
   .bar nav a:not([aria-current], [aria-expanded="true"], :hover) { border-bottom-color: Canvas; }
-  .do, .menu, .types button, .views button, .jump a, .tabs a, .code button { border: 1px solid ButtonText; }
+  .do, .menu, .types button, .views button, .photo-or-3d button, .which button, .jump a, .tabs a, .code button { border: 1px solid ButtonText; }
   html .tabs [aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-  html :is(:is(.types, .views) [aria-pressed="true"], .shell [aria-selected="true"], .results [aria-selected="true"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  html :is(:is(.types, .views, .photo-or-3d, .which) [aria-pressed="true"], .shell [aria-selected="true"], .results [aria-selected="true"]) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   html .types [aria-pressed="true"] b, .results [aria-selected="true"] * { color: inherit; }
   :is(.budget input, .joints input)::-webkit-slider-runnable-track { forced-color-adjust: none; background: ButtonText; }
   :is(.budget input, .joints input)::-moz-range-track { forced-color-adjust: none; background: ButtonText; }
@@ -495,7 +506,7 @@ footer svg { flex: none; }
   @page { margin: 16mm; }
   body, .lead, .top *, .text *, .facts * { color: #000 !important; }
   body { font-size: 10.5pt; }
-  .skip, .bar, .alike, .ask-us, footer, .show canvas, .joints, .how, .contents, .tabs, .code button, .filters, .pick, .tray, .source { display: none !important; }
+  .skip, .bar, .alike, .ask-us, footer, .show canvas, .joints, .how, .photo-or-3d, .which, .contents, .tabs, .code button, .filters, .pick, .tray, .source { display: none !important; }
   .top, .read, .facts { padding-inline: 0; }
   .top, .thing > .top { padding-top: 0; background: none; }
   .live .shot img { visibility: visible; opacity: 1; }

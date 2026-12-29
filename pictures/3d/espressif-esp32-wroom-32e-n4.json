@@ -1,0 +1,1 @@
+{"middle": [0.0, 0.0015, 0.0], "radius": 0.0157, "joints": [], "view": {"right": 30, "above": 42}, "part": {"name": "esp32_wroom32e", "cad": "https://github.com/sin1n24/electronic-parts-3d/blob/5f497d0518b30734e21be1f43548ae9ce2ee60ec/STEP/esp32_wroom32e.step", "size_mm": [18.0, 25.5, 3.1], "grade": "A"}}

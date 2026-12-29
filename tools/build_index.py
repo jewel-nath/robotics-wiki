@@ -1123,8 +1123,8 @@ def picture_notice() -> list[str]:
     lines = [*wrap(text, "", ""), ""]
     if any(key.startswith("3d/") for key in picture_credits()):
         text = (
-            "The 3D models in pictures/3d/ are open models of other makers, changed: fewer triangles, other colours and a pose of our own. "
-            "Beside each stands <page>.txt, with its maker, its source and the text of its licence."
+            "The 3D models in pictures/3d/ are open models of other makers, changed: fewer triangles, other colours and for robots a pose of our own. "
+            "Beside each stands a .txt with the same name, with its maker, its source and the text of its licence."
         )
         lines += [*wrap(text, "", ""), ""]
     terms: dict[str, list[str]] = {}

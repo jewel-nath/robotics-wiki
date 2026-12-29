@@ -94,7 +94,7 @@ files are MIT (Adafruit, M5Stack), Apache-2.0 (Waveshare) and CC BY-SA 4.0 (Espr
 
 | # | Step | What to do | State |
 |---|---|---|---|
-| V1 | **A part that one can turn** | registry entry at one commit; the 3D stage of the robots for components too; about 20 parts whose number is exactly that of a row; under each its credit, a link to the CAD file and "not checked against the real part". The photo stays the picture of the part | open |
+| V1 | **A part that one can turn** | registry entry at one commit; the 3D stage of the robots for components too; about 20 parts whose number is exactly that of a row; under each its credit, a link to the CAD file and "not checked against the real part". The photo stays the picture of the part | done 2026-12-29 |
 | V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | open |
 | V3 | **M5Stack and more boards** | with step H10: 64 products of M5Stack, Arduino, Raspberry Pi | open |
 | V4 | **Parts together** | one trial picture for one guide, such as the parts of a small driving robot laid out and joined; more only if it explains better than words | open |

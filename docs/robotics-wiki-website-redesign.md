@@ -187,7 +187,7 @@ pictures/
 ├─ lab-tools/      the same
 ├─ programs/       <page, or id in the source registry>.webp: 960 × 600, at most 80 KB
 ├─ sections/       the picture of each section, folder and job
-└─ 3d/             <page>.glb and <page>.json, at most 600 KB
+└─ 3d/             <page>.glb and <page>.json of a robot, at most 600 KB, and <id of the row> of a component, at most 250 KB
 ```
 
 ```yaml
@@ -295,6 +295,9 @@ SO-101, with the joints and limits of the maker's model.
 - **Sliders for up to eight joints.** A robot with more can only be turned.
 - **First ten:** SO-101, SO-ARM 102, Koch v1.1, ViperX 300 S, Franka Panda, Unitree Go2, Unitree G1, Crazyflie, LEAP Hand, TidyBot. A model
   is put into the repository only when its licence lets it be passed on; `credits.yaml` holds that licence too.
+- **On the page of a component the photo stays,** because it shows more than the shape. A button beside it changes to 3D, and nothing of the 3D
+  parts loads before that. Where several models have a shape, their names choose one. Under it stand the CAD file, how sure its measures are, and
+  that nobody held it against the real part: [how one is made](../tools/pictures/README.md#a-components-3d-model).
 
 ## 7. How it is built
 

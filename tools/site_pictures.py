@@ -192,6 +192,44 @@ def stage_credit(name: str, root: str, picture_credit: str, maker: str) -> str:
     return f'<span class="how">{how} </span>' + (f"{shows}From {model_link} ({licence})" if same else f"{picture_credit}. In 3D: from {model_link} ({licence})")
 
 
+# ---- the shape of a component, which can be turned beside its photo ----
+
+GRADES = {  # what the library says of a shape's measures, by the letter it gives. Without a letter it is the maker's own file
+    "A": "Its main measures are those of the maker’s drawing. Heights of small parts may be estimated",
+    "B": "Its outer size is the one that the maker gives, but other measures were read off a picture or estimated",
+    "C": "Only for the look: there was no data sheet with measures",
+    "": "Converted from the maker’s own CAD file",
+}
+
+
+def shapes(rows: list[dict], first: dict, root: str, scripts: dict[str, str]) -> tuple[str, str, str]:
+    """For the models of a component's page that have a shape: what the figure says to site.js, the buttons, and the lines under each shape.
+    `first` is the model whose photo stands there."""
+    shown = sorted((row for row in rows if model(row["id"])), key=lambda row: row is not first)
+    if not shown:
+        return "", "", ""
+    ask = "Turn it in 3D" if shown[0] is first else "Turn one in 3D" if len(shown) > 1 else f"Turn the {html.escape(shown[0]['model'])} in 3D"
+    buttons = f'<div class="photo-or-3d" role="group" aria-label="Photo or 3D"><button type="button" aria-pressed="true">Photo</button><button type="button" aria-pressed="false">{ask}</button></div>'
+    if len(shown) > 1:
+        names = "".join(f'<button type="button" aria-pressed="false">{html.escape(row["model"])}</button>' for row in shown)
+        buttons += f'<div class="which" role="group" aria-label="Which one in 3D">{names}</div>'
+    return f' data-scripts="{html.escape(json.dumps(scripts))}"', buttons, '<p role="status"></p>' + "".join(shape_lines(row, root) for row in shown)
+
+
+def shape_lines(row: dict, root: str) -> str:
+    """What stands under a shape: whose it is, the CAD file, how sure its measures are, and that nobody held it against the real part."""
+    key, found, entry = f"pictures/3d/{row['id']}", model(row["id"]), picture_credits()[f"3d/{row['id']}"]
+    part, name = found["part"], html.escape(row["model"])
+    whose = f'<a href="{html.escape(entry["from"])}" rel="noopener">an open model by {html.escape(entry["by"])}</a> (<a href="{root}{key}.txt">{html.escape(entry["licence"])}</a>)'
+    cad = f'<a href="{html.escape(part["cad"])}" rel="noopener">CAD file ({html.escape(part["cad"].rsplit(".", 1)[1].upper())})</a>'
+    note = f" {html.escape(part['note'])}." if part.get("note") else ""
+    return (
+        f'<div data-shape hidden data-name="{name}" data-model="{key}.glb?{found["versions"][".glb"]}" data-about="{key}.json?{found["versions"][".json"]}">'
+        f"<p>Drag to turn it. {name}, from {whose}. {cad}</p>"
+        f"<p>{GRADES[part.get('grade') or '']}.{note} Not checked against the real part: measure yours before you make a case for it.</p></div>"
+    )
+
+
 # ---- files ----
 
 

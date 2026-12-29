@@ -1,12 +1,15 @@
-// The 3D stage: the robot of a page in the place of its picture, to turn and to move. site.js loads this file only on a page with a model, when
-// its picture is in view and the page is idle. The model and its joints are made by tools/pictures/make_3d.py. When something fails, `stage`
-// throws and site.js leaves the picture as it was.
+// The 3D stage: the robot or the component of a page in the place of its picture, to turn and to move. site.js loads this file on the page of a
+// robot when its picture is in view and the page is idle, and on that of a component when somebody asks for it. The models are made by
+// tools/pictures/make_3d.py and make_parts.py. When something fails, `stage` throws and site.js leaves the picture as it was.
 
 const DEGREE = Math.PI / 180;
 // the camera and the light of the pictures: tools/pictures/blender_studio.py
 const VIEW = { right: 50, above: 16, half: Math.atan(18 / 80), air: 1.1 }; // half: an 80 mm lens before a film of 36 mm
 const LOWEST = 2; // degrees above the floor
 const HIGHEST = 62;
+// a component is seen from nearer and from further above, where the lamps are brighter. Not from below: the library draws no undersides
+const PART = { air: 0.88, highest: 86, brightness: 0.75, shadow: 1.15 };
+const ROBOT = { air: VIEW.air, highest: HIGHEST, brightness: 1, shadow: 1.7 };
 const ROOM = [0.86, 0.92, 1].map((part) => part * 0.46);
 const LIGHTS = {
   front: { way: [1.2, 3, 2.6], size: 1.7, power: 165, colour: [1, 0.97, 0.93] },
@@ -14,7 +17,8 @@ const LIGHTS = {
   back: { way: [-2.4, 2.8, -1.4], size: 1.4, power: 150, colour: [1, 1, 1] },
 };
 
-/** `show` is the figure with the picture, `files` the addresses of three.js, of the model and of its joints. */
+/** `show` is the figure with the picture, `files` the addresses of three.js, of the model and of its joints, and the name of the thing when
+ * the picture may show another one. Returns what takes the stage down again. */
 export default async function stage(show, files) {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
@@ -32,14 +36,19 @@ export default async function stage(show, files) {
 
   const shot = show.querySelector(".shot");
   const { radius } = about;
+  const start = { ...VIEW, ...about.view }; // only a component has a view of its own
+  const { air, highest, brightness, shadow } = about.view ? PART : ROBOT;
+  const over = new AbortController(); // for what listens outside the canvas
+  const { signal } = over;
   const middle = new K.Vector3(...about.middle);
   const paint = new K.WebGLRenderer({ canvas, context });
   paint.debug.checkShaderErrors = false; // it would write the notes of the graphics driver to the console
   paint.toneMapping = K.NeutralToneMapping;
+  paint.toneMappingExposure = brightness;
   paint.shadowMap.enabled = true;
   paint.shadowMap.type = K.VSMShadowMap;
   await breath();
-  const scene = studio(K, paint, middle, radius);
+  const scene = studio(K, paint, middle, radius, shadow);
   await breath();
   scene.add(robot);
   robot.traverse((part) => (part.castShadow = part.receiveShadow = Boolean(part.isMesh)));
@@ -90,8 +99,8 @@ export default async function stage(show, files) {
 
   // ---- the camera: it stands where the picture was taken, and steps back when an arm would leave the stage ----
 
-  const view = { right: VIEW.right, above: VIEW.above, back: 0 };
-  const goal = { right: VIEW.right, above: VIEW.above };
+  const view = { right: start.right, above: start.above, back: 0 };
+  const goal = { right: start.right, above: start.above };
   const corners = [];
   robot.traverse((part) => {
     if (!part.isMesh) return;
@@ -99,7 +108,7 @@ export default async function stage(show, files) {
     const { min, max } = part.geometry.boundingBox;
     for (let n = 0; n < 8; n++) corners.push({ part, corner: new K.Vector3(n & 1 ? max.x : min.x, n & 2 ? max.y : min.y, n & 4 ? max.z : min.z) });
   });
-  const near = (radius / Math.sin(VIEW.half)) * VIEW.air;
+  const near = (radius / Math.sin(VIEW.half)) * air;
 
   function look(back) {
     const [right, above] = [view.right * DEGREE, view.above * DEGREE];
@@ -135,7 +144,7 @@ export default async function stage(show, files) {
     played += seconds;
     const swell = Math.min(1, played / 2);
     swaying.forEach((joint, index) => (joint.goal = joint.start + joint.sway * swell * Math.sin(played / (2.3 - (index % 4) * 0.25))));
-    if (!swaying.length) goal.right = VIEW.right + 30 * swell * Math.sin(played / 3.5);
+    if (!swaying.length) goal.right = start.right + 30 * swell * Math.sin(played / 3.5);
   }
 
   function draw(now) {
@@ -223,7 +232,7 @@ export default async function stage(show, files) {
 
   function lookFrom(right, above) {
     goal.right = right;
-    goal.above = Math.min(HIGHEST, Math.max(LOWEST, above));
+    goal.above = Math.min(highest, Math.max(LOWEST, above));
     wake();
   }
 
@@ -242,12 +251,13 @@ export default async function stage(show, files) {
 
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
-  canvas.setAttribute("aria-label", `${shot.querySelector("img").alt} in 3D. The arrow keys turn it.`);
-  canvas.addEventListener("webglcontextlost", () => {
+  canvas.setAttribute("aria-label", `${files.name ?? shot.querySelector("img").alt} in 3D. The arrow keys turn it.`);
+  const lost = () => {
     seen = false;
     cancelAnimationFrame(frame);
     files.failed();
-  });
+  };
+  canvas.addEventListener("webglcontextlost", lost, { signal });
   await paint.compileAsync(scene, eye);
   await breath();
   shot.append(canvas);
@@ -257,18 +267,30 @@ export default async function stage(show, files) {
   }
   before = performance.now();
   fit();
-  new ResizeObserver(fit).observe(canvas);
-  new IntersectionObserver((entries) => {
+  const size = new ResizeObserver(fit);
+  size.observe(canvas);
+  const sight = new IntersectionObserver((entries) => {
     seen = entries.at(-1).isIntersecting;
     wake();
-  }).observe(canvas);
-  document.addEventListener("visibilitychange", wake);
-  still.addEventListener("change", wake);
+  });
+  sight.observe(canvas);
+  document.addEventListener("visibilitychange", wake, { signal });
+  still.addEventListener("change", wake, { signal });
   show.classList.add("live");
+  return () => {
+    over.abort();
+    size.disconnect();
+    sight.disconnect();
+    seen = false;
+    cancelAnimationFrame(frame);
+    paint.dispose();
+    paint.forceContextLoss(); // a browser keeps only a few of them
+    canvas.remove();
+  };
 }
 
 /** The room of the pictures. The lights in front and behind cast the shadows; the rest is a picture of the room, which lights the robot from all sides. */
-function studio(K, paint, middle, radius) {
+function studio(K, paint, middle, radius, shadow) {
   const room = new K.Scene();
   const glow = (colour, strength) => new K.MeshBasicMaterial({ color: new K.Color().setRGB(...colour.map((part) => part * strength)), side: K.DoubleSide });
   room.add(new K.Mesh(new K.SphereGeometry(12, 32, 16), glow(ROOM, 1)));
@@ -306,7 +328,7 @@ function studio(K, paint, middle, radius) {
     shader.vertexShader = shader.vertexShader.replace("void main() {", "varying vec2 vSpot;\nvoid main() {\nvSpot = position.xy;");
     shader.fragmentShader = shader.fragmentShader
       .replace("void main() {", "varying vec2 vSpot;\nvoid main() {")
-      .replace(/}\s*$/, `gl_FragColor.a *= 1.0 - smoothstep(${(0.4 * radius).toFixed(4)}, ${(1.7 * radius).toFixed(4)}, length(vSpot));\n}`);
+      .replace(/}\s*$/, `gl_FragColor.a *= 1.0 - smoothstep(${(0.4 * radius).toFixed(4)}, ${(shadow * radius).toFixed(4)}, length(vSpot));\n}`);
   };
   const ground = new K.Mesh(new K.CircleGeometry(wide, 48), shade);
   ground.rotation.x = -Math.PI / 2;

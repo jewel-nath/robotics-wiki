@@ -1,5 +1,5 @@
 // Every page works without this script. It adds the lists under the bar, the search window, the sources on hover, the mark in the contents, the copy buttons
-// the bars behind prices, the box for feedback and the 3D stage, for which it loads arm.js. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
+// the bars behind prices, the box for feedback and the 3D stages, for which it loads arm.js. The front page has a script of its own, home.js, and so has what the search finds, search.js. The lists with
 // filters have listing.js, with robots.js or components.js, and the lists of text pages names.js. A concept with a calculator has calculator.js.
 const root = document.body.dataset.root;
 
@@ -443,12 +443,14 @@ function travel() {
   });
 }
 
-// ---- the 3D stage: arm.js and what it needs come when the picture is in view and the page has nothing else to do ----
+// ---- the 3D stage of a robot: arm.js and what it needs come when the picture is in view and the page has nothing else to do ----
+
+const addresses = (files) => Object.fromEntries(Object.entries(files).map(([name, file]) => [name, new URL(root + file, location).href]));
 
 function stage() {
   const show = document.querySelector(".show[data-stage]");
   if (!show) return;
-  const files = Object.fromEntries(Object.entries(JSON.parse(show.dataset.stage)).map(([name, file]) => [name, new URL(root + file, location).href]));
+  const files = addresses(JSON.parse(show.dataset.stage));
   const failed = () => {
     show.classList.remove("live"); // the picture is still there
     for (const part of show.querySelectorAll("canvas, .joints, .how")) part.remove();
@@ -463,6 +465,67 @@ function stage() {
   const start = () => watch.observe(show.querySelector(".shot"));
   if (document.readyState === "complete") start();
   else addEventListener("load", start, { once: true });
+}
+
+// ---- the 3D stage of a component: the photo comes first, and the shape when somebody asks for it. Where several models of the page have a shape,
+// their names choose one ----
+
+function shapes() {
+  const show = document.querySelector(".show[data-scripts]");
+  if (!show) return;
+  const scripts = addresses(JSON.parse(show.dataset.scripts));
+  const [toPhoto, toShape] = show.querySelectorAll(".photo-or-3d button");
+  const which = [...show.querySelectorAll(".which button")];
+  const said = [...show.querySelectorAll("[data-shape]")]; // the lines under each shape
+  const status = show.querySelector("figcaption [role=status]");
+  let down; // takes the stage down
+  let asked = 0; // counts the wishes, so that a slow answer to an older one is dropped
+  let at = 0;
+
+  const mark = (in3d) => {
+    toPhoto.setAttribute("aria-pressed", !in3d);
+    toShape.setAttribute("aria-pressed", in3d);
+    show.classList.toggle("in-3d", in3d);
+    which.forEach((button, index) => button.setAttribute("aria-pressed", index === at));
+    said.forEach((line, index) => (line.hidden = !in3d || index !== at));
+  };
+  const photo = () => {
+    asked += 1;
+    down?.();
+    down = undefined;
+    show.classList.remove("live");
+    status.textContent = "";
+    mark(false);
+  };
+  const failed = () => {
+    photo();
+    status.textContent = "3D did not load. Try again, or use another browser.";
+  };
+  const shape = async (index) => {
+    const wish = (asked += 1);
+    at = index;
+    status.textContent = "Loading";
+    mark(true);
+    const { name, model, about } = said[index].dataset;
+    try {
+      const script = await import(scripts.script);
+      const files = { ...addresses({ model, joints: about }), three: scripts.three, name, failed };
+      const mine = await script.default(show, files);
+      if (wish !== asked) {
+        mine();
+        if (!down) show.classList.remove("live");
+        return;
+      }
+      down?.(); // the shape before stood there until now
+      down = mine;
+      status.textContent = "";
+    } catch {
+      if (wish === asked) failed();
+    }
+  };
+  toPhoto.addEventListener("click", photo);
+  toShape.addEventListener("click", () => down || shape(at));
+  which.forEach((button, index) => button.addEventListener("click", () => shape(index)));
 }
 
 // ---- a heading that went to another page: its old address leads there. The list is made from tools/moved.yaml ----
@@ -536,6 +599,7 @@ function tell() {
 movedHeadings();
 groups();
 stage();
+shapes();
 travel();
 search();
 sources();

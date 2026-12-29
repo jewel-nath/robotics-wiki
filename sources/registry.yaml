@@ -2624,3 +2624,28 @@ sources:
       tools/site/three/LICENSE.
     history:
       - {date: 2026-12-24, event: registered, note: "copied for the 3D stage of the website, step W8 of docs/robotics-wiki-website-redesign.md"}
+
+  - id: electronic-parts-3d
+    url: https://github.com/sin1n24/electronic-parts-3d
+    kind: dataset
+    area: cad
+    relation: copied
+    status: in-use
+    license: CC-BY-4.0
+    pinned: {version: 1.15.0, commit: "5f497d0"}
+    baseline: {as_of: 2026-12-29, commit: "cefbb8c", commit_date: 2026-12-29, release: , stars: 156, archived: false}
+    used_in: [pictures/3d, tools/pictures/parts.yaml]
+    benchmark:
+    last_checked: 2026-12-29
+    notes: >
+      435 electronic parts in 3D, two days old when we took it. The licence differs by folder: 239 parts drawn by its author CC BY 4.0, Adafruit and
+      M5Stack MIT, Waveshare Apache-2.0, Espressif CC BY-SA 4.0, which we do not take. Its author asks, without making it a condition, that nobody sells the data as it
+      is. Only the 3MF files that parts.yaml names are fetched, and nothing from the repository is run. Beside each shape in pictures/3d/ a .txt says
+      what was changed, in place of an upstream.md. No part was measured against a real one, the library says, and its shapes were made with the help of AI.
+    notice: >
+      Electronic Parts 3D Library by sin1's studio, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+      The shapes of components in pictures/3d/ are made from it, with fewer triangles and some other colours. Those of
+      Adafruit's products are converted from Adafruit's CAD files, Copyright (c) 2016 Adafruit Industries, MIT.
+      Beside each shape stands a .txt with its source and licence.
+    history:
+      - {date: 2026-12-29, event: registered, note: "shapes of 25 components that can be turned on their page, step V1 of docs/research-list.md"}

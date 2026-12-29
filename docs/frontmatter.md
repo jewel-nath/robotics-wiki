@@ -229,6 +229,10 @@ without a tile, on the front page and on the picture for links, with their measu
   and models that nobody has looked for yet.
 - **A robot's page can show a 3D model** in place of its picture: `3d/<page>.glb`, `.json` and `.txt`, made by
   [make_3d.py](../tools/pictures/README.md#a-robots-3d-model), with the entry `3d/<page>` in `credits.yaml`.
+- **A component can have one too,** which a button beside its photo shows: `3d/<id of the row>` with the same three files and entry, made by
+  [make_parts.py](../tools/pictures/README.md#a-components-3d-model) from the part that [parts.yaml](../tools/pictures/parts.yaml) names. Only when
+  maker, number and version are the same. Its `.json` holds under `part` the address of the CAD file (`cad`), the outer size with all that sticks
+  out (`size_mm`), the library's own `grade` of its measures (A good, B partly estimated, C only for the look; none for a maker's own file), and a `note`.
 - **How a picture is chosen and made** is in the [plan of the website](robotics-wiki-website-redesign.md#5-pictures). Product pictures are made
   alike with [prepare.py](../tools/pictures/prepare.py).
 

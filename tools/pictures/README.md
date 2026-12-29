@@ -6,6 +6,8 @@ Scripts for the pictures in [pictures/](../../pictures/credits.yaml). They run b
 |---|---|
 | [render_robots.py](render_robots.py) | The one command for a robot's pictures: fetch, pose, photograph, and lay all of them on one sheet |
 | [make_3d.py](make_3d.py) | The one command for the 3D model that a robot's page shows |
+| [make_parts.py](make_parts.py) | The one command for the 3D models that a component's page shows beside the photo |
+| [parts.yaml](parts.yaml) | Which components have such a model, and which part of an open library each one is |
 | [models.yaml](models.yaml) | For each robot: the repository and commit, the file, the licence, the pose and the colours. Its top explains the fields |
 | [fetch_model.py](fetch_model.py) | Fetches only the folders needed into `vendor/models/<page>/`, and stops when the licence file does not say the licence |
 | [load_model.py](load_model.py) | Loads MJCF, URDF (its meshes may be DAE), xacro or STEP, poses it, and gives what is seen of it: the triangles by colour, or part by part |
@@ -90,6 +92,32 @@ until no more fit. The last words of the printed line say how far off the worst 
 - **A joint that the model couples to another one** (`equality/joint`), such as the second finger of a gripper, moves with it and gets no slider
   of its own. Name the one that should have the slider in `joints`. A linkage closed by `equality/connect` stands still under the sliders.
 - **A robot of parts from several makers** needs all their licences: `licence: MIT AND BSD-3-Clause`, and a list of files in `licence_file`.
+
+## A component's 3D model
+
+On the page of a component the photo comes first. A button beside it shows the part in 3D, with the CAD file under it. The shapes come from the
+[Electronic Parts 3D Library](https://github.com/sin1n24/electronic-parts-3d) of sin1's studio, 435 parts, at the commit in [parts.yaml](parts.yaml).
+
+1. **Find the part** in the library's [catalogue](https://sin1.studio/electronic-parts-3d/en/). Its name is the end of the address: `sg90`, or
+   `ada_2652` for number 2652 of Adafruit.
+2. **Is it exactly the one in our row?** Same maker, number and version. A chip is not a board with that chip, and an HC-SR04 of one maker is not
+   that of another. Leave out what the catalogue calls "Accuracy C": its measures are guessed.
+3. Add one line to `parts` in `parts.yaml`, and make it. That takes five to twenty seconds and needs no Blender:
+
+   ```bash
+   uv run tools/pictures/make_parts.py adafruit-bme280-2652
+   ```
+
+   It writes `pictures/3d/<row>.glb`, `.json` and `.txt` with the text of the licence, and the entry in `credits.yaml`.
+4. **Compare the two sizes that it prints,** and read on the maker's page what was changed since: Adafruit now solders a terminal block to boards
+   that are drawn without one. Such a thing goes into `note`, which stands under the shape. A part of another size is another version: leave it out.
+5. Run `uv run tools/build_index.py`, which puts the model into `NOTICE`. Build the site with `uv run tools/build_site.py`, look at the page from all
+   sides, and run `uv run tools/lint.py`.
+
+- **Another folder of the library** gets its entry under `folders`, after you have read its licence. M5Stack is MIT and Waveshare Apache-2.0. Espressif's
+  folder is CC BY-SA 4.0, which `models` in [schema.yaml](../schema.yaml) does not allow; the ESP32-WROOM-32E is one the author drew alone, under CC BY.
+- **The weight** stays under 150 KB. Where a point would then lie more than 0.2 mm off, a part may have 250. Too heavy even so is the ESP32 Feather V2.
+- **Newer version of the library?** Change `commit`, run `make_parts.py --all`, and look at every part again.
 
 ## The jobs of Build with AI
 

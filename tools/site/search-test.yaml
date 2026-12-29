@@ -20,6 +20,10 @@
 - {ask: smart camera, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
 - {ask: huskylens, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
 - {ask: camera that recognises objects, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
+- {ask: grove, pages: [wiki/components/communication/sensor-plug.md, "wiki/components/communication/README.md?kind=sensor-plug"]}
+- {ask: qwiic, pages: [wiki/components/communication/sensor-plug.md, "wiki/components/communication/README.md?kind=sensor-plug"]}
+- {ask: sensecap watcher, pages: [wiki/components/microcontrollers/seeed-watcher-reterminal.md]}
+- {ask: presence radar, pages: [wiki/components/sensors/presence-sensor.md, "wiki/components/sensors/README.md?kind=presence-sensor"]}
 - {ask: raspberry pi, pages: [wiki/components/computers/raspberry-pi.md]}
 - {ask: jetson, pages: [wiki/components/computers/nvidia-jetson-orin.md]}
 - {ask: gripper, pages: ["wiki/robots/README.md?type=hand-gripper"]}

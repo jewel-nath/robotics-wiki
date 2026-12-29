@@ -127,7 +127,7 @@ has a script that adds the plugs to Ubuntu [15]. Test CAN and RS485 before you b
 - **reComputer R1000 and R1100:** a Compute Module 4, so the slower processor of the Raspberry Pi 4, USB 2 only and no CAN. The R1126 costs nearly as much as the Industrial RK3576 [21]. Made to read meters in buildings.
 - **reComputer Industrial R20:** the R21 without CAN, but with a third RS485 bus.
 - **AI Industrial R2135-12:** discontinued; the R2136-12 with more storage follows it. Do not mix it up with the *Industrial* R2135-12 above, a larger box with CAN.
-- **reTerminal DM,** a panel with a 10-inch screen and a CM4: discontinued.
+- **reTerminal DM,** a panel with a 10-inch screen and a CM4: the version with 8 GB is discontinued, the one with 4 GB was still sold on 2026-12-29. [When it makes sense](../microcontrollers/seeed-watcher-reterminal.md#reterminal-with-a-raspberry-pi-inside).
 - **reComputer RK3576 Module:** the chip on a small board, for a circuit board of your own.
 
 ## Alternatives

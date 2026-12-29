@@ -427,6 +427,18 @@
     - {cause: "The driver from apt is too old for an RPLIDAR C1, S2, S3 or T1", check: "Does the driver stop at its start?", fix: "Build Slamtec's branch ros2"}
   pages: [skills/perception-lidar, skills/ros2-core]
 
+- id: i2c-sensor-vanishes
+  group: sensors
+  symptom: My I2C sensor is not found, or vanishes while the robot drives
+  also: [i2c, qwiic, grove, stemma, gravity, i2cdetect, no device, "0x29", "0x68", bus hangs, sensor freezes, imu not found, remote i/o error, nack, address]
+  danger: Is the sensor hot? Pull the power at once. Plus and ground are probably swapped, or it gets 5 V and is made for 3.3 V
+  causes:
+    - {cause: "The plug is loose, or its wires lie in another order than on the board", check: "Power off. Compare the letters beside both plugs: ground, plus, SDA, SCL. Then run an I2C scanner and move the cable a little", fix: "The right cable for this pair of plugs. Tie it down beside the plug, or take one with a lock"}
+    - {cause: "Two sensors have the same address", check: "Plug in one at a time, power off between. Does the scanner show the same address for each, and only one address for both together?", fix: "Change the address on one, or put a multiplexer between"}
+    - {cause: "The cable is long, or lies beside motor cables", check: "Set the bus to 100 kHz. Does it work now, or only while the motors stand?", fix: "Stay at 100 kHz, shorten the cable and lay it away from the motors. For more than a metre take CAN or RS485"}
+    - {cause: "One sensor holds the whole bus down after a disturbance", check: "All sensors are silent at once, and a power cycle brings them back", fix: "Let the program notice it and stop the motors. Put a hot-swap buffer such as the TCA4307 before the far sensor"}
+  pages: [wiki/components/communication/sensor-plug, wiki/components/sensors/distance-sensor]
+
 - id: heading-drifts
   group: sensors
   symptom: The robot thinks that it turns while it stands still

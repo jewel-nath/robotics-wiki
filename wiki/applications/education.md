@@ -132,7 +132,8 @@ are linked; the others link to their maker.
 2. **One simple board, kept for ten years.** 10 million micro:bits [9] mean that every fault has an answer online. Its
    design is published.
 3. **Plugs that fit only one way.** No soldering, no loose wires, no burnt boards in the first hour: Grove, Qwiic,
-   STEMMA and Gravity all do this.
+   STEMMA and Gravity all do this. Buy one of them for the whole class: [mixed, two of them can burn a
+   board](../components/communication/sensor-plug.md#what-fits-what).
 4. **The computer does the heavy work.** In mBlock's "Live" mode the program runs on the computer and the board is its
    hands ([Makeblock](https://support.makeblock.com/hc/en-us/articles/13069286304023)).
    [Firmata](https://github.com/firmata/protocol) does the same for grown-ups. So a cheap board is enough for AI.

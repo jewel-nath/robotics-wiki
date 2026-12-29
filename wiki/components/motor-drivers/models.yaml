@@ -499,3 +499,16 @@
   checked: 2026-12-24
   page: pwm-servo
   note: "The supply is that of the board: the servos need their own"
+
+- id: seeed-studio-grove-tb6612fng
+  maker: seeed-studio
+  model: "Grove I2C Motor Driver, TB6612FNG (108020103)"
+  kind: dc-driver
+  does: "Drives two small motors, or one stepper, over the two wires of I2C"
+  specs: {voltage_v: "2.5-13.5", logic_v: "3.3-5", channels: 2, rated_current_a: 1.2, peak_current_a: 3.2, mass_g: 13, size_mm: "60 x 40 x 12"}
+  interfaces: [grove, i2c, screw-terminal]
+  price: {usd: 10.98, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-I2C-Motor-Driver-TB6612FNG-p-3220.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/Grove-I2C_Motor_Driver-TB6612FNG/"
+  checked: 2026-12-29
+  page: dc-motor-driver
+  note: "Address 0x14, can be changed. No plugs for encoders. We found no time limit in its library: if I2C falls silent, a motor may keep its last order"

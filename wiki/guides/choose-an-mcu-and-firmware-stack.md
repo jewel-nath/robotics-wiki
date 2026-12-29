@@ -32,6 +32,7 @@ With an AI agent: [write firmware with AI](../build-with-ai/firmware/README.md).
   Teensy 4.1 or an STM32 Nucleo, with a framed serial or CAN link into ros2_control.
 - **No room for a normal board:** a [XIAO](../components/microcontrollers/seeed-xiao.md), 21 x 17.8 mm, with one of fourteen chips: the ESP32-S3 for micro-ROS over Wi-Fi, the STM32C5 with a transceiver on the board for CAN FD joints.
   Two motors with encoders are the most that its 11 pins drive.
+- **Sensors without solder:** take a board with a Qwiic plug, or with Grove on 3.3 V, and see [what fits what](../components/communication/sensor-plug.md) before you mix makers.
 - **A drone under 100 g:** its ESP32-S3 is the flight controller: [which firmware](choose-a-flight-firmware-for-an-esp32.md), [which parts](choose-parts-for-a-small-indoor-drone.md).
 - **Larger drones, outdoor GNSS rovers and boats:** [PX4](../software/firmware/px4.md) or
   [ArduPilot](../software/firmware/ardupilot.md) on a flight controller, joined to ROS 2 through their DDS

@@ -1952,3 +1952,94 @@
   checked: 2026-12-28
   page: esp32-camera
   note: "Two heat sinks are in the pack: the sensor gets hot"
+
+- id: seeed-studio-grove-ultrasonic
+  maker: seeed-studio
+  model: "Grove Ultrasonic Distance Sensor V2.0 (101020010)"
+  kind: distance-sensor
+  does: "Measures by sound with one signal pin in place of two, on 3.3 V too"
+  specs: {range_m: 3.5, min_range_m: 0.03, voltage_v: "3.2-5.2", mass_g: 13, size_mm: "50 x 25 x 16"}
+  interfaces: [grove, pulse]
+  price: {usd: 4.5, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-Ultrasonic-Distance-Sensor.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/Grove-Ultrasonic_Ranger/"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "15° wide. Never plug it in while the power is on: that can destroy it, says the maker. Wants a flat thing of half a square metre. The shop says from 3 cm, the maker's wiki from 2 cm. Older ones, V1.0, are not for 3.3 V"
+
+- id: seeed-studio-grove-vl53l0x
+  maker: seeed-studio
+  model: "Grove Time of Flight Sensor VL53L0X (101020532)"
+  kind: distance-sensor
+  does: "The cheapest exact short distance here, on a Grove plug"
+  specs: {range_m: 1, min_range_m: 0.03, voltage_v: "3.3-5"}
+  interfaces: [grove, i2c]
+  price: {usd: 7.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "The maker recommends 3 cm to 1 m; 2 m is the most that the chip can do. Address 0x29, like all of its family. The Grove plug has no wire for XSHUT, so two of them need a multiplexer"
+
+- id: seeed-studio-grove-color-v3
+  maker: seeed-studio
+  model: "Grove Color Sensor V3.0, VEML6040 (101021133)"
+  kind: color-sensor
+  does: "Reads red, green, blue and white from close by, to tell blocks, cards or marks on the floor apart"
+  specs: {voltage_v: "3.3-5"}
+  interfaces: [grove, i2c]
+  price: {usd: 3.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-Color-Sensor-V3-0-p-5993.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/grove_color_sensor_v3_0_iic/"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "Address 0x10. 16 bits a colour, 0.2 mA. The maker does not say whether the board lights the thing by itself"
+
+- id: adafruit-apds9960-3595
+  maker: adafruit
+  model: "APDS9960 board (3595)"
+  kind: color-sensor
+  does: "Colour, brightness, nearness and a wave of the hand from one small board"
+  specs: {voltage_v: "3-5"}
+  interfaces: [qwiic, i2c]
+  price: {usd: 7.5, as_of: 2026-12-29, url: "https://www.adafruit.com/product/3595", at: maker}
+  docs: "https://www.adafruit.com/product/3595"
+  checked: 2026-12-29
+  page: distance-sensor
+  note: "Tells left, right, up and down. Sees a thing up to a few centimetres away. Its own light is infrared, so for colours add a white LED. Replaces the TCS34725 board, which is no longer made. Broadcom has stopped making this chip too: last orders June 2024, last delivery December 2024. The board was in stock on 2026-12-29"
+
+- id: seeed-studio-xiao-24ghz-mmwave
+  maker: seeed-studio
+  model: "24 GHz mmWave Human Static Presence for XIAO (101010001)"
+  kind: presence-sensor
+  does: "Radar that notices a person, also one who sits still, through a plastic case and in the dark"
+  specs: {range_m: 6, min_range_m: 0.75, fov_deg: 120, logic_v: 3.3, voltage_v: 3.3, size_mm: "22 x 18"}
+  interfaces: [uart, digital, bluetooth]
+  price: {usd: 4.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Seeed-Studio-XIAO-24Ghz-mmwave-Human-Static-Presence-Module-p-6266.html", at: maker}
+  docs: "https://files.seeedstudio.com/wiki/mmwave-for-xiao/24GHz_mmWave_for_XIAO-Datasheet-V1.00.pdf"
+  checked: 2026-12-29
+  page: presence-sensor
+  note: "Somebody who sits still is seen to 4 m. Steps of 0.75 m, no direction. 79 mA, from a supply that can give 200 mA. The data sheet and the shop say 3.3 V, the maker's wiki 5 V. Sits on a XIAO, pins D2 and D3; not on the nRF54L15, says the shop"
+
+- id: seeed-studio-grove-paj7660
+  maker: seeed-studio
+  model: "Grove Smart IR Gesture Sensor, PAJ7660 (101991067)"
+  kind: presence-sensor
+  does: "Reads fingers, a thumb up, a fist or a wave in the dark, without a neural network of your own"
+  specs: {range_m: 0.3, min_range_m: 0.15, fov_deg: "78.3 x 62.9", voltage_v: "3.3-5", size_mm: "43 x 21"}
+  interfaces: [grove, i2c, spi, usb-c]
+  price: {usd: 17.99, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-Smart-IR-Gesture-Sensor-p-5721.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/grove_gesture_paj7660/"
+  checked: 2026-12-29
+  page: presence-sensor
+  note: "The maker’s wiki says 15 to 30 cm, and never more than 35; the shop says 5 to 40 cm. More than 15 gestures. Keep 35 cm free behind the hand. An infrared camera is in it. Address 0x68, the same as many motion sensors; 0x60 is the second one in Seeed's library"
+
+- id: seeed-studio-grove-paj7620u2
+  maker: seeed-studio
+  model: "Grove Gesture, PAJ7620U2 (101020083)"
+  kind: presence-sensor
+  does: "Nine movements of a hand close by: left, right, up, down, near, far, both circles and a wave"
+  specs: {range_m: 0.1, min_range_m: 0.05, voltage_v: 5, size_mm: "20 x 20"}
+  interfaces: [grove, i2c]
+  price: {usd: 11.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-Gesture-PAJ7620U2.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/Grove-Gesture_v1.0/"
+  checked: 2026-12-29
+  page: presence-sensor
+  note: "Movements only, no fingers. The maker names 5 V as its supply. Address 0x73"

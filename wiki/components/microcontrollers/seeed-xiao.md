@@ -183,7 +183,7 @@ A motor with an encoder takes four pins: two for the driver and two for the enco
 | two CAN FD buses with a screen | [XIAO Console for CAN](../communication/can.md) | a finished tool, not a part of the robot |
 | RS485 | [RS485 Breakout Board](../communication/rs485.md) | 250 kbit/s. It sits on D4 and D5, the pins of I2C |
 | a face or a remote control | [Round Display](../displays-audio/screen.md) | screen, touch, clock and card slot sit on the pins of SPI and I2C and on some more: look up which ones stay free |
-| first trials without solder | Expansion Base, with a small OLED, a card slot, a buzzer and Grove plugs; or the Grove Shield, with eight Grove plugs and a charger | buy the XIAO with its pins soldered on. The Expansion Base is not for the nRF54 and MG24, says the shop, and a cell on its plug does not feed a C5 [6] |
+| first trials without solder | Expansion Base, with a small OLED, a card slot, a buzzer and Grove plugs; or the Grove Shield, with eight Grove plugs and a charger | [which sensors fit its plugs](../communication/sensor-plug.md). Buy the XIAO with its pins soldered on. The Expansion Base is not for the nRF54 and MG24, says the shop, and a cell on its plug does not feed a C5 [6] |
 
 Seeed sells no motor or stepper driver in this shape, apart from the Robot Board. Take [any small driver](../motor-drivers/dc-motor-driver.md) and wire it. The board with 16 more pins, the IO Expander, is no longer sold.
 

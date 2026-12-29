@@ -63,6 +63,8 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   3d-lidar: {folder: sensors, name: 3D lidar, about: "measures distances in many directions"}
   imu: {folder: sensors, name: IMU, about: "measures turning, acceleration and tilt"}
   distance-sensor: {folder: sensors, name: Distance sensor, about: "one distance, by light or sound"}
+  color-sensor: {folder: sensors, name: Colour sensor, about: "tells the colour of a thing or a light close by"}
+  presence-sensor: {folder: sensors, name: Presence and gesture sensor, about: "notices a person or the sign of a hand, without a picture for you to keep"}
   optical-flow: {folder: sensors, name: Optical flow sensor, about: "sees how fast the floor moves past below it"}
   encoder: {folder: sensors, name: Encoder, about: "measures the angle or the turns of a shaft"}
   force-sensor: {folder: sensors, name: Force sensor, about: "measures weight, force or torque"}
@@ -81,6 +83,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   # communication
   can: {folder: communication, name: CAN, about: "adapters and transceivers for the CAN bus"}
   rs485: {folder: communication, name: RS485, about: "adapters and transceivers for the RS485 bus"}
+  sensor-plug: {folder: communication, name: Sensor plugs, about: "cables, hubs and shields for sensors that plug in: Grove, Qwiic, STEMMA, Gravity"}
   wifi-bluetooth: {folder: communication, name: Wi-Fi and Bluetooth, about: "short-range radio modules and adapters"}
   lora: {folder: communication, name: LoRa, about: "little data over a long distance"}
   rc-receiver: {folder: communication, name: RC receiver, about: "takes the signals of a hand-held remote control"}
@@ -220,7 +223,7 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   sleep_ua: {name: Asleep, unit: µA, about: "what a whole board draws from its cell in its deepest sleep from which it can wake by itself or by a pin"}
   output_v: {name: Output, unit: V, about: "what a converter gives"}
   max_voltage_v: {name: Voltage limit, unit: V, about: "the highest direct voltage that a fuse, contact or connector is made for, or that a current sensor or a measuring tool may touch"}
-  channels: {name: Channels, unit: "", about: "how many motors or servos it drives; for a bus adapter its buses, for a remote control or a power supply its outputs, for a measuring tool its inputs, for an array its microphones"}
+  channels: {name: Channels, unit: "", about: "how many motors or servos it drives; for a bus adapter its buses, for a hub or shield of sensor plugs its plugs, for a remote control or a power supply its outputs, for a measuring tool its inputs, for an array its microphones"}
   rated_current_a: {name: Rated current, unit: A, about: "all day: what a motor takes, what a driver gives on each channel, or what a battery, charger, converter, fuse or contact can give or carry; for a current sensor or a meter the most it measures, for a battery tester the most it draws"}
   peak_current_a: {name: Peak current, unit: A, about: "for a moment"}
   stall_current_a: {name: Stall current, unit: A, about: "what a motor takes with the shaft blocked"}

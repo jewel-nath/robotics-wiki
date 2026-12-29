@@ -1,16 +1,16 @@
 ---
 type: part
-name: Distance, line and cliff sensors
-summary: "Small sensors that measure one distance by sound or light, for the places a lidar and a camera do not see: close to the bumper, under the edge of a table, at the top of the stairs. Which one stands sun, glass and rain, and which one must not touch a 3.3 V board."
+name: Distance, line, cliff and colour sensors
+summary: "Small sensors that measure one distance by sound or light, for the places a lidar and a camera do not see: close to the bumper, under the edge of a table, at the top of the stairs. Which one stands sun, glass and rain, and which one must not touch a 3.3 V board. Two for colours too."
 tags: [safety, low-cost, beginner-friendly, arduino]
-keywords: [distance-sensor, ultrasonic, sonar, time-of-flight, tof, infrared, hc-sr04, rcwl-1601, a02yyuw, mb7060, vl53l1x, vl53l4cd, vl53l3cx, vl53l4cx, vl53l7cx, vl53l8cx, drone, altitude, vl53l5cx, tf-luna, tfmini, gp2y0a21yk0f, gp2y0d810, qtr, line-follower, cliff-sensor, stairs, obstacle-avoidance]
-kind: distance-sensor
+keywords: [distance-sensor, ultrasonic, sonar, time-of-flight, tof, infrared, hc-sr04, rcwl-1601, a02yyuw, mb7060, vl53l1x, vl53l4cd, vl53l3cx, vl53l4cx, vl53l7cx, vl53l8cx, drone, altitude, vl53l5cx, tf-luna, tfmini, gp2y0a21yk0f, gp2y0d810, qtr, line-follower, cliff-sensor, stairs, obstacle-avoidance, vl53l0x, grove, qwiic, color-sensor, colour, rgb, veml6040, tcs34725, apds9960]
+kind: [distance-sensor, color-sensor]
 alternatives: [touch-sensor, slamtec-rplidar, realsense-d400]
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
-# Distance, line and cliff sensors
+# Distance, line, cliff and colour sensors
 
 One sensor, one distance. They fill the blind places of the big sensors, and on a small robot they are often the only eyes. For a map take a
 [lidar](../../guides/choose-a-lidar-and-a-depth-camera.md).
@@ -20,6 +20,8 @@ mechanical stop and a certified sensor.
 
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
+
+**Distance sensor**
 
 | Model | Maker | Range (m) | Range on dark (m) | Nearest (m) | View (°) | Pixels | Rate (Hz) | Logic (V) | Error (mm) | Sunlight (lux) | Power (W) | Supply (V) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -37,6 +39,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | GP2Y0A51SK0F, sold by Pololu (2450) | Sharp | 0.15 | — | 0.02 | — | — | 60 | — | — | — | — | — | 2.7 | 27 × 13.2 × 14.2 | analog | [$11.95](https://www.pololu.com/product/2450), 2026-12-28 | [2026-12-28](https://www.pololu.com/product/2450) | 60 Hz is computed from 16.5 ms. Hello Robot's Stretch 2 and 3 carry four of them |
 | GP2Y0D810Z0F carrier (1134) | Pololu | 0.1 | — | 0.02 | — | — | 390 | — | — | — | — | 2.7-6.2 | 1.5 | 21.6 × 8.9 × 10.4 | digital | [$13.95](https://www.pololu.com/product/1134), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/1134) | Low means that something is there. 390 Hz is computed from 2.56 ms. Pololu rations it at the end of its life (2026-12-28) |
 | QTR-MD-06A (4246) | Pololu | 0.04 | — | — | — | — | — | — | — | — | — | 2.9-5.5 | 2.3 | 45 × 20 × 2.5 | analog | [$8.01](https://www.pololu.com/product/4246), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4246) | Best 5 mm above the floor. The signals go up to the supply voltage, so feed it with 3.3 V on a 3.3 V board |
+| Grove Ultrasonic Distance Sensor V2.0 (101020010) | Seeed Studio | 3.5 | — | 0.03 | — | — | — | — | — | — | — | 3.2-5.2 | 13 | 50 × 25 × 16 | Grove, pulse | [$4.50](https://www.seeedstudio.com/Grove-Ultrasonic-Distance-Sensor.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-Ultrasonic_Ranger/) | 15° wide. Never plug it in while the power is on: that can destroy it, says the maker. Wants a flat thing of half a square metre. The shop says from 3 cm, the maker's wiki from 2 cm. Older ones, V1.0, are not for 3.3 V |
+| Grove Time of Flight Sensor VL53L0X (101020532) | Seeed Studio | 1 | — | 0.03 | — | — | — | — | — | — | — | 3.3-5 | — | — | Grove, I2C | [$7.90](https://www.seeedstudio.com/Grove-Time-of-Flight-Distance-Sensor-VL53L0X.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-Time_of_Flight_Distance_Sensor-VL53L0X/) | The maker recommends 3 cm to 1 m; 2 m is the most that the chip can do. Address 0x29, like all of its family. The Grove plug has no wire for XSHUT, so two of them need a multiplexer |
+
+**Colour sensor**
+
+| Model | Maker | Supply (V) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|
+| Grove Color Sensor V3.0, VEML6040 (101021133) | Seeed Studio | 3.3-5 | Grove, I2C | [$3.90](https://www.seeedstudio.com/Grove-Color-Sensor-V3-0-p-5993.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/grove_color_sensor_v3_0_iic/) | Address 0x10. 16 bits a colour, 0.2 mA. The maker does not say whether the board lights the thing by itself |
+| APDS9960 board (3595) | Adafruit | 3-5 | Qwiic, I2C | [$7.50](https://www.adafruit.com/product/3595), 2026-12-29 | [2026-12-29](https://www.adafruit.com/product/3595) | Tells left, right, up and down. Sees a thing up to a few centimetres away. Its own light is infrared, so for colours add a white LED. Replaces the TCS34725 board, which is no longer made. Broadcom has stopped making this chip too: last orders June 2024, last delivery December 2024. The board was in stock on 2026-12-29 |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.
@@ -47,14 +58,17 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 |---|---|---|
 | A school robot on 5 V | HC-SR04 | cheapest, and every tutorial has it. [InMoov](../../robots/inmoov.md) has two |
 | The same on an ESP32, Pico or Raspberry Pi | RCWL-1601 | the same program, and signals of 3.3 V |
+| The same with one signal pin, or on a Grove plug | Grove Ultrasonic | sends and listens on one wire, and runs on 3.3 V |
 | Glass doors, dark furniture | one that works with sound | light goes through glass or gets lost on black |
 | Rain, dust, a wet floor | A02YYUW; MB7060 for more range | both IP67. [OpenAMRobot](../../robots/openamrobot.md) has four MB7060 |
 | Beside the wheels, in a gripper | VL53L4CD | exact from the first millimetre |
+| The same for half the price, up to 1 m | Grove VL53L0X | the older chip. On dark grey, 17 %, it sees 0.8 m indoors and 0.5 m outdoors at 33 ms a reading [16] |
 | Straight ahead, up to 4 m | VL53L1X | tiny, and colour changes only its range |
 | A coarse picture of what is in front | VL53L5CX | 64 distances from one chip |
 | Far and in the sun | TF-Luna, 8 m; TFmini Plus, 12 m | made for 70,000 lux |
 | **Stairs and table edges** | GP2Y0D810Z0F or VL53L4CD, looking down | an answer every 3 to 10 ms |
 | **A line on the floor** | QTR-MD-06A | six points tell how far off the line you are |
+| The colour of a block or a mark | [one of two](#colours) | a few centimetres away |
 
 ## Stairs and edges
 
@@ -93,7 +107,22 @@ Lines without a source number are the wiki's own advice, or follow from the figu
   at every start.
 - **The TF-Luna speaks I2C or serial.** Pin 5 decides at power-on: to ground for I2C, open or 3.3 V for serial [3].
 - **Sharp's sensors draw current in bursts.** Put a capacitor of 10 µF or more beside them [4].
+- **Never plug in the Grove Ultrasonic with the power on.** That can destroy it, says its maker [12].
+- **Which plug fits which board,** and at what voltage: [plugs for sensors](../communication/sensor-plug.md).
 - **Fire ultrasonic sensors one after the other,** or one hears the echo of the next.
+
+## Colours
+
+A colour sensor gives how much red, green and blue comes back from one spot. It sorts blocks, or finds a coloured mark on the floor.
+
+| Take | When |
+|---|---|
+| Grove Color Sensor V3.0 | for the least money; four values of 16 bits [13] |
+| APDS9960 | when the same sensor should also notice a hand, or tell which way it waved [14]. For one robot, not for a series: Broadcom no longer makes the chip [15] |
+
+- **Bring your own light.** A white LED beside the sensor and a dark tube round both. The APDS9960 has only infrared light of its own [14]. Without that the lamp in the room changes every value.
+- **Teach it on the spot:** hold each colour in front of it, note the values, and compare the shares of red, green and blue, not the raw numbers.
+- **Farther than a few centimetres,** or more than one thing at a time, is a job for a [smart camera](smart-camera.md).
 
 ## Traps
 
@@ -124,3 +153,8 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 9. [ST: data sheets VL53L4CD DS13812 r5](https://www.st.com/resource/en/datasheet/vl53l4cd.pdf), [VL53L1X DS12385 r8](https://www.st.com/resource/en/datasheet/vl53l1x.pdf), [VL53L3CX DS13204 r3](https://www.st.com/resource/en/datasheet/vl53l3cx.pdf), [VL53L4CX DS13805 r3](https://www.st.com/resource/en/datasheet/vl53l4cx.pdf), [VL53L7CX DS13865 r6](https://www.st.com/resource/en/datasheet/vl53l7cx.pdf), [VL53L8CX DS14161 r7](https://www.st.com/resource/en/datasheet/vl53l8cx.pdf), accessed 2026-12-28
 10. [StampFly Ecosystem: the VL53L3CX measured in 196 flight logs](https://github.com/M5Fly-kanazawa/stampfly_ecosystem/blob/527d736ca04ba65fb7afea937fea37074400c05b/docs/hardware/tof-vl53l3cx.md), accessed 2026-12-28
 11. [ETH Zurich: obstacle avoidance with a VL53L5CX on a nano-drone](https://arxiv.org/abs/2208.12624), accessed 2026-12-28
+12. [Seeed Studio wiki: Grove Ultrasonic Ranger](https://wiki.seeedstudio.com/Grove-Ultrasonic_Ranger/), accessed 2026-12-29
+13. [Seeed Studio wiki: Grove Color Sensor V3.0](https://wiki.seeedstudio.com/grove_color_sensor_v3_0_iic/), accessed 2026-12-29
+14. [Adafruit: APDS9960 board](https://www.adafruit.com/product/3595), accessed 2026-12-29
+15. [DigiKey forum: the APDS9960 is at its end of life](https://forum.digikey.com/t/apds9960-eol-looking-for-alternative/37856), accessed 2026-12-29
+16. [ST: data sheet VL53L0X, DocID029104 r2, table 11, a copy at Pololu](https://www.pololu.com/file/0J1187/VL53L0X.pdf), accessed 2026-12-29

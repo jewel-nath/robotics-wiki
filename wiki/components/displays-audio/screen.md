@@ -58,6 +58,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | A panel on a Raspberry Pi | Touch Display 2 | one ribbon and one power cable [3] |
 | A panel on a Jetson or a mini PC | 7inch HDMI LCD (H) | HDMI and USB |
 | A name or a QR code that stays | 2.13inch e-Paper HAT | keeps its picture without power [4] |
+| A finished panel with touch and its own processor, joined by Wi-Fi | [Seeed's Indicator or reTerminal D1001](../microcontrollers/seeed-watcher-reterminal.md) | nothing to wire, but you write its program |
 | Show the state from afar | a NeoPixel ring or strip | one signal wire |
 | Lights straight from a Raspberry Pi | a DotStar strip | it has a clock wire, so the timing is free [5] |
 

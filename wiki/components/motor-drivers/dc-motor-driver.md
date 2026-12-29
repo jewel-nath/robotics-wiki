@@ -3,11 +3,11 @@ type: part
 name: DC motor drivers
 summary: The H-bridge boards between a microcontroller and brushed motors, from 1 A for small wheels to 21 A for one strong motor, and boards that count the encoders and hold the speed by themselves; leave the old L298N, which burns about 2 V, on the shelf.
 tags: []
-keywords: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, drv8874, tb9051ftg, g2, at8236, dfr0601, motor-driver-hat, ros-expansion-board, rrc-lite, yahboom, hiwonder, dfrobot, pololu, pwm, gear-motor]
+keywords: [h-bridge, dc-motor-driver, drv8833, tb6612fng, l298n, bts7960, mdd10a, cytron, drv8874, tb9051ftg, g2, at8236, dfr0601, motor-driver-hat, ros-expansion-board, rrc-lite, yahboom, hiwonder, dfrobot, pololu, pwm, gear-motor, grove, i2c]
 kind: dc-driver
 alternatives: [odrive]
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-29
 ---
 
 # DC motor drivers
@@ -20,20 +20,21 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 **DC motor driver**
 
-| Model | Maker | Supply (V) | Channels | Rated current (A) | Peak current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| DRV8833 dual carrier (2130) | Pololu | 2.7-10.8 | 2 | 1.2 | 2 | — | — | PWM | [$10.95](https://www.pololu.com/product/2130), 2026-12-23 | [2026-12-23](https://www.pololu.com/product/2130) | — |
-| TB6612FNG dual carrier (713) | Pololu | 4.5-13.5 | 2 | 1 | 3 | — | — | PWM | [$4.95](https://www.pololu.com/product/713), 2026-12-23 | [2026-12-23](https://www.pololu.com/product/713) | — |
-| L298N | STMicroelectronics | up to 46 | 2 | 2 | 3 | — | — | PWM | [$15.19](https://www.digikey.com/en/products/detail/stmicroelectronics/L298N/585918), 2026-12-25 | [2026-12-23](https://www.st.com/resource/en/datasheet/l298.pdf) | The bare chip costs more than a whole board with a newer one. Loses 1.8 to 3.2 V at 1 A |
-| DRV8874 single carrier (4035) | Pololu | 4.5-37 | 1 | 2.1 | 4.4 | 0.9 | 18 × 15 | PWM | [$11.94](https://www.pololu.com/product/4035), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4035/specs) | Gives the motor current as a voltage. Out of stock on 2026-12-24 |
-| TB9051FTG single carrier (2997) | Pololu | 4.5-28 | 1 | 2.6 | 5 | 3.1 | 25 × 25 | PWM | [$12.95](https://www.pololu.com/product/2997), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2997/specs) | Less current below 8 V |
-| G2 high-power driver 18v17 (2991) | Pololu | 6.5-24 | 1 | 17 | — | 3.3 | 33 × 20 | PWM | [$44.95](https://www.pololu.com/product/2991), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2991/specs) | Supply 30 V at the very most, so not for a 24 V battery |
-| G2 high-power driver 24v21 (2995) | Pololu | 6.5-34 | 1 | 21 | — | 5 | 33 × 20 | PWM | [$56.95](https://www.pololu.com/product/2995), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2995/specs) | Supply 40 V at the very most. The shop sells few to each buyer |
-| Dual DC motor driver, 12 A (DFR0601) | DFRobot | 6.5-37 | 2 | 12 | 70 | — | 50 × 50 × 12.5 | PWM | [$29](https://www.dfrobot.com/product-1861.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-1861.html) | The peak is for 0.1 s. It switches off above 37.5 V, below 6.3 V and when too hot |
-| Motor Driver HAT | Waveshare | 6-12 | 2 | — | — | — | 65 × 30 | I2C | [$13.99](https://www.waveshare.com/motor-driver-hat.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/motor-driver-hat.htm) | With a TB6612FNG and a PCA9685. It feeds the Raspberry Pi too, and has no plugs for encoders |
-| 2-channel driver module, AT8236 | Yahboom | 5-17 | 2 | 3 | 6 | 22 | 65 × 56 | PWM | [$11.90](https://www.yahboom.store/products/dual-md-module), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/dual-md-module) | One drawing on its page says 5 to 12 V |
-| 4-channel encoder motor driver module | Yahboom | 5-12.6 | 4 | — | — | — | — | I2C, UART, USB, quadrature encoder | [$15](https://www.yahboom.store/products/quad-md-module), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/quad-md-module) | Its page gives no current. Four AT8236 |
-| 4-channel encoder motor driver | Hiwonder | 5-15 | 4 | 2 | 2.5 | — | — | quadrature encoder | [$9.99](https://www.hiwonder.com/products/4-channel-encoder-motor-driver), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/4-channel-encoder-motor-driver) | Four SA8870C. It passes the encoder signals on |
+| Model | Maker | Logic (V) | Supply (V) | Channels | Rated current (A) | Peak current (A) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DRV8833 dual carrier (2130) | Pololu | — | 2.7-10.8 | 2 | 1.2 | 2 | — | — | PWM | [$10.95](https://www.pololu.com/product/2130), 2026-12-23 | [2026-12-23](https://www.pololu.com/product/2130) | — |
+| TB6612FNG dual carrier (713) | Pololu | — | 4.5-13.5 | 2 | 1 | 3 | — | — | PWM | [$4.95](https://www.pololu.com/product/713), 2026-12-23 | [2026-12-23](https://www.pololu.com/product/713) | — |
+| L298N | STMicroelectronics | — | up to 46 | 2 | 2 | 3 | — | — | PWM | [$15.19](https://www.digikey.com/en/products/detail/stmicroelectronics/L298N/585918), 2026-12-25 | [2026-12-23](https://www.st.com/resource/en/datasheet/l298.pdf) | The bare chip costs more than a whole board with a newer one. Loses 1.8 to 3.2 V at 1 A |
+| DRV8874 single carrier (4035) | Pololu | — | 4.5-37 | 1 | 2.1 | 4.4 | 0.9 | 18 × 15 | PWM | [$11.94](https://www.pololu.com/product/4035), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/4035/specs) | Gives the motor current as a voltage. Out of stock on 2026-12-24 |
+| TB9051FTG single carrier (2997) | Pololu | — | 4.5-28 | 1 | 2.6 | 5 | 3.1 | 25 × 25 | PWM | [$12.95](https://www.pololu.com/product/2997), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2997/specs) | Less current below 8 V |
+| G2 high-power driver 18v17 (2991) | Pololu | — | 6.5-24 | 1 | 17 | — | 3.3 | 33 × 20 | PWM | [$44.95](https://www.pololu.com/product/2991), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2991/specs) | Supply 30 V at the very most, so not for a 24 V battery |
+| G2 high-power driver 24v21 (2995) | Pololu | — | 6.5-34 | 1 | 21 | — | 5 | 33 × 20 | PWM | [$56.95](https://www.pololu.com/product/2995), 2026-12-24 | [2026-12-24](https://www.pololu.com/product/2995/specs) | Supply 40 V at the very most. The shop sells few to each buyer |
+| Dual DC motor driver, 12 A (DFR0601) | DFRobot | — | 6.5-37 | 2 | 12 | 70 | — | 50 × 50 × 12.5 | PWM | [$29](https://www.dfrobot.com/product-1861.html), 2026-12-24 | [2026-12-24](https://www.dfrobot.com/product-1861.html) | The peak is for 0.1 s. It switches off above 37.5 V, below 6.3 V and when too hot |
+| Motor Driver HAT | Waveshare | — | 6-12 | 2 | — | — | — | 65 × 30 | I2C | [$13.99](https://www.waveshare.com/motor-driver-hat.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/motor-driver-hat.htm) | With a TB6612FNG and a PCA9685. It feeds the Raspberry Pi too, and has no plugs for encoders |
+| 2-channel driver module, AT8236 | Yahboom | — | 5-17 | 2 | 3 | 6 | 22 | 65 × 56 | PWM | [$11.90](https://www.yahboom.store/products/dual-md-module), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/dual-md-module) | One drawing on its page says 5 to 12 V |
+| 4-channel encoder motor driver module | Yahboom | — | 5-12.6 | 4 | — | — | — | — | I2C, UART, USB, quadrature encoder | [$15](https://www.yahboom.store/products/quad-md-module), 2026-12-24 | [2026-12-24](https://www.yahboom.store/products/quad-md-module) | Its page gives no current. Four AT8236 |
+| 4-channel encoder motor driver | Hiwonder | — | 5-15 | 4 | 2 | 2.5 | — | — | quadrature encoder | [$9.99](https://www.hiwonder.com/products/4-channel-encoder-motor-driver), 2026-12-24 | [2026-12-24](https://www.hiwonder.com/products/4-channel-encoder-motor-driver) | Four SA8870C. It passes the encoder signals on |
+| Grove I2C Motor Driver, TB6612FNG (108020103) | Seeed Studio | 3.3-5 | 2.5-13.5 | 2 | 1.2 | 3.2 | 13 | 60 × 40 × 12 | Grove, I2C, screw terminal | [$10.98](https://www.seeedstudio.com/Grove-I2C-Motor-Driver-TB6612FNG-p-3220.html), 2026-12-29 | [2026-12-29](https://wiki.seeedstudio.com/Grove-I2C_Motor_Driver-TB6612FNG/) | Address 0x14, can be changed. No plugs for encoders. We found no time limit in its library: if I2C falls silent, a motor may keep its last order |
 
 **Robot controller**
 
@@ -63,6 +64,7 @@ Start from the motor's **stall** current and your battery:
 - **Yahboom's ROS control board and Hiwonder's RRC Lite** add a motion sensor, servo plugs and a strong 5 V supply for a Raspberry Pi 5: the whole
   lower half of a robot car. [OHHO OmniBot](../../robots/ohho-omnibot.md) drives on an earlier version of the first.
 - **Waveshare's Motor Driver HAT** sits on a Raspberry Pi and takes orders over I2C, but has no plugs for encoders [4].
+- **Seeed's Grove I2C Motor Driver** turns two small motors over two wires, when a board has no pins left. It has no encoders either, and an order stays until the next one comes: we found no time limit in [its library](https://github.com/Seeed-Studio/Grove_Motor_Driver_TB6612FNG). Let the wheels hang free and pull the I2C plug before you trust it with a robot.
 
 **The chips, and two boards that robots here use:**
 

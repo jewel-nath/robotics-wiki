@@ -100,7 +100,7 @@ Ruled out for this pet:
 - LCD-1.69 and LCD-2: no mic.
 - LilyGo T-Circle-S3: 0.75" screen, no battery ([CNX](https://www.cnx-software.com/2025/08/26/lilygo-t-circle-s3-an-esp32-s3-devkit-with-0-75-inch-circular-touch-display-microphone-and-speaker/)).
 - Kode Dot: USD 129, 73 mm long ([CNX](https://www.cnx-software.com/2025/11/11/kode-dot-an-easy-to-use-pocket-sized-battery-powered-esp32-s3-devkit/)).
-- BOX-3 and SenseCAP Watcher: big. Only the Watcher's XiaoZhi edition runs xiaozhi ([Seeed](https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html)).
+- BOX-3 and SenseCAP Watcher: big. The [Watcher](../components/microcontrollers/seeed-watcher-reterminal.md) has a camera with a chip of its own and is a ready head for a larger robot; Seeed sells an edition with xiaozhi.
 
 ### Chips
 

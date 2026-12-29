@@ -723,3 +723,81 @@
   checked: 2026-12-29
   page: seeed-xiao
   note: "New in late 2026. Runs from USB with 5 V or from two lithium cells in a row, 7.4 V. Motors get 5 V, so N20 motors for 6 V fit and 12 V ones do not. With two motors, two servos and wheels it is the XIAO Robot Kit, at twice the price"
+
+- id: seeed-studio-watcher-w1-a
+  maker: seeed-studio
+  model: "SenseCAP Watcher W1-A, clear (113991315)"
+  kind: board-with-screen
+  does: "A round face with camera, chip for neural networks, microphone and loudspeaker: tells an app or a serial wire what it sees"
+  specs: {screen_in: 1.45, resolution_px: "412 x 412", cores: 2, clock_mhz: 240, flash_kb: 32768, psram_mb: 8, logic_v: 3.3, voltage_v: 5, size_mm: "69 x 65 x 20"}
+  interfaces: [usb-c, i2c, grove, gpio, wifi, bluetooth]
+  price: {usd: 54.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/SenseCAP-Watcher-W1-A-p-5979.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/watcher_hardware_overview/"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "The edition for seeing, not for chatting with xiaozhi. Its cell of 400 mAh is only a reserve"
+
+- id: seeed-studio-watcher-w1-b
+  maker: seeed-studio
+  model: "SenseCAP Watcher W1-B, white (113991275)"
+  kind: board-with-screen
+  does: "The same in a white case"
+  specs: {screen_in: 1.45, resolution_px: "412 x 412", cores: 2, clock_mhz: 240, flash_kb: 32768, psram_mb: 8, logic_v: 3.3, voltage_v: 5, size_mm: "69 x 65 x 20"}
+  interfaces: [usb-c, i2c, grove, gpio, wifi, bluetooth]
+  price: {usd: 49.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/SenseCAP-Watcher-W1-B-p-5980.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/watcher_hardware_overview/"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "On sale, 9 % off the list price"
+
+- id: seeed-studio-watcher-xiaozhi
+  maker: seeed-studio
+  model: "SenseCAP Watcher for XiaoZhi (100051523)"
+  kind: board-with-screen
+  does: "The same hardware with the firmware of xiaozhi, for talking in more than 20 languages"
+  specs: {screen_in: 1.45, resolution_px: "412 x 412", cores: 2, clock_mhz: 240, flash_kb: 32768, psram_mb: 8, logic_v: 3.3, voltage_v: 5, size_mm: "69 x 65 x 20"}
+  interfaces: [usb-c, i2c, grove, gpio, wifi, bluetooth]
+  price: {usd: 54.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/SenseCAP-Watcher-XIAOZHI-EN-p-6532.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/watcher_hardware_overview/"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "Clear case. Not for the SenseCraft app; it is bound to an account on Seeed's website"
+
+- id: seeed-studio-reterminal-d1001
+  maker: seeed-studio
+  model: "reTerminal D1001 (100058144)"
+  kind: board-with-screen
+  does: "An 8-inch touch panel in a finished case, with camera, two microphones, loudspeaker and battery, for a face or a control panel"
+  specs: {screen_in: 8, resolution_px: "800 x 1280", cores: 2, clock_mhz: 400, flash_kb: 32768, psram_mb: 32, axes: 6, voltage_v: 5}
+  interfaces: [usb-c, wifi, bluetooth, zigbee, thread]
+  price: {usd: 84.9, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reTerminal-D1001-p-6729.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/getting_started_with_reterminal_d1001/"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "ESP32-P4 with an ESP32-C6 for the radio. Cell of 2,500 mAh. Two versions, V1.0 and since week 48 of 2026 V2.0, that need different firmware"
+
+- id: seeed-studio-sensecap-indicator-d1
+  maker: seeed-studio
+  model: "SenseCAP Indicator D1 (114993068)"
+  kind: board-with-screen
+  does: "A square 4-inch touch panel with two chips and two Grove plugs, for buttons and values"
+  specs: {screen_in: 3.95, resolution_px: "480 x 480", cores: 2, clock_mhz: 240, flash_kb: 8192, voltage_v: 5}
+  interfaces: [usb-c, grove, i2c, analog, wifi, bluetooth]
+  price: {usd: 49, as_of: 2026-12-29, url: "https://www.seeedstudio.com/SenseCAP-Indicator-D1-p-5643.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/SenseCAP_Indicator_Dive_into_the_Hardware/"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "ESP32-S3 for the screen, RP2040 for the Grove plugs. No battery, no microphone and no loudspeaker, only a buzzer. The dearer D1S, D1L and D1Pro add air sensors or LoRa"
+
+- id: seeed-studio-reterminal-e1001
+  maker: seeed-studio
+  model: "reTerminal E1001 (100073581)"
+  kind: board-with-screen
+  does: "A 7.5-inch e-paper sign with Wi-Fi that shows a state for weeks on its battery"
+  specs: {screen_in: 7.5, resolution_px: "800 x 480", cores: 2, flash_kb: 32768, psram_mb: 8, voltage_v: 5, size_mm: "176 x 120 x 17"}
+  interfaces: [usb-c, uart, i2c, gpio, wifi, bluetooth]
+  price: {usd: 79, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reTerminal-E1001-p-6534.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/getting_started_with_reterminal_e1001/"
+  checked: 2026-12-29
+  page: seeed-watcher-reterminal
+  note: "2 to 5 s for a new picture, so never a face. Up to 3 months on 2,000 mAh with a new picture every 6 hours. No touch. Without its stand 17 mm thick"

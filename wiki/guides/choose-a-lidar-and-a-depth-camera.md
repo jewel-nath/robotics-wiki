@@ -111,6 +111,7 @@ An arm hides part of the view, and it can hit the lidar. So look where others pu
 
 - **No lidar at all:** a depth or stereo camera with [RTAB-Map](../software/perception/rtab-map.md) maps a flat, with more care and a stronger
   computer.
+- **It must know what a thing is, not how far away:** [Choose a camera that thinks](choose-a-camera-that-thinks.md).
 - **A lidar from a robot that you copy,** such as Hokuyo's or YDLIDAR's: [2D lidars of other makers](../components/sensors/2d-lidar.md).
 - **Stairs in the building:** no lidar sees them from above. Add [cliff sensors](../components/sensors/distance-sensor.md#stairs-and-edges).
 - **Legs, stairs, outdoors:** a 3D lidar with its IMU: [Choose a SLAM system](choose-a-slam-system.md).

@@ -78,7 +78,7 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 
 - [Raspberry Pi cameras](raspberry-pi-camera.md): lighter, and they leave the USB sockets free, but the flat cable is short.
 - [RealSense D405](realsense-d400.md): for a wrist, with depth and a global shutter, at many times the price.
-- [Luxonis OAK-D](luxonis-oak-d.md): runs a network in the camera.
+- [Smart cameras](smart-camera.md): they run a network themselves, for a robot without a strong computer. With depth: [Luxonis OAK-D](luxonis-oak-d.md).
 
 ## Sources
 

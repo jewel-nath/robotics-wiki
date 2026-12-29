@@ -231,7 +231,7 @@ dfrobot:
   website: "https://www.dfrobot.com/"
   shop: "https://www.dfrobot.com/"
   country:
-  last_checked: 2026-12-24
+  last_checked: 2026-12-29
 
 dragonplate:
   name: DragonPlate
@@ -357,7 +357,7 @@ hiwonder:
   website: "https://www.hiwonder.com/"
   shop: "https://www.hiwonder.com/"
   country: China
-  last_checked: 2026-12-24
+  last_checked: 2026-12-29
 
 hobbywing:
   name: Hobbywing
@@ -457,6 +457,13 @@ lee-valley:
   country:
   last_checked: 2026-12-25
 
+limelight:
+  name: Limelight
+  website: "https://limelightvision.io/"
+  shop: "https://limelightvision.io/"
+  country:
+  last_checked: 2026-12-29
+
 litime:
   name: LiTime
   website: "https://www.litime.com/"
@@ -504,7 +511,7 @@ luxonis:
   website: "https://www.luxonis.com/"
   shop: "https://shop.luxonis.com/"
   country:
-  last_checked: 2026-12-24
+  last_checked: 2026-12-29
 
 makerspet:
   name: Maker's Pet
@@ -603,6 +610,13 @@ openlight-labs:
   shop: "https://openlightlabs.com/"
   country:
   last_checked: 2026-12-25
+
+openmv:
+  name: OpenMV
+  website: "https://openmv.io/"
+  shop: "https://openmv.io/"
+  country: United States
+  last_checked: 2026-12-29
 
 orbbec:
   name: Orbbec
@@ -890,6 +904,13 @@ siglent:
   shop: "https://siglentna.com/"
   country:
   last_checked: 2026-12-25
+
+sipeed:
+  name: Sipeed
+  website: "https://sipeed.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-29
 
 slamtec:
   name: SLAMTEC

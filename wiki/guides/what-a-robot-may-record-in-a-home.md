@@ -85,6 +85,7 @@ one of a woman on the toilet [8]. The maker had passed on more than 2 million pi
 
 - **You sell the robot.** Its radio and the coming Cyber Resilience Act bring rules on security too: [what a robot must meet](what-a-robot-must-meet-before-it-is-sold.md).
 - **It works for people who cannot well agree,** such as in care: only with the authority's or a lawyer's word. [Ideas for care](../applications/health-and-care.md).
+- **The robot needs to know that somebody is there, and no picture.** [A camera that thinks](choose-a-camera-that-thinks.md) sends out one line of text. Look whether its radio can be left out, as in the HUSKYLENS 2.
 - **A camera is not needed at all.** A [lidar](choose-a-lidar-and-a-depth-camera.md) maps the flat and finds legs without a face.
 
 ## Sources

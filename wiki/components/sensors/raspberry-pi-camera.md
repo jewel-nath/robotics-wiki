@@ -4,8 +4,8 @@ name: Raspberry Pi cameras
 summary: "The cameras for a Raspberry Pi's flat camera cable: the Camera Module 3 and its wide version for most robots, the Global Shutter Camera for fast motion, the High Quality Camera for lenses of your own and the AI Camera, with the cable, the software and the sensor change of November 2026."
 tags: [computer-vision, raspberry-pi, ros2, jetson, edge-ai]
 keywords: [raspberry-pi-camera, pi-camera, picamera2, libcamera, rpicam, camera-module-3, camera-module-2, camera-module-v2, global-shutter-camera, hq-camera, ai-camera, imx708, imx219, imx355, imx477, imx296, imx500, imx219-160, csi, mipi, camera_ros]
-kind: camera
-alternatives: [usb-camera, luxonis-oak-d, realsense-d400]
+kind: [camera, smart-camera]
+alternatives: [usb-camera, smart-camera, luxonis-oak-d, realsense-d400]
 evidence: researched
 last_verified: 2026-12-24
 ---
@@ -18,6 +18,8 @@ Light boards of 25 x 24 mm or a little more, on a flat cable straight into the c
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
+**Camera**
+
 | Model | Maker | View (°) | Pixels | Rate (Hz) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Camera Module 3 | Raspberry Pi | 66 × 41 | 4608 × 2592 | up to 120 | 4 | 25 × 24 × 11.5 | CSI | [$29.25](https://www.pishop.us/product/raspberry-pi-camera-module-3/), 2026-12-24 | [2026-12-24](https://www.raspberrypi.com/documentation/accessories/camera.html) | 120 pictures a second at 1536 x 864, 56 at 2304 x 1296. Rolling shutter |
@@ -25,8 +27,13 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Camera Module 2 | Raspberry Pi | 62.2 × 48.8 | 3280 × 2464 | up to 206 | 3 | 25 × 24 × 9 | CSI | [$16.50](https://www.pishop.us/product/raspberry-pi-camera-module-v2/), 2026-12-24 | [2026-12-24](https://www.raspberrypi.com/documentation/accessories/camera.html) | 206 pictures a second at 640 x 480, 47 at 1080p. Another sensor inside since November 2026. Out of stock at this shop on 2026-12-24 |
 | Global Shutter Camera | Raspberry Pi | — | 1456 × 1088 | 60 | 34 | 38 × 38 × 19.8 | CSI | [$55](https://www.pishop.us/product/raspberry-pi-global-shutter-camera/), 2026-12-24 | [2026-12-24](https://www.raspberrypi.com/documentation/accessories/camera.html) | Takes C and CS lenses. Mass and size without a lens. Out of stock at this shop on 2026-12-24 |
 | High Quality Camera, CS mount | Raspberry Pi | — | 4056 × 3040 | up to 120 | 30.4 | 38 × 38 × 18.4 | CSI | [$55](https://www.pishop.us/product/raspberry-pi-hq-camera-cs/), 2026-12-24 | [2026-12-24](https://www.raspberrypi.com/documentation/accessories/camera.html) | 120 pictures a second at 1332 x 990, 50 at 2028 x 1080. Without a lens; sold with an M12 mount too. Out of stock at this shop on 2026-12-24 |
-| AI Camera | Raspberry Pi | 66.3 × 52.3 | 4056 × 3040 | up to 30 | 6 | 25 × 24 × 11.9 | CSI | [$74.95](https://www.pishop.us/product/raspberry-pi-ai-camera/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/camera/ai-camera-product-brief.pdf) | 30 pictures a second at 2028 x 1520, 10 at the full size. The focus is set by hand |
 | IMX219-160 Camera | Waveshare | — | 3280 × 2464 | — | — | 25 × 24 | CSI | [$13.99](https://www.waveshare.com/imx219-160-camera.htm), 2026-12-24 | [2026-12-24](https://www.waveshare.com/imx219-160-camera.htm) | 160° from corner to corner. The price is the lowest of its versions. A Raspberry Pi 5 and a Jetson Orin Nano need another cable |
+
+**Smart camera**
+
+| Model | Maker | View (°) | Pixels | Rate (Hz) | Mass (g) | Size (mm) | Bus or plug | Price | Read | Note |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AI Camera | Raspberry Pi | 66.3 × 52.3 | 4056 × 3040 | up to 30 | 6 | 25 × 24 × 11.9 | CSI | [$74.95](https://www.pishop.us/product/raspberry-pi-ai-camera/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/camera/ai-camera-product-brief.pdf) | 30 pictures a second at 2028 x 1520, 10 at the full size. The focus is set by hand. Needs a Raspberry Pi, which loads the network into it |
 <!-- models:end -->
 
 ## Which one
@@ -52,7 +59,8 @@ All but the Global Shutter Camera have a rolling shutter. The wide Module 3 also
   not know every module: the Module 3 needs Raspberry Pi's own version, built from source [6].
 - **LeRobot** finds cameras through OpenCV, that is USB ones, RealSense and cameras over the network [7]. For it a
   [USB camera](usb-camera.md) is less work.
-- **The AI Camera** needs the package `imx500-all`, and loads its network at the start [8].
+- **The AI Camera** needs the package `imx500-all`, and loads its network at the start [8]. YOLO11n at 640 x 640 takes it 59 ms, about 17 pictures a second. For a network of your own the exporter
+  of Ultralytics takes only YOLO11 and YOLOv8 in the nano size, and for classifying also in the small one [10]. Not sure that you need it? [Choose a camera that thinks](../../guides/choose-a-camera-that-thinks.md).
 
 ## Traps
 
@@ -68,7 +76,8 @@ All but the Global Shutter Camera have a rolling shutter. The wide Module 3 also
 ## Alternatives
 
 - [USB cameras](usb-camera.md): longer cable, any computer, and what LeRobot expects.
-- [Luxonis OAK-D](luxonis-oak-d.md): depth, and a stronger network in the camera.
+- [Luxonis OAK-D](luxonis-oak-d.md): depth, and a network in the camera.
+- [Smart cameras](smart-camera.md): they need no Raspberry Pi, and send their answer to an Arduino too.
 - [AI HAT+](../computers/raspberry-pi.md): a chip on the Raspberry Pi 5 that runs networks for any camera.
 
 ## Sources
@@ -82,3 +91,4 @@ All but the Global Shutter Camera have a rolling shutter. The wide Module 3 also
 7. [LeRobot docs: cameras](https://github.com/huggingface/lerobot/blob/main/docs/source/cameras.mdx), accessed 2026-12-24
 8. [Raspberry Pi documentation: AI Camera](https://www.raspberrypi.com/documentation/accessories/ai-camera.html), accessed 2026-12-24
 9. [Raspberry Pi Global Shutter Camera product brief](https://datasheets.raspberrypi.com/gs-camera/gs-camera-product-brief.pdf), accessed 2026-12-24
+10. [Ultralytics docs: YOLO on the IMX500 of the AI Camera, with measurements](https://docs.ultralytics.com/integrations/sony-imx500/), accessed 2026-12-29

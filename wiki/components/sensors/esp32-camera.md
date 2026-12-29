@@ -5,7 +5,7 @@ summary: "What a small camera on an ESP32-S3 gives: pictures a second, delay to 
 tags: [esp32, computer-vision, edge-ai, iot, low-cost]
 keywords: [camera, esp32-cam, esp32-s3, xiao, xiao-esp32s3-sense, ov2640, ov3660, ov5640, gc0308, hm0360, jpeg, dvp, video-streaming, fpv, latency, psram, face-detection, yolo11n, espdet-pico, apriltag, esp-dl]
 kind: camera
-alternatives: [usb-camera, raspberry-pi-camera]
+alternatives: [usb-camera, raspberry-pi-camera, smart-camera]
 evidence: researched
 last_verified: 2026-12-28
 ---
@@ -78,6 +78,7 @@ The time of the network alone, by Espressif. S31 and P4 are its newer chips.
 
 ## Alternatives
 
+- [A smart camera](smart-camera.md) beside the ESP32: the Grove Vision AI V2 found faces 30 times a second where a XIAO ESP32-S3 Sense made 5.6, in one author's test with the same network [11].
 - [A USB camera](usb-camera.md) on a small computer: every program works with it.
 - **An analog camera with its own sender** has the least delay, and no digital picture.
 
@@ -93,3 +94,4 @@ The time of the network alone, by Espressif. S31 and P4 are its newer chips.
 8. [raspiduino: apriltag-esp32](https://github.com/raspiduino/apriltag-esp32), accessed 2026-12-28
 9. [NanoCockpit: a nano-drone that follows a person](https://arxiv.org/abs/2601.07476), accessed 2026-12-28
 10. [Espressif: esp32-camera, README](https://github.com/espressif/esp32-camera), accessed 2026-12-28
+11. [Hackster: vision boards with a microcontroller compared, 2024](https://hackster.io/limengdu0117/2024-mcu-ai-vision-boards-performance-comparison-998505), accessed 2026-12-29

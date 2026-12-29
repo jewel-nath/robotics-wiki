@@ -5,7 +5,7 @@ summary: Stereo depth cameras with a chip that runs a neural network on board, s
 tags: [depth-vision, computer-vision, edge-ai]
 keywords: [luxonis, oak-d, oak-d-lite, oak-d-pro-w, oak-4, depthai, depth-camera, stereo, myriad, rvc2, object-detection]
 kind: depth-camera
-alternatives: [realsense-d400, orbbec-gemini-330, stereolabs-zed]
+alternatives: [realsense-d400, orbbec-gemini-330, stereolabs-zed, smart-camera]
 evidence: researched
 last_verified: 2026-12-23
 ---
@@ -47,6 +47,7 @@ Lite [3].
 
 ## Traps
 
+- **How fast:** YOLO11n makes 28 pictures a second at 416 x 416 and 13 at 640 x 640, measured by Luxonis on this chip [4].
 - **1.4 TOPS is small** beside a Jetson Orin Nano's 67. Take the camera for one detector, not as the robot's brain.
 - **Close work is not its strength.** For a wrist, a RealSense D405 sees from 7 cm.
 - **The Lite has no projector,** so white walls give holes.
@@ -55,6 +56,7 @@ Lite [3].
 
 - [RealSense D400](realsense-d400.md), [Orbbec Gemini 330](orbbec-gemini-330.md): depth only, nearer and better known in robots.
 - [Stereolabs ZED](stereolabs-zed.md): when an NVIDIA computer is on board anyway.
+- [Smart cameras](smart-camera.md): the OAK-1 is this camera with one eye and no depth, and cheaper ones speak to an Arduino.
 - Compared in [Choose a lidar and a depth camera](../../guides/choose-a-lidar-and-a-depth-camera.md).
 
 ## Sources
@@ -62,3 +64,4 @@ Lite [3].
 1. [Luxonis docs: OAK-D Lite](https://docs.luxonis.com/hardware/products/oak-d-lite), accessed 2026-12-23
 2. [Luxonis docs: OAK-D Pro W](https://docs.luxonis.com/hardware/products/oak-d-pro-w), accessed 2026-12-23
 3. [Luxonis shop: OAK cameras](https://shop.luxonis.com/collections/oak-cameras-1), accessed 2026-12-23
+4. [Luxonis docs: RVC2, with measurements](https://docs.luxonis.com/hardware/platform/rvc/rvc2), accessed 2026-12-29

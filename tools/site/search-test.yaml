@@ -17,6 +17,9 @@
 - {ask: servo, pages: ["wiki/components/motors/README.md?kind=bus-servo", "wiki/components/motors/README.md?kind=pwm-servo"]}
 - {ask: motor driver, pages: ["wiki/components/motor-drivers/README.md"]}
 - {ask: depth camera, pages: ["wiki/components/sensors/README.md?kind=depth-camera", wiki/guides/choose-a-lidar-and-a-depth-camera.md]}
+- {ask: smart camera, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
+- {ask: huskylens, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
+- {ask: camera that recognises objects, pages: ["wiki/components/sensors/README.md?kind=smart-camera", wiki/guides/choose-a-camera-that-thinks.md, wiki/components/sensors/smart-camera.md]}
 - {ask: raspberry pi, pages: [wiki/components/computers/raspberry-pi.md]}
 - {ask: jetson, pages: [wiki/components/computers/nvidia-jetson-orin.md]}
 - {ask: gripper, pages: ["wiki/robots/README.md?type=hand-gripper"]}

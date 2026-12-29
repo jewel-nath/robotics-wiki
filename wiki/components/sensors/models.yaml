@@ -511,7 +511,7 @@
 - id: raspberry-pi-ai-camera
   maker: raspberry-pi
   model: AI Camera
-  kind: camera
+  kind: smart-camera
   does: Runs a small neural network in its own sensor, so the Raspberry Pi stays free
   specs: {fov_deg: "66.3 x 52.3", resolution_px: "4056 x 3040", rate_hz: "up to 30", mass_g: 6, size_mm: "25 x 24 x 11.9"}
   interfaces: [csi]
@@ -519,7 +519,7 @@
   docs: "https://datasheets.raspberrypi.com/camera/ai-camera-product-brief.pdf"
   checked: 2026-12-24
   page: raspberry-pi-camera
-  note: 30 pictures a second at 2028 x 1520, 10 at the full size. The focus is set by hand
+  note: 30 pictures a second at 2028 x 1520, 10 at the full size. The focus is set by hand. Needs a Raspberry Pi, which loads the network into it
 
 - id: waveshare-imx219-160
   maker: waveshare
@@ -652,6 +652,333 @@
   checked: 2026-12-24
   page: usb-camera
   note: 60 at 720p, 30 at 1080p. 78° from corner to corner. The lists of the ALOHA robots write C922x
+
+# ---- cameras with a processor of their own ----
+
+- id: dfrobot-huskylens
+  maker: dfrobot
+  model: HUSKYLENS (SEN0305)
+  kind: smart-camera
+  does: Learns a line, a colour, a face or a thing at the push of a button and tells an Arduino where it is
+  specs: {power_w: 1.15, voltage_v: "3.3-5", size_mm: "52 x 44.5"}
+  interfaces: [uart, i2c]
+  price: {usd: 34.90, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-1922.html", at: maker}
+  docs: "https://www.dfrobot.com/product-1922.html"
+  checked: 2026-12-29
+  page: smart-camera
+  note: The first one, with the chip K210 and a small screen. Power computed from 230 mA at 5 V while it looks for faces
+
+- id: dfrobot-huskylens-2
+  maker: dfrobot
+  model: HUSKYLENS 2 (SEN0638)
+  kind: smart-camera
+  does: Over 20 ready skills on a touch screen, from a line to a hand, and room for a network of your own
+  specs: {rate_hz: "up to 60", ram_gb: 1, power_w: "1.5-3", voltage_v: "3.3-5", mass_g: 90, size_mm: "70 x 58 x 19"}
+  interfaces: [uart, i2c, usb-c]
+  price: {usd: 89.90, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-2995.html", at: maker}
+  docs: "https://wiki.dfrobot.com/sen0638"
+  checked: 2026-12-29
+  page: smart-camera
+  note: 2 megapixels. Wi-Fi is a module of its own, not in the box. A version that starts from a TF card, SEN0638-TF, costs the same. The shop writes 6 TOPS; the maker of the chip gives no such number
+
+- id: dfrobot-huskylens-2-plus-kit
+  maker: dfrobot
+  model: HUSKYLENS 2 Plus Kit (KIT0222)
+  kind: smart-camera
+  does: The HUSKYLENS 2 with its Wi-Fi module and a second, wide lens, which a driving robot wants
+  specs: {fov_deg: "107.6 x 72.6", rate_hz: "up to 60", ram_gb: 1, power_w: "1.5-3", voltage_v: "3.3-5", mass_g: 90, size_mm: "70 x 58 x 19"}
+  interfaces: [uart, i2c, usb-c, wifi]
+  price: {usd: 104.90, as_of: 2026-12-29, url: "https://www.dfrobot.com/product-3118.html", at: maker}
+  docs: "https://www.dfrobot.com/product-3118.html"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Out of stock at the maker's shop on 2026-12-29. The view is that of the wide lens. You open the case and build both modules in yourself
+
+- id: hiwonder-wondermk-k230
+  maker: hiwonder
+  model: WonderMK K230 Vision Module, Standard Kit
+  kind: smart-camera
+  does: The chip of the HUSKYLENS 2 with Wi-Fi inside, to program in MicroPython
+  specs: {resolution_px: "1920 x 1080", rate_hz: "up to 60", ram_gb: 1, power_w: 3, voltage_v: 5, mass_g: 55, size_mm: "74 x 49 x 19"}
+  interfaces: [uart, i2c, gpio, usb-c, wifi]
+  price: {usd: 79.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/k230-vision-module", at: maker}
+  docs: "https://www.hiwonder.com/products/k230-vision-module"
+  checked: 2026-12-29
+  page: smart-camera
+  note: A sale price, without a TF card. The maker says 80° of view, and not in which direction. The shop writes 6 TOPS equivalent; the maker of the chip gives no such number
+
+- id: hiwonder-wondermv
+  maker: hiwonder
+  model: WonderMV
+  kind: smart-camera
+  does: A K210 camera with a touch screen whose programs you write yourself, in MicroPython
+  specs: {power_w: 1.5, voltage_v: 5, mass_g: 43, size_mm: "58.9 x 40.7 x 16.2"}
+  interfaces: [uart, i2c, usb-c]
+  price: {usd: 40.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/wondermv", at: maker}
+  docs: "https://www.hiwonder.com/products/wondermv"
+  checked: 2026-12-29
+  page: smart-camera
+  note: A sale price, without a TF card. Power computed from about 300 mA at 5 V
+
+- id: hiwonder-wondercam
+  maker: hiwonder
+  model: WonderCam
+  kind: smart-camera
+  does: Hiwonder's counterpart of the first HUSKYLENS, which its kits for schools carry
+  specs: {power_w: 1.5, voltage_v: 5, mass_g: 24, size_mm: "52 x 50"}
+  interfaces: [i2c, usb-c]
+  price: {usd: 49.99, as_of: 2026-12-29, url: "https://www.hiwonder.com/products/wondercam-ai-camera", at: maker}
+  docs: "https://www.hiwonder.com/products/wondercam-ai-camera"
+  checked: 2026-12-29
+  page: smart-camera
+  note: A sale price, without its metal case. The text of its page names a serial port too, its table only I2C. Power computed from about 300 mA at 5 V
+
+- id: seeed-studio-grove-vision-ai-v2
+  maker: seeed-studio
+  model: Grove Vision AI Module V2 (101021112)
+  kind: smart-camera
+  does: A thumb-sized board that runs one small network and tells an ESP32 or an Arduino what it sees
+  specs: {power_w: 0.35, voltage_v: 5}
+  interfaces: [i2c, uart, spi, csi, usb-c]
+  price: {usd: 15.99, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-Vision-AI-Module-V2-p-5851.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/grove_vision_ai_v2/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Without a camera. Power measured by an author whom Seeed quotes, with a face detector for 96 x 96 pixels at 30 pictures a second
+
+- id: seeed-studio-grove-vision-ai-v2-kit
+  maker: seeed-studio
+  model: Grove Vision AI V2 Kit with OV5647-62 camera
+  kind: smart-camera
+  does: The same board with a camera, the cheapest way to a detector of your own beside an ESP32
+  specs: {power_w: 0.35, voltage_v: 5}
+  interfaces: [i2c, uart, spi, usb-c]
+  price: {usd: 23.89, as_of: 2026-12-29, url: "https://www.seeedstudio.com/Grove-Vision-AI-V2-Kit-p-5852.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/grove_vision_ai_v2a/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: The price is with the 62° camera and without a XIAO board. Choose None there, for the page puts an ESP32-C3 into the basket by itself. A camera with 160° costs more
+
+- id: seeed-studio-xiao-vision-ai-camera
+  maker: seeed-studio
+  model: XIAO Vision AI Camera (104990982)
+  kind: smart-camera
+  does: The Grove board, a camera and a XIAO ESP32-C3 with Wi-Fi in a small case, for Home Assistant
+  specs: {voltage_v: 5, size_mm: "31 x 49 x 32"}
+  interfaces: [usb-c, wifi, bluetooth]
+  price: {usd: 26.90, as_of: 2026-12-29, url: "https://www.seeedstudio.com/XIAO-Vision-AI-Camera-p-6450.html", at: maker}
+  docs: "https://www.seeedstudio.com/XIAO-Vision-AI-Camera-p-6450.html"
+  checked: 2026-12-29
+  page: smart-camera
+  note: An early build with a printed case, says Seeed. The view is 62°
+
+- id: seeed-studio-rs485-vision-ai-camera
+  maker: seeed-studio
+  model: RS485 Vision AI Camera (110992084)
+  kind: smart-camera
+  does: The Grove chip in a case for outdoors that tells a PLC over Modbus how many people it sees, or what a meter shows
+  specs: {voltage_v: 12, mass_g: 439, size_mm: "180 x 75 x 70"}
+  interfaces: [rs485, wifi]
+  price: {usd: 39, as_of: 2026-12-29, url: "https://www.seeedstudio.com/RS485-Vision-AI-Camera-p-6346.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/getting_started_with_rs485_vision_ai_cam/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: IP66. For a fixed place. It has wires for 5 V and for 12 V, use one and never both. View 62°
+
+- id: seeed-studio-recamera-2002
+  maker: seeed-studio
+  model: reCamera 2002, 8 GB (102991894)
+  kind: smart-camera
+  does: The reCamera without Wi-Fi, for a robot that reaches it by USB or network cable
+  specs: {resolution_px: "1920 x 1080", rate_hz: "up to 30", ram_gb: 0.25, ai_tops: 1, power_w: 1.5, voltage_v: 5, mass_g: 66, size_mm: "40 x 40 x 36.5"}
+  interfaces: [usb-c, ethernet]
+  price: {usd: 79.90, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reCamera-2002-8GB-p-6251.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/recamera_2002_series_hardware_and_specs/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Power is the average with YOLO11n, by Seeed; give it a supply of 5 V, 1 A. View 65°. Also sold with 64 GB
+
+- id: seeed-studio-recamera-2002w
+  maker: seeed-studio
+  model: reCamera 2002w, 8 GB (102991896)
+  kind: smart-camera
+  does: "A Linux camera of 4 cm that runs YOLO and sends out what it found, by Wi-Fi, USB or network cable"
+  specs: {resolution_px: "1920 x 1080", rate_hz: "up to 30", ram_gb: 0.25, ai_tops: 1, power_w: 1.5, voltage_v: 5, mass_g: 66, size_mm: "40 x 40 x 36.5"}
+  interfaces: [usb-c, ethernet, wifi, bluetooth]
+  price: {usd: 89.90, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reCamera-2002w-8GB-p-6250.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/recamera_2002_series_hardware_and_specs/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Power is the average with YOLO11n, by Seeed; give it a supply of 5 V, 1 A. View 65°. Also sold with 64 GB
+
+- id: seeed-studio-recamera-gimbal-2002w
+  maker: seeed-studio
+  model: reCamera Gimbal 2002w, 8 GB (108990119)
+  kind: smart-camera
+  does: The reCamera on two brushless motors that turn it after what it sees
+  specs: {resolution_px: "1920 x 1080", rate_hz: "up to 30", ram_gb: 0.25, ai_tops: 1, voltage_v: 12, mass_g: 230, size_mm: "68 x 112 x 71"}
+  interfaces: [usb-c, wifi, bluetooth]
+  price: {usd: 209.90, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reCamera-Gimbal-2002w-8GB-p-6402.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/recamera_gimbal_hardware_and_specs/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Turns 360° and tilts 180°. 185 mA at 12 V while it stands still; its motors take 0.64 and 0.79 A at their rated load
+
+- id: seeed-studio-recamera-2002-hq-poe
+  maker: seeed-studio
+  model: reCamera 2002 HQ PoE, 8 GB (100029708)
+  kind: smart-camera
+  does: The reCamera on one network cable that also feeds it, with a lens that you can change
+  specs: {fov_deg: "84 x 54", resolution_px: "1920 x 1080", rate_hz: 30, ram_gb: 0.25, ai_tops: 1, voltage_v: 5, mass_g: 75, size_mm: "40 x 40 x 53.1"}
+  interfaces: [ethernet, poe, usb-c, uart, gpio]
+  price: {usd: 109.90, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reCamera-2002-HQ-PoE-8GB-p-6558.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/reCamera_hq_poe_hardware_and_specs/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: 5 V is on USB. PoE is 802.3af, Mode A only. Sharp from 39 to 69.5 cm as it comes. No Wi-Fi, no TF card, no lights. Another sensor than its sisters, GC2053. Size with its lens. Also sold with 64 GB
+
+- id: seeed-studio-recamera-pro-2gb
+  maker: seeed-studio
+  model: reCamera Pro, 2 GB (100092895)
+  kind: smart-camera
+  does: "The strong reCamera: 4K, over twice the speed, CAN, sound and four ways to feed it"
+  specs: {resolution_px: "3840 x 2160", rate_hz: 30, ram_gb: 2, ai_tops: 3, voltage_v: "12-24", mass_g: 324, size_mm: "67 x 67 x 89.8"}
+  interfaces: [ethernet, poe, wifi, bluetooth, usb-c, uart, can, gpio]
+  price: {usd: 299.90, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reCamera-Pro-2GB.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/recamera_pro_hardware_specifications/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: 12-24 V is from its wiki; the shop's table names only 12 V, 2 A. It can charge a 7.4 V lithium battery. View 123°
+
+- id: seeed-studio-recamera-pro-4gb
+  maker: seeed-studio
+  model: reCamera Pro, 4 GB (100034201)
+  kind: smart-camera
+  does: The same with room for a small language model beside the detector
+  specs: {resolution_px: "3840 x 2160", rate_hz: 30, ram_gb: 4, ai_tops: 3, voltage_v: "12-24", mass_g: 324, size_mm: "67 x 67 x 89.8"}
+  interfaces: [ethernet, poe, wifi, bluetooth, usb-c, uart, can, gpio]
+  price: {usd: 349.90, as_of: 2026-12-29, url: "https://www.seeedstudio.com/reCamera-Pro-4GB.html", at: maker}
+  docs: "https://wiki.seeedstudio.com/recamera_pro_hardware_specifications/"
+  checked: 2026-12-29
+  page: smart-camera
+  note: As the 2 GB one. Its page still speaks of a pre-order, its product data say in stock. Its mass and size are those of the series
+
+- id: sipeed-maixcam-pro
+  maker: sipeed
+  model: MaixCAM-Pro with GC4653 camera, without battery
+  kind: smart-camera
+  does: "The reCamera's chip with a touch screen, pins for a microcontroller and Python"
+  specs: {ram_gb: 0.25, ai_tops: 1, voltage_v: 5, size_mm: "67 x 51 x 12"}
+  interfaces: [uart, i2c, spi, pwm, gpio, usb-c, wifi, bluetooth]
+  price: {usd: 66.99, as_of: 2026-12-29, url: "https://youyeetoo.com/products/sipeed-maixcam-pro-risc-v-arm-ai-kit", at: distributor}
+  docs: "https://wiki.sipeed.com/hardware/en/maixcam/maixcam_pro.html"
+  checked: 2026-12-29
+  page: smart-camera
+  note: A sale price. 4 megapixels. Has a motion sensor and charges a lithium cell. Without a TF card. Sipeed's own shop is on AliExpress and shows nothing without a login
+
+- id: sipeed-maixcam2
+  maker: sipeed
+  model: MaixCAM2
+  kind: smart-camera
+  does: The fast one with a screen, which also runs small language and picture-language models
+  specs: {resolution_px: "3840 x 2160", rate_hz: "up to 30", ram_gb: 4, ai_tops: 3.2, size_mm: "66.5 x 50 x 21.2"}
+  interfaces: [uart, i2c, spi, pwm, gpio, usb-c, wifi, bluetooth]
+  price:
+  docs: "https://wiki.sipeed.com/hardware/en/maixcam/maixcam2.html"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Also sold with 1 GB. 3.2 TOPS with int8, 12.8 with int4. The pixels are those of the best camera for it. Sold on AliExpress, which shows no price without a login
+
+- id: openmv-n6
+  maker: openmv
+  model: OpenMV N6
+  kind: smart-camera
+  does: "A camera without Linux that starts in seconds, with a shutter for fast motion, CAN and a small network chip, in MicroPython"
+  specs: {fov_deg: "68.8 x 46.4", resolution_px: "1280 x 800", rate_hz: "up to 120", ai_tops: 0.6, logic_v: 3.3, power_w: 0.75, voltage_v: "4.7-5.7", mass_g: 21, size_mm: "45 x 35 x 30"}
+  interfaces: [uart, i2c, spi, can, usb-c, ethernet, wifi, bluetooth, gpio]
+  price: {usd: 215, as_of: 2026-12-29, url: "https://openmv.io/products/openmv-n6", at: maker}
+  docs: "https://openmv.io/products/openmv-n6"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Global shutter. Charges a 3.7 V lithium cell. The network cable needs a shield, with or without PoE
+
+- id: openmv-ae3
+  maker: openmv
+  model: OpenMV AE3
+  kind: smart-camera
+  does: The smallest and most frugal one, with a distance sensor beside the lens
+  specs: {fov_deg: "63.8 x 42.3", resolution_px: "1280 x 800", rate_hz: "up to 120", ai_tops: 0.25, logic_v: 3.3, power_w: 0.3, voltage_v: 5, mass_g: 8, size_mm: "30 x 30 x 9"}
+  interfaces: [uart, i2c, spi, can, usb-c, wifi, bluetooth, gpio]
+  price: {usd: 150, as_of: 2026-12-29, url: "https://openmv.io/products/openmv-ae3", at: maker}
+  docs: "https://openmv.io/products/openmv-ae3"
+  checked: 2026-12-29
+  page: smart-camera
+  note: Global shutter, 120 pictures a second at 640 x 400, 30 at the full size. 5 V is on USB; its pins take only 3.3 V, and it charges no battery. Two network chips of 0.2 and 0.05 TOPS, added up. The distance sensor has 8 x 8 zones and reaches 4 m
+
+- id: limelight-3a
+  maker: limelight
+  model: Limelight 3A
+  kind: smart-camera
+  does: Finds AprilTags and says where the robot stands on the field, set up in a browser, for teams of the FIRST Tech Challenge
+  specs: {fov_deg: "54.5 x 42", resolution_px: "1280 x 960", rate_hz: "up to 90", power_w: "up to 4", voltage_v: "4.1-5.75", mass_g: 91, size_mm: "72.1 x 48.1 x 16.8"}
+  interfaces: [usb-c]
+  price: {usd: 189, as_of: 2026-12-29, url: "https://limelightvision.io/products/limelight-3a", at: maker}
+  docs: "https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3a"
+  checked: 2026-12-29
+  page: smart-camera
+  note: 90 pictures a second at 640 x 480, 60 at the full size. No network chip, so neural networks run on its processor. Mass and size turned from pounds and inches
+
+- id: luxonis-oak-1-lite
+  maker: luxonis
+  model: OAK-1 Lite
+  kind: smart-camera
+  does: The chip of the OAK-D behind one eye, on USB, for a robot that needs no depth
+  specs: {fov_deg: "69 x 54", resolution_px: "4208 x 3120", ai_tops: 1.4, mass_g: 53, size_mm: "36 x 54.5 x 27.8"}
+  interfaces: [usb-c]
+  price: {usd: 219, as_of: 2026-12-29, url: "https://shop.luxonis.com/products/oak-1-lite", at: maker}
+  docs: "https://docs.luxonis.com/hardware/products/oak-1-lite"
+  checked: 2026-12-29
+  page: smart-camera
+  note: The version with autofocus. Needs a computer on its cable
+
+- id: luxonis-oak-1-w
+  maker: luxonis
+  model: OAK-1 W
+  kind: smart-camera
+  does: The same with a wide lens, for a driving robot
+  specs: {fov_deg: "95 x 72", resolution_px: "4056 x 3040", ai_tops: 1.4, mass_g: 53, size_mm: "36 x 54.5 x 27.8"}
+  interfaces: [usb-c]
+  price: {usd: 319, as_of: 2026-12-29, url: "https://shop.luxonis.com/products/oak-1-w", at: maker}
+  docs: "https://docs.luxonis.com/hardware/products/oak-1-w"
+  checked: 2026-12-29
+  page: smart-camera
+  note: With the sensor IMX378. For a surcharge with the OV9782, which has a global shutter and 1 megapixel. Needs a computer on its cable
+
+- id: luxonis-oak-1-w-poe
+  maker: luxonis
+  model: OAK-1 W PoE
+  kind: smart-camera
+  does: A wide camera in a closed metal case on one network cable, for a machine or a robot cell
+  specs: {fov_deg: "95 x 72", resolution_px: "4056 x 3040", ai_tops: 1.4, mass_g: 294, size_mm: "81.9 x 81.9 x 31"}
+  interfaces: [ethernet, poe]
+  price: {usd: 429, as_of: 2026-12-29, url: "https://shop.luxonis.com/products/oak-1-w-poe", at: maker}
+  docs: "https://docs.luxonis.com/hardware/products/oak-1-w-poe"
+  checked: 2026-12-29
+  page: smart-camera
+  note: IP67. PoE is 802.3af, Class 3. With the sensor IMX378. Those made after May 2026 have no storage (eMMC) inside
+
+- id: luxonis-oak-4-s
+  maker: luxonis
+  model: OAK 4 S
+  kind: smart-camera
+  does: A whole Linux computer behind one lens, for several large networks at once and without another computer
+  specs: {fov_deg: "67.3 x 53", resolution_px: "8000 x 6000", ram_gb: 8, ai_tops: 48, power_w: "up to 25", mass_g: 325, size_mm: "58.2 x 58.2 x 71.2"}
+  interfaces: [ethernet, poe, usb-c]
+  price: {usd: 949, as_of: 2026-12-29, url: "https://shop.luxonis.com/products/oak-4-s-ea", at: maker}
+  docs: "https://docs.luxonis.com/hardware/platform/rvc/rvc4"
+  checked: 2026-12-29
+  page: smart-camera
+  note: IP67. The version with autofocus. 48 TOPS with int8; its shop writes 52. Full speed needs PoE+ (802.3at) or 25 W on USB
 
 # ---- 2D lidars of other makers ----
 

@@ -32,6 +32,8 @@ care.
 **Which box for your battery and your cameras:** [Seeed reComputer](../components/computers/seeed-recomputer.md). The common 24 V pack of 6 lithium-ion cells fits none of its small boxes with a Jetson, but several of those
 [without NVIDIA](../components/computers/seeed-recomputer-without-nvidia.md): enough for motors, Nav2 and a detector, and perhaps weeks of work for a network with unusual layers.
 
+**Only one thing to recognise?** A camera with a processor of its own does that beside an ESP32 or a small Raspberry Pi: [Choose a camera that thinks](choose-a-camera-that-thinks.md).
+
 ## Wait for the new Jetsons?
 
 NVIDIA has announced three modules. On 2026-12-29 none can be bought, and none has a price. Whether to wait is our own judgement.

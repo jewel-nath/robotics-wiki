@@ -63,6 +63,7 @@ COCO mAP, 1.7 ms on a T4 (TensorRT), 38.9 ms on CPU (ONNX); no GPU memory figure
 - **No detections, no error.** The shipped `yolo.yaml` subscribes Reliable (`reliability: 1`),
   so a best-effort camera delivers nothing; set `2` [3].
 - **3D boxes need TF** from each camera frame to `target_frame` ([tf2](../../software/ros2/tf2.md)) [3].
+- **In a camera with its own chip** the network must first be made into that chip's format, mostly from ONNX and only in the small sizes: [smart cameras](../../components/sensors/smart-camera.md#a-network-of-your-own).
 - **Engines do not travel.** Build TensorRT engines on the robot's own GPU and TensorRT [1];
   yolo_ros's TensorRT provider needs TensorRT 10 and falls back to CUDA with 11 [3].
 - **Jazzy YAML:** an empty list such as `cameras: []` stops yolo_ros; leave the key out [3].

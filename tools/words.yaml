@@ -57,6 +57,7 @@ component_kinds:  # `kind` of a model: exactly one, and of a page: those of its 
   servo-adapter: {folder: motor-drivers, name: Servo adapter, about: "connects servos to a computer or a microcontroller"}
   # sensors
   camera: {folder: sensors, name: Camera, about: "gives a picture without distances"}
+  smart-camera: {folder: sensors, name: Smart camera, about: "has its own processor, runs a neural network and sends out what it saw"}
   depth-camera: {folder: sensors, name: Depth camera, about: "gives a picture with distances, stereo cameras included"}
   2d-lidar: {folder: sensors, name: 2D lidar, about: "measures distances in one flat plane"}
   3d-lidar: {folder: sensors, name: 3D lidar, about: "measures distances in many directions"}

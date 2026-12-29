@@ -69,8 +69,8 @@ cells appear where the sensor looks, and a saved `.bt` reloads through `-p octom
 
 ## Alternatives
 
-Voxblox, UFOMap, Bonxai and NVIDIA's nvblox fill the same role (not reviewed here); SLAM choices:
-[Choose a SLAM system](../../guides/choose-a-slam-system.md).
+NVIDIA's [nvblox](nvblox.md) does it on a graphics chip and feeds Nav2 and NVIDIA's arm planner cuMotion; Voxblox, UFOMap and Bonxai fill the
+same role (not reviewed here). SLAM choices: [Choose a SLAM system](../../guides/choose-a-slam-system.md).
 
 ## Sources
 

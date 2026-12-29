@@ -3,12 +3,12 @@ type: guide
 name: Choose a lidar and a depth camera
 summary: Which sensors a robot needs to map a building, avoid what stands in it and pick things up - 2D lidars, 3D lidars and depth cameras compared by range, blind zone, view, price and the computer they need - and where to mount them.
 tags: [slam, nav2, lidar, depth-vision]
-keywords: [2d-lidar, 3d-lidar, depth-camera, rgb-d, stereo, wrist-camera, realsense, orbbec, zed, oak-d, rplidar, livox, obstacle-avoidance, manipulation, flash-lidar, sen0768]
+keywords: [2d-lidar, 3d-lidar, depth-camera, rgb-d, stereo, wrist-camera, realsense, orbbec, zed, oak-d, rplidar, livox, obstacle-avoidance, manipulation, flash-lidar, sen0768, monocular-depth, depth-anything, stereo-matching, foundationstereo]
 question: Which lidar and which depth camera should my robot have?
 options: [slamtec-rplidar, ldrobot-ld19, livox-mid-360, realsense-d400, orbbec-gemini-330, stereolabs-zed, luxonis-oak-d]
 recommendation: "A 2D lidar to map and find the way (RPLIDAR C1 at $69, an S2 for large or sunny places) and one depth camera at the front for everything outside its plane (Orbbec Gemini 335 at $264 or RealSense D435i at $399); a RealSense D405 or a plain wide camera on the wrist; a Livox Mid-360 only when the robot must see table tops and shelves all round."
 evidence: researched
-last_verified: 2026-12-28
+last_verified: 2026-12-29
 ---
 
 # Choose a lidar and a depth camera
@@ -66,6 +66,17 @@ width of the view and the error of the depth at your distance. Prices on
 - **Learned policies mostly want plain pictures.** ACT and most vision-language policies take colour images, not depth. Two cheap cameras
   that never move beat one good depth camera there: [Choose a robot learning policy](choose-a-robot-learning-policy.md).
 
+## Can a network replace the depth camera?
+
+| Your question | Answer |
+|---|---|
+| **One plain camera and a network** instead of a depth camera | No, not to stop, to dock or to grasp. It guesses distances from what things look like. In a test with a recorded drive through a corridor it found 77 % of what the lidar had, although a depth camera gave it the scale, and half of its extra obstacles were invented [8] |
+| The same **beside** a lidar or a depth camera | Yes. It fills in glass and dark things where the camera has nothing, if you tie its scale to the pixels that were measured |
+| **Two plain cameras and a network** | Yes, if both take their pictures at the same moment, are calibrated, and you have a Jetson. NVIDIA's ESS makes 32 depth pictures a second of 960 × 576 on an Orin Nano Super, 68 on an AGX Orin [9]. A ZED is just this, ready made |
+| A network **on the two infrared pictures of a RealSense** | Yes, when its own depth has holes. It costs you a good part of the Jetson |
+
+A depth camera for $264 to $399 gives metres on any computer, a Raspberry Pi included, so it stays our advice for the first robot. Which networks a product may use, and how fast each one is: [Depth from one or two pictures](../robot-learning/models/depth-from-pictures.md).
+
 ## Where to mount them
 
 - **Lidar:** level, 10 to 30 cm above the floor, with a free view all round. Whatever stands on the base, a column or legs, cuts a wedge
@@ -113,6 +124,7 @@ An arm hides part of the view, and it can hit the lidar. So look where others pu
 
 - **No lidar at all:** a depth or stereo camera with [RTAB-Map](../software/perception/rtab-map.md) maps a flat, with more care and a stronger
   computer.
+- **Several depth cameras and a Jetson:** [nvblox](../software/perception/nvblox.md) puts them into one 3D map on the graphics chip, for Nav2.
 - **It must know what a thing is, not how far away:** [Choose a camera that thinks](choose-a-camera-that-thinks.md).
 - **A lidar from a robot that you copy,** such as Hokuyo's or YDLIDAR's: [2D lidars of other makers](../components/sensors/2d-lidar.md).
 - **The camera sits metres away from a Jetson,** on a part that shakes, or outdoors in the rain: a depth camera on [GMSL2](../components/sensors/gmsl-camera.md), such as the Orbbec Gemini 335Lg.
@@ -131,3 +143,5 @@ An arm hides part of the view, and it can hit the lidar. So look where others pu
 5. [Open Robotics Discourse: where to put a lidar, with Nav2's maintainer (January 2026)](https://discourse.openrobotics.org/t/51703), accessed 2026-12-28
 6. [Hello Robot forum: obstacles that the lidar does not see](https://forum.hello-robot.com/t/834), accessed 2026-12-28
 7. [StereoPolicy, table 1 of version 3](https://arxiv.org/abs/2605.09989), accessed 2026-12-28
+8. [Bootstrap Perception Under Hardware Depth Failure, table II (March 2026)](https://arxiv.org/abs/2603.28890), accessed 2026-12-29
+9. [Isaac ROS DNN Stereo Depth 5.2: speeds](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_dnn_stereo_depth), accessed 2026-12-29

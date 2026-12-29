@@ -81,8 +81,8 @@ velocity commands and transferred to hardware zero-shot [3]. Version 2.0 added D
 motion tracking, used for crawling and cartwheels [2]. It also added terrain generation, ONNX
 export and IMU noise modelling [2]. Teleop uses a second upper body as leader arms plus a handheld PC
 (Steam Deck or ROG Ally X); since 2.0 a Meta Quest VR mode is also supported [2, 3]. A keyframe app
-edits animations such as push-ups and pull-ups [1, 2]. Stereo depth runs with FoundationStereo at
-10 Hz on the Jetson using TensorRT [2]. There is no ROS layer [1].
+edits animations such as push-ups and pull-ups [1, 2]. Stereo depth runs with [FoundationStereo](../robot-learning/models/depth-from-pictures.md) at
+10 Hz on the Jetson using TensorRT [2], with small pictures: the engine they offer takes 128 × 96 pixels [1]. There is no ROS layer [1].
 
 ### Simulation
 

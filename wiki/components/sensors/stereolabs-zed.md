@@ -57,7 +57,7 @@ Boards, boxes and the cameras with one eye (ZED X One, ZED R One) are on the pag
 
 - **No NVIDIA chip, no depth.** A Pi 5 or an Intel mini PC sees only two pictures.
 - **It shares the graphics chip with your policy.** On an 8 GB Orin Nano a depth network and a learned policy fight for memory. Work out both
-  before you buy.
+  before you buy. With one camera at 30 pictures a second the mode NEURAL takes 88 % of the graphics chip of an Orin Nano 8 GB, 70 % of an Orin NX 8 GB, 59 % of an Orin NX 16 GB and 26 % of an AGX Orin; NEURAL_LIGHT 36, 28, 23 and 11 %. An Orin Nano 4 GB reaches only 12 pictures a second in NEURAL. That is the maker's own table for SDK 5.0.1; 5.6 is quicker [7].
 - **White walls and dark rooms.** Without a projector it has nothing to match there. A RealSense or a Gemini does better indoors.
 - **USB 2 gives VGA at most** [4].
 
@@ -75,3 +75,4 @@ Boards, boxes and the cameras with one eye (ZED X One, ZED R One) are on the pag
 4. [Stereolabs docs: recommended computers for the ZED SDK](https://docs.stereolabs.com/docs/development/zed-sdk/specifications), accessed 2026-12-23
 5. [Stereolabs: ZED R series](https://www.stereolabs.com/products/zed-r), accessed 2026-12-29
 6. [Stereolabs docs: supported platforms](https://docs.stereolabs.com/docs/development/zed-sdk/supported-platforms), accessed 2026-12-29
+7. [Stereolabs docs: depth modes, speed on each Jetson](https://docs.stereolabs.com/docs/development/zed-sdk/modules/depth-sensing/depth-modes), accessed 2026-12-29

@@ -64,6 +64,7 @@ for FP16, and add quantize and dequantize nodes (NVIDIA's Model Optimizer) for I
   implicit INT8 calibration and `IPluginV2` are gone; port custom plugins to `IPluginV3` [1].
 - **Jetson lags x86:** JetPack 6.2 has 10.3, 7.2 and 7.2.1 have 10.16, 7.2.2 has 11.4.1 [4][6][7]. NVIDIA's guide names
   11.5.1 for JetPack 7.3 on AGX Orin and Thor [9], but that JetPack could not be downloaded on 2026-12-29.
+- **Wrong numbers without an error:** 10.3 on an Orin made nonsense of VGGT, 10.16 does not: [3D from several pictures](../models/3d-from-pictures.md#traps).
 - **Slow ROS start.** `force_engine_update` defaults to true, rebuilding the engine at every
   launch; save a plan and set it false [8].
 

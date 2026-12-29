@@ -158,7 +158,7 @@ Before reporting a model deployed:
 
 ## Distro differences
 
-- **Lyrical** (Isaac ROS 5.x, 5.1 released 2026-11-16): Isaac ROS 5 targets Lyrical with packages for Ubuntu
+- **Lyrical** (Isaac ROS 5.x, newest 5.2 of 2026-12-18, for JetPack 7.2.1): Isaac ROS 5 targets Lyrical with packages for Ubuntu
   24.04 from its own buildfarm and moves from NITROS type adaptation to `rosidl::Buffer` (new in Lyrical's
   rosidl, absent in Jazzy). Lyrical's Tier 1 platform is Ubuntu 26.04, for which no JetPack exists, so on Jetson
   use Isaac ROS's builds or a container. TensorRT Python bindings for Python 3.14 arrived in TensorRT 11.1.

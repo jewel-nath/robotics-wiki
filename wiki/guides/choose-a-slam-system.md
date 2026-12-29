@@ -76,8 +76,10 @@ GPS. The setup steps are in the [perception-slam](../../skills/perception-slam/S
 Without a page here: RKO-LIO (lidar-inertial odometry, MIT, apt, commits this month) [1][8];
 FAST-LIO2 (spinning and solid-state lidars, no ROS binary, GPL-2.0 by its LICENSE, BSD by its
 package.xml) [1][7]; MOLA (lidar odometry, Jazzy binaries) [1]; cuVSLAM, the library inside Isaac
-ROS Visual SLAM (mono, RGB-D, stereo or stereo plus IMU; NVIDIA GPUs only) [13]. Related:
-[GTSAM](../software/perception/gtsam.md) for your own smoother, [OctoMap](../software/perception/octomap.md) for 3D maps.
+ROS Visual SLAM (mono, RGB-D, stereo or stereo plus IMU; NVIDIA GPUs only) [13]. Networks that map from
+one plain camera, such as VGGT-SLAM and MASt3R-SLAM, are too slow and mostly not free for products:
+[3D from several pictures](../robot-learning/models/3d-from-pictures.md). Related:
+[GTSAM](../software/perception/gtsam.md) for your own smoother, [OctoMap](../software/perception/octomap.md) and [nvblox](../software/perception/nvblox.md) for 3D maps.
 
 ## Fuse odometry first
 

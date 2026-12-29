@@ -57,7 +57,7 @@ under 2 % at 4 m for the D455 [3]. [Compute the error](../../concepts/what-a-cam
 
 ## Traps
 
-- **Blank walls and dark cloth** give holes. The projector helps to about 3 m.
+- **Blank walls and dark cloth** give holes. The projector helps to about 3 m. On a Jetson a network can work out fuller depth from the two infrared pictures: [Depth from one or two pictures](../../robot-learning/models/depth-from-pictures.md).
 - **Several cameras that look at the same place** do not disturb each other much, unlike older depth cameras, but sunlight drowns the dots.
 - **The point cloud is heavy.** Ask for 640 × 480 at 15 pictures a second unless you need more.
 - **Measure from the right place.** Depth counts from a plane inside the camera, a few millimetres behind the glass.

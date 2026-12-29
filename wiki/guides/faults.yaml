@@ -650,6 +650,16 @@
     - {cause: "Light, table or thing differ from what it has seen", check: "Rebuild the scene of the recording", fix: "Record more, with more variety, where it fails"}
   pages: [skills/learn-robot-learning, wiki/guides/choose-a-robot-learning-policy]
 
+- id: compiled-network-is-wrong
+  group: learning
+  symptom: The network is right on the PC and gives nonsense on the Jetson, without an error
+  also: [tensorrt, trtexec, onnx, engine, flat planes, distorted output, wrong depth, fp16, jetpack 6, orin, vggt]
+  causes:
+    - {cause: "The pictures are prepared differently: size, order of the colours, scale of the values", check: "Give both the same saved input, not the camera", fix: "The same preparation as in the training"}
+    - {cause: "FP16 is too coarse for a layer", check: "Compile once without `--fp16` and compare both with ONNX Runtime: `polygraphy run model.onnx --trt --onnxrt`", fix: "Keep that layer, or the whole network, in FP32"}
+    - {cause: "A fault in TensorRT 10.3 of JetPack 6.2, confirmed by NVIDIA for VGGT on Orin", check: "Is it wrong in FP32 too, and right in ONNX Runtime?", fix: "TensorRT 10.16: it comes with JetPack 7.2, or beside the old one on 6.2.2"}
+  pages: [wiki/robot-learning/models/3d-from-pictures, wiki/robot-learning/frameworks/tensorrt, skills/learn-edge-deployment]
+
 - id: good-loss-bad-robot
   group: learning
   symptom: The training looks good, but the robot fails

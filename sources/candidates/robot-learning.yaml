@@ -37,3 +37,11 @@ refused:
   # step E7: the tools for robot models. yourdfpy, xacrodoc, robot_descriptions, urdf-loaders and urdf-viz have a line in the guide "Get from CAD to a robot model"
   - {name: "Bubblify, URDFly", why: "no licence file, so nobody may build on them. Named in the guide with this reason; look again when one is added", from: [awesome-urdf], date: 2026-12-25}
   - {name: "iDynTree", why: "a library on the dynamics of humanoids in C++; for reading, checking and changing a URDF yourdfpy is simpler, and for computing Pinocchio is", from: [awesome-urdf], date: 2026-12-25}
+  # step S1: depth and 3D from pictures. The kept ones are on the pages depth-from-pictures, 3d-from-pictures, point-trackers and nvblox
+  - {name: "Depth Pro, Depth Pro 2, MoGe-2, MoGe-3, UniDepth V2, UniK3D, Metric3D v2", why: "a line each in the table of depth-from-pictures, no page: their weights are for research only or, Metric3D, name no licence, and Depth Anything 3 has free ones", from: [search], date: 2026-12-29}
+  - {name: "S2M2, OpenStereo, FoundationGeo, InfiniDepth, MetricAnything", why: "the first two forbid business use. The others were seen in one table of results only and not studied: they are large, and no robot that runs them turned up", from: [search], date: 2026-12-29}
+  - {name: "LightStereo, BANet, RT-MonSter++, HITNet", why: "stereo networks for small chips. Lite Any Stereo V2 beats the first three in its own paper; HITNet is from 2021 and was not looked at", from: [search], date: 2026-12-29}
+  - {name: "Camera Depth Models of ByteDance", why: "a line in depth-from-pictures: weights CC BY-NC, and LingBot-Depth does the same with free ones", from: [search], date: 2026-12-29}
+  - {name: "FlashStereo", why: "makes FoundationStereo quicker on an AGX Orin, but one person's young program for weights that no product may use", from: [search], date: 2026-12-29}
+  - {name: "DUSt3R, MASt3R, MASt3R-SLAM, Pi3, VGGT-Omega, HunyuanWorld-Mirror, VGGT-SLAM", why: "a line each in 3d-from-pictures, no page: non-commercial, or not allowed in the EU, or a research program that no robot needs yet", from: [search], date: 2026-12-29}
+  - {name: "CoWTracker, Track-On, SpatialTracker", why: "point trackers: the first is for research only and needs 20 GB, the other two ran at less than one picture a second on an Orin Nano", from: [search], date: 2026-12-29}

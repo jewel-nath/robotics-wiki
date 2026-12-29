@@ -78,7 +78,7 @@ From the five posts. A tick means that the wiki has it, so do not research it ag
 
 | # | Step | What to research | State |
 |---|---|---|---|
-| S1 | **Depth and 3D from pictures** | Depth Anything (which version is the newest), Depth Pro, FoundationStereo, VGGT, MASt3R, CoTracker, nvblox, Gaussian splatting: licence first, then speed on a Jetson | open |
+| S1 | **Depth and 3D from pictures** | Depth Anything (which version is the newest), Depth Pro, FoundationStereo, VGGT, MASt3R, CoTracker, nvblox, Gaussian splatting: licence first, then speed on a Jetson | done 2026-12-29 |
 | S2 | **NVIDIA's robot software** | Isaac ROS as a page of its own, cuVSLAM, nvblox, DeepStream, Holoscan, Jetson AI Lab: what runs on which module | open |
 | S3 | **Models on small chips** | how a network gets onto Hailo, Rockchip (RKNN), RDK, Grove Vision AI and ESP32; Edge Impulse, SenseCraft | open |
 | S4 | **Voice on the robot** | Whisper and its small relatives, Piper (the voice, not the arm), wake words, llama.cpp and Ollama; goes with H3 | done 2026-12-29 |
@@ -123,6 +123,7 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | [XIAO STM32C5](https://www.seeedstudio.com/XIAO-STM32C5-p-7011.html): two CAN FD, one with its transceiver on the board | H5 | a tiny node on a bus of joint motors | has its row. Named again in step H12 |
 | [HEXFELLOW](https://www.hexfellow.com/): bases, a wheel module and an arm, with a Python SDK and a ROS wrapper | H5 | a maker of research bases that the list did not name | part of step R3 |
 | Stereolabs' ZED R, Orbbec's Gemini 305g and 345Lg: depth cameras on GMSL2 | H5 | new, and proof against water | have their rows. Compared with the others in step H13 |
+| Papers behind depth from pictures: [a failing depth camera calibrates a network](https://arxiv.org/abs/2603.28890), [Fast-FoundationStereo](https://arxiv.org/abs/2512.11130), [Lite Any Stereo V2](https://arxiv.org/abs/2606.24457), [LingBot-Depth](https://arxiv.org/abs/2601.17895), [K-Track](https://arxiv.org/abs/2512.10628), [VGGT-SLAM 2.0](https://arxiv.org/abs/2601.19887) | S1 | the first is the best fit for a builder | sources on the new pages; rows in the papers are decided in step S5 |
 
 **Leads for the open steps.** Seen on the way and not checked, with prices of 2026-12-29:
 

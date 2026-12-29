@@ -70,6 +70,7 @@ per image with 100+ objects on an H200 [4]; no repo gives GPU memory figures.
 ## Alternatives
 
 EdgeTAM (Apache-2.0, 16 FPS on an iPhone 15 Pro Max, by Meta) [7], MobileSAM (Apache-2.0) [8].
+To follow single points instead of a mask: [point trackers](point-trackers.md).
 
 ## Sources
 

@@ -24,7 +24,7 @@ What you see, what it is likely to be, and how to find out. For your own robot a
 5. **Ask what was changed last.** It is the likeliest cause of all.
 
 <!-- index:start -->
-**75 faults** in 10 groups.
+**76 faults** in 10 groups.
 
 | Group | What you see |
 |---|---|
@@ -35,7 +35,7 @@ What you see, what it is likely to be, and how to find out. For your own robot a
 | [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; My I2C sensor is not found, or vanishes while the robot drives; The robot thinks that it turns while it stands still; A drone sinks, climbs or misjudges its height as soon as the motors run; A drone wanders although it should hold its place; The talking robot answers its own voice, or stops in the middle of a sentence |
 | [ROS 2](#ros-2) | The topic is there, but nothing arrives; My laptop does not see the robot's topics; RViz says "No transform" or shows the robot in pieces; The robot jumps between two places in RViz; A node freezes after it calls a service; I changed the code or a setting, and nothing changes; The controller manager waits for ever, or a controller does not start; The base ignores /cmd_vel; It works in my terminal but not as a service at start-up |
 | [Maps and driving](#maps-and-driving) | The robot drifts away from its place on the map; The map has double or bent walls; Nav2 does not start, or stops after a minute; The robot sees obstacles that are not there; The robot brushes corners or drives into things; The robot swings left and right on its way, or creeps at the goal |
-| [Learned policies](#learned-policies) | The trained policy moves strangely or does nonsense; The training looks good, but the robot fails; The arm stops for a moment again and again while the policy runs; It works in simulation but not on the robot; Training or the model stops with "out of memory" |
+| [Learned policies](#learned-policies) | The trained policy moves strangely or does nonsense; The network is right on the PC and gives nonsense on the Jetson, without an error; The training looks good, but the robot fails; The arm stops for a moment again and again while the policy runs; It works in simulation but not on the robot; Training or the model stops with "out of memory" |
 | [Simulation and models](#simulation-and-models) | The robot explodes, shakes or flies away in simulation; The robot falls through the floor in simulation; The robot is invisible, huge or tiny in the viewer; The simulated robot does not move; The parked robot creeps, or slips on the simulated floor; The simulation runs much slower than real time |
 | [Printed parts and circuit boards](#printed-parts-and-circuit-boards) | A printed part breaks, bends or gets soft; Screws come loose, and the robot rattles; My own circuit board does not work; Wi-Fi is good on the desk and bad in the robot |
 
@@ -585,6 +585,14 @@ More: [skill nav-planning](../../skills/nav-planning/SKILL.md).
 3. **Light, table or thing differ from what it has seen.** Check: Rebuild the scene of the recording. Do: Record more, with more variety, where it fails.
 
 More: [skill learn-robot-learning](../../skills/learn-robot-learning/SKILL.md), [Choose a robot learning policy](choose-a-robot-learning-policy.md).
+
+### The network is right on the PC and gives nonsense on the Jetson, without an error
+
+1. **The pictures are prepared differently: size, order of the colours, scale of the values.** Check: Give both the same saved input, not the camera. Do: The same preparation as in the training.
+2. **FP16 is too coarse for a layer.** Check: Compile once without `--fp16` and compare both with ONNX Runtime: `polygraphy run model.onnx --trt --onnxrt`. Do: Keep that layer, or the whole network, in FP32.
+3. **A fault in TensorRT 10.3 of JetPack 6.2, confirmed by NVIDIA for VGGT on Orin.** Check: Is it wrong in FP32 too, and right in ONNX Runtime? Do: TensorRT 10.16: it comes with JetPack 7.2, or beside the old one on 6.2.2.
+
+More: [3D from several pictures](../robot-learning/models/3d-from-pictures.md), [TensorRT](../robot-learning/frameworks/tensorrt.md), [skill learn-edge-deployment](../../skills/learn-edge-deployment/SKILL.md).
 
 ### The training looks good, but the robot fails
 

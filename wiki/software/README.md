@@ -59,6 +59,7 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [Kalibr](perception/kalibr.md) | tool | perception | — | BSD-4-Clause AND LGPL-3.0-or-later | — | cli | 2026-11-23 |
 | [KISS-ICP](perception/kiss-icp.md) | library | perception | — | MIT | — | cli | 2026-11-23 |
 | [LIO-SAM](perception/lio-sam.md) | library | perception | — | BSD-3-Clause | — | cli | 2026-11-23 |
+| [nvblox](perception/nvblox.md) | library | perception | — | Apache-2.0 | — | cli | 2026-12-29 |
 | [OctoMap](perception/octomap.md) | library | perception | — | BSD-3-Clause | — | cli | 2026-11-23 |
 | [Open3D](perception/open3d.md) | library | perception | — | MIT | — | script | 2026-11-23 |
 | [OpenCV](perception/opencv.md) | library | perception | — | Apache-2.0 | — | script | 2026-11-23 |

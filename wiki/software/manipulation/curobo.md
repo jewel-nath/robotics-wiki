@@ -20,7 +20,7 @@ last_verified: 2026-11-25
 # cuRobo
 
 cuRobo runs motion generation on an NVIDIA GPU: batched kinematics and IK, sphere-based collision
-checking (cuboids, meshes, voxel grids, ESDFs from depth), graph planning, trajectory optimisation
+checking (cuboids, meshes, voxel grids, ESDFs, which it makes itself from depth pictures since v0.8.0; before that it took them from [nvblox](../perception/nvblox.md)), graph planning, trajectory optimisation
 and MPC, on PyTorch, CUDA and Warp [1]. Builders use it for arm motions in milliseconds or many IK
 problems at once. From NVIDIA Research; **Apache-2.0 since cuRoboV2 (2026-04-18)**; up to v0.7.8
 the NVIDIA License allowed only non-commercial research or evaluation [1]. Newest tag v0.9.0

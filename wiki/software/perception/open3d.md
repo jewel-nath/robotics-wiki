@@ -137,7 +137,7 @@ out = point_cloud2.create_cloud_xyz32(msg.header, np.asarray(pcd.points))  # kee
 ## Alternatives
 
 - [PCL](pcl.md) for C++ and ROS 2 nodes; [CloudCompare](cloudcompare.md) as a GUI.
-- [OctoMap](octomap.md) for occupancy; [KISS-ICP](kiss-icp.md) and [RTAB-Map](rtab-map.md) when
+- [OctoMap](octomap.md) for occupancy, [nvblox](nvblox.md) for a live map on an NVIDIA chip; [KISS-ICP](kiss-icp.md) and [RTAB-Map](rtab-map.md) when
   you need odometry or SLAM rather than offline registration.
 - Viewing live data: [Rerun](../ros2/rerun.md), [Foxglove](../ros2/foxglove.md). Other Python
   3D libraries (trimesh, PyVista) were not reviewed.

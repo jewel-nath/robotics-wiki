@@ -87,6 +87,20 @@ From the five posts. A tick means that the wiki has it, so do not research it ag
 
 **The posts are pointers, not sources.** One gives $249 for the Jetson Orin Nano Super; NVIDIA's own list says $399 since July 2026, as the wiki does.
 
+### Parts in 3D
+
+From the owner, 2026-12-29: the [Electronic Parts 3D Library](https://github.com/sin1n24/electronic-parts-3d) of sin1's studio, 435 parts, version 1.15.0. Its own drawings are CC BY 4.0; the folders converted from the makers'
+files are MIT (Adafruit, M5Stack), Apache-2.0 (Waveshare) and CC BY-SA 4.0 (Espressif). V1 comes after H6, the others when their parts have rows.
+
+| # | Step | What to do | State |
+|---|---|---|---|
+| V1 | **A part that one can turn** | registry entry at one commit; the 3D stage of the robots for components too; about 20 parts whose number is exactly that of a row; under each its credit, a link to the CAD file and "not checked against the real part". The photo stays the picture of the part | open |
+| V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | open |
+| V3 | **M5Stack and more boards** | with step H10: 64 products of M5Stack, Arduino, Raspberry Pi | open |
+| V4 | **Parts together** | one trial picture for one guide, such as the parts of a small driving robot laid out and joined; more only if it explains better than words | open |
+
+Espressif's modules stay a link until the owner decides on CC BY-SA, which [tools/schema.yaml](../tools/schema.yaml) does not list for models.
+
 ## 6. Found on the way
 
 What turned up during a step and was not on the list. "Would somebody who builds a robot choose better because of it?" A yes becomes a step N1, N2 and so on, done after the others.

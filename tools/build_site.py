@@ -34,6 +34,7 @@ import sys
 import textwrap
 import urllib.parse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -653,6 +654,7 @@ def main_headings(page: Page) -> list[tuple[str, str]]:
 # ---- the pages ----
 
 
+@functools.cache
 def template(name: str) -> string.Template:
     return string.Template(read_text(LOOK / name))
 
@@ -2837,13 +2839,21 @@ def write_redirects(pages: dict[str, Page]) -> list[str]:
 
 
 def ids_of(address: str) -> set[str]:
-    return set(re.findall(r'\sid="([^"]+)"', read_text(SITE / address)))
+    return ids_in(read_text(SITE / address))
+
+
+def ids_in(text: str) -> set[str]:
+    return set(re.findall(r'\sid="([^"]+)"', text))
 
 
 def broken_links() -> list[str]:
     """Every link of the built site that leads to no file or to no heading."""
-    built = {path.relative_to(SITE).as_posix(): read_text(path) for path in SITE.rglob("*.html")}
-    ids = {name: ids_of(name) for name in built}
+    found = {path.relative_to(SITE).as_posix(): path for path in SITE.rglob("*")}
+    folders_of_site = {name for name, path in found.items() if path.is_dir()} | {"."}
+    names = [name for name in found if name.endswith(".html")]
+    with ThreadPoolExecutor() as readers:  # Windows is slow to open a file, and there are many
+        built = dict(zip(names, readers.map(lambda name: read_text(found[name]), names)))
+    ids = {name: ids_in(text) for name, text in built.items()}
     broken = []
     for name, text in built.items():
         links = re.findall(r'(?:href|src)="([^"]*)"', text)
@@ -2853,8 +2863,8 @@ def broken_links() -> list[str]:
                 continue
             file, _, anchor = target.partition("#")
             file = posixpath.normpath(posixpath.join(posixpath.dirname(name), file.partition("?")[0])) if file else name
-            file = posixpath.join(file, "index.html") if (SITE / file).is_dir() else file
-            if not (SITE / file).is_file():
+            file = posixpath.normpath(posixpath.join(file, "index.html")) if file in folders_of_site else file
+            if file not in found or file in folders_of_site:
                 broken.append(f"{name}: no file for {target}")
             elif anchor and file in ids and anchor not in ids[file]:
                 broken.append(f"{name}: no heading for {target}")

@@ -3,7 +3,7 @@
 What this wiki is for, what comes next, and why things are as they are. **Two minutes take you through the roadmap; the rest is there to look things
 up.** How to use the wiki stands in the [README](../README.md), how to change it in [AGENTS.md](../AGENTS.md). The long plan of November and December 2026, with every phase and list, is in Git: `git show 5193158:docs/plan.md`.
 
-**State on 2026-12-25:** all that was planned so far is written, and the website shows it. New work goes to the branch `restructure` first; a push to `main` publishes it, on the owner's word.
+**State on 2026-12-25:** all that was planned so far is written, and the website shows it. New work goes to the branch `research` first; a push to `main` publishes it, on the owner's word.
 
 ## What it is for
 

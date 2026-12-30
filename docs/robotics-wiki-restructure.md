@@ -1,6 +1,6 @@
 # Robotics Wiki: restructure plan
 
-**State:** names and groups approved by the owner on 2026-12-24. Work goes on in the branch `restructure`. The website's new look has
+**State:** names and groups approved by the owner on 2026-12-24. The branch `restructure` was merged into `main` and deleted on 2026-12-30; new work goes to the branch `research`. The website's new look has
 [a plan of its own](robotics-wiki-website-redesign.md).
 
 **Goal:** somebody who starts a robot finds the right robot to copy, the right component with its price and shop, the tools for the job, and

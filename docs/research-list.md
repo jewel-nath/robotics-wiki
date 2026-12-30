@@ -32,7 +32,7 @@ stepper drivers, and no row of those kinds exists.
 4. Every figure has its source, its date and its mark. Prices are in USD, from the maker's shop if it has one.
 5. Before a row, look whether it is there. Before a course, paper or model, look in [candidates](../sources/candidates/) whether it was refused.
 6. Every new row gets a picture where one can be had.
-7. At the end of a step run `uv run tools/build_index.py` and `uv run tools/lint.py`, make one commit on `restructure`, and set the step to
+7. At the end of a step run `uv run tools/build_index.py` and `uv run tools/lint.py`, make one commit on `research`, and set the step to
    done here. A push needs the owner's word.
 
 ## 3. Hardware, in this order
@@ -202,7 +202,7 @@ The leads in section 6 say where each step begins. A large step, such as H13, is
 2. A fresh child opens the sources and compares every new number, price, version and link. It writes corrections and changes nothing itself.
 3. The lead puts them in and runs `uv run tools/build_index.py`, `uv run tools/lint.py`, `uv run tools/build_site.py` and `uv run tools/site/search_test.py`.
    0 errors, 0 broken links; of the search questions only "esp32 drone" may fail.
-4. The step is set to done with its date, one commit on `restructure`, a short report, then the next step.
+4. The step is set to done with its date, one commit on `research`, a short report, then the next step.
 
 A browser is Playwright's own, never the owner's Chrome. No push without the owner's word, and nothing on `main`: that publishes the site.
 
@@ -218,6 +218,6 @@ A browser is Playwright's own, never the owner's Chrome. No push without the own
 
 ```text
 Read AGENTS.md, templates/README.md, docs/frontmatter.md and docs/research-list.md. You lead the research; child agents do it.
-Make the branch restructure from main if it is not there, and check that git status is clean. Then go on at section 7, "Resume here": first the open check of H9, then H10, and so on
-until no step is open. The rules in section 2 hold. One commit for each step on restructure. Do not push.
+Make the branch research from main if it is not there, and check that git status is clean. Then go on at section 7, "Resume here": first the open check of H9, then H10, and so on
+until no step is open. The rules in section 2 hold. One commit for each step on research. Do not push.
 ```

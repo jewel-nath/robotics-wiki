@@ -2,7 +2,7 @@
 
 The programs and platforms you design, simulate, program and build in, from [FreeCAD](design/freecad.md) and [KiCad](design/kicad.md) to a
 [slicer](design/slicers.md), and the libraries, frameworks and ROS 2 packages to build a
-robot's software on: navigation, SLAM, motion planning, perception, control and firmware. To choose between them, start with the
+robot's software on: navigation, SLAM, motion planning, perception, control and firmware (including on-chip speech with [ESP-SR](firmware/esp-sr.md) and [Edge Impulse keyword spotting](firmware/edge-impulse-kws.md)). To choose between them, start with the
 [guides](../guides/README.md). `first-class` tools also have skills and a tested set-up here; `documented` ones have their page only.
 
 <!-- index:start -->
@@ -24,8 +24,9 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [ArduPilot](firmware/ardupilot.md) | framework | firmware | — | GPL-3.0-or-later | — | cli | 2026-11-27 |
 | [can-utils and SocketCAN](firmware/can-utils.md) | tool | firmware | documented | (GPL-2.0-only OR BSD-3-Clause) AND GPL-2.0-only AND LGPL-2.0-only | — | cli | 2026-11-27 |
 | [CANopenNode](firmware/canopennode.md) | library | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
+| [Edge Impulse keyword spotting](firmware/edge-impulse-kws.md) | tool | firmware | documented | BSD-3-Clause-Clear for inferencing-sdk-cpp; proprietary Studio and EON Compiler (free Developer plan restricts commercial deployment) | — | cli | 2026-12-31 |
 | [ESP-IDF](firmware/esp-idf.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
-| [ESP-SR](firmware/esp-sr.md) | library | firmware | — | Espressif MIT, only on Espressif's chips | — | cli | 2026-12-29 |
+| [ESP-SR](firmware/esp-sr.md) | library | firmware | — | Espressif MIT, only on Espressif's chips | — | cli | 2026-12-31 |
 | [FreeRTOS](firmware/freertos.md) | library | firmware | — | MIT | — | cli | 2026-11-27 |
 | [LVGL](firmware/lvgl.md) | library | firmware | — | MIT | — | cli | 2026-12-24 |
 | [micro-ROS](firmware/micro-ros.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-12-30 |

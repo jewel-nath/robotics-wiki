@@ -13,7 +13,7 @@ last_verified: 2026-12-29
 # Microphones, loudspeakers and amplifiers
 
 Which microphones for your robot, what "5 m" is worth, where they go and how the robot does not hear itself: [Choose ears for a robot](../../guides/choose-ears-for-a-robot.md).
-The software that understands and speaks: [Give a robot a voice](../../guides/give-a-robot-a-voice.md).
+The software that understands and speaks: [Give a robot a voice](../../guides/give-a-robot-a-voice.md) on a Raspberry Pi, Jetson or PC, and [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md) on a microcontroller.
 This page is about the parts.
 
 <!-- models:start -->

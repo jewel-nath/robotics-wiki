@@ -1,9 +1,9 @@
 ---
 type: tool
 name: ESP-SR
-summary: Espressif's free speech library for its own chips - a wake word, up to 300 spoken commands in English or Chinese without the internet, and the removal of echo and noise from the microphone - for a robot that listens; it writes no free text and knows no commands in other languages.
+summary: Espressif's free speech library (ESP-SR) and example framework (ESP-Skainet) for its own chips - wake words (WakeNet), up to 300 spoken commands in English or Chinese (MultiNet), echo and noise removal (AFE), and Chinese-only speech synthesis (ESP-TTS); no open-vocabulary STT and no Bangla.
 tags: [esp32, voice, edge-ai]
-keywords: [esp-sr, wakenet, multinet, wake-word, hotword, speech-recognition, voice-commands, offline, echo-cancellation, aec, noise-suppression, beamforming, vad, afe, esp-skainet, esp-idf, esp32-s3, esp32-p4, esp32-s31, microphone]
+keywords: [esp-sr, wakenet, multinet, esp-tts, wake-word, hotword, speech-recognition, speech-synthesis, tts, voice-commands, offline, echo-cancellation, aec, noise-suppression, beamforming, vad, afe, esp-skainet, esp-idf, esp32-s3, esp32-p4, esp32-s31, esp32-c3, microphone]
 kind: library
 area: firmware
 support:
@@ -14,30 +14,30 @@ platforms: [linux, windows, macos]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-31
 ---
 
 # ESP-SR
 
-Lets a robot with an ESP32 hear its name, understand short orders and clean the voice before it goes to a server, all on the chip. It is a component for
-[ESP-IDF](esp-idf.md) from the maker of the chip. [xiaozhi-esp32](xiaozhi-esp32.md) uses it to wake up.
+Lets a robot with an ESP32 hear its name, understand short orders, speak Chinese prompts and clean the voice before it goes to a server, all on the chip. **ESP-SR** is the core component for [ESP-IDF](esp-idf.md); **[ESP-Skainet](https://github.com/espressif/esp-skainet)** wraps it with ready example applications and board audio drivers [4][10]. [xiaozhi-esp32](xiaozhi-esp32.md) uses ESP-SR to wake up. For all ESP32 speech options compared: [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md).
 
 ## When to use it
 
 | Part | What it does | Chips [1] |
 |---|---|---|
-| WakeNet | hears a wake word, up to five for each model [2] | ESP32, S2, S3, S31, P4, C3, C5, C6 |
+| WakeNet | hears a wake word, up to five for each model [2]; WakeNet10 covers 8 languages (Chinese, English, Japanese, French, German, Spanish, Portuguese, Russian) and lightweight `s` variants (`WakeNet9s`/`WakeNet10s`) fit chips without SIMD or PSRAM [1] | ESP32, S2, S3, S31, P4, C3, C5, C6 |
 | MultiNet | up to 300 commands in English or Chinese that you write as text, without training [1][3] | S3, P4, S31 |
-| Audio front end | takes the robot's own voice and noise out of the microphone, for one to four microphones | S3, P4, S31 |
+| Audio front end (AFE) | takes the robot's own voice and noise out of the microphone, for one to four microphones | S3, P4, S31 |
+| ESP-TTS (`esp_tts`) | offline concatenative speech synthesis, **Chinese only** (16 kHz, 16-bit mono PCM; about 2.2 MB flash partition and 20 KB runtime RAM, maker's figures) [9] | ESP32, S3, P4 (S3/P4 recommended) |
 
 - **"Stop", "come here", "light on" without the internet:** WakeNet and MultiNet on an ESP32-S3.
 - **A free talk with a model:** take the front end and the wake word only, and send the sound to a server. [Choose the firmware](../../guides/choose-voice-firmware.md).
-- **Commands in Bangla or any language but English and Chinese:** not with this library. Send the sound to a server.
+- **Commands in Bangla, or English/Bangla offline TTS:** not with this library. ESP-TTS speaks only Chinese [9], and MultiNet knows only English and Chinese [3]. Use [Edge Impulse keyword spotting](edge-impulse-kws.md) for custom Bangla keywords, pre-recorded clips for Bangla replies, or send audio to a computer.
 - **Never as the only way to stop a robot.** In the maker's own test at 3 m, one English command in ten was missed when others talked [3]. [A red button](../../guides/size-the-power-and-the-emergency-stop.md#8-the-emergency-stop) comes first.
 
 ## Setup
 
-You need an ESP32-S3 with PSRAM and a digital microphone. The ready examples are in Espressif's [ESP-Skainet](https://github.com/espressif/esp-skainet) [4]; `en_speech_commands_recognition` wakes at "Hi ESP" and then listens. In your own project, with ESP-IDF 5.0 or newer [1]:
+You need an ESP32-S3 or ESP32-P4 with PSRAM and a digital microphone for MultiNet and AFE (WakeNet9s/10s alone also runs on ESP32-C3 without PSRAM) [1][10]. The ready examples and board drivers are in Espressif's [ESP-Skainet](https://github.com/espressif/esp-skainet) [4][10] (Espressif MIT code with binary model terms), targeting boards such as ESP32-S3-Korvo-1/2, ESP-BOX and ESP32-P4-Function-EV; `en_speech_commands_recognition` wakes at "Hi ESP" and then listens. For Chinese TTS (`esp_tts`), map the `voice_data` partition (~2.2 MB in flash) and stream 16 kHz PCM blocks to I2S [9]. In your own project, with ESP-IDF 5.0 or newer [1]:
 
 ```bash
 idf.py add-dependency "espressif/esp-sr^3.0.0"
@@ -62,12 +62,14 @@ idf.py add-dependency "espressif/esp-sr^3.0.0"
 
 ## Alternatives
 
+- [Edge Impulse keyword spotting](edge-impulse-kws.md): custom wake words or short commands in Bangla or any other language, even without PSRAM.
+- [Oído and Ito](../../robot-learning/models/oido.md): open-vocabulary English STT and neural TTS on ESP32-S3 (non-commercial weights), plus permissive ESP32-S3/P4 peers in [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md).
 - [ESPHome with Home Assistant](../../guides/choose-voice-firmware.md#options-compared): speech in dozens of languages, on a computer in the house.
 - On a Raspberry Pi or a Jetson: [a program that runs there](../../guides/choose-a-robot-computer.md), not this one.
 
 ## Sources
 
-1. [ESP-SR: README, news and change log](https://github.com/espressif/esp-sr), accessed 2026-12-25
+1. [ESP-SR: README, news and change log](https://github.com/espressif/esp-sr), accessed 2026-12-31
 2. [ESP-SR docs: WakeNet](https://docs.espressif.com/projects/esp-sr/en/latest/wake_word_engine/README.html), accessed 2026-12-25
 3. [ESP-SR docs: MultiNet](https://docs.espressif.com/projects/esp-sr/en/latest/speech_command_recognition/README.html), accessed 2026-12-29
 4. [ESP-SR docs: getting started with ESP-Skainet](https://docs.espressif.com/projects/esp-sr/en/latest/getting_started/readme.html), accessed 2026-12-25
@@ -75,3 +77,5 @@ idf.py add-dependency "espressif/esp-sr^3.0.0"
 6. [ESP-SR docs: a wake word of your own](https://docs.espressif.com/projects/esp-sr/en/latest/wake_word_engine/ESP_Wake_Words_Customization.html), accessed 2026-12-25
 7. [ESP-SR docs: audio front end, with its tables for each chip](https://docs.espressif.com/projects/esp-sr/en/latest/audio_front_end/README.html), accessed 2026-12-29
 8. [Makerfabs MaTouch ESP32-S3 7.5 Eink AI Mic Array: the voice example, `speech_recognizer.c`](https://github.com/Makerfabs/MaTouch-ESP32-S3-7.5-Eink-AI-Mic-Array/blob/main/example/Voice_EPD_SD_Display/main/middleware/speech_recognizer.c), accessed 2026-12-29
+9. [ESP-SR docs: speech synthesis (ESP-TTS)](https://docs.espressif.com/projects/esp-sr/en/latest/esp32s3/speech_synthesis/readme.html), accessed 2026-12-31
+10. [ESP-Skainet: repository, examples and board support](https://github.com/espressif/esp-skainet), accessed 2026-12-31

@@ -15,7 +15,7 @@ platforms: [linux, windows, macos]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-31
 ---
 
 # Piper TTS and other small voices
@@ -29,7 +29,7 @@ The whole chain: [Give a robot a voice](../../guides/give-a-robot-a-voice.md).
 - **A robot of your own, a lesson, open source:** Piper. It speaks faster than real time even on a Raspberry Pi 4: 0.35 s of work for each second of speech with four threads, 0.81 s with one [1].
 - **A closed product:** first read [the two licences](#two-licences-engine-and-voice). Often another voice is the easier way, but look at its helper too: Kokoro, Kitten, Inflect-Nano, tiny-swara and sherpa-onnx use or contain espeak-ng, which is GPL like Piper. Phonon and Indic Tiny TTS do without it.
 - **English only, and the voice should sound more human:** Kokoro on a Jetson or a PC, Phonon or Kitten on a processor. See [Alternatives](#alternatives).
-- **Always the same twenty sentences?** Make them once on a PC, listen, and store the sound files. That is the safest voice of all.
+- **Always the same twenty sentences?** Make them once on a PC, listen, and store the sound files. That is the safest voice of all, and it is also the practical offline path for Bangla or English replies on an [ESP32](../../guides/choose-speech-for-an-esp32.md).
 
 ## Two licences, engine and voice
 
@@ -98,6 +98,8 @@ Load the voice once and keep the program running: loading took 0.4 s on our PC. 
 | [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | English | first sound after about 0.13 s on a Jetson Thor's processor; used by [Speech Basis](https://github.com/jetsonhacks/speech-basis) | Apache-2.0. **The larger 40M models forbid business use** |
 | [Inflect-Nano v2](https://huggingface.co/owensong/Inflect-Nano-v2) | English | 8 MB, first sentence in 0.21 s on a Raspberry Pi 5 [7] | Apache-2.0, but it needs espeak-ng (GPL) in the same program |
 | [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) | 7 from Europe | copies a voice from a recording; needs PyTorch | code MIT, model CC BY 4.0 after you accept its terms |
+
+**On a microcontroller (ESP32-S3 or ESP32-P4):** Piper does not fit in microcontroller RAM. For offline on-chip synthesis see [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md) — [Ito](oido.md), `esp32-p4-tts`, `vtts` and `ESP8266SAM` for English, and [ESP-TTS](../../software/firmware/esp-sr.md) for Chinese. For Bangla on an ESP32, pre-render Piper clips on a PC or stream from a computer.
 
 **No longer a good start:** Supertonic, archived by its maker in September 2026, and MeloTTS, unchanged since December 2024. [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) runs most of these from one program, Piper's voices too.
 

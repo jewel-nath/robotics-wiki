@@ -45,3 +45,8 @@ refused:
   - {name: "FlashStereo", why: "makes FoundationStereo quicker on an AGX Orin, but one person's young program for weights that no product may use", from: [search], date: 2026-12-29}
   - {name: "DUSt3R, MASt3R, MASt3R-SLAM, Pi3, VGGT-Omega, HunyuanWorld-Mirror, VGGT-SLAM", why: "a line each in 3d-from-pictures, no page: non-commercial, or not allowed in the EU, or a research program that no robot needs yet", from: [search], date: 2026-12-29}
   - {name: "CoWTracker, Track-On, SpatialTracker", why: "point trackers: the first is for research only and needs 20 GB, the other two ran at less than one picture a second on an Orin Nano", from: [search], date: 2026-12-29}
+  # speech on microcontrollers and edge devices: kept pages are choose-speech-for-an-esp32, oido, edge-impulse-kws, plus extensions to esp-sr, whisper, piper-tts and wake-words
+  - {name: "TinySpeech", why: "2020 research architecture paper (arXiv:2008.04245) with only small community MIT ports and no official SDK; covered in wake-words and choose-speech-for-an-esp32", from: [search], date: 2026-12-31}
+  - {name: "thoratsr7/TinyASR", why: "community Hugging Face companion repo adding unwrapped float32 checkpoints for dkaraush/tinyasr (Apache-2.0 since 2026-12-29); covered on the whisper page", from: [search], date: 2026-12-31}
+  - {name: "esp32-pie-asr, whistle-esp32, esp32-p4-tts, babytalk, vtts", why: "young 2026 ESP32-S3 and ESP32-P4 neural STT/TTS repositories; compared in tables on oido and choose-speech-for-an-esp32 rather than separate pages", from: [search], date: 2026-12-31}
+  - {name: "ESP8266SAM, Talkie", why: "legacy GPL-3.0 formant/LPC speech libraries for microcontrollers without PSRAM; covered in choose-speech-for-an-esp32", from: [search], date: 2026-12-31}

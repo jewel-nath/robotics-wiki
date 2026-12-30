@@ -3,19 +3,19 @@ type: tool
 name: Whisper and smaller speech recognisers
 summary: "Speech to text on the robot's own computer: when OpenAI's Whisper is still right, and which small model beats it on a Raspberry Pi 5 or a Jetson - Moonshine, Parakeet, TinyASR, Vosk - with error rates, seconds, memory, licences, and why Whisper cannot write Bangla."
 tags: [voice, edge-ai, raspberry-pi, jetson, ros2, python]
-keywords: [whisper, speech-to-text, stt, asr, speech-recognition, whisper.cpp, faster-whisper, whisper-large-v3-turbo, distil-whisper, whisper-trt, moonshine, parakeet, nemotron, nemo-speech.cpp, riva, canary, tinyasr, vosk, sherpa-onnx, whisper_ros, tinyasr_ros, streaming, word-error-rate, bangla, bengali, offline]
+keywords: [whisper, speech-to-text, stt, asr, speech-recognition, whisper.cpp, faster-whisper, whisper-large-v3-turbo, distil-whisper, whisper-trt, moonshine, parakeet, nemotron, nemo-speech.cpp, riva, canary, tinyasr, thoratsr7, vosk, sherpa-onnx, whisper_ros, tinyasr_ros, streaming, word-error-rate, bangla, bengali, offline]
 kind: model
 area: perception
 support:
 license: MIT
-weights_license: "MIT for Whisper; the small ones differ: Moonshine MIT, Parakeet CC BY 4.0, Vosk mostly Apache-2.0, TinyASR GPL-3.0"
+weights_license: "MIT for Whisper; the small ones differ: Moonshine MIT, Parakeet CC BY 4.0, Vosk mostly Apache-2.0, TinyASR Apache-2.0"
 links: {repo: "https://github.com/openai/whisper", docs: "https://github.com/ggml-org/whisper.cpp", site: "https://openai.com/index/whisper/"}
 version: {tested: , latest: "20250625", as_of: 2026-12-29}
 platforms: [linux, windows, macos]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-31
 ---
 
 # Whisper and smaller speech recognisers
@@ -29,7 +29,7 @@ The whole chain, from ear to voice: [Give a robot a voice](../../guides/give-a-r
 |---|---|---|
 | **Raspberry Pi 5, English,** German, Spanish or Japanese | [Moonshine](https://github.com/moonshine-ai/moonshine) Small Streaming | listens while the person still talks, so the text is there half a second after the detector has found the end of the phrase [1]. Arabic, Mandarin, Tagalog and Vietnamese have the smaller Tiny |
 | **Jetson, English or a European language** | Parakeet TDT 0.6B, v2 for English, v3 for 25 languages | about 0.1 s for a sentence on a Thor [2]; it sets full stops, which tell whether somebody has finished |
-| **Bangla, Hindi or another of 75 languages on a small computer** | [TinyASR](https://github.com/dkaraush/tinyasr), if GPL suits you; Vosk's small model if not | 14.4 % wrong words in Bangla with a file of 34 MiB [3] |
+| **Bangla, Hindi or another of 75 languages on a small computer** | [TinyASR](https://github.com/dkaraush/tinyasr), or Vosk's small model | 14.4 % wrong words in Bangla with a file of 34 MiB [3] |
 | **A PC with a graphics card, many languages, long recordings** | Whisper large-v3-turbo with faster-whisper | one model for all, eight times as fast as large by OpenAI's count [4] |
 | **Twenty fixed orders** | any of them, and your own list of sentences to compare with | no language model needed. On an ESP32: [ESP-SR](../../software/firmware/esp-sr.md) |
 
@@ -55,6 +55,7 @@ int8, on ten short sentences and three different Pi 5 (read from the chart) [5].
 - **Parakeet v3 on a Pi 5** takes about half the length of the sentence and 3.3 GB, measured by one user with a public tool [7]. It works, but leaves little room beside a language model.
 - **Jetson Orin Nano:** 20 seconds of speech with `base.en` took 2.55 s in PyTorch and 0.86 s with NVIDIA's WhisperTRT [8]. That project has slept since October 2024. For turbo on an Orin we found no measurement that names its settings.
 - **Whisper's memory in whisper.cpp:** tiny 273 MB, base 388 MB, small 852 MB, medium 2.1 GB, large 3.9 GB [9].
+- **TinyASR's footprint:** INT4 Zipformer packs are 30 to 38 MiB on disk and use about 120 MiB of RAM when loaded (~2–3 MiB streaming audio buffer, maker's figures), built in Rust with C headers and WebAssembly support [3]. That fits phones, browsers, Raspberry Pi and PCs, **not** an ESP32-S3 with 8 MB PSRAM. On Hugging Face, [`thoratsr7/TinyASR`](https://huggingface.co/thoratsr7/TinyASR) is a community companion repository (its card still says GPL-3.0, the licence before 2026-12-29) that mirrors the INT4 packs and adds unwrapped float32 checkpoints (`model.safetensors` and `model.dequantized.safetensors`), tokenizers and manifests for fine-tuning and inspection [3].
 - **Far away or while driving** every figure gets much worse: [what "5 m" is worth](../../guides/choose-ears-for-a-robot.md#what-5-m-is-worth).
 
 ## Bangla
@@ -63,7 +64,7 @@ int8, on ten short sentences and three different Pi 5 (read from the chart) [5].
 
 | Model | Wrong on FLEURS | Size | Streaming | Licence |
 |---|---|---|---|---|
-| **TinyASR, `bn`** | 14.4 % [3] | 34 MiB | yes | GPL-3.0-or-later, model included |
+| **TinyASR, `bn`** | 14.4 % [3] | 34 MiB | yes | Apache-2.0, model included [3] |
 | Vosk small streaming `bn`, runs in sherpa-onnx | 20.6 % [11] | 94 MB | yes | Apache-2.0 |
 | [Bengali.AI's Whisper medium](https://huggingface.co/bengaliAI/tugstugi_bengaliai-asr_whisper-medium) | 16.1 % [12] | as Whisper medium | no | Apache-2.0 |
 
@@ -93,10 +94,11 @@ pip install faster-whisper                                            # 1.2.1; o
 - **A distilled model for short clips only:** `distil-small.en` got 8 % wrong on short sentences and 62 % on clips of one to two minutes [5].
 - **Old Moonshine models are not free for a product.** The streaming ones and all English ones are MIT; the older ones, among them the only ones for Korean and Ukrainian, have the Moonshine Community License: business use only after you register, and only below $1 million of sales a year [1].
 - **`whisper_ros` listens for English** until you set `transcription.language`.
-- **TinyASR is GPL.** Whoever sells a robot with it must be ready to publish the program that contains it: [Choose a licence](../../guides/choose-a-licence-for-an-open-robot.md). It is also young: we found no numbered release.
+- **TinyASR changed its licence on 2026-12-29,** from GPL-3.0 to Apache-2.0, models included [3]. Copies and ports made earlier may still say GPL; `tinyasr_ros` has a licence of its own (GPL-3.0). It is also young: we found no numbered release.
 
 ## Alternatives
 
+- **On a microcontroller (ESP32-S3 or ESP32-P4):** [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md) compares [ESP-SR](../../software/firmware/esp-sr.md) (fixed commands), [Edge Impulse keyword spotting](../../software/firmware/edge-impulse-kws.md) (custom words in any language) and [Oído](oido.md) / `esp32-pie-asr` / `whistle-esp32` (on-chip open-vocabulary English/European STT).
 - **NVIDIA Nemotron 3.5 ASR Streaming 0.6B:** 32 languages and regions ready, Hindi among them, no Bangla. Its licence, OpenMDW-1.1, allows products.
 - **Speech-to-Phrase,** for Home Assistant only: it knows a list of sentences and nothing else, and is quick for that reason.
 - **A cloud service** knows most languages and accents. When that is right: [cloud or on board](../../guides/give-a-robot-a-voice.md#cloud-or-on-board).
@@ -105,7 +107,7 @@ pip install faster-whisper                                            # 1.2.1; o
 
 1. [Moonshine: against Whisper](https://moonshine-voice.readthedocs.io/en/latest/moonshine-vs-whisper/), [how it was measured](https://moonshine-voice.readthedocs.io/en/latest/using/benchmarks/) and [licence](https://github.com/moonshine-ai/moonshine/blob/main/LICENSE), accessed 2026-12-29
 2. [Speech Basis: the pipeline and the models](https://github.com/jetsonhacks/speech-basis/blob/main/docs/pipeline.md), accessed 2026-12-29
-3. [TinyASR: README](https://github.com/dkaraush/tinyasr) and [full benchmark](https://dkaraush.github.io/tinyasr/benchmark.html), accessed 2026-12-29
+3. [TinyASR: README](https://github.com/dkaraush/tinyasr), [full benchmark](https://dkaraush.github.io/tinyasr/benchmark.html) and [community float32 checkpoints (`thoratsr7/TinyASR`)](https://huggingface.co/thoratsr7/TinyASR), accessed 2026-12-31
 4. [Whisper: README, models and licence](https://github.com/openai/whisper), accessed 2026-12-29
 5. [Yue Cao: Whisper on Raspberry Pi 4 and 5, slides of SEC 2025](https://botyue.github.io/docs_25/paper_slides/SEC25_RaspPi_slides.pdf), accessed 2026-12-29
 6. [Google AI Edge: Reachy voice robot on a Raspberry Pi 5](https://github.com/google-ai-edge/litert-samples/tree/main/samples/litert_lm/reachy-voice-robot), accessed 2026-12-29

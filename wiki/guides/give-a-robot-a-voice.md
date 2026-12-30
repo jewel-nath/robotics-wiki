@@ -13,7 +13,7 @@ last_verified: 2026-12-29
 
 # Give a robot a voice
 
-For a robot with a Raspberry Pi, a Jetson or a PC beside it. For a gadget with an ESP32 alone: [Choose the firmware for a talking device](choose-voice-firmware.md). The microphones come first, because no software repairs a bad ear:
+For a robot with a Raspberry Pi, a Jetson or a PC beside it. For a gadget with an ESP32 alone: [Choose speech for an ESP32](choose-speech-for-an-esp32.md) (what runs offline on the chip) and [Choose the firmware for a talking device](choose-voice-firmware.md) (firmware that talks to a server or cloud). The microphones come first, because no software repairs a bad ear:
 [Choose ears for a robot](choose-ears-for-a-robot.md).
 
 ## Short answer

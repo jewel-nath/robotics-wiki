@@ -80,6 +80,7 @@ Measure your own part before you print.
 - **The network has a task of its own** just below the 5 ms task that talks to the servos. An answer that takes longer comes a tick later, and one trains with that delay [12].
 - **Pictures are another size of job.** A person detector takes 54 ms, and YOLO11n at 192 x 192 needs 0.57 to 0.72 s, measured by Espressif [13]. An ESP32-P4 needs 73 ms and 0.25 to 0.32 s: about twice as fast with the large network and no faster with the small one.
 - **On a P4, one task for each core:** with ESP-IDF 5.x up to 5.4.4 and 5.5.5, two tasks on one core that both use the vector unit can spoil each other's results [13].
+- **Speech on the chip:** with 8 MB octal PSRAM and 16 MB flash, an ESP32-S3 runs wake words, 300 fixed commands and echo cancellation ([ESP-SR](../../software/firmware/esp-sr.md)), and even open-vocabulary English STT and neural TTS ([Oído and Ito](../../robot-learning/models/oido.md)): see [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md).
 - When this is enough and when not: [the brain of a small walking robot](../../guides/choose-the-brain-of-a-small-walking-robot.md).
 
 ## Classic ESP32

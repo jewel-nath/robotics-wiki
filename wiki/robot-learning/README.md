@@ -1,7 +1,7 @@
 # Robot Learning
 
 Policies, foundation models, datasets, frameworks and benchmarks. A model shows two licences, because the terms of its
-weights decide whether a product may use it. What a world model is, and which one you can run: [World model](../concepts/world-model.md). This field changes every month, so mind the date.
+weights decide whether a product may use it. What a world model is, and which one you can run: [World model](../concepts/world-model.md). For speech models on a computer or microcontroller: [Whisper and smaller speech recognisers](models/whisper.md), [Piper TTS](models/piper-tts.md), [Wake words](models/wake-words.md) and [Oído and Ito](models/oido.md). This field changes every month, so mind the date.
 
 <!-- index:start -->
 | Name | Kind | Area | Support | Licence | Tested | Agent access | Verified |
@@ -55,12 +55,13 @@ weights decide whether a product may use it. What a world model is, and which on
 | [FoundationPose](models/foundationpose.md) | model | perception | — | code LicenseRef-NVIDIA-Source-Code-License; weights: non-commercial research and evaluation only | — | script | 2026-11-23 |
 | [Grounding DINO](models/grounding-dino.md) | model | perception | — | code Apache-2.0; weights: Apache-2.0 | — | script | 2026-11-23 |
 | [KITTI and KITTI-360](datasets/kitti.md) | dataset | perception | — | CC-BY-NC-SA-3.0 | — | cli | 2026-11-23 |
-| [Piper TTS and other small voices](models/piper-tts.md) | model | perception | — | code GPL-3.0-or-later; weights: each voice has its own: about 100 are on the project's list for commercial use, the well-known lessac, ryan and amy are not | 1.9.3 | cli | 2026-12-29 |
+| [Oído and Ito (on-chip speech for ESP32)](models/oido.md) | model | perception | — | code GPL-3.0-only; weights: CC BY-NC-SA 4.0 with extra terms: non-commercial only without a written agreement from Lokutor | — | cli | 2026-12-31 |
+| [Piper TTS and other small voices](models/piper-tts.md) | model | perception | — | code GPL-3.0-or-later; weights: each voice has its own: about 100 are on the project's list for commercial use, the well-known lessac, ryan and amy are not | 1.9.3 | cli | 2026-12-31 |
 | [Point trackers (TAPIR, TAPNext, CoTracker)](models/point-trackers.md) | model | perception | — | code Apache-2.0; weights: TAPIR, BootsTAPIR, TAPNext and TAPNext++: Apache-2.0, products allowed. CoTracker 3 and CoWTracker: non-commercial only | — | script | 2026-12-29 |
 | [Segment Anything (SAM, SAM 2, SAM 3)](models/segment-anything.md) | model | perception | — | code LicenseRef-SAM-License; weights: Apache-2.0 for SAM and SAM 2; Meta's SAM License for SAM 3 | — | script | 2026-11-23 |
 | [TUM RGB-D](datasets/tum-rgbd.md) | dataset | perception | — | CC-BY-4.0 | — | cli | 2026-11-23 |
-| [Wake words and the end of a sentence](models/wake-words.md) | model | perception | — | code Apache-2.0; weights: LiveKit WakeWord: Apache-2.0, products allowed. The ready words of openWakeWord: CC BY-NC-SA 4.0, no product | — | cli | 2026-12-29 |
-| [Whisper and smaller speech recognisers](models/whisper.md) | model | perception | — | code MIT; weights: MIT for Whisper; the small ones differ: Moonshine MIT, Parakeet CC BY 4.0, Vosk mostly Apache-2.0, TinyASR GPL-3.0 | — | cli | 2026-12-29 |
+| [Wake words and the end of a sentence](models/wake-words.md) | model | perception | — | code Apache-2.0; weights: LiveKit WakeWord: Apache-2.0, products allowed. The ready words of openWakeWord: CC BY-NC-SA 4.0, no product | — | cli | 2026-12-31 |
+| [Whisper and smaller speech recognisers](models/whisper.md) | model | perception | — | code MIT; weights: MIT for Whisper; the small ones differ: Moonshine MIT, Parakeet CC BY 4.0, Vosk mostly Apache-2.0, TinyASR Apache-2.0 | — | cli | 2026-12-31 |
 | [YOLO](models/yolo.md) | model | perception | — | code AGPL-3.0-or-later; weights: AGPL-3.0, or a paid licence for closed products | — | cli | 2026-11-23 |
 <!-- index:end -->
 

@@ -3,7 +3,7 @@ type: tool
 name: Wake words and the end of a sentence
 summary: "How a robot notices its name and hears when somebody has finished: LiveKit WakeWord, openWakeWord, microWakeWord, sherpa-onnx and Porcupine compared by licence, false alarms and how you teach them a word of your own; Silero VAD for speech or no speech, and Smart Turn, which knows a pause from an end."
 tags: [voice, edge-ai, raspberry-pi, jetson, esp32, ros2]
-keywords: [wake-word, hotword, keyword-spotting, livekit-wakeword, openwakeword, microwakeword, porcupine, picovoice, sherpa-onnx, silero-vad, smart-turn, turn-detection, end-of-turn, endpointing, vad, voice-activity-detection, false-alarm, push-to-talk, hey-jarvis, training, bangla]
+keywords: [wake-word, hotword, keyword-spotting, livekit-wakeword, openwakeword, microwakeword, porcupine, picovoice, sherpa-onnx, silero-vad, smart-turn, turn-detection, end-of-turn, endpointing, vad, voice-activity-detection, false-alarm, push-to-talk, hey-jarvis, training, bangla, edge-impulse, tinyspeech]
 kind: model
 area: perception
 support:
@@ -15,7 +15,7 @@ platforms: [linux, windows, macos]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-31
 ---
 
 # Wake words and the end of a sentence
@@ -35,6 +35,8 @@ Where they stand in the chain: [Give a robot a voice](../../guides/give-a-robot-
 | [sherpa-onnx](https://k2-fsa.github.io/sherpa/onnx/kws/index.html) | none needed | **no training:** you write the words into a text file, in English or Chinese [4] | code Apache-2.0 | alive |
 | [Porcupine](https://picovoice.ai/docs/faq/general/) 4.0.1 | several | typed on the maker's website | only with a contract | **a trial only.** Its maker has no plan, free or paid, for private people any more [5] |
 | [ESP-SR](../../software/firmware/esp-sr.md) | many | ordered from Espressif | only on Espressif's chips | for ESP32 |
+| [Edge Impulse KWS](../../software/firmware/edge-impulse-kws.md) | none | record your own clips in any language (Bangla included); compiled to C++ with EON | free Developer plan restricts commercial deployment; Enterprise for products | for ESP32 and other MCUs, no PSRAM needed |
+| **TinySpeech** [9][10] | none | train from scratch in PyTorch (QAT int8); down to ~10.8K params (~21.6 kbits, 91–94.6 % on Speech Commands, paper's figures) [9] | community ports MIT [10]; no official SDK | 2020 research architecture; use ESP-SR, microWakeWord or Edge Impulse first |
 
 - **Take LiveKit WakeWord** on a Raspberry Pi or a Jetson. In its maker's own test it heard 89 % of the calls at one false alarm in two hours; openWakeWord heard 46 % [1]. That test was made with voices from the same source as its training,
   as the maker says itself, so expect a smaller gap. We found no measurement by anybody else; it is two months old.
@@ -83,7 +85,7 @@ livekit-wakeword train --wakeword "hey robot" --type standard
 
 ## Alternatives
 
-A button; a touch on the head; or the direction and distance of a face in the camera. [What a robot may record in a home](../../guides/what-a-robot-may-record-in-a-home.md) says what listening all day means for the people around.
+A button; a touch on the head; or the direction and distance of a face in the camera. For all microcontroller wake-word and speech choices together: [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md). [What a robot may record in a home](../../guides/what-a-robot-may-record-in-a-home.md) says what listening all day means for the people around.
 
 ## Sources
 
@@ -95,3 +97,5 @@ A button; a touch on the head; or the direction and distance of a face in the ca
 6. [Speech Basis: the pipeline](https://github.com/jetsonhacks/speech-basis/blob/main/docs/pipeline.md) and [setup](https://github.com/jetsonhacks/speech-basis/blob/main/docs/setup.md), accessed 2026-12-29
 7. [Silero VAD: README](https://github.com/snakers4/silero-vad), accessed 2026-12-29
 8. [Smart Turn: README](https://github.com/pipecat-ai/smart-turn), accessed 2026-12-29
+9. [Wong and others: TinySpeech (arXiv:2008.04245)](https://arxiv.org/abs/2008.04245), accessed 2026-12-31
+10. [ESP32-robot-piloting-with-TinySpeech: MIT community port](https://github.com/antonin-lfv/ESP32-robot-piloting-with-TinySpeech), accessed 2026-12-31

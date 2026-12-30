@@ -68,7 +68,7 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 | USB in the chip itself | no: a second chip on the board | yes | yes, for serial and debugging |
 | Cores | two | two, newer | one |
 
-**The C3 and C6** are small and cheap: right for a sensor, a remote control or one motor, not for a robot's balance loop beside Wi-Fi.
+**The C3 and C6** are small and cheap: right for a sensor, a remote control or one motor, not for a robot's balance loop beside Wi-Fi. For what speech fits on the classic ESP32, C3, S3 and P4, see [Choose speech for an ESP32](../../guides/choose-speech-for-an-esp32.md).
 
 ## Which board
 

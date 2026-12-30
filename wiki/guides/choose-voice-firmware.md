@@ -13,7 +13,7 @@ last_verified: 2026-12-24
 
 # Choose the firmware for a talking device
 
-For builders of a small robot, toy or gadget with a [microphone, a speaker](../components/displays-audio/microphone-speaker.md) and an ESP32. Which microphones, and how a robot does not hear itself:
+For builders of a small robot, toy or gadget with a [microphone, a speaker](../components/displays-audio/microphone-speaker.md) and an ESP32. For speech recognition and text to speech that run offline on the ESP32 itself: [Choose speech for an ESP32](choose-speech-for-an-esp32.md). Which microphones, and how a robot does not hear itself:
 [Choose ears for a robot](choose-ears-for-a-robot.md). The boards are in
 [Choose a desk pet board and parts](choose-a-desk-pet-board-and-parts.md). For motors and sensors under ROS 2 read
 [Choose an MCU and firmware stack](choose-an-mcu-and-firmware-stack.md) instead. The robot has a Raspberry Pi, a Jetson or a PC beside it?
@@ -36,8 +36,7 @@ For builders of a small robot, toy or gadget with a [microphone, a speaker](../c
 - **Hold a button, or just speak?** With a button the speaker is silent while the user talks, so no echo cancellation
   and no wake word are needed. Hands-free needs both, an ESP32-S3, -P4 or -S31, and a second look at the echo: even good
   boards [interrupt themselves](../software/firmware/xiaozhi-esp32.md#traps).
-- **Where the thinking runs.** On the chip only small things fit: a wake word, and up to 300 fixed commands in Chinese
-  or English [4]. Everything else runs on a computer in the house or in a cloud.
+- **Where the thinking runs.** On the chip itself, [ESP-SR](../software/firmware/esp-sr.md) runs a wake word and up to 300 fixed commands in Chinese or English [4], and newer 2026 engines also run small English open-vocabulary STT and neural TTS on an ESP32-S3 or ESP32-P4 with 8 to 32 MB PSRAM ([Choose speech for an ESP32](choose-speech-for-an-esp32.md)). Free conversation with a language model and open Bangla speech still run on a computer in the house or in a cloud.
 - **How much of the screen is yours.** Voice firmwares are built around a conversation. Cards, timers and games of your
   own are new work on every path.
 - **Who pays for the voice.** Each minute costs money every month:

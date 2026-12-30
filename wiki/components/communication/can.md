@@ -7,7 +7,7 @@ keywords: [can, can-fd, socketcan, slcan, gs-usb, usb-can, usb2can, canable, can
 kind: can
 alternatives: [rs485, servo-adapter]
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 ---
 
 # CAN adapters and transceivers
@@ -93,6 +93,14 @@ sudo ip link set can0 up type can bitrate 1000000 dbitrate 5000000 fd on
 - **Look before you send:** `candump can0`. The commands, the sample points and the checks are in the skill
   [fw-serial-can](../../../skills/fw-serial-can/SKILL.md).
 
+## Twelve motors on one bus
+
+A robot dog has twelve joints. With one command and one answer for each at 1 Mbit/s, in long frames of about 140 bits, they take **34 % of one bus at 100 rounds a second and 67 % at 200** (computed). So one bus is enough for a policy that decides 50 times a second:
+
+- **[MEVIUS](../../robots/mevius.md)** has twelve motors on one USB-CAN adapter, at 150 rounds a second and with 20 to 60 ms of delay, and walks on grass, slopes and steps, because that delay was in its training [16].
+- **An ESP32-S3 has one CAN controller,** without CAN FD [17]. A second bus needs a controller chip on SPI.
+- **Two buses or four** buy a shorter delay, not a stronger robot. [Work it out](../../concepts/how-fast-a-bus-is.md).
+
 ## Traps
 
 - **"Supports Linux" is not SocketCAN.** The USB-CAN-A is a serial port with its own protocol [5]. Waveshare's USB-CAN-FD does not work
@@ -107,7 +115,7 @@ sudo ip link set can0 up type can bitrate 1000000 dbitrate 5000000 fd on
 - **5 V on a 3.3 V pin.** Older transceivers answer with 5 V. Both boards in the list are safe for a 3.3 V chip.
 - **pi3hat and Raspberry Pi 5** do not go together [9].
 - **No stop.** A lost cable, a crashed program or a full bus means that no "stop" arrives. Set the motors' own timeout, and put a
-  [switch in their power](../power/emergency-stop.md).
+  [switch in their power](../power/emergency-stop.md). RobStride's EduLite 05 comes with it switched off: register `0x7028` is 0. On one robot dog the USB adapter dropped out, and the hind legs kept their last command [18].
 
 ## Alternatives
 
@@ -132,3 +140,6 @@ sudo ip link set can0 up type can bitrate 1000000 dbitrate 5000000 fd on
 13. [Seeed: CANABLE MODULE](https://www.seeedstudio.com/CANABLE-Module-p-7033.html), accessed 2026-12-29
 14. [Seeed: RobStride USB-to-CAN adapter](https://www.seeedstudio.com/Robostride-CAN-USB-Driver-Board-p-6708.html), accessed 2026-12-29
 15. [Seeed: HighTorque USB-CANFD debugger](https://www.seeedstudio.com/Hightorque-USB-to-CANFD-Board-p-6703.html), accessed 2026-12-29
+16. [Kawaharazuka and others: MEVIUS, on the control and the delay](https://arxiv.org/abs/2409.14721), accessed 2026-12-30
+17. [Espressif: capabilities of the ESP32-S3 in ESP-IDF 5.4](https://github.com/espressif/esp-idf/blob/v5.4/components/soc/esp32s3/include/soc/soc_caps.h), accessed 2026-12-30
+18. [OpenDoge: log of faults on the robot, in Chinese](https://github.com/OpenDogeRobotics/OpenDoge_deploy/tree/8d83e13/docs), accessed 2026-12-30

@@ -1,9 +1,9 @@
 ---
 type: tool
 name: mjlab
-summary: "Teaches legged robots to walk, balance and follow a recorded motion on one NVIDIA card: Isaac Lab's way of writing a task on MuJoCo Warp, without Isaac Sim. Apache-2.0; training wants Linux; two small open robots, Microban and Upkie, have their tasks written for it."
+summary: "Teaches legged robots to walk, balance and follow a recorded motion on one NVIDIA card: Isaac Lab's way of writing a task on MuJoCo Warp, without Isaac Sim. Apache-2.0; training wants Linux; several small open robots, among them Mini Pupper 4, Pupper v3, Microban and Upkie, have their tasks written for it."
 tags: [mujoco, sim-to-real, whole-body-control, nvidia-gpu, python]
-keywords: [mjlab, mujoco-warp, isaac-lab, reinforcement-learning, rsl-rl, ppo, locomotion, velocity-tracking, motion-imitation, beyondmimic, humanoid, quadruped, unitree-g1, unitree-go1, i2rt-yam, onnx]
+keywords: [mini-pupper-4, pupper-v3, cs123, bam, robot-dog, mjlab, mujoco-warp, isaac-lab, reinforcement-learning, rsl-rl, ppo, locomotion, velocity-tracking, motion-imitation, beyondmimic, humanoid, quadruped, unitree-g1, unitree-go1, i2rt-yam, onnx]
 kind: framework
 area: learning
 support:
@@ -14,7 +14,7 @@ platforms: [linux]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-30
 ---
 
 # mjlab
@@ -29,7 +29,8 @@ no trained policy. **Release 1.6.2 is of 2026-12-22** [3], the last commit of 20
 - **Use it** to teach your own legged or balancing robot to follow a speed, or a humanoid to follow a recorded motion. Tasks come for the
   [Unitree G1](../../robots/unitree-g1.md), the Unitree Go1 and the YAM arm (lifting a cube) [1].
 - **Shown on real robots:** its authors show a running G1 [4]. [Microban](../../robots/microban.md), a 30 cm humanoid with hobby servos, walks with
-  a policy from `mjlab_microban` [5].
+  a policy from `mjlab_microban` [5]. [Mini Pupper 4](../../robots/mini-pupper.md), a robot dog of 0.4 kg, walks and gets up with policies from it, by its maker's tests [9].
+- **Taught with it:** Stanford's course CS 123 trains [Pupper v3](../../robots/pupper-v3.md) in a version of its own since autumn 2026 [10]: 3,000 rounds in about 18 minutes on a rented RTX Pro 6000, for about $10 a student [11].
 - **Take something else:** [Isaac Lab](isaac-lab.md) for camera pictures, soft things or many ready tasks: rendering good colour pictures is out of
   mjlab's scope by its own word [2]. [MuJoCo Playground](mujoco-playground.md) for an SO-101 arm.
   [The guide](../../guides/train-a-robot-to-walk-or-balance.md) compares the three.
@@ -58,6 +59,7 @@ uv run play Mjlab-Velocity-Flat-Unitree-G1 --checkpoint-file latest
 - **Motors:** choose an actuator with a torque limit that falls with speed, and set `delay_min_lag` and `delay_max_lag` [2]. What to measure is in
   the skill [sim-to-real](../../../skills/sim-to-real/SKILL.md).
 - **Every setting is a flag:** `--agent.algorithm.learning-rate 3e-4`. Flags take hyphens, and a yes or no wants the word `True` or `False` [2].
+- **Small servos:** Rhoban's BAM has measured friction for the STS3215, the XL330 and others, and an actuator for mjlab (`pip install better-actuator-models`, 1.2.0 of 2026-12-10, Apache-2.0) [12]. Its STS3215 has no limit of acceleration, the real one [has](../../components/motors/feetech-sts3215.md#in-a-walking-robot).
 - **Learner:** [RSL-RL](rsl-rl.md), pinned to 5.5.2 [1].
 
 ## Traps
@@ -94,3 +96,7 @@ recorded motions for 12 humanoids and 4 four-legged robots, with a way onto a re
 6. [mjlab_upkie: README and pyproject.toml](https://github.com/MarcDcls/mjlab_upkie), accessed 2026-12-25
 7. [LocoMuJoCo: README](https://github.com/robfiras/loco-mujoco), accessed 2026-12-25
 8. [whole_body_tracking: README, the notice at its top](https://github.com/HybridRobotics/whole_body_tracking), accessed 2026-12-25
+9. [mini_pupper_4_rl: README and the tests on the robot, Apache-2.0](https://github.com/mangdangroboticsclub/mini_pupper_4_rl), accessed 2026-12-30
+10. [pupper-mjlab, Apache-2.0](https://github.com/cs123-stanford/pupper-mjlab), accessed 2026-12-30
+11. [Stanford CS 123, autumn 2026, lab 4](https://cs123-stanford.readthedocs.io/en/latest/schedule/labs/fall-26/lab-4.html), accessed 2026-12-30
+12. [Rhoban: bam, its actuators and their use in mjlab](https://bam.readthedocs.io/en/latest/usage/actuators.html), with [PyPI](https://pypi.org/project/better-actuator-models/), accessed 2026-12-30

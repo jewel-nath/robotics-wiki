@@ -66,6 +66,12 @@ parts around it change too.
 - [Dynamixel X](robotis-dynamixel-x.md) for a new robot from the same maker.
 - [Feetech STS3215](feetech-sts3215.md): much cheaper, and strong enough for most arms of that size.
 
+<!-- papers:start -->
+## Papers
+
+- **[RealAnt](../../papers/small-walkers.md#realant),** 2020: Build a robot that learns by trying from servos with a torque limit and a thermometer, halve their torque, and keep it light with short legs.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ROBOTIS Docs: AX-12A](https://docs.robotis.com/docs/dxl/model_reference/ax_series/ax-12a/), accessed 2026-12-24

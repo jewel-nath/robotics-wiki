@@ -6,7 +6,7 @@ tags: [sim-to-real, isaac-sim, mujoco, torque-control, calibration]
 keywords: [system-identification, domain-randomization, latency, delay, friction, actuator-model, servo, armature, reinforcement-learning, reality-gap, residual, reward-design]
 picks: [pace, servo-friction-models, delay-randomization]
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-30
 ---
 
 # Sim-to-Real
@@ -18,7 +18,7 @@ delay, and not the shape of the robot. The steps are in the skill [sim-to-real](
 
 1. **Measure the delay** from the policy to the motor and back, and the time to read all joints. On cheap servos this alone can decide what is possible: [work it out](../concepts/how-fast-a-bus-is.md).
 2. **Fit the motors.** With torque control: PACE, 20 seconds of motion in the air and the encoders. With hobby servos: the servo friction models, a
-   weight on an arm and an open program.
+   weight on an arm and an open program. Rhoban's BAM has ready values for the STS3215 with 7.4 and 12 V, the XL330 and others, and comes from PyPI as `better-actuator-models` [8].
 3. **Then randomise,** a little around what you measured, and the delay well beyond it.
 
 <!-- index:start -->
@@ -44,7 +44,7 @@ Read first. *Delay Randomization Widens the Delay Margin of Learned Humanoid Mot
 
 ### Latency of cheap servos
 
-**Time one reading of a servo before you plan the control loop: on this robot dog, twelve joints took 240 ms and the loop had 50 ms.** Use it when you want to run a learned policy on a robot with bus servos. **Care:** A better delay model halved the error on the bench but did not improve 36 test walks. One type of robot.
+**Time one reading of a servo before you plan the control loop: on this robot dog, twelve joints took 240 ms and the loop had 50 ms.** Use it when you want to run a learned policy on a robot with bus servos. **Care:** The delay is that of a helper chip that asks one servo at a time. A better model halved the error on the bench, but 36 test walks were no better.
 
 *Diagnosing and Characterizing Actuator Latency and Estimation Mismatch in Low-Cost Servo-Actuated Quadruped Locomotion*, Chaitanya Parate and others, MIT World Peace University, Pune, 2026. [Paper](https://arxiv.org/abs/2612.01882). Shown in simulation and on a real robot. Checked on 2026-12-25.
 
@@ -109,6 +109,8 @@ Read first. *Delay Randomization Widens the Delay Margin of Learned Humanoid Mot
   PACE reached the same quality with a formula and less data [3].
 - **A better model is not always a better walk.** On a cheap robot dog a model with half the error gave no gain in 36 walks [7]. There the
   servos were held at their own limits, so look for these first.
+- **A joint that is better than the simulated one is a fault too.** On [mcdog](../robots/mcdog.md) a controller that followed its orders more closely made the robot shake, because the policy had learned on a slower joint. The controller that behaved like the simulator walked best [9]. Robot and simulator need the same joint, not the best one.
+- **Small, cheap robots** have [a page of their own](small-walkers.md).
 
 ## Sources
 
@@ -119,3 +121,5 @@ Read first. *Delay Randomization Widens the Delay Margin of Learned Humanoid Mot
 5. [BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion](https://arxiv.org/html/2508.08241), results, on delay, accessed 2026-12-25
 6. [Delay Randomization Widens the Delay Margin of Learned Humanoid Motion Trackers](https://arxiv.org/html/2610.32277), sections 3 to 5, accessed 2026-12-25
 7. [Diagnosing and Characterizing Actuator Latency and Estimation Mismatch in Low-Cost Servo-Actuated Quadruped Locomotion](https://arxiv.org/html/2612.01882), abstract and section IV, accessed 2026-12-25
+8. [Rhoban: bam, the identified servos](https://bam.readthedocs.io/en/latest/usage/actuators.html) and [PyPI](https://pypi.org/project/better-actuator-models/), accessed 2026-12-30
+9. [mcdog: three controllers measured](https://github.com/chriremm/mcdog/blob/a37dd8f800d3c5079173367e433fce0bf9d49d58/docs/sim2real.md), accessed 2026-12-30

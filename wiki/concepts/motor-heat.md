@@ -87,6 +87,12 @@ Each makes the time shorter. The rated torque in a sheet is often measured on a 
 - **A printed motor mount.** Plastic keeps the heat in, and PLA gets soft before the motor complains.
 - **The time constant of the housing** taken for that of the winding. It is up to fifty times as long, and the motor is dead by then.
 
+<!-- papers:start -->
+## Papers
+
+- **[Battery-limited walking](../papers/walking.md#battery-limited-walking),** 2026: Punish the temperature that each motor is heading for, worked out from torque and speed, and the walk lowers and spreads its heat by itself.
+<!-- papers:end -->
+
 ## Sources
 
 1. [Copley Controls: protecting motors with I²T methods](https://www.servo.jp/member/admin/document_upload/IsqT-Algorithm.pdf), accessed 2026-12-25

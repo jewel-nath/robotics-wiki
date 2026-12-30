@@ -88,6 +88,32 @@ def arm_joint() -> None:
     near(limit["share_of_rated"], 100 / 1.5)
 
 
+@check("leg: the work done when the body rises a little, a step played through in small bits, and the knees of the dog mcdog by its maker's own model")
+def leg() -> None:
+    given = {"mass": 1, "thigh": 80, "shank": 80, "hip_height": 136, "speed": 0.3, "stride_rate": 2, "foot_lift": 20, "crouch": 60}
+    found = ask("leg", **given)
+    near(found["knee_standing"], GRAVITY / 4 * math.sqrt(0.08**2 - 0.068**2), 1e-5)  # by hand: the knee of two equal links
+
+    def height(bend: float) -> float:
+        return math.sqrt(0.08**2 + 0.08**2 + 2 * 0.08 * 0.08 * math.cos(bend))
+
+    bend = 2 * math.acos(0.068 / 0.08)
+    little = 1e-6  # radians. A quarter of the weight rises, and only the knee works, because the foot stays under the hip
+    near(found["knee_standing"], GRAVITY / 4 * (height(bend - little) - height(bend + little)) / (2 * little), 1e-5)
+    force = [math.pi / 2 * math.sin(math.pi * (at + 0.5) / 1000) for at in range(1000)]  # over a step, for a force of 1 on average
+    near(sum(force) / 1000, 1, 1e-5)
+    near(found["knee_peak"] / found["knee_trot"], max(force), 1e-5)
+    folded = 2 * math.acos(0.058 / 0.08)
+    ways = [bend + (folded - bend) * (1 - math.cos(math.pi * at / 1000)) / 2 for at in range(1001)]  # up in an eighth of a second
+    speeds = [(b - a) * 8000 for a, b in zip(ways, ways[1:])]
+    near(found["knee_speed"], max(speeds), 1e-4)
+    near(found["knee_acceleration"], max(abs(b - a) for a, b in zip(speeds, speeds[1:])) * 8000, 0.01)
+    # chriremm/mcdog, docs/kinematics-dynamics.md, 4.3: 0.189 to 0.233 N*m on the four knees when it stands, checked by its maker against MuJoCo.
+    # There the feet push inwards too, which takes about a tenth off the knees.
+    near(ask("leg", mass=1.553, thigh=100, shank=94, hip_height=148.4, speed=0.2)["knee_standing"], 0.211, 0.15)
+    refused("leg", **given | {"hip_height": 160})
+
+
 @check("gears: no energy is won, and no other ratio starts the load faster")
 def gears() -> None:
     given = {"motor_torque": 0.4, "motor_speed": 300, "efficiency": 100, "rotor_inertia": 57, "load_inertia": 0.02}

@@ -69,7 +69,8 @@ comes from two Molicel 18650 cells in series through a 2S BMS [2].
 The robot runs a neural-network policy, exported as ONNX, on the Pi. It reads joint positions and speeds,
 the IMU and the foot switches, and outputs servo position targets [7][8]. The runtime repo sets up the Pi
 (I2C, USB latency timer, [Xbox controller](../components/displays-audio/button-gamepad.md) over Bluetooth) and offers a pre-built SD-card image, release
-0.2.3 [8]. Training happens in Open Duck Playground, built on [MuJoCo Playground](../robot-learning/frameworks/mujoco-playground.md) (its old JAX version), with a joystick task and
+0.2.3 [8]. The runtime's servo set-up script writes 0 to the servo's acceleration registers 85 and 41, which lifts the
+firmware's acceleration ramp in position mode; a foot contact switch in each foot goes straight to the Pi [19]. Training happens in Open Duck Playground, built on [MuJoCo Playground](../robot-learning/frameworks/mujoco-playground.md) (its old JAX version), with a joystick task and
 optional imitation reward [9]. That reward follows Disney's BD-X paper; the reference motions come from
 a parametric walk engine built on Rhoban's Placo [7][10][11]. Two trained walking policies ship in the
 main repo [1].
@@ -128,7 +129,7 @@ offset calibration. The project does not state build hours or print hours.
 | Wiring | draw.io diagram; no custom PCB | `docs/` in the repo | Apache-2.0 |
 | Robot models | URDF, MJCF | repo and Open_Duck_Playground | Apache-2.0 in the repo; none in the playground |
 | Training code | Python (MuJoCo Playground) | [Open_Duck_Playground](https://github.com/apirrone/Open_Duck_Playground) | No licence file |
-| Onboard runtime | Python | [Open_Duck_Mini_Runtime](https://github.com/apirrone/Open_Duck_Mini_Runtime) | No licence file |
+| Onboard runtime | Python | [Open_Duck_Mini_Runtime](https://github.com/apirrone/Open_Duck_Mini_Runtime) | Apache-2.0 [19] |
 | Reference motions | Python (Placo) | [reference motion generator](https://github.com/apirrone/Open_Duck_reference_motion_generator) | No licence file |
 | Trained policies | ONNX | repo root | Apache-2.0 |
 | AWD trainer (Isaac Gym) | Python | [rimim/AWD](https://github.com/rimim/AWD) | NVIDIA License: non-commercial, research or evaluation only |
@@ -136,8 +137,8 @@ offset calibration. The project does not state build hours or print hours.
 
 Disney's BD-X itself is closed: Disney has published the paper, not its CAD, firmware or code [11].
 The AWD trainer that trains BD-X-style policies uses the NVIDIA License, which allows only
-non-commercial use [12]. The runtime, playground and motion generator repos have no licence file,
-so reuse rights for that code are unclear until the authors add one [8][9][10].
+non-commercial use [12]. The runtime has an Apache-2.0 licence file [19]. The playground and motion generator
+repos had none when last read, so reuse rights for that code are unclear [9][10].
 
 ## Strengths and limits
 
@@ -149,7 +150,7 @@ so reuse rights for that code are unclear until the authors add one [8][9][10].
 **Limits**
 - Hobby servos limit torque and are hard to model; the authors call sim-to-real hard for this reason [7].
 - Docs are a working log: the assembly guide is incomplete and some scripts are undocumented [1][5].
-- The companion code repos carry no licence, and the BOM is in euros with EU links [2][8][9].
+- Two companion code repos carry no licence, and the BOM is in euros with EU links [2][8][9].
 - No published mass, speed or battery life.
 
 ## What to reuse
@@ -195,3 +196,4 @@ so reuse rights for that code are unclear until the authors add one [8][9][10].
 16. [Open_Duck_Mini issue tracker](https://github.com/apirrone/Open_Duck_Mini/issues), accessed 2026-11-17
 17. [TechCrunch, Hugging Face is selling a 399 USD open-source duck robot](https://techcrunch.com/2026/08/27/hugging-face-is-selling-a-cute-399-open-source-duck-robot-microduck/), accessed 2026-11-17
 18. [Tnkr: Open Duck Mini V2 kit](https://tnkr.ai/open-duck-mini/open-duck-mini-v2/kit), accessed 2026-12-24
+19. [Open_Duck_Mini_Runtime: licence and configure_motor.py](https://github.com/apirrone/Open_Duck_Mini_Runtime/blob/main/scripts/configure_motor.py), accessed 2026-12-30

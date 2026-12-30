@@ -28,7 +28,7 @@ robot's software on: navigation, SLAM, motion planning, perception, control and 
 | [ESP-SR](firmware/esp-sr.md) | library | firmware | — | Espressif MIT, only on Espressif's chips | — | cli | 2026-12-29 |
 | [FreeRTOS](firmware/freertos.md) | library | firmware | — | MIT | — | cli | 2026-11-27 |
 | [LVGL](firmware/lvgl.md) | library | firmware | — | MIT | — | cli | 2026-12-24 |
-| [micro-ROS](firmware/micro-ros.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-11-27 |
+| [micro-ROS](firmware/micro-ros.md) | framework | firmware | — | Apache-2.0 | — | cli | 2026-12-30 |
 | [PlatformIO](firmware/platformio.md) | tool | firmware | documented | Apache-2.0 | — | cli | 2026-11-27 |
 | [PX4](firmware/px4.md) | framework | firmware | — | BSD-3-Clause | — | cli | 2026-11-27 |
 | [python-can](firmware/python-can.md) | library | firmware | — | LGPL-3.0-only | — | script | 2026-11-27 |

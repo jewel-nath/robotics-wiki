@@ -50,7 +50,7 @@
   year: 2026
   idea: "Time one reading of a servo before you plan the control loop: on this robot dog, twelve joints took 240 ms and the loop had 50 ms"
   when: you want to run a learned policy on a robot with bus servos
-  care: A better delay model halved the error on the bench but did not improve 36 test walks. One type of robot
+  care: The delay is that of a helper chip that asks one servo at a time. A better model halved the error on the bench, but 36 test walks were no better
   shown_on: both
   links: {paper: "https://arxiv.org/abs/2612.01882"}
   license:

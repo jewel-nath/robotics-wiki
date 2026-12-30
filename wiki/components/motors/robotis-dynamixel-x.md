@@ -3,11 +3,11 @@ type: part
 name: ROBOTIS Dynamixel X series
 summary: ROBOTIS's smart servos from the 18 g XL330 (0.5 N·m stall at 5 V) to the 165 g XM540 (10.6 N·m at 12 V), with an absolute encoder, one bus for all and current control on most models; the usual motor of research hands, desk arms and teaching robots.
 tags: [torque-control]
-keywords: [robotis, dynamixel, xl330, xc330, xl430, xc430, 2xl430, 2xc430, xm430, xm540, xh430, xh540, u2d2, serial-bus-servo, smart-servo, current-control, protocol-2, dynamixel-sdk]
+keywords: [gear-failure, drop-test, quadruped, robotis, dynamixel, xl330, xc330, xl430, xc430, 2xl430, 2xc430, xm430, xm540, xh430, xh540, u2d2, serial-bus-servo, smart-servo, current-control, protocol-2, dynamixel-sdk]
 kind: bus-servo
 alternatives: [feetech-sts3215, damiao-dm-j, pwm-servo]
 evidence: researched
-last_verified: 2026-12-24
+last_verified: 2026-12-30
 ---
 
 # ROBOTIS Dynamixel X series
@@ -88,7 +88,11 @@ from ROBOTIS's US shop, with the T plug. The XL430 is the best value here; the m
   Never put the first two on the bus of a 12 V arm.
 - **The XL430 and XC430 cannot limit their torque by current** [3][4]. A gripper on them pushes until it stalls. Take an XL330, XC330 or
   XM430 for fingers.
-- **Plastic gears in the XL330 and XL430** [1][3] suit light loads; shocks strip them. The XC models have metal gears.
+- **Plastic gears in the XL330 and XL430** [1][3] suit light loads; shocks strip them. The XC models have metal gears. **In legs this has been tried:**
+  - [Q8bot](../../robots/q8bot.md), 220 g on eight XL330-M077: gears broke in drops from 75 cm with the torque on and from 100 cm with it off, mostly one spur gear that can be changed [14]. 5,000 jumps on a stand did no harm [14].
+  - [Micro Dog](../../robots/micro-dog.md), 960 g on twelve XL330-M288: good for walking and light jogging, says its maker. Beyond that buy spare gears, or take the XC330 [15].
+- **It switches off when it is hot, and the leg gives way.** An XL430 that was held blocked in a learning robot stopped at 72 °C after about 30 minutes; the XM430 in the same test went on [16]. Log the temperature.
+- **After too much current an XL330 stays without torque.** MiNI-Q, 270 g on eight of them, had this among the six failures of its 30 drop tests [17]. The program must notice it and switch the torque on again.
 - **Do not plug or unplug a servo while the bus has power** [7].
 - **No brake:** arms drop when torque goes off, as on [ALOHA](../../robots/aloha.md).
 
@@ -100,6 +104,13 @@ from ROBOTIS's US shop, with the T plug. The XL430 is the best value here; the m
 - [Damiao DM-J](damiao-dm-j.md): for shoulders and elbows of a kilogram-class arm. The smallest costs less than half of an XM430
   and gives 3 N·m all day.
 - Compared in [Choose a joint motor](../../guides/choose-a-joint-motor.md).
+
+<!-- papers:start -->
+## Papers
+
+- **[Around the World](../../papers/small-walkers.md#around-the-world),** 2026: Fit stiffness, damping, friction and rotor inertia on one leg in a stand, train with that, and run a network of 128 by 128 on an ESP32-S3: it takes 0.6 ms.
+- **[The Open Ant](../../papers/small-walkers.md#the-open-ant),** 2026: Feed a robot that learns for hours from the mains through screwed terminals: a plug that shakes loose looks like a fault of the bus.
+<!-- papers:end -->
 
 ## Sources
 
@@ -116,3 +127,7 @@ from ROBOTIS's US shop, with the T plug. The XL430 is the best value here; the m
 11. [ROBOTIS Docs: XH430-V210](https://docs.robotis.com/docs/dxl/model_reference/x_series/xh_series/xh430-v210/), accessed 2026-12-24
 12. [ROBOTIS Docs: XH540-V150](https://docs.robotis.com/docs/dxl/model_reference/x_series/xh_series/xh540-v150/), accessed 2026-12-24
 13. [ROBOTIS Docs: XC330-T288](https://docs.robotis.com/docs/dxl/model_reference/x_series/xc_series/xc330-t288/), accessed 2026-12-24
+14. [Q8bot paper: jumps, drops and repair](https://arxiv.org/abs/2508.01149), accessed 2026-12-30
+15. [Micro Dog: a small note from the creator](https://github.com/moieboy9999/Micro_Dog/blob/main/A%20small%20note%20from%20the%20creator.md), accessed 2026-12-30
+16. [The Open Ant paper, thermal test](https://arxiv.org/abs/2607.18488), accessed 2026-12-30
+17. [Around the World paper: causes of the failures](https://arxiv.org/abs/2610.02728), accessed 2026-12-30

@@ -3,12 +3,12 @@ type: guide
 name: Choose a joint motor
 summary: Which motor to put in the joints of an arm, hand, head or leg - hobby servos, Feetech and Dynamixel bus servos, or Damiao, RobStride and CubeMars CAN motors - by the torque it holds all day, its price, its mass and what happens when the power goes.
 tags: [can-bus, torque-control]
-keywords: [joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, hightorque, myactuator, qdd, can, torque, sizing, arm, hand, leg, brake]
+keywords: [md-300-150, j288, st3215-hs, gim4305, dm-j3507, rotor-inertia, joint-motor, actuator, servo, feetech, dynamixel, damiao, robstride, cubemars, hightorque, myactuator, qdd, can, torque, sizing, arm, hand, leg, brake]
 question: Which motor should turn my robot's joints?
 options: [pwm-servo, feetech-sts3215, robotis-dynamixel-x, damiao-dm-j, odrive, mjbots-moteus]
 recommendation: "Feetech STS3215 bus servos for arms that lift up to about 300 g; Dynamixel XL330 or XC330 where fingers need force control; Damiao DM-J motors on CAN for one to three kilograms; RobStride 03 or 04 for shoulders, waists and legs that need 20 to 40 N·m all day; hobby servos only for things that carry nothing."
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 ---
 
 # Choose a joint motor
@@ -101,6 +101,7 @@ motors are cheaper for their strength than small ones. RobStride sells the most 
 - **You build one of the open arms:** take the motor in its parts list. Another one means new parts, limits and tuning.
   [Choose a low-cost arm](choose-a-low-cost-arm.md) compares them.
 - **A shoulder is a little too weak:** two servos on one axle, as in [AhaRobot](../robots/aharobot.md), or a spring, before a new kind of motor.
+- **Legs of a small walking robot:** speed and a light rotor count more than strength, and the STS3215 needs a setting changed first. [Choose the joints of a small walking robot](choose-the-joints-of-a-small-walking-robot.md) has the sums, and the small joints that are made for legs.
 - **Legs that jump:** peak torque and speed count, not rated torque. Look at the motors of [legged robots](../robots/README.md).
 - **You have a good bare motor:** an [ODrive S1](../components/motor-drivers/odrive.md) or a [moteus](../components/motor-drivers/mjbots-moteus.md) turns it into a joint, with work.
 

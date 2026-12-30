@@ -8,7 +8,7 @@ question: Which microcontroller and firmware stack should run my robot's low-lev
 options: [espressif-esp32-s3, seeed-xiao, dfrobot-boards, raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560, robotis-opencr, arduino, esp-idf, zephyr, freertos, platformio, micro-ros, ros2-canopen, canopennode, px4, ardupilot]
 recommendation: "No MCU when smart serial-bus servos or CAN drives reach the computer through a USB adapter (ros2_control on the computer); otherwise an ESP32-S3 on ESP-IDF with micro-ROS on Jazzy, over USB or Wi-Fi, for a small base or servo robot; a Teensy 4.1 or STM32 Nucleo with a framed serial or CAN link into ros2_control for fast loops, many encoders or CAN joints; PX4 or ArduPilot on a flight controller for drones and outdoor rovers."
 evidence: researched
-last_verified: 2026-11-27
+last_verified: 2026-12-30
 ---
 
 # Choose an MCU and firmware stack
@@ -30,6 +30,7 @@ With an AI agent: [write firmware with AI](../build-with-ai/firmware/README.md).
   [linorobot2](../software/navigation/linorobot2.md) does.
 - **Fast loops, many encoders, CAN joints** (legged robots, arms on your own motor drivers): a
   Teensy 4.1 or an STM32 Nucleo, with a framed serial or CAN link into ros2_control.
+- **A walking robot of under 1 kg on small servos** needs neither: an ESP32-S3 alone runs the servos, the motion sensor and even a learned walk at 50 Hz, as Mini Pupper 4 and MiNI-Q show. [Choose the brain of a small walking robot](choose-the-brain-of-a-small-walking-robot.md).
 - **No room for a normal board:** a [XIAO](../components/microcontrollers/seeed-xiao.md), 21 x 17.8 mm, with one of fourteen chips: the ESP32-S3 for micro-ROS over Wi-Fi, the STM32C5 with a transceiver on the board for CAN FD joints.
   Two motors with encoders are the most that its 11 pins drive.
 - **A robot that lives on one lithium cell,** or in a metal body: a [FireBeetle 2](../components/microcontrollers/dfrobot-boards.md) has the plug and the charger for the cell, and most have a sister with a plug for an antenna.
@@ -67,6 +68,7 @@ With an AI agent: [write firmware with AI](../build-with-ai/firmware/README.md).
   Dynamixel Protocol 2.0. At 115200 baud the link carries about 11.5 bytes per ms.
 - **Wireless.** Only the ESP32 family here has a radio; no micro-ROS route documents the Pico W's
   Wi-Fi. Over Wi-Fi, publish best effort and let the firmware timeout guard the motors.
+  Close no balance loop over it: [one message in forty comes later than 20 ms](../software/firmware/micro-ros.md#how-late-over-wi-fi).
 - **Toolchain and team.** [Arduino](../software/firmware/arduino.md) starts fastest; ESP-IDF opens the
   whole ESP32; the [Pico SDK](../../skills/fw-mcu/references/pico-sdk.md) and
   [STM32CubeMX](../../skills/fw-mcu/references/stm32-hal.md) are the vendor routes; Zephyr spans

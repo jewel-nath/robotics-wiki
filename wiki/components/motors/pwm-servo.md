@@ -3,11 +3,11 @@ type: part
 name: Hobby PWM servos (SG90, MG90S, MG996R)
 summary: The cheapest way to turn something to an angle, from the 9 g SG90 (0.18 N·m) to the 55 g MG996R (1.1 N·m), set by one pulse wire; good for desk robots, faces and small legs, with no way to know where the joint really is, unless you take one with a feedback wire.
 tags: [beginner-friendly]
-keywords: [pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, maestro, fs90-fb, fs5115m-fb, position-feedback, education, desk-robot, ser0044, ser0047, ser0049, ser0043, clutch, continuous-rotation, dfrobot, yahboom, 25kg, ip66, 24-channel, hexapod]
+keywords: [op-amp, voltage-follower, potentiometer, robot-dog, pwm-servo, hobby-servo, sg90, mg90s, mg996r, towerpro, pca9685, maestro, fs90-fb, fs5115m-fb, position-feedback, education, desk-robot, ser0044, ser0047, ser0049, ser0043, clutch, continuous-rotation, dfrobot, yahboom, 25kg, ip66, 24-channel, hexapod]
 kind: pwm-servo
 alternatives: [feetech-sts3215, robotis-dynamixel-x]
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 ---
 
 # Hobby PWM servos (SG90, MG90S, MG996R)
@@ -82,6 +82,8 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 
 - **A fourth wire that tells the angle:** Feetech's FS90-FB and FS5115M-FB, and for less money DFRobot's SER0047 (9 g, metal gears) and SER0044 (standard size, 270°). It carries the voltage of the potentiometer inside, so an analog
   input of the microcontroller reads where the joint is [8]. Good for a leg or a head that must notice that it is blocked.
+- **Your own fourth wire needs an amplifier.** The maker of the robot dog [TNY-360](../../robots/tny-360.md) soldered a wire from the potentiometer of twelve MG996R to an ESP32, and the legs shook wildly: the ESP32's input takes a little current and falsifies the voltage for the servo's own controller. A tiny board with an
+  op-amp as a voltage follower inside each servo cured it [18]. That is twelve servos to open and solder. For that work a bus servo is the better buy.
 - **The SER0047 has its own colours:** black is ground, brown is the feedback and white the pulse [13]. On most small servos brown is ground.
 - **A full turn by pulse:** DFRobot's SER0066 has a magnetic encoder inside and goes to any angle of 360° [9]. It still reports nothing.
 - **A clutch in place of broken gears:** DFRobot's SER0049 slips when somebody turns the arm by force [12]. For robots in the hands of children. When the force ends it goes back to the angle that was ordered, and blocked for 5 seconds it switches its motor off, says the maker [12]. We did not try it.
@@ -109,6 +111,7 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
   after the other, as [Sesame](../../robots/sesame.md) does.
 - **The kilograms in the name are not a figure.** DFRobot's "15 kg" has 12 in its table, Yahboom's "25 kg" 32, blocked and at 7.4 V. Compare the tables, and plan with a third.
 - **Many are copies.** TowerPro itself warns of fakes [1]. A copy often has less torque and other end stops: test each one.
+- **A robot dog on them can learn to walk, half blind.** [Py-Apple Dog](../../robots/py-apple-dog.md) and Petoi's [Bittle](../../robots/petoi-nybble-bittle.md) run policies that see only the motion sensor and their own last orders. No such robot has published a table of speeds or falls that we found. [Which joints for a walking robot](../../guides/choose-the-joints-of-a-small-walking-robot.md).
 - **Not for an arm that learns.** Imitation learning needs the joint's measured angle:
   [Feetech STS3215](feetech-sts3215.md) is the cheapest servo that gives it.
 
@@ -117,6 +120,12 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 - [Feetech STS3215](feetech-sts3215.md): dearer, but it knows its angle, load and temperature, and needs one bus for all.
 - [Dynamixel XL330](robotis-dynamixel-x.md): an 18 g smart servo, dearer again.
 - Compared in [Choose a joint motor](../../guides/choose-a-joint-motor.md).
+
+<!-- papers:start -->
+## Papers
+
+- **[Directional walking on hobby servos](../../papers/small-walkers.md#directional-walking-on-hobby-servos),** 2025: Learn on the floor without a simulator: give a new random heading at each restart, so the robot learns to turn and stays on its stage.
+<!-- papers:end -->
 
 ## Sources
 
@@ -137,3 +146,4 @@ Adafruit sells one of each size: a 9 g one [4], a 13.4 g one with metal gears [5
 15. [Yahboom: metal digital servos of 15, 20 and 25 kg](https://www.yahboom.store/products/high-torque-servo), accessed 2026-12-29
 16. Hiwonder: [HPS-0127](https://www.hiwonder.com/products/hps-0127), [LFD-01M](https://www.hiwonder.com/products/lfd-01m), [HPS-2518](https://www.hiwonder.com/products/hps-2518mg) and [HPS-4518SG](https://www.hiwonder.com/products/hps-4518sg), accessed 2026-12-29
 17. [Hiwonder docs: LSC-32](https://docs.hiwonder.com/projects/32-Channel-Servo-Controller/en/latest/docs/1_User_Manual_checked.html), accessed 2026-12-29
+18. [TNY-360: log of the build, "Twitchy Leg Syndrome"](https://hackaday.io/project/205079/logs), accessed 2026-12-30

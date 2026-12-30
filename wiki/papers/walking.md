@@ -6,7 +6,7 @@ tags: [sim-to-real, whole-body-control, isaac-sim, torque-control]
 keywords: [locomotion, legged, quadruped, humanoid, biped, reinforcement-learning, reward, gait, motion-tracking, retargeting, curriculum, terrain, balance, mpc]
 picks: [learning-to-walk-in-minutes, newly-built-humanoid, cat]
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-30
 ---
 
 # Walking
@@ -19,7 +19,8 @@ much of the real robot they put into the simulator.
 - **Your first walking robot:** train in the way of Learning to Walk in Minutes. Its code is for the older Isaac Gym; the guide
   [Train a robot to walk or balance](../guides/train-a-robot-to-walk-or-balance.md) says where to begin today.
 - **The robot is your own design:** read Newly built humanoid first. Most of its advice is about wires, delay and the IMU, not about learning.
-- **The motors get too hot or too loaded:** make the limit end the run (CaT) before you tune a tenth penalty.
+- **The motors get too hot or too loaded:** make the limit end the run (CaT) before you tune a tenth penalty. Against heat that builds up over minutes, reward the temperature that the motors are heading for (battery-limited walking).
+- **The robot is small and cheap:** its papers have a page of their own, [Small Walkers](small-walkers.md).
 - **It should move like a person:** clean the recording with GMR, then track it with BeyondMimic.
 
 <!-- index:start -->
@@ -42,6 +43,12 @@ Read first. *What Matters for Sim-to-Real Locomotion on Your Newly Built Humanoi
 **Turn each hard limit, such as torque, into a chance that the training run ends, in place of one more penalty to tune.** Use it when your policy walks but overloads its motors, and tuning the penalties takes days. **Care:** Limits are kept nearly always, not always. On the real course, motion-capture cameras told the robot where the ground was.
 
 Read first. *CaT: Constraints as Terminations for Legged Locomotion Reinforcement Learning*, Elliot Chane-Sane and others, LAAS-CNRS, 2024. [Paper](https://arxiv.org/abs/2403.18765), [code](https://github.com/Gepetto/constraints-as-terminations) (MIT), [site](https://constraints-as-terminations.github.io). Shown in simulation and on a real robot. In this wiki: [ODRI Solo-8, Solo-12 and Bolt](../robots/odri-solo.md). Checked on 2026-12-25.
+
+### Battery-limited walking
+
+**Punish the temperature that each motor is heading for, worked out from torque and speed, and the walk lowers and spreads its heat by itself.** Use it when a legged robot stops because one motor is hot while the battery is still half full. **Care:** Shown on one type, a Unitree Go2: 174 minutes in place of 19 with 5 kg. Needs a heat model, fitted here from two runs of over four hours.
+
+*From Temperature-Limited to Battery-Limited Legged Locomotion*, Raphaël Ségas and others, Woven by Toyota, 2026. [Paper](https://arxiv.org/abs/2611.22231). Shown in simulation and on a real robot. In this wiki: [Unitree Go1 and Go2](../robots/unitree-go2.md), [Motor heat](../concepts/motor-heat.md). Checked on 2026-12-30.
 
 ### BeyondMimic
 

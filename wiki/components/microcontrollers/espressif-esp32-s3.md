@@ -2,12 +2,12 @@
 type: part
 name: Espressif ESP32-S3
 summary: Espressif's dual-core 240 MHz microcontroller with 2.4 GHz Wi-Fi, Bluetooth LE, native USB, one CAN (TWAI) controller and four pulse counters; the usual pick for a small wireless robot that talks to a host over Wi-Fi or USB.
-tags: [micro-ros, can-bus, esp32, iot, arduino]
-keywords: [esp32-s3, espressif, wifi, bluetooth-le, twai, can, usb, psram, devkitc-1, esp-idf]
+tags: [micro-ros, can-bus, esp32, iot, arduino, edge-ai]
+keywords: [walking-policy, neural-network, esp-nn, simd, quadruped, esp32-s3, espressif, wifi, bluetooth-le, twai, can, usb, psram, devkitc-1, esp-idf]
 kind: [chip, board]
 alternatives: [espressif-esp32, raspberry-pi-rp2040, pjrc-teensy-4-1, st-nucleo-f446re, arduino-mega-2560]
 evidence: researched
-last_verified: 2026-11-27
+last_verified: 2026-12-30
 ---
 
 # Espressif ESP32-S3
@@ -65,6 +65,23 @@ Measure your own part before you print.
 - **Host link and wiring:** the UART port's bridge or the native USB serial device [1][2], or Wi-Fi.
   TWAI needs a 3.3 V [CAN transceiver](../communication/can.md); a single supply should give 500 mA or more [1].
 
+## A small network on the chip
+
+**A learned walk runs on an ESP32-S3 alone.** Two robot dogs do it 50 times a second, with no computer on board:
+
+| Network, from inputs to outputs | One step | Robot |
+|---|---|---|
+| 86-128-64-8 | 0.40 ms | MiNI-Q, 270 g, measured by its makers [11] |
+| **86-128-128-8** | **0.59 ms,** 150 KB of memory; about 4 ms without the vector instructions | the same, this one walks [11] |
+| 86-256-128-8 | 1.15 ms | the same [11] |
+| 450-128-128-64-12 and 45-512-256-128-12 | fits into the 20 ms; the time is not published | [Mini Pupper 4](../../robots/mini-pupper.md), walking and getting up [12] |
+
+- **How MangDang made room:** voice, wake word and music stop while a policy runs, which frees about 700 KB of PSRAM. Weights are rounded to 16 bits, 0.01° off at worst; with 8 bits it was 2.3° [12]. A run with the radio off can be chosen, so that no packet interrupts it.
+- **The network has a task of its own** just below the 5 ms task that talks to the servos. An answer that takes longer comes a tick later, and one trains with that delay [12].
+- **Pictures are another size of job.** A person detector takes 54 ms, and YOLO11n at 192 x 192 needs 0.57 to 0.72 s, measured by Espressif [13]. An ESP32-P4 needs 73 ms and 0.25 to 0.32 s: about twice as fast with the large network and no faster with the small one.
+- **On a P4, one task for each core:** with ESP-IDF 5.x up to 5.4.4 and 5.5.5, two tasks on one core that both use the vector unit can spoil each other's results [13].
+- When this is enough and when not: [the brain of a small walking robot](../../guides/choose-the-brain-of-a-small-walking-robot.md).
+
 ## Classic ESP32
 
 The first ESP32 is still the better buy for Bluetooth Classic, wired Ethernet, more than four hardware encoders, or firmware written for
@@ -100,6 +117,12 @@ ESP32-S3 modules; of the common ESP32 modules only the ESP32-C3-WROOM-02 may go 
 - [ROBOTIS OpenCR](robotis-opencr.md): Dynamixel ports and an IMU on the board [6].
 - Compared in [Choose an MCU and firmware stack](../../guides/choose-an-mcu-and-firmware-stack.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[Around the World](../../papers/small-walkers.md#around-the-world),** 2026: Fit stiffness, damping, friction and rotor inertia on one leg in a stand, train with that, and run a network of 128 by 128 on an ESP32-S3: it takes 0.6 ms.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ESP32-S3 Series Datasheet v2.2](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf), accessed 2026-11-27
@@ -112,3 +135,6 @@ ESP32-S3 modules; of the common ESP32 modules only the ESP32-C3-WROOM-02 may go 
 8. [micro_ros_espidf_component README, jazzy branch](https://github.com/micro-ROS/micro_ros_espidf_component/tree/jazzy), accessed 2026-11-27
 9. [ESP32-S3 hardware design guidelines v1.9, section ADC](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html), accessed 2026-12-24
 10. [JLCPCB parts library: "PCBA type" on each module's page, for example the ESP32-C3-WROOM-02-N4](https://jlcpcb.com/partdetail/C2934560), accessed 2026-12-24
+11. [Flores Alvarez and others: Around the World, table V and appendix I-C](https://arxiv.org/abs/2610.02728), accessed 2026-12-30
+12. [minipupper-4-mcu: policies on the robot, docs/RL.md at `0a36d62`](https://github.com/mangdangroboticsclub/minipupper-4-mcu/blob/0a36d62/docs/RL.md), accessed 2026-12-30
+13. [Espressif: ESP-NN, README with the measured models](https://github.com/espressif/esp-nn), accessed 2026-12-30

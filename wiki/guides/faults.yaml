@@ -292,6 +292,28 @@
     - {cause: "The voltage falls too low, and at the last servo first", check: "Measure at the last servo while the arm moves. Some want at least 5 V", fix: "A supply of its own for each arm, with more reserve, and short cables"}
   pages: [wiki/components/motors/feetech-sts3215, wiki/guides/parts-for-a-desk-arm]
 
+- id: legged-robot-rocks-in-place
+  group: arms
+  symptom: A robot dog steps and rocks in place but does not walk forward
+  also: [dances in place, trot, quadruped, robot dog, legged robot, sts3215, st3215, slow servo, acceleration, twitching legs, walks in simulation only]
+  causes:
+    - {cause: "The servo speeds up too gently: a Feetech STS3215 as delivered ramps at 7.7 rad/s²", check: "Hang the robot up and order a step of 0.3 rad. Does it take about a third of a second?", fix: "Registers 85, then 41, to 0, then measure again; or PWM mode with your own position loop"}
+    - {cause: "The joints reach only part of the way that they are told", check: "Log order and angle of one knee while it walks, and lay the curves over each other", fix: "Fewer steps a second, shorter steps, or a faster servo"}
+    - {cause: "The feet slip", check: "Film the feet from the side, on a rubber mat and on the floor", fix: "Soft feet with grooves. Then limit the torque: feet that grip load the hips more"}
+    - {cause: "The reward pays for stepping, not for getting ahead", check: "Does it step in place in the simulator too?", fix: "Pay for a lifted foot only while the robot follows its speed"}
+  pages: [wiki/components/motors/feetech-sts3215, wiki/concepts/work-out-a-leg, wiki/guides/train-a-robot-to-walk-or-balance]
+
+- id: bus-errors-when-standing-up
+  group: arms
+  symptom: A legged robot gets bus errors when it stands up
+  also: [checksum error, crc, parsing error, servo stops answering, robot dog, biped, open duck mini, sts3215, voltage sag, half empty battery]
+  danger: Hold the robot or hang it up. It can fall while it rises
+  causes:
+    - {cause: "The battery sags when all servos pull at once, and their answers come back broken", check: "Is it well with a full pack and bad at half? Measure the voltage at the last servo while it rises", fix: "A cell made for high current, short thick wires, and a slower rise"}
+    - {cause: "A plug of the chain is loose or worn", check: "Is it always the same servo? Move its plug with the robot hung up", fix: "A new lead, and a cable for each leg from one middle point"}
+    - {cause: "The answers are long, and one servo talks into the next", check: "Read 8 bytes in place of 15. Are the errors gone?", fix: "Read the current only when you need it, and ask again for the one servo that failed"}
+  pages: [wiki/concepts/battery-run-time-and-peak-current, wiki/concepts/how-fast-a-bus-is, wiki/components/motors/feetech-sts3215]
+
 - id: arm-shakes
   group: arms
   symptom: The arm shakes or trembles
@@ -438,6 +460,17 @@
     - {cause: "The cable is long, or lies beside motor cables", check: "Set the bus to 100 kHz. Does it work now, or only while the motors stand?", fix: "Stay at 100 kHz, shorten the cable and lay it away from the motors. For more than a metre take CAN or RS485"}
     - {cause: "One sensor holds the whole bus down after a disturbance", check: "All sensors are silent at once, and a power cycle brings them back", fix: "Let the program notice it and stop the motors. Put a hot-swap buffer such as the TCA4307 before the far sensor"}
   pages: [wiki/components/communication/sensor-plug, wiki/components/sensors/distance-sensor]
+
+- id: imu-gives-old-values
+  group: sensors
+  symptom: The motion sensor keeps its last values, or gives zeros, after a power cut
+  also: [imu frozen, stale data, all zeros, mpu6050, bno055, imu lost, robot dog falls, balance, i2c]
+  danger: A robot that balances by old values falls. Stop the motors when the sensor is silent
+  causes:
+    - {cause: "The sensor lost its power and the board did not: it must be set up again", check: "Cut the motor supply while the board stays on USB. Do the readings still move when you tilt it?", fix: "Set the sensor up again when all values are zero or stand still; gravity is never zero"}
+    - {cause: "The program keeps the last reading and calls it valid", check: "Print the age of each reading beside it", fix: "Refuse what is older than a few rounds, about 30 ms, and fold the legs"}
+    - {cause: "The I2C line stalls while the servos work", check: "Is it good while the robot stands and bad while it walks?", fix: "The serial or SPI plug of the sensor, and its wires away from those of the servos"}
+  pages: [wiki/components/sensors/imu]
 
 - id: heading-drifts
   group: sensors

@@ -3,7 +3,7 @@ type: guide
 name: Choose a robot computer
 summary: What should think on the robot and what on a PC beside it - a microcontroller alone, a Raspberry Pi 5, a board with a Rockchip or Qualcomm chip, a Jetson, a mini PC - decided by the software that must run on board, memory, power and the prices of late 2026.
 tags: [nav2, ros2, edge-ai, jetson, esp32, raspberry-pi]
-keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, lattepanda, rockchip, qualcomm, ventuno-q, nanopi-m5, rdk-s100, without-nvidia, ai-hat, hailo, deepx, on-board, off-board, policy-inference, memory, power]
+keywords: [walking-robot, robot-dog, robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, lattepanda, rockchip, qualcomm, ventuno-q, nanopi-m5, rdk-s100, without-nvidia, ai-hat, hailo, deepx, on-board, off-board, policy-inference, memory, power]
 question: Which computer should my robot carry?
 options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, seeed-recomputer-without-nvidia, rockchip-boards, qualcomm-boards, d-robotics-rdk, ai-accelerator, jetson-carrier-board, mini-pc, lattepanda, espressif-esp32-s3]
 recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A LattePanda IOTA for the same with more speed, straight from a 12 V battery. A NanoPi M5, or a box with a Rockchip or Hailo chip, when only a ready-made detector must run on board. With motors on CAN too, the same computer and a USB-CAN adapter. A Jetson for every other network: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
@@ -21,6 +21,7 @@ care.
 | What runs on the robot | Take | Price | Draws |
 |---|---|---|---|
 | Motors, sensors, a link to a PC | [ESP32-S3](../components/microcontrollers/espressif-esp32-s3.md) with [micro-ROS](../software/firmware/micro-ros.md), no computer | $20 | under 1 W |
+| A small walking robot with a learned walk | the same ESP32-S3 alone, or a [Raspberry Pi Zero 2 W](../components/computers/raspberry-pi.md) when you want Linux: [how to choose](choose-the-brain-of-a-small-walking-robot.md) | $20 for the board | the board under 1 W |
 | Servo arms and cameras for LeRobot; the policy runs on a PC | [Raspberry Pi 5](../components/computers/raspberry-pi.md), 4 GB | $110 | 4 W alone, up to 25 W with its USB devices [3] |
 | ROS 2 with a 2D lidar, SLAM and Nav2 | Raspberry Pi 5, 8 GB | $175 | the same |
 | The same with more speed, straight from a 12 V battery | [LattePanda IOTA](../components/computers/lattepanda.md), 8 or 16 GB, an Intel N150 with a microcontroller on the board | $339, $459 [21], without cooler and Wi-Fi | 5 to 20 W [22] |

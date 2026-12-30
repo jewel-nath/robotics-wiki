@@ -59,7 +59,7 @@ no MuJoCo Menagerie model was found.
 
 | Variant | DoF | Mass | Notes | Source |
 |---|---|---|---|---|
-| Solo-8 | 8 | 2.2 kg (v1), 1.7 kg (v2) | v1 in the founding paper; v2 lighter, new electronics | [1][3] |
+| Solo-8 | 8 | 2.2 kg (v1), 1.7 kg (v2; 1.9 kg with 200 g of battery dummies) | v1 in the founding paper; v2 lighter, new electronics | [1][3] |
 | Solo-12 | 12 | 2.5 kg; v1.1 about 300 g more (ODRI estimate) | v1 tethered, sold by PAL; v1.1 adds LiPo packs and wireless | [1][4] |
 | Bolt (biped) | 6 | 1.34 kg | Three joints per leg, passive ankle, 200 mm leg segments | [1] |
 
@@ -73,7 +73,8 @@ no MuJoCo Menagerie model was found.
 ## Cost and BOM
 
 The BOM tables list parts and ordering links but no prices [1]. PAL sold kits and assembled robots
-with no public price and has stopped [4], so `cost` stays empty.
+with no public price and has stopped [4], so `cost` stays empty. Another team's comparison table puts a Solo-12 at
+about USD 12,000; that is not ODRI's figure [8].
 
 ## Building it
 
@@ -120,3 +121,4 @@ and calibrate with a jig, following the step-by-step guides [1]. Build time is n
 5. [robot_properties_solo README](https://github.com/open-dynamic-robot-initiative/robot_properties_solo), accessed 2026-11-18
 6. [ros2_hardware_interface_odri README](https://github.com/stack-of-tasks/ros2_hardware_interface_odri), accessed 2026-11-18
 7. [Controlling the Solo12 Quadruped Robot with Deep Reinforcement Learning](https://arxiv.org/abs/2309.16683), accessed 2026-11-18
+8. [MEVIUS2 paper, table I](https://arxiv.org/abs/2603.22031), accessed 2026-12-30

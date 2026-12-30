@@ -17,12 +17,12 @@ weights decide whether a product may use it. What a world model is, and which on
 | [DROID](datasets/droid.md) | dataset | learning | — | CC-BY-4.0 | — | script | 2026-11-25 |
 | [Gymnasium](frameworks/gymnasium.md) | library | learning | — | MIT | — | script | 2026-11-25 |
 | [Isaac GR00T](models/gr00t.md) | model | learning | — | code Apache-2.0; weights: commercial use allowed for N1.7 (NVIDIA Open Model License); non-commercial only for N1.5 and N1.6 | — | script | 2026-11-25 |
-| [Isaac Lab](frameworks/isaac-lab.md) | framework | learning | — | BSD-3-Clause | — | cli | 2026-11-25 |
+| [Isaac Lab](frameworks/isaac-lab.md) | framework | learning | — | BSD-3-Clause | — | cli | 2026-12-30 |
 | [LeRobot](frameworks/lerobot.md) | framework | learning | — | Apache-2.0 | — | cli | 2026-11-25 |
 | [LIBERO](benchmarks/libero.md) | framework | learning | — | MIT | — | script | 2026-11-25 |
 | [llama.cpp and Ollama](frameworks/llama-cpp.md) | framework | learning | — | MIT | — | api | 2026-12-29 |
 | [ManiSkill](frameworks/maniskill.md) | framework | learning | — | Apache-2.0 | — | script | 2026-11-25 |
-| [mjlab](frameworks/mjlab.md) | framework | learning | — | Apache-2.0 | — | cli | 2026-12-25 |
+| [mjlab](frameworks/mjlab.md) | framework | learning | — | Apache-2.0 | — | cli | 2026-12-30 |
 | [MuJoCo Playground](frameworks/mujoco-playground.md) | framework | learning | — | Apache-2.0 | — | cli | 2026-12-25 |
 | [Octo](models/octo.md) | model | learning | — | code MIT; weights: MIT | — | script | 2026-11-25 |
 | [Open X-Embodiment](datasets/open-x-embodiment.md) | dataset | learning | — | CC-BY-4.0 | — | script | 2026-11-25 |

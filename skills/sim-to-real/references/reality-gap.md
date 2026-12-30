@@ -29,6 +29,14 @@ the body; fast motions fall short; a joint "sticks" at low speed.
   curve; an ideal PD actuator does not, and lets the policy use torque the motor cannot give at speed.
 - The drive's own PD runs in the drive's units (ticks, percent). Find the gain mapping to N·m/rad by
   fitting, not by reading the register value.
+- A servo's firmware may ramp the target by itself: a Feetech STS3215 as delivered lets it speed up by
+  7.7 rad/s² only. Step test first; lift the limit or model it. How, and who measured it:
+  [the servo's page](../../../wiki/components/motors/feetech-sts3215.md#in-a-walking-robot).
+- A joint that tracks *better* than the simulated one also breaks transfer. On a 1.55 kg dog a
+  stiffer, feed-forward controller made the policy shake; the one that copied the simulated actuator
+  walked best (mcdog, `docs/sim2real.md`). Match, do not improve.
+- With Isaac Sim 5 the actuator's `friction` was static only; the dynamic part stayed 0 until set
+  (same source, Isaac Lab 2.x). Read `joint_dynamic_friction_coeff` before you train.
 - Hobby servos (Dynamixel, Feetech) have load-dependent and Stribeck friction that the usual
   Coulomb plus viscous model misses; see BAM in [system-identification.md](system-identification.md).
 - When the actuator is too complex to model (series elasticity, cascaded loops, unknown firmware),
@@ -62,6 +70,11 @@ leans in one direction.
   is its bias, the standard deviation its noise; the accelerometer mean shows mounting tilt. For
   long-term gyro drift, compute an Allan variance from a long still recording (the method is
   defined in IEEE Std 952).
+- **Dropouts:** log the age of every sample while the motors work, not only at rest. A BNO055 on I2C
+  fell silent for 0.33 s again and again while a dog walked, and never while it stood (mcdog,
+  `docs/imu-issue.md`); a serial line cured it on the bench.
+- **Noise in motion:** measure it while walking. On Mini Pupper 4 the error of the gravity direction
+  had a standard deviation of 0.10 to 0.17 walking, and at most 0.006 at rest.
 - **Mounting:** tilt the robot nose down and check the sign of the projected gravity the policy will
   get; then roll it. A wrong IMU frame is a description error, not noise (section 6).
 - **Encoders:** note the resolution (quantisation step) and whether velocity is measured or

@@ -9,7 +9,7 @@ calculator: tools/calc/bus_speed.py
 prerequisites: []
 related: [can, servo-adapter, fw-serial-can, feetech-sts3215, damiao-dm-j, delay-from-policy-to-motor]
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-30
 ---
 
 # How fast a bus is
@@ -79,12 +79,25 @@ on the wire    25.4 %
 **Plenty of room.** But look at the last line: three quarters of the round is waiting. Now the same arm, asked `one-by-one` through an adapter that waits 16 ms each time: a round takes 200 ms, five rounds a second. Nothing on the arm has changed.
 
 **Under ros2_control** the open driver for these servos reads 4 bytes (place and speed) and writes 7 from each joint in every round [5]. That makes 2.3 ms with a
-return delay of 0, and 5.3 ms with 500 µs: 435 or 189 rounds a second at best (computed). The open [ROS 2 packages of the SO-101](../robots/so-101.md#ros-2) stay at 50 to 200 a second; 200 fits only with a return delay of 0. We found nobody who
-has measured the limit.
-
-A robot dog in our papers shows it: [reading twelve servos took 240 ms](../papers/sim-to-real.md#latency-of-cheap-servos), 20 ms for each.
+return delay of 0, and 5.3 ms with 500 µs: 435 or 189 rounds a second at best (computed). The open [ROS 2 packages of the SO-101](../robots/so-101.md#ros-2) stay at 50 to 200 a second; 200 fits only with a return delay of 0.
 
 **CAN:** seven [Damiao](../components/motors/damiao-dm-j.md) joints, 8 bytes each way at 1 Mbit/s, need 1.9 ms on the wire. 200 rounds a second are comfortable; 500 leave no room for anything else.
+
+## What others measured
+
+Legged robots with twelve STS3215 on one bus at 1 Mbaud. Each round reads all twelve and commands all twelve, but for the second line:
+
+| Who | Way | Time of a round | Rounds a second |
+|---|---|---|---|
+| [mcdog](../robots/mcdog.md), Raspberry Pi 5, CH343 chip | 8 bytes from each, power out | 3.8 ms on the bus, 4.5 with the program | **221** [6] |
+| [OpenRoboticDog](../robots/openroboticdog.md), Raspberry Pi 5 | reading alone: positions, or 15 bytes from each | 3.0 or 4.0 ms; commanding 0.5 ms more [7] | — |
+| mcdog | 15 bytes from each, with the current | 5.0 ms, 6.2 with the program | 161 [6] |
+| [smalldog](../robots/smalldog.md), Orange Pi 5 Pro, CH340 chip | reading and commanding | 2.0 ms for each message, however short: about 5.5 ms | 165 [8] |
+
+- **The sum above says 2.3 ms** for mcdog's 8 bytes (computed, with 2 bytes out and no waiting). The rest is USB, not the servos. A microcontroller that drives the bus from its own serial port has no USB in the way; we found nobody who has measured that with twelve of these servos.
+- **More bytes, more damage.** With 15 bytes one servo of mcdog sent 1.4 % broken answers, with 8 bytes none [6].
+- **The slowest round counts:** 511 ms on mcdog, until the loop got a real-time thread; then 6 to 13 ms [6].
+- **Asked one at a time, the same kind of robot is blind.** On another dog [reading twelve servos took 240 ms](../papers/sim-to-real.md#latency-of-cheap-servos), 20 ms for each: its helper chip lets the computer ask only one at a time [9]. The servos are not to blame. Look at the board before you buy a kit for learning.
 
 ## In practice
 
@@ -111,3 +124,7 @@ A robot dog in our papers shows it: [reading twelve servos took 240 ms](../paper
 3. [Davis, Burns, Bril and Lukkien: CAN schedulability analysis, equations 1 to 3](http://profs.ic.uff.br/~julius/stre/CAN_Analysis.pdf), accessed 2026-12-25
 4. [ROBOTIS: XL430-W250, return delay time](https://github.com/ROBOTIS-GIT/emanual/blob/master/docs/en/dxl/x/xl430-w250.md), accessed 2026-12-25
 5. [feetech_ros2_driver: `read()` and `write()`](https://github.com/ros-physical-ai/feetech_ros2_driver/blob/main/src/feetech_ros2_driver.cpp), accessed 2026-12-27
+6. [mcdog: sim-to-real, the PWM controller and its timing](https://github.com/chriremm/mcdog/blob/a37dd8f800d3c5079173367e433fce0bf9d49d58/docs/sim2real.md), accessed 2026-12-30
+7. [OpenRoboticDog-RL: servo data sheet, bus timing](https://github.com/jounw/OpenRoboticDog-RL/blob/675423972882234419d6efd05e1e7975901290e4/rl/sim/sysid/SERVO_DATASHEET.md), accessed 2026-12-30
+8. [smalldog: fast servos](https://github.com/alarin/smalldog/blob/350e96cda6696a93522e073bab983266ed27a7aa/ideas/FAST_SERVOS.md), accessed 2026-12-30
+9. [Parate and others: actuator latency on a low-cost robot dog, section on the platform](https://arxiv.org/html/2612.01882), accessed 2026-12-30

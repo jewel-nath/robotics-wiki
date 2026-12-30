@@ -154,3 +154,17 @@
   license: {code: MIT}
   pages: [robots/mini-cheetah]
   checked: 2026-12-25
+
+- id: battery-limited-walking
+  name: Battery-limited walking
+  title: From Temperature-Limited to Battery-Limited Legged Locomotion
+  by: Raphaël Ségas and others, Woven by Toyota
+  year: 2026
+  idea: "Punish the temperature that each motor is heading for, worked out from torque and speed, and the walk lowers and spreads its heat by itself"
+  when: a legged robot stops because one motor is hot while the battery is still half full
+  care: "Shown on one type, a Unitree Go2: 174 minutes in place of 19 with 5 kg. Needs a heat model, fitted here from two runs of over four hours"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2611.22231"}
+  license:
+  pages: [robots/unitree-go2, concepts/motor-heat]
+  checked: 2026-12-30

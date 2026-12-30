@@ -23,7 +23,7 @@ build: {difficulty: 3, hours: , print_hours: }
 maturity: {last_commit: 2026-07-25, stars: 77, active: true}
 use_cases: [education, reinforcement-learning, locomotion, hri, research, hobby]
 evidence: researched
-last_verified: 2026-11-18
+last_verified: 2026-12-30
 ---
 
 # Stanford Pupper v3
@@ -42,7 +42,8 @@ source [1]. The software is licensed, but **no hardware licence was found** for 
 | Actuators | Steadywin GIM4305: 4005 brushless motor, 10:1 planetary gearbox, about 3.5 N·m peak, 1.0 N·m continuous with air cooling, about 30 rad/s | [2] |
 | Compute, face | Raspberry Pi 5 (8 GB), M.2 slot for an AI accelerator; 4 x 4 in [LCD](../components/displays-audio/screen.md); 3 W [speaker](../components/displays-audio/microphone-speaker.md) | [2] |
 | Sensors | BNO086 IMU; IMX296 fisheye camera (222°) in the nose; microphone; joint angle, velocity and effort; battery voltage | [2] |
-| Power | Two DeWalt 20 V 1.7 Ah power-tool batteries; payload, speed and runtime not published | [4] |
+| Power | One DeWalt 20 V 1.7 Ah power-tool battery at a time (the newest parts list counts two); no hardware low-voltage cut-off, so do not run it longer than 40 minutes | [4][12] |
+| Walking commands | The shipped walk takes up to 0.75 m/s ahead, 0.5 m/s sideways and 2 rad/s of turning; a measured speed is not published | [6] |
 
 ## How it works
 
@@ -54,6 +55,10 @@ the BNO086 IMU and runs its own firmware; a second custom board distributes powe
 The software is one ROS 2 Jazzy monorepo, flashed as a custom Raspberry Pi OS image: a `ros2_control`
 interface for the control board, a neural controller that runs the walking policy, URDF and MuJoCo
 XML (with MJX and fixed-base versions), a MuJoCo simulation package and a voice bridge [6].
+
+Training has moved to mjlab: [pupper-mjlab](https://github.com/cs123-stanford/pupper-mjlab) (Apache-2.0) models a fixed
+15.4 ms delay from command to motor, because the robot's bus has one, and its motor as kp 5.5, kd 0.25 with a
+3 N·m limit [13]. A 3,000-iteration run takes about 18 minutes on a rented RTX Pro 6000 [14].
 
 Earlier Puppers drove hobby servos from the Raspberry Pi; the power board linked from the v3 specs
 page is that older servo board [2][9]. A July 2024 notice in the Stanford Doggo repo gave early v3
@@ -68,7 +73,7 @@ plans: Raspberry Pi 5, an RL policy, a Luxonis depth camera and a BOM of roughly
 ## Cost and BOM
 
 The BOM sheet totals **$2,158.91**, or $1,785.91 at its minimum; the 12 motors with drivers are
-$1,320 of that [4]. The sheet has no date, so `as_of` is the day it was read. Kits are sold by
+$1,320 of that [4]. The total leaves out the motor cables, which stand in the sheet without a price [4]. The sheet has no date, so `as_of` is the day it was read. Kits are sold by
 Present Perfection (USA) and AIFitLab (China) [3]. On 2026-12-24 the first sold a full kit for $3,400
 [10]. The second started at $1,450 for the 12 motors, on back order, and sold the other parts on top;
 its printed parts cost extra [11].
@@ -94,13 +99,15 @@ inserts, then follow the build slides [3][4][5]. Build and print times are not s
 - **Strengths:** a modern brushless quadruped with a learned walking policy, ROS 2 and MuJoCo models
   for about $2,160; full BOM with links and print settings; a course built around it [1][4][6][7].
 - **Limits:** no hardware licence, so the right to reuse or sell the CAD and boards is unclear; build
-  files live in Google Docs and CAD shares, not a repo; no published speed or runtime [4][5].
+  files live in Google Docs and CAD shares, not a repo; no published speed; short runs only [4][5][12].
 
 ## Related robots
 
 - [Stanford Doggo](stanford-doggo.md): the earlier jumping quadruped from the same team.
 - [Mini Cheetah](mini-cheetah.md) and [ODRI Solo](odri-solo.md): research quadrupeds with open designs.
 - [Petoi Nybble and Bittle](petoi-nybble-bittle.md): cheaper servo kits, a step below.
+- [Mini Pupper](mini-pupper.md): a much smaller line that started from the first Pupper. The first Pupper
+  itself is ended [15].
 
 ## Sources
 
@@ -115,3 +122,7 @@ inserts, then follow the build slides [3][4][5]. Build and print times are not s
 9. [Pupper power distribution board for Raspberry Pi](https://github.com/stanfordroboticsclub/Pupper-Raspi-PDB), accessed 2026-11-18
 10. [Present Perfection: Pupper V3 Full Kit](https://www.present-perfection.com/product-page/pupper-v3-full-kit), accessed 2026-12-24
 11. [AIFitLab: Pupper V3](https://aifitlab.com/products/pupper-v3-stanford-open-source-robotics-dog), accessed 2026-12-24
+12. [Pupper v3 operation guide](https://pupper-v3-documentation.readthedocs.io/en/latest/using_pupper/operation.html), accessed 2026-12-30
+13. [cs123-stanford/pupper-mjlab: latency and motor constants](https://github.com/cs123-stanford/pupper-mjlab), accessed 2026-12-30
+14. [CS 123, autumn 2026, lab 4](https://cs123-stanford.readthedocs.io/en/latest/schedule/labs/fall-26/lab-4.html), accessed 2026-12-30
+15. [StanfordQuadruped: end-of-life notice](https://github.com/stanfordroboticsclub/StanfordQuadruped), accessed 2026-12-30

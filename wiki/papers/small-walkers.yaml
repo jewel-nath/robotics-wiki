@@ -1,0 +1,114 @@
+# Papers on small, cheap robots that walk: one row for each. docs/frontmatter.md, "Papers", says what the fields mean.
+# tools/build_index.py writes them into small-walkers.md and into the pages that `pages` names.
+
+- id: around-the-world
+  name: Around the World
+  title: "Around the World: Unified Learned Locomotion on a 270 g Continuous-Rotation Quadruped"
+  by: Arturo Flores Alvarez and others, UCLA
+  year: 2026
+  idea: "Fit stiffness, damping, friction and rotor inertia on one leg in a stand, train with that, and run a network of 128 by 128 on an ESP32-S3: it takes 0.6 ms"
+  when: a walking policy must fit on a microcontroller, without a computer on board
+  care: "One robot, indoors, at 0.15 m/s. Six of 30 drops failed: servo cut-out, loose battery contact, a slipped belt"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2610.02728", site: "https://submissionreview.github.io/around-the-world/"}
+  license:
+  pages: [robots/q8bot, components/microcontrollers/espressif-esp32-s3, components/motors/robotis-dynamixel-x, guides/choose-the-brain-of-a-small-walking-robot]
+  checked: 2026-12-30
+
+- id: cheap-dog-delay
+  name: Delay on a cheap dog
+  title: Reinforcement Learning on Cost-Constrained Quadrupedal Hardware
+  by: Javier C. Weddington and others, Stanford
+  year: 2026
+  idea: "When your servos answer late, train with that delay and a network that remembers; on the robot let a small model of each servo say where the joint is"
+  when: a small robot with slow position servos walks in simulation and stumbles on the floor
+  care: One robot, with no table of speeds or falls. The plain network it was compared with saw one step only, not a history
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2607.26434", code: "https://github.com/baccuslab/SpotDMouse"}
+  license: {code: none}
+  pages: [robots/mini-pupper, concepts/delay-from-policy-to-motor]
+  checked: 2026-12-30
+
+- id: q8bot
+  name: Q8bot
+  title: "Design of Q8bot: A Miniature, Low-Cost, Dynamic Quadruped Built with Zero Wires"
+  by: Yufeng Wu and Dennis Hong, UCLA
+  year: 2025
+  idea: "Plug the servos straight into one circuit board that is also the spine: no cable can break, and people built the robot from a PDF in under an hour"
+  when: many people shall build and mend the same small robot, in a class or a swarm
+  care: "Its walk is played back without feedback, so it does not answer a push. Gears broke in drops from 75 cm with the torque on"
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2508.01149", code: "https://github.com/EricYufengWu/q8bot", hardware: "https://github.com/EricYufengWu/q8bot"}
+  license: {code: MIT, hardware: MIT}
+  pages: [robots/q8bot]
+  checked: 2026-12-30
+
+- id: actuator-reality-shaping
+  name: Actuator Reality Shaping
+  title: Actuator Reality Shaping for Zero-Shot Sim-to-Real Robot Learning
+  by: Satoshi Yamamori and others, Kyoto University and ATR
+  year: 2026
+  idea: "Turn it round: give each servo a controller of your own that makes it move like the simple motor in the simulator, and train on that"
+  when: your servos let you set the current, and you swap them often or use several kinds
+  care: "Shown on large Dynamixels at 500 Hz: an arm, a wheeled-legged robot, a humanoid. On no small robot. A rough inertia and torque constant are needed"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2607.02205", site: "https://syamamori.github.io/ActuatorRealityShaping.github.io/"}
+  license:
+  pages: [components/motors/robotis-dynamixel-y-p]
+  checked: 2026-12-30
+
+- id: open-ant
+  name: The Open Ant
+  title: "The Open Ant: A Robot Platform for Reinforcement Learning Research"
+  by: Elena Sorina Lupu and others
+  year: 2026
+  idea: "Feed a robot that learns for hours from the mains through screwed terminals: a plug that shakes loose looks like a fault of the bus"
+  when: a robot shall learn on the floor for an hour or more
+  care: "$2,200 with metal gears. In the $500 version a motor that was held blocked shut down at 72 °C after 30 minutes"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2607.18488"}
+  license:
+  pages: [components/motors/robotis-dynamixel-x, robots/realant]
+  checked: 2026-12-30
+
+- id: realant
+  name: RealAnt
+  title: "RealAnt: An Open-Source Low-Cost Quadruped for Education and Research in Real-World Reinforcement Learning"
+  by: Rinu Boney and others, Aalto University
+  year: 2020
+  idea: "Build a robot that learns by trying from servos with a torque limit and a thermometer, halve their torque, and keep it light with short legs"
+  when: a robot shall learn by trying on the floor and you have a few hundred euros
+  care: "Walks at 4 to 6.5 cm/s after 10 minutes of data. Needs a camera above, a tag, and a hand to put it back"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2011.03085", code: "https://github.com/AaltoVision/realant-rl"}
+  license: {code: MIT}
+  pages: [robots/realant, components/motors/robotis-dynamixel-ax-mx]
+  checked: 2026-12-30
+
+- id: directional-low-cost
+  name: Directional walking on hobby servos
+  title: Training Directional Locomotion for Quadrupedal Low-Cost Robotic Systems via Deep Reinforcement Learning
+  by: Peter Böhm and others, University of Queensland
+  year: 2025
+  idea: "Learn on the floor without a simulator: give a new random heading at each restart, so the robot learns to turn and stays on its stage"
+  when: a cheap robot has no simulation and you can film it from above
+  care: Motion-capture cameras gave place and heading. 300,000 steps for each run. It follows headings; no speed is given
+  shown_on: real-robot
+  links: {paper: "https://arxiv.org/abs/2503.11059"}
+  license:
+  pages: [components/motors/pwm-servo]
+  checked: 2026-12-30
+
+- id: gait-in-eight
+  name: Gait in Eight
+  title: "Gait in Eight: Efficient On-Robot Learning for Omnidirectional Quadruped Locomotion"
+  by: Nico Bohlinger and others, TU Darmstadt
+  year: 2025
+  idea: "Learn walking on the robot itself with CrossQ, which updates so little that a laptop without an NVIDIA card keeps up at 40 Hz"
+  when: you have a sturdy legged robot, a laptop and an hour, and no simulation that you trust
+  care: "Shown on a dog of 12 kg. Eight minutes of data took 17 to 33 on the clock, with 6 to 43 falls. The speed estimate limits it"
+  shown_on: both
+  links: {paper: "https://arxiv.org/abs/2503.08375", site: "https://nico-bohlinger.github.io/gait_in_eight_website"}
+  license:
+  pages: []
+  checked: 2026-12-30

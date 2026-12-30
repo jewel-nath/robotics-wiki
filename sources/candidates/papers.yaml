@@ -49,7 +49,6 @@ refused:
   - {id: "2603.22031", title: "MEVIUS2", better: "2508.17684", date: 2026-12-25}
   - {id: "2611.24279", title: "QDD-MM", better: "2202.12395", date: 2026-12-25}
   - {id: "2603.01631", title: "Learning Thermal-Aware Locomotion Policies for an Electrically-Actuated Quadruped Robot", better: "2512.16705", date: 2026-12-25}
-  - {id: "2011.03085", title: "RealAnt", better: "2110.00736", date: 2026-12-25}
   - {id: "2308.02453", title: "Getting the Ball Rolling", better: "2608.28578", date: 2026-12-25}
   - {id: "2504.14712", title: "BiDexHand", better: "2603.26660", date: 2026-12-25}
   - {id: "2408.06265", title: "EyeSight Hand", better: "2507.01008", date: 2026-12-25}

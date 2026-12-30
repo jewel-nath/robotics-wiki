@@ -17,6 +17,8 @@ One list, nothing to choose. It builds the [Sesame](../robots/sesame.md), a prin
 this wiki that walks. **You solder about 50 joints,** most of them close together (counted in the maker's drawing), so make [a first soldering bench](../lab-tools/sets/first-soldering-bench/README.md) and an
 exercise before it.
 
+Other robot dogs, and which one learns to walk: [Choose a robot dog](choose-a-robot-dog.md).
+
 ## Short answer
 
 - **Order the list.** It follows the maker's own list for the hand-wired build [1], with one part changed: a converter with a fixed voltage in place of one that you set with a

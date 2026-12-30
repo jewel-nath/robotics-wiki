@@ -14,7 +14,7 @@ platforms: [linux, windows]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-11-25
+last_verified: 2026-12-30
 ---
 
 # Isaac Lab
@@ -135,6 +135,8 @@ the other physics engine first; see the [sim-to-real](../../../skills/sim-to-rea
 - **Joint order is not the robot's.** PhysX and MuJoCo-Warp may order joints and bodies
   differently; set `joint_ordering` and `body_ordering`, and map the policy's joints to your
   driver's by name [11].
+- **Joints without friction while they move.** With Isaac Sim 5, the `friction` of an actuator set only the friction at rest; that of a moving joint stayed at zero until it was set by hand. The builder of [mcdog](../../robots/mcdog.md) found it after his policies had failed on the robot (2.x, 2026-11-07) [18]. Whether 3.x still does so we did not check:
+  read `joint_dynamic_friction_coeff` of your robot.
 - **Sim-to-real gaps.** Simulated torque limits are set apart from the hardware's (20 N·m at the
   G1 ankles) [9]; an ideal PD actuator hides real latency and friction. Fit the actuator model,
   randomise what stays uncertain, and dry-run with torque limits on.
@@ -178,3 +180,4 @@ see [World Models](../../papers/world-models.md#robotic-world-model).
 15. [Isaac Lab v3.1.0 release notes](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0), accessed 2026-12-25
 16. [Isaac Lab v3.1.0: installation, read in its source](https://github.com/isaac-sim/IsaacLab/blob/v3.1.0/docs/source/isaaclab/installation.rst), accessed 2026-12-25
 17. [Isaac Lab on PyPI, and the history of its repository](https://pypi.org/project/isaaclab/#history), accessed 2026-12-25
+18. [mcdog: joint friction in Isaac Sim 5](https://github.com/chriremm/mcdog/blob/a37dd8f800d3c5079173367e433fce0bf9d49d58/docs/sim2real.md), accessed 2026-12-30

@@ -3,11 +3,11 @@ type: part
 name: Motion sensors (IMU)
 summary: "A plain chip that you filter yourself, a chip that gives ready angles, or a closed module on CAN or serial: which motion sensor for a balancing robot, a legged one, a base or a small drone, what vibration does to it, and what to do with the old MPU-6050."
 tags: [sensor-fusion, flight-control, can-bus]
-keywords: [imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, bmi270, lsm6dsv16x, icm-45686, icm-42688, vibration, aliasing, clipping, whoami, drone, tokmas, dm-imu-l1, wt901c, witmotion, damiao, hexfellow, y200, canopen, grove, ahrs, drift, balance, madgwick, bmi323, bmm350, bmp581, sen0696, dfrobot, 10dof, yahboom, icm-42670-p, qmc5883p, usb-imu]
+keywords: [stale-data, clock-stretching, mounting-tilt, bno055, quadruped, imu, gyroscope, accelerometer, mpu6050, mpu9250, bmi088, bmi270, lsm6dsv16x, icm-45686, icm-42688, vibration, aliasing, clipping, whoami, drone, tokmas, dm-imu-l1, wt901c, witmotion, damiao, hexfellow, y200, canopen, grove, ahrs, drift, balance, madgwick, bmi323, bmm350, bmp581, sen0696, dfrobot, 10dof, yahboom, icm-42670-p, qmc5883p, usb-imu]
 kind: imu
 alternatives: [ceva-bno085]
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 ---
 
 # Motion sensors (IMU)
@@ -49,7 +49,7 @@ Lines without a source number are the wiki's own advice, or follow from the figu
 | Robot | Take | Why |
 |---|---|---|
 | A base that should drive straight | [BNO085](ceva-bno085.md) | ready angles, no filter to write |
-| Walks, jumps, shakes | BMI088 | Bosch's chip measures up to 24 g and is made to stand vibration [1]. [Crazyflie](../../robots/crazyflie.md) and [Microban](../../robots/microban.md) have it |
+| Walks, jumps, shakes | BMI088 | Bosch's chip measures up to 24 g and is made to stand vibration [1]. [Crazyflie](../../robots/crazyflie.md) and [Microban](../../robots/microban.md) have it. A robot dog of 0.4 kg does with a BMI270 at ±16 g, read 200 times a second [22] |
 | Has Damiao motors, or a long cable | DM-IMU-L1 | the same chip in a case, on the CAN bus or RS485, from a supply of 5 to 28 V |
 | Has a battery of up to 48 V and a dirty place for the sensor | HEXFELLOW Y200 | potted in metal, 12 to 60 V, on the CAN bus with ready angles [16]. Dearer than the others |
 | Hangs on a computer by USB, or on a small board, for little money | Yahboom's module with 6 axes | ready angles over USB-C, serial or I2C for half the price of a BNO085 board. 25 readings a second as it comes, 100 at most [21]: enough for a base, too slow for a balancing robot or a drone. The compass costs little more, but [motors spoil it](#traps) |
@@ -108,6 +108,11 @@ Four small motors shake a sensor more than its own noise ever does. In two publi
 
 ## Traps
 
+- **Old values that look fresh.** On a robot dog with an MPU-6050 the power of the robot was cut while its ESP32 stayed on USB: the last reading was kept for 7.8 s and marked valid, and then came zeros, valid too, until a restart [23]. Give each reading a time, and let the robot stop when it is old: [Mini Pupper 4](../../robots/mini-pupper.md) takes
+  nothing older than 30 ms [22]. All zeros is no reading: gravity is always there.
+- **A board that is not level makes a walking robot fall.** Mounted 6° off, the dog tipped over when it lifted a paw; after the level was calibrated it stayed up [23]. Calibrate on a level floor, not by eye.
+- **I2C beside working servos.** A BNO055 on a Raspberry Pi 5 fell silent for a third of a second again and again while the dog walked, and never while it stood. The slower bus did not help. On a serial line it was cured on the bench; the walk had still to show it [24].
+
 - **Yahboom's module and its dear brother:** the CMP10A in a metal case costs five times as much and gives 200 readings a second. We found no measurement that says it is better. For that money take a DM-IMU-L1 or a BNO085.
 - **WT901C is three products.** The TTL version wants 5 V [3]; those for RS232 and RS485 take a battery's voltage. They look the same: read the label before you
   connect 12 V.
@@ -144,3 +149,6 @@ Four small motors shake a sensor more than its own noise ever does. In two publi
 19. [DFRobot wiki: 10 DOF IMU](https://wiki.dfrobot.com/sen0696) and [its library](https://github.com/DFRobot/DFRobot_Multi_DOF_IMU), accessed 2026-12-29
 20. [DFRobot: test of its IMU boards, 2026-08-06](https://www.dfrobot.com/blog-21746.html), accessed 2026-12-29
 21. [Yahboom: IMU sensor modules](https://www.yahboom.store/products/yahboom-imu-sensor-modules), with [lessons for ROS and nine boards](https://github.com/YahboomTechnology/IMU-Sensor), accessed 2026-12-29
+22. [minipupper-4-mcu: the robot's firmware](https://github.com/mangdangroboticsclub/minipupper-4-mcu), accessed 2026-12-30
+23. [SpotMicroESP32-Leika: public log of the tests on the robot](https://github.com/runeharlyk/SpotMicroESP32-Leika/blob/152a02b/docs/hardware-acceptance.md), accessed 2026-12-30
+24. [mcdog: the silent IMU, its cause and the cure](https://github.com/chriremm/mcdog/blob/a37dd8f800d3c5079173367e433fce0bf9d49d58/docs/imu-issue.md), accessed 2026-12-30

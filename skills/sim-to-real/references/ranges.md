@@ -28,6 +28,11 @@ How to set them: [mujoco.md](mujoco.md), [isaac-lab.md](isaac-lab.md), [gazebo.m
 | Default joint pose | +-0.05 rad | Go1 | [P] |
 | Battery voltage | 14.0 to 16.8 V | Minitaur | [T] |
 
+Used for a 1.55 kg dog on STS3215 servos that walks on the real floor [D]: motor strength x 0.8 to
+1.1, gains x 0.8 to 1.2, joint friction and armature x 0.5 to 2 (centres 0.08 N·m, 0.01 kg·m²),
+command delay 0 to 10 ms in PWM mode and 30 to 70 ms in position mode, joint zero +-2°, IMU tilt +-2°,
+static friction of the feet 0.3 to 1.3.
+
 ## Contact
 
 | Parameter | Range used | Robot | Source |
@@ -58,6 +63,11 @@ Uniform noise, added to the raw value before scaling:
 | Projected gravity | 0.05 | [G], [L] |
 | Height scan | 0.1 m | [G], [L] |
 
+**Measured on a small servo dog,** Mini Pupper 4 with the long body, and used as the half-width of its
+training noise [M]: gravity 0.18, 0.25 and 0.29 (x, y, z), turning speed 0.02, 0.02 and 0.19 rad/s,
+joint position 0.002 to 0.012 rad, joint velocity 0.05 to 0.48 rad/s. The gravity error is far above
+the usual 0.05.
+
 Tan et al. used Gaussian IMU noise with a standard deviation of 0 to 0.05 rad and an IMU bias of
 -0.05 to 0.05 rad [T].
 
@@ -77,6 +87,10 @@ speed, not the raw number.
 
 - **[T]** Tan et al., "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots", RSS 2018
   (arXiv:1804.10332), Table I and section on robust controllers.
+- **[M]** mini_pupper_4_sim, `src/mp4_sim/robot/assets/sku_2/measured/noise_measured.json`
+  (<https://github.com/mangdangroboticsclub/mini_pupper_4_sim>, Apache-2.0), read 2026-12-30.
+- **[D]** mcdog, `docs/sim2real.md`, table "Domain randomisation"
+  (<https://github.com/chriremm/mcdog>, Apache-2.0), read 2026-12-30.
 - **[G]** legged_gym, `legged_gym/envs/base/legged_robot_config.py` (`domain_rand`, `noise`),
   commit 8fa29ac (2025-05-29). The repository now points users to Isaac Lab.
 - **[L]** Isaac Lab 3.0, `source/isaaclab_tasks/isaaclab_tasks/core/velocity/velocity_env_cfg.py`

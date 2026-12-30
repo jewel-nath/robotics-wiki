@@ -590,6 +590,13 @@ makerspet:
   country: United States
   last_checked: 2026-12-24
 
+mangdang:
+  name: MangDang
+  website: "https://github.com/mangdangroboticsclub"
+  shop: "https://mangdang.store/"
+  country:
+  last_checked:
+
 maxbotix:
   name: MaxBotix
   website: "https://maxbotix.com/"
@@ -1030,6 +1037,13 @@ sparkfun:
   shop: "https://www.sparkfun.com/"
   country:
   last_checked: 2026-12-24
+
+steadywin:
+  name: SteadyWin
+  website: "https://steadywin.cn/en/"
+  shop:
+  country:
+  last_checked:
 
 stepperonline:
   name: StepperOnline

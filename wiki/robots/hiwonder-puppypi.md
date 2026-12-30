@@ -20,7 +20,7 @@ build: {difficulty: 1, hours: , print_hours: }
 maturity: {last_commit: 2026-12-14, stars: 25, active: true}
 use_cases: [education, locomotion, hobby]
 evidence: vendor-claim
-last_verified: 2026-12-25
+last_verified: 2026-12-30
 ---
 
 # Hiwonder PuppyPi
@@ -73,7 +73,9 @@ For ROS 2 take a kit with the Pi 5.
 ## Strengths and limits
 
 - **Strengths:** readable walking code with a free licence [2]; light; a metal body.
-- **Limits:** no sideways step; position servos that cannot feel the ground, so it is no base for modern learned walking; dear for eight servos.
+- **Limits:** no sideways step; no learned walk was found for it, and its walk is hand-written [2]; dear for eight
+  servos. Position servos alone do not rule out learned walking: a small dog whose servos report no angle has
+  walked by a learned policy [3].
 - **Safety:** fingers fit into the linkages, and the servos do not notice them. Hold it by the back when you start it.
 
 ## Related robots
@@ -87,3 +89,4 @@ For ROS 2 take a kit with the Pi 5.
 
 1. [Hiwonder: PuppyPi, product page with specifications, options and answers](https://www.hiwonder.com/products/puppypi), accessed 2026-12-25
 2. [PuppyPi-ROS repository: LICENSE, README and last push](https://github.com/Hiwonder/PuppyPi-ROS), accessed 2026-12-25
+3. [Jabbour and others, a learned walk on the Petoi Bittle (2022)](https://sim2real.github.io/assets/papers/2022/jabbour.pdf), accessed 2026-12-30

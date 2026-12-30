@@ -24,15 +24,15 @@ What you see, what it is likely to be, and how to find out. For your own robot a
 5. **Ask what was changed last.** It is the likeliest cause of all.
 
 <!-- index:start -->
-**77 faults** in 10 groups.
+**80 faults** in 10 groups.
 
 | Group | What you see |
 |---|---|
 | [Power and start](#power-and-start) | The robot does not start, nothing happens when I switch it on; The computer or board restarts when the motors move; The whole robot goes dark when it brakes or drives downhill; The fuse blows again and again; A wire, plug or fuse holder gets hot or turns brown; The battery is empty much too soon; The ESP32 does not start, or only with something unplugged |
 | [Computer and cables](#computer-and-cables) | The computer does not find the board; "Permission denied" when a program opens the port or camera; After a restart the left arm is the right one, or a device has another name; The board starts anew each time my program connects; Rubbish or lost messages on the serial line; The CAN bus is silent, or goes to "bus off"; A motor or sensor on RS485 does not answer |
 | [Motors and wheels](#motors-and-wheels) | The motor hums or twitches but does not turn; A motor or servo gets hot; One wheel turns the wrong way, or the robot spins instead of driving straight; A wheel goes to full speed by itself; The robot keeps moving after the program or connection stops; Motors or servos jump when I switch on; The motors of a drone start when I plug in a charger or a second board; The drone flips over at take-off or shakes in the air; The wheel swings around its speed or buzzes; The robot drives a curve when it should go straight; The robot tips over when it brakes, turns or reaches out |
-| [Arms, hands and servos](#arms-hands-and-servos) | No servo answers, or some are missing; One servo blinks red, or the program says "Input voltage error"; The arm shakes or trembles; The arm sinks, or does not reach the height it should; The arm falls when the power goes off; All joint angles are wrong after a restart; The hand always lands a few centimetres beside the thing; The gripper reports an error each time it closes on something; MoveIt finds no plan, or every plan fails; MoveIt plans, but the arm does not move |
-| [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; My I2C sensor is not found, or vanishes while the robot drives; The robot thinks that it turns while it stands still; A drone sinks, climbs or misjudges its height as soon as the motors run; A drone wanders although it should hold its place; The talking robot answers its own voice, or stops in the middle of a sentence; The microphone chip answers on I2C, but the recording is silent |
+| [Arms, hands and servos](#arms-hands-and-servos) | No servo answers, or some are missing; One servo blinks red, or the program says "Input voltage error"; A robot dog steps and rocks in place but does not walk forward; A legged robot gets bus errors when it stands up; The arm shakes or trembles; The arm sinks, or does not reach the height it should; The arm falls when the power goes off; All joint angles are wrong after a restart; The hand always lands a few centimetres beside the thing; The gripper reports an error each time it closes on something; MoveIt finds no plan, or every plan fails; MoveIt plans, but the arm does not move |
+| [Cameras, lidar and sensors](#cameras-lidar-and-sensors) | The camera is not found or gives no picture; The camera stutters or gives few pictures a second; The picture or detection is seconds behind; The depth picture has holes or wrong distances; The lidar turns, but RViz shows no scan; My I2C sensor is not found, or vanishes while the robot drives; The motion sensor keeps its last values, or gives zeros, after a power cut; The robot thinks that it turns while it stands still; A drone sinks, climbs or misjudges its height as soon as the motors run; A drone wanders although it should hold its place; The talking robot answers its own voice, or stops in the middle of a sentence; The microphone chip answers on I2C, but the recording is silent |
 | [ROS 2](#ros-2) | The topic is there, but nothing arrives; My laptop does not see the robot's topics; RViz says "No transform" or shows the robot in pieces; The robot jumps between two places in RViz; A node freezes after it calls a service; I changed the code or a setting, and nothing changes; The controller manager waits for ever, or a controller does not start; The base ignores /cmd_vel; It works in my terminal but not as a service at start-up |
 | [Maps and driving](#maps-and-driving) | The robot drifts away from its place on the map; The map has double or bent walls; Nav2 does not start, or stops after a minute; The robot sees obstacles that are not there; The robot brushes corners or drives into things; The robot swings left and right on its way, or creeps at the goal |
 | [Learned policies](#learned-policies) | The trained policy moves strangely or does nonsense; The network is right on the PC and gives nonsense on the Jetson, without an error; The training looks good, but the robot fails; The arm stops for a moment again and again while the policy runs; It works in simulation but not on the robot; Training or the model stops with "out of memory" |
@@ -290,6 +290,25 @@ More: [Servo adapters](../components/motor-drivers/servo-adapter.md), [Feetech S
 
 More: [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md), [Parts for a desk arm](parts-for-a-desk-arm.md).
 
+### A robot dog steps and rocks in place but does not walk forward
+
+1. **The servo speeds up too gently: a Feetech STS3215 as delivered ramps at 7.7 rad/s².** Check: Hang the robot up and order a step of 0.3 rad. Does it take about a third of a second? Do: Registers 85, then 41, to 0, then measure again; or PWM mode with your own position loop.
+2. **The joints reach only part of the way that they are told.** Check: Log order and angle of one knee while it walks, and lay the curves over each other. Do: Fewer steps a second, shorter steps, or a faster servo.
+3. **The feet slip.** Check: Film the feet from the side, on a rubber mat and on the floor. Do: Soft feet with grooves. Then limit the torque: feet that grip load the hips more.
+4. **The reward pays for stepping, not for getting ahead.** Check: Does it step in place in the simulator too? Do: Pay for a lifted foot only while the robot follows its speed.
+
+More: [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md), [Work out a leg](../concepts/work-out-a-leg.md), [Train a robot to walk or balance](train-a-robot-to-walk-or-balance.md).
+
+### A legged robot gets bus errors when it stands up
+
+**Danger:** Hold the robot or hang it up. It can fall while it rises.
+
+1. **The battery sags when all servos pull at once, and their answers come back broken.** Check: Is it well with a full pack and bad at half? Measure the voltage at the last servo while it rises. Do: A cell made for high current, short thick wires, and a slower rise.
+2. **A plug of the chain is loose or worn.** Check: Is it always the same servo? Move its plug with the robot hung up. Do: A new lead, and a cable for each leg from one middle point.
+3. **The answers are long, and one servo talks into the next.** Check: Read 8 bytes in place of 15. Are the errors gone? Do: Read the current only when you need it, and ask again for the one servo that failed.
+
+More: [Battery, run time and peak current](../concepts/battery-run-time-and-peak-current.md), [How fast a bus is](../concepts/how-fast-a-bus-is.md), [Feetech STS3215 and its family](../components/motors/feetech-sts3215.md).
+
 ### The arm shakes or trembles
 
 1. **The supply sags when several joints work.** Check: Measure the servo voltage while it shakes; six blocked STS3215 ask for 16 A. Do: A supply for each arm, and thicker wires.
@@ -411,6 +430,16 @@ More: [skill perception-lidar](../../skills/perception-lidar/SKILL.md), [skill r
 4. **One sensor holds the whole bus down after a disturbance.** Check: All sensors are silent at once, and a power cycle brings them back. Do: Let the program notice it and stop the motors. Put a hot-swap buffer such as the TCA4307 before the far sensor.
 
 More: [Plugs for sensors](../components/communication/sensor-plug.md), [Distance, line, cliff and colour sensors](../components/sensors/distance-sensor.md).
+
+### The motion sensor keeps its last values, or gives zeros, after a power cut
+
+**Danger:** A robot that balances by old values falls. Stop the motors when the sensor is silent.
+
+1. **The sensor lost its power and the board did not: it must be set up again.** Check: Cut the motor supply while the board stays on USB. Do the readings still move when you tilt it? Do: Set the sensor up again when all values are zero or stand still; gravity is never zero.
+2. **The program keeps the last reading and calls it valid.** Check: Print the age of each reading beside it. Do: Refuse what is older than a few rounds, about 30 ms, and fold the legs.
+3. **The I2C line stalls while the servos work.** Check: Is it good while the robot stands and bad while it walks? Do: The serial or SPI plug of the sensor, and its wires away from those of the servos.
+
+More: [Motion sensors](../components/sensors/imu.md).
 
 ### The robot thinks that it turns while it stands still
 

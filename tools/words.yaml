@@ -355,6 +355,7 @@ paper_topics:  # the files of wiki/papers/: <topic>.yaml with the rows and <topi
   policies: {name: Policies, about: "How does a robot go from picture and words to motion?"}
   world-models: {name: World Models, about: "How does a robot foresee what happens next?"}
   walking: {name: Walking, about: "How do legs, balance and the whole body work together?"}
+  small-walkers: {name: Small Walkers, about: "Can a small, cheap robot learn to walk, and what does it take?"}
   sim-to-real: {name: Sim-to-Real, about: "How does what was learned in simulation work on the robot?"}
   manipulation: {name: Manipulation, about: "Where to grasp, and how to move there?"}
   navigation: {name: Navigation, about: "How does it map, drive and fly?"}

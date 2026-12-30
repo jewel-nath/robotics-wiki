@@ -67,6 +67,12 @@ Unlike the X series, these have a **rated torque** in their data sheet, so no gu
 - [Dynamixel X](robotis-dynamixel-x.md): the same software for joints of a few newton metres.
 - Compared in [Choose a joint motor](../../guides/choose-a-joint-motor.md).
 
+<!-- papers:start -->
+## Papers
+
+- **[Actuator Reality Shaping](../../papers/small-walkers.md#actuator-reality-shaping),** 2026: Turn it round: give each servo a controller of your own that makes it move like the simple motor in the simulator, and train on that.
+<!-- papers:end -->
+
 ## Sources
 
 1. [ROBOTIS Docs: YM080-230-R099-RH](https://docs.robotis.com/docs/dxl/model_reference/y_series/ym080-230-r099-rh/), accessed 2026-12-24

@@ -1342,6 +1342,23 @@
   checked: 2026-12-25
   note: The open videos are those of spring 2025, on YouTube; the newer ones are for its students only
 
+- id: stanford-cs123
+  name: CS 123, A Hands-On Introduction to Building AI-Enabled Robots
+  by: Stanford University
+  kind: course
+  stage: [robot-learning, motion]
+  level: intermediate
+  teaches: Build a robot dog and bring it to walk, from the control of one motor over inverse kinematics to a policy trained in simulation
+  when: you have or want a Pupper v3 and like to learn on one robot from the first motor to a talking dog
+  needs: [Python, a command line, gradients]
+  robot: robots/pupper-v3
+  price: free
+  year: 2026
+  hours:
+  url: "https://cs123-stanford.readthedocs.io/en/latest/"
+  checked: 2026-12-30
+  note: Labs and slides are open and name no licence. The robot costs about $2,160 in parts. Training a policy needs a rented card, about $10
+
 - id: sutton-barto
   name: "Reinforcement Learning: An Introduction"
   by: Richard Sutton and Andrew Barto

@@ -9,7 +9,7 @@ area: sim
 support: documented
 license: Apache-2.0
 links: {repo: "https://github.com/Genesis-Embodied-AI/genesis-world", docs: "https://genesis-world.readthedocs.io/en/latest/", site: }
-version: {tested: , latest: 1.4.7, as_of: 2026-11-19}
+version: {tested: , latest: 1.7.0, as_of: 2026-12-30}
 platforms: [linux, windows, macos]
 agent_access: script
 registry:
@@ -21,7 +21,7 @@ last_verified: 2026-11-19
 
 A Python physics platform with rigid, FEM, MPM, SPH and PBD solvers in one scene, compiled to GPU kernels
 by Quadrants, its Taichi fork [1]. Builders train locomotion and manipulation policies on it over thousands
-of parallel environments. Renamed Genesis World, backed by Genesis AI; Apache-2.0; 1.4.7, 2026-11-17 [1][2].
+of parallel environments. Renamed Genesis World, backed by Genesis AI; Apache-2.0; 1.7.0, 2026-12-19 [2][9]. Newest: a motion planner that runs in batches on the graphics card [9]. The rest of this page was read for 1.4.7.
 
 ## When to use it
 
@@ -33,7 +33,7 @@ bridge [1]: for ROS 2 use [Gazebo](gazebo.md) or [Isaac Sim](isaac-sim.md).
 ## Setup
 
 On Ubuntu 24.04, in a venv: `pip install torch` (the CUDA, ROCm or CPU build from pytorch.org), then
-`pip install "genesis-world==1.4.7"`. It needs Python 3.12–3.14 [1]; the install page still says
+`pip install "genesis-world==1.7.0"`. It needs Python 3.12–3.14 [2]; the install page still says
 3.10–3.13 [3], and Ubuntu 22.04's Python 3.10 cannot install current releases.
 
 - **Backends:** CUDA and ROCm on Linux and Windows, Metal on Apple silicon, CPU everywhere; Intel GPUs
@@ -57,8 +57,8 @@ and Go2 (rsl-rl) scripts in `examples/` [1].
   (v0.2.1, 32,768 envs): 47.7M static with self-collision, 27M with random actions, 16.4M with floor
   contact too [6]. GPUSimBench (0.3.11, 12 GB RTX 5070): top throughput on a random-action Franka
   (11.1M), at most 2,048 envs on falling cubes, fifth of seven on sim-to-real error [8].
-- **The API breaks often.** 31 releases in 2026; 8 of the 18 since 1.0.0 (2026-05-27) list breaking
-  changes [1][2]. Pin the version; read `RELEASE.md` before upgrading. Self-collision was off by default
+- **The API breaks often.** 35 releases in 2026 by 30 December [2]; 1.7.0 and 1.6.0 both list breaking changes [9], as did 8 of the
+  first 18 since 1.0.0 (2026-05-27) [1]. Pin the version; read `RELEASE.md` before upgrading. Self-collision was off by default
   at launch [6] and is on in 1.4.7 [1], so old benchmarks and configs do not carry over.
 - **The first build is slow.** `build()` compiles and caches kernels; `performance_mode=True` is ~30%
   faster but recompiles for minutes per scene change. Stop with Ctrl-C, not Ctrl-\, to keep the cache [4].
@@ -73,10 +73,11 @@ and Go2 (rsl-rl) scripts in `examples/` [1].
 ## Sources
 
 1. [Genesis World repository: README, LICENSE, pyproject.toml, RELEASE.md, solver options, examples](https://github.com/Genesis-Embodied-AI/genesis-world), accessed 2026-11-19
-2. [genesis-world on PyPI: release history](https://pypi.org/project/genesis-world/#history), accessed 2026-11-19
+2. [genesis-world on PyPI: release history](https://pypi.org/project/genesis-world/#history), accessed 2026-12-30
 3. [Genesis docs: Installation](https://genesis-world.readthedocs.io/en/latest/user_guide/overview/installation.html), accessed 2026-11-19
 4. [Genesis docs: Hello, Genesis](https://genesis-world.readthedocs.io/en/latest/user_guide/getting_started/hello_genesis.html), accessed 2026-11-19
 5. [Genesis v0.2.1 README: launch speed claim](https://github.com/Genesis-Embodied-AI/genesis-world/blob/v0.2.1/README.md), accessed 2026-11-19
 6. [Genesis team: A Detailed Performance Benchmarking Report on Genesis (January 2025)](https://placid-walkover-0cc.notion.site/genesis-performance-benchmarking), accessed 2026-11-19
 7. [Stone Tao: How fast is the new hyped Genesis simulator? (December 2024)](https://stoneztao.substack.com/p/the-new-hyped-genesis-simulator-is), accessed 2026-11-19
 8. [GPUSimBench: Towards Scalable and Reliable GPU-Accelerated Simulators in Embodied AI (IROS 2026)](https://arxiv.org/abs/2607.13059), accessed 2026-11-19
+9. [Genesis World: RELEASE.md, 1.6.0 and 1.7.0](https://github.com/Genesis-Embodied-AI/genesis-world/blob/main/RELEASE.md), accessed 2026-12-30

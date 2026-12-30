@@ -131,6 +131,19 @@
 
 # ---- Damiao ----
 
+- id: damiao-dm-j3507
+  maker: damiao
+  model: DM-J3507-2EC
+  kind: joint-motor
+  does: Half as heavy as the DM-J4310, for the legs of a walking robot of about 3 kg or a light wrist
+  specs: {rated_torque_nm: 0.8, peak_torque_nm: 3, rated_speed_rpm: 150, no_load_speed_rpm: 460, voltage_v: "15-30", gear_ratio: 7, mass_g: 150, size_mm: "Ø46 x 37.9"}
+  interfaces: [can]
+  price: {usd: 98, as_of: 2026-12-30, url: "https://store.foxtech.com/dm-j3507-2ec-24v-mit-driven-brushless-servo-joint-motor", at: distributor}
+  docs: "https://aifitlab-wiki.super.site/damiao-docs/dm-j3507-2ec-v11-motor-instruction-manual"
+  checked: 2026-12-30
+  page: damiao-dm-j
+  note: Figures of the 24 V version. That for 48 V is another motor and costs more. Robotics Center asks $180
+
 - id: damiao-dm-j4310
   maker: damiao
   model: DM-J4310-2EC V1.1
@@ -577,6 +590,19 @@
   page: feetech-sts3215
   note: Torque, speed and current at 6 V. It protects itself only above 16 V, so 12 V by mistake can burn it
   cad: {same_as: feetech-sts3215-12v}
+
+- id: waveshare-st3215-hs
+  maker: waveshare
+  model: ST3215-HS
+  kind: bus-servo
+  does: The 12 V STS3215 with a faster motor, more than twice the speed for two thirds of the torque, for legs and wheels
+  specs: {rated_torque_nm: 0.59, stall_torque_nm: 1.96, no_load_speed_rpm: 106, voltage_v: "6-12.6", rated_current_a: 0.8, stall_current_a: 2.4, gear_ratio: 345, encoder_counts: 4096, mass_g: 68, size_mm: "45.22 x 24.72 x 35"}
+  interfaces: [ttl-bus]
+  price: {usd: 21.99, as_of: 2026-12-30, url: "https://www.waveshare.com/st3215-hs-servo-motor.htm", at: maker}
+  docs: "https://docs.waveshare.com/ST3215-HS_Servo_Motor"
+  checked: 2026-12-30
+  page: feetech-sts3215
+  note: At 12 V. The mass is that of the shop, perhaps with its packing
 
 - id: feetech-sts3250
   maker: feetech
@@ -1927,3 +1953,74 @@
   checked: 2026-12-29
   page: pwm-servo
   note: "At 7.4 V; 3.43 N·m at 5 V. Turns 180°. For 270° take the HPS-4527SG, $1 more"
+
+# ---- small joints for legs ----
+
+- id: mangdang-md-300-150
+  maker: mangdang
+  model: MD-300-150
+  kind: bus-servo
+  does: Three joints of a small leg in one round module, each with its own angle, current and temperature
+  specs: {stall_torque_nm: 0.6, no_load_speed_rpm: 150, voltage_v: "9-12.6", stall_current_a: 0.8, gear_ratio: 153, encoder_counts: 4096, mass_g: 65, size_mm: "Ø40 x 33.35"}
+  interfaces: [spi]
+  price:
+  docs: "https://github.com/mangdangroboticsclub/minipupper/blob/main/docs/actuator/MD-300-150/README.md"
+  checked: 2026-12-30
+  page:
+  note: Torque, speed and current are those of one joint at 11.1 V. Gears from 153 to 162. The counts are over 310°, by a potentiometer
+
+- id: steadywin-gim3505-8
+  maker: steadywin
+  model: GIM3505-8
+  kind: joint-motor
+  does: One of the lightest brushless joints with gears, for a walking robot of about 2 kg
+  specs: {rated_torque_nm: 0.65, stall_torque_nm: 1.27, rated_speed_rpm: 225, no_load_speed_rpm: 384, voltage_v: "12-48", rated_current_a: 1.2, stall_current_a: 2.4, gear_ratio: 8, mass_g: 97, size_mm: "Ø43 x 30"}
+  interfaces: [can]
+  price: {usd: 56, as_of: 2026-12-30, url: "https://www.roboticscenter.ai/ar/store/product/steadywin-gim3505-8-planetary-reducer-servo-motor", at: distributor}
+  docs: "https://www.roboticscenter.ai/ar/store/product/steadywin-gim3505-8-planetary-reducer-servo-motor"
+  figures_from: seller
+  checked: 2026-12-30
+  page:
+  note: At 24 V, mass and size with its driver. Ask whether the price has the driver in it. On back order
+
+- id: steadywin-gim4305-10
+  maker: steadywin
+  model: GIM4305-10
+  kind: joint-motor
+  does: The joint of Stanford's Pupper v3, for a walking robot of about 3 kg
+  specs: {rated_torque_nm: 1.05, stall_torque_nm: 3.82, rated_speed_rpm: 312, no_load_speed_rpm: 402, voltage_v: "12-40", rated_current_a: 2.18, stall_current_a: 14.99, gear_ratio: 10, mass_g: 150, size_mm: "Ø53 x 26"}
+  interfaces: [can, rs485]
+  price: {usd: 70, as_of: 2026-12-30, url: "https://www.roboticscenter.ai/ar/store/product/steadywin-gim4305-planetary-reducer-servo-motor", at: distributor}
+  docs: "https://www.roboticscenter.ai/ar/store/product/steadywin-gim4305-planetary-reducer-servo-motor"
+  figures_from: seller
+  checked: 2026-12-30
+  page:
+  note: At 24 V. The gears are of aluminium or steel, so ask for steel, and whether the price has the driver in it. On back order
+
+- id: unitree-j288
+  maker: unitree
+  model: J288 (YS-342026-J288)
+  kind: bus-servo
+  does: A brushless servo in the size of an XL330 that takes stiffness, damping and torque like the joint of a large dog
+  specs: {stall_torque_nm: 0.5, no_load_speed_rpm: 334, voltage_v: "6.4-25.2", peak_current_a: 1.92, gear_ratio: 288.35, encoder_counts: 8192, mass_g: 35, size_mm: "20 x 34 x 26"}
+  interfaces: [ttl-bus]
+  price: {usd: 129, as_of: 2026-12-30, url: "https://www.4gltemall.com/unitree-j288.html", at: distributor}
+  docs: "https://www.4gltemall.com/unitree-j288.html"
+  figures_from: seller
+  checked: 2026-12-30
+  page:
+  note: Speed at 25.2 V. It holds 1.5 N·m against a push. At most 15 on a bus, with a protocol of its own at 6 Mbaud
+
+- id: unitree-s288
+  maker: unitree
+  model: S288 (YS-342026-S288)
+  kind: bus-servo
+  does: The light plastic sister of the J288, for fingers and faces more than for legs
+  specs: {stall_torque_nm: 0.07, no_load_speed_rpm: 157, voltage_v: "6.4-12.6", gear_ratio: 288.35, encoder_counts: 8192, mass_g: 19.5, size_mm: "20 x 34 x 26"}
+  interfaces: [ttl-bus]
+  price: {usd: 89, as_of: 2026-12-30, url: "https://www.4gltemall.com/unitree-ys-342026-s288.html", at: distributor}
+  docs: "https://www.4gltemall.com/unitree-ys-342026-s288.html"
+  figures_from: seller
+  checked: 2026-12-30
+  page:
+  note: Speed at 12 V. It holds 0.2 N·m against a push. A protocol of its own

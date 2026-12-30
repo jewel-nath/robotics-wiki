@@ -3,7 +3,7 @@ type: tool
 name: micro-ROS
 summary: ROS 2 on microcontrollers - rclc nodes on the MCU speak Micro XRCE-DDS over serial, USB or UDP to an agent on the robot computer, which puts them on the ROS 2 graph; Apache-2.0, static memory sized at build time, Jazzy on every build route, Lyrical only in micro_ros_setup and the agent.
 tags: [micro-ros, rtos, ros2, esp32, teensy, stm32]
-keywords: [rclc, micro-xrce-dds, micro-ros-agent, mcu, freertos, zephyr, platformio, serial, udp]
+keywords: [wifi-latency, round-trip, power-saving, rclc, micro-xrce-dds, micro-ros-agent, mcu, freertos, zephyr, platformio, serial, udp]
 kind: framework
 area: firmware
 support:
@@ -14,7 +14,7 @@ platforms: [linux, macos]
 agent_access: cli
 registry:
 evidence: researched
-last_verified: 2026-11-27
+last_verified: 2026-12-30
 ---
 
 # micro-ROS
@@ -125,7 +125,7 @@ DDS the agent joins that domain [5]; nodes on [rmw_zenoh](../ros2/rmw-zenoh.md) 
   (`RMW_UXRCE_PUBLISH_RELIABLE_TIMEOUT`) [8]. Publish fast sensor data best effort, as the Wi-Fi
   examples do [10], keep motor loops in another task, and subscribe best effort on the computer.
 - **Wi-Fi is uneven.** One builder got 6 of 20 reliable messages a second with the defaults, and 16 to 19 without the
-  wait: [the measurements](../../../skills/fw-rtos-micro-ros/references/memory-qos.md#measured-over-wi-fi).
+  wait: [the measurements](../../../skills/fw-rtos-micro-ros/references/memory-qos.md#measured-over-wi-fi). How late messages come: [below](#how-late-over-wi-fi).
 - **Time since boot.** The Arduino port's clock counts `micros()` from power-on [9]. Once
   connected, call `rmw_uros_sync_session(timeout_ms)`; stamp with `rmw_uros_epoch_millis()` [10].
 - **Agent restarts.** The firmware must rebuild its entities: the Arduino example pings with
@@ -140,6 +140,23 @@ DDS the agent joins that domain [5]; nodes on [rmw_zenoh](../ros2/rmw-zenoh.md) 
 - **Licences in one image.** Apache-2.0 asks you to ship its licence and the NOTICE texts, not your
   source [3]. RTOS and HAL code keep their own terms: the docs flag ST-licensed headers in the
   FreeRTOS apps and GPL build scripts (not linked) in ESP-IDF and Zephyr [3].
+
+## How late over Wi-Fi
+
+A public benchmark sends a small message from an ESP32 to the agent, to a ROS 2 Humble node and back, and keeps every single time [15]. Its power saving is off. The shares below are computed from its file, 50,000 messages for each board:
+
+| Messages a second | Boards | Kind | Half within | 95 % within | 99 % within | 99.9 % within | Later than 20 ms |
+|---|---|---|---|---|---|---|---|
+| 50 | 1 | best effort | 4.7 ms | 12.6 ms | 45 ms | 186 ms | 2.7 % |
+| 100 | 1 | best effort | 4.7 ms | 13.0 ms | 52 ms | 233 ms | 2.8 % |
+| 100 | 5 | best effort | 4.2 ms | 14.0 ms | 31 ms | 87 ms | 2.5 % |
+| 100 | 5 | **reliable** | 9.7 ms | 216 ms | 1,111 ms | 3,433 ms | **28 %** |
+| 200 | 5 | best effort | 25.5 ms | 366 ms | 587 ms | 1,032 ms | **55 %** |
+
+- **Best effort for everything that streams.** Reliable messages wait for each other, and with several boards they queue for seconds.
+- **No balance loop over the air.** At 50 rounds a second a message may take 20 ms. Here about one in forty takes longer, so one every second (computed). A walking robot computes on board and takes only wishes from the PC: [the brain of a small walking robot](../../guides/choose-the-brain-of-a-small-walking-robot.md).
+- **Switch power saving off:** `esp_wifi_set_ps(WIFI_PS_NONE)`. Espressif names it for the least delay [16].
+- **What it does not tell:** which ESP32, which router, and how full the air was.
 
 ## Alternatives
 
@@ -168,3 +185,5 @@ DDS the agent joins that domain [5]; nodes on [rmw_zenoh](../ros2/rmw-zenoh.md) 
 12. [micro_ros_stm32cubemx_utils README](https://github.com/micro-ROS/micro_ros_stm32cubemx_utils), accessed 2026-11-27
 13. [micro_ros_zephyr_module README, Kconfig and prj.conf](https://github.com/micro-ROS/micro_ros_zephyr_module), accessed 2026-11-27
 14. [rosdistro distribution files (humble, jazzy, kilted, lyrical)](https://github.com/ros/rosdistro), accessed 2026-11-27
+15. [Macedo: micro-ROS against MQTT on ESP32, code and every measured time, 2026-10-11, MIT](https://github.com/RicardoMacedo-prj/microros-mqtt-esp32-benchmark/tree/fa525c0), accessed 2026-12-30
+16. [Espressif: Wi-Fi performance and power save on the ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/wifi-driver/wifi-performance-and-power-save.html), accessed 2026-12-30

@@ -9,7 +9,7 @@ calculator: tools/calc/battery.py
 prerequisites: []
 related: [size-the-power-and-the-emergency-stop, battery, bms, wire-voltage-drop-and-fuse]
 evidence: researched
-last_verified: 2026-12-25
+last_verified: 2026-12-30
 ---
 
 # Battery, run time and peak current
@@ -68,6 +68,21 @@ capacity for an hour  7.58 Ah
 
 **Three hours, as wanted. But 58 A at the end:** a BMS for 60 A has no room left. Take a larger one, or limit the motors' current in their drivers.
 
+## A walking robot
+
+**Plan 20 to 30 W for each kilogram of a small robot dog that walks.** The power here is the energy that was used divided by the time (computed), so it holds for the way in which each maker walked:
+
+| Dog | Mass | From | Average | For each kg |
+|---|---|---|---|---|
+| [Q8bot](../robots/q8bot.md), 8 servos | 0.22 kg | 60 % of 2,000 mAh at 3.7 V in an hour, **measured**, 650 m walked [2] | 4.4 W | 20 W |
+| [Mini Pupper 4](../robots/mini-pupper.md), 12 servos, an ESP32-S3 | 0.41 kg | 650 mAh, 3 cells, about 45 minutes, stated [3] | 9.6 W | 23 W |
+| the same legs with a Raspberry Pi 5 | 0.63 kg | 3,400 mAh, 3 cells, about 120 minutes, stated [3] | 19 W | 30 W |
+| [HyperDog](../robots/hyperdog.md), 12 strong servos, a Jetson | 5 kg | 8.8 Ah at 8.4 V, about 50 minutes, stated [4] | 89 W | 18 W |
+
+- **A stated time is a time for gentle walking.** Petoi's guide gives its Bittle more than an hour for stepping in place and less than half an hour for running, from one pack [5].
+- **The peak is another world.** A dog of 1.5 kg with twelve STS3215 stands with at most 0.58 A at 12 V, measured [6]. All twelve blocked ask for 32 A (computed, 12 x 2.7 A). Size plugs, fuse and cells for the fall and not for the walk.
+- **A pack that is too weak shows up as a fault of the bus:** [bus errors when it stands up](../guides/find-a-fault.md#a-legged-robot-gets-bus-errors-when-it-stands-up).
+
 ## In practice
 
 - **Measure the average** with a watt meter in the battery lead, over an hour of real work.
@@ -88,3 +103,8 @@ capacity for an hour  7.58 Ah
 ## Sources
 
 1. [MIT Electric Vehicle Team: a guide to understanding battery specifications](https://web.mit.edu/evt/summary_battery_specifications.pdf), accessed 2026-12-25
+2. [Q8bot paper, section on the running time](https://arxiv.org/abs/2508.01149), accessed 2026-12-30
+3. [CNX Software: Mini Pupper 4, batteries and running times](https://www.cnx-software.com/2026/12/21/mini-pupper-4-a-12-dof-robot-dog-with-esp32-s3-arduino-uno-q-or-raspberry-pi-5/), accessed 2026-12-30
+4. [HyperDog paper](https://arxiv.org/abs/2209.09171), accessed 2026-12-30
+5. [Petoi: battery guide](https://guide.petoi.com/technical-support/battery), accessed 2026-12-30
+6. [OpenRoboticDog-RL: hardware, measured current](https://github.com/jounw/OpenRoboticDog-RL/blob/675423972882234419d6efd05e1e7975901290e4/rl/docs/HARDWARE.md), accessed 2026-12-30

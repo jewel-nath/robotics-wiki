@@ -195,6 +195,7 @@ voltages do not match [6].
 - [Raspberry Pi 5](raspberry-pi.md): half the power at rest and a third at work [11], camera plugs, more help on the net.
 - [NVIDIA Jetson](nvidia-jetson-orin.md): when a network must run on board.
 - [Seeed's boxes](seeed-recomputer-without-nvidia.md) with a Rockchip chip or a Raspberry Pi: in a case, with CAN, and from a 24 V battery.
+- [Boards with a Qualcomm chip](qualcomm-boards.md): the Radxa Dragon Q8B is fast and cheap on 12 to 20 V, the Arduino VENTUNO Q has a CAN bus. Both are ARM, so a few programs for Intel are missing.
 - Compared in [Choose a robot computer](../../guides/choose-a-robot-computer.md).
 
 ## Sources

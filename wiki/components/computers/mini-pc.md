@@ -69,6 +69,7 @@ looks cheaper than it is: memory, SSD and system come on top.
 - [Raspberry Pi 5](raspberry-pi.md): runs from 5 V, draws less, and has pins.
 - [NVIDIA Jetson](nvidia-jetson-orin.md): when a network must run on board.
 - **[Seeed's small boxes](seeed-recomputer-without-nvidia.md)** with a Rockchip chip or a Raspberry Pi: some run straight from a 24 V battery and have CAN.
+- **A [Radxa Dragon Q8B](qualcomm-boards.md):** a laptop's ARM chip on a bare board for 12 to 20 V, without memory card or SSD.
 - **An industrial PC** without a fan and with a wide input, such as the one in [Reachy 2](../../robots/reachy.md): for a product.
 - Compared in [Choose a robot computer](../../guides/choose-a-robot-computer.md).
 

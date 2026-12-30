@@ -44,6 +44,13 @@ amass:
   country: China
   last_checked: 2026-12-24
 
+amd:
+  name: AMD
+  website: "https://www.amd.com/"
+  shop:
+  country:
+  last_checked: 2026-12-30
+
 ams-osram:
   name: ams OSRAM  # its position sensors belong to Infineon now, says their data sheet
   website: "https://ams-osram.com/"
@@ -226,6 +233,13 @@ cuktech:
   country:
   last_checked: 2026-12-24
 
+d-robotics:
+  name: D-Robotics
+  website: "https://developer.d-robotics.cc/en"
+  shop:
+  country:
+  last_checked: 2026-12-30
+
 damiao:
   name: Damiao
   website: "https://www.mdmbot.com/"
@@ -330,6 +344,13 @@ fpvelite:
   shop:
   country:
   last_checked:
+
+friendlyelec:
+  name: FriendlyElec
+  website: "https://www.friendlyelec.com/"
+  shop: "https://www.friendlyelec.com/"
+  country: China
+  last_checked: 2026-12-30
 
 gelsight:
   name: GelSight
@@ -786,6 +807,13 @@ radiomaster:
   country:
   last_checked: 2026-12-25
 
+radxa:
+  name: Radxa
+  website: "https://radxa.com/"
+  shop:
+  country: China
+  last_checked: 2026-12-30
+
 raspberry-pi:
   name: Raspberry Pi
   website: "https://www.raspberrypi.com/"
@@ -1044,6 +1072,13 @@ thermal-master:
   shop: "https://thermalmaster.com/"
   country: Hong Kong
   last_checked: 2026-12-25
+
+thundercomm:
+  name: Thundercomm
+  website: "https://www.thundercomm.com/"
+  shop:
+  country:
+  last_checked: 2026-12-30
 
 toffuture:
   name: ToFFuture

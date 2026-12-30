@@ -95,6 +95,7 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
 - [NVIDIA Jetson](nvidia-jetson-orin.md): when a network must run on board.
 - **A [mini PC](mini-pc.md)** with an Intel or AMD chip: with a small N100 about 1.6 times as fast on all cores (computed from one tester's Geekbench 6 [12]), with a Core chip more. Most want 19 V, and at work they draw 15 to 60 W.
 - **A [LattePanda](lattepanda.md):** the same small Intel chips on a bare board that takes 12 V from the battery.
+- **A [NanoPi M5](rockchip-boards.md)** with a Rockchip chip: cheaper than a Pi 5 with the same 8 GB, with Ubuntu 24.04, a supply of 6 to 20 V and a chip that finds things in pictures. Far fewer guides are written for it.
 - **No computer on board:** an [ESP32-S3](../microcontrollers/espressif-esp32-s3.md) with micro-ROS, and a PC that thinks.
 - Compared in [Choose a robot computer](../../guides/choose-a-robot-computer.md).
 

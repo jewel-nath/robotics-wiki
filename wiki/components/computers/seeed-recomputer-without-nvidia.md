@@ -5,7 +5,7 @@ summary: Seeed's boxes with a Rockchip chip or a Raspberry Pi and a Hailo inside
 tags: [edge-ai, ros2, raspberry-pi]
 keywords: [seeed, recomputer, rockchip, rk3576, rk3588, rknn, rknn-toolkit2, rkllm, npu, hailo, hailo-8, hef, armbian, cm5, compute-module-5, recomputer-rk, recomputer-r, r1000, r1100, r2000, r2100, r2130, r2135, r2136, r2200, r2235, recomputer-industrial, fanless, 24v, poe, box-pc]
 kind: mini-pc
-alternatives: [seeed-recomputer, raspberry-pi, mini-pc, nvidia-jetson-orin]
+alternatives: [rockchip-boards, seeed-recomputer, raspberry-pi, mini-pc, nvidia-jetson-orin]
 evidence: researched
 last_verified: 2026-12-29
 ---
@@ -133,6 +133,8 @@ has a script that adds the plugs to Ubuntu [15]. Test CAN and RS485 before you b
 ## Alternatives
 
 - [Seeed's boxes with a Jetson](seeed-recomputer.md), as soon as CUDA is needed.
+- [The same Rockchip chips on a bare board](rockchip-boards.md): a NanoPi M5 costs less, and its maker has Ubuntu 24.04 for it, so Jazzy installs without a container.
+- [Boards with a Qualcomm chip](qualcomm-boards.md): Jazzy too, and one with CAN and a real-time microcontroller. [D-Robotics RDK](d-robotics-rdk.md): the maker's own guide to ACT.
 - [Raspberry Pi 5](raspberry-pi.md), bare, with a converter and a case of your own.
 - [A mini PC](mini-pc.md) with an Intel or AMD chip: Ubuntu 24.04 and Jazzy without any trick, but most want 19 V. A [LattePanda](lattepanda.md) is the same as a bare board for 12 V.
 - [Choose a robot computer](../../guides/choose-a-robot-computer.md).

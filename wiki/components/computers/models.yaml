@@ -808,6 +808,214 @@
   page: seeed-recomputer-without-nvidia
   note: Fanless, IP40, up to 50 °C. Compute Module 5 with 32 GB of storage. Five network ports of 1 Gbit, four of them give PoE to cameras, 12 W at most each, so up to 48 W more from the battery. A 19 V adapter and a WiFi antenna come with it. The size is from a picture on its page; no mass given
 
+# ---- boards and boxes without NVIDIA: D-Robotics, Qualcomm, Rockchip, AMD ----
+
+- id: d-robotics-rdk-x5-4gb
+  maker: d-robotics
+  model: RDK X5, 4 GB
+  kind: single-board-computer
+  does: The cheapest board here that finds objects in two camera pictures and comes with ROS 2 Humble, a real CAN bus and Wi-Fi
+  specs: {ram_gb: 4, ai_tops: 10, cores: 8, clock_mhz: 1500, voltage_v: 5, size_mm: "85 x 56 x 20"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, hdmi, can, uart, i2c, spi, pwm, gpio]
+  price: {usd: 130, as_of: 2026-12-30, url: "https://www.dfrobot.com/product-2945.html", at: distributor}
+  docs: "https://www.dfrobot.com/product-2945.html"
+  checked: 2026-12-30
+  page: d-robotics-rdk
+  note: On back order at this shop on 2026-12-30; Yahboom had it for $139. Wants 5 V at 5 A by USB-C. No storage but a microSD card. The size is from the shops
+  cad: {same_as: d-robotics-rdk-x5-8gb}
+
+- id: d-robotics-rdk-x5-8gb
+  maker: d-robotics
+  model: RDK X5, 8 GB
+  kind: single-board-computer
+  does: The same with room for SLAM and Nav2 beside the detector, for a small robot that can stay on ROS 2 Humble
+  specs: {ram_gb: 8, ai_tops: 10, cores: 8, clock_mhz: 1500, voltage_v: 5, size_mm: "85 x 56 x 20"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, hdmi, can, uart, i2c, spi, pwm, gpio]
+  price: {usd: 190, as_of: 2026-12-30, url: "https://www.dfrobot.com/product-2944.html", at: distributor}
+  docs: "https://www.dfrobot.com/product-2944.html"
+  checked: 2026-12-30
+  page: d-robotics-rdk
+  note: Wants 5 V at 5 A by USB-C. No storage but a microSD card. The four USB sockets share one port of the chip. The size is from the shops
+  cad: {format: step, url: "https://archive.d-robotics.cc/downloads/hardware/rdk_x5/RDK_X5_LPDDR4_4266MHz_V1P0_pcb.stp"}
+  mount: {board_mm: "85 x 56 x 1.49", holes: [[2.5, 3.51, 3.5], [2.5, 3.51, 52.49], [2.5, 61.51, 3.5], [2.5, 61.51, 52.49]], above_mm: 16.18, below_mm: 3, out_mm: {left: 2.28, right: 3.22, lower: 1.22}, from: cad}
+
+- id: d-robotics-rdk-s100
+  maker: d-robotics
+  model: RDK S100 developer kit, 12 GB
+  kind: single-board-computer
+  does: Runs ACT on two arms, or a detector on many pictures a second, beside four real-time cores for the motors
+  specs: {ram_gb: 12, ai_tops: 80, cores: 6, clock_mhz: 1500, voltage_v: "12-20", size_mm: "120 x 121 x 51"}
+  interfaces: [usb, ethernet, hdmi, uart, i2c, spi, pwm, gpio]
+  price: {usd: 499, as_of: 2026-12-30, url: "https://www.dfrobot.com/product-3167.html", at: distributor}
+  docs: "https://www.dfrobot.com/product-3167.html"
+  checked: 2026-12-30
+  page: d-robotics-rdk
+  note: This is the version with the US plug. ROS 2 Humble on Ubuntu 22.04. CAN needs the MCU expansion board and CSI or GMSL cameras the camera expansion board, both extra. No Wi-Fi card. Storage of 64 GB, one M.2 slot for an SSD. Works from 0 to 45 °C
+
+- id: d-robotics-rdk-s100p
+  maker: d-robotics
+  model: RDK S100P developer kit, 24 GB
+  kind: single-board-computer
+  does: The faster S100 with twice the memory, for several networks at once
+  specs: {ram_gb: 24, ai_tops: 128, cores: 6, clock_mhz: 2000, voltage_v: "12-20", size_mm: "120 x 121 x 51"}
+  interfaces: [usb, ethernet, hdmi, uart, i2c, spi, pwm, gpio]
+  price: {usd: 899, as_of: 2026-12-30, url: "https://www.dfrobot.com/product-3153.html", at: distributor}
+  docs: "https://www.dfrobot.com/product-3153.html"
+  checked: 2026-12-30
+  page: d-robotics-rdk
+  note: This is the version with the US plug. The same boards are extra as for the S100, and ROS 2 is Humble here too
+
+- id: d-robotics-rdk-s600-32gb
+  maker: d-robotics
+  model: RDK S600 developer kit, 32 GB
+  kind: single-board-computer
+  does: For pi0 on the robot without NVIDIA, on a 24 V battery of 6 cells; new, and with Ubuntu 24.04
+  specs: {ram_gb: 32, ai_tops: 560, cores: 18, clock_mhz: 2000, voltage_v: "12-28", size_mm: "140 x 123 x 78"}
+  interfaces: [usb, ethernet, csi, hdmi, can, uart]
+  price: {usd: 2499, as_of: 2026-12-30, url: "https://www.yahboom.store/products/rdk-s600", at: distributor}
+  docs: "https://developer.d-robotics.cc/rdk_s_doc/en/01_Quick_start/01_hardware_introduction/02_rdk_s600/01_rdk_s600_kit"
+  checked: 2026-12-30
+  page: d-robotics-rdk
+  note: ROS 2 Jazzy. Nine CAN plugs, two network ports of 10 Gbit. Storage of 64 GB, an SSD is extra. Up to 16 A at its plug. With 64 GB of memory and 256 GB of storage $3,499 on 2026-12-30
+
+- id: arduino-uno-q-2gb
+  maker: arduino
+  model: UNO Q, 2 GB (ABX00162)
+  kind: single-board-computer
+  does: Linux and a microcontroller on a board of an Arduino UNO's size, for a small robot whose thinking runs on a PC
+  specs: {ram_gb: 2, cores: 4, clock_mhz: 2000, voltage_v: "7-24", size_mm: "68.58 x 53.34"}
+  interfaces: [usb-c, wifi, bluetooth, can, uart, i2c, spi, pwm, analog, gpio]
+  price: {usd: 59, as_of: 2026-12-30, url: "https://store-usa.arduino.cc/products/uno-q", at: maker}
+  docs: "https://docs.arduino.cc/hardware/uno-q"
+  checked: 2026-12-30
+  page: qualcomm-boards
+  note: The volts are those of its VIN pin; by USB-C 5 V at 3 A. Storage of 16 GB. One USB-C socket and no other plug, so a camera needs a hub with its own supply. ROS 2 only in a container. CAN without a transceiver
+  cad: {same_as: arduino-uno-q-4gb}
+
+- id: arduino-uno-q-4gb
+  maker: arduino
+  model: UNO Q, 4 GB (ABX00173)
+  kind: single-board-computer
+  does: The one to take for ROS 2 in a container, with twice the memory and storage
+  specs: {ram_gb: 4, cores: 4, clock_mhz: 2000, voltage_v: "7-24", size_mm: "68.58 x 53.34"}
+  interfaces: [usb-c, wifi, bluetooth, can, uart, i2c, spi, pwm, analog, gpio]
+  price: {usd: 79, as_of: 2026-12-30, url: "https://store-usa.arduino.cc/products/uno-q-4gb", at: maker}
+  docs: "https://docs.arduino.cc/hardware/uno-q"
+  checked: 2026-12-30
+  page: qualcomm-boards
+  note: Storage of 32 GB. The rest as for the one with 2 GB
+  cad: {format: step, url: "https://github.com/arduino/docs-content/blob/main/content/hardware/uno/boards/uno-q/downloads/ABX00162-step.zip"}
+
+- id: arduino-ventuno-q
+  maker: arduino
+  model: VENTUNO Q, 16 GB (ABX00181)
+  kind: single-board-computer
+  does: ROS 2 Jazzy without tricks, a fast detector and a real-time microcontroller with CAN on one board, for the price of an Orin Nano Super kit and with twice its memory
+  specs: {ram_gb: 16, ai_tops: 40, cores: 8, clock_mhz: 2350, power_w: "5-37", voltage_v: "7-24", size_mm: "160 x 100 x 25.8"}
+  interfaces: [usb, usb-c, ethernet, wifi, bluetooth, csi, dsi, hdmi, can, uart, i2c, spi, pwm, analog, gpio]
+  price: {usd: 399, as_of: 2026-12-30, url: "https://store-usa.arduino.cc/products/ventuno-q", at: maker}
+  docs: "https://docs.arduino.cc/hardware/ventuno-q"
+  checked: 2026-12-30
+  page: qualcomm-boards
+  note: "With heat sink and fan, storage of 64 GB. A full battery of 6 lithium-ion cells is over its 24 V. The power is what Arduino measured at 12 and 24 V, without USB devices of more than a camera and a headset. The data sheet allows the round plug only from 12 V. It cost $299 before the end of its first offer; on 2026-12-30 the shop added its 65 W supply and a cable for nothing. No CUDA"
+  cad: {format: step, url: "https://github.com/arduino/docs-content/blob/main/content/hardware/ventuno/boards/ventuno-q/downloads/ABX00181-step.zip", note: "the file in the zip has no ending, so name it .step first"}
+
+- id: thundercomm-rubik-pi-3
+  maker: thundercomm
+  model: RUBIK Pi 3
+  kind: single-board-computer
+  does: The Qualcomm chip of the Dragon Q6A with Ubuntu 24.04 that Canonical itself certifies, for ROS 2 Jazzy and a detector
+  specs: {ram_gb: 8, ai_tops: 12, cores: 8, voltage_v: 12, size_mm: "100 x 75 x 25"}
+  interfaces: [usb, usb-c, ethernet, wifi, bluetooth, csi, hdmi, uart, i2c, spi, pwm, gpio]
+  price: {usd: 309, as_of: 2026-12-30, url: "https://andymark.com/products/rubik-pi3-vision-bundle", at: distributor}
+  docs: "https://www.thundercomm.com/rubik-pi-3/en/docs/about-rubikpi"
+  checked: 2026-12-30
+  page: qualcomm-boards
+  note: Storage of 128 GB. Takes 12 V at 3 A over USB-C only, from a supply that speaks Power Delivery. The price is that of AndyMark's bundle with a cooler, in stock on 2026-12-30. Thundercomm's own shop asked $299 for the board and had none; it came out at $179 in January 2025. No CAN
+
+- id: radxa-dragon-q6a-6gb
+  maker: radxa
+  model: Dragon Q6A, 6 GB
+  kind: single-board-computer
+  does: Three camera plugs and a hardware video encoder on a board of a Raspberry Pi's size that takes 12 V
+  specs: {ram_gb: 6, ai_tops: 12, cores: 8, voltage_v: 12, size_mm: "85 x 56"}
+  interfaces: [usb, ethernet, wifi, bluetooth, csi, dsi, hdmi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 198.95, as_of: 2026-12-30, url: "https://ameridroid.com/products/radxa-dragon-q6a", at: distributor}
+  docs: "https://docs.radxa.com/en/dragon/q6a"
+  checked: 2026-12-30
+  page: qualcomm-boards
+  note: No storage on it. The shop of its maker's partner Arace had none on 2026-12-30, and lists it from $95. With 12 GB $249.95. No CAN
+  cad: {format: step, url: "https://dl.radxa.com/dragon/q6a/hw/radxa_dragon_q6a_3d_stp_v1.21.zip"}
+
+- id: radxa-dragon-q8b-8gb
+  maker: radxa
+  model: Dragon Q8B, 8 GB
+  kind: single-board-computer
+  does: The fastest processor for its price here, with the calm of a laptop chip at rest, for MoveIt, maps and logging on 4 cells
+  specs: {ram_gb: 8, cores: 8, clock_mhz: 3000, power_w: "6-35", voltage_v: "12-20", size_mm: "100 x 75"}
+  interfaces: [usb, usb-c, ethernet, hdmi, pcie, uart, i2c, spi, gpio]
+  price: {usd: 209, as_of: 2026-12-30, url: "https://arace.tech/products/radxa-dragon-q8b", at: distributor}
+  docs: "https://dl.radxa.com/dragon/q8b/docs/rad-doc-0188_radxa_dragon_q8b_product_brief__1.2_g6b20932.pdf"
+  checked: 2026-12-30
+  page: qualcomm-boards
+  note: No storage, no Wi-Fi card, no heat sink, and it needs one with a fan; Radxa's own was sold out at this shop on 2026-12-30. No plug for a CSI camera, no CAN. The power is what CNX Software measured on one with 16 GB at the wall, at rest and in the first seconds of full load. With 4 GB $149, with 16 GB $329. Radxa gives 29 TOPS for all its chips together
+  cad: {format: step, url: "https://dl.radxa.com/dragon/q8b/hw/radxa_dragon_q8b_3d_stp_v1.30.zip"}
+
+- id: radxa-airbox-q900
+  maker: radxa
+  model: Fogwise AIRbox Q900, 36 GB
+  kind: mini-pc
+  does: A small metal box with much memory and Qualcomm's ROS 2 packages, for several networks at once without CUDA
+  specs: {ram_gb: 36, cores: 8, clock_mhz: 2360, voltage_v: 12, size_mm: "104 x 84 x 45"}
+  interfaces: [usb, ethernet, hdmi, pcie]
+  price: {usd: 849, as_of: 2026-12-30, url: "https://arace.tech/products/fogwise-airbox-q900", at: distributor}
+  docs: "https://radxa.com/products/fogwise/airbox-q900"
+  checked: 2026-12-30
+  page: qualcomm-boards
+  note: To order ahead, sent within 30 days. Storage of 128 GB, two network ports of 2.5 Gbit, with a fan. Wants exactly 12 V, so a battery needs a converter. No camera plug but USB and network, no CAN. Radxa gives 200 TOPS, counted for networks with many zeros, so not comparable
+
+- id: friendlyelec-nanopi-m5-8gb
+  maker: friendlyelec
+  model: NanoPi M5, 8 GB
+  kind: single-board-computer
+  does: "The cheap one for ROS 2 Jazzy with a detector: a Rockchip RK3576 on 2 to 4 cells, with Ubuntu 24.04 from its maker"
+  specs: {ram_gb: 8, ai_tops: 6, cores: 8, clock_mhz: 2200, voltage_v: "6-20", mass_g: 58, size_mm: "90 x 62"}
+  interfaces: [usb, ethernet, csi, dsi, hdmi, pcie, uart, i2c, spi, pwm, gpio]
+  price: {usd: 139, as_of: 2026-12-30, url: "https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=309", at: maker}
+  docs: "https://wiki.friendlyelec.com/wiki/index.php/NanoPi_M5"
+  checked: 2026-12-30
+  page: rockchip-boards
+  note: The shop preselects 3 GB for $75, so choose 8 GB. With 4 GB $87, with a case and Wi-Fi $21 more. No storage but a microSD card, one M.2 slot for an SSD, one for a UFS module of its maker. No heat sink and no supply in the box. Power by USB-C. Two USB sockets, two network ports of 1 Gbit. Its pin header names no CAN
+  cad: {format: dxf, url: "https://wiki.friendlyelec.com/wiki/images/e/e1/NanoPi_M5_2411_DXF.zip"}
+
+- id: friendlyelec-nanopc-t6-lts-8gb
+  maker: friendlyelec
+  model: NanoPC-T6-LTS, 8 GB, 64 GB flash
+  kind: single-board-computer
+  does: The faster Rockchip RK3588 with Ubuntu 24.04 from its maker, storage on the board and a screw terminal for 12 V
+  specs: {ram_gb: 8, ai_tops: 6, cores: 8, clock_mhz: 2400, voltage_v: "5-20", mass_g: 91.5, size_mm: "110 x 80"}
+  interfaces: [usb, usb-c, ethernet, csi, dsi, hdmi, pcie, uart, i2c, spi, pwm, gpio]
+  price: {usd: 269, as_of: 2026-12-30, url: "https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=292", at: maker}
+  docs: "https://wiki.friendlyelec.com/wiki/index.php/NanoPC-T6"
+  checked: 2026-12-30
+  page: rockchip-boards
+  note: The shop preselects 4 GB for $179, so choose 8 GB, bare board. The volts are those of its wiki, which advises 12 V; the shop says 12 V only. No heat sink and no supply in the box. Two network ports of 2.5 Gbit. Its pin list names no CAN. The Wi-Fi card is extra. The NanoPC-T6 Plus with 16 GB cost $359
+  cad: {format: dxf, url: "https://wiki.friendlyelec.com/wiki/images/0/08/NanoPC-T6_LTS_2310_DXF.zip"}
+
+- id: amd-kria-kr260
+  maker: amd
+  model: Kria KR260 Robotics Starter Kit (SK-KR260-G)
+  kind: single-board-computer
+  does: Only for who writes logic for an FPGA, such as a motor loop or a camera link that no processor keeps up with; for anything else slower and dearer than the others
+  specs: {ram_gb: 4, cores: 4, size_mm: "119 x 140 x 36"}
+  interfaces: [usb, ethernet, gpio]
+  price: {usd: 349, as_of: 2026-12-30, url: "https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html", at: maker}
+  docs: "https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html"
+  checked: 2026-12-30
+  page:
+  note: List price, with a lead time of 26 weeks on 2026-12-30. Canonical has Ubuntu Server 24.04 and 22.04 for it, so ROS 2 Jazzy or Humble. AMD's own robot examples are of 2022, for Humble. A 12 V supply comes with it
+  cad: {format: step, url: "https://account.amd.com/en/forms/downloads/license-form-tip.html?cid=539cd5fd-7363-469d-93dc-61ff09f2187c&filename=xtp744-kr260-carrier-card-3d-cad-model.zip&license=eula-design-license", note: AMD asks for a login}
+
 # ---- mini PCs ----
 
 - id: asus-nuc-14-essential

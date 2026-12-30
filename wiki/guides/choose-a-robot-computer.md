@@ -1,14 +1,14 @@
 ---
 type: guide
 name: Choose a robot computer
-summary: What should think on the robot and what on a PC beside it - a microcontroller alone, a Raspberry Pi 5, a Jetson, a mini PC - decided by the software that must run on board, memory, power and the prices of late 2026.
+summary: What should think on the robot and what on a PC beside it - a microcontroller alone, a Raspberry Pi 5, a board with a Rockchip or Qualcomm chip, a Jetson, a mini PC - decided by the software that must run on board, memory, power and the prices of late 2026.
 tags: [nav2, ros2, edge-ai, jetson, esp32, raspberry-pi]
-keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, lattepanda, on-board, off-board, policy-inference, memory, power]
+keywords: [robot-computer, orin-nano, orin-nx, agx-thor, t3000, t2000, orin-nano-2, dgx-spark, mini-pc, lattepanda, rockchip, qualcomm, ventuno-q, nanopi-m5, rdk-s100, without-nvidia, on-board, off-board, policy-inference, memory, power]
 question: Which computer should my robot carry?
-options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, seeed-recomputer-without-nvidia, jetson-carrier-board, mini-pc, lattepanda, espressif-esp32-s3]
-recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A LattePanda IOTA for the same with more speed, straight from a 12 V battery. A box with a Rockchip or Hailo chip when only a ready-made detector must run on board. A Jetson for every other network: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
+options: [raspberry-pi, nvidia-jetson-orin, seeed-recomputer, seeed-recomputer-without-nvidia, rockchip-boards, qualcomm-boards, d-robotics-rdk, jetson-carrier-board, mini-pc, lattepanda, espressif-esp32-s3]
+recommendation: "No computer on board for a small teaching robot: an ESP32-S3 and a PC over WiFi. A Raspberry Pi 5 with 8 GB for ROS 2, a lidar and Nav2, or 4 GB as the link between arms, cameras and a PC. A LattePanda IOTA for the same with more speed, straight from a 12 V battery. A NanoPi M5, or a box with a Rockchip or Hailo chip, when only a ready-made detector must run on board. With motors on CAN too, the same computer and a USB-CAN adapter. A Jetson for every other network: an Orin Nano Super for one, an Orin NX 16 GB for several at once."
 evidence: researched
-last_verified: 2026-12-29
+last_verified: 2026-12-30
 ---
 
 # Choose a robot computer
@@ -25,7 +25,8 @@ care.
 | ROS 2 with a 2D lidar, SLAM and Nav2 | Raspberry Pi 5, 8 GB | $175 | the same |
 | The same with more speed, straight from a 12 V battery | [LattePanda IOTA](../components/computers/lattepanda.md), 8 or 16 GB, an Intel N150 with a microcontroller on the board | $339, $459 [21], without cooler and Wi-Fi | 5 to 20 W [22] |
 | The same with a depth camera, MoveIt and logging | a [mini PC](../components/computers/mini-pc.md) with an Intel or AMD chip; without room for its box and its 19 V a LattePanda Sigma | from $429 [4], without memory and SSD; $709 [21] with 16 GB, without SSD | 15 to 60 W; the Sigma 80 to 90 W for a moment |
-| The same as with the lidar, and a ready-made detector | a [box without NVIDIA](../components/computers/seeed-recomputer-without-nvidia.md): reComputer RK3576 with 8 GB; ROS 2 Jazzy runs there only in a container | $179 in a sale, else $199 [20] | not published |
+| The same as with the lidar, and a ready-made detector | a [NanoPi M5](../components/computers/rockchip-boards.md) with 8 GB, a Rockchip RK3576 with ROS 2 Jazzy; with a case and a fan the [reComputer RK3576](../components/computers/seeed-recomputer-without-nvidia.md), where Jazzy runs only in a container. The way with the most guides and spare parts: a [Raspberry Pi 5](../components/computers/raspberry-pi.md) with 8 GB and an AI HAT+ of 13 TOPS | $139 [23]; $179 in a sale, else $199 [20]; the Pi with the HAT $252 (175 + 77) | not published |
+| The same, and motors on CAN | that Raspberry Pi 5 with its HAT and a [USB-CAN adapter](../components/communication/can.md) that Linux knows. All on one board: an [RDK X5](../components/computers/d-robotics-rdk.md) with 8 GB, but only ROS 2 Humble; or an [Arduino VENTUNO Q](../components/computers/qualcomm-boards.md) with 16 GB and a real-time microcontroller, whose software is young and some of whose boards are faulty | $291 with the adapter for $39 (computed); the X5 $190 [28]; the VENTUNO Q $399 [24] | the Pi and the X5 want 5 V at 5 A; the VENTUNO Q draws 7 to 10 W, peaks to 33 W [25] |
 | One network on board that wants CUDA: a ZED camera, ACT, one of your own | [Jetson Orin Nano Super](../components/computers/nvidia-jetson-orin.md) | $399 [1] | 7 to 25 W |
 | Several at once: visual SLAM, Nav2, a depth network, a small policy | Jetson Orin NX 16 GB, in a [ready box](../components/computers/seeed-recomputer.md): a reComputer Super J4012 for 4 cells, a Robotics J4012 for 7 to 12 cells and motors on CAN | $1,449, $1,599 [2] | 10 to 40 W |
 | A vision-language policy on board | Jetson AGX Orin 64 GB or Thor | $3,499, $5,499 [1] | 15 to 130 W |
@@ -34,6 +35,22 @@ care.
 [without NVIDIA](../components/computers/seeed-recomputer-without-nvidia.md): enough for motors, Nav2 and a detector, and perhaps weeks of work for a network with unusual layers.
 
 **Only one thing to recognise?** A camera with a processor of its own does that beside an ESP32 or a small Raspberry Pi: [Choose a camera that thinks](choose-a-camera-that-thinks.md).
+
+## Without NVIDIA: when it is better, when it costs weeks
+
+Our own judgement, from the pages named. **The question is not how many TOPS, but whether your network exists ready made for that chip.**
+
+| Your robot | Take | Why |
+|---|---|---|
+| has no network on board | **no Jetson** | its graphics chip would sleep. A Pi 5, or for MoveIt and large maps a [Radxa Dragon Q8B](../components/computers/qualcomm-boards.md) for $209 [26], 3.2 times as fast (computed from one tester's Geekbench 6). An SSD and a heat sink with a fan come on top, and its ROS 2 is Lyrical |
+| finds people, things or poses with a YOLO | **a board without NVIDIA** | the networks and examples are there for Rockchip, Qualcomm, D-Robotics and Hailo. YOLOv8s makes about 40 pictures a second on one core of a Rockchip chip, [measured by Rockchip](../components/computers/seeed-recomputer-without-nvidia.md#which-networks-run) |
+| the same, and drives motors on CAN | **the same board and a USB-CAN adapter** | the usual way: it works beside every detector, and the adapter goes with you to the next computer. With CAN on the board: an RDK X5, which Linux drives itself, but Humble; or a VENTUNO Q, straight from 4 or 5 cells and with a real-time chip. We found nobody who shows motors on the VENTUNO's bus yet, so try your motor first |
+| runs ACT or SmolVLA on one or two small arms | **a Jetson.** Without NVIDIA an [RDK S100](../components/computers/d-robotics-rdk.md) for ACT, or a [VENTUNO Q](../components/computers/qualcomm-boards.md#robot-policies) | the S100 has its maker's guide for ACT, but costs $499 [27], and ROS 2 is Humble, which ends in May 2027. On the VENTUNO Q one builder runs SmolVLA on an SO-101 arm [29], about 0.9 s a pass [30], and Qualcomm gives 14 ms for ACT [31] |
+| runs a network of your own, or one from a new paper | **a Jetson: here the others cost weeks** | each network is translated on a PC, layer by layer, and made to count with small numbers. One unknown layer stops you |
+| uses a ZED camera, Isaac ROS, GR00T, cuRobo, anything with CUDA | **only a Jetson** | it does not start elsewhere |
+
+**Before you buy one, read three things on its page:** which Ubuntu its maker has *today*, because that decides which ROS 2 installs; whether the chip for networks works with that very system; and which CSI camera it knows, often only one or two.
+Small makers sell out: on 2026-12-30 Radxa's partner shop had most of its boards no more, and others asked two to three times the old price. An AMD Kria KR260 is for people who design logic for an FPGA, not a faster computer.
 
 ## Wait for the new Jetsons?
 
@@ -74,7 +91,7 @@ slow may live on a PC:** training, large policies, map building, the user interf
 - **Power.** A robot that runs three hours on 300 Wh loses more than half an hour to a computer that draws 25 W more (computed).
 - **Plugs.** Count what must go in at once: two wrist cameras, a depth camera, a lidar, two arm adapters. Then look how many USB
   controllers the board has, not how many sockets.
-- **Ubuntu.** ROS 2 Jazzy wants Ubuntu 24.04. A Pi 5, a mini PC and any Orin or Thor with JetPack 7.2 have it. An old Xavier, TX2 or Nano never gets it:
+- **Ubuntu.** ROS 2 Jazzy wants Ubuntu 24.04. A Pi 5, a mini PC, a NanoPi M5, a VENTUNO Q and any Orin or Thor with JetPack 7.2 have it. An old Xavier, TX2 or Nano never gets it:
   [which JetPack runs where](../components/computers/nvidia-jetson-orin.md#which-jetpack-which-ros-2).
 
 ## How fast a learned policy runs
@@ -93,6 +110,8 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 - **An Orin Nano runs ACT and SmolVLA beside ROS 2.** GR00T and pi0.5 fit only alone: they leave less than 3 GB for system, cameras and navigation. We found nobody who has measured both together.
 - **Two arms, three cameras, ACT, 8 GB:** 114 ms plain, 18 ms at half precision, 13 ms with int8, and 18 to 19 successes of 20 with each [9]. So the slowest was good enough for that task.
 - **On a Hailo chip** we found no robot policy at all. It is made for finding things in pictures.
+- **On Qualcomm's chips** they do run: SmolVLA in about 0.9 s on a VENTUNO Q, measured by the makers of the free program vla.cpp [30], ACT in 14 ms on the same chip, measured by Qualcomm [31]. pi0.5 took 1.1 s for 50 movements on Qualcomm's own IQ-9075 kit [32].
+- **On D-Robotics' chips** ACT runs, by the maker's own measurement: 46 ms for two arms on an [RDK S100](../components/computers/d-robotics-rdk.md), or on the faster S100P, for its page is not clear; 6 ms for one arm with one camera on an S600, which also runs pi0.
 - The Orin Nano was at its highest power with fixed clocks [6]. In a closed body on a battery it is slower.
 
 **Navigation on a Raspberry Pi 5:** [Nav2](../software/navigation/nav2.md)'s DWB controller at 20 Hz took 44 % of one core and still missed 5 to 7 % of its turns, with mapping beside it (measured by one team, robot simulated [10]). Plan 10 Hz, and a small batch for MPPI.
@@ -148,3 +167,13 @@ One pass makes a **chunk** of 30 to 100 movements, enough for 1 to 3 seconds of 
 20. [Seeed: reComputer RK3576-30](https://www.seeedstudio.com/reComputer-RK3576-30-p-6815.html), accessed 2026-12-29
 21. [DFRobot: LattePanda IOTA, 8 GB](https://www.dfrobot.com/product-2989.html), [16 GB](https://www.dfrobot.com/product-2991.html) and [LattePanda Sigma, 16 GB](https://www.dfrobot.com/product-2671.html), accessed 2026-12-29
 22. [Boiling Steam: LattePanda IOTA on Linux](https://boilingsteam.com/lattepanda-iota-sbc-review/), accessed 2026-12-29
+23. [FriendlyElec: NanoPi M5, bare board with 8 GB](https://www.friendlyelec.com/index.php?route=product/product&path=69&product_id=309), accessed 2026-12-30
+24. [Arduino: VENTUNO Q](https://store-usa.arduino.cc/products/ventuno-q), accessed 2026-12-30
+25. [Arduino: VENTUNO Q data sheet, measured power at 12 V](https://github.com/arduino/docs-content/blob/main/content/hardware/ventuno/boards/ventuno-q/datasheet/en-datasheet.md), accessed 2026-12-30
+26. [Arace: Radxa Dragon Q8B, 8 GB](https://arace.tech/products/radxa-dragon-q8b), accessed 2026-12-30
+27. [DFRobot: RDK S100](https://www.dfrobot.com/product-3167.html), accessed 2026-12-30
+28. [DFRobot: RDK X5, 8 GB](https://www.dfrobot.com/product-2944.html), accessed 2026-12-30
+29. [D. Maslov: SmolVLA on a VENTUNO Q with an SO-101 arm (2026-11-22)](https://www.hackster.io/dmitrywat/run-vla-on-ventuno-q-bef924), accessed 2026-12-30
+30. [vla.cpp: SmolVLA measured on the VENTUNO Q (2026-11-21)](https://github.com/VinRobotics/vla.cpp/pull/87), accessed 2026-12-30
+31. [Qualcomm: ACT measured on its chips](https://huggingface.co/qualcomm/ACT), accessed 2026-12-30
+32. [Qualcomm: pi0.5 on the IQ-9075 kit (2026-07-29)](https://dragonwingdocs.qualcomm.com/tutorials/pi05-vla-on-dragonwing-npu), accessed 2026-12-30

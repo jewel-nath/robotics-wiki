@@ -126,6 +126,9 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | Papers behind depth from pictures: [a failing depth camera calibrates a network](https://arxiv.org/abs/2603.28890), [Fast-FoundationStereo](https://arxiv.org/abs/2512.11130), [Lite Any Stereo V2](https://arxiv.org/abs/2606.24457), [LingBot-Depth](https://arxiv.org/abs/2601.17895), [K-Track](https://arxiv.org/abs/2512.10628), [VGGT-SLAM 2.0](https://arxiv.org/abs/2601.19887) | S1 | the first is the best fit for a builder | sources on the new pages; rows in the papers are decided in step S5 |
 | CAD files of the RPLIDAR C1 and S3: SLAMTEC rebuilt its site, and [its support page](https://www.slamtec.com/en/support) showed no files on 2026-12-30 | V2 | whoever draws a mount for them needs them | look again with step H13 |
 | CAD files of OpenMV's N6 and AE3 at GrabCAD, linked from OpenMV's product pages | V2 | they need a login there | not opened; a link with that note is possible |
+| Radxa RoboX D9M: Linux with ROS 2, real-time cores, EtherCAT, six CAN-FD buses, 12 to 48 V on 100 x 100 mm | H9 | one board for a whole arm or a walking robot | "coming soon" on 2026-12-30: look again before the final report |
+| How a network gets onto [Rockchip](https://github.com/airockchip/rknn-toolkit2), [RDK](https://github.com/D-Robotics/rdk_model_zoo) and [Qualcomm](https://docs.ultralytics.com/integrations/qnn/) chips, and policies with [vla.cpp](https://github.com/VinRobotics/vla.cpp) | H9 | the step that costs weeks on a board without NVIDIA | part of step S3 |
+| PhotonVision, the vision program of school teams, runs on the RUBIK Pi 3 | H9 | a ready detector without own code | look at it in step S3 |
 
 **Leads for the open steps.** Seen on the way and not checked, with prices of 2026-12-29:
 

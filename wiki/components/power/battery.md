@@ -54,7 +54,6 @@ Measure your own part before you print.
 | Model | CAD file |
 |---|---|
 | Lithium ion battery 3.7 V 2000 mAh (2011) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/2011%202000mAh%20Battery/2000mAh%20Battery.step), licence MIT |
-| 3x2 AA battery holder | [STEP](https://github.com/makerspet/store/blob/main/BAT-HLD-3x2AA/3x2AA_Battery_Holder.step), licence Apache-2.0 |
 | 14500 7.4 V 800 mAh Li-ion battery (PC003) | [STEP](https://store.bblcdn.com/s1/default/e41addf8a9cc4ff1adfff83eeeea5e87/14500_7.4V_800mAh_Li-ion_Battery-PC003_3D_Model.zip) |
 <!-- models:end -->
 

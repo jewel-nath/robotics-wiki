@@ -48,7 +48,7 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 | Serial bus servo driver board | [STEP](https://files.waveshare.com/wiki/Bus-Servo-Adapter-%28A%29/Bus%20Servo%20Adapter%20%28A%29_3D.zip) | 42.02 × 33.02 × 1.6 | 4 × Ø2.5, 37 × 28 apart, the first at (2.51, 2.51) | 11 above, 2 below | 0.79 past the lower edge |
 | Servo Driver with ESP32 | [STEP](https://files.waveshare.com/wiki/Servo-Driver-with-ESP32/Servo_Driver_with_ESP32_STEP.zip) | 65 × 30.02 × 1.6 | 4 × Ø2.75, 58 × 23 apart, the first at (3.5, 3.51) | 7.3 above, 2.3 below | 0.89 past the left edge, 0.49 past the lower edge |
 | Bus Servo Driver HAT (A) | [STEP](https://files.waveshare.com/wiki/Bus-Servo-Driver-HAT-%28A%29/Bus_Servo_Driver_HAT_%28A%29_3D.zip) | 57.02 × 65.02 × 1.6 | 4 × Ø3, 49 × 58 apart, the first at (3.51, 3.51) | 14.35 above, 5.2 below | 0.59 past the left edge, 0.14 past the lower edge |
-| OpenRB-150 | [STEP](https://en.robotis.com/service/download.php?no=2121) | 25 × 66 × 1.6 | 4 × Ø2.5, 20.5 × 61.5 apart, the first at (2.25, 2.25) | 8.85 above, 8.59 below | 0.19 past the left edge, 0.21 past the right edge, 0.89 past the lower edge |
+| OpenRB-150 | [STEP](https://en.robotis.com/service/download.php?no=2121), a browser gets the file, a script gets a web page that forwards to it | 25 × 66 × 1.6 | 4 × Ø2.5, 20.5 × 61.5 apart, the first at (2.25, 2.25) | 8.85 above, 8.59 below | 0.19 past the left edge, 0.21 past the right edge, 0.89 past the lower edge. Seen from the underside: its pins are the 8.85 mm. The sockets and plugs on the upper side are the 8.59 mm |
 <!-- models:end -->
 
 ## Which one

@@ -129,6 +129,7 @@
   checked: 2026-12-24
   page: dc-motor-driver
   note: With a TB6612FNG and a PCA9685. It feeds the Raspberry Pi too, and has no plugs for encoders
+  cad: {format: step, url: "https://files.waveshare.com/wiki/Motor-Driver-HAT/3D/Motor-Driver-HAT_3D.zip"}
 
 - id: yahboom-at8236-module
   maker: yahboom
@@ -183,6 +184,7 @@
   checked: 2026-12-23
   page: odrive
   note: Supply 50.5 V at the very most. 20 A in free air, 40 A on a heat spreader; the peak depends on the voltage
+  cad: {format: onshape, url: "https://cad.onshape.com/publications/d61684a8cd0c0848f0c660b9/w/9fb04f3e2ffe0be9953745b3/e/a98f0abafcf2c8c0a8ef6451"}
 
 - id: odrive-pro
   maker: odrive
@@ -196,6 +198,7 @@
   checked: 2026-12-23
   page: odrive
   note: 20 A in free air, 80 A with a fan; the peak is for 3 s
+  cad: {format: onshape, url: "https://cad.onshape.com/publications/8e024cf145f0e7e97234f804/w/9a9f2a4ac68a3942d1ebf4ef/e/576547725f6b08c07c34e6bf"}
 
 - id: odrive-micro
   maker: odrive
@@ -209,6 +212,7 @@
   checked: 2026-12-23
   page: odrive
   note: Supply 31 V at the very most
+  cad: {format: onshape, url: "https://cad.onshape.com/publications/96e856d2859eb1a3d0c34bcb/w/17dff6bd4845a1c0e7fb787d/e/2e92b6a416c70ff49616c668"}
 
 - id: mjbots-moteus-r5
   maker: mjbots
@@ -317,6 +321,7 @@
   checked: 2026-12-23
   page: rev-maxswerve
   note: Supply 30 V at the very most
+  cad: {format: step, url: "https://www.revrobotics.com/content/cad/REV-11-2158.STEP"}
 
 - id: zltech-zlac8015d
   maker: zltech

@@ -43,7 +43,9 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 | Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
 |---|---|---|---|---|---|
 | DDSM115 | [STEP](https://files.waveshare.com/upload/c/c9/DDSM115_STEP.zip) | — | — | — | — |
-| DDSM210 | [STEP](https://files.waveshare.com/wiki/DDSM210/DDSM210-step.zip), two versions in the zip, take the newer one of 2025-02-19 | — | — | — | — |
+| DDSM210 | [STEP](https://files.waveshare.com/wiki/DDSM210/DDSM210-step.zip), two versions in the zip: DDSM210.STEP with a wheel of 72.6 mm, and one of 2025-02-19 with 74.5 mm. Measure yours | — | — | — | — |
+| DDSM315 | [STEP](https://files.waveshare.com/wiki/DDSM315/DDSM315_STEP.zip) | — | — | — | — |
+| DDSM400 | [STEP](https://files.waveshare.com/wiki/DDSM400/DDSM400_STEP.zip) | — | — | — | — |
 | DDSM Driver HAT (A) | [STEP](https://files.waveshare.com/wiki/DDSM-Driver-HAT-%28A%29/DDSM_Driver_HAT_%28A%29_STEP.zip) | 57.02 × 85.02 × 1.6 | 4 × Ø3, 49 × 58 apart, the first at (3.51, 23.51) | 12.06 above, 5.2 below | 0.94 past the lower edge |
 <!-- models:end -->
 

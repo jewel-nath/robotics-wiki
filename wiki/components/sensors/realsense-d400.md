@@ -33,7 +33,11 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
-| D435i; D435; D435if; D405; D455; D457 | [SolidWorks](https://dev.realsenseai.com/download/41950), one zip with a file for each camera from D405 to D457, no STEP |
+| D435i; D435if | [SolidWorks](https://dev.realsenseai.com/download/41950), in it `D435i_Solid.SLDPRT`, the zip holds a file for each camera, none as STEP |
+| D435 | [SolidWorks](https://dev.realsenseai.com/download/41950), in it `D435_Solid.SLDPRT`, the zip holds a file for each camera, none as STEP |
+| D405 | [SolidWorks](https://dev.realsenseai.com/download/41950), in it `D405_Solid.SLDPRT`, the zip holds a file for each camera, none as STEP |
+| D455 | [SolidWorks](https://dev.realsenseai.com/download/41950), in it `D455_Solid.SLDPRT`, the zip holds a file for each camera, none as STEP |
+| D457 | [SolidWorks](https://dev.realsenseai.com/download/41950), in it `D457_Solid.SLDPRT`, the zip holds a file for each camera, none as STEP |
 <!-- models:end -->
 
 ## Which one

@@ -31,6 +31,9 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
+| OAK-D Lite | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D-Lite/DM9095_enclosure.stp), its case |
+| OAK-D Pro W | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D-Pro/DM9098ProW_enclosure.stp), its case |
+| OAK-D | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D/BW1098OAK_enclosure.stp), its case |
 | OAK 4 D | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK4-D/260430_OAK4-D-ALL_CCMS_ENCLOSURE.step) |
 <!-- models:end -->
 

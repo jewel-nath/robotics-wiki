@@ -65,7 +65,7 @@ Measure your own part before you print.
 | FireBeetle 2 ESP32-E, 16 MB (DFR1139) | [DXF](https://dfimg.dfrobot.com/wiki/20495/DFR1139_firebeetle-2-esp32-e-n16r2_cad_v1.0.zip) |
 | FireBeetle 2 ESP32-S3, 16 MB, with camera (DFR0975) | [DXF](https://dfimg.dfrobot.com/wiki/20529/DFR0975_firebeetle-esp32-s3-ai-acceleration-board_cad_1.zip) |
 | FireBeetle 2 ESP32-C5, 4 MB (DFR1222) | [DXF](https://dfimg.dfrobot.com/wiki/20190/DFR1222_firebeetle-2-esp32-c5_cad_V1.0.zip) |
-| Beetle ESP32-C3 (DFR0868) | [DXF](https://dfimg.dfrobot.com/wiki/22768/DFR0868_beetle-esp32-c3_cad_V1.0.zip) |
+| Beetle ESP32-C3 (DFR0868) | [DXF](https://dfimg.dfrobot.com/wiki/22768/DFR0868_beetle-esp32-c3_cad_V1.0.zip), two versions in the zip: V2.0 has a button on each side of the USB plug, V1.0 has none. Look which one you have |
 | Romeo ESP32-S3 (DFR0994) | [DXF](https://dfimg.dfrobot.com/wiki/22811/DFR0994_romeo-esp32-s3_cad_V1.0.zip) |
 <!-- models:end -->
 

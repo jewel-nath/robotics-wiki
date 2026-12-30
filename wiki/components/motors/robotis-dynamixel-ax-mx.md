@@ -32,7 +32,7 @@ Measure your own part before you print.
 | Model | CAD file |
 |---|---|
 | Dynamixel MX-28 | [STEP](https://en.robotis.com/service/download.php?no=121) |
-| Dynamixel MX-64 | [STEP](https://en.robotis.com/service/download.php?no=132) |
+| Dynamixel MX-64 | [STEP](https://en.robotis.com/service/download.php?no=140) |
 | Dynamixel XL-320 | [STEP](https://en.robotis.com/service/download.php?no=151) |
 <!-- models:end -->
 

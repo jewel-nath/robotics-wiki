@@ -33,7 +33,7 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 
 | Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
 |---|---|---|---|---|---|
-| NAU7802 board (4538) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/4538%20NAU7802/4538%20NAU7802%20Rev%20C.step), licence MIT | 25.4 × 22.86 × 1.57 | 4 × Ø2.5, 20.32 × 17.78 apart, the first at (2.54, 2.54) | 8.55 above, 1.88 below | — |
+| NAU7802 board (4538) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/4538%20NAU7802/4538%20NAU7802%20Rev%20C.step), licence MIT | 25.4 × 22.86 × 1.57 | 4 × Ø2.5, 20.32 × 17.78 apart, the first at (2.54, 2.54) | 8.55 above, 1.88 below | With the terminal block, whose pins reach out below |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

@@ -35,7 +35,14 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
-| ZED Mini; ZED 2i; ZED X Nano; ZED X Mini; ZED X; ZED R GS, wide lens; ZED R HDR, wide lens; ZED R Max HDR, wide lens | [STEP](https://www.stereolabs.com/3dmodels), a file for each ZED camera and lens, with its size and mass |
+| ZED Mini | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/8c51055e7ff2fb9e92a16b059c3fa70dbf21d297.step/ZED%20Mini.step) |
+| ZED 2i | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/b913901ae1b0d61eb3dc496ea40eb2b65ef30cf6.step/ZED%202i.step) |
+| ZED X Nano | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/e991fff0d67eea10454dac95070f1254f5e170da.step/ZED%20X%20Nano.step), with its field of view drawn as a solid |
+| ZED X Mini | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/c8753dd6b1aa516ce1c4f2b865a56cd478054515.step/ZED%20X%20Mini%20-%20Wide%20lens.step), with its field of view drawn as a solid |
+| ZED X | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/37faa5bd205a3cc1798791c4e4f63f5a7c3a0537.step/ZED%20X%20-%20Wide%20lens.step), with its field of view drawn as a solid |
+| ZED R GS, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/ae8489b6a35e481bfab40016ec87f72652c12daa.step/ZED%20R%20GS%20-%20Wide%20lens.step) |
+| ZED R HDR, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/11d330eb87b7ec948bdb9179f121f6b9e0d1aa8e.step/ZED%20R%20HDR%20-%20Wide%20lens.step) |
+| ZED R Max HDR, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/8a36b2739a5a1dba31b10260e8dfcb56ed6b59b7.step/ZED%20R%20Max%20HDR%20-%20Wide%20lens.step) |
 <!-- models:end -->
 
 ## Which one

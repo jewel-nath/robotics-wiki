@@ -9,11 +9,12 @@
   uv run tools/measure_cad.py pololu-drv8833 --keep 2.1          writes `mount` into its row, with the holes of 2.1 mm
   uv run tools/measure_cad.py pololu-drv8833 --keep 2.1,3.2      with the holes of both sizes; --keep none for a board without holes for screws
   uv run tools/measure_cad.py pololu-g2-18v17 --keep 2.18 --leave-out 3,4,5,6    without the third to sixth of them, as printed: they are for wires
-  uv run tools/measure_cad.py pololu-drv8833 --keep 2.1 --note "..."   with a note, such as what the heights leave out
+  uv run tools/measure_cad.py pololu-drv8833 --keep 2.1 --note "..."   with a note, such as what the heights leave out. Without it the old note stays
 
 The CAD file is that of `cad` in models.yaml, or else the one that the component's 3D model was made from. It must be a STEP file, alone or in a
-.zip with several of them, where `file` of `cad` says which. The file goes to vendor/cad/ and is only read. FreeCAD measures it, with skills/cad-freecad-scripting/scripts/measure-step.py: say where
-freecadcmd is with --freecadcmd or the variable FREECADCMD.
+.zip with several of them, where `file` of `cad` says which. The file goes to vendor/cad/ and is only read. FreeCAD measures it, with
+skills/cad-freecad-scripting/scripts/measure-step.py: say where freecadcmd is with --freecadcmd or the variable FREECADCMD.
+The links of ROBOTIS give a script only a web page: fetch those files in a browser, and measure them with that script.
 
 Look at the outline and the holes before you keep them: pins of plugs are holes too, and the floor of a housing looks like a board.
 """
@@ -25,13 +26,14 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import urllib.request
 import zipfile
 from pathlib import Path
 
-from common import ROOT, cad_files, model_files, needs_quotes, read_text, rows_by_id, utf8_output, write_text
+from common import ROOT, cad_files, dig, model_files, needs_quotes, read_text, rows_by_id, utf8_output, write_text
 
 FILES = ROOT / "vendor" / "cad"
 MEASURE = ROOT / "skills" / "cad-freecad-scripting" / "scripts" / "measure-step.py"
@@ -43,8 +45,8 @@ SAME = 0.06  # mm: holes that differ less are one size
 def fetched(name: str, address: str, wanted: str) -> Path:
     """The STEP file of a component on this computer. Of a .zip it is the one whose name ends with `wanted`, or the first."""
     folder = FILES / name
-    ready = folder / "part.step"
-    if ready.is_file() and (folder / "address.txt").read_text(encoding="utf-8") == address + wanted:
+    ready, source = folder / "part.step", folder / "address.txt"
+    if ready.is_file() and source.is_file() and source.read_text(encoding="utf-8") == address + wanted:
         return ready
     folder.mkdir(parents=True, exist_ok=True)
     plain = re.sub(r"^https://github\.com/([^/]+/[^/]+)/blob/", r"https://raw.githubusercontent.com/\1/", address)
@@ -68,11 +70,13 @@ def fetched(name: str, address: str, wanted: str) -> Path:
     if b"ISO-10303-21" not in content[:2000]:
         raise RuntimeError(f"no STEP file came from {address}: open it in a browser, it may ask for a login")
     ready.write_bytes(content)
-    (folder / "address.txt").write_text(address + wanted, encoding="utf-8")
+    source.write_text(address + wanted, encoding="utf-8")
     return ready
 
 
 def measured(step: Path, freecadcmd: str) -> dict:
+    if not shutil.which(freecadcmd):
+        raise RuntimeError("freecadcmd was not found: say where it is with --freecadcmd or the variable FREECADCMD")
     out = step.with_name("measured.json")
     out.unlink(missing_ok=True)
     done = subprocess.run([freecadcmd, str(MEASURE)], env=os.environ | {"FC_STEP": str(step), "FC_JSON": str(out)}, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=SECONDS)
@@ -91,7 +95,7 @@ def told(found: dict) -> str:
     sizes: dict[float, list] = {}
     for diameter, x, y in found["holes"]:
         sizes.setdefault(diameter, []).append(f"({plain(x)}, {plain(y)})")
-    holes = "; ".join(f"{len(places)} of {plain(size)} mm {' '.join(places[:6])}{' ...' if len(places) > 6 else ''}" for size, places in sorted(sizes.items(), reverse=True))
+    holes = "; ".join(f"{len(places)} of {plain(size)} mm {' '.join(places if size > 2 else places[:6])}{' ...' if size <= 2 and len(places) > 6 else ''}" for size, places in sorted(sizes.items(), reverse=True))
     out = ", ".join(f"{side} {plain(value)}" for side, value in found["out_mm"].items() if value > 0.05) or "nothing"
     return (
         f"outer size {' x '.join(map(plain, found['size_mm']))} mm\n  board {' x '.join(map(plain, found['board_mm']))} mm, parts {plain(found['above_mm'])} above, {plain(found['below_mm'])} below; past the edge: {out}\n  holes: {holes or 'none'}"
@@ -158,7 +162,7 @@ def main() -> int:
             if args.keep:
                 if "board_mm" not in found:
                     raise RuntimeError("there is no board to write down")
-                keep(name, mount_line(found, sizes, {int(place) for place in args.leave_out.split(",") if place}, args.note))
+                keep(name, mount_line(found, sizes, {int(place) for place in args.leave_out.split(",") if place}, args.note if args.note is not None else dig(rows_by_id()[name], "mount", "note")))
         except (RuntimeError, OSError, zipfile.BadZipFile, subprocess.TimeoutExpired) as problem:
             print(f"{name}: {problem}", file=sys.stderr)
             failed += 1

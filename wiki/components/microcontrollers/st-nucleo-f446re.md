@@ -25,6 +25,14 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Model | Cores | Clock (MHz) | Memory (KB) | Flash (KB) | Pins | Logic (V) | Supply (V) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | NUCLEO-F446RE | 1 | 180 | 128 | 512 | 50 | 3.3 | 5 | UART, I2C, SPI, CAN, USB | [$18.82](https://www.digikey.com/en/products/detail/stmicroelectronics/NUCLEO-F446RE/5347712), 2026-11-27 | [2026-11-27](https://docs.zephyrproject.org/latest/boards/st/nucleo_f446re/doc/index.html), a user's figures | Runs from 3.3 V or 7-12 V too. The figures stand in the Zephyr documents |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| NUCLEO-F446RE | [Drawing](https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf), figure 5 on page 16. ST has no 3D file of it |
 <!-- models:end -->
 
 ## Specs

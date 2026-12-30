@@ -43,8 +43,9 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 |---|---|---|---|---|---|
 | SN65HVD230 CAN Board | [STEP](https://files.waveshare.com/upload/c/ca/CAN%20Transiver%20SN65HVD230.step) | — | — | — | — |
 | CAN Pal, TJA1051T/3 (5708) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/5708%20CAN%20Pal/5708%20CAN%20Pal.step), licence MIT | 20.32 × 20.32 × 1.57 | 2 × Ø2.5, at (2.54, 17.78), (17.78, 17.78) | 8.5 above, 2.03 below | With the terminal block, whose pins reach out below |
-| RS485 CAN HAT | [STEP](https://files.waveshare.com/upload/5/52/RS485_CAN_HAT_3D_Drawing.zip), in it `RS485_CAN_HAT.stp` | 65.02 × 30.02 × 1.6 | 4 × Ø3, 58 × 23 apart, the first at (3.51, 3.51) | 8.5 above, 8.4 below | — |
+| RS485 CAN HAT | [STEP](https://files.waveshare.com/upload/5/52/RS485_CAN_HAT_3D_Drawing.zip), in it `RS485_CAN_HAT.stp` | 65.02 × 30.02 × 1.6 | 4 × Ø3, 58 × 23 apart, the first at (3.51, 3.51) | 8.5 above, 8.4 below | Seen from the underside: the socket for the Raspberry Pi is the 8.5 mm, the plugs on the upper side are the 8.4 mm |
 | 2-CH CAN FD HAT | [STEP](https://files.waveshare.com/wiki/2-CH-CAN-FD-HAT/3D/2-CH-CAN-FD-HAT%20.step) | 65.15 × 56.65 × 1.6 | 4 × Ø3, 58 × 49 apart, the first at (3.57, 4.07) | 10 above, 5.2 below | — |
+| USB to CANFD Dual Module | [STEP](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/USB_to_dual-channel_CAN_FD.step), from the shop AIFITLAB | — | — | — | — |
 | XIAO Console for CAN (100065298) | [STEP](https://files.seeedstudio.com/wiki/XIAO_Console_for_CAN/res/XIAO_Console_for_CAN.stp) | — | — | — | — |
 <!-- models:end -->
 

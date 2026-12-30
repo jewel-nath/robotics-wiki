@@ -1012,7 +1012,7 @@ def cad_page(page: Page, body: str, pages: dict[str, Page], versions: dict[str, 
     before, rest = without_made(text, "<p><strong>", "how-to-read-the-numbers")
     notes = f"<p>{esc(PLACES)} {esc(UNCHECKED)}</p>"
     heading = re.search(r"<h2[^>]*>(.*?)</h2>", before)
-    before = f'<details class="first" id="{heading_slug(heading[1])}"><summary>{heading[1]}</summary>{before.replace(heading[0], "", 1)}{notes}</details>'
+    before = f'<details class="first" id="{heading_slug(heading[1])}"><summary>{heading[1]}</summary>{before.replace(heading[0], "", 1)}</details>{notes}'
     return filtered_page(page, pages, versions, title + end, lead, "Component or maker", size, [part for part in parts if part[2]], "kits", before, rest)
 
 

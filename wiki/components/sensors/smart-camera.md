@@ -54,6 +54,10 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
+| reCamera 2002, 8 GB (102991894); reCamera 2002w, 8 GB (102991896) | [STEP](https://github.com/Seeed-Studio/OSHW-reCamera-Series/tree/main/hardware/recamera-2002), licence Apache-2.0, in pieces: core board, base and the 40 x 40 mm front with the lens, each in a folder 3D_Printed_Case |
+| reCamera Gimbal 2002w, 8 GB (108990119) | [STEP](https://github.com/Seeed-Studio/OSHW-reCamera-Series/tree/main/hardware/recamera-2002/products/gimbal/mechanical), licence Apache-2.0, in ten pieces |
+| OAK-1 Lite; OAK-1 W | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-1/OAK-1_ENCLOSURE.step), its case, the same for every OAK-1 with USB |
+| OAK-1 W PoE | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-1-POE/OAK-1-POE_ENCLOSURE.stp), its case, 81.9 x 117 x 31 mm in the file |
 | OAK 4 S | [STEP](https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK4-S/251013_010_OAK4-S_Customer_Assembly.step) |
 <!-- models:end -->
 

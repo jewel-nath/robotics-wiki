@@ -288,7 +288,7 @@
   checked: 2026-12-25
   page: frame-fastener
   note: A slot on each of the four sides. The hole in the middle is about 4.45 mm
-  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/1221%20Adafruit%202020%20Extrusion/1221%20Adafruit%202020%20Extrusion.step", licence: MIT}
+  cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/1221%20Adafruit%202020%20Extrusion/1221%20Adafruit%202020%20Extrusion.step", licence: MIT, note: "a piece of 100 mm, stretch it to 610 mm"}
 
 - id: gobilda-gorail-240mm
   maker: gobilda
@@ -412,7 +412,7 @@
   checked: 2026-12-25
   page: frame-fastener
   note: "With its screws and the hex key. The files are open, so you can print it yourself"
-  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/MINI-BDC30P-BODY/v1.0.0/MINI_BDC30P_LD14P_BODY.step", licence: Apache-2.0}
+  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/MINI-BDC30P-BODY/v1.0.1/makerspet_mini-bdc30p_v1_0_1.step", licence: Apache-2.0, note: "version 1.0.1 of the whole robot, with motors, wheels and battery. Its base holds the board 2.3 mm farther in than version 1.0.0"}
 
 - id: makerspet-n20-clamps
   maker: makerspet
@@ -426,6 +426,7 @@
   checked: 2026-12-25
   page: frame-fastener
   note: "The price is for a left and a right one, the mass too. Made for screws M3 x 4 mm. The files are open"
+  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/N20-CLAMPS/v1.0.0/N20_Motor_Clamp_Left.step", licence: Apache-2.0, note: the left one. The right one lies beside it}
 
 # ---- DFRobot, cheap mecanum wheels ----
 

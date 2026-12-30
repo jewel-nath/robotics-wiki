@@ -23,6 +23,16 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | ODrive S1 | 12-48 | 1 | 20 | 40-80 | CAN, USB, UART, step dir, RS485 encoder, SPI encoder, hall | [$149](https://shop.odriverobotics.com/products/odrive-s1), 2026-12-23 | [2026-12-23](https://docs.odriverobotics.com/v/latest/hardware/s1-datasheet.html) | Supply 50.5 V at the very most. 20 A in free air, 40 A on a heat spreader; the peak depends on the voltage |
 | ODrive Pro | 15-58 | 1 | 20 | 100 | — | [$229](https://shop.odriverobotics.com/products/odrive-pro), 2026-12-23 | [2026-12-23](https://docs.odriverobotics.com/v/latest/hardware/pro-datasheet.html) | 20 A in free air, 80 A with a fan; the peak is for 3 s |
 | ODrive Micro | 12-24 | 1 | 3.5 | 7 | — | [$89](https://shop.odriverobotics.com/products/odrive-micro), 2026-12-23 | [2026-12-23](https://docs.odriverobotics.com/v/latest/hardware/micro-datasheet.html) | Supply 31 V at the very most |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| ODrive S1 | [Onshape](https://cad.onshape.com/publications/d61684a8cd0c0848f0c660b9/w/9fb04f3e2ffe0be9953745b3/e/a98f0abafcf2c8c0a8ef6451) |
+| ODrive Pro | [Onshape](https://cad.onshape.com/publications/8e024cf145f0e7e97234f804/w/9a9f2a4ac68a3942d1ebf4ef/e/576547725f6b08c07c34e6bf) |
+| ODrive Micro | [Onshape](https://cad.onshape.com/publications/96e856d2859eb1a3d0c34bcb/w/17dff6bd4845a1c0e7fb787d/e/2e92b6a416c70ff49616c668) |
 <!-- models:end -->
 
 ## The family

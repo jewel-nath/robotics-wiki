@@ -30,6 +30,15 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | LD14P | LDROBOT | 8 | — | 0.1 | 4,000 | 2-8 | — | — | — | — | 1.5 | 5 | — | — | UART | [$59](https://makerspet.com/product/ldrobot-ld14p-lidar/), 2026-12-25 | [2026-12-25](https://makerspet.com/product/ldrobot-ld14p-lidar/), a seller's figures | Power computed from its usual 300 mA at 5 V |
 | VLS-H5 (SEN0756 at DFRobot) | Benewake | 5 | — | 0.1 | — | 6 | 1 | — | — | 100,000 | — | 5.4 | — | 52 × 75 × 53.1 | UART | [$199](https://www.dfrobot.com/product-3138.html), 2026-12-29 | [2026-12-29](https://www.dfrobot.com/product-3138.html), a seller's figures | In clear water, on a thing of 30 %. In cloudy water, 4 NTU, 1.5 m are left. IPX8, down to 4 m. 5.4 V within 5 %. The shop says 100,000 lux in its table and 160,000 above it |
 | T-mini Plus, 25 m version | YDLIDAR | 25 | — | 0.05 | 4,000 | 6-12 | 0.54 | 3.3 | 20 | 60,000 | — | 4.8-5.2 | 45 | 38.6 × 38.6 × 33.9 | UART | [$129](https://www.yahboom.store/products/t-mini-plus-lidar), 2026-12-29 | [2026-12-29](https://www.yahboom.store/products/t-mini-plus-lidar), a seller's figures | The error is up to 12 m, then 80 mm. Not more points than the 12 m one: at 25 m and 6 turns a second they lie 24 cm apart (computed). No figure for dark things. Takes 0.84 A as it starts. With a USB adapter and its cable |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| T-mini Plus; T-mini Plus, 25 m version | [STEP](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/YDLIDAR_T-mini_Plus.STEP), from the shop AIFITLAB |
+| UST-10LX | [STEP](https://www.hokuyo-aut.jp/search/single.php?serial=167), Hokuyo asks for a login |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

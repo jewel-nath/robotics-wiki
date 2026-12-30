@@ -95,7 +95,7 @@ files are MIT (Adafruit, M5Stack), Apache-2.0 (Waveshare) and CC BY-SA 4.0 (Espr
 | # | Step | What to do | State |
 |---|---|---|---|
 | V1 | **A part that one can turn** | registry entry at one commit; the 3D stage of the robots for components too; about 20 parts whose number is exactly that of a row; under each its credit, a link to the CAD file and "not checked against the real part". The photo stays the picture of the part | done 2026-12-29 |
-| V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | written 2026-12-29, check open |
+| V2 | **The CAD file for whoever draws a case** | a link to STEP or 3MF at every row that has one, with the holes and outer sizes that the library gives; the skill for FreeCAD says how an agent uses them, and to measure the real part first | done 2026-12-30 |
 | V3 | **M5Stack and more boards** | with step H10: 64 products of M5Stack, Arduino, Raspberry Pi | open |
 | V4 | **Parts together** | one trial picture for one guide, such as the parts of a small driving robot laid out and joined; more only if it explains better than words | open |
 
@@ -124,6 +124,8 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | [HEXFELLOW](https://www.hexfellow.com/): bases, a wheel module and an arm, with a Python SDK and a ROS wrapper | H5 | a maker of research bases that the list did not name | part of step R3 |
 | Stereolabs' ZED R, Orbbec's Gemini 305g and 345Lg: depth cameras on GMSL2 | H5 | new, and proof against water | have their rows. Compared with the others in step H13 |
 | Papers behind depth from pictures: [a failing depth camera calibrates a network](https://arxiv.org/abs/2603.28890), [Fast-FoundationStereo](https://arxiv.org/abs/2512.11130), [Lite Any Stereo V2](https://arxiv.org/abs/2606.24457), [LingBot-Depth](https://arxiv.org/abs/2601.17895), [K-Track](https://arxiv.org/abs/2512.10628), [VGGT-SLAM 2.0](https://arxiv.org/abs/2601.19887) | S1 | the first is the best fit for a builder | sources on the new pages; rows in the papers are decided in step S5 |
+| CAD files of the RPLIDAR C1 and S3: SLAMTEC rebuilt its site, and [its support page](https://www.slamtec.com/en/support) showed no files on 2026-12-30 | V2 | whoever draws a mount for them needs them | look again with step H13 |
+| CAD files of OpenMV's N6 and AE3 at GrabCAD, linked from OpenMV's product pages | V2 | they need a login there | not opened; a link with that note is possible |
 
 **Leads for the open steps.** Seen on the way and not checked, with prices of 2026-12-29:
 
@@ -144,22 +146,9 @@ What turned up during a step and was not on the list. "Would somebody who builds
 
 ## 7. Resume here
 
-**Stopped on 2026-12-29, on the owner's word.** H1 to H8, S1, S4 and V1 are done and checked. V2 is written, but not checked. No other work is half done.
+**The first step that is open in the tables above comes next.** Nothing else is half done unless it stands here.
 
-### First: finish V2
-
-A fresh child that did not write it compares these with the makers' own sources. The lead puts in the corrections, sets V2 to done and commits.
-
-| To check | Look hardest at |
-|---|---|
-| every `cad` link opens and is exactly that part | motors, wheels, lidars and cameras: their sizes were mostly not compared |
-| every `same_as` | STS3215 C044 and C046, which use the file of a sister servo |
-| every `mount`: holes and heights against the maker's drawing | mirrored patterns, and holes that are not for screws. Judged by eye: Pololu G2, D42V110F5 and U3V70A, the Orin Nano kit, LattePanda's carriers, moteus, ReSpeaker |
-| `measure-step.py`, `tools/measure_cad.py` and the lint code E033 | how a downloaded .zip is unpacked; whether planted mistakes are found |
-| the skill's section [A case for a bought board](../skills/cad-freecad-scripting/SKILL.md#a-case-for-a-bought-board) | follow it with a second board, such as the Raspberry Pi 5. Only the Pico was tried |
-| CAD files that were not found | OpenMV, reCamera, Luxonis, YDLIDAR, Damiao, HighTorque and MyActuator had a short look; Hokuyo, SICK and Nucleo had none |
-
-### Then, in this order
+### The order
 
 1. H9: other computers and AI chips.
 2. H10 together with V3: small boards, with their shapes in 3D.
@@ -193,6 +182,6 @@ A browser is Playwright's own, never the owner's Chrome. No push without the own
 
 ```text
 Read AGENTS.md, templates/README.md, docs/frontmatter.md and docs/research-list.md. You lead the research; child agents do it.
-Check that the branch is restructure and git status is clean. Then go on at section 7, "Resume here": finish V2, then H9, and so on
+Check that the branch is restructure and git status is clean. Then go on at section 7, "Resume here": the first open step, and so on
 until no step is open. The rules in section 2 hold. One commit for each step on restructure. Do not push.
 ```

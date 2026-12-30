@@ -33,9 +33,7 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
-| RPLIDAR C1 | [STEP](https://www.slamtec.com/en/support/lidar), of the development kit, with its USB board |
 | RPLIDAR A1M8 | [IGES](https://files.waveshare.com/wiki/RPLIDAR-C1/RPLIDAR_A1M8_%28iges%29.zip), by Waveshare, surfaces, not a solid |
-| RPLIDAR S3 | [STEP](https://www.slamtec.com/en/support/rplidar-s3) |
 <!-- models:end -->
 
 ## Specs

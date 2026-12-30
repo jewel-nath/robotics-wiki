@@ -50,8 +50,8 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 
 | Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
 |---|---|---|---|---|---|
-| UNIHIKER K10 (DFR0992-EN) | [STEP](https://dfimg.dfrobot.com/62b2fb5caa613609f271523c/wiki/0e1a9576dddf1e4a435683e2633d21cb.zip) | 51.4 × 83 × 1.59 | none for screws | 5.57 above, 4.02 below | 0.99 past the left edge, 11.7 past the upper edge. The file has no hole for a screw |
-| UNIHIKER M10 (DFR0706-EN) | [STEP](https://dfimg.dfrobot.com/64228321aa9508d63a42c28b/wiki/4821f046ff9b4d5fe7c7cb12740b06cd.zip) | 51.6 × 83 × 1.57 | none for screws | 5.53 above, 5.52 below | 0.5 past the left edge, 0.5 past the right edge. With its case. Look at yours for the way to hold it |
+| UNIHIKER K10 (DFR0992-EN) | [STEP](https://dfimg.dfrobot.com/62b2fb5caa613609f271523c/wiki/0e1a9576dddf1e4a435683e2633d21cb.zip) | 51.4 × 83 × 1.59 | 1 × Ø3, at (25.7, 68.9) | 5.57 above, 4.02 below | 0.99 past the left edge. This is no hole but one M3 nut on the back, 4 mm high. Seen from the back. The screen is on the other side |
+| UNIHIKER M10 (DFR0706-EN) | [STEP](https://dfimg.dfrobot.com/64228321aa9508d63a42c28b/wiki/4821f046ff9b4d5fe7c7cb12740b06cd.zip) | 51.6 × 83 × 1.57 | 3 × Ø3, at (15.8, 14.4), (25.8, 68.9), (35.8, 14.4) | 5.53 above, 5.52 below | 0.5 past the left edge, 0.5 past the right edge. These are no holes but three M3 nuts on the back, 4 mm high. Seen from the back. The screen is on the other side |
 <!-- models:end -->
 
 A line below without a source number is the wiki's own advice, or follows from the figures.

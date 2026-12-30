@@ -679,9 +679,12 @@ board = {"board_mm": [21, 51, 1], "holes": [[2.1, 4.8, 2], [2.1, 16.2, 2], [2.1,
          "above_mm": 2.73, "below_mm": 0, "out_mm": {"lower": 1.3}}
 FIT = 0.2                         # mm a side round the board, more when your printer needs it
 FLOOR, WALL = 2.0, 2.52           # six lines of 0.42 mm
-STANDOFF, PILOT = 4.0, 1.6        # mm: outside, and the hole that an M2 screw cuts its thread into
+STANDOFF, PILOT = 4.0, 1.6        # mm: outside, and the hole that an M2 screw cuts its thread into. Both grow with a larger screw
 UNDER = 3.0                       # mm of air under the board: more than below_mm, and room for solder and pins
-PLUG_WIDE, PLUG_LOW = 12.0, 2.5   # mm: the housing of the cable's plug, and how far it reaches below the top of the board
+PLUG_LOW = 2.5                    # mm: how far the housing of the cable's plug reaches below the top of the board
+# every plug: its edge, its middle along that edge from the left or from below, and the width of the cable's housing. The board's
+# numbers name only the edge: read the place in the maker's drawing or in the flat shape
+PLUGS = [("lower", 10.5, 12.0)]
 
 wide, long, thick = board["board_mm"]
 top = FLOOR + UNDER + thick       # the upper side of the board
@@ -691,13 +694,18 @@ for hole, x, y in board["holes"]:
     assert PILOT < hole and STANDOFF / 2 <= min(x, y, wide - x, long - y) + FIT, "a standoff of this size runs into the wall"
     post = Part.makeCylinder(STANDOFF / 2, UNDER, App.Vector(x, y, FLOOR))
     case = case.fuse(post).cut(Part.makeCylinder(PILOT / 2, UNDER + 1, App.Vector(x, y, FLOOR - 1)))
-if "lower" in board["out_mm"]:    # the plug sticks out here: open the wall for the plug of the cable, not only for the socket
-    case = case.cut(Part.makeBox(PLUG_WIDE, WALL + 1, top, App.Vector((wide - PLUG_WIDE) / 2, -FIT - WALL - 1, top - PLUG_LOW)))
+for edge, middle, housing in PLUGS:  # open the wall for the plug of the cable, not only for the socket
+    if edge in ("lower", "upper"):
+        gap = Part.makeBox(housing, WALL + 1, top, App.Vector(middle - housing / 2, -FIT - WALL - 1 if edge == "lower" else long + FIT, top - PLUG_LOW))
+    else:
+        gap = Part.makeBox(WALL + 1, housing, top, App.Vector(-FIT - WALL - 1 if edge == "left" else wide + FIT, middle - housing / 2, top - PLUG_LOW))
+    case = case.cut(gap)
 case = case.removeSplitter()
 
 stand_in = Part.makeBox(wide, long, thick, App.Vector(0, 0, FLOOR + UNDER))
 for hole, x, y in board["holes"]:
     stand_in = stand_in.cut(Part.makeCylinder(hole / 2, thick, App.Vector(x, y, FLOOR + UNDER)))
+assert {edge for edge, out in board["out_mm"].items() if out > 0.05} <= {edge for edge, *_ in PLUGS}, "something stands out at an edge without an opening"
 assert case.isValid() and len(case.Solids) == 1, "the case is not one body"
 assert case.common(stand_in).Volume < 1e-6, "the board does not fit"
 for hole, x, y in board["holes"]:  # a screw goes through the board into the post
@@ -712,6 +720,8 @@ Then hold the maker's own shape against it. These lines go at the end of the sam
 ```python
 part = Part.read("flat.brep")     # what scripts/measure-step.py wrote with FC_FLAT
 part.translate(App.Vector(0, 0, FLOOR + UNDER))
-assert sum(case.common(solid).Volume for solid in part.Solids) < 1e-3, "the maker's part touches the case"
+shared = [case.common(solid) for solid in part.Solids]
+# paint under the board, drawn thinner than 0.1 mm, may lie on the posts
+assert not [clash for clash in shared if clash.Volume > 1e-3 and clash.BoundBox.ZLength > 0.1], "the maker's part touches the case"
 case.exportStep("floor.step")
 ```

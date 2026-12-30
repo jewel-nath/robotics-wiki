@@ -173,12 +173,13 @@ on the component's page are made from them.
 |---|---|
 | `board_mm` | width, length and thickness, as the board lies in the file |
 | `holes` | those for screws, each `[diameter, from the left edge, from the lower edge]`, seen from the side with the higher parts; `[]` for none |
-| `above_mm`, `below_mm` | how high the parts stand on that side, and how far they reach out on the other |
+| `above_mm`, `below_mm` | how high the parts stand on that side, and how far they reach out on the other. Are the pins of a board its higher side? Turn the two round, or say in `note` that it is seen from below |
 | `out_mm` | what sticks out over an edge: `left`, `right`, `lower`, `upper` |
 | `from` | `cad`: a script measured it in the file. `drawing`: read in the maker's drawing |
 | `note` | what is estimated, and where file and data sheet disagree |
 
-- **Do not type the numbers of a STEP file:** `uv run tools/measure_cad.py <id>` prints them, and with `--keep 2.1` writes them into the row, with the holes of 2.1 mm.
+- **Do not type the numbers of a STEP file:** `uv run tools/measure_cad.py <id>` prints them, and with `--keep 2.1` writes them into the row, with the holes of 2.1 mm. It needs FreeCAD: `--freecadcmd` or the variable `FREECADCMD` says where its `freecadcmd` is.
+- **Compare the heights with the maker's drawing:** one file often stands for several versions, and some hold letters that float beside the board.
 - **A component with a 3D model** ([parts.yaml](../tools/pictures/parts.yaml)) has its CAD file named there already. It gets `cad` only for a second file, the maker's own.
 
 ### Makers

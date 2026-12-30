@@ -51,7 +51,14 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
-| ZED X One GS, wide lens; ZED X One S, wide lens; ZED X One 4K, wide lens; ZED R One HDR, wide lens; ZED R One GS, wide lens | [STEP](https://www.stereolabs.com/3dmodels), a file for each ZED camera and lens, with its size and mass |
+| ZED X One GS, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/c5be242e1255af90e27beaa7174acf9cc7aca99a.step/ZED%20X%20One%20GS%20-%20Wide%20lens.step) |
+| ZED X One S, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/6d9a2211098c91c98b66a282849b57431c565447.step/ZED%20X%20One%20S%20-%20Wide%20lens.step), with its field of view drawn as a solid |
+| ZED X One 4K, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/64b959490d8422143ccf36d022b749d7bdba957e.step/ZED%20X%20One%204K.step) |
+| ZED R One HDR, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/82ac0249c77164ef0e09e660dbbec0df1261b4bd.step/ZED%20R%20One%20HDR%20-%20Wide%20lens.step) |
+| ZED R One GS, wide lens | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/e5931731a395d925f4fd13912a8c84c30499cd46.step/ZED%20R%20One%20GS%20-%20Wide%20lens.step) |
+| ZED Link Mono | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/49a8a383d9f87e77dee718414862bd7b995989c9.step/ZED%20Link%20Mono.step) |
+| ZED Link Duo | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/b1c8fac12ba6db6b5549e66a3ee52899d2cefefb.step/ZED%20Link%20Duo.step) |
+| ZED Link Quad | [STEP](https://cdn.sanity.io/files/s18ewfw4/staging/9d226141304ca637bfe41d15ce77b70bf88dd3c9.step/ZED%20Link%20Quad.step) |
 <!-- models:end -->
 
 Cameras of this kind that measure distance stand on their own pages: [Orbbec Gemini 335Lg, 305g and 345Lg](orbbec-gemini-330.md), [RealSense D457](realsense-d400.md), [Stereolabs ZED X and ZED R](stereolabs-zed.md).

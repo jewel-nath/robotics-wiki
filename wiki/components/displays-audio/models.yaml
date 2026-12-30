@@ -407,7 +407,7 @@
   page: microphone-speaker
   note: "Dearer than the newer XVF3800, and the maker itself points to that one; only the German warehouse had it for $48.30. 77 mm across. USB only, by a micro-USB plug, 16 kHz. v2.0, v3.0 and v3.2 differ in the sound chip and in a filter. A bare board cost $64"
   cad: {format: step, url: "https://files.seeedstudio.com/wiki/ReSpeaker_Mic_Array_V2/res/RESPEAKER%20MIC-3D%20v2.0.stp.zip"}
-  mount: {board_mm: "70.02 x 68.73 x 1.2", holes: [[2.2, 15.04, 22.22], [2.2, 42.71, 60.79], [2.2, 54.88, 22.22]], above_mm: 6.5, below_mm: 5.4, out_mm: {lower: 1.83}, from: cad}
+  mount: {board_mm: "70.02 x 68.73 x 1.2", holes: [[2.2, 15.04, 22.22], [2.2, 42.71, 60.79], [2.2, 54.88, 22.22]], above_mm: 6.5, below_mm: 5.4, out_mm: {lower: 1.83}, from: cad, note: Seen from the side with the two pin headers}
 
 - id: hiwonder-6-microphone-array
   maker: hiwonder

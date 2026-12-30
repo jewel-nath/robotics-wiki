@@ -57,6 +57,7 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 | Model | CAD file | Board (mm) | Holes (mm) | Parts (mm) | What stands out (mm), and notes |
 |---|---|---|---|---|---|
 | LattePanda IOTA, 8 GB, 64 GB flash (DFR1226); LattePanda IOTA, 16 GB, 128 GB flash (DFR1227) | [STEP](https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%20IOTA/LattePanda%20IOTA%20Mainboard.zip) | — | — | — | — |
+| LattePanda Mu, N100, 8 GB, 64 GB flash (DFR1146); LattePanda Mu, N100, 16 GB, 64 GB flash (DFR1147); LattePanda Mu, Core i3-N305, 16 GB, 64 GB flash (DFR1149) | [DXF](https://github.com/LattePandaTeam/LattePanda-Mu/blob/main/Mechanicals/LattePanda_Mu_Dimension_Drawing.dxf), licence MIT, LattePanda_Mu.step.7z beside it is the solid | — | — | — | — |
 | LattePanda Sigma, Core i5-1340P, 16 GB (DFR1080); LattePanda Sigma, Core i5-1340P, 32 GB (DFR1090) | [STEP](https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%20Sigma/LattePanda%20Sigma%203D%20Model%20V2.zip), 126 MB unpacked | — | — | — | — |
 | LattePanda Sigma 2, Core Ultra X7 358H, 64 GB, 1 TB SSD (DFR1316) | [STEP](https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%20Sigma%202/LattePanda%20Sigma%202%20with%20cooling%20fan.stp), 68 MB, with its fan | — | — | — | — |
 | LattePanda 3 Delta, 8 GB, 64 GB flash (DFR0981) | [STEP](https://github.com/LattePandaTeam/LattePanda-3D-Models/blob/master/LattePanda%203%20Delta/LattePanda%203%20Delta%203D%20Model%20V1.1%20step%2020250221.zip), 68 MB unpacked | — | — | — | — |

@@ -71,7 +71,7 @@
   checked: 2026-12-29
   page:
   note: Rated at 48 V and 100 rpm, on a metal plate of 260 x 280 mm. The shop writes 405 g
-  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS02"}
+  cad: {format: step, url: "https://github.com/RobStride/Product_Information/tree/main/Product%20Literature/CAN2.0/RS02", note: the file with ip67 in its name is another version}
 
 - id: robstride-06
   maker: robstride
@@ -144,6 +144,7 @@
   checked: 2026-12-24
   page: damiao-dm-j
   note: Supply of the 24 V version
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J4310_2EC_V1.1_Motor.stp", note: from the shop AIFITLAB}
 
 - id: damiao-dm-j4340
   maker: damiao
@@ -158,6 +159,7 @@
   checked: 2026-12-24
   page: damiao-dm-j
   note: Supply of the 24 V version
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J4340_2EC_Motor.stp", note: from the shop AIFITLAB}
 
 - id: damiao-dm-j4340p
   maker: damiao
@@ -172,6 +174,7 @@
   checked: 2026-12-24
   page: damiao-dm-j
   note: Supply of the 24 V version
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J4340P_2EC_Motor.stp", note: from the shop AIFITLAB}
 
 - id: damiao-dm-j8009p
   maker: damiao
@@ -185,6 +188,7 @@
   checked: 2026-12-24
   page: damiao-dm-j
   note: One version for 24 and 48 V
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J8009P_2EC_Motor.stp", note: from the shop AIFITLAB}
 
 # ---- HighTorque and MyActuator ----
 
@@ -201,6 +205,7 @@
   checked: 2026-12-29
   page:
   note: The shop calls its 10 N·m peak, Seeed's wiki and AIFITLAB call them stalled. AIFITLAB says 2 N·m rated at 45 rpm. Mass from AIFITLAB. CAN FD. On back order on 2026-12-29. The maker's own shop has its successor HTDW-4530-02-DNE, 2 N·m rated, 13 stalled and 237 g, for less
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/HIGH_TORQUE_HTDW-4438-30-NE.STEP", note: from the shop AIFITLAB}
 
 - id: hightorque-htdw-5036-02-dne
   maker: hightorque
@@ -215,6 +220,7 @@
   checked: 2026-12-29
   page:
   note: Called HTDW-5047-36-NE before. Stalled 24 N·m in Seeed's wiki, 21 at AIFITLAB, from where the mass is. Since 25 December 2026 the maker has a stronger one under the same name, 6 N·m rated and 28 stalled, and sells it for less in its own shop, so ask any other shop which one you get
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/HIGH_TORQUE_HTDW-5047-36-NE.zip", note: "from the shop AIFITLAB, of the first one, called HTDW-5047-36-NE"}
 
 - id: hightorque-htdw-5036-02-cne
   maker: hightorque
@@ -229,6 +235,7 @@
   checked: 2026-12-29
   page:
   note: Called HTDW-5047-36-NE-JC before. The shop calls the 21 N·m peak. Mass, speed and currents from AIFITLAB. The maker's own shop sells the new one of the same name, 6 N·m rated, 28 stalled and 345 g, for less, so ask any other shop which one you get
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/HIGH_TORQUE_HTDW-5047-JC.zip", note: "from the shop AIFITLAB, of the first one, called HTDW-5047-36-NE-JC"}
 
 - id: hightorque-htdw-6036-02-dne
   maker: hightorque
@@ -243,6 +250,7 @@
   checked: 2026-12-29
   page:
   note: Called HTDW-6056-36-NE before. The shop's table calls the 36 N·m peak, its text says 10. Mass, speed and currents from AIFITLAB. The maker's own shop sells the new one of the same name, 48 N·m stalled, for less, so ask any other shop which one you get
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/HTDW-6056-36-NE.zip", note: "from the shop AIFITLAB, of the first one, called HTDW-6056-36-NE"}
 
 - id: hightorque-htdw-6036-02-cne
   maker: hightorque
@@ -257,6 +265,7 @@
   checked: 2026-12-29
   page:
   note: Called HTDW-6056-36-NE-JC before. The shop calls the 36 N·m peak; it was on back order on 2026-12-29. Mass, speed and currents from AIFITLAB. The maker's own shop sells the new one of the same name, 48 N·m stalled, for less
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/HIGH_TORQUE_HTDW-6056-36-NE-JC.zip", note: "from the shop AIFITLAB, of the first one, called HTDW-6056-36-NE-JC"}
 
 - id: myactuator-x4-10
   maker: myactuator
@@ -270,6 +279,7 @@
   checked: 2026-12-29
   page:
   note: The shop's table says 10 N·m rated and 19.5 peak. That is wrong, the maker's sheet says 4 and 10, and 19.5 is its peak current. The sheet says 260 g, Seeed's wiki and AIFITLAB 330. Seeed sells it for CAN
+  cad: {format: step, url: "https://www.myactuator.com/_files/archives/cab28a_a12b10f2af6542c89eab84e4d5d86ef3.zip", note: with a drawing}
 
 - id: myactuator-x4-36
   maker: myactuator
@@ -283,6 +293,7 @@
   checked: 2026-12-29
   page:
   note: The shop's page shows the table of the X4-10 by mistake; these figures are from the maker's sheet that it links to. Play of 10 arc minutes. Seeed sells it for CAN
+  cad: {format: step, url: "https://www.myactuator.com/_files/archives/cab28a_4913afd78d964f3293717f2d022665df.zip", note: with a drawing}
 
 # ---- small gear motors ----
 
@@ -1021,7 +1032,7 @@
   checked: 2026-12-24
   page: pwm-servo
   note: "Torque at 4.8 V; 0.10 s for 60°. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25"
-  mount: {board_mm: "32.2 x 11.8 x 2.5", holes: [[2, 2.1, 5.9], [2, 30.1, 5.9]], above_mm: 11.4, below_mm: 16, from: cad, note: "This is its flange, not a board. The holes are estimated, because the data sheet gives no number for them"}
+  mount: {board_mm: "32.2 x 11.8 x 2.5", holes: [[2, 2.1, 5.9], [2, 30.1, 5.9]], above_mm: 11.4, below_mm: 16, from: cad, note: "This is its flange, not a board, seen from the side of the shaft. The holes and the thickness of the flange are estimated, because the data sheet gives no number for them"}
 
 - id: towerpro-mg90s
   maker: towerpro
@@ -1048,7 +1059,7 @@
   checked: 2026-12-24
   page: pwm-servo
   note: "Torque at 6 V, 0.92 N·m at 4.8 V; 0.19 s for 60° at 4.8 V. No shop that names TowerPro as the maker showed a price in USD on 2026-12-25"
-  mount: {board_mm: "54 x 20", holes: [[3.9, 2.7, 5], [3.9, 2.7, 15], [3.9, 51.3, 5], [3.9, 51.3, 15]], from: drawing, note: "This is its flange, not a board. The body in it is 40.9 mm long, and the flange lies 26.8 mm above the bottom"}
+  mount: {board_mm: "54 x 20", holes: [[3.9, 2.7, 5], [3.9, 2.7, 15], [3.9, 51.3, 5], [3.9, 51.3, 15]], from: drawing, note: "This is its flange, not a board. The body in it is 40.9 x 20 mm, the flange itself is a little narrower and lies 26.8 mm above the bottom. The holes are open to the ends. The shop's page says 40.7 x 19.7 mm: measure yours"}
 
 - id: towerpro-sg92r
   maker: towerpro
@@ -1410,7 +1421,7 @@
   checked: 2026-12-24
   page: robotis-dynamixel-ax-mx
   note: Torque, speed and current at 12 V. Mass and price are those of the MX-64AT, with the TTL plug
-  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=132"}
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=140"}
 
 - id: robotis-xl-320
   maker: robotis
@@ -1508,7 +1519,7 @@
   checked: 2026-12-24
   page: waveshare-ddsm115
   note: Rated at 14.4 V
-  cad: {format: step, url: "https://files.waveshare.com/wiki/DDSM210/DDSM210-step.zip", note: "two versions in the zip, take the newer one of 2025-02-19"}
+  cad: {format: step, url: "https://files.waveshare.com/wiki/DDSM210/DDSM210-step.zip", note: "two versions in the zip: DDSM210.STEP with a wheel of 72.6 mm, and one of 2025-02-19 with 74.5 mm. Measure yours"}
 
 - id: waveshare-ddsm315
   maker: waveshare
@@ -1522,6 +1533,7 @@
   checked: 2026-12-24
   page: waveshare-ddsm115
   note: Rated at 18 V
+  cad: {format: step, url: "https://files.waveshare.com/wiki/DDSM315/DDSM315_STEP.zip"}
 
 - id: waveshare-ddsm400
   maker: waveshare
@@ -1535,6 +1547,7 @@
   checked: 2026-12-24
   page: waveshare-ddsm115
   note: Rated at 25.2 V
+  cad: {format: step, url: "https://files.waveshare.com/wiki/DDSM400/DDSM400_STEP.zip"}
 
 - id: dfrobot-m0601
   maker: dfrobot

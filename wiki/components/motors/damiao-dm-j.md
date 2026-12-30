@@ -25,6 +25,17 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | DM-J4340-2EC | 9 | 27 | 36 | 15-32 | 3 | 8 | 40 | 362 | Ø57 × 53.3 | CAN | [$155](https://aifitlab.com/products/damiao-dm-j4340-2ec-servo-motor), 2026-12-25 | [2026-12-24](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
 | DM-J4340P-2EC | 9 | 27 | 36 | 15-32 | 3 | 8 | 40 | 375 | Ø57 × 56.5 | CAN | [$175](https://www.seeedstudio.com/DM4340P-Actuator-p-6663.html), 2026-12-24 | [2026-12-24](https://wiki.seeedstudio.com/damiao_series/), a seller's figures | Supply of the 24 V version |
 | DM-J8009P-2EC | 20 | 40 | 100 | 24-48 | 20 | 40 | 9 | 963 | Ø98 × 61.7 | CAN | [$395](https://aifitlab.com/products/damiao-dm-j8009p-2ec-servo-motor), 2026-12-25 | [2026-12-24](https://www.mdmbot.com/index.php?c=show&id=105) | One version for 24 and 48 V |
+
+**To draw a case or a mount**
+
+Measure your own part before you print.
+
+| Model | CAD file |
+|---|---|
+| DM-J4310-2EC V1.1 | [STEP](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J4310_2EC_V1.1_Motor.stp), from the shop AIFITLAB |
+| DM-J4340-2EC | [STEP](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J4340_2EC_Motor.stp), from the shop AIFITLAB |
+| DM-J4340P-2EC | [STEP](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J4340P_2EC_Motor.stp), from the shop AIFITLAB |
+| DM-J8009P-2EC | [STEP](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DAMIAO_DM_J8009P_2EC_Motor.stp), from the shop AIFITLAB |
 <!-- models:end -->
 
 ## Specs

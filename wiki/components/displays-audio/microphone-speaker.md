@@ -72,7 +72,7 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 | ReSpeaker XVF3800 44mm | [STEP](https://files.seeedstudio.com/wiki/reSpeaker_44mm/1.step) | 73.74 × 72.49 × 1.11 | 4 × Ø4.4, at (7.73, 50.77), (21.71, 7.73), (50.77, 64.75), (64.75, 21.71) | 9.04 above, 1.38 below | 1.23 past the right edge |
 | ReSpeaker Flex XVF3800 Circular-4 | [STEP](https://files.seeedstudio.com/wiki/reSpeaker_flex/reSpeaker_xvf3800_flex_circular_260210.step) | 72.5 × 72.48 × 1.51 | 3 × Ø3.3, at (5, 36.24), (51.87, 9.18), (51.87, 63.3) | 1.39 above, 0.08 below | The board is a ring, open in the middle, 52.5 mm across |
 | ReSpeaker Flex XVF3800 Linear-4 | [STEP](https://files.seeedstudio.com/wiki/reSpeaker_flex/reSpeaker_xvf3800_flex_linear.step) | 110 × 11 × 1.51 | 2 × Ø3.3, at (23.75, 5.5), (86.25, 5.5) | 1.39 above, 0.08 below | — |
-| ReSpeaker USB Mic Array, XVF3000, with case | [STEP](https://files.seeedstudio.com/wiki/ReSpeaker_Mic_Array_V2/res/RESPEAKER%20MIC-3D%20v2.0.stp.zip) | 70.02 × 68.73 × 1.2 | 3 × Ø2.2, at (15.04, 22.22), (42.71, 60.79), (54.88, 22.22) | 6.5 above, 5.4 below | 1.83 past the lower edge |
+| ReSpeaker USB Mic Array, XVF3000, with case | [STEP](https://files.seeedstudio.com/wiki/ReSpeaker_Mic_Array_V2/res/RESPEAKER%20MIC-3D%20v2.0.stp.zip) | 70.02 × 68.73 × 1.2 | 3 × Ø2.2, at (15.04, 22.22), (42.71, 60.79), (54.88, 22.22) | 6.5 above, 5.4 below | 1.83 past the lower edge. Seen from the side with the two pin headers |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

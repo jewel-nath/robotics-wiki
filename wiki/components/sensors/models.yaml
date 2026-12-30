@@ -15,7 +15,7 @@
   checked: 2026-12-23
   page: realsense-d400
   note: On back order at the maker's shop on 2026-12-24
-  cad: {format: solidworks, url: "https://dev.realsenseai.com/download/41950", note: "one zip with a file for each camera from D405 to D457, no STEP"}
+  cad: {format: solidworks, url: "https://dev.realsenseai.com/download/41950", file: D435i_Solid.SLDPRT, note: "the zip holds a file for each camera, none as STEP"}
 
 - id: realsense-d435
   maker: realsense
@@ -29,7 +29,7 @@
   checked: 2026-12-23
   page: realsense-d400
   note: On back order at the maker's shop on 2026-12-24, with 6 to 8 weeks to wait
-  cad: {same_as: realsense-d435i}
+  cad: {format: solidworks, url: "https://dev.realsenseai.com/download/41950", file: D435_Solid.SLDPRT, note: "the zip holds a file for each camera, none as STEP"}
 
 - id: realsense-d435if
   maker: realsense
@@ -55,7 +55,7 @@
   docs: "https://www.realsenseai.com/products/d405-series/"
   checked: 2026-12-23
   page: realsense-d400
-  cad: {same_as: realsense-d435i}
+  cad: {format: solidworks, url: "https://dev.realsenseai.com/download/41950", file: D405_Solid.SLDPRT, note: "the zip holds a file for each camera, none as STEP"}
 
 - id: realsense-d455
   maker: realsense
@@ -68,7 +68,7 @@
   docs: "https://www.realsenseai.com/product-family/450-series/"
   checked: 2026-12-23
   page: realsense-d400
-  cad: {same_as: realsense-d435i}
+  cad: {format: solidworks, url: "https://dev.realsenseai.com/download/41950", file: D455_Solid.SLDPRT, note: "the zip holds a file for each camera, none as STEP"}
 
 - id: realsense-d457
   maker: realsense
@@ -82,7 +82,7 @@
   checked: 2026-12-29
   page: realsense-d400
   note: IP65. Its driver is made for a Jetson AGX Orin or Xavier with the maker's own receiver board; another board may need changes in it. View and rate are those of the D455
-  cad: {same_as: realsense-d435i}
+  cad: {format: solidworks, url: "https://dev.realsenseai.com/download/41950", file: D457_Solid.SLDPRT, note: "the zip holds a file for each camera, none as STEP"}
 
 - id: orbbec-gemini-335
   maker: orbbec
@@ -163,6 +163,7 @@
   checked: 2026-12-23
   page: luxonis-oak-d
   note: Nearest with special settings, otherwise about 0.4 m. The first ones have no motion sensor
+  cad: {format: step, url: "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D-Lite/DM9095_enclosure.stp", note: its case}
 
 - id: luxonis-oak-d-pro-w
   maker: luxonis
@@ -176,6 +177,7 @@
   checked: 2026-12-23
   page: luxonis-oak-d
   note: Nearest with special settings, otherwise about 0.4 m
+  cad: {format: step, url: "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D-Pro/DM9098ProW_enclosure.stp", note: its case}
 
 - id: luxonis-oak-d
   maker: luxonis
@@ -188,6 +190,7 @@
   docs: "https://shop.luxonis.com/collections/oak-cameras-1"
   checked: 2026-12-23
   page: luxonis-oak-d
+  cad: {format: step, url: "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-D/BW1098OAK_enclosure.stp", note: its case}
 
 - id: luxonis-oak-4-d
   maker: luxonis
@@ -213,7 +216,7 @@
   docs: "https://docs.stereolabs.com/docs/development/zed-sdk/modules/depth-sensing/depth-settings"
   checked: 2026-12-23
   page: stereolabs-zed
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/8c51055e7ff2fb9e92a16b059c3fa70dbf21d297.step/ZED%20Mini.step"}
 
 - id: stereolabs-zed-2i
   maker: stereolabs
@@ -227,7 +230,7 @@
   checked: 2026-12-23
   page: stereolabs-zed
   note: Range with the wide lens
-  cad: {format: step, url: "https://www.stereolabs.com/3dmodels", note: "a file for each ZED camera and lens, with its size and mass"}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/b913901ae1b0d61eb3dc496ea40eb2b65ef30cf6.step/ZED%202i.step"}
 
 - id: stereolabs-zed-x-nano
   maker: stereolabs
@@ -240,7 +243,7 @@
   docs: "https://www.stereolabs.com/products/zed-x"
   checked: 2026-12-23
   page: stereolabs-zed
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/e991fff0d67eea10454dac95070f1254f5e170da.step/ZED%20X%20Nano.step", note: with its field of view drawn as a solid}
 
 - id: stereolabs-zed-x-mini
   maker: stereolabs
@@ -253,7 +256,7 @@
   docs: "https://www.stereolabs.com/products/zed-x"
   checked: 2026-12-23
   page: stereolabs-zed
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/c8753dd6b1aa516ce1c4f2b865a56cd478054515.step/ZED%20X%20Mini%20-%20Wide%20lens.step", note: with its field of view drawn as a solid}
 
 - id: stereolabs-zed-x
   maker: stereolabs
@@ -266,7 +269,7 @@
   docs: "https://www.stereolabs.com/products/zed-x"
   checked: 2026-12-23
   page: stereolabs-zed
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/37faa5bd205a3cc1798791c4e4f63f5a7c3a0537.step/ZED%20X%20-%20Wide%20lens.step", note: with its field of view drawn as a solid}
 
 - id: stereolabs-zed-r-gs
   maker: stereolabs
@@ -280,7 +283,7 @@
   checked: 2026-12-29
   page: stereolabs-zed
   note: Global shutter, IP69K. Depth to 20 m at most, says the maker, and no best range. 60 pictures a second at the full size, 120 at 600 lines. Needs ZED SDK 5.7, not out on 2026-12-29
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/ae8489b6a35e481bfab40016ec87f72652c12daa.step/ZED%20R%20GS%20-%20Wide%20lens.step"}
 
 - id: stereolabs-zed-r-hdr
   maker: stereolabs
@@ -294,7 +297,7 @@
   checked: 2026-12-29
   page: stereolabs-zed
   note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 12 m is the best range, 20 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/11d330eb87b7ec948bdb9179f121f6b9e0d1aa8e.step/ZED%20R%20HDR%20-%20Wide%20lens.step"}
 
 - id: stereolabs-zed-r-max-hdr
   maker: stereolabs
@@ -308,7 +311,7 @@
   checked: 2026-12-29
   page: stereolabs-zed
   note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. 16 m is the best range, 28 m the limit. Mass with hood and mount. Needs ZED SDK 5.7, not out on 2026-12-29
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/8a36b2739a5a1dba31b10260e8dfcb56ed6b59b7.step/ZED%20R%20Max%20HDR%20-%20Wide%20lens.step"}
 
 # ---- 2D lidars ----
 
@@ -324,7 +327,6 @@
   checked: 2026-12-23
   page: slamtec-rplidar
   note: "The price is that of the warehouses in China and Germany; from the one in the USA it costs a little more. With USB board and cable. DFRobot asks the same and had none on 2026-12-29"
-  cad: {format: step, url: "https://www.slamtec.com/en/support/lidar", note: "of the development kit, with its USB board"}
 
 - id: slamtec-rplidar-a1m8
   maker: slamtec
@@ -387,7 +389,6 @@
   docs: "https://www.slamtec.com/en/s3"
   checked: 2026-12-23
   page: slamtec-rplidar
-  cad: {format: step, url: "https://www.slamtec.com/en/support/rplidar-s3"}
 
 - id: ldrobot-ld19
   maker: ldrobot
@@ -576,7 +577,7 @@
   page: raspberry-pi-camera
   note: 120 pictures a second at 1536 x 864, 56 at 2304 x 1296. Rolling shutter
   cad: {format: step, url: "https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip", file: Camera_module_3_std_model_simple.stp}
-  mount: {board_mm: "23.86 x 25 x 0.67", holes: [[2.2, 9.36, 2], [2.2, 9.36, 23], [2.2, 21.86, 2], [2.2, 21.86, 23]], above_mm: 6.96, below_mm: 2.63, from: cad, note: "The file draws the board 0.67 mm thick, the maker's drawing says 1.12 mm"}
+  mount: {board_mm: "23.86 x 25 x 0.67", holes: [[2.2, 9.36, 2], [2.2, 9.36, 23], [2.2, 21.86, 2], [2.2, 21.86, 23]], above_mm: 6.96, below_mm: 2.63, from: cad, note: "Leave more room: from lens to plug the file has 10.3 mm, the maker's drawing 11.3 mm. The file draws the board 0.67 mm thick, the drawing says 1.12 mm"}
 
 - id: raspberry-pi-camera-module-3-wide
   maker: raspberry-pi
@@ -591,7 +592,7 @@
   page: raspberry-pi-camera
   note: 120 pictures a second at 1536 x 864, 56 at 2304 x 1296. Rolling shutter
   cad: {format: step, url: "https://datasheets.raspberrypi.com/camera/camera-module-3-step.zip", file: Camera_module_3_wide_model_simple.stp}
-  mount: {board_mm: "23.86 x 25 x 0.67", holes: [[2.2, 9.36, 2], [2.2, 9.36, 23], [2.2, 21.86, 2], [2.2, 21.86, 23]], above_mm: 8.11, below_mm: 2.63, from: cad, note: The file draws the board 0.67 mm thick}
+  mount: {board_mm: "23.86 x 25 x 0.67", holes: [[2.2, 9.36, 2], [2.2, 9.36, 23], [2.2, 21.86, 2], [2.2, 21.86, 23]], above_mm: 8.11, below_mm: 2.63, from: cad, note: "Leave more room: from lens to plug the file has 11.4 mm, the maker's drawing 12 mm. The file draws the board 0.67 mm thick, the drawing says 1.12 mm"}
 
 - id: raspberry-pi-camera-module-2
   maker: raspberry-pi
@@ -621,7 +622,7 @@
   page: raspberry-pi-camera
   note: Takes C and CS lenses. Mass and size without a lens. Out of stock at this shop on 2026-12-24
   cad: {format: drawing, url: "https://datasheets.raspberrypi.com/gs-camera/gs-camera-mechanical-drawing.pdf"}
-  mount: {board_mm: "38 x 38 x 1.4", holes: [[2.5, 4, 4], [2.5, 4, 34], [2.5, 34, 4], [2.5, 34, 34]], above_mm: 17.35, below_mm: 6.49, from: drawing, note: "Without a lens. Below is its back cover, 39.5 mm square, with two holes of 2.5 mm. The block for the tripod stands out at the lower edge"}
+  mount: {board_mm: "38 x 38 x 1.4", holes: [[2.5, 4, 4], [2.5, 4, 34], [2.5, 34, 4], [2.5, 34, 34]], above_mm: 17.35, below_mm: 6.49, from: drawing, note: "Without a lens. Below is its back cover, 39.5 mm square, with two holes of 2.5 mm. The block for the tripod stands about 11 mm out at the lower edge, the clamp of the lens ring about 2.5 mm at the upper one"}
 
 - id: raspberry-pi-hq-camera
   maker: raspberry-pi
@@ -636,7 +637,7 @@
   page: raspberry-pi-camera
   note: 120 pictures a second at 1332 x 990, 50 at 2028 x 1080. Without a lens; sold with an M12 mount too. Out of stock at this shop on 2026-12-24
   cad: {format: drawing, url: "https://datasheets.raspberrypi.com/hq-camera/hq-camera-cs-mechanical-drawing.pdf"}
-  mount: {board_mm: "38 x 38 x 1.4", holes: [[2.5, 4, 4], [2.5, 4, 34], [2.5, 34, 4], [2.5, 34, 34]], above_mm: 17.35, below_mm: 2.75, from: drawing, note: "The CS version without a lens. The block for the tripod stands out at the lower edge"}
+  mount: {board_mm: "38 x 38 x 1.4", holes: [[2.5, 4, 4], [2.5, 4, 34], [2.5, 34, 4], [2.5, 34, 34]], above_mm: 17.35, below_mm: 2.75, from: drawing, note: "The CS version without a lens. The block for the tripod stands about 11 mm out at the lower edge, the clamp of the lens ring about 2.5 mm at the upper one"}
 
 - id: raspberry-pi-ai-camera
   maker: raspberry-pi
@@ -756,7 +757,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: 60 pictures a second at the full size, 120 at 960 x 600. Price without a cable. No protection class named
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/c5be242e1255af90e27beaa7174acf9cc7aca99a.step/ZED%20X%20One%20GS%20-%20Wide%20lens.step"}
 
 - id: stereolabs-zed-x-one-s
   maker: stereolabs
@@ -770,7 +771,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: IP69K with the wide lens; with the narrow and the fisheye lens only if sold from the last quarter of 2026 on. The shop preselects the fisheye lens of 204 x 137°, which costs more. Without a cable
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/6d9a2211098c91c98b66a282849b57431c565447.step/ZED%20X%20One%20S%20-%20Wide%20lens.step", note: with its field of view drawn as a solid}
 
 - id: stereolabs-zed-x-one-4k
   maker: stereolabs
@@ -784,7 +785,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: Rolling shutter. Only 15 pictures a second at the full size, 60 at 1080p. Without a cable
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/64b959490d8422143ccf36d022b749d7bdba957e.step/ZED%20X%20One%204K.step"}
 
 - id: stereolabs-zed-r-one-hdr
   maker: stereolabs
@@ -798,7 +799,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: Rolling shutter, HDR of 120 dB, IP69K, -40 to 85 °C. With a mount that tilts. Without a cable. Needs ZED SDK 5.7, not out on 2026-12-29
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/82ac0249c77164ef0e09e660dbbec0df1261b4bd.step/ZED%20R%20One%20HDR%20-%20Wide%20lens.step"}
 
 - id: stereolabs-zed-r-one-gs
   maker: stereolabs
@@ -812,7 +813,7 @@
   checked: 2026-12-29
   page: gmsl-camera
   note: IP69K, -20 to 60 °C. With a mount that tilts. Without a cable. Needs ZED SDK 5.7, not out on 2026-12-29
-  cad: {same_as: stereolabs-zed-2i}
+  cad: {format: step, url: "https://cdn.sanity.io/files/s18ewfw4/staging/e5931731a395d925f4fd13912a8c84c30499cd46.step/ZED%20R%20One%20GS%20-%20Wide%20lens.step"}
 
 # ---- cameras, for USB ----
 
@@ -1077,6 +1078,7 @@
   checked: 2026-12-29
   page: smart-camera
   note: Power is the average with YOLO11n, by Seeed; give it a supply of 5 V, 1 A. View 65°. Also sold with 64 GB
+  cad: {format: step, url: "https://github.com/Seeed-Studio/OSHW-reCamera-Series/tree/main/hardware/recamera-2002", licence: Apache-2.0, note: "in pieces: core board, base and the 40 x 40 mm front with the lens, each in a folder 3D_Printed_Case"}
 
 - id: seeed-studio-recamera-2002w
   maker: seeed-studio
@@ -1090,6 +1092,7 @@
   checked: 2026-12-29
   page: smart-camera
   note: Power is the average with YOLO11n, by Seeed; give it a supply of 5 V, 1 A. View 65°. Also sold with 64 GB
+  cad: {same_as: seeed-studio-recamera-2002}
 
 - id: seeed-studio-recamera-gimbal-2002w
   maker: seeed-studio
@@ -1103,6 +1106,7 @@
   checked: 2026-12-29
   page: smart-camera
   note: Turns 360° and tilts 180°. 185 mA at 12 V while it stands still; its motors take 0.64 and 0.79 A at their rated load
+  cad: {format: step, url: "https://github.com/Seeed-Studio/OSHW-reCamera-Series/tree/main/hardware/recamera-2002/products/gimbal/mechanical", licence: Apache-2.0, note: in ten pieces}
 
 - id: seeed-studio-recamera-2002-hq-poe
   maker: seeed-studio
@@ -1220,6 +1224,7 @@
   checked: 2026-12-29
   page: smart-camera
   note: The version with autofocus. Needs a computer on its cable
+  cad: {format: step, url: "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-1/OAK-1_ENCLOSURE.step", note: "its case, the same for every OAK-1 with USB"}
 
 - id: luxonis-oak-1-w
   maker: luxonis
@@ -1233,6 +1238,7 @@
   checked: 2026-12-29
   page: smart-camera
   note: With the sensor IMX378. For a surcharge with the OV9782, which has a global shutter and 1 megapixel. Needs a computer on its cable
+  cad: {same_as: luxonis-oak-1-lite}
 
 - id: luxonis-oak-1-w-poe
   maker: luxonis
@@ -1246,6 +1252,7 @@
   checked: 2026-12-29
   page: smart-camera
   note: IP67. PoE is 802.3af, Class 3. With the sensor IMX378. Those made after May 2026 have no storage (eMMC) inside
+  cad: {format: step, url: "https://oak-files.fra1.cdn.digitaloceanspaces.com/OAK-1-POE/OAK-1-POE_ENCLOSURE.stp", note: "its case, 81.9 x 117 x 31 mm in the file"}
 
 - id: luxonis-oak-4-s
   maker: luxonis
@@ -1275,6 +1282,7 @@
   checked: 2026-12-24
   page: 2d-lidar
   note: "0.54° at 6 turns a second. Takes up to 1 A for a moment at the start; more than 5.2 V can damage it. At Yahboom, with a USB adapter and its cable"
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/YDLIDAR_T-mini_Plus.STEP", note: from the shop AIFITLAB}
 
 - id: robotis-lds-03
   maker: robotis
@@ -1329,6 +1337,7 @@
   checked: 2026-12-24
   page: 2d-lidar
   note: Sees 270°. 40 Hz is computed from 25 ms a scan. The maker warns of direct sun all the same
+  cad: {format: step, url: "https://www.hokuyo-aut.jp/search/single.php?serial=167", note: Hokuyo asks for a login}
 
 - id: hokuyo-utm-30lx
   maker: hokuyo
@@ -1413,6 +1422,7 @@
   checked: 2026-12-24
   page: imu
   note: "Its heading drifts 12.7° in an hour, tilt less than 0.1°. Without cables. It heats itself: 2.5 W while it warms up"
+  cad: {format: step, url: "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DM-IMU-L1_BMI088_-stp.zip", note: from the shop AIFITLAB}
 
 - id: hexfellow-y200
   maker: hexfellow
@@ -1773,7 +1783,7 @@
   page: force-sensor
   note: Always address 0x2A. The second input is on boards since June 2025
   cad: {format: step, url: "https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/4538%20NAU7802/4538%20NAU7802%20Rev%20C.step", licence: MIT}
-  mount: {board_mm: "25.4 x 22.86 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 20.32], [2.5, 22.86, 2.54], [2.5, 22.86, 20.32]], above_mm: 8.55, below_mm: 1.88, from: cad}
+  mount: {board_mm: "25.4 x 22.86 x 1.57", holes: [[2.5, 2.54, 2.54], [2.5, 2.54, 20.32], [2.5, 22.86, 2.54], [2.5, 22.86, 20.32]], above_mm: 8.55, below_mm: 1.88, from: cad, note: "With the terminal block, whose pins reach out below"}
 
 - id: alpha-mf01a-fsr-166
   maker: alpha
@@ -2790,6 +2800,7 @@
   checked: 2026-12-29
   page: 2d-lidar
   note: "The error is up to 12 m, then 80 mm. Not more points than the 12 m one: at 25 m and 6 turns a second they lie 24 cm apart (computed). No figure for dark things. Takes 0.84 A as it starts. With a USB adapter and its cable"
+  cad: {same_as: ydlidar-t-mini-plus}
 
 - id: yahboom-tinyf
   maker: yahboom

@@ -58,9 +58,10 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
-| Slotted extrusion 20 × 20 mm, 610 mm (1221) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/1221%20Adafruit%202020%20Extrusion/1221%20Adafruit%202020%20Extrusion.step), licence MIT |
+| Slotted extrusion 20 × 20 mm, 610 mm (1221) | [STEP](https://github.com/adafruit/Adafruit_CAD_Parts/blob/main/1221%20Adafruit%202020%20Extrusion/1221%20Adafruit%202020%20Extrusion.step), licence MIT, a piece of 100 mm, stretch it to 610 mm |
 | goRAIL, 240 mm (1109-0024-0240) | [STEP](https://www.gobilda.com/content/step_files/1109-0024-0240.zip) |
-| 120 mm robot body | [STEP](https://github.com/makerspet/store/blob/main/MINI-BDC30P-BODY/v1.0.0/MINI_BDC30P_LD14P_BODY.step), licence Apache-2.0 |
+| 120 mm robot body | [STEP](https://github.com/makerspet/store/blob/main/MINI-BDC30P-BODY/v1.0.1/makerspet_mini-bdc30p_v1_0_1.step), licence Apache-2.0, version 1.0.1 of the whole robot, with motors, wheels and battery. Its base holds the board 2.3 mm farther in than version 1.0.0 |
+| N20 motor clamps, pair | [STEP](https://github.com/makerspet/store/blob/main/N20-CLAMPS/v1.0.0/N20_Motor_Clamp_Left.step), licence Apache-2.0, the left one. The right one lies beside it |
 <!-- models:end -->
 
 Lines without a source number are the wiki's own advice, or follow from the figures above.

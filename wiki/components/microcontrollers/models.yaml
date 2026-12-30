@@ -57,7 +57,7 @@
   checked: 2026-12-24
   page: espressif-esp32
   note: Micro-USB. The length counts the antenna, which stands 6 mm over the edge. It can be fed 3.3 V instead
-  mount: {board_mm: "27.94 x 48.26 x 1.6", holes: [], above_mm: 8.54, below_mm: 3.1, out_mm: {lower: 0.94, upper: 6.04}, from: cad, note: "Heights of small parts are estimated by the author. The antenna stands out at the upper edge, the pins reach out below"}
+  mount: {board_mm: "27.94 x 48.26 x 1.6", holes: [], above_mm: 3.1, below_mm: 8.54, out_mm: {lower: 0.94, upper: 6.04}, from: cad, note: "Seen from the side with the module. The pins reach 8.54 mm out below. The author estimated the heights and the length of the pins. The antenna stands out at the upper edge"}
 
 - id: espressif-esp32
   maker: espressif
@@ -254,8 +254,8 @@
   checked: 2026-12-24
   page: servo-adapter
   note: 3 A for all servo plugs together. RS485 servos need another board, 24 V ones a supply of their own
-  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=2121"}
-  mount: {board_mm: "25 x 66 x 1.6", holes: [[2.5, 2.25, 2.25], [2.5, 2.25, 63.75], [2.5, 22.75, 2.25], [2.5, 22.75, 63.75]], above_mm: 8.85, below_mm: 8.59, out_mm: {left: 0.19, right: 0.21, lower: 0.89}, from: cad}
+  cad: {format: step, url: "https://en.robotis.com/service/download.php?no=2121", note: "a browser gets the file, a script gets a web page that forwards to it"}
+  mount: {board_mm: "25 x 66 x 1.6", holes: [[2.5, 2.25, 2.25], [2.5, 2.25, 63.75], [2.5, 22.75, 2.25], [2.5, 22.75, 63.75]], above_mm: 8.85, below_mm: 8.59, out_mm: {left: 0.19, right: 0.21, lower: 0.89}, from: cad, note: "Seen from the underside: its pins are the 8.85 mm. The sockets and plugs on the upper side are the 8.59 mm"}
 
 # ---- STMicroelectronics ----
 
@@ -272,6 +272,7 @@
   checked: 2026-11-27
   page: st-nucleo-f446re
   note: Runs from 3.3 V or 7-12 V too. The figures stand in the Zephyr documents
+  cad: {format: drawing, url: "https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf", note: figure 5 on page 16. ST has no 3D file of it}
 
 # ---- Waveshare ----
 
@@ -1075,7 +1076,7 @@
   checked: 2026-12-29
   page: dfrobot-boards
   note: "A second small board with the holes spread out and a plug for a screen is in the bag. The C6 is cheaper and newer"
-  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/22768/DFR0868_beetle-esp32-c3_cad_V1.0.zip"}
+  cad: {format: dxf, url: "https://dfimg.dfrobot.com/wiki/22768/DFR0868_beetle-esp32-c3_cad_V1.0.zip", note: "two versions in the zip: V2.0 has a button on each side of the USB plug, V1.0 has none. Look which one you have"}
 
 - id: dfrobot-dfr1117
   maker: dfrobot
@@ -1142,7 +1143,7 @@
   page: dfrobot-unihiker
   note: "An ESP32-S3, no Linux. 3 to 6 V at the plug for a battery, 5 V by USB-C. The maker names no charger. Pins only on the edge plug, which wants an extra board, and on two plugs"
   cad: {format: step, url: "https://dfimg.dfrobot.com/62b2fb5caa613609f271523c/wiki/0e1a9576dddf1e4a435683e2633d21cb.zip"}
-  mount: {board_mm: "51.4 x 83 x 1.59", holes: [], above_mm: 5.57, below_mm: 4.02, out_mm: {left: 0.99, upper: 11.7}, from: cad, note: The file has no hole for a screw}
+  mount: {board_mm: "51.4 x 83 x 1.59", holes: [[3, 25.7, 68.9]], above_mm: 5.57, below_mm: 4.02, out_mm: {left: 0.99}, from: cad, note: "This is no hole but one M3 nut on the back, 4 mm high. Seen from the back. The screen is on the other side"}
 
 - id: dfrobot-dfr1221
   maker: dfrobot

@@ -51,6 +51,7 @@ A place such as (4.8, 2) is the middle of a hole, in millimetres from the left a
 | TB9051FTG single carrier (2997) | [STEP](https://www.pololu.com/file/0J1497/tb9051ftg_single_brushed_dc_motor_driver_carrier.step) | 25.4 × 25.4 × 1.58 | 2 × Ø2.18, at (22.86, 2.54), (22.86, 22.86) | 6.1 above, 0.01 below | — |
 | G2 high-power driver 18v17 (2991) | [STEP](https://www.pololu.com/file/0J1330/g2-high-power-motor-driver-md31a.step) | 33.02 × 20.32 × 1.57 | 2 × Ø2.18, at (8.25, 2.29), (24.13, 18.03) | 8 above, 0.01 below | Four more holes of this size at the right edge are for the power wires |
 | G2 high-power driver 24v21 (2995) | [STEP](https://www.pololu.com/file/0J1277/g2-high-power-motor-driver-md31b.step) | 33.02 × 20.32 × 1.58 | 2 × Ø2.18, at (8.25, 2.29), (24.13, 18.03) | 8 above, 1 below | Four more holes of this size at the right edge are for the power wires |
+| Motor Driver HAT | [STEP](https://files.waveshare.com/wiki/Motor-Driver-HAT/3D/Motor-Driver-HAT_3D.zip) | — | — | — | — |
 <!-- models:end -->
 
 ## Which one

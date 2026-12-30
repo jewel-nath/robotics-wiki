@@ -288,13 +288,13 @@
   page: voltage-converter
   note: 8 to 15 A, by the input voltage. Pololu rations its stock and takes back orders
   cad: {format: step, url: "https://www.pololu.com/file/0J2219/d42v110fx-step-down-voltage-regulator.step"}
-  mount: {board_mm: "43.18 x 31.75 x 1.58", holes: [[2.18, 2.16, 4.19], [2.18, 2.16, 29.59], [2.18, 41.02, 4.19], [2.18, 41.02, 29.59]], above_mm: 8, below_mm: 1.8, from: cad, note: Four more holes of this size at the lower edge are for the power wires}
+  mount: {board_mm: "43.18 x 31.75 x 1.58", holes: [[2.18, 2.16, 4.19], [2.18, 2.16, 29.59], [2.18, 41.02, 4.19], [2.18, 41.02, 29.59]], above_mm: 6.1, below_mm: 1.8, from: cad, note: "The height is that of the versions up to 12 V in the maker's drawing. The file draws the taller ones, 8 mm. Four more holes of this size at the lower edge are for the power wires"}
 
 - id: mean-well-rsd-60g-12
   maker: mean-well
   model: RSD-60G-12
   kind: converter
-  does: A closed, potted box that makes 12 V for one servo arm out of 4 to 8 lithium cells, with screw terminals
+  does: A metal box with holes in its lid, half potted, that makes 12 V for one servo arm out of 4 to 8 lithium cells, with screw terminals
   specs: {voltage_v: "9-36", output_v: 12, rated_current_a: 5, size_mm: "128 x 60 x 25", mass_g: 290}
   interfaces: [screw-terminal]
   price: {usd: 43.70, as_of: 2026-12-28, url: "https://www.digikey.com/short/jnnh51", at: distributor}
@@ -752,7 +752,6 @@
   checked: 2026-12-25
   page: battery
   note: "The cells are not in it, and the mass is without them. Open wires of 26 AWG: look twice which one is plus"
-  cad: {format: step, url: "https://github.com/makerspet/store/blob/main/BAT-HLD-3x2AA/3x2AA_Battery_Holder.step", licence: Apache-2.0}
 
 - id: makerspet-n20-cable
   maker: makerspet

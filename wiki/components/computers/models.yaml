@@ -687,7 +687,7 @@
   page: raspberry-pi
   note: Needs a carrier board. The price is the maker's list price of November 2026
   cad: {format: step, url: "https://pip-assets.raspberrypi.com/categories/1096-design-files/documents/RP-007222-DD-2-rpi-cm5%203D_STEP.zip"}
-  mount: {board_mm: "55 x 40 x 1.08", holes: [[2.7, 3.5, 3.5], [2.7, 3.5, 36.5], [2.7, 51.5, 3.5], [2.7, 51.5, 36.5]], above_mm: 2.4, below_mm: 1.14, from: cad}
+  mount: {board_mm: "55 x 40 x 1.08", holes: [[2.7, 3.5, 3.5], [2.7, 3.5, 36.5], [2.7, 51.5, 3.5], [2.7, 51.5, 36.5]], above_mm: 2.4, below_mm: 1.14, from: cad, note: "The file draws the board 1.08 mm thick, the data sheet says 1.24 mm"}
 
 - id: raspberry-pi-ai-hat-plus-13t
   maker: raspberry-pi
@@ -918,6 +918,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Needs a carrier board and a cooler. The network plug is on the carrier. The volts are those of the bare module; the maker's own carriers want 12 V at least"
+  cad: {format: dxf, url: "https://github.com/LattePandaTeam/LattePanda-Mu/blob/main/Mechanicals/LattePanda_Mu_Dimension_Drawing.dxf", licence: MIT, note: LattePanda_Mu.step.7z beside it is the solid}
 
 - id: lattepanda-mu-n100-16gb
   maker: lattepanda
@@ -931,6 +932,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Needs a carrier board and a cooler"
+  cad: {same_as: lattepanda-mu-n100-8gb}
 
 - id: lattepanda-mu-n305-16gb
   maker: lattepanda
@@ -944,6 +946,7 @@
   checked: 2026-12-29
   page: lattepanda
   note: "Needs a carrier board and a cooler"
+  cad: {same_as: lattepanda-mu-n100-8gb}
 
 - id: lattepanda-mu-ultra-226v
   maker: lattepanda
@@ -1040,7 +1043,7 @@
   page: dfrobot-unihiker
   note: "Chip RK3308, 512 MB of memory, 16 GB of flash. No camera and no speaker. Runs only from USB-C, with no plug for a battery. The pins hang on a second small chip"
   cad: {format: step, url: "https://dfimg.dfrobot.com/64228321aa9508d63a42c28b/wiki/4821f046ff9b4d5fe7c7cb12740b06cd.zip"}
-  mount: {board_mm: "51.6 x 83 x 1.57", holes: [], above_mm: 5.53, below_mm: 5.52, out_mm: {left: 0.5, right: 0.5}, from: cad, note: With its case. Look at yours for the way to hold it}
+  mount: {board_mm: "51.6 x 83 x 1.57", holes: [[3, 15.8, 14.4], [3, 25.8, 68.9], [3, 35.8, 14.4]], above_mm: 5.53, below_mm: 5.52, out_mm: {left: 0.5, right: 0.5}, from: cad, note: "These are no holes but three M3 nuts on the back, 4 mm high. Seen from the back. The screen is on the other side"}
 
 - id: lattepanda-mu-mini-carrier
   maker: lattepanda

@@ -47,6 +47,7 @@ Measure your own part before you print.
 | 3 in MAXSwerve module (REV-21-3005) | [STEP](https://revrobotics.com/content/cad/REV-21-3005.STEP) |
 | NEO V1.1 (REV-21-1650) | [STEP](https://revrobotics.com/content/cad/REV-21-1650-V1.1.STEP) |
 | NEO 550 (REV-21-1651) | [STEP](https://www.revrobotics.com/content/cad/REV-21-1651.STEP) |
+| SPARK MAX (REV-11-2158) | [STEP](https://www.revrobotics.com/content/cad/REV-11-2158.STEP) |
 <!-- models:end -->
 
 ## Specs

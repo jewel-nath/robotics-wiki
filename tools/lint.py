@@ -352,8 +352,10 @@ def check_mount(report: Report, where: str, mount: dict, rules: dict) -> None:
     holes = mount.get("holes")
     if not isinstance(holes, list) or not all(isinstance(hole, list) and len(hole) == 3 and all(type(value) in (int, float) for value in hole) for hole in holes):
         report.error(where, "E033", "'mount.holes' is a list of [diameter, from the left, from below], or []")
-    elif outside := [hole for hole in holes if not (0 < hole[1] < size[0] and 0 < hole[2] < size[1])]:
+    elif outside := [hole for hole in holes if hole[0] <= 0 or not all(hole[0] / 2 <= at <= side - hole[0] / 2 for at, side in zip(hole[1:], size))]:
         report.error(where, "E033", f"the hole {outside[0]} is not on the board of {size[0]:g} x {size[1]:g} mm")
+    elif len({tuple(hole[1:]) for hole in holes}) < len(holes):
+        report.error(where, "E033", "two holes of 'mount.holes' have the same place")
     for field in ("above_mm", "below_mm"):
         if field in mount and (type(mount[field]) not in (int, float) or mount[field] < 0):
             report.error(where, "E033", f"'mount.{field}' must be a number of 0 or more")

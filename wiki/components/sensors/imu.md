@@ -38,6 +38,7 @@ Measure your own part before you print.
 
 | Model | CAD file |
 |---|---|
+| DM-IMU-L1 | [STEP](https://cdn.shopify.com/s/files/1/0673/6848/5000/files/DM-IMU-L1_BMI088_-stp.zip), from the shop AIFITLAB |
 | 10 DOF IMU, BMI323, BMM350 and BMP581 (SEN0696) | [DXF](https://dfimg.dfrobot.com/wiki/23757/SEN0696_10-dof-imu-sensor_cad_V1.0.zip) |
 <!-- models:end -->
 

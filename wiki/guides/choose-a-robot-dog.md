@@ -47,6 +47,7 @@ Prices are from the robots' own pages, with the day on which they were read. "Wa
 | [Py-Apple Dog](../robots/py-apple-dog.md) | 12, PWM | no | ESP32-S3 | — | — | GPL-3.0 | film, by its maker |
 | [TNY-360](../robots/tny-360.md) | 12 and two ears, rebuilt PWM | yes, by a wire that you solder | ESP32-S3 | — | €289 bare kit, announced | CC BY-NC-SA, not for products | none |
 | [Spot Micro](../robots/spot-micro.md) | 12, PWM | no | ESP32-S3 or a Pi | 2 kg | — | code MIT | none deployed |
+| [Orion](../robots/orion-quadruped.md) | 12, PWM | no | Jetson Orin Nano, STM32 | 2.8 kg, from its model | — | no licence file | none. Maps and finds its way |
 | [SunFounder PiDog](../robots/sunfounder-pidog.md) | 12, PWM | no | Raspberry Pi | — | — | library GPL-2.0 | none found |
 | [Waveshare WAVEGO](../robots/waveshare-wavego.md) | 12, PWM; the Pro bus servos | the Pro only | ESP32, with a Pi | 0.47 kg | from $245, Pro from $243, 2026-12-30 | MIT, GPL-3.0 | none found |
 | [XGO](../robots/xgo.md) | 12, bus servos | yes | ESP32 and a Pi | — | $739, 2026-12-30 | software Apache-2.0 | film, by its maker |
@@ -65,6 +66,8 @@ Prices are from the robots' own pages, with the day on which they were read. "Wa
 | [Solo 8 and 12](../robots/odri-solo.md) | T-Motor, belts | 2.5 kg | — | BSD-3-Clause, every file | **yes,** in a paper [5] |
 | [MEVIUS and MEVIUS2](../robots/mevius.md) | CubeMars, RobStride 03 | 15.5 and 22.9 kg | $12,905 for the second, 2026-03-24 | MIT | **yes,** outdoors |
 | [Google Barkour](../robots/google-barkour.md) | its own | 14 kg | — | Apache-2.0, every file | **yes** |
+| [NavBot D1](../robots/navbot-d1.md) | Damiao DM-6248P, 60 turns a minute | 14.7 kg | $4,249 parts, 2026-12-31 | hardware GPL-3.0, training not for commercial use | policy and guide published, no results found |
+| [Kinatric D2](../robots/kinatric-d2.md) | RobStride 06 | 16.1 kg | — | CAD CERN-OHL-W-2.0, code GPL-3.0, boards closed | runs on the robot, acceptance not finished, by its maker |
 | [Unitree Go2](../robots/unitree-go2.md) | its own | 15 kg | $1,600 to $2,800 without joint control | software only | **yes,** in many papers |
 
 ## What decides it
@@ -79,6 +82,7 @@ Prices are from the robots' own pages, with the day on which they were read. "Wa
 ## When the answer changes
 
 - **You have an arm with STS3215 already:** mcdog uses the same servos, spare parts and adapters.
+- **It shall weigh 3 kg or more:** then brushless joints are the better buy. A servo strong enough for that costs as much as a small brushless motor: [the joints compared](choose-the-joints-of-a-small-walking-robot.md#the-step-to-brushless).
 - **You have no graphics card:** the card can be rented: about $10 for a student in Stanford's course, [how](train-a-robot-to-walk-or-balance.md#which-computer).
 - **Mini Pupper 4 is delivered and others repeat its tests:** then it is the first choice for learning without building.
 - **It shall carry a lidar, a camera and an arm:** none of the small ones can. Take a Go2, or [wheels](choose-a-base-and-its-motors.md).

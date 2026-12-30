@@ -90,6 +90,7 @@ Air at US$1,600 (US$1,850 with controller) and the Pro at US$2,800, before tax a
 | SDK | C++ headers and examples; prebuilt static library | unitree_sdk2 [5] | BSD-3-Clause; the core library is prebuilt |
 | ROS 2 interface | ROS 2 messages and examples | unitree_ros2 [6] | BSD-3-Clause |
 | Robot models | URDF, MJCF | [unitree_ros](https://github.com/unitreerobotics/unitree_ros), Menagerie [8], unitree_mujoco [7] | BSD-3-Clause |
+| ROS 2 over Wi-Fi for the Air and Pro, by the community: lidar, camera, maps, Nav2 | Python | [go2_ros2_sdk](https://github.com/abizovnuralem/go2_ros2_sdk) [11] | BSD-2-Clause. Joint angles arrive once a second, so not for research on walking |
 | RL training and deployment | Python | unitree_rl_gym [9], Isaac Lab [10] | BSD-3-Clause |
 | Hardware, motor and controller firmware | — | Not published | Closed |
 
@@ -128,3 +129,4 @@ Air at US$1,600 (US$1,850 with controller) and the Pro at US$2,800, before tax a
 8. [MuJoCo Menagerie: unitree_go1 and unitree_go2](https://github.com/google-deepmind/mujoco_menagerie), accessed 2026-11-18
 9. [unitree_rl_gym README](https://github.com/unitreerobotics/unitree_rl_gym), accessed 2026-11-18
 10. [Isaac Lab: Unitree asset configs and Go1 and Go2 velocity tasks](https://github.com/isaac-sim/IsaacLab), accessed 2026-11-18
+11. [go2_ros2_sdk, README](https://github.com/abizovnuralem/go2_ros2_sdk), accessed 2026-12-31

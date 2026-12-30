@@ -17,7 +17,7 @@ pictures, a search, and lists that you can filter by kind, price and maker.
 <!-- index:start -->
 | Section | Holds | What you find |
 |---|---|---|
-| [Robots](wiki/robots/README.md) | 144 robots | what each one is, how it works and moves, what it costs, what to copy from it |
+| [Robots](wiki/robots/README.md) | 147 robots | what each one is, how it works and moves, what it costs, what to copy from it |
 | [Build with AI](wiki/build-with-ai/README.md) | 6 jobs, 98 AI tools | every way to do PCB design, 3D CAD, 2D drawings, simulation, firmware and robot software with an AI agent, compared, with the steps and the faults to look for; and a toolbox of MCP servers, skill sets, plugins and AI apps |
 | [Guides](wiki/guides/README.md) | 48 guides | which arm, base, motor, lidar, computer, simulator, SLAM system, planner or policy to take, and why; how to size the power; what a board of your own costs; how a robot gets a voice or a server; licences; from CAD to a robot model; what a robot must meet before it is sold; and what to check when something goes wrong |
 | [Components](wiki/components/README.md) | 90 pages, 830 models | motors, drivers, sensors, computers, microcontrollers, power, CAN and radio, screens and sound, wheels and frames: figures, traps, today's price, and the robots that use each |

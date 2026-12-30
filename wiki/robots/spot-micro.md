@@ -67,12 +67,15 @@ The builders' parts lists carry no total that we could read, so no cost is given
 
 **Difficulty 3:** large prints, about 250 screws, soldering and setting each servo's zero [2].
 
+**What two students met in a school year** with MG996R servos: printed parts that cracked, horns that did not fit and one that stripped, one servo and one servo board burnt, a gamepad that would not pair. At the end it did "not walk in a full step yet" [7]. Plan for spare prints and servos, and test one leg first.
+
 ## What is open
 
 | Item | Where | Licence |
 |---|---|---|
 | Leika firmware, app, simulation | [repository](https://github.com/runeharlyk/SpotMicroESP32-Leika) [1] | MIT |
 | ROS 1 code | [mike4192/spotMicro](https://github.com/mike4192/spotMicro) [4] | MIT |
+| A simulator, and a learned correction on top of a scripted gait, with films of the real robot | [spot_mini_mini](https://github.com/OpenQuadruped/spot_mini_mini) [6], stopped in November 2020 | MIT |
 | Frame and remixes | Thingiverse | not read |
 
 The licences of the printed parts were not read. Check them before you sell anything.
@@ -94,3 +97,5 @@ The licences of the printed parts were not read. Check them before you sell anyt
 3. [Leika simulation README](https://github.com/runeharlyk/SpotMicroESP32-Leika/blob/master/simulation/README.md), accessed 2026-12-30
 4. [mike4192/spotMicro, README](https://github.com/mike4192/spotMicro), accessed 2026-12-30
 5. [Leika: hardware acceptance log](https://github.com/runeharlyk/SpotMicroESP32-Leika/blob/master/docs/hardware-acceptance.md), accessed 2026-12-30
+6. [spot_mini_mini, README](https://github.com/OpenQuadruped/spot_mini_mini), accessed 2026-12-31
+7. [Spot Micro as a senior project, builders' diaries](https://sites.google.com/view/senior-tech-project), accessed 2026-12-31

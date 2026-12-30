@@ -197,6 +197,6 @@ A browser is Playwright's own, never the owner's Chrome. No push without the own
 
 ```text
 Read AGENTS.md, templates/README.md, docs/frontmatter.md and docs/research-list.md. You lead the research; child agents do it.
-Check that the branch is restructure and git status is clean. Then go on at section 7, "Resume here": first the open check of H9, then H10, and so on
+Make the branch restructure from main if it is not there, and check that git status is clean. Then go on at section 7, "Resume here": first the open check of H9, then H10, and so on
 until no step is open. The rules in section 2 hold. One commit for each step on restructure. Do not push.
 ```

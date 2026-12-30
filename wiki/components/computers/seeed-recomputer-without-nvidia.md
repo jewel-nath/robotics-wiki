@@ -5,7 +5,7 @@ summary: Seeed's boxes with a Rockchip chip or a Raspberry Pi and a Hailo inside
 tags: [edge-ai, ros2, raspberry-pi]
 keywords: [seeed, recomputer, rockchip, rk3576, rk3588, rknn, rknn-toolkit2, rkllm, npu, hailo, hailo-8, hef, armbian, cm5, compute-module-5, recomputer-rk, recomputer-r, r1000, r1100, r2000, r2100, r2130, r2135, r2136, r2200, r2235, recomputer-industrial, fanless, 24v, poe, box-pc]
 kind: mini-pc
-alternatives: [rockchip-boards, seeed-recomputer, raspberry-pi, mini-pc, nvidia-jetson-orin]
+alternatives: [rockchip-boards, ai-accelerator, seeed-recomputer, raspberry-pi, mini-pc, nvidia-jetson-orin]
 evidence: researched
 last_verified: 2026-12-29
 ---
@@ -52,7 +52,7 @@ Our own judgement, from what is written below.
 | Finding things, poses, outlines: the YOLO family | yes [1] | yes [2] |
 | Speech to text: Whisper | yes, the base model, faster than real time [1] | yes, tiny and base [22] |
 | Language models, and those that read pictures | small ones, up to about 4 billion parameters on the RK3576 [2] | no: that needs the newer Hailo-10H [3] |
-| ACT, SmolVLA | yes, in the program [IB-Robot](https://gitcode.com/openeuler/IB_Robot), which names the RK3588; no speed given [4] | we found nobody who runs one |
+| ACT, SmolVLA | yes, in the program [IB-Robot](https://gitcode.com/openeuler/IB_Robot), which names the RK3588; no speed given [4] | we found nobody who runs one on a Hailo-8. On a Hailo-10H [half of an ACT](ai-accelerator.md#what-runs-on-them) |
 | Diffusion Policy, pi0.5 | no, says the same program [4] | the same |
 | Programs with CUDA or TensorRT | no | no |
 
@@ -66,7 +66,7 @@ The Hailo-8 makes 491, measured by Hailo on a PC with four PCIe lanes [22]. A Ra
 - **Rockchip:** [RKNN-Toolkit2](https://github.com/airockchip/rknn-toolkit2) on a PC turns an ONNX file into an RKNN file. A small library on the box runs it [6]. Seeed has ready containers for the YOLO family [7].
 - **Hailo:** Hailo's compiler on a PC turns ONNX into a HEF file [5]. **A file for the Hailo-8 does not run on a Hailo-10H,** nor the other way round [8].
 
-A Hailo-8 card also fits into an RK box; Seeed shows how on the RK3576 [9]. There it takes the only slot for an SSD.
+A Hailo-8 card also fits into an RK box; Seeed shows how on the RK3576 [9]. There it takes the only slot for an SSD. Other cards, and whether one is worth it: [AI accelerators](ai-accelerator.md).
 
 ## Which Linux, and does ROS 2 install
 
@@ -89,7 +89,7 @@ Seeed itself is not of one mind about the RK boxes: the shop writes "supported: 
 
 **Watch the Python version.** Rockchip's Python library for the box ends at Python 3.12 [6]. Ubuntu 26.04 has 3.14 and Debian 13 has 3.13 [12], so a ROS 2 program in Python for Lyrical cannot load it. Jazzy's container is Ubuntu 24.04 with Python 3.12 and has room
 for both. Rockchip's C library does not mind. Or run the detector as a program of its own in Python 3.12, as Seeed's manual shows for Debian 13 [24], and send its results to ROS 2. The first part is concluded from the version lists; we have not run it.
-Hailo has the same trap: in 2024 its Python library existed for Python 3.8 to 3.11 only, and Jazzy has 3.12 [14]. We found no newer list, so check it before you plan a detector as a ROS 2 program.
+Hailo had the same trap: in 2024 its Python library ended at Python 3.11, and Jazzy has 3.12 [14]. For the Hailo-8 there are newer ones: users run it with 3.12 [26] and 3.13. The Hailo-10H is another matter: [with ROS 2 and Linux](ai-accelerator.md#with-ros-2-and-linux).
 
 **On an R box** the Hailo is easiest on Raspberry Pi OS, for which Raspberry Pi's guide is written [3]. ROS 2 Jazzy then runs in a container too. On Ubuntu 24.04 you build Hailo's driver yourself, and driver and library must have the same version [14]. For a CM5 box Seeed's manual
 has a script that adds the plugs to Ubuntu [15]. Test CAN and RS485 before you build the box into the robot.
@@ -166,3 +166,4 @@ has a script that adds the plugs to Ubuntu [15]. Test CAN and RS485 before you b
 23. Rockchip: data sheets of the [RK3576, version 1.6](https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_rk3576/RK3576_datasheet_V1.6.pdf) and the [RK3588, version 1.9](https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_rk3588/Rockchip-RK3588-Datasheet-V1.9-20241212.pdf), accessed 2026-12-29
 24. [Seeed: manual of the reComputer Industrial RK3576, 2026-12-15](https://files.seeedstudio.com/wiki/reComputer_RK/Documents/recomputer_industrial_rk3576/reComputer_Industrial_RK3576_User_Manual.pdf), accessed 2026-12-29
 25. Seeed: [pin plan of the reComputer RK3588](https://files.seeedstudio.com/wiki/reComputer_RK/ai_lab/tutorials/rk3588/Interface%20Usage/rk3588-40pin-gpio-pinout-no-footer.png), compared with the [pins of the chip in the Linux of Armbian](https://github.com/armbian/linux-rockchip/blob/rk-6.1-rkr7.2/arch/arm64/boot/dts/rockchip/rk3588s-pinctrl.dtsi), accessed 2026-12-29
+26. [A user: installer for a Hailo-8 with ROS 2 Jazzy and Python 3.12 on Ubuntu 24.04](https://github.com/SpiritualCreations42/pi5hailoubunturos), accessed 2026-12-30

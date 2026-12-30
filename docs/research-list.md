@@ -47,7 +47,7 @@ stepper drivers, and no row of those kinds exists.
 | H6 | **DFRobot** | UNIHIKER M10 and K10, LattePanda Mu, IOTA and Sigma, FireBeetle 2 family, flash lidar 15 m, 8 x 8 ToF matrix, C4002 presence radar, 10DOF IMU, N20 motors with built-in drive (seen); Romeo boards; Gravity as a system | its catalogue is read group by group, and each group has rows or a reason | done 2026-12-29 |
 | H7 | **Yahboom** | expansion boards for Pi, Jetson and RDK, lidars, depth and GMSL cameras, IMU, AI vision and voice modules, servos, chassis (seen as groups of its shop) | as H6 | done 2026-12-29 |
 | H8 | **Hiwonder** | bus servos HX-10HM, HTS-30HM, HPS; controllers LSC-16, 24 and 32; WonderEcho, WonderLLM; chassis; grippers and hands (seen) | as H6 | done 2026-12-29 |
-| H9 | **Other computers and AI chips** | D-Robotics RDK X5 and S100; Radxa, Orange Pi, Khadas; Qualcomm boards and Arduino Uno Q; AMD Kria; Hailo-8 and newer, AI HAT+ 2, Axera AX8850, MemryX, Coral (is it still made?). For each: does ROS 2 run, and who keeps its Linux up to date | the guide says when a board without NVIDIA is the better choice, and when it costs weeks | open |
+| H9 | **Other computers and AI chips** | D-Robotics RDK X5 and S100; Radxa, Orange Pi, Khadas; Qualcomm boards and Arduino Uno Q; AMD Kria; Hailo-8 and newer, AI HAT+ 2, Axera AX8850, MemryX, Coral (is it still made?). For each: does ROS 2 run, and who keeps its Linux up to date | the guide says when a board without NVIDIA is the better choice, and when it costs weeks | boards done 2026-12-30; added AI chips written, check open |
 | H10 | **Small boards** | Arduino Uno R4, Nano, Giga, Portenta; ESP32-P4 and C5; STM32G4 and H7, Blue Pill; nRF52840 and nRF54; M5Stack Core, Atom, Stamp and StickS3; LilyGO; Elecrow | the first boards of every beginner's tutorial have a row | open |
 | H11 | **Stepper motors, their drivers, linear actuators** | NEMA 11 to 23, closed-loop steppers, TMC2209 and TMC5160, A4988 and DRV8825; electric cylinders, solenoids, vacuum pumps, slip rings | the two empty kinds have rows, a page each, and a calculator or rule for the size | open |
 | H12 | **Joint motors and drivers** | CubeMars, MyActuator, HighTorque, Steadywin, Encos, Unitree, more of RobStride and Damiao; harmonic, cycloidal and planetary gearboxes to buy; RoboClaw, Cytron, Sabertooth | [Choose a joint motor](../wiki/guides/choose-a-joint-motor.md) compares them by torque, mass and price | open |
@@ -149,17 +149,29 @@ What turned up during a step and was not on the list. "Would somebody who builds
 
 ## 7. Resume here
 
-**The first step that is open in the tables above comes next.** Nothing else is half done unless it stands here.
+**Stopped on 2026-12-30, on the owner's word.** H1 to H8, S1, S4, V1 and V2 are done and checked, and so are the boards of H9. Nothing else is half done but this:
 
-### The order
+### First: check the second part of H9
 
-1. H9: other computers and AI chips.
-2. H10 together with V3: small boards, with their shapes in 3D.
-3. H11, H12, H13, H14, H15. H12 also replaces the five rows of HighTorque with the maker's new generation.
-4. R1, R2, R3, R4.
-5. S2, S3, S5, S6.
-6. V4, then every step N1, N2 and so on that came up.
-7. One report at the end: what is new, what is missing and why, what the owner should look at before it is published.
+The page [AI accelerators](../wiki/components/computers/ai-accelerator.md) and its 14 rows are written, with links from six other pages. **No second person has compared them with the sources, and its author was stopped before they gave
+a report.** A fresh child checks them, the lead puts in the corrections, sets H9 to done and commits. Look hardest at:
+
+- the table "Which one, or none", because it is a judgement: does each pick follow from the figures?
+- the measurements of Sixfab, which sells one of the four cards it compares;
+- the prices and whether each card is in stock, above all Hailo's own cards and the AI HAT+ with 26 TOPS;
+- "20 TOPS" in place of the 40 on the box for the Hailo-10H;
+- what is said on ROS 2, on driver versions, and on Google Coral;
+- "no robot policy": the same sentence was wrong for Qualcomm's chips;
+- the 12 new pictures.
+
+### Then, in this order
+
+1. H10 together with V3: small boards, with their shapes in 3D.
+2. H11, H12, H13, H14, H15. H12 also replaces the five rows of HighTorque with the maker's new generation.
+3. R1, R2, R3, R4.
+4. S2, S3, S5, S6.
+5. V4, then every step N1, N2 and so on that came up.
+6. One report at the end: what is new, what is missing and why, what the owner should look at before it is published.
 
 The leads in section 6 say where each step begins. A large step, such as H13, is cut into parts by maker or by kind.
 
@@ -185,6 +197,6 @@ A browser is Playwright's own, never the owner's Chrome. No push without the own
 
 ```text
 Read AGENTS.md, templates/README.md, docs/frontmatter.md and docs/research-list.md. You lead the research; child agents do it.
-Check that the branch is restructure and git status is clean. Then go on at section 7, "Resume here": the first open step, and so on
+Check that the branch is restructure and git status is clean. Then go on at section 7, "Resume here": first the open check of H9, then H10, and so on
 until no step is open. The rules in section 2 hold. One commit for each step on restructure. Do not push.
 ```

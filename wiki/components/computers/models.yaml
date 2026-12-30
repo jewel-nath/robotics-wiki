@@ -689,31 +689,190 @@
   cad: {format: step, url: "https://pip-assets.raspberrypi.com/categories/1096-design-files/documents/RP-007222-DD-2-rpi-cm5%203D_STEP.zip"}
   mount: {board_mm: "55 x 40 x 1.08", holes: [[2.7, 3.5, 3.5], [2.7, 3.5, 36.5], [2.7, 51.5, 3.5], [2.7, 51.5, 36.5]], above_mm: 2.4, below_mm: 1.14, from: cad, note: "The file draws the board 1.08 mm thick, the data sheet says 1.24 mm"}
 
+# ---- AI chips and cards that are added to a computer ----
+
 - id: raspberry-pi-ai-hat-plus-13t
   maker: raspberry-pi
   model: AI HAT+, 13 TOPS
   kind: ai-accelerator
-  does: Finds objects and poses in a camera's picture for a Raspberry Pi 5, with a Hailo-8L chip
+  does: "The first one to look at for a Raspberry Pi 5: finds objects, poses and outlines in a camera's picture, with a Hailo-8L chip"
   specs: {ai_tops: 13}
   interfaces: [pcie]
-  price: {usd: 76.95, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-ai-hat-13-tops/", at: distributor}
+  price: {usd: 76.95, as_of: 2026-12-30, url: "https://www.pishop.us/product/raspberry-pi-ai-hat-13-tops/", at: distributor}
   docs: "https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf"
-  checked: 2026-12-24
-  page: raspberry-pi
-  note: Only for the Raspberry Pi 5, whose one PCIe port it takes
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: Only for the Raspberry Pi 5, whose one PCIe port it takes. No memory of its own
 
 - id: raspberry-pi-ai-hat-plus-26t
   maker: raspberry-pi
   model: AI HAT+, 26 TOPS
   kind: ai-accelerator
-  does: The same with the faster Hailo-8, for larger networks or several at once
+  does: The same with the faster Hailo-8, for several small networks at once
   specs: {ai_tops: 26}
   interfaces: [pcie]
-  price: {usd: 119.95, as_of: 2026-12-24, url: "https://www.pishop.us/product/raspberry-pi-ai-hat-26-tops/", at: distributor}
+  price: {usd: 119.95, as_of: 2026-12-30, url: "https://www.pishop.us/product/raspberry-pi-ai-hat-26-tops/", at: distributor}
   docs: "https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf"
-  checked: 2026-12-24
-  page: raspberry-pi
-  note: Only for the Raspberry Pi 5, whose one PCIe port it takes. Out of stock at this shop on 2026-12-24
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: Only for the Raspberry Pi 5, whose one PCIe port it takes. No memory of its own. Out of stock at this shop on 2026-12-24 and 2026-12-30
+
+- id: raspberry-pi-ai-hat-plus-2
+  maker: raspberry-pi
+  model: AI HAT+ 2
+  kind: ai-accelerator
+  does: A small language model or one that reads pictures beside a busy Raspberry Pi 5, and all that the AI HAT+ does, with a Hailo-10H chip
+  specs: {ai_tops: 20, ram_gb: 8}
+  interfaces: [pcie]
+  price: {usd: 200, as_of: 2026-12-30, url: "https://www.pishop.us/product/raspberry-pi-ai-hat-2/", at: distributor}
+  docs: "https://pip-assets.raspberrypi.com/categories/1319-raspberry-pi-ai-hat-2/documents/RP-009655-MM-3-raspberry-pi-ai-hat-plus-2-product-brief.pdf"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "Only for the Raspberry Pi 5, whose one PCIe port it takes. The box says 40 TOPS, counted with INT4. The 20 are for INT8, which the others count with, and ASUS gives them for the same chip. $200 is the maker's list price too; it was $130 in January 2026. A heat sink comes with it"
+
+- id: sixfab-ai-hat-plus
+  maker: sixfab
+  model: "Sixfab AI HAT+ (S166)"
+  kind: ai-accelerator
+  does: The DEEPX DX-M1M chip on a HAT for the Raspberry Pi 5, for large detectors or several cameras
+  specs: {ai_tops: 25, ram_gb: 2, power_w: 3, size_mm: "65 x 56.5 x 6.56"}
+  interfaces: [pcie]
+  price: {usd: 150, as_of: 2026-12-30, url: "https://shop.sixfab.com/products/ai-hat-plus-raspberry-pi-5", at: maker}
+  docs: "https://shop.sixfab.com/products/ai-hat-plus-raspberry-pi-5"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: Only for the Raspberry Pi 5, not for a Compute Module 5 on its IO board. The power is the typical one of the chip. CE and FCC were still in progress on 2026-12-30
+
+- id: dfrobot-dfr1252
+  maker: dfrobot
+  model: "DX-M1 AI Accelerator M.2 Module, 4 GB (DFR1252)"
+  kind: ai-accelerator
+  does: The card for any computer with a free M.2 slot, from a Raspberry Pi 5 with a HAT to a PC, whose Python library fits ROS 2 Jazzy and Lyrical
+  specs: {ai_tops: 25, ram_gb: 4, power_w: "2-5", size_mm: "80 x 22 x 4.1"}
+  interfaces: [pcie]
+  price: {usd: 139, as_of: 2026-12-30, url: "https://www.dfrobot.com/product-3018.html", at: maker}
+  docs: "https://www.dfrobot.com/product-3018.html"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "M.2 2280, key M, chip by DEEPX. The official M.2 HAT+ of the Raspberry Pi is too short for it. No heat sink in the box. The shop names Ubuntu 20.04 and 22.04; DEEPX itself also names 24.04, 26.04 and Debian 12 and 13"
+
+- id: radxa-aicore-dx-m1m
+  maker: radxa
+  model: AICore DX-M1M
+  kind: ai-accelerator
+  does: The short card with DEEPX's chip, which fits the Raspberry Pi's own M.2 HAT+
+  specs: {ai_tops: 25, power_w: "up to 3", size_mm: "42 x 22 x 4.9"}
+  interfaces: [pcie]
+  price: {usd: 146.97, as_of: 2026-12-30, url: "https://arace.tech/products/radxa-aicore-dx-m1m", at: distributor}
+  docs: "https://docs.radxa.com/en/aicore/dx-m1"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "M.2 2242, key B+M. Its memory is not clear, 1 GB says Radxa, 2 GB says DEEPX of the DX-M1M. The size is from DEEPX. The DX-M1 with 4 GB costs less"
+
+- id: m5stack-ai-8850-kit-4gb
+  maker: m5stack
+  model: "AI-8850 LLM Acceleration M.2 Kit, 4 GB (AI-002-4G)"
+  kind: ai-accelerator
+  does: Speech, language models and depth from pictures beside a Raspberry Pi 5, on a HAT that also feeds the Pi from USB-C
+  specs: {ai_tops: 24, ram_gb: 4, power_w: 7, mass_g: 30.8, size_mm: "65 x 58 x 12.7"}
+  interfaces: [pcie, usb-c]
+  price: {usd: 185, as_of: 2026-12-30, url: "https://shop.m5stack.com/products/ai-8850-llm-acceleration-m-2-kit-4gb-version-ax8850", at: maker}
+  docs: "https://shop.m5stack.com/products/ai-8850-llm-acceleration-m-2-kit-4gb-version-ax8850"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "Axera AX8850 on a card M.2 2242, key M, with a fan, and a HAT for it. The HAT wants USB Power Delivery of 9 V at 3 A or more, takes 9, 12 or 20 V, and gives the Pi 5 V at 4 A. The power is that of the card. The kit and the card with 8 GB are no longer made"
+
+- id: hailo-8-m2-2242
+  maker: hailo
+  model: "Hailo-8 M.2 module, key M, 2242 (HM218B1C2HAE)"
+  kind: ai-accelerator
+  does: The chip of the AI HAT+ with 26 TOPS as a card, for a Rockchip board or a PC
+  specs: {ai_tops: 26}
+  interfaces: [pcie]
+  price: {usd: 169, as_of: 2026-12-30, url: "https://www.electromaker.io/shop/product/hailo-8-m2-key-m-2242-ai-acceleration-module", at: distributor}
+  docs: "https://www.electromaker.io/shop/product/hailo-8-m2-key-m-2242-ai-acceleration-module"
+  checked: 2026-12-30
+  page: ai-accelerator
+  figures_from: seller
+  note: Out of stock on 2026-12-30, with 126 days to wait. The same price as key M 2280, B+M 2280 and A+E 2230. No memory of its own
+
+- id: hailo-8l-m2-2280
+  maker: hailo
+  model: "Hailo-8L M.2 module, key B+M, 2280 (HM21LB1C2LAE)"
+  kind: ai-accelerator
+  does: The smaller Hailo chip as a card, the cheapest M.2 card here, for one detector
+  specs: {ai_tops: 13}
+  interfaces: [pcie]
+  price: {usd: 85, as_of: 2026-12-30, url: "https://www.electromaker.io/shop/product/hailo-8l-m2-key-bm-2280-ai-acceleration-module", at: distributor}
+  docs: "https://www.electromaker.io/shop/product/hailo-8l-m2-key-bm-2280-ai-acceleration-module"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: Out of stock on 2026-12-30, with 126 days to wait. The TOPS are those that Raspberry Pi gives for the chip. No memory of its own
+
+- id: asus-ugen300-usb-8g
+  maker: asus
+  model: UGen300-USB-8G
+  kind: ai-accelerator
+  does: A Hailo-10H in a box on a USB cable, for a laptop or a board whose M.2 slot holds the SSD
+  specs: {ai_tops: 20, ram_gb: 8, power_w: 2.5, mass_g: 150, size_mm: "105 x 50 x 18"}
+  interfaces: [usb-c]
+  price: {usd: 299.99, as_of: 2026-12-30, url: "https://www.newegg.com/asus-s-ugen300-8gld4-tc-ai-accelerator/p/N82E16800949001", at: distributor}
+  docs: "https://www.asus.com/motherboards-components/ai-accelerator/ugen/ugen300-usb-8g/techspec/"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "USB at 10 Gbit/s; a Raspberry Pi 5 has 5. The box says 40 TOPS, counted with INT4. The power is the typical one. We found nobody who shows it on a robot"
+
+- id: asus-ugen300-m2-8g
+  maker: asus
+  model: UGen300-M2-8G
+  kind: ai-accelerator
+  does: The Hailo-10H as a card that can be bought today, for a language model beside a PC or a board with a full M.2 slot
+  specs: {ai_tops: 20, ram_gb: 8, power_w: 2.5, mass_g: 6, size_mm: "80 x 22"}
+  interfaces: [pcie]
+  price: {usd: 259.99, as_of: 2026-12-30, url: "https://www.newegg.com/asus-ugen300-8gld4-m2-ai-module/p/N82E16800949002", at: distributor}
+  docs: "https://www.asus.com/motherboards-components/ai-accelerator/ugen/ugen300-m2-8g/techspec/"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "M.2 2280, key M. The box says 40 TOPS, counted with INT4. The power is the typical one. Hailo's own card with 4 GB was $238.75 as a starter kit and out of stock at Electromaker on 2026-12-30, with 85 days to wait"
+
+- id: memryx-mx3-m2
+  maker: memryx
+  model: "MX3 M.2 module, 4 chips (MX3-2280-M-4-I)"
+  kind: ai-accelerator
+  does: Takes your own vision network without retraining and without sample pictures, and its compiler runs on the robot's computer too
+  specs: {size_mm: "80 x 22"}
+  interfaces: [pcie]
+  price: {usd: 232.72, as_of: 2026-12-30, url: "https://www.electromaker.io/shop/product/4-chip-m2-module-22x80-mm-m-key", at: distributor}
+  docs: "https://developer.memryx.com/specs/M.2_datasheet.html"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "M.2 2280, key M. 20 in stock. It was $149 when it came out. No TOPS here, because it counts with FP, 14 TFLOPS as it comes and 20 at most. A network must fit into the chips, 80 million weights of 4 bits. With a heat sink, which wants moving air. Not for language models"
+
+- id: axelera-embedded-110m
+  maker: axelera
+  model: "Embedded 110m with active cooling (AXE-BME20M1AM01A02)"
+  kind: ai-accelerator
+  does: Many cameras at once on a PC or a strong ARM board, more than a small robot needs
+  specs: {ai_tops: 214, ram_gb: 1, power_w: "3.5-9", size_mm: "80 x 22"}
+  interfaces: [pcie]
+  price: {usd: 301.95, as_of: 2026-12-30, url: "https://store.axelera.ai/products/axelera-embedded-110m", at: maker}
+  docs: "https://store.axelera.ai/products/axelera-embedded-110m"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "Sold as Metis M.2 before. M.2 2280, key M; the cooler stands above it. The shop preselects the one without a cooler for $286.95, which its maker calls unfit for use as it is. The shop shows euros outside the USA. On a Raspberry Pi 5 the maker advises to hold the chip at 20 %"
+
+- id: dfrobot-dfr1263
+  maker: dfrobot
+  model: "RK1828 AI Acceleration Module, 5 GB (DFR1263)"
+  kind: ai-accelerator
+  does: A language model of up to 8 billion parameters beside a board with an RK3588 or RK3576, not for faster detectors
+  specs: {ai_tops: 20, ram_gb: 5, power_w: "up to 29.4", voltage_v: 12, size_mm: "81 x 25 x 21.75"}
+  interfaces: [pcie]
+  price: {usd: 249, as_of: 2026-12-30, url: "https://www.dfrobot.com/product-3142.html", at: maker}
+  docs: "https://www.dfrobot.com/product-3142.html"
+  checked: 2026-12-30
+  page: ai-accelerator
+  note: "M.2 2280, key B+M, and a cable for 12 V of its own. 13.6 W on average, 29.4 W at the peak with a model of 7 billion. Choose the module, not the kit with an RK3576 for $899. Radxa's RX-M1 with the same chip and 5 GB was $259 at Arace on 2026-12-30, with 2.5 GB $179"
 
 # ---- Seeed's boxes without NVIDIA: Rockchip, Raspberry Pi with Hailo ----
 

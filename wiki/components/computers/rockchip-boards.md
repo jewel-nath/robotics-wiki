@@ -69,6 +69,7 @@ Our own judgement.
 
 - **A USB-C plug shakes loose.** Hold its cable at the board. The T6 has a screw terminal beside its round plug.
 - **No CAN** in the lists of pins of either board. Take a [USB adapter](../communication/can.md).
+- **More speed for networks:** a card in the M.2 slot, where the SSD would sit. [Which one, and why seldom](ai-accelerator.md#which-one-or-none).
 - **CSI cameras:** FriendlyElec has a guide for one, its own CAM415 [1][2]. For anything else plan with [USB](../sensors/usb-camera.md).
 - **Video:** both chips have an encoder for H.264 and H.265, which a Raspberry Pi 5 and an Orin Nano lack.
 - **No fan in the box.** The NPU at work without a heat sink slows down.

@@ -128,6 +128,13 @@ automationdirect:
   country:
   last_checked: 2026-12-24
 
+axelera:
+  name: Axelera AI
+  website: "https://axelera.ai/"
+  shop: "https://store.axelera.ai/"
+  country:
+  last_checked: 2026-12-30
+
 bambu-lab:
   name: Bambu Lab
   website: "https://bambulab.com/"
@@ -373,6 +380,13 @@ gobilda:
   country:
   last_checked: 2026-12-24
 
+hailo:  # its site refuses a script. Microchip agreed to buy it in July 2026
+  name: Hailo
+  website: "https://hailo.ai/"
+  shop:
+  country:
+  last_checked:
+
 hakko:
   name: Hakko
   website: "https://www.hakko.com/english/"
@@ -562,6 +576,13 @@ luxonis:
   country:
   last_checked: 2026-12-29
 
+m5stack:
+  name: M5Stack
+  website: "https://m5stack.com/"
+  shop: "https://shop.m5stack.com/"
+  country:
+  last_checked: 2026-12-30
+
 makerspet:
   name: Maker's Pet
   website: "https://makerspet.com/"
@@ -575,6 +596,13 @@ maxbotix:
   shop: "https://maxbotix.com/"
   country: United States
   last_checked: 2026-12-24
+
+memryx:
+  name: MemryX
+  website: "https://memryx.ai/"
+  shop:
+  country: United States
+  last_checked: 2026-12-30
 
 micoair:
   name: MicoAir
@@ -981,6 +1009,13 @@ sipeed:
   shop:
   country: China
   last_checked: 2026-12-29
+
+sixfab:
+  name: Sixfab
+  website: "https://sixfab.com/"
+  shop: "https://shop.sixfab.com/"
+  country:
+  last_checked: 2026-12-30
 
 slamtec:
   name: SLAMTEC

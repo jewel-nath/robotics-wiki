@@ -92,7 +92,7 @@ A price is for the board or module named in the first column. A line below witho
 | Draws | 2.8 W at rest, 7.9 W in that test [11] | 5.5 W at rest, 25 W in that test [11] | 8 to 32 W ([measured](mini-pc.md)) | 7 to 25 W |
 | Battery | 5 V, always a converter | **12 V directly** | 19 V, a converter; some only from the wall | [by its box or carrier](seeed-recomputer.md#which-battery) |
 | Pins | on the computer | on a microcontroller beside it | none | on the computer |
-| Networks | a Hailo card | OpenVINO, slowly | the same | **CUDA** |
+| Networks | [an added card](ai-accelerator.md) | OpenVINO, slowly | the same | **CUDA** |
 | Flat camera cables (CSI) | yes | none on the IOTA: USB or network cameras | none | yes |
 
 **So take a LattePanda** when the robot has a 12 V battery, wants the common Ubuntu packages and more speed than a Pi, and has no room for a box. Per watt it computes no more than a Pi [11].

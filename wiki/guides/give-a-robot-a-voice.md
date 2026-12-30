@@ -47,7 +47,7 @@ For a robot with a Raspberry Pi, a Jetson or a PC beside it. For a gadget with a
 
 1. **The delay.** In a study with a robot, people got their answer after 1.5 s in place of 2.7 s and [liked that better](../papers/people.md#general-turn-taking-models). Until it speaks, let the robot nod, blink or say "hm" at once.
 2. **The language.** The three sets speak English well. For other languages you choose the parts yourself: [below](#bangla-and-other-languages).
-3. **The memory** that maps, cameras and policies leave free. On a Raspberry Pi with 8 GB, set A leaves about 5 GB, but the language model keeps the processor busy while it thinks, and ROS 2 needs that too. On a Jetson with 8 GB, set B leaves about 3 GB for the system, the cameras and [a policy](choose-a-robot-computer.md#how-fast-a-learned-policy-runs) (computed).
+3. **The memory** that maps, cameras and policies leave free. On a Raspberry Pi with 8 GB, set A leaves about 5 GB, but the language model keeps the processor busy while it thinks, and ROS 2 needs that too. An [AI HAT+ 2](../components/computers/ai-accelerator.md) takes the model off the processor, not faster but beside it; set A does not know it. On a Jetson with 8 GB, set B leaves about 3 GB for the system, the cameras and [a policy](choose-a-robot-computer.md#how-fast-a-learned-policy-runs) (computed).
 4. **What must work without the network.** With a PC beside the robot at least the name, "stop" and "I cannot reach my computer" belong on the robot.
 5. **The licence,** if you sell it: the trap is nearly always the voice or the wake word, not the model.
 

@@ -192,7 +192,7 @@ spec_keys:  # `specs` of a model in a models.yaml: one key for one meaning in ev
   band_mhz: {name: Band, unit: MHz, about: "the radio frequencies it can use; the law of a country allows only some of them"}
   rate_hz: {name: Rate, unit: Hz, about: "pictures, turns or readings a second"}
   angle_step_deg: {name: Angle step, unit: °, about: "between two points of a lidar"}
-  ram_gb: {name: Memory, unit: GB, about: "working memory of a computer; a graphics chip may share it"}
+  ram_gb: {name: Memory, unit: GB, about: "working memory of a computer, which a graphics chip may share; for an AI card its own"}
   ai_tops: {name: AI speed, unit: TOPS, about: "the maker's count of operations with small numbers"}
   axes: {name: Axes, unit: "", about: "what a motion sensor measures: 6 are turning and acceleration, 9 have a compass too"}
   error_deg: {name: Angle error, unit: °, about: "of the angle that a motion sensor or an encoder gives"}

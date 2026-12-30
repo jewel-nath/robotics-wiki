@@ -3,9 +3,9 @@ type: part
 name: Raspberry Pi 5
 summary: The small Linux computer inside most open robots, four 2.4 GHz cores with 1 to 16 GB of memory, much dearer since the price rises of 2026; enough for ROS 2, Nav2 and as the link between a robot and a stronger PC, not for running large learned policies.
 tags: [ros2, raspberry-pi]
-keywords: [raspberry-pi-5, raspberry-pi-4, compute-module-4, compute-module-5, cm4, cm5, ai-hat, hailo, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, nav2, lerobot, usb-power]
-kind: [single-board-computer, ai-accelerator]
-alternatives: [nvidia-jetson-orin, mini-pc, lattepanda]
+keywords: [raspberry-pi-5, raspberry-pi-4, compute-module-4, compute-module-5, cm4, cm5, ai-hat, raspberry-pi-zero-2-w, sbc, arm, linux, ubuntu, nav2, lerobot, usb-power]
+kind: single-board-computer
+alternatives: [nvidia-jetson-orin, mini-pc, lattepanda, rockchip-boards]
 evidence: researched
 last_verified: 2026-12-24
 ---
@@ -18,8 +18,6 @@ talks to servos, cameras and lidar on board, while a PC with a graphics card doe
 <!-- models:start -->
 The figures are the maker's own, read on the day in the column "Read", unless that column names somebody else. Prices are in USD, without shipping and tax, each with its day.
 
-**Single-board computer**
-
 | Model | Memory (GB) | Cores | Clock (MHz) | Supply (V) | Size (mm) | Bus or plug | Price | Read | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | Raspberry Pi 5, 4 GB | 4 | 4 | 2,400 | 5 | — | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$110](https://www.pishop.us/product/raspberry-pi-5-4gb/), 2026-12-23 | [2026-12-23](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf) | — |
@@ -29,13 +27,6 @@ The figures are the maker's own, read on the day in the column "Read", unless th
 | Raspberry Pi 4 Model B, 4 GB | 4 | 4 | 1,800 | 5 | — | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, UART, I2C, SPI, GPIO | [$100](https://www.pishop.us/product/raspberry-pi-4-model-b-4gb/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf) | — |
 | Compute Module 4, 4 GB, with 16 GB flash and Wi-Fi (CM4104016) | 4 | 4 | 1,500 | 5 | 55 × 40 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, GPIO | [$120](https://datasheets.raspberrypi.com/cm4/cm4-product-brief.pdf), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/cm4/cm4-product-brief.pdf) | Needs a carrier board. The price is the maker's list price of July 2026 |
 | Compute Module 5, 4 GB, with 32 GB flash and Wi-Fi (CM5104032) | 4 | 4 | 2,400 | 5 | 55 × 40 × 4.7 | USB, ethernet, Wi-Fi, bluetooth, CSI, DSI, PCIE, UART, I2C, SPI, GPIO | [$140](https://datasheets.raspberrypi.com/cm5/cm5-product-brief.pdf), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/cm5/cm5-product-brief.pdf) | Needs a carrier board. The price is the maker's list price of November 2026 |
-
-**AI accelerator**
-
-| Model | AI speed (TOPS) | Bus or plug | Price | Read | Note |
-|---|---|---|---|---|---|
-| AI HAT+, 13 TOPS | 13 | PCIE | [$76.95](https://www.pishop.us/product/raspberry-pi-ai-hat-13-tops/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf) | Only for the Raspberry Pi 5, whose one PCIe port it takes |
-| AI HAT+, 26 TOPS | 26 | PCIE | [$119.95](https://www.pishop.us/product/raspberry-pi-ai-hat-26-tops/), 2026-12-24 | [2026-12-24](https://datasheets.raspberrypi.com/ai-hat-plus/raspberry-pi-ai-hat-plus-product-brief.pdf) | Only for the Raspberry Pi 5, whose one PCIe port it takes. Out of stock at this shop on 2026-12-24 |
 
 **To draw a case or a mount**
 
@@ -81,13 +72,14 @@ Adafruit asked 18 % more than PiShop.us for the 4 GB board [3][4], 14 % more for
   ports to 0.6 A. Set `usb_max_current_enable=1` in its boot file when you are sure of the converter.
 - **Cooling:** fit the fan. Inside a closed body it slows down without one.
 - **Camera:** [Raspberry Pi cameras](../sensors/raspberry-pi-camera.md) on the flat cable, or [USB cameras](../sensors/usb-camera.md).
+- **Finding things in pictures:** a small YOLO runs on its processor. When that is too slow or too busy: [which AI HAT or card, and when none](ai-accelerator.md#which-one-or-none). It takes the PCIe port.
 - **Storage:** a small SSD on the PCIe port or USB. Memory cards wear out when a robot logs data.
 
 ## Traps
 
 - **Cameras and a lidar vanish when a motor starts.** It is nearly always the supply. Give the Pi its own converter, not the servos' rail.
 - **Two depth cameras are too many** for its USB power and processor. One works.
-- **No graphics card.** The AI HAT+ runs networks made for its Hailo chip, such as finding objects or poses [11], not a CUDA program. A ZED camera, Isaac ROS and most learned policies want NVIDIA. Run the policy on a PC over the network.
+- **No graphics card.** An AI HAT+ or another [added AI chip](ai-accelerator.md) runs networks translated for it, such as finding objects or poses [11], not a CUDA program. A ZED camera, Isaac ROS and most learned policies want NVIDIA. Run the policy on a PC over the network.
 - **Do not cut its power while it writes.** Shut down first, or make the file system read-only.
 
 ## Alternatives

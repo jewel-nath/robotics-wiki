@@ -55,6 +55,25 @@ stepper drivers, and no row of those kinds exists.
 | H14 | **Waveshare, Adafruit, SparkFun, Pololu, Raspberry Pi** | they have the most rows already: read the catalogue only for families that are missing | a list of what was added and what was left out | open |
 | H15 | **Power** | chargers and charging docks, wireless charging, power stations on a robot, solar, more cells and packs, hot swap | a robot that must charge itself finds its parts here | open |
 
+### Lab tools
+
+From the owner, 2026-12-30. The first 40 tools have their picks. Of the other bench tools in
+[Appendix C](robotics-wiki-restructure.md#appendix-c-the-bench-tools), these 35 help most people who build a robot:
+
+| # | Step | Tools | Done when | State |
+|---|---|---|---|---|
+| T1 | **Safety** (6) | CO2 extinguisher, powder extinguisher, fire blanket, smoke detector, respirator for vapour and dust, first-aid kit | a page says which extinguisher is for which fire, and what to do when a lithium pack burns, from an official body | open |
+| T2 | **Measuring** (5) | AC/DC clamp meter, LCR meter, test leads and clips, electronic load, USB isolator | a reader knows which current needs a clamp meter and not the multimeter, and when the isolator saves a computer | open |
+| T3 | **3D printing** (5) | PETG, TPU, filament dryer, hardened nozzle, print finishing kit | the list says which plastic for which part of a robot, and which one needs the dryer or the nozzle | open |
+| T4 | **Hand tools** (9) | cordless drill, drill bits, files, deburring tool, metric taps, torque screwdriver, thread locker, precision scale, bench vice | somebody can drill, tap and join an aluminium plate with the tools of this list | open |
+| T5 | **PCB assembly** (4) | stencil printer, books of SMD resistors and capacitors, handheld spectrum analyser, near-field probes | the set "Put SMD parts on a board" is looked at again: does it need the first two? | open |
+| T6 | **Testing** (6) | DC power logger, thermocouple logger, force gauge, camera calibration board, 3D mouse, VR headset | a reader can measure the run time, heat and force of a robot, and knows with which programs the mouse and the headset drive an arm | open |
+
+- **The rules of section 2 hold,** and [those for lab tools](frontmatter.md#lab-tools): up to three picks for each tool, a new kind goes into
+  `tool_kinds` in [tools/words.yaml](../tools/words.yaml) first, and every row gets its picture.
+- **Prices are in USD, from shops that ship worldwide.** The list behind Appendix C is private: nothing is copied from it, and each pick is chosen anew at its source.
+- **The others of Appendix C have no step.** They wait until a robot or a reader needs one.
+
 ## 4. Robots
 
 | # | Step | What to research | State |
@@ -140,12 +159,13 @@ What turned up during a step and was not on the list. "Would somebody who builds
 | H11 | Hiwonder's sliding rail of 500 mm and conveyor belt; DFRobot's push rods FIT0803 to FIT0806, vacuum pump FIT0801, valve DFR0866, stepper driver TB6600 |
 | H12 | HighTorque sells stronger motors under the old names since 2026-12-25, in its own shop in USD. RobStride's CAN timeout is off from the factory, and so is MyActuator's when set to 0: the motor goes on with its last command. AIFITLAB is a second shop. Seeed's MotorBridge library. XIAO STM32C5 as a node on a motor bus |
 | H13 | MLX90614 infrared thermometer for the heat of a motor, compass BMM350, CS20 and CS30, LakiBeam 1S, TF03, YDLIDAR GS2, ZED Box 2, Gemini 2, 305 and 336, WHEELTEC H30 Mini and H30WP, Slamtec Aurora S, MaixSense A010 and A075V |
-| H14 | DFRobot's USB isolator FIT0860, which protects a PC, XIAO Debug Mate, Adafruit's address translator LTC4316, Pimoroni's Breakout Garden |
+| H14 | XIAO Debug Mate, Adafruit's address translator LTC4316, Pimoroni's Breakout Garden |
 | H15 | Yahboom's power board for a Raspberry Pi 5, 6 to 24 V in, and its chargers; DFRobot's emergency button FIT0156, solar chargers DFR0535 and DFR0580, wireless charging DFR0362, Seeed's modules for emergency stop and braking, 24 V and 48 V |
 | R1 | DFRobot's hands ROB0142 and ROB0143, reBot T701 HT, Star Arm 102, StarAI Viola, Violin and Cello. FashionStar's shop shows the longest torque of a servo, not the rated one |
 | R2 | Hiwonder's prices are lowest without a computer: JetArm, JetAuto, JetRover, JetAcker, ROSOrin, RosPider, ROSDog, JetHexa, MentorPi, LanderPi, TurboPi, ArmPi, NexArm, TonyPi, SpiderPi, PuppyPi, AiNex. WonderDuck, a walking duck with training code and CAD, is open and new. Yahboom's shop has placeholder prices up to $100,000: take the version named. DOFBOT SE, Pi, Ultra, Pro and JetCobot; Dogzilla Lite and Ultra, Muto S2 and RS, Rider-Pi; Transbot SE, ROSMASTER A1, M1, R2, X3, M3 and M3 Pro, Raspbot V2, MicroROS-Pi5 |
 | R3 | HEXFELLOW: MAVER X4 and L4, TRIGGER-A3, ARK, wheel module PCW-25, arm ARCHER |
 | R4 | Atom S with 10 joints, Atom X with 17, StackForce Mini; HighTorque Mini Pi, Pi+ and Hi |
+| T2 | DFRobot's USB isolator FIT0860, which protects a PC |
 
 ## 7. Resume here
 
@@ -170,8 +190,9 @@ a report.** A fresh child checks them, the lead puts in the corrections, sets H9
 2. H11, H12, H13, H14, H15. H12 also replaces the five rows of HighTorque with the maker's new generation.
 3. R1, R2, R3, R4.
 4. S2, S3, S5, S6.
-5. V4, then every step N1, N2 and so on that came up.
-6. One report at the end: what is new, what is missing and why, what the owner should look at before it is published.
+5. T1 to T6, the lab tools.
+6. V4, then every step N1, N2 and so on that came up.
+7. One report at the end: what is new, what is missing and why, what the owner should look at before it is published.
 
 The leads in section 6 say where each step begins. A large step, such as H13, is cut into parts by maker or by kind.
 

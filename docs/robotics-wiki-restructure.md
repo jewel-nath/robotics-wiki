@@ -261,7 +261,7 @@ The website's new look can be built after step 2, because its filters need the f
 | 3 | Motors and drivers, one maker after the other: Waveshare, Yahboom, Hiwonder, Feetech, ROBOTIS, DFRobot, Pololu | the owner's own example | done 2026-12-24, `0b48c76` |
 | 4 | The AI toolbox: read each entry at its source | changes fastest | 2026-12-24, `a7a8ee5`: 96 tools |
 | 5 | Sensors by kind, then communication, displays and mechanics | fills the empty folders | done 2026-12-25, `1346580` (sensors), `1f51d8b` (the rest) |
-| 6 | Lab tools: the first 40, then the rest | | done 2026-12-25: 40 tools in 92 picks and all five sets, `4c5915a` and `ebefd41` |
+| 6 | Lab tools: the first 40, then the rest | | the first 40 done 2026-12-25, in 92 picks, with all five sets, `4c5915a` and `ebefd41`. Of the rest, 35 are open as [steps T1 to T6](research-list.md#lab-tools) |
 | 7 | Robots: drones, water robots, exoskeletons; then kits from Waveshare, Yahboom and Hiwonder | one drone, and none of the other two types | done 2026-12-25, `7f11f2c` |
 | 8 | FreeCAD, KiCad, Fusion, Onshape, EasyEDA, OpenSCAD, build123d and a slicer | the main design programs have no page | done 2026-12-25, `a88c8ad` |
 
